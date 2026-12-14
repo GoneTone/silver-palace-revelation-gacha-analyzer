@@ -8,6 +8,7 @@ void main() {
     const text = '''
 {
   "schema_version": 2,
+  "app": "silver_palace_revelation_gacha_analyzer",
   "exported_at": "2026-05-12T08:30:00.000Z",
   "app_version": "1.0.0",
   "last_active_uid": null,
@@ -46,7 +47,9 @@ void main() {
   });
 
   test('schema_version older than current is accepted', () {
-    const text = '{"schema_version": 1, "accounts": []}';
+    const text =
+        '{"schema_version": 1, "app": "silver_palace_revelation_gacha_analyzer", '
+        '"accounts": []}';
     final bundle = importAccounts(text);
     expect(bundle.accounts, isEmpty);
   });
@@ -54,7 +57,9 @@ void main() {
   test(
     'schema_version newer than current → UnsupportedSchemaVersionException',
     () {
-      const text = '{"schema_version": 3, "accounts": []}';
+      const text =
+          '{"schema_version": 3, "app": "silver_palace_revelation_gacha_analyzer", '
+          '"accounts": []}';
       expect(
         () => importAccounts(text),
         throwsA(isA<UnsupportedSchemaVersionException>()),
@@ -106,8 +111,11 @@ void main() {
     expect(() => importAccounts(text), throwsA(isA<ForeignBundleException>()));
   });
 
-  test('legacy bundle (no app) with WuWa pool codes is imported', () {
-    const text = '''
+  test(
+    'legacy bundle without app (old Wuthering Waves) → ForeignBundleException',
+    () {
+      // 本軟體匯出的檔一定帶 app；沒有 app 的舊格式只會來自鳴潮舊版。
+      const text = '''
 {
   "schema_version": 2,
   "exported_at": "2026-05-12T08:30:00.000Z",
@@ -123,52 +131,12 @@ void main() {
   ]
 }
 ''';
-    final bundle = importAccounts(text);
-    expect(bundle.accounts.single.data.banners.keys, containsAll(['1', '2']));
-  });
-
-  test(
-    'legacy bundle (no app) with only Genshin codes → ForeignBundleException',
-    () {
-      const text = '''
-{
-  "schema_version": 2,
-  "accounts": [
-    {
-      "player_id": "800000001",
-      "language_code": "zh-Hant",
-      "last_updated": "2026-05-12T08:30:00.000Z",
-      "banners": {"301": [], "302": []}
-    }
-  ]
-}
-''';
       expect(
         () => importAccounts(text),
         throwsA(isA<ForeignBundleException>()),
       );
     },
   );
-
-  test('legacy bundle (no app) with mixed codes keeps only WuWa banners', () {
-    const text = '''
-{
-  "schema_version": 2,
-  "accounts": [
-    {
-      "player_id": "100000001",
-      "language_code": "zh-Hant",
-      "last_updated": "2026-05-12T08:30:00.000Z",
-      "banners": {"1": [], "301": []}
-    }
-  ]
-}
-''';
-    final bundle = importAccounts(text);
-    final banners = bundle.accounts.single.data.banners;
-    expect(banners.keys, ['1']);
-    expect(banners.containsKey('301'), isFalse);
-  });
 
   test('duplicate playerId 的 log 不含完整 playerId', () {
     final records = <LogRecord>[];
