@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/gacha_types.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_resolver.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/utils/uid_display.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/android_log_wait_body.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/app_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/game_dir_help_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/manual_credential_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/game_dir_picker.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/uid_display.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/android_log_wait_body.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/game_dir_help_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/manual_credential_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/game_dir_picker.dart';
 
 /// 顯示喚取資料更新進度的 dialog，包含 [LinearProgressIndicator] 與各狀態文字。
 class UpdateProgressDialog extends ConsumerWidget {

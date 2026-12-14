@@ -2,17 +2,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/pages/log_access_setup_page.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_resolver.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/wuwa_game_package.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/update_progress_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/pages/log_access_setup_page.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/wuwa_game_package.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
 import '../helpers/no_game_dir.dart';
 
 /// 固定進度、記錄重試的 repository 替身。

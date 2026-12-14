@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 
 /// 附帶計算後序號的喚取紀錄行（表格顯示用）。
 @immutable

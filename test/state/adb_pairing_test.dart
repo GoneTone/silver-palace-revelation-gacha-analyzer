@@ -7,12 +7,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/adb_shell_client.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/flutter_adb_session.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_resolver.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/root_shell.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/adb_pairing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 
 /// 可設定狀態的平台替身。
 class _Platform extends LogAccessPlatform {

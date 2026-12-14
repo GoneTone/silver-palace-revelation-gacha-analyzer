@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/file_access.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_save.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/file_access.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_save.dart';
 
 /// 物品圖選單動作的 logger（命名空間 gacha.itemimage.save）。
 final _log = Logger('gacha.itemimage.save');

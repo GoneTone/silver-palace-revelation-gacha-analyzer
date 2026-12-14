@@ -1,7 +1,7 @@
 import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 
 /// 兩欄版面：左欄以自然高度 layout，量得其高 H 後，強制右欄高度也為 H。
 ///

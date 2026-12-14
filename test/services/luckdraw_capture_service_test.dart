@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/luckdraw_capture_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/luckdraw_capture_service.dart';
 
 /// 假 webview：依腳本內容回應 probe／arm／分塊讀回，並記錄載入過的網址。
 class _FakeEngine implements LuckdrawWebEngine {

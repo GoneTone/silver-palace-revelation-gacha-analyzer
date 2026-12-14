@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:googleapis/oauth2/v2.dart' show DetailedApiRequestError;
 import 'package:googleapis_auth/googleapis_auth.dart'
     show AccessDeniedException;
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
 
 void main() {
   group('isInvalidGrant', () {

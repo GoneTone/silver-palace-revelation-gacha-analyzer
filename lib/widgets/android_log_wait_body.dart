@@ -4,16 +4,16 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/pages/log_access_setup_page.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_resolver.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/wuwa_game_package.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/app_link.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/manual_credential_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/pages/log_access_setup_page.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/wuwa_game_package.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/manual_credential_dialog.dart';
 
 /// Android 等待喚取記錄時的對話框內容：可以自動讀取時顯示進度與「開啟鳴潮」，
 /// 沒有自動讀取方式時顯示原因與對應操作；兩種都提供手動輸入。

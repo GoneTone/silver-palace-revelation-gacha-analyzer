@@ -2,9 +2,9 @@ import 'package:googleapis_auth/auth_io.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/token_store.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/token_store.dart';
 
 /// 檢查實際授予的 [granted] scopes 是否含雲端同步必要的 `drive.appdata`。
 ///

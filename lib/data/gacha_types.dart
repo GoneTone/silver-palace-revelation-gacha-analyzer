@@ -1,4 +1,4 @@
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
 /// 保底規則：指定 rank 的抽數門檻。
 class PityRule {

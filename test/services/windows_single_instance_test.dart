@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/windows_single_instance.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/windows_single_instance.dart';
 
 void main() {
   group('singleInstanceFallbackReason', () {

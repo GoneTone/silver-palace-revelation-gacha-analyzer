@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/wuwa_game_package.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/wuwa_game_package.dart';
 
 void main() {
   test('only global wuthering waves package names are accepted', () {

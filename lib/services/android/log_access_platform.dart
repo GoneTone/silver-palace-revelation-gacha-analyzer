@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/wuwa_game_package.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/wuwa_game_package.dart';
 
 /// 沒連 Wi‑Fi 時多久檢查一次是否已連上（設定頁與更新等待畫面共用）。
 const wifiPollInterval = Duration(seconds: 1);

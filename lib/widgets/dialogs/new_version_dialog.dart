@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/app_release.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/play_update_download.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_download.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/windows_update.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/app_link.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/app_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/release_notes_content.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/play_update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/windows_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/release_notes_content.dart';
 
 /// 新版本通知 dialog，列出自上次版本以來的所有 release notes。
 class NewVersionDialog extends ConsumerWidget {

@@ -7,7 +7,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:file_picker/src/platform/file_picker_platform_interface.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/file_access.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/file_access.dart';
 
 void main() {
   tearDown(() {

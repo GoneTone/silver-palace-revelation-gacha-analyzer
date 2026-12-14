@@ -3,26 +3,26 @@ import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:material_ui/material_ui.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/app_info.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/data/gacha_types.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/ads.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/app_release.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/cloud_sync.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/review_prompt.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/layout.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/new_version_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/gacha_type_icons.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/last_updated_label.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/team_links_bar.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/uid_indicator.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/update_progress_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/update_status_bar.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/cloud_sync.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/review_prompt.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/new_version_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_type_icons.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/last_updated_label.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/team_links_bar.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/uid_indicator.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_status_bar.dart';
 
 /// 頂層 shell，包含 AppBar、側欄 rail（手機排版改為抽屜）、更新狀態列與頁尾。
 ///

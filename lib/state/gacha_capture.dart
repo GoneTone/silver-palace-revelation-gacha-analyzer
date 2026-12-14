@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_credential.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/src/rust/api/capture.dart'
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/src/rust/api/capture.dart'
     as rust_capture;
 
 /// 單次 MITM 捕獲會話，提供結果 future 與取消函式。

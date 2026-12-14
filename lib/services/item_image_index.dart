@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 
 /// 單一造型（skin）：formation 立繪圖＋名稱／副名／背景故事（皆 per-lang 文字，
 /// formation 圖 URL 為 lang-agnostic）。對應 encore `Skins[i]`。

@@ -8,9 +8,9 @@ import 'package:logging/logging.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:synchronized/synchronized.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_fetcher.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 
 /// 擷取所需的最小 webview 操作；正式環境由 [HeadlessInAppWebView] 實作，測試注入假實作。
 abstract interface class LuckdrawWebEngine {

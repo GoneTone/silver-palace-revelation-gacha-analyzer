@@ -2,15 +2,15 @@ import 'dart:convert';
 
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/gacha_types.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/accounts_bundle.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/banner_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/accounts_import.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/platform_import.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/accounts_import.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/platform_import.dart';
 
 /// Logger 實例（第三方平台匯入）。
 final _log = Logger('wish.import.platform');

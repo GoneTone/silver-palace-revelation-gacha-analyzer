@@ -6,23 +6,23 @@ import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/app_info.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/accounts_export.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/android_cloud_auth.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_remote.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_service.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/google_auth_service.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/google_authorization_gateway.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/token_store.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/window_state_keeper.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/app_foreground.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/app_release.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/review_prompt.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/accounts_export.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/android_cloud_auth.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_remote.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/google_auth_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/google_authorization_gateway.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/token_store.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/window_state_keeper.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/app_foreground.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/review_prompt.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 /// 雲端同步的即時狀態。
 enum CloudSyncPhase {

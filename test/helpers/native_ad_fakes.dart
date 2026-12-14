@@ -2,13 +2,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/banner_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/ads.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/ads/native_ad.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/ads/native_ad.dart';
 
 /// 原生廣告頁面測試的帳號。
 const fakeNativeAdUid = '701000000';

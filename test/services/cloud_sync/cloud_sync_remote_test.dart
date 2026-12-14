@@ -6,8 +6,8 @@ import 'package:googleapis_auth/googleapis_auth.dart'
     show AccessDeniedException;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_remote.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_remote.dart';
 
 void main() {
   group('fetchDriveMedia', () {

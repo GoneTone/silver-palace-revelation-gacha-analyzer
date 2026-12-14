@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/game_versions.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/sister_apps.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/game_versions.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/sister_apps.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

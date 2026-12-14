@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:google_sign_in/google_sign_in.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/google_authorization_gateway.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/google_authorization_gateway.dart';
 
 void main() {
   group('isUserCancellation', () {

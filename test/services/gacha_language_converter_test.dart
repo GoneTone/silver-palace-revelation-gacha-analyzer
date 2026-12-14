@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/banner_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_language_converter.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/lang_catalog_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
 
 GachaRecord rec({
   required int id,

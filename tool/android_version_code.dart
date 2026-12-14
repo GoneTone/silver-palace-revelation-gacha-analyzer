@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android_version_code.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android_version_code.dart';
 
 /// 由 release tag 印出 Android 建置用的 `VERSION_CODE` 與 `BUILD_NAME`，供 CI 寫入 `GITHUB_ENV`。
 ///

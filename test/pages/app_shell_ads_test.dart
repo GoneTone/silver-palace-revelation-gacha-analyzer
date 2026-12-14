@@ -4,19 +4,19 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/app_info.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/banner_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/pages/app_shell.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/ads.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/app_release.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/cloud_sync.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/pages/app_shell.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/cloud_sync.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 
 /// 有紀錄的帳號。
 const _withRecords = '701000000';

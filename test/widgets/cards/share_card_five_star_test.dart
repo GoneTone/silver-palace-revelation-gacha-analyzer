@@ -5,17 +5,17 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/share_image_options.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/five_star_overview.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/gacha_item_icon.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/share/preloaded_item_images.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/share/share_card.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/share_image_options.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/five_star_overview.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/preloaded_item_images.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_card.dart';
 
 Future<ui.Image> _solidImage() async {
   final recorder = ui.PictureRecorder();

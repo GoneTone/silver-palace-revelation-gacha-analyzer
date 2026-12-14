@@ -2,10 +2,10 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/five_star_collection.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/gacha_item_icon.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/five_star_collection.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
 
 /// 圓形 icon 邊長。
 const double _iconSize = 48;

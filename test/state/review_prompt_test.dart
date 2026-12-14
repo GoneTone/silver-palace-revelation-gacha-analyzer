@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/play_review.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/review_prompt.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_progress.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/play_review.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/review_prompt.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
 /// 記錄呼叫次數、行為可設定的 [ReviewGateway] 替身。
 class _FakeGateway implements ReviewGateway {

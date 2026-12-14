@@ -2,9 +2,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_method.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/settings_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

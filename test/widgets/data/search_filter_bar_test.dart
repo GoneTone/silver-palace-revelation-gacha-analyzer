@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_filter.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/record_filter.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/data/search_filter_bar.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/data/sortable_table.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_filter.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/record_filter.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/search_filter_bar.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/sortable_table.dart';
 
 Widget _wrap(Widget child) => MaterialApp(
   theme: buildDarkTheme(),

@@ -6,15 +6,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/game_dir_locator.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/game_dir_help_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/game_dir_picker.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/update_progress_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/game_dir_locator.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/game_dir_help_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/game_dir_picker.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
 
 /// 可在測試中切換 progress 並計數 [restartClientLogWatch] 的替身。
 class _FakeRepo extends GachaRepository {

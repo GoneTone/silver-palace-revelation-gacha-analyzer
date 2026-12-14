@@ -5,14 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/share_image_options.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/share_image_renderer.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/share/share_card.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/share/share_image_helper.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/share_image_options.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/share_image_renderer.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_card.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_image_helper.dart';
 
 // 自適應高度斷言用上下界（邏輯px × pixelRatio 3）：
 // 下界證明確有內容（非空白圖）；上界 = renderer 預設 maxHeight × pixelRatio，

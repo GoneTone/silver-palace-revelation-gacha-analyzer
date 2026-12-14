@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 
 /// 手機排版的門檻（dp）：手機作業系統比較短邊、電腦作業系統比較寬度。
 const double kCompactBreakpoint = 600;

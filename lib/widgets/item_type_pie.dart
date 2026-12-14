@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_stats.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/chart_card.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/distribution_legend.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/distribution_ring_pie.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_legend.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_ring_pie.dart';
 
 // 物品類型 chart 專屬配色：與 GachaTokens 內既有的 character/weapon/rarity 等
 // token 視覺脫鉤，避免「綠色 = 角色 / 紅色 = 武器」這類隨資料順序變動的誤判。

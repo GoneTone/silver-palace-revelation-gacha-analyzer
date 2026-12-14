@@ -4,7 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/state/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 
 /// Logger 實例（item_image.usage 命名空間）。
 final _log = Logger('item_image.usage');

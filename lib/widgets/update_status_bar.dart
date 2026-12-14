@@ -1,16 +1,16 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/app_repo.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/play_update_download.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_download.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/windows_update.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/app_link.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/message_action_content.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/update_download_progress.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/app_repo.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/play_update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/windows_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/message_action_content.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_download_progress.dart';
 
 /// 本 App 的 Google Play 商店頁；Android 無法在軟體內更新時的退路。
 final _playStoreUri = Uri.parse(

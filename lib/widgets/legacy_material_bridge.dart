@@ -8,7 +8,7 @@ import 'package:flutter_localizations/flutter_localizations.dart'
     as legacy_l10n;
 import 'package:material_ui/material_ui.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 
 /// 舊版 Material／Cupertino 的在地化 delegate，裸 `zh` 同樣改載繁中。
 const List<LocalizationsDelegate<dynamic>> _legacyLocalizationsDelegates = [

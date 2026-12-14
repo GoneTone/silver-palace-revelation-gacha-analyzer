@@ -5,8 +5,8 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_fetcher.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 
 /// 組 encore 列表回應（roleList / weapons / itemList）。
 ///

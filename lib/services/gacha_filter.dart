@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_row.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_row.dart';
 
 /// 稀有度篩選條件。
 enum RarityFilter {

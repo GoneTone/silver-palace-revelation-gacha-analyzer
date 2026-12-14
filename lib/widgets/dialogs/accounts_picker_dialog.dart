@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/utils/uid_display.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/app_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/relative_time_text.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/uid_display.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/relative_time_text.dart';
 
 /// 帳號挑選對話框中單一帳號的資料模型。
 class AccountPickerEntry {

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 
 /// 單一統計數值的卡片，含標籤、大字主數值、可選副標題與尾端 widget。
 class StatCard extends StatelessWidget {

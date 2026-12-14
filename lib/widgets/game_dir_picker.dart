@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/file_access.dart'
+import 'package:silver_palace_revelation_gacha_analyzer/services/file_access.dart'
     as file_access;
-import 'package:wuthering_waves_convene_gacha_analyzer/services/game_dir_locator.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/game_dir_locator.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 /// 選擇遊戲資料夾的結果。
 enum GameDirPickOutcome {

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 
 /// 已知會用自家安全功能擋住無線偵錯的廠牌。
 enum WirelessBlockerVendor {

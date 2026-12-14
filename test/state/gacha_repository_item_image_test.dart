@@ -6,15 +6,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/banner_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cancellable_http_client.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_fetcher.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import '../helpers/no_game_dir.dart';
 
 /// 不打網路的 fetcher：[characters]/[weapons] 內的 id 在 catalog 命中、回 icon；

@@ -2,8 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/ads/ads_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/ads.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/ads/ads_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
 
 /// 記錄呼叫並可調整回傳值的假 [AdsPlatform]。
 class _FakeAdsPlatform extends AdsPlatform {

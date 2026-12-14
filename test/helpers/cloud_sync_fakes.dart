@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:googleapis_auth/googleapis_auth.dart';
 import 'package:http/http.dart' as http;
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_remote.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/google_auth_service.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/token_store.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_remote.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/google_auth_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/token_store.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 
 /// 測試用 in-memory token store。
 class InMemoryTokenStore implements TokenStore {

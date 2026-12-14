@@ -1,4 +1,4 @@
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 
 /// 比對 `/banner/:type` 路由並擷取卡池 key。
 final RegExp _bannerPathPattern = RegExp(r'^/banner/([^/]+)$');

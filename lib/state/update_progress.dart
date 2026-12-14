@@ -1,7 +1,7 @@
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_resolver.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_error.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_error.dart';
 
-export 'package:wuthering_waves_convene_gacha_analyzer/state/update_error.dart';
+export 'package:silver_palace_revelation_gacha_analyzer/state/update_error.dart';
 
 /// 更新進度狀態：準備中、等待捕獲、拉取中、完成、失敗。
 sealed class UpdateProgress {

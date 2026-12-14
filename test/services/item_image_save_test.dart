@@ -3,7 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_save.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_save.dart';
 
 void main() {
   testWidgets('encodeImageFileToPng：可解碼圖 → 回非空 PNG bytes', (tester) async {

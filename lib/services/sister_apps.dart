@@ -3,8 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/game_versions.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/windows_update.dart'
+import 'package:silver_palace_revelation_gacha_analyzer/data/game_versions.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/windows_update.dart'
     as windows_update;
 
 /// 本服務的 logger。

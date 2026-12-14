@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/utils/html_linkify.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/html_linkify.dart';
 
 /// 計算 [out] 內 `<a ` 出現次數，用來驗證沒有產生多餘／巢狀連結。
 int _anchorCount(String out) => '<a '.allMatches(out).length;

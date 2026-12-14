@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/layout.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 
 /// 嵌入文字的佔位標記字元（Unicode 物件替代字元）。
 const _iconMarker = '\uFFFC';

@@ -4,15 +4,15 @@ import 'dart:convert';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/adb_shell_client.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/flutter_adb_session.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_method.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/root_shell.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/wuwa_game_package.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/client_log_source.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/wuwa_game_package.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/client_log_source.dart';
 
-export 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_method.dart';
+export 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
 
 /// 沒有自動讀取方式的原因。
 enum LogAccessUnavailable {

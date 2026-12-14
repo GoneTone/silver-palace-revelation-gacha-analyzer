@@ -3,10 +3,10 @@ import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_html_svg/flutter_html_svg.dart';
 import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/app_html.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/app_link.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/legacy_material_bridge.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_html.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/legacy_material_bridge.dart';
 
 /// 回傳文字恰為 [text] 的 span 實際套用的樣式（含從父 span 繼承的樣式）。
 TextStyle? _styleOf(WidgetTester tester, String text) {

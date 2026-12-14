@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
 /// 把 [t] 轉成相對時間字串(「3 分鐘前」「現在」…)。
 ///

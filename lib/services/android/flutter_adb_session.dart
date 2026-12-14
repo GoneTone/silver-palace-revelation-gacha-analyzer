@@ -10,7 +10,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/adb_shell_client.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
 
 /// 本檔的 logger。
 final _log = Logger('capture.adb');

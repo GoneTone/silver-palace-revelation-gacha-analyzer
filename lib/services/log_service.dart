@@ -6,7 +6,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 
 /// 應用層 log pipeline。在 `main()` 透過 [bootstrap] 啟動,
 /// 訂閱 `Logger.root.onRecord` 並把每條紀錄分發到:

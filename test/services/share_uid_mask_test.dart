@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/share_uid_mask.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/share_uid_mask.dart';
 
 void main() {
   group('maskUidForShare', () {

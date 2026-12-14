@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 
 /// 比對國際服喚取記錄頁 URL（含 fragment 內的 query），遇 `"`、空白、`,` 即結束。
 final RegExp _conveneUrlPattern = RegExp(

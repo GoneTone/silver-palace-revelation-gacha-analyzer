@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/game_versions.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/sister_apps.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/game_versions.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/sister_apps.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 
 /// 提供 [SisterApps]，測試可 override。
 final sisterAppsProvider = Provider<SisterApps>(

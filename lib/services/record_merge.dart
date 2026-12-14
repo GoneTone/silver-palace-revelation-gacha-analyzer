@@ -1,6 +1,6 @@
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 
 /// Logger 實例（喚取記錄合併）。
 final _log = Logger('gacha.merge');

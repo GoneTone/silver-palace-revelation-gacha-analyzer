@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/data/jump_to_page_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/jump_to_page_dialog.dart';
 
 /// 分頁導覽列，含首頁 / 上一頁 / 頁碼按鈕（點擊跳頁） / 下一頁 / 末頁按鈕。
 class Pager extends StatelessWidget {

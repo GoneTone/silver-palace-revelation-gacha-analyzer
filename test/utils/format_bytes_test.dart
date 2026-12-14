@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/utils/format_bytes.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/format_bytes.dart';
 
 void main() {
   group('formatBytes', () {

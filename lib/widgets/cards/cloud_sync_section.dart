@@ -4,14 +4,14 @@ import 'dart:convert' show HtmlEscape;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/cloud_sync.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/confirm_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/relative_time_text.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/cloud_sync.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/confirm_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/relative_time_text.dart';
 
 /// 產生授權成功後瀏覽器顯示的完成頁 HTML（依當前 UI 語言在地化）。
 ///

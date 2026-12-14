@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/adb_shell_client.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
 
 /// 依 [reply] 回應指令的假 ADB 連線。
 class _FakeSession implements AdbSession {

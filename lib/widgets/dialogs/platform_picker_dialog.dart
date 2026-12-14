@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/app_repo.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/platform_import.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/app_link.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/app_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/app_repo.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/platform_import.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 
 /// 顯示平台選擇對話框；單選導覽式：點一列即回傳該 [PlatformImporter]，取消回 null。
 Future<PlatformImporter?> showPlatformPickerDialog({

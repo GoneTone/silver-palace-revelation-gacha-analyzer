@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/layout.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 
 /// 點擊捲動箭頭的動畫時長（timeline 與頁籤列共用）。
 const Duration kScrollAffordanceDuration = Duration(milliseconds: 240);

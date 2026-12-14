@@ -1,7 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/flutter_adb_session.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 
 /// 讀取一律丟例外的 secure storage（模擬 keystore 損壞），並記錄寫入次數。
 class _ThrowingStorage extends FlutterSecureStorage {

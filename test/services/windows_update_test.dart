@@ -5,8 +5,8 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/app_release_checker.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/windows_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/app_release_checker.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/windows_update.dart';
 
 void main() {
   late Directory dir;

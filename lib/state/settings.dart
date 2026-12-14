@@ -2,10 +2,10 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_method.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/data_language.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/settings_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/data_language.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
 
 /// App 設定的 Riverpod notifier，負責從磁碟讀寫 [AppSettings]。
 class SettingsNotifier extends Notifier<AppSettings> {

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_filter.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_filter.dart';
 
 /// 記錄列表的篩選條件與排序狀態。
 @immutable

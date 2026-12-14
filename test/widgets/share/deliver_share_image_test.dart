@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/share_image_options.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/file_access.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/share/share_image_helper.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/share_image_options.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/file_access.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_image_helper.dart';
 
 final _png = Uint8List.fromList([1, 2, 3, 4]);
 

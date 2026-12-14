@@ -2,9 +2,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/play_review.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_progress.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/play_review.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
 /// [done] 是否算一次成功的喚取紀錄更新或匯入（不含補圖、更新物品資料等流程，也不含部分卡池失敗）。
 ///

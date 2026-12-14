@@ -1,8 +1,8 @@
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_fetcher.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_type_kind.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/lang_catalog_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
 
 /// 解析某語言的物品目錄：先讀本地快取，缺則抓 encore 三清單、建檔、回傳。
 /// 同一實例以記憶體 memo 避免單次轉換內重複讀檔／抓取。

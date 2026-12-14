@@ -3,10 +3,10 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:typed_data';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/accounts_bundle.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/banner_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/uid_ordering.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/uid_ordering.dart';
 
 /// 把目前狀態打包成 [AccountsBundle] 並序列化成不縮排的 JSON 字串（檔案約小一半）。
 ///

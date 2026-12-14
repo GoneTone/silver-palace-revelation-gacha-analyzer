@@ -5,9 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:in_app_update/in_app_update.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/play_update.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/play_update_download.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/play_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/play_update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_download.dart';
 
 /// 可控制下載結果並記錄呼叫次數的 Play 更新替身。
 class _Gateway implements PlayUpdateGateway {

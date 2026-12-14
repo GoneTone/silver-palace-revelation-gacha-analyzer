@@ -6,7 +6,7 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/root_shell.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
 
 /// 模擬常駐 `su` 的程序：讀 stdin 的每一行指令，依 [reply] 產生輸出後印出結束標記。
 class _FakeSu implements Process {

@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/adb_shell_client.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/flutter_adb_session.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_resolver.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 /// 無線偵錯設定流程的階段。
 enum PairingPhase {

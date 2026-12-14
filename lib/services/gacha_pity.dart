@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 
 /// 單一卡池的保底狀態計算結果。
 @immutable

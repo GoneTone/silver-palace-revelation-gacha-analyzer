@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_service.dart';
 
 void main() {
   late Directory tempDir;

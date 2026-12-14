@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 
 import 'package:logging/logging.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_fetcher.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
 
 /// 單一語言的物品目錄：`resourceId → (name, kind)`，並附 `name → id` 反查表
 /// （供第三方匯入合成 ID 回查；跨 id 同名者剔除）。

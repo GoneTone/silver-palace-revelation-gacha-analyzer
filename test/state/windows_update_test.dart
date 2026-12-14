@@ -10,16 +10,16 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/windows_installer.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/app_release_checker.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_service.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/play_update.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/app_release.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/log_service.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_download.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/windows_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/windows_installer.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/app_release_checker.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/play_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/log_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/windows_update.dart';
 
 /// 不做 bootstrap 與 I/O、更新進度固定為 [initial] 的 repository 替身。
 class _Repo extends GachaRepository {

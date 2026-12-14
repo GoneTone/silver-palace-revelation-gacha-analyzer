@@ -3,17 +3,17 @@ import 'dart:async' show unawaited;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/uid_ordering.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/cloud_sync.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/layout.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/utils/uid_display.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/confirm_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/edit_alias_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/relative_time_text.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/uid_ordering.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/cloud_sync.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/uid_display.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/confirm_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/edit_alias_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/relative_time_text.dart';
 
 /// 帳號管理卡片：顯示所有已知 UID 的清單，支援排序、切換、編輯別名與刪除。
 class AccountManagement extends ConsumerWidget {

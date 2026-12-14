@@ -2,9 +2,9 @@ import 'package:googleapis_auth/googleapis_auth.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/google_authorization_gateway.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_auth.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/google_authorization_gateway.dart';
 
 /// Android 的 [CloudAuth]：以 Play services 授權 API 取短效通行證，不保存 refresh token。
 class AndroidCloudAuth implements CloudAuth {

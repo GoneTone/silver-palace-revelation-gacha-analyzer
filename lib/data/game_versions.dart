@@ -1,5 +1,5 @@
-import 'package:wuthering_waves_convene_gacha_analyzer/data/app_repo.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/app_repo.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
 /// 遊戲版本識別碼，順序即畫面上的排列順序。
 enum GameVersionId {

@@ -1,6 +1,6 @@
-import 'package:wuthering_waves_convene_gacha_analyzer/models/alias_merge.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/banner_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/alias_merge.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
 
 /// 本軟體的匯出識別字串，寫入備份檔的 `app` 欄位供匯入端辨識來源。
 ///

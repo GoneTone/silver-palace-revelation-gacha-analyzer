@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 
 /// 五星一覽聚合的 logger。
 final _log = Logger('gacha.fiveStar');

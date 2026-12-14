@@ -8,7 +8,7 @@ import 'package:ffi/ffi.dart';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/app_release_checker.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/app_release_checker.dart';
 
 /// 安裝檔下載的 logger。
 final _log = Logger('release.download');

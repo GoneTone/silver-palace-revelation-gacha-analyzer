@@ -3,9 +3,9 @@ import 'dart:io';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/app_prefs_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/settings_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/app_prefs_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 
 void main() {
   const configPath = 'android/app/src/main/res/xml/locales_config.xml';

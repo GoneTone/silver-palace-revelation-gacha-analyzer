@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/ads/ads_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/ads/ads_platform.dart';
 
 /// UMP／MobileAds 的平台包裝，測試以 override 換成假實作。
 final adsPlatformProvider = Provider<AdsPlatform>((ref) => AdsPlatform());

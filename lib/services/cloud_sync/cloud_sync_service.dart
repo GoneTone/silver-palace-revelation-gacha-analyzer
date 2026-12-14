@@ -4,10 +4,10 @@ import 'dart:isolate';
 import 'package:crypto/crypto.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/alias_merge.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/accounts_bundle.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/accounts_import.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_remote.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/alias_merge.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/accounts_import.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_remote.dart';
 
 /// Logger 實例（同步編排）。
 final _log = Logger('cloudsync.sync');

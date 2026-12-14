@@ -5,10 +5,10 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/client_log_source.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_credential.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/client_log_watch.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/client_log_source.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/client_log_watch.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import '../helpers/client_log_fixtures.dart';
 
 /// 以 [id] 為 record_id 組出一筆完整的國際服喚取 URL。

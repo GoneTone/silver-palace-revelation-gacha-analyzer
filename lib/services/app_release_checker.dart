@@ -6,8 +6,8 @@ import 'dart:isolate';
 import 'package:http/http.dart' as http;
 import 'package:pub_semver/pub_semver.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/app_repo.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/data/windows_installer.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/app_repo.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/windows_installer.dart';
 
 /// Release 中的 Windows 安裝檔資產。
 class InstallerAsset {

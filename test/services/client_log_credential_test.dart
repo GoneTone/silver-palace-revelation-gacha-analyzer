@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/client_log_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/client_log_credential.dart';
 
 import '../helpers/client_log_fixtures.dart';
 

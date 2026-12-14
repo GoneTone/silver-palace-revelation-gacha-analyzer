@@ -2,18 +2,18 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/timeline_entries.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/banner_colors.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/stat_card.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/timeline_horizontal.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/timeline_node.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/timeline_vertical.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/data/pager.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/scroll/scroll_affordance.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/uid_indicator.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/timeline_entries.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/banner_colors.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/stat_card.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/timeline_horizontal.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/timeline_node.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/timeline_vertical.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/pager.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/scroll/scroll_affordance.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/uid_indicator.dart';
 
 // 阿拉伯文、希伯來文會讓整個畫面左右鏡像；寫死 left／right 的元件會跑錯邊。
 

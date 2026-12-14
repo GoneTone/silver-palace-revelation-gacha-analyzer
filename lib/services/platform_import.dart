@@ -1,6 +1,6 @@
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/accounts_bundle.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/importers/wuwa_tracker_importer.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/importers/wuwa_tracker_importer.dart';
 
 /// 以物品名稱解析回真實 resourceId 與 kind；查無回 null。
 /// 供 importer 回填缺 id 的紀錄（如以 encore 清單建立）。

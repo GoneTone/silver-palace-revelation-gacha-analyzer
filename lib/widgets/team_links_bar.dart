@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/app_repo.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/data/team_info.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/app_link.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/app_repo.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/team_info.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
 
 /// AppShell 底部 footer 右側的團隊資訊列：
 /// 3 個社群 icon（Facebook / Discord / GitHub）+ 分隔線 + 團隊名稱連結。

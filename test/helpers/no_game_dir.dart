@@ -1,4 +1,4 @@
-import 'package:wuthering_waves_convene_gacha_analyzer/services/game_dir_locator.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/game_dir_locator.dart';
 
 /// 一律回報找不到遊戲資料夾的 locator，讓測試不碰真實登錄檔與檔案系統。
 class NoGameDirLocator extends GameDirLocator {

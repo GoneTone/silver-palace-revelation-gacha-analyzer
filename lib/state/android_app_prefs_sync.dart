@@ -4,10 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/app_prefs_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/settings_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/app_prefs_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 /// 把 App 內的主題與語言和 Android 系統設定同步（只在 Android 上啟動）。
 ///

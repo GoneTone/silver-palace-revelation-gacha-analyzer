@@ -3,8 +3,8 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart' show compute;
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 
 /// 喚取記錄 API 回傳 `code != 0` 的失敗（已知 `-1`，語意待累積樣本）。
 /// 取代前身版本的 [AuthExpiredException] / [RateLimitedException] / [ApiErrorException]。

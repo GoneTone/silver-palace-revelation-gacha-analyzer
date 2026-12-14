@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/app_prefs_platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/settings_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/app_prefs_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/message_action_content.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/message_action_content.dart';
 
 /// 在指定視窗大小與字體縮放下顯示含 [MessageActionContent] 的 SnackBar。
 Future<void> _pump(

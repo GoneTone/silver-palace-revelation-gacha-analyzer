@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/ads/ad_config.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/ads/ad_config.dart';
 
 void main() {
   group('resolveNativeUnitId', () {

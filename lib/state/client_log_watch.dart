@@ -7,11 +7,11 @@ import 'dart:typed_data';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/client_log_credential.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/client_log_source.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_credential.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/client_log_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/client_log_source.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 
 /// 監看遊戲 Client.log，等待新附加的喚取記錄 URL 並轉成憑證。
 abstract class ClientLogWatch {

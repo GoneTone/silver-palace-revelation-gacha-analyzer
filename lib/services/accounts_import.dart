@@ -3,8 +3,8 @@ import 'dart:isolate';
 
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/gacha_types.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/accounts_bundle.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
 
 /// Logger 實例（帳號匯入/匯出）。
 final _log = Logger('accounts.io');

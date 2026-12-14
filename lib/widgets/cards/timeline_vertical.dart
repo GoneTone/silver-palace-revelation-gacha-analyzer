@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/layout.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/data/gacha_types.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/timeline_entries.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/utils/relative_time.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/banner_colors.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/timeline_node.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/gacha_item_icon.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/luck_legend.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/luck_palette.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/timeline_entries.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/relative_time.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/banner_colors.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/timeline_node.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_legend.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_palette.dart';
 
 /// 左側月份標籤欄的固定寬度。
 const double _monthColumnWidth = 80;

@@ -2,7 +2,7 @@ import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
 /// 抽查數量為 1 與 2 時的輸出：名詞、形容詞、動詞都要跟著單複數變（曾出現「For 1 dager siden」、「1 accounts」）。
 void main() {

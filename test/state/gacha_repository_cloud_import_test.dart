@@ -7,11 +7,11 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/accounts_bundle.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cancellable_http_client.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_capture.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import '../helpers/no_game_dir.dart';
 import '../helpers/wait_until.dart';
 

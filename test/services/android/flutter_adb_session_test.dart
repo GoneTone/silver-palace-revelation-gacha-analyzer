@@ -8,8 +8,8 @@ import 'package:flutter_adb/adb_stream.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/adb_shell_client.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/flutter_adb_session.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 
 /// 開出的串流永遠不回應的連線替身，記錄送出的訊息。
 class _SilentConnection implements AdbConnection {

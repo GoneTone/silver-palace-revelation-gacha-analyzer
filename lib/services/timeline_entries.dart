@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 
 /// 時間軸條目：一筆目標稀有度紀錄 + 距該卡池上一筆同稀有度的抽數。
 @immutable

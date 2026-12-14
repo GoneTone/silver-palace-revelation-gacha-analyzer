@@ -1,4 +1,4 @@
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
 /// 將出率（0.0–1.0）格式化為固定兩位小數的百分比「數字」字串（不含 % 符號）。
 String formatPercent(double rate) => (rate * 100).toStringAsFixed(2);

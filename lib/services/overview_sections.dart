@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/data/gacha_types.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_pity.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_stats.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/timeline_entries.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/timeline_entries.dart';
 
 /// OverviewPage 與 ShareCard 共用的喚取彙整結果（鳴潮單段喚取）。
 ///

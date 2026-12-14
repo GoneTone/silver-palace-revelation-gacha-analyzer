@@ -4,8 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:logging/logging.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_credential.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_fetcher.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
 
 GachaCredential _cred() => GachaCredential(
   playerId: '701000000',

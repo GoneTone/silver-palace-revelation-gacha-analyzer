@@ -9,7 +9,7 @@ import 'package:googleapis_auth/googleapis_auth.dart'
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/cloud_sync/cloud_sync_config.dart';
 
 /// 在背景 isolate 覆寫雲端檔（編碼與送出都不經主 isolate）；寫成 top-level 讓閉包只抓參數。
 Future<int> _putInBackground(String fileId, String accessToken, String text) =>

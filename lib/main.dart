@@ -9,27 +9,27 @@ import 'package:logging/logging.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/layout.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/landscape_input_host.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/legacy_material_bridge.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/app_info.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/routing/app_router.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_service.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/window_state_keeper.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/windows_single_instance.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/item_image_index.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/src/rust/api/logging.dart'
+import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/landscape_input_host.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/legacy_material_bridge.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/routing/app_router.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/window_state_keeper.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/windows_single_instance.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/src/rust/api/logging.dart'
     as rust_logging;
-import 'package:wuthering_waves_convene_gacha_analyzer/src/rust/frb_generated.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/log_service.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/android_app_prefs_sync.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/src/rust/frb_generated.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/log_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_app_prefs_sync.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 
 /// 應用程式入口：初始化 Flutter、Rust bridge（僅 Windows）、視窗管理、log 服務，然後啟動 app；
 /// [args] 為原生端帶入的啟動參數（Windows runner 會帶單一執行個體的照常啟動原因）。

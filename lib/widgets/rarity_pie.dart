@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/gacha_stats.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/chart_card.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/distribution_legend.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/distribution_ring_pie.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_legend.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_ring_pie.dart';
 
 /// 將 [stats] 轉為稀有度 [DistributionEntry] 列表，供圖例或 Pie chart 使用。
 List<DistributionEntry> rarityDistributionEntries(

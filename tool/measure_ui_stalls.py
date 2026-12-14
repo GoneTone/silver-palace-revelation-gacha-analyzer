@@ -161,7 +161,7 @@ def bursts(out, min_ms):
         return f"{f.get('owner', {}).get('name', '')}.{f.get('name')}"
 
     def is_app(i):
-        return 'wuthering_waves_convene_gacha_analyzer' in json.dumps(
+        return 'silver_palace_revelation_gacha_analyzer' in json.dumps(
             functions[i]['function'].get('location', {}))
 
     groups, cur = [], []

@@ -1,9 +1,9 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/distribution_legend.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_legend.dart';
 
 /// Pie 圓環外徑（邏輯像素）。RarityPie / ItemTypePie 共用此值，確保兩個 Pie 視覺
 /// 大小一致。直徑 = (_kRingRadius + _kCenterRadius) × 2 = 230px，可在 ChartCard

@@ -2,8 +2,8 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/settings_storage.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 
 /// App 內設定與 Android 系統設定的橋接（Kotlin `AppPrefsChannel`）。
 ///

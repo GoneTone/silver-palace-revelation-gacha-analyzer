@@ -3,17 +3,17 @@ import 'package:logging/logging.dart';
 import 'package:http/http.dart' as http;
 import 'package:pub_semver/pub_semver.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/app_info.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android_version_code.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/app_release_checker.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/play_update.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/platform.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/play_update_download.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_download.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/settings.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/windows_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android_version_code.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/app_release_checker.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/play_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/play_update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_download.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/windows_update.dart';
 
-export 'package:wuthering_waves_convene_gacha_analyzer/services/app_release_checker.dart'
+export 'package:silver_palace_revelation_gacha_analyzer/services/app_release_checker.dart'
     show AppRelease;
 
 /// 版本檢查狀態：閒置、檢查中、最新、有新版、失敗。

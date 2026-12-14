@@ -4,8 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/models/alias_merge.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/android/log_access_method.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/alias_merge.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
 
 /// 應用程式的外觀主題設定。
 enum AppThemeMode {

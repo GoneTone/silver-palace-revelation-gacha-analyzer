@@ -9,13 +9,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/data/windows_installer.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/window_state_keeper.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/windows_update.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/app_release.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/gacha_repository.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/log_service.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/state/update_download_phase.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/windows_installer.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/window_state_keeper.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/windows_update.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/log_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/update_download_phase.dart';
 
 /// 安裝檔下載流程的 logger。
 final _downloadLog = Logger('release.download');

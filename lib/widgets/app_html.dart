@@ -7,9 +7,9 @@ import 'package:flutter_html_table/flutter_html_table.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:logging/logging.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/services/log_sanitize.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/utils/html_linkify.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/app_link.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/html_linkify.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
 
 /// [AppHtml] 掛上的 flutter_html extension：SVG、表格（過寬時水平捲動）、勾選框。
 final List<HtmlExtension> appHtmlExtensions = [

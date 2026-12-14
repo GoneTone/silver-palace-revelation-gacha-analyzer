@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/layout.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/distribution_ring_pie.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/widgets/inline_section_title.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_ring_pie.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/inline_section_title.dart';
 
 /// [ChartCard] 標準版的預設固定高度（電腦版同列卡片等高用）。
 const double kChartCardHeight = 380;

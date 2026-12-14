@@ -3,7 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:wuthering_waves_convene_gacha_analyzer/services/client_log_source.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/client_log_source.dart';
 
 /// 回傳固定字串輸出的 [ShellExec]。
 ShellExec _out(String text) =>
