@@ -129,7 +129,7 @@
 1. 把 PR #180 對 `record_merge.dart`、`gacha_repository.dart`、`update_progress.dart`、`update_progress_dialog.dart` 的改動移植進來：
    - 錨點對不上時改走非破壞性雙向合併 `mergeBackupRecords`，不再整池取代。
    - `hasRetentionGap` 與 `kOfficialRecordRetention`（180 天）：上次同步早於可查範圍起點、且新舊兩段不重疊時，在「更新完成」視窗提示該卡池可能有缺口。
-   - 提示字串 `progressRetentionGapHint`，文字中的遊戲用語換成白銀之城的（例如「破幕紀錄」）。
+   - 提示字串 `progressRetentionGapHint` 採用鳴潮版後續 [PR #182](https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/182)（merge commit `d4fa1d4e`）改過的寫法：講清楚是「沒有抓取紀錄」，避免被誤會成「沒有更新 App」。遊戲用語換成白銀之城的，名詞依本專案「名詞用紀錄、動詞用記錄」的約定，例如繁中「⚠ {names}超過 6 個月沒有抓取破幕紀錄。官方只保留 6 個月內的紀錄，中間這段期間可能缺少紀錄。」。四大語言的確切文字在階段 3 計畫定稿，其餘 27 種語言先放英文。
    - PR #180 中只與 WuWa Tracker 匯入有關的部分（`kWuwaServerUtcOffset` 從匯入器搬到紀錄模型）改為：伺服器時區用擷取到的 `timeoffset`（秒）換算，不寫死 UTC+8。存檔時把 `timeoffset` 存在帳號層級，讓 `hasRetentionGap` 取用。
 2. **`recordsEqual` 改比對 `(time, level)`**，不再比對 `resourceId` 與 `count`。理由：白銀之城在 A 階段沒有與語言無關的 ID，只有時間與稀有度跨語言不變；錨點本來就是「連續多筆」比對，且同十連重複的處理（多重數封頂）以指紋計數，改用較粗的指紋不會漏也不會重複。
 3. 鳴潮版「合成 ID 被官方 ID 取代」的合併邏輯，在白銀之城因為存檔沒有 ID、`resourceId` 一律由名稱算出而不會觸發，移植時可以直接拿掉，以減少無用分支。
