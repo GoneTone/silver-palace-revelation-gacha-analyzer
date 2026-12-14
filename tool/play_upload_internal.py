@@ -6,7 +6,7 @@
 用法：
   python tool/play_upload_internal.py <服務帳戶 JSON> <app-release.aab> <版本名稱> [--notes-en <英文版本資訊>]
 例：
-  python tool/play_upload_internal.py G:/_APK_Key/tw.reh.wuwa.gacha/<金鑰>.json \\
+  python tool/play_upload_internal.py G:/_APK_Key/tw.reh.silverpalace.gacha/<金鑰>.json \\
       build/app/outputs/bundle/release/app-release.aab 1.9.0-rc.2
 
 金鑰內容與存取權杖都不會印出來。上傳失敗時會刪掉這次的編輯，Play 上不會留下半套的版本。
@@ -24,7 +24,7 @@ import urllib.request
 from cryptography.hazmat.primitives import hashes, serialization
 from cryptography.hazmat.primitives.asymmetric import padding
 
-PACKAGE = 'tw.reh.wuwa.gacha'
+PACKAGE = 'tw.reh.silverpalace.gacha'
 TRACK = 'internal'
 API = f'https://androidpublisher.googleapis.com/androidpublisher/v3/applications/{PACKAGE}'
 UPLOAD_API = f'https://androidpublisher.googleapis.com/upload/androidpublisher/v3/applications/{PACKAGE}'

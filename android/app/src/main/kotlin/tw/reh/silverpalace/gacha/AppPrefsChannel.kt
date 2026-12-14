@@ -1,4 +1,4 @@
-package tw.reh.wuwa.gacha
+package tw.reh.silverpalace.gacha
 
 import android.app.LocaleManager
 import android.app.UiModeManager
@@ -18,7 +18,7 @@ class AppPrefsChannel(private val context: Context, messenger: BinaryMessenger) 
     MethodChannel.MethodCallHandler {
 
     companion object {
-        const val CHANNEL = "tw.reh.wuwa.gacha/app_prefs"
+        const val CHANNEL = "tw.reh.silverpalace.gacha/app_prefs"
     }
 
     private val channel = MethodChannel(messenger, CHANNEL).also { it.setMethodCallHandler(this) }

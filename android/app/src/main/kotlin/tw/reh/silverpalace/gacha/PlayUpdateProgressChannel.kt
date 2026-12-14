@@ -1,4 +1,4 @@
-package tw.reh.wuwa.gacha
+package tw.reh.silverpalace.gacha
 
 import android.content.Context
 import com.google.android.play.core.appupdate.AppUpdateManagerFactory
@@ -18,7 +18,7 @@ class PlayUpdateProgressChannel(context: Context, messenger: BinaryMessenger) :
     EventChannel.StreamHandler {
 
     companion object {
-        const val CHANNEL = "tw.reh.wuwa.gacha/play_update_progress"
+        const val CHANNEL = "tw.reh.silverpalace.gacha/play_update_progress"
     }
 
     private val manager = AppUpdateManagerFactory.create(context)

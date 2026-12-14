@@ -1,4 +1,4 @@
-package tw.reh.wuwa.gacha
+package tw.reh.silverpalace.gacha
 
 import android.app.Notification
 import android.app.NotificationChannel

@@ -1,6 +1,6 @@
 ## Download 下載
 
-<a href="{{INSTALLER_URL}}"><img src="https://raw.githubusercontent.com/GoneTone/silver-palace-revelation-gacha-analyzer/master/docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a> <a href="https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+<a href="{{INSTALLER_URL}}"><img src="https://raw.githubusercontent.com/GoneTone/silver-palace-revelation-gacha-analyzer/master/docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a> <a href="https://play.google.com/store/apps/details?id=tw.reh.silverpalace.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
 
 > [!CAUTION]
 > The Google Play version must pass store review, so it usually updates to this version a few hours to a few days later than this page. If the store doesn't show the new version yet, please check back later.

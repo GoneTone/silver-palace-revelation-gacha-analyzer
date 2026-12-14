@@ -59,7 +59,7 @@ On top of that, we also did:
 
 ## 下載 Download
 
-<a href="https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/releases/download/v1.11.0/Silver_Palace_Revelation_Gacha_Analyzer-Setup-1.11.0.exe"><img src="https://raw.githubusercontent.com/GoneTone/silver-palace-revelation-gacha-analyzer/master/docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a> <a href="https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+<a href="https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/releases/download/v1.11.0/Silver_Palace_Revelation_Gacha_Analyzer-Setup-1.11.0.exe"><img src="https://raw.githubusercontent.com/GoneTone/silver-palace-revelation-gacha-analyzer/master/docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a> <a href="https://play.google.com/store/apps/details?id=tw.reh.silverpalace.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
 
 > [!CAUTION]
 > Google Play 版需要經過商店審核，通常會比這裡晚幾小時到幾天才更新到這個版本；商店還沒出現新版本時請稍後再查看。

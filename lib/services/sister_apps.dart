@@ -56,7 +56,7 @@ class SisterApps {
        _startDetached = startDetached;
 
   /// 與 Kotlin 端約定的 channel 名稱。
-  static const channelName = 'tw.reh.wuwa.gacha/sister_apps';
+  static const channelName = 'tw.reh.silverpalace.gacha/sister_apps';
 
   /// 平台 channel。
   static const _channel = MethodChannel(channelName);

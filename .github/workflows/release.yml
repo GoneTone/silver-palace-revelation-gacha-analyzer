@@ -435,7 +435,7 @@ jobs:
         uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
         with:
           serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
-          packageName: tw.reh.wuwa.gacha
+          packageName: tw.reh.silverpalace.gacha
           releaseFiles: artifacts/android/app-release.aab
           releaseName: ${{ inputs.tag }}
           tracks: internal

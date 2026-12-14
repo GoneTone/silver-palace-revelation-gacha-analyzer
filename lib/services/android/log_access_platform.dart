@@ -12,7 +12,7 @@ const wifiPollInterval = Duration(seconds: 1);
 /// 所有方法遇到平台錯誤或非 Android（沒有 plugin）都記 warning 並回保守值，不往外丟。
 class LogAccessPlatform {
   /// 與 Kotlin 端約定的 channel 名稱。
-  static const channelName = 'tw.reh.wuwa.gacha/log_access';
+  static const channelName = 'tw.reh.silverpalace.gacha/log_access';
 
   /// 平台 channel。
   static const _channel = MethodChannel(channelName);

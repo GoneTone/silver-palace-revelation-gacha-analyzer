@@ -55,7 +55,7 @@ const String _exeUrl =
 
 /// Google Play 商店頁網址。
 const String _playUrl =
-    'https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha';
+    'https://play.google.com/store/apps/details?id=tw.reh.silverpalace.gacha';
 
 /// 以桌面版規則轉換 [body]，供不在意平台的既有測試使用。
 String _html(String body) =>

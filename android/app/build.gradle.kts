@@ -25,7 +25,7 @@ val injectedAdmobAppId: String = (project.findProperty("dart-defines") as String
     .orEmpty()
 
 android {
-    namespace = "tw.reh.wuwa.gacha"
+    namespace = "tw.reh.silverpalace.gacha"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -35,7 +35,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "tw.reh.wuwa.gacha"
+        applicationId = "tw.reh.silverpalace.gacha"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

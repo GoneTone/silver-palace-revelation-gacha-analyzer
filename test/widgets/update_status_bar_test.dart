@@ -192,7 +192,7 @@ void main() {
         ? (
             l.updateInAppUnavailable,
             l.updateOpenPlayStore,
-            'https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha',
+            'https://play.google.com/store/apps/details?id=tw.reh.silverpalace.gacha',
           )
         : (
             l.updateInAppUnavailableWindows,

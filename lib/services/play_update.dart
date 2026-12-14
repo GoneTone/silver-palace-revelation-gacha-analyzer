@@ -142,9 +142,10 @@ final playUpdateGatewayProvider = Provider<PlayUpdateGateway>(
 /// `in_app_update` 只轉出安裝狀態、沒有位元組數，所以另開 channel 向 Play 拿。
 final playDownloadProgressProvider =
     StreamProvider.autoDispose<UpdateDownloadProgress>(
-      (ref) => const EventChannel('tw.reh.wuwa.gacha/play_update_progress')
-          .receiveBroadcastStream()
-          .map((event) {
+      (ref) =>
+          const EventChannel(
+            'tw.reh.silverpalace.gacha/play_update_progress',
+          ).receiveBroadcastStream().map((event) {
             final m = event as Map<Object?, Object?>;
             return (
               bytes: (m['bytes']! as num).toInt(),

@@ -14,7 +14,7 @@
 export MSYS_NO_PATHCONV=1
 label=$1; y=$2
 if [ "$y" != 0 ]; then adb shell input tap 73 179; sleep 0.8; adb shell input tap 400 $y; sleep 3; fi
-layer=$(adb shell dumpsys SurfaceFlinger --list | tr -d '\r\000' | grep -a 'SurfaceView\[tw.reh.wuwa.gacha' | grep -a BLAST | sed -E 's/^RequestedLayerState\{//; s/ parentId=.*//' | head -1)
+layer=$(adb shell dumpsys SurfaceFlinger --list | tr -d '\r\000' | grep -a 'SurfaceView\[tw.reh.silverpalace.gacha' | grep -a BLAST | sed -E 's/^RequestedLayerState\{//; s/ parentId=.*//' | head -1)
 lat() { adb shell "dumpsys SurfaceFlinger --latency '$layer'" | tr -d '\r' | awk 'NR>1 && $2>0 && $2<9e18 {print $2}' | sort -n; }
 clr() { adb shell dumpsys SurfaceFlinger --latency-clear >/dev/null; }
 clr; sleep 1.5

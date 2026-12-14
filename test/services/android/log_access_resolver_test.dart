@@ -554,7 +554,7 @@ void main() {
     await resolver().resolve();
     expect(
       session.commands.where((c) => c.startsWith('pm grant')).single,
-      'pm grant tw.reh.wuwa.gacha android.permission.WRITE_SECURE_SETTINGS',
+      'pm grant tw.reh.silverpalace.gacha android.permission.WRITE_SECURE_SETTINGS',
     );
   });
 

@@ -1,4 +1,4 @@
-package tw.reh.wuwa.gacha
+package tw.reh.silverpalace.gacha
 
 import android.Manifest
 import android.app.Activity
@@ -33,7 +33,7 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
     MethodChannel.MethodCallHandler {
 
     companion object {
-        const val CHANNEL = "tw.reh.wuwa.gacha/log_access"
+        const val CHANNEL = "tw.reh.silverpalace.gacha/log_access"
         /** 國際服鳴潮各版本的套件名稱開頭；只開啟這類套件。 */
         const val GAME_PACKAGE_PREFIX = "com.kurogame.wutheringwaves"
         private const val TAG = "capture.android"

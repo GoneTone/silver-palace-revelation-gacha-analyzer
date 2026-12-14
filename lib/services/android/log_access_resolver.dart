@@ -112,7 +112,7 @@ final class LogAccessBlocked extends LogAccessOutcome {
 }
 
 /// 本 App 的套件名稱（授權 `WRITE_SECURE_SETTINGS` 用）。
-const _appPackage = 'tw.reh.wuwa.gacha';
+const _appPackage = 'tw.reh.silverpalace.gacha';
 
 /// 授權自己開關無線偵錯的指令。
 const grantWriteSecureSettingsCommand =

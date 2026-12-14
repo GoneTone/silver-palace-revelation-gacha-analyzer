@@ -364,7 +364,7 @@ void main() {
       await tester.tap(find.text(l.updateOpenPlayStore));
       await tester.pumpAndSettle();
       expect(launcher.launched, [
-        'https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha',
+        'https://play.google.com/store/apps/details?id=tw.reh.silverpalace.gacha',
       ]);
       expect(find.text(l.updateInAppUnavailable), findsNothing);
       expect(tester.getSize(statusBar()).height, 0);

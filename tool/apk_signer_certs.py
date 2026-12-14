@@ -5,7 +5,7 @@ Play 安裝的 APK 除了 v2／v3 簽章，還有只給 Android 17（API 37）�
 不驗證簽章，所以不需要新的演算法。
 
 用法（手機上的 App 要是從 Play 安裝的）：
-  adb shell pm path --user 0 tw.reh.wuwa.gacha        # 找出 base.apk 的路徑
+  adb shell pm path --user 0 tw.reh.silverpalace.gacha        # 找出 base.apk 的路徑
   adb pull <base.apk 路徑> play.apk
   python tool/apk_signer_certs.py play.apk
 

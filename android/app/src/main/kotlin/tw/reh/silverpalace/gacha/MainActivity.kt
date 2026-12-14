@@ -1,4 +1,4 @@
-package tw.reh.wuwa.gacha
+package tw.reh.silverpalace.gacha
 
 import io.flutter.embedding.android.FlutterActivity
 import io.flutter.embedding.engine.FlutterEngine

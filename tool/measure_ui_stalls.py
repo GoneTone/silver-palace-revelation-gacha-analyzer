@@ -27,7 +27,7 @@ import sys
 import time
 from collections import Counter
 
-PKG = 'tw.reh.wuwa.gacha'
+PKG = 'tw.reh.silverpalace.gacha'
 SAMPLE_GAP_FACTOR = 3
 
 

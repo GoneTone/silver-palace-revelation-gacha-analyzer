@@ -36,7 +36,7 @@ from PIL import Image
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / 'docs' / 'images' / 'play-store' / 'screenshots'
-PKG = 'tw.reh.wuwa.gacha'
+PKG = 'tw.reh.silverpalace.gacha'
 GAME_PKG = 'com.kurogame.wutheringwaves.global'
 
 # 商店語言資料夾 → (ARB 檔, App 語言, 資料語言選單上的名稱, 詳情要打開的角色)

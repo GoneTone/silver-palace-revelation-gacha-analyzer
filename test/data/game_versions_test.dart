@@ -74,7 +74,7 @@ void main() {
 
   test('Android whitelist and package queries match the version list', () {
     final kotlin = File(
-      'android/app/src/main/kotlin/tw/reh/wuwa/gacha/SisterAppsChannel.kt',
+      'android/app/src/main/kotlin/tw/reh/silverpalace/gacha/SisterAppsChannel.kt',
     ).readAsStringSync();
     final allowed = RegExp(
       r'ALLOWED = setOf\(([^)]*)\)',

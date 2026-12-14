@@ -14,7 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_download_
 
 /// 本 App 的 Google Play 商店頁；Android 無法在軟體內更新時的退路。
 final _playStoreUri = Uri.parse(
-  'https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha',
+  'https://play.google.com/store/apps/details?id=tw.reh.silverpalace.gacha',
 );
 
 /// GitHub 上最新版的 release 頁；Windows 無法在軟體內更新時的退路。
