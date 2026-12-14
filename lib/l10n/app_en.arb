@@ -1,0 +1,1641 @@
+{
+  "@@locale": "en",
+  "localeNativeName": "English",
+  "localeTranslator": "<a href=\"https://claude.com/claude-code\">Claude Code</a>",
+  "localeTranslatorLabel": "Translator: {translator}",
+  "@localeNativeName": {
+    "description": "Native name of this locale, shown in language picker."
+  },
+  "@localeTranslator": {
+    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
+  },
+  "@localeTranslatorLabel": {
+    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
+    "placeholders": {
+      "translator": {
+        "type": "String"
+      }
+    }
+  },
+  "appName": "Wuthering Waves Convene Gacha Analyzer",
+  "actionUpdate": "Update",
+  "actionCancel": "Cancel",
+  "actionClose": "Close",
+  "actionPrevPage": "Previous",
+  "actionNextPage": "Next",
+  "actionOpenFolder": "Open Folder",
+  "navOverview": "Overview",
+  "navSettings": "Settings",
+  "navContributors": "Contributors",
+  "gachaTypeCharacter": "Featured Resonator Convene",
+  "gachaTypeWeapon": "Featured Weapon Convene",
+  "gachaTypeStandardCharacter": "Standard Resonator Convene",
+  "gachaTypeStandardWeapon": "Standard Weapon Convene",
+  "gachaTypeBeginner": "Beginner Convene",
+  "gachaTypeBeginnerChoice": "Beginner's Choice Convene",
+  "gachaTypeNewVoyageCharacter": "New Voyage Resonator Convene",
+  "gachaTypeNewVoyageWeapon": "New Voyage Weapon Convene",
+  "gachaTypeCollabCharacter": "Collab Resonator Convene",
+  "gachaTypeCollabWeapon": "Collab Weapon Convene",
+  "gachaTypeReverbCharacter": "Reverb Resonator Convene",
+  "gachaTypeReverbWeapon": "Reverb Weapon Convene",
+  "gachaTypeCharacterShort": "Featured Resonator",
+  "gachaTypeWeaponShort": "Featured Weapon",
+  "gachaTypeStandardCharacterShort": "Standard Resonator",
+  "gachaTypeStandardWeaponShort": "Standard Weapon",
+  "gachaTypeBeginnerShort": "Beginner",
+  "gachaTypeBeginnerChoiceShort": "Beginner's Choice",
+  "gachaTypeNewVoyageCharacterShort": "New Voyage Resonator",
+  "gachaTypeNewVoyageWeaponShort": "New Voyage Weapon",
+  "gachaTypeCollabCharacterShort": "Collab Resonator",
+  "gachaTypeCollabWeaponShort": "Collab Weapon",
+  "gachaTypeReverbCharacterShort": "Reverb Resonator",
+  "gachaTypeReverbWeaponShort": "Reverb Weapon",
+  "navSectionGacha": "Convene",
+  "footerNotSynced": "Not synced",
+  "footerLastUpdated": "Last updated: {time}",
+  "@footerLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "relativeNow": "Just now",
+  "relativeSecondsAgo": "{count, plural, =1{1 second ago} other{{count} seconds ago}}",
+  "@relativeSecondsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeMinutesAgo": "{count, plural, =1{1 minute ago} other{{count} minutes ago}}",
+  "@relativeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeHoursAgo": "{count, plural, =1{1 hour ago} other{{count} hours ago}}",
+  "@relativeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@relativeDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeMonthsAgo": "{count, plural, =1{1 month ago} other{{count} months ago}}",
+  "@relativeMonthsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "relativeYearsAgo": "{count, plural, =1{1 year ago} other{{count} years ago}}",
+  "@relativeYearsAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "uidSwitchTooltip": "Switch account",
+  "uidNotSynced": "Not synced",
+  "uidActiveSuffix": " (active)",
+  "emptyNoSyncTitle": "No data synced yet",
+  "emptyNoSyncMessage": "Tap {icon} in the top right to start",
+  "@emptyNoSyncMessage": {
+    "placeholders": {
+      "icon": {
+        "type": "String"
+      }
+    }
+  },
+  "emptyNoRecords": "No records for this banner",
+  "emptyNoFilterMatch": "No records match the current filter",
+  "emptyNoGachaRecords": "No Convene records yet",
+  "statsTotal": "Total pulls",
+  "statsRankCount": "{star} Count",
+  "@statsRankCount": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "statsShareOfTotal": "{rate}% of total",
+  "@statsShareOfTotal": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "statsRarityDistribution": "Rarity Distribution",
+  "statsItemTypeDistribution": "Type Distribution",
+  "statsNoData": "No data",
+  "kindUnknown": "Unknown",
+  "kindCharacter": "Resonator",
+  "kindWeapon": "Weapon",
+  "kindItem": "Item",
+  "tableTime": "Convene Time",
+  "tableName": "Name",
+  "tableKind": "Type",
+  "tableRarity": "Rarity",
+  "rarityStar": "{rank}★",
+  "@rarityStar": {
+    "placeholders": {
+      "rank": {
+        "type": "int"
+      }
+    }
+  },
+  "tableTotalIndex": "Total",
+  "tableMainPity": "Pity",
+  "tableSortButton": "Sort: {column}",
+  "@tableSortButton": {
+    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "tableSortDefault": "Sort: default",
+  "@tableSortDefault": {
+    "description": "Sort button text when the records are in their default order"
+  },
+  "tableSortSheetTitle": "Sort by",
+  "@tableSortSheetTitle": {
+    "description": "Title of the bottom sheet that picks the sort column"
+  },
+  "tableMainPityTooltip": "Pulls since the last {star}",
+  "@tableMainPityTooltip": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "sortDirectionDesc": "Descending",
+  "sortDirectionAsc": "Ascending",
+  "sortHintClickToSort": "Click to sort",
+  "progressPreparing": "Preparing...",
+  "progressPreparingHint": "Preparing data source...",
+  "progressWaiting": "Waiting for capture...",
+  "progressFetching": "Fetching...",
+  "progressDone": "Update complete",
+  "progressFailed": "Failed",
+  "progressOpenGameHint": "Open Wuthering Waves → Convene → Convene Records",
+  "progressFallbackHint": "(The previous Convene Records URL expired. Please reopen the Convene Records page.)",
+  "progressCaptureUnavailableHint": "Couldn't start the capture helper (the Windows permission prompt may have been declined). Now detecting from the game's log file only. Please open the Convene Records page in the game.",
+  "@progressCaptureUnavailableHint": {
+    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
+  },
+  "progressCaptureUnavailableNoGameDirHint": "Couldn't start the capture helper (the Windows permission prompt may have been declined), and the game folder wasn't found. Press \"Choose game folder\" below to set it manually, or cancel, press \"Update\" again and choose \"Yes\" in the permission prompt.",
+  "@progressCaptureUnavailableNoGameDirHint": {
+    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
+  },
+  "progressNotDetectedLink": "Opened Convene Records but nothing happens?",
+  "@progressNotDetectedLink": {
+    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
+  },
+  "gameDirHelpTitle": "Convene history not detected",
+  "@gameDirHelpTitle": {
+    "description": "Title of the detection help dialog shown when the convene record is not detected"
+  },
+  "gameDirHelpNotFound": "Couldn't find the Wuthering Waves game folder. Once you choose it, this tool can also get the convene history URL from the game's log file.",
+  "@gameDirHelpNotFound": {
+    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
+  },
+  "gameDirHelpFound": "Game folder in use: {path}. If this path is wrong (for example, more than one copy of the game is installed), press \"Choose again\".",
+  "@gameDirHelpFound": {
+    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "gameDirHelpReopen": "Game folder saved. Go back to the game and open Convene Records once more.",
+  "@gameDirHelpReopen": {
+    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
+  },
+  "gameDirInvalid": "No game log file was found in this folder. Please choose the \"Wuthering Waves Game\" folder.",
+  "@gameDirInvalid": {
+    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
+  },
+  "actionChooseGameDir": "Choose game folder",
+  "@actionChooseGameDir": {
+    "description": "Button that opens a folder picker to choose the game folder"
+  },
+  "actionRechooseGameDir": "Choose again",
+  "@actionRechooseGameDir": {
+    "description": "Button to pick a different game folder when one is already set"
+  },
+  "progressFetchingBanner": "Fetching: {name}",
+  "@progressFetchingBanner": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "progressPoolStatus": "Pool {index} / {total}, {count} new",
+  "@progressPoolStatus": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressDoneSummary": "{count, plural, =1{Added 1 new record} other{Added {count} new records}}",
+  "@progressDoneSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressDoneImagesSummary": "{count, plural, =1{Downloaded {count} item image} other{Downloaded {count} item images}}",
+  "@progressDoneImagesSummary": {
+    "description": "Completion summary additional line: how many official guide-server character images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressPartialFailed": "⚠ Partial failure: {names}",
+  "@progressPartialFailed": {
+    "placeholders": {
+      "names": {
+        "type": "String"
+      }
+    }
+  },
+  "progressDoneImportSummary": "{accounts, plural, =1{Imported 1 account} other{Imported {accounts} accounts}}: {added} new, {duplicate} already present",
+  "@progressDoneImportSummary": {
+    "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",
+    "placeholders": {
+      "accounts": {
+        "type": "int"
+      },
+      "added": {
+        "type": "int"
+      },
+      "duplicate": {
+        "type": "int"
+      }
+    }
+  },
+  "progressPartialImportFailed": "⚠ Partial import failure: {uids}",
+  "@progressPartialImportFailed": {
+    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
+    "placeholders": {
+      "uids": {
+        "type": "String"
+      }
+    }
+  },
+  "updateProgressItemDownloading": "Downloading item images {done}/{total}",
+  "@updateProgressItemDownloading": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "updateProgressItemFetchingData": "Fetching item data {done}/{total}",
+  "@updateProgressItemFetchingData": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "errorGachaFailed": "Still couldn't fetch records after re-capturing. The server may be temporarily unavailable — please try again later.",
+  "errorNoRecords": "This account has no Convene records yet",
+  "errorNetwork": "Network connection failed. Please check your connection and try again.",
+  "errorUnexpected": "An unexpected error occurred. Please try again later.",
+  "pageOverviewTitle": "Overview (all banners)",
+  "pageOverviewGachaSection": "Convene Overview",
+  "pageBannerRecordList": "Record list",
+  "rarityOverviewTitle": "{star} Overview",
+  "@rarityOverviewTitle": {
+    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsTitle": "Settings",
+  "settingsAppearance": "Appearance",
+  "settingsThemeSystem": "Follow system",
+  "settingsThemeDark": "Dark",
+  "settingsThemeLight": "Light",
+  "settingsLanguage": "Language",
+  "settingsLocaleSystem": "Follow system",
+  "settingsDataLanguage": "Data language",
+  "settingsDataLanguageDesc": "Unify the display language of your gacha history, independent of the app interface language. Once set, updating or importing data converts it to this language.",
+  "settingsDataLanguageUnset": "Not set (no conversion)",
+  "settingsDataLanguageUnify": "Convert data language now",
+  "settingsDataLanguageUnifying": "Converting...",
+  "settingsDataLanguageUnifyDone": "Converted {converted}, recovered {backfilled, plural, =1{1 ID} other{{backfilled} IDs}}, {unresolved} could not be converted.",
+  "@settingsDataLanguageUnifyDone": {
+    "placeholders": {
+      "converted": {
+        "type": "int"
+      },
+      "backfilled": {
+        "type": "int"
+      },
+      "unresolved": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsDataLanguageUnifyFailed": "Conversion failed; data unchanged. Check your connection and try again.",
+  "settingsDataManagement": "Data management",
+  "settingsGameDir": "Game folder",
+  "@settingsGameDir": {
+    "description": "Title of the game folder section in the settings page"
+  },
+  "settingsGameDirAuto": "Auto-detected: {path}",
+  "@settingsGameDirAuto": {
+    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsGameDirManual": "Set manually: {path}",
+  "@settingsGameDirManual": {
+    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsGameDirNone": "Game folder not found",
+  "@settingsGameDirNone": {
+    "description": "Description when no game folder is set and none can be detected"
+  },
+  "actionClearGameDir": "Clear",
+  "@actionClearGameDir": {
+    "description": "Button that clears the manually set game folder"
+  },
+  "settingsCloudSync": "Cloud sync",
+  "cloudSyncIntro": "Link your Google account to automatically back up convene records to your Google Drive and keep multiple devices in sync.",
+  "cloudSyncUnconfigured": "This build has no Google OAuth credentials configured; cloud sync is unavailable.",
+  "cloudSyncLink": "Link Google account",
+  "cloudSyncAwaitingConsent": "Browser opened. Please finish authorization in your browser...",
+  "cloudSyncAwaitingConsentAndroid": "Please finish authorization in the Google window...",
+  "cloudSyncLinkedAs": "Linked: {email}",
+  "@cloudSyncLinkedAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudSyncAutoToggle": "Auto sync",
+  "cloudSyncAutoToggleHint": "Syncs automatically on app start and after data changes; manual sync stays available when off.",
+  "cloudSyncNow": "Sync now",
+  "cloudSyncUnlink": "Unlink",
+  "cloudSyncUnlinkConfirmTitle": "Unlink",
+  "cloudSyncUnlinkConfirmBody": "Syncing will stop. Both local data and the cloud backup are kept.",
+  "cloudSyncLastSynced": "Last synced: {time}",
+  "@cloudSyncLastSynced": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cloudSyncNeverSynced": "Not synced yet",
+  "cloudSyncErrorNetwork": "Sync failed: network problem. Will retry automatically.",
+  "cloudSyncErrorBusy": "Sync deferred: an update or import is in progress. Will retry automatically.",
+  "cloudSyncErrorSchemaTooNew": "Sync skipped: the cloud data was created by a newer app version. Please update the app first.",
+  "cloudSyncErrorAuthFailed": "Authorization failed. Please try again.",
+  "cloudSyncErrorScopeMissing": "The authorization did not include Google Drive access. Please relink and tick the Drive data checkbox on the Google consent page.",
+  "cloudSyncReauthRequired": "Authorization expired. Please relink your Google account.",
+  "cloudSyncRemoveFromCloud": "Also remove this account from cloud sync data",
+  "cloudSyncPostAuthTitle": "Authorization complete",
+  "cloudSyncPostAuthBody": "You can close this tab and return to the app.",
+  "cloudSyncPostAuthScopeMissingTitle": "Missing Google Drive permission",
+  "cloudSyncPostAuthScopeMissingBody": "The Google Drive data checkbox was not ticked. Please return to the app, relink, and tick that permission.",
+  "settingsAccountManagement": "Account management",
+  "settingsPrivacySectionTitle": "Privacy",
+  "settingsMaskUidInUi": "Mask UID in interface",
+  "settingsMaskUidInUiHint": "When on, UIDs in the interface and account list show the first 3 digits with the rest masked (e.g. 123•••••). Useful for streaming or screen sharing. Share images, exported files, and the delete confirmation dialog are not affected.",
+  "settingsAdPrivacyOptions": "Ad privacy options",
+  "@settingsAdPrivacyOptions": {
+    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
+  },
+  "settingsAdPrivacyOptionsHint": "Change whether you consent to seeing personalized ads.",
+  "@settingsAdPrivacyOptionsHint": {
+    "description": "One-line explanation shown above the ad privacy options button."
+  },
+  "settingsAbout": "About",
+  "gameNameWuwa": "Wuthering Waves Convene Gacha Analyzer",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "All Game Versions",
+  "gameVersionsSubtitle": "Gacha analyzers for different games by the same developer. Each app keeps its own data.",
+  "gameVersionsCurrent": "Currently in use",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "In use",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "Other versions",
+  "gameVersionsDeviceNote": "Install status is for this device",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "Installed",
+  "gameVersionsNotInstalled": "Not installed",
+  "gameVersionsOpen": "Open",
+  "gameVersionsOpenFailed": "Couldn't open it. It may have been uninstalled.",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "See our versions for other games. Download them or open them directly.",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "More games may be supported in the future...",
+  "settingsAboutVersion": "Version {version}",
+  "@settingsAboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "contributorsTitle": "Contributors",
+  "contributorsSubtitle": "Special thanks to the following partners who have contributed to the development of this software!",
+  "contributorsProjectLeader": "Project moderator",
+  "contributorsTesters": "Testers",
+  "contributorsGithubContributors": "GitHub Contributors",
+  "contributorsTranslationReviewer": "Translation proofreaders",
+  "contributorsTranslatedLanguages": "Available languages",
+  "contributorsHelpTranslate": "Unavailable in your preferred languages? Help us translate it!",
+  "contributorsProjectLicense": "Project License",
+  "contributorsOpenSourceLicenses": "Open source licenses",
+  "pityRank": "{star} pity",
+  "@pityRank": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "pityCurrent": "{current} / {threshold}",
+  "@pityCurrent": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "threshold": {
+        "type": "int"
+      }
+    }
+  },
+  "pityDistance": "{n, plural, =1{1 pull until guaranteed} other{{n} pulls until guaranteed}}",
+  "@pityDistance": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pityClose": "{n, plural, =1{Close to guaranteed! 1 pull left} other{Close to guaranteed! {n} pulls left}}",
+  "@pityClose": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "pityGuaranteed": "Guaranteed soon",
+  "pityNoMainRarity": "No {star} yet",
+  "@pityNoMainRarity": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "pityAverageInterval": "Avg {n} pulls",
+  "@pityAverageInterval": {
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineNoRecordsForRank": "No {star} records",
+  "@timelineNoRecordsForRank": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineSinceLast": "{n, plural, =1{1 pull} other{{n} pulls}}",
+  "@timelineSinceLast": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "luckTierLucky": "Lucky",
+  "luckTierAverage": "Average",
+  "luckTierUnlucky": "Unlucky",
+  "timelineNowLabel": "Now",
+  "timelineNowPulls": "{n, plural, =1{1 pull} other{{n} pulls}}",
+  "@timelineNowPulls": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineNowSinceLast": "{n, plural, =1{1 pull since last {star}} other{{n} pulls since last {star}}}",
+  "@timelineNowSinceLast": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineNowSinceCrossPool": "{n, plural, =1{1 pull since last {star} across banners} other{{n} pulls since last {star} across banners}}",
+  "@timelineNowSinceCrossPool": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "timelineMonthLabel": "{month} / {year}",
+  "@timelineMonthLabel": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      },
+      "month": {
+        "type": "String"
+      }
+    }
+  },
+  "timelineScrollLeft": "Scroll left",
+  "timelineScrollRight": "Scroll right",
+  "timelineLoadMore": "Load more ({n} remaining)",
+  "@timelineLoadMore": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "filterRarityAll": "All rarities",
+  "filterRarityRankOnly": "{star} only",
+  "@filterRarityRankOnly": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      }
+    }
+  },
+  "filterKindAll": "All kinds",
+  "filterSearchHint": "Search name...",
+  "filterClear": "Clear filters",
+  "pagerFirst": "First",
+  "pagerLast": "Last",
+  "pagerJumpTitle": "Go to page",
+  "pagerJumpLabel": "Page ({min}–{max})",
+  "@pagerJumpLabel": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "pagerJumpCurrent": "Currently on page {page} · {total} records",
+  "@pagerJumpCurrent": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pagerJumpGo": "Go",
+  "pagerJumpInvalid": "Enter a page from {min}–{max}",
+  "@pagerJumpInvalid": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsClearActive": "Clear current account data",
+  "settingsClearAll": "Clear all data",
+  "settingsRefetchItemImagesTitle": "Force re-fetch item images",
+  "@settingsRefetchItemImagesTitle": {
+    "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
+  },
+  "settingsRefetchItemImagesEmpty": "No gacha records yet, nothing to re-fetch",
+  "@settingsRefetchItemImagesEmpty": {
+    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
+  },
+  "confirmRefetchItemImagesTitle": "Force re-fetch item images",
+  "@confirmRefetchItemImagesTitle": {
+    "description": "Title of the AlertDialog confirming the refetch action."
+  },
+  "confirmRefetchItemImagesBody": "This will clear all local item image cache and re-download Resonator icons. Detail images will be downloaded on demand next time you open the item detail. Depending on item count, this may take a few minutes of bandwidth and time.",
+  "@confirmRefetchItemImagesBody": {
+    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
+  },
+  "confirmRefetchItemImagesConfirm": "Start re-fetching",
+  "@confirmRefetchItemImagesConfirm": {
+    "description": "Confirm button label in the refetch AlertDialog."
+  },
+  "settingsItemData": "Item data",
+  "@settingsItemData": {
+    "description": "Settings page section title for item metadata controls (non-destructive update)."
+  },
+  "settingsRefreshItemDataDesc": "Re-fetch the latest details for all items (intro, image list, etc.), keeping already-downloaded images; newly added images download when you open that item's details.",
+  "@settingsRefreshItemDataDesc": {
+    "description": "Description under the item data section explaining the non-destructive metadata refresh."
+  },
+  "settingsRefreshItemDataTitle": "Update item data",
+  "@settingsRefreshItemDataTitle": {
+    "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
+  },
+  "settingsRefreshItemDataEmpty": "No gacha records yet, nothing to update",
+  "@settingsRefreshItemDataEmpty": {
+    "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
+  },
+  "confirmRefreshItemDataTitle": "Update item data?",
+  "@confirmRefreshItemDataTitle": {
+    "description": "Title of the confirm dialog for the non-destructive item data update."
+  },
+  "confirmRefreshItemDataBody": "This re-fetches details for all items, keeping already-downloaded images; newly added images download when you open the details. Update now?",
+  "@confirmRefreshItemDataBody": {
+    "description": "Body of the confirm dialog for the non-destructive item data update."
+  },
+  "confirmRefreshItemDataConfirm": "Start updating",
+  "@confirmRefreshItemDataConfirm": {
+    "description": "Confirm button label in the item data update dialog."
+  },
+  "progressDoneItemDataSummary": "{count, plural, =1{Updated data for {count} item} other{Updated data for {count} items}}",
+  "@progressDoneItemDataSummary": {
+    "description": "Completion summary main line for the update item data flow: number of items whose metadata was refreshed.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressDoneItemDataImagesSummary": "{count, plural, =1{Downloaded {count} item image} other{Downloaded {count} item images}}",
+  "@progressDoneItemDataImagesSummary": {
+    "description": "Completion line shown only when count > 0: item images back-filled during the update item data flow.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "progressDoneItemDataPrunedSummary": "{count, plural, =1{Cleaned up stale-language data for {count} item} other{Cleaned up stale-language data for {count} items}}",
+  "@progressDoneItemDataPrunedSummary": {
+    "description": "Completion line shown only when count > 0: items whose stale-language metadata was pruned.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsImageCache": "Image cache",
+  "@settingsImageCache": {
+    "description": "Settings page section title for image cache controls."
+  },
+  "settingsImageCacheTotal": "Total",
+  "@settingsImageCacheTotal": {
+    "description": "Label for total cache size (icon + gallery)."
+  },
+  "settingsImageCacheIcons": "Icons",
+  "@settingsImageCacheIcons": {
+    "description": "Label for icon cache size (small thumbnails shown in record list)."
+  },
+  "settingsImageCacheGallery": "Detail images",
+  "@settingsImageCacheGallery": {
+    "description": "Label for gallery cache size (large detail images shown in item dialog)."
+  },
+  "settingsImageCacheCalculating": "Calculating...",
+  "@settingsImageCacheCalculating": {
+    "description": "Loading placeholder while scanning cache size."
+  },
+  "settingsImageCacheFailed": "Unable to read cache size",
+  "@settingsImageCacheFailed": {
+    "description": "Shown when scanning cache size fails (e.g. permission denied)."
+  },
+  "settingsImageCacheClearGallery": "Clear detail images",
+  "confirmClearGalleryCacheTitle": "Clear detail images?",
+  "confirmClearGalleryCacheBody": "About {size} of item detail images will be deleted; icon cache is kept. They will re-download next time you open the item detail.",
+  "@confirmClearGalleryCacheBody": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmClearGalleryCacheConfirm": "Clear",
+  "settingsImageCacheClearGalleryFailed": "Failed to clear detail images",
+  "settingsExportData": "Export data",
+  "settingsImportData": "Import data",
+  "settingsImportOtherPlatform": "Import from other platforms",
+  "platformPickerTitle": "Select a source platform",
+  "platformPickerRequestHint": "Don't see the platform you want?",
+  "platformPickerRequestLink": "Open an issue to let us know",
+  "platformWuwaTracker": "WuWa Tracker",
+  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
+  "shareImageButton": "Generate share image",
+  "shareImageDialogTitle": "Share image options",
+  "shareImageThemeLabel": "Theme",
+  "shareImageThemeDark": "Dark",
+  "shareImageThemeLight": "Light",
+  "shareImageShowFullUid": "Show full UID on image",
+  "shareImageShowFullUidHint": "When off, only the first 3 digits are shown, the rest masked with •",
+  "shareImageUpdatedAt": "Updated {time}",
+  "@shareImageUpdatedAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "shareImageCopiedOnly": "Copied to clipboard",
+  "shareImageSaved": "Saved: {path}",
+  "@shareImageSaved": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "shareImageCopyFailed": "Failed to copy to clipboard",
+  "shareImageFailed": "Failed to generate share image",
+  "shareImagePreviewGenerating": "Generating preview...",
+  "shareImagePreviewFailed": "Failed to generate preview",
+  "shareImagePreviewZoom": "Enlarge",
+  "exportDialogSuccessTitle": "Export Successful",
+  "exportDialogFailedTitle": "Export Failed",
+  "settingsExportFailed": "Export failed: {error}",
+  "@settingsExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsExportSuccess": "Exported to {path}",
+  "@settingsExportSuccess": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsImportConfirmTitle": "Import confirmation",
+  "settingsImportConfirmIntro": "{accounts, plural, =1{About to import 1 account} other{About to import {accounts} accounts}} ({records, plural, =1{1 record} other{{records} records}} total):",
+  "@settingsImportConfirmIntro": {
+    "placeholders": {
+      "accounts": {
+        "type": "int"
+      },
+      "records": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsImportConfirmMergeHeader": "The following accounts will be merged with local data; existing records won't be deleted:",
+  "settingsImportConfirmNoConflict": "No data conflicts.",
+  "settingsImportConfirmPreserveFooter": "Other existing accounts ({uids}) will be preserved.",
+  "@settingsImportConfirmPreserveFooter": {
+    "placeholders": {
+      "uids": {
+        "type": "String"
+      }
+    }
+  },
+  "importReasonInvalidFormat": "The file format is invalid or the file is corrupted",
+  "importReasonIncompatibleVersion": "This backup's data version is incompatible with the current app and cannot be imported",
+  "importReasonUnreadable": "Unable to read the file",
+  "importReasonForeignApp": "This file was not exported by this app",
+  "importReasonNotPlatformFile": "This file is not a valid {platform} export",
+  "@importReasonNotPlatformFile": {
+    "placeholders": {
+      "platform": {
+        "type": "String"
+      }
+    }
+  },
+  "exportReasonWriteFailed": "Unable to write the file, please check the save location and permissions",
+  "settingsImportFailed": "Import failed: {reason}",
+  "@settingsImportFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsExportSelectTitle": "Select accounts to export",
+  "settingsImportSelectTitle": "Select accounts to import",
+  "settingsImportMergeBadge": "Merge",
+  "accountsPickerSelectAll": "Select all",
+  "accountRecordCount": "{n, plural, =1{1 record} other{{n} records}}",
+  "@accountRecordCount": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "confirmTitle": "Confirm",
+  "confirmClearActiveBody": "This will permanently delete all Convene records for UID {uid}. Type the UID to confirm:",
+  "@confirmClearActiveBody": {
+    "placeholders": {
+      "uid": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmClearAllBody": "This will permanently delete every account's Convene records. Type DELETE to confirm:",
+  "confirmDelete": "Delete",
+  "confirmImport": "Import",
+  "confirmExport": "Export",
+  "confirmContinue": "Continue",
+  "accountListEmpty": "No accounts yet",
+  "accountLastUpdated": "Last updated {time}",
+  "@accountLastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "accountActiveTag": "Active",
+  "accountSetActive": "Set active",
+  "accountRemove": "Remove",
+  "accountAdd": "Add account",
+  "accountAliasLabel": "Alias",
+  "accountAliasHint": "A friendly name for this account",
+  "accountAliasNone": "No alias set",
+  "accountActionEditAlias": "Edit alias",
+  "accountEditAliasTitle": "Edit alias",
+  "accountDragHandleTooltip": "Drag to reorder",
+  "loadingBootstrap": "Loading...",
+  "timelineTopRarityTitle": "{star} Timeline ({n})",
+  "@timelineTopRarityTitle": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "bannerTopRarityCountTitle": "Highest rarity count per banner",
+  "bannerTopRarityPullsSinceLast": "{n, plural, =1{1 pull since last {star}} other{{n} pulls since last {star}}}",
+  "@bannerTopRarityPullsSinceLast": {
+    "placeholders": {
+      "star": {
+        "type": "String"
+      },
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "updateTitle": "New version {version} available",
+  "@updateTitle": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateReleasedAt": "Released on {date}",
+  "@updateReleasedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "updateButtonDownload": "Download",
+  "updateButtonUpdate": "Update",
+  "updateNotesUnavailable": "Release notes are unavailable right now. See Google Play for details.",
+  "updateDownloadingMessage": "Downloading the update...",
+  "@updateDownloadingMessage": {
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
+  },
+  "updateDownloadedMessage": "The update has been downloaded",
+  "@updateDownloadedMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
+  },
+  "updateDownloadingVersionMessage": "Downloading update {version}...",
+  "@updateDownloadingVersionMessage": {
+    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateDownloadedVersionMessage": "Update {version} has been downloaded",
+  "@updateDownloadedVersionMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "updateRestartAction": "Restart",
+  "updateInAppUnavailable": "Can't update in the app right now. Please update from Google Play.",
+  "updateOpenPlayStore": "Open Google Play",
+  "updateInstallRestartAction": "Install and restart",
+  "@updateInstallRestartAction": {
+    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
+  },
+  "updateInAppUnavailableWindows": "Can't update in the app right now. Please download the new version from GitHub.",
+  "@updateInAppUnavailableWindows": {
+    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
+  },
+  "updateOpenGitHub": "Open GitHub",
+  "@updateOpenGitHub": {
+    "description": "Windows bottom status bar action that opens the latest GitHub release page"
+  },
+  "updateButtonSkip": "Skip this version",
+  "updateButtonLater": "Later",
+  "updateCheckButton": "Check for updates",
+  "updateChecking": "Checking...",
+  "updateAlreadyLatest": "You're on the latest version",
+  "updateCheckFailed": "Update check failed: {reason}",
+  "@updateCheckFailed": {
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrorNetwork": "Unable to connect, please check your network",
+  "updateErrorTimeout": "Request timed out",
+  "updateErrorRateLimited": "GitHub API quota exhausted, please retry later",
+  "updateErrorServer": "Server error (HTTP {status})",
+  "@updateErrorServer": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "updateErrorFormat": "Unexpected response format",
+  "updateErrorPlay": "Couldn't reach Google Play, or this copy wasn't installed from Google Play",
+  "currentReleaseTitle": "Current release notes",
+  "@currentReleaseTitle": {
+    "description": "Title of the dialog showing release notes for the currently installed version."
+  },
+  "currentReleaseNotFound": "Release notes not found for {version}",
+  "@currentReleaseNotFound": {
+    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "currentReleaseOpenOnGithub": "View on GitHub",
+  "@currentReleaseOpenOnGithub": {
+    "description": "Action button: open this release page on github.com in the external browser."
+  },
+  "currentReleaseOpenReleasesPage": "Go to GitHub Releases page",
+  "@currentReleaseOpenReleasesPage": {
+    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
+  },
+  "aboutViewReleaseNotes": "View release notes",
+  "@aboutViewReleaseNotes": {
+    "description": "Settings > About: button next to the version label that opens the current-release dialog."
+  },
+  "aboutRateOnPlay": "Rate on Google Play",
+  "@aboutRateOnPlay": {
+    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
+  },
+  "updateErrorWipeItemImageCache": "Failed to clear item-image cache: {detail}",
+  "@updateErrorWipeItemImageCache": {
+    "description": "Force-refetch flow: failed to clear the local item-image index or cache directory. {detail} is the sanitized exception message.",
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogs": "Debug logs",
+  "@settingsLogs": {},
+  "settingsLogsHint": "If you run into issues, export the logs to help developers investigate.",
+  "@settingsLogsHint": {},
+  "settingsLogsReport": "Report an issue",
+  "@settingsLogsReport": {},
+  "settingsLogsExport": "Export logs",
+  "@settingsLogsExport": {},
+  "settingsLogsOpenFolder": "Open logs folder",
+  "@settingsLogsOpenFolder": {},
+  "settingsLogsClear": "Clear all logs",
+  "@settingsLogsClear": {},
+  "settingsLogsExportSuccess": "Logs exported: {path}",
+  "@settingsLogsExportSuccess": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogsExportFailed": "Logs export failed: {error}",
+  "@settingsLogsExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsLogsClearConfirmBody": "This will permanently delete all files in logs/. Export them first if you need them for bug reports. Type CLEAR to confirm.",
+  "galleryIllustrationLabel": "Outfit",
+  "@galleryIllustrationLabel": {
+    "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
+  },
+  "galleryLuckdrawLabel": "Convene",
+  "@galleryLuckdrawLabel": {
+    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
+  },
+  "galleryIconLabel": "Icon",
+  "@galleryIconLabel": {
+    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
+  },
+  "galleryPrevTab": "Previous",
+  "@galleryPrevTab": {
+    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll - it switches the selected gallery page."
+  },
+  "galleryNextTab": "Next",
+  "@galleryNextTab": {
+    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
+  },
+  "detailScrollDown": "Scroll down",
+  "@detailScrollDown": {
+    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
+  },
+  "galleryLazyLoadFailed": "Image failed to load",
+  "@galleryLazyLoadFailed": {
+    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
+  },
+  "actionRetry": "Retry",
+  "@actionRetry": {
+    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
+  },
+  "actionCopyImage": "Copy image",
+  "@actionCopyImage": {
+    "description": "Menu item in item detail image overflow menu: copy the current image to clipboard."
+  },
+  "actionSaveImage": "Save image",
+  "@actionSaveImage": {
+    "description": "Menu item in item detail image overflow menu: save the current image to a file."
+  },
+  "actionRefetchImage": "Re-fetch image",
+  "@actionRefetchImage": {
+    "description": "Menu item in item detail image overflow menu: re-fetch the current image."
+  },
+  "itemImageSavedTo": "Image saved to {path}",
+  "@itemImageSavedTo": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    },
+    "description": "Snackbar after saving an item detail image to the given path."
+  },
+  "itemImageSaveFailed": "Failed to save image",
+  "@itemImageSaveFailed": {
+    "description": "Snackbar when saving an item detail image fails."
+  },
+  "itemImageCopied": "Image copied to clipboard",
+  "@itemImageCopied": {
+    "description": "Snackbar after copying an item detail image to clipboard."
+  },
+  "itemImageCopyFailed": "Failed to copy image",
+  "@itemImageCopyFailed": {
+    "description": "Snackbar when copying an item detail image to clipboard fails."
+  },
+  "actionCloseImagePreview": "Close image preview",
+  "@actionCloseImagePreview": {
+    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
+  },
+  "actionZoomIn": "Zoom in",
+  "@actionZoomIn": {
+    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is at fit (a click will zoom in)."
+  },
+  "actionZoomOut": "Zoom out",
+  "@actionZoomOut": {
+    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
+  },
+  "actionViewOnEncore": "View on encore.moe",
+  "@actionViewOnEncore": {
+    "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
+  },
+  "progressManualInputLink": "Enter convene history URL manually",
+  "@progressManualInputLink": {
+    "description": "Link on the waiting screen that opens the manual convene record input dialog"
+  },
+  "manualCredentialTitle": "Enter Convene History URL Manually",
+  "@manualCredentialTitle": {
+    "description": "Title of the manual convene record input dialog"
+  },
+  "manualCredentialHint": "Paste the convene history URL, or any text that contains it.",
+  "@manualCredentialHint": {
+    "description": "Explanation above the text field of the manual input dialog"
+  },
+  "manualCredentialFieldHint": "Paste URL...",
+  "@manualCredentialFieldHint": {
+    "description": "Placeholder of the text field in the manual input dialog"
+  },
+  "manualCredentialPaste": "Paste from clipboard",
+  "@manualCredentialPaste": {
+    "description": "Button that pastes the clipboard into the manual input field"
+  },
+  "manualCredentialPickLog": "Choose Client.log file",
+  "@manualCredentialPickLog": {
+    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
+  },
+  "manualCredentialHowTo": "How do I get the URL?",
+  "@manualCredentialHowTo": {
+    "description": "Expandable heading that shows how to get the convene history URL"
+  },
+  "manualCredentialNotFound": "No Convene Records URL found",
+  "@manualCredentialNotFound": {
+    "description": "Error shown when the pasted text contains no valid convene history URL"
+  },
+  "manualCredentialNotFoundInLog": "No Convene Records URL in this file. Open Convene Records in the game first, then choose it again.",
+  "@manualCredentialNotFoundInLog": {
+    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
+  },
+  "manualCredentialHelpAndroid": "Option 1: Airplane mode\n1. In the game, go to the Convene screen\n2. Turn on airplane mode, then tap Convene Records\n3. The page fails to load: long-press → Select all → Copy\n4. Turn off airplane mode and paste the whole text here\n\nOption 2: You already have a Client.log file\nTap \"Choose Client.log file\" and the app finds the URL for you.",
+  "@manualCredentialHelpAndroid": {
+    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
+  },
+  "manualCredentialHelpWindows": "Choose the Client.log file\n1. Open Convene Records in the game\n2. Tap \"Choose Client.log file\". It is located at:\nGame folder\\Client\\Saved\\Logs\\Client.log\n\nURL from another tool\nA URL obtained with tools such as WuWa Tracker can be pasted directly.",
+  "@manualCredentialHelpWindows": {
+    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
+  },
+  "manualCredentialWarning": "The URL contains your account credentials. Don't share it publicly. It expires after a while.",
+  "@manualCredentialWarning": {
+    "description": "Security warning at the bottom of the manual input help"
+  },
+  "manualCredentialSubmit": "OK",
+  "@manualCredentialSubmit": {
+    "description": "Confirm button of the manual convene record input dialog"
+  },
+  "progressWaitingLog": "Waiting for you to open the Convene Records page in the game...",
+  "@progressWaitingLog": {
+    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
+  },
+  "progressCheckingLogAccess": "Getting ready to read the game log file...",
+  "@progressCheckingLogAccess": {
+    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
+  },
+  "progressLogUnavailableTitle": "Can't get the convene history URL automatically",
+  "@progressLogUnavailableTitle": {
+    "description": "Android waiting screen title when the game log cannot be read automatically"
+  },
+  "logUnavailableNotPaired": "Reading the game log file isn't set up yet. After a one-time setup, every update reads it automatically.",
+  "@logUnavailableNotPaired": {
+    "description": "Reason shown when wireless debugging has not been paired yet"
+  },
+  "logUnavailableNoWifi": "Wireless debugging only works on Wi‑Fi. The app continues automatically once you connect to Wi‑Fi. You can also enter the convene history URL manually.",
+  "@logUnavailableNoWifi": {
+    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
+  },
+  "logRootDeniedHint": "Root was found, but this app wasn't granted root access. To read with root, allow this app in your root manager (for example Magisk's Superuser list), then come back; the app retries automatically.",
+  "@logRootDeniedHint": {
+    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
+  },
+  "logSamsungAutoBlockerHint": "On Samsung devices: If wireless debugging can't be turned on, go to \"Settings\" → \"Security and privacy\" → \"Auto Blocker\" and turn it off.",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
+  "logUnavailableAdbFailed": "Couldn't connect to wireless debugging. The pairing may have expired; please pair again. If it still doesn't work, this device may not support automatic reading. Enter the URL manually instead.",
+  "@logUnavailableAdbFailed": {
+    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
+  },
+  "logUnavailableWirelessOff": "Your device doesn't let this app turn on wireless debugging. Turn it on in the Wireless debugging page and come back; the app continues automatically.",
+  "@logUnavailableWirelessOff": {
+    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
+  },
+  "logUnavailableNetworkNotAllowed": "This Wi‑Fi network isn't allowed for wireless debugging yet. Tap Allow in the system prompt (tick \"Always allow on this network\" so it won't ask again) and the app continues automatically. If you closed the prompt, tap Retry.",
+  "@logUnavailableNetworkNotAllowed": {
+    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
+  },
+  "logUnavailableStorage": "Storage permission is needed to read the game log file.",
+  "@logUnavailableStorage": {
+    "description": "Reason shown on Android 10 or older when storage permission was denied"
+  },
+  "logUnavailableUnsupported": "This device can't read the game log file automatically. Please enter the URL manually.",
+  "@logUnavailableUnsupported": {
+    "description": "Reason shown when the device cannot read the game log automatically"
+  },
+  "actionOpenGame": "Open Wuthering Waves",
+  "@actionOpenGame": {
+    "description": "Button that opens Wuthering Waves from the waiting screen"
+  },
+  "actionOpenWirelessDebugging": "Open Wireless debugging",
+  "@actionOpenWirelessDebugging": {
+    "description": "Button that opens the system Wireless debugging settings page"
+  },
+  "actionRegrantStorage": "Grant permission",
+  "@actionRegrantStorage": {
+    "description": "Button that asks for storage permission again"
+  },
+  "progressLogConnectionLost": "Lost the wireless debugging connection, reconnecting... If it doesn't recover, check your Wi‑Fi or enter the URL manually.",
+  "@progressLogConnectionLost": {
+    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
+  },
+  "progressWirelessLeftOnHint": "Wireless debugging is still on. You can turn it off in system settings.",
+  "@progressWirelessLeftOnHint": {
+    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
+  },
+  "actionSetupLogAccess": "Set up",
+  "@actionSetupLogAccess": {
+    "description": "Waiting screen button that opens the log access setup page"
+  },
+  "actionRepair": "Pair again",
+  "@actionRepair": {
+    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
+  },
+  "setupTitle": "Read Game Log File",
+  "@setupTitle": {
+    "description": "App bar title of the log access setup disclosure page"
+  },
+  "setupWhyTitle": "Why is this needed?",
+  "@setupWhyTitle": {
+    "description": "Disclosure page card title"
+  },
+  "setupWhyBody": "Android doesn't let apps read other apps' files directly. This app uses the built-in Wireless debugging feature to read Wuthering Waves' log file and get the convene history URL from it.",
+  "@setupWhyBody": {
+    "description": "Disclosure page: why the app needs wireless debugging"
+  },
+  "setupWhatTitle": "What this app does",
+  "@setupWhatTitle": {
+    "description": "Disclosure page card title"
+  },
+  "setupWhatBody": "• Reads only Wuthering Waves' log file\n• Disconnects right after reading, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "@setupWhatBody": {
+    "description": "Disclosure page bullet list. Keep the line breaks."
+  },
+  "setupNeedTitle": "Requirements",
+  "@setupNeedTitle": {
+    "description": "Disclosure page card title"
+  },
+  "setupNeedBody": "Android 11 or later, Wi‑Fi, notifications allowed",
+  "@setupNeedBody": {
+    "description": "Disclosure page requirements"
+  },
+  "setupStart": "Start setup",
+  "@setupStart": {
+    "description": "Disclosure page primary button"
+  },
+  "setupUseManual": "Enter the URL manually instead",
+  "@setupUseManual": {
+    "description": "Disclosure page link to manual input instead"
+  },
+  "setupPairTitle": "Pair Wireless Debugging",
+  "@setupPairTitle": {
+    "description": "App bar title of the pairing guide page"
+  },
+  "setupStepDevOptions": "1. Turn on Developer options",
+  "@setupStepDevOptions": {
+    "description": "Pairing guide step 1 title"
+  },
+  "setupStepDevOptionsBody": "1. Open the About page in system Settings (for example \"About phone\" or \"About tablet\")\n2. Find \"Build number\" and tap it 7 times\n3. When you see \"You are now a developer\", come back to this app",
+  "@setupStepDevOptionsBody": {
+    "description": "Pairing guide step 1 instructions. Keep the line breaks."
+  },
+  "setupDevOptionsUndetected": "Developer options are still off. If the system said there was nothing more to do when you tapped \"Build number\" (for example, \"You are already a developer\"), the main Developer options switch is off. Open Developer options, turn on the switch at the top, then come back to this app.",
+  "@setupDevOptionsUndetected": {
+    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
+  },
+  "setupOpenAbout": "Open About page",
+  "@setupOpenAbout": {
+    "description": "Button that opens the system About page"
+  },
+  "setupStepDevOptionsDone": "1. Developer options are on",
+  "@setupStepDevOptionsDone": {
+    "description": "Pairing guide step 1 done"
+  },
+  "setupStepNotifications": "2. Allow notifications",
+  "@setupStepNotifications": {
+    "description": "Pairing guide step 2 title"
+  },
+  "setupStepNotificationsBody": "You'll enter the pairing code in a notification, so allow this app to show notifications.",
+  "@setupStepNotificationsBody": {
+    "description": "Pairing guide step 2 explanation"
+  },
+  "setupAllowNotifications": "Allow notifications",
+  "@setupAllowNotifications": {
+    "description": "Button that requests notification permission"
+  },
+  "setupOpenNotificationSettings": "Open notification settings",
+  "@setupOpenNotificationSettings": {
+    "description": "Button that opens the app's notification settings after the permission was denied"
+  },
+  "setupStepNotificationsDone": "2. Notifications allowed",
+  "@setupStepNotificationsDone": {
+    "description": "Pairing guide step 2 done"
+  },
+  "setupStepPair": "3. Pair",
+  "@setupStepPair": {
+    "description": "Pairing guide step 3 title"
+  },
+  "setupStepPairBody": "1. Tap the button below to open Wireless debugging\n2. Turn on \"Wireless debugging\" and tap \"Pair device with pairing code\"\n3. Swipe down from the top of the screen and, in this app's notification, enter the 6-digit pairing code shown on the Wireless debugging pairing screen",
+  "@setupStepPairBody": {
+    "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "Samsung devices: If the \"Wireless debugging\" switch is greyed out and doesn't respond, go to \"Settings\" → \"Security and privacy\" → \"Auto Blocker\" and turn it off.",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "Wireless debugging only works on Wi‑Fi. Connect to Wi‑Fi first, then tap \"Open Wireless debugging\".",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
+  },
+  "setupWaitingCode": "Waiting for you to enter the pairing code in the notification...\nEnter it while the pairing screen in Wireless debugging is still open.",
+  "@setupWaitingCode": {
+    "description": "Pairing guide while waiting for the code. Keep the line break."
+  },
+  "setupOpenWirelessAgain": "Open Wireless debugging again",
+  "@setupOpenWirelessAgain": {
+    "description": "Button to open Wireless debugging again while waiting"
+  },
+  "setupPairing": "Pairing...",
+  "@setupPairing": {
+    "description": "Shown while pairing and granting permission"
+  },
+  "setupConnectFailedTitle": "Paired, but can't connect to wireless debugging",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "This app is paired with your device but can't connect to wireless debugging. Some devices' systems block apps from connecting to wireless debugging on the device itself.",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "Things to try",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. On the Wireless debugging page, turn it off and on again\n2. Come back to this app and tap Retry\n\nIf it still doesn't work, this device may not support automatic reading. Enter the URL manually instead.",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
+  "setupGrantFailedTitle": "Paired, one more step",
+  "@setupGrantFailedTitle": {
+    "description": "Card title when pairing worked but the permission grant failed"
+  },
+  "setupGrantFailedBody": "Your device has an extra security restriction. Turn on one more option so this app can turn wireless debugging on and off automatically.",
+  "@setupGrantFailedBody": {
+    "description": "Explanation when the permission grant failed"
+  },
+  "setupGrantHowTitle": "How to turn it on",
+  "@setupGrantHowTitle": {
+    "description": "Card title for how to enable the extra option"
+  },
+  "setupGrantHowBody": "1. Open Developer options\n2. Turn on the switch for your device brand:\n• Xiaomi: \"USB debugging (Security settings)\"\n• OPPO / realme: \"Disable permission monitoring\"\nNote: turn on the switch listed above, not \"USB debugging\".\n3. Make sure wireless debugging is on, then come back and tap Retry\n\nCan't find the switch above? Tap Skip below and turn on wireless debugging yourself each update.",
+  "@setupGrantHowBody": {
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
+  },
+  "setupOpenDeveloperOptions": "Open Developer options",
+  "@setupOpenDeveloperOptions": {
+    "description": "Button that opens Developer options"
+  },
+  "setupRetry": "Retry",
+  "@setupRetry": {
+    "description": "Button to retry granting the permission"
+  },
+  "setupSkipGrant": "Skip (turn on wireless debugging yourself each update)",
+  "@setupSkipGrant": {
+    "description": "Link to skip the grant and use manual toggle mode"
+  },
+  "setupDoneTitle": "All set",
+  "@setupDoneTitle": {
+    "description": "Title when setup finished"
+  },
+  "setupDoneBody": "From now on, Update reads the log automatically. No more setup needed.",
+  "@setupDoneBody": {
+    "description": "Body when setup finished"
+  },
+  "setupDoneManualBody": "When you tap Update, turn on wireless debugging when asked.",
+  "@setupDoneManualBody": {
+    "description": "Body when setup finished in manual toggle mode"
+  },
+  "setupDoneReturning": "Returning and starting the update...",
+  "@setupDoneReturning": {
+    "description": "Shown just before returning and starting the update"
+  },
+  "settingsLogAccess": "Game Log File Access",
+  "@settingsLogAccess": {
+    "description": "Settings section title (Android only) for how the app reads the game log"
+  },
+  "settingsLogAccessMethod": "Method",
+  "@settingsLogAccessMethod": {
+    "description": "Settings row label: the current log access method"
+  },
+  "logAccessMethodRoot": "Root",
+  "@logAccessMethodRoot": {
+    "description": "Log access method name: root. 'root' is a technical term, keep it."
+  },
+  "logAccessMethodLegacy": "Direct access",
+  "@logAccessMethodLegacy": {
+    "description": "Log access method name: direct file access on Android 10 or older"
+  },
+  "logAccessMethodWireless": "Wireless debugging",
+  "@logAccessMethodWireless": {
+    "description": "Log access method name: wireless debugging"
+  },
+  "logAccessMethodNone": "Not set up",
+  "@logAccessMethodNone": {
+    "description": "Log access method not set up yet"
+  },
+  "settingsPairingStatus": "Pairing",
+  "@settingsPairingStatus": {
+    "description": "Settings row label: wireless debugging pairing status"
+  },
+  "settingsPaired": "Paired",
+  "@settingsPaired": {
+    "description": "Pairing status: paired and the app can toggle wireless debugging"
+  },
+  "settingsPairedManual": "Paired (turn on wireless debugging manually)",
+  "@settingsPairedManual": {
+    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
+  },
+  "settingsRetryGrant": "Retry permission",
+  "@settingsRetryGrant": {
+    "description": "Settings button to retry granting the permission to toggle wireless debugging"
+  },
+  "settingsSetupLogAccess": "Set up",
+  "@settingsSetupLogAccess": {
+    "description": "Settings button that opens the log access setup page"
+  },
+  "settingsUnpair": "Remove pairing",
+  "@settingsUnpair": {
+    "description": "Settings button to remove the wireless debugging pairing"
+  },
+  "settingsUnpairConfirmTitle": "Remove pairing?",
+  "@settingsUnpairConfirmTitle": {
+    "description": "Confirm dialog title for removing the pairing"
+  },
+  "settingsUnpairConfirmBody": "This deletes this app's pairing key and removes this app's permission to toggle wireless debugging. You'll need to pair again to use wireless debugging later.",
+  "@settingsUnpairConfirmBody": {
+    "description": "Confirm dialog body for removing the pairing"
+  },
+  "settingsUnpairDone": "Pairing removed",
+  "@settingsUnpairDone": {
+    "description": "Title of the dialog after the pairing was removed"
+  },
+  "settingsUnpairDoneBody": "Deleted this app's pairing key and removed its permission to turn wireless debugging on and off.",
+  "@settingsUnpairDoneBody": {
+    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
+  },
+  "settingsUnpairUnreachableTitle": "Pairing key deleted",
+  "@settingsUnpairUnreachableTitle": {
+    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
+  },
+  "settingsUnpairUnreachableBody": "Deleted this app's pairing key, but couldn't connect to wireless debugging this time, so the permission to turn wireless debugging on and off hasn't been removed.",
+  "@settingsUnpairUnreachableBody": {
+    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
+  },
+  "settingsUnpairUnreachableRevokeHint": "This app doesn't use that permission while unpaired. To remove it completely, connect to Wi‑Fi, pair again, then unpair once more.",
+  "@settingsUnpairUnreachableRevokeHint": {
+    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
+  },
+  "settingsUnpairLeftover": "The system's Wireless debugging → Paired devices list will still show \"{name}\". It can no longer connect, so you can leave it; to remove it, tap it and delete it.",
+  "@settingsUnpairLeftover": {
+    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsUnpairLeftoverAlso": "The system's Wireless debugging → Paired devices list also still shows \"{name}\"; tap it to delete it.",
+  "@settingsUnpairLeftoverAlso": {
+    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "progressCredentialReady": "Got the convene history URL. Fetching your convene history starts when you return to this app.",
+  "@progressCredentialReady": {
+    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
+  },
+  "actionShare": "Share",
+  "shareFailed": "Couldn't share",
+  "dialogSaveAsTitle": "Save as",
+  "dialogOpenTitle": "Open",
+  "dialogSelectFolderTitle": "Select folder",
+  "actionSave": "Save",
+  "settingsLogsShare": "Share logs",
+  "logUnavailableGameNotInstalled": "The global version of Wuthering Waves isn't installed on this device. Once it's installed, come back here and it will be detected automatically.",
+  "@logUnavailableGameNotInstalled": {
+    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
+  },
+  "actionRedetectGame": "Check again",
+  "@actionRedetectGame": {
+    "description": "Button that checks again whether Wuthering Waves is installed"
+  },
+  "logChooseGameVersion": "More than one version of Wuthering Waves is installed on this device. Which one should be read?",
+  "@logChooseGameVersion": {
+    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
+  },
+  "gameVersionGooglePlay": "Google Play version",
+  "@gameVersionGooglePlay": {
+    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
+  },
+  "gameVersionGalaxyStore": "Galaxy Store version",
+  "@gameVersionGalaxyStore": {
+    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
+  },
+  "progressGameVersion": "Wuthering Waves version: {name}",
+  "@progressGameVersion": {
+    "description": "Waiting screen line showing which Wuthering Waves version is being read",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Galaxy Store"
+      }
+    }
+  },
+  "actionSwitchGameVersion": "Switch version",
+  "@actionSwitchGameVersion": {
+    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
+  }
+}

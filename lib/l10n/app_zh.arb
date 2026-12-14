@@ -1,0 +1,1394 @@
+{
+  "@@locale": "zh",
+
+  "localeNativeName": "繁體中文",
+  "localeTranslator": "",
+  "localeTranslatorLabel": "翻譯者：{translator}",
+
+  "@localeNativeName": {
+    "description": "Native name of this locale, shown in language picker."
+  },
+  "@localeTranslator": {
+    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
+  },
+  "@localeTranslatorLabel": {
+    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
+    "placeholders": {
+      "translator": { "type": "String" }
+    }
+  },
+
+  "appName": "鳴潮喚取卡池分析",
+
+  "actionUpdate": "更新資料",
+  "actionCancel": "取消",
+  "actionClose": "關閉",
+  "actionPrevPage": "上一頁",
+  "actionNextPage": "下一頁",
+  "actionOpenFolder": "開啟資料夾",
+
+  "navOverview": "綜合",
+  "navSettings": "設定",
+  "navContributors": "貢獻者",
+
+  "gachaTypeCharacter": "角色活動喚取",
+  "gachaTypeWeapon": "武器活動喚取",
+  "gachaTypeStandardCharacter": "角色常駐喚取",
+  "gachaTypeStandardWeapon": "武器常駐喚取",
+  "gachaTypeBeginner": "新手喚取",
+  "gachaTypeBeginnerChoice": "新手自選喚取",
+  "gachaTypeNewVoyageCharacter": "角色新旅喚取",
+  "gachaTypeNewVoyageWeapon": "武器新旅喚取",
+  "gachaTypeCollabCharacter": "角色聯動喚取",
+  "gachaTypeCollabWeapon": "武器聯動喚取",
+  "gachaTypeReverbCharacter": "角色憶旅喚取",
+  "gachaTypeReverbWeapon": "武器憶旅喚取",
+  "gachaTypeCharacterShort": "角色活動",
+  "gachaTypeWeaponShort": "武器活動",
+  "gachaTypeStandardCharacterShort": "角色常駐",
+  "gachaTypeStandardWeaponShort": "武器常駐",
+  "gachaTypeBeginnerShort": "新手",
+  "gachaTypeBeginnerChoiceShort": "新手自選",
+  "gachaTypeNewVoyageCharacterShort": "角色新旅",
+  "gachaTypeNewVoyageWeaponShort": "武器新旅",
+  "gachaTypeCollabCharacterShort": "角色聯動",
+  "gachaTypeCollabWeaponShort": "武器聯動",
+  "gachaTypeReverbCharacterShort": "角色憶旅",
+  "gachaTypeReverbWeaponShort": "武器憶旅",
+
+  "navSectionGacha": "喚取",
+
+  "footerNotSynced": "尚未同步",
+  "footerLastUpdated": "最後更新：{time}",
+  "@footerLastUpdated": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+
+  "relativeNow": "現在",
+  "relativeSecondsAgo": "{count} 秒前",
+  "@relativeSecondsAgo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "relativeMinutesAgo": "{count} 分鐘前",
+  "@relativeMinutesAgo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "relativeHoursAgo": "{count} 小時前",
+  "@relativeHoursAgo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "relativeDaysAgo": "{count} 天前",
+  "@relativeDaysAgo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "relativeMonthsAgo": "{count} 個月前",
+  "@relativeMonthsAgo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "relativeYearsAgo": "{count} 年前",
+  "@relativeYearsAgo": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "uidSwitchTooltip": "切換帳號",
+  "uidNotSynced": "未同步",
+  "uidActiveSuffix": "（活躍）",
+
+  "emptyNoSyncTitle": "尚未同步任何資料",
+  "emptyNoSyncMessage": "點右上 {icon} 開始",
+  "@emptyNoSyncMessage": {
+    "placeholders": { "icon": { "type": "String" } }
+  },
+  "emptyNoRecords": "此卡池無記錄",
+  "emptyNoFilterMatch": "沒有符合條件的記錄",
+  "emptyNoGachaRecords": "尚無喚取記錄",
+
+  "statsTotal": "總抽數",
+  "statsRankCount": "{star} 件數",
+  "@statsRankCount": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsShareOfTotal": "佔總抽 {rate}%",
+  "@statsShareOfTotal": {
+    "placeholders": { "rate": { "type": "String" } }
+  },
+  "statsRarityDistribution": "稀有度分布",
+  "statsItemTypeDistribution": "類型分布",
+  "statsNoData": "無資料",
+
+  "kindUnknown": "未知",
+  "kindCharacter": "角色",
+  "kindWeapon": "武器",
+  "kindItem": "道具",
+
+  "tableTime": "喚取時間",
+  "tableName": "名稱",
+  "tableKind": "類型",
+  "tableRarity": "稀有度",
+  "rarityStar": "{rank}★",
+  "@rarityStar": {
+    "placeholders": { "rank": { "type": "int" } }
+  },
+  "tableTotalIndex": "總抽數",
+  "tableMainPity": "保底內",
+  "tableSortButton": "排序：{column}",
+  "@tableSortButton": {
+    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
+    "placeholders": {
+      "column": {
+        "type": "String"
+      }
+    }
+  },
+  "tableSortDefault": "排序：預設",
+  "@tableSortDefault": {
+    "description": "Sort button text when the records are in their default order"
+  },
+  "tableSortSheetTitle": "排序方式",
+  "@tableSortSheetTitle": {
+    "description": "Title of the bottom sheet that picks the sort column"
+  },
+  "tableMainPityTooltip": "距上一次 {star} 的抽數",
+  "@tableMainPityTooltip": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "sortDirectionDesc": "降序",
+  "sortDirectionAsc": "升序",
+  "sortHintClickToSort": "點擊排序",
+
+  "progressPreparing": "準備中...",
+  "progressPreparingHint": "正在準備資料來源...",
+  "progressWaiting": "等待攔截...",
+  "progressFetching": "抓取中...",
+  "progressDone": "更新完成",
+  "progressFailed": "失敗",
+  "progressOpenGameHint": "請開啟鳴潮 → 喚取 → 喚取記錄",
+  "progressFallbackHint": "（先前的喚取記錄網址已失效，需重新取得）",
+  "progressCaptureUnavailableHint": "無法啟動攔截程式（可能是 Windows 權限提示被拒絕），改為只從遊戲 log 檔偵測。請在遊戲中開啟喚取記錄頁。",
+  "@progressCaptureUnavailableHint": {
+    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
+  },
+  "progressCaptureUnavailableNoGameDirHint": "無法啟動攔截程式（可能是 Windows 權限提示被拒絕），也找不到遊戲資料夾。請按下方「選擇遊戲資料夾」手動指定；或取消後再按一次「更新資料」，並在權限提示中選「是」。",
+  "@progressCaptureUnavailableNoGameDirHint": {
+    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
+  },
+  "progressNotDetectedLink": "已經開啟喚取記錄，卻一直沒有反應？",
+  "@progressNotDetectedLink": {
+    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
+  },
+  "gameDirHelpTitle": "偵測不到喚取記錄",
+  "@gameDirHelpTitle": {
+    "description": "Title of the detection help dialog shown when the convene record is not detected"
+  },
+  "gameDirHelpNotFound": "找不到鳴潮的遊戲資料夾。選擇遊戲資料夾後，本工具也能改從遊戲 log 檔取得喚取記錄網址。",
+  "@gameDirHelpNotFound": {
+    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
+  },
+  "gameDirHelpFound": "目前讀取的遊戲資料夾：{path}。若路徑不正確（例如電腦上裝了多份遊戲），請按「重新選擇」。",
+  "@gameDirHelpFound": {
+    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
+    "placeholders": { "path": { "type": "String" } }
+  },
+  "gameDirHelpReopen": "已設定遊戲資料夾。請回到遊戲，再開啟一次喚取記錄。",
+  "@gameDirHelpReopen": {
+    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
+  },
+  "gameDirInvalid": "這個資料夾裡找不到遊戲 log 檔，請選擇「Wuthering Waves Game」資料夾。",
+  "@gameDirInvalid": {
+    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
+  },
+  "actionChooseGameDir": "選擇遊戲資料夾",
+  "@actionChooseGameDir": {
+    "description": "Button that opens a folder picker to choose the game folder"
+  },
+  "actionRechooseGameDir": "重新選擇",
+  "@actionRechooseGameDir": {
+    "description": "Button to pick a different game folder when one is already set"
+  },
+  "progressFetchingBanner": "正在抓取：{name}",
+  "@progressFetchingBanner": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "progressPoolStatus": "第 {index} / {total} 個卡池，已新增 {count} 筆",
+  "@progressPoolStatus": {
+    "placeholders": {
+      "index": { "type": "int" },
+      "total": { "type": "int" },
+      "count": { "type": "int" }
+    }
+  },
+  "progressDoneSummary": "新增 {count} 筆記錄",
+  "@progressDoneSummary": {
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "progressDoneImagesSummary": "下載 {count} 張物品圖片",
+  "@progressDoneImagesSummary": {
+    "description": "Completion summary additional line: how many official guide-server character images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
+    "placeholders": {
+      "count": { "type": "int" }
+    }
+  },
+  "progressPartialFailed": "⚠ 部分失敗：{names}",
+  "@progressPartialFailed": {
+    "placeholders": { "names": { "type": "String" } }
+  },
+  "progressDoneImportSummary": "已匯入 {accounts} 個帳號：新增 {added} 筆、已存在 {duplicate} 筆",
+  "@progressDoneImportSummary": {
+    "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",
+    "placeholders": {
+      "accounts": { "type": "int" },
+      "added": { "type": "int" },
+      "duplicate": { "type": "int" }
+    }
+  },
+  "progressPartialImportFailed": "⚠ 部分匯入失敗：{uids}",
+  "@progressPartialImportFailed": {
+    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
+    "placeholders": { "uids": { "type": "String" } }
+  },
+  "updateProgressItemDownloading": "下載物品圖片 {done}/{total}",
+  "@updateProgressItemDownloading": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+  "updateProgressItemFetchingData": "取得物品資料 {done}/{total}",
+  "@updateProgressItemFetchingData": {
+    "placeholders": {
+      "done": { "type": "int" },
+      "total": { "type": "int" }
+    }
+  },
+
+  "errorGachaFailed": "重新擷取後仍無法取得記錄，伺服器可能暫時異常，請稍後再試",
+  "errorNoRecords": "此帳號尚無任何卡池記錄",
+  "errorNetwork": "網路連線失敗，請檢查網路後重試",
+  "errorUnexpected": "發生未預期的錯誤，請稍後再試",
+
+  "pageOverviewTitle": "綜合數據（全卡池合計）",
+  "pageOverviewGachaSection": "喚取綜合",
+  "pageBannerRecordList": "記錄列表",
+  "rarityOverviewTitle": "{star} 一覽",
+  "@rarityOverviewTitle": {
+    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
+    "placeholders": { "star": { "type": "String" } }
+  },
+
+  "settingsTitle": "設定",
+  "settingsAppearance": "外觀",
+  "settingsThemeSystem": "跟隨系統",
+  "settingsThemeDark": "深色",
+  "settingsThemeLight": "淺色",
+  "settingsLanguage": "語言",
+  "settingsLocaleSystem": "跟隨系統",
+  "settingsDataLanguage": "資料語言",
+  "settingsDataLanguageDesc": "統一卡池歷史資料的顯示語言，獨立於應用程式介面語言。設定後更新或匯入資料會自動轉換成此語言。",
+  "settingsDataLanguageUnset": "未設定（不轉換）",
+  "settingsDataLanguageUnify": "立即轉換資料語言",
+  "settingsDataLanguageUnifying": "轉換中...",
+  "settingsDataLanguageUnifyDone": "已轉換 {converted} 筆，回查補 ID {backfilled} 筆，{unresolved} 筆無法轉換。",
+  "@settingsDataLanguageUnifyDone": {
+    "placeholders": {
+      "converted": { "type": "int" },
+      "backfilled": { "type": "int" },
+      "unresolved": { "type": "int" }
+    }
+  },
+  "settingsDataLanguageUnifyFailed": "轉換失敗，資料未變更。請檢查網路後重試。",
+  "settingsDataManagement": "資料管理",
+  "settingsGameDir": "遊戲資料夾",
+  "@settingsGameDir": {
+    "description": "Title of the game folder section in the settings page"
+  },
+  "settingsGameDirAuto": "自動偵測：{path}",
+  "@settingsGameDirAuto": {
+    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
+    "placeholders": { "path": { "type": "String" } }
+  },
+  "settingsGameDirManual": "手動設定：{path}",
+  "@settingsGameDirManual": {
+    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
+    "placeholders": { "path": { "type": "String" } }
+  },
+  "settingsGameDirNone": "找不到遊戲資料夾",
+  "@settingsGameDirNone": {
+    "description": "Description when no game folder is set and none can be detected"
+  },
+  "actionClearGameDir": "清除",
+  "@actionClearGameDir": {
+    "description": "Button that clears the manually set game folder"
+  },
+  "settingsCloudSync": "雲端同步",
+  "cloudSyncIntro": "連結 Google 帳號後，喚取記錄會自動備份到你的 Google 雲端硬碟，並在多台裝置間同步。",
+  "cloudSyncUnconfigured": "此建置未設定 Google OAuth 憑證，雲端同步無法使用。",
+  "cloudSyncLink": "連結 Google 帳號",
+  "cloudSyncAwaitingConsent": "已開啟瀏覽器，請在瀏覽器完成授權...",
+  "cloudSyncAwaitingConsentAndroid": "請在 Google 視窗完成授權...",
+  "cloudSyncLinkedAs": "已連結：{email}",
+  "@cloudSyncLinkedAs": {"placeholders": {"email": {"type": "String"}}},
+  "cloudSyncAutoToggle": "自動同步",
+  "cloudSyncAutoToggleHint": "App 啟動與資料變動後自動同步；關閉後仍可手動同步。",
+  "cloudSyncNow": "立即同步",
+  "cloudSyncUnlink": "中斷連結",
+  "cloudSyncUnlinkConfirmTitle": "中斷連結",
+  "cloudSyncUnlinkConfirmBody": "中斷後將停止同步。本機資料與雲端已備份的資料都會保留。",
+  "cloudSyncLastSynced": "上次同步：{time}",
+  "@cloudSyncLastSynced": {"placeholders": {"time": {"type": "String"}}},
+  "cloudSyncNeverSynced": "尚未同步",
+  "cloudSyncErrorNetwork": "同步失敗：網路連線問題，稍後會自動重試。",
+  "cloudSyncErrorBusy": "同步暫緩：目前有更新或匯入進行中，稍後會自動重試。",
+  "cloudSyncErrorSchemaTooNew": "同步已跳過：雲端資料由較新版本的 App 建立，請先更新 App。",
+  "cloudSyncErrorAuthFailed": "授權失敗，請再試一次。",
+  "cloudSyncErrorScopeMissing": "授權未包含雲端硬碟權限。請重新連結，並在 Google 授權頁勾選雲端硬碟資料的存取權。",
+  "cloudSyncReauthRequired": "授權已失效，請重新連結 Google 帳號。",
+  "cloudSyncRemoveFromCloud": "同時從雲端同步資料移除此帳號",
+  "cloudSyncPostAuthTitle": "授權完成",
+  "cloudSyncPostAuthBody": "您可以關閉此分頁，回到應用程式繼續。",
+  "cloudSyncPostAuthScopeMissingTitle": "缺少雲端硬碟權限",
+  "cloudSyncPostAuthScopeMissingBody": "未勾選雲端硬碟資料的存取權。請回到應用程式重新連結，並勾選該權限。",
+  "settingsAccountManagement": "帳號管理",
+  "settingsPrivacySectionTitle": "隱私",
+  "settingsMaskUidInUi": "遮蔽介面中的 UID",
+  "settingsMaskUidInUiHint": "開啟後，畫面與帳號清單中的 UID 會以前 3 碼搭配 • 顯示（例如 123•••••），適合實況或螢幕分享時使用。分享圖、匯出檔案、刪除確認框不受影響。",
+  "settingsAdPrivacyOptions": "廣告隱私權選項",
+  "@settingsAdPrivacyOptions": {
+    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
+  },
+  "settingsAdPrivacyOptionsHint": "變更是否同意顯示個人化廣告。",
+  "@settingsAdPrivacyOptionsHint": {
+    "description": "One-line explanation shown above the ad privacy options button."
+  },
+  "settingsAbout": "關於",
+  "gameNameWuwa": "鳴潮喚取卡池分析",
+  "@gameNameWuwa": {
+    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameNameGenshin": "原神祈願卡池分析",
+  "@gameNameGenshin": {
+    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
+  },
+  "gameVersionsTitle": "所有遊戲版本",
+  "gameVersionsSubtitle": "同一位開發者製作的各遊戲卡池分析工具，資料各自獨立。",
+  "gameVersionsCurrent": "目前使用中",
+  "@gameVersionsCurrent": {
+    "description": "Section heading above the card of the app the user is running."
+  },
+  "gameVersionsInUse": "使用中",
+  "@gameVersionsInUse": {
+    "description": "Status chip on the current app's card."
+  },
+  "gameVersionsOthers": "其他版本",
+  "gameVersionsDeviceNote": "安裝狀態以這台裝置為準",
+  "@gameVersionsDeviceNote": {
+    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
+  },
+  "gameVersionsInstalled": "已安裝",
+  "gameVersionsNotInstalled": "未安裝",
+  "gameVersionsOpen": "開啟",
+  "gameVersionsOpenFailed": "無法開啟，可能已被解除安裝。",
+  "@gameVersionsOpenFailed": {
+    "description": "Snackbar when launching another installed version fails."
+  },
+  "gameVersionsSettingsHint": "查看我們開發的其他遊戲版本，可下載或直接開啟。",
+  "@gameVersionsSettingsHint": {
+    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
+  },
+  "gameVersionsFuture": "未來可能新增更多遊戲...",
+  "settingsAboutVersion": "版本 {version}",
+  "@settingsAboutVersion": {
+    "placeholders": { "version": { "type": "String" } }
+  },
+  "contributorsTitle": "貢獻名單",
+  "contributorsSubtitle": "感謝以下為此軟體貢獻的夥伴！",
+  "contributorsProjectLeader": "專案負責人",
+  "contributorsTesters": "測試人員",
+  "contributorsGithubContributors": "GitHub 貢獻者",
+  "contributorsTranslationReviewer": "翻譯審稿人",
+  "contributorsTranslatedLanguages": "已翻譯語言",
+  "contributorsHelpTranslate": "沒有您的語言嗎？協助我們翻譯！",
+  "contributorsProjectLicense": "專案授權",
+  "contributorsOpenSourceLicenses": "開放原始碼授權",
+
+  "pityRank": "{star} 保底",
+  "@pityRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "pityCurrent": "{current} / {threshold}",
+  "@pityCurrent": {
+    "placeholders": {
+      "current": { "type": "int" },
+      "threshold": { "type": "int" }
+    }
+  },
+  "pityDistance": "距下次保底 {n} 抽",
+  "@pityDistance": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "pityClose": "快保底了！剩餘 {n} 抽",
+  "@pityClose": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "pityGuaranteed": "保底中",
+  "pityNoMainRarity": "暫無 {star}",
+  "@pityNoMainRarity": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "pityAverageInterval": "平均 {n} 抽出",
+  "@pityAverageInterval": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+
+  "timelineNoRecordsForRank": "暫無 {star} 記錄",
+  "@timelineNoRecordsForRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "timelineSinceLast": "{n} 抽",
+  "@timelineSinceLast": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "luckTierLucky": "歐",
+  "luckTierAverage": "普通",
+  "luckTierUnlucky": "非",
+  "timelineNowLabel": "現在",
+  "timelineNowPulls": "已 {n} 抽",
+  "@timelineNowPulls": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+  "timelineNowSinceLast": "距上次 {star} {n} 抽",
+  "@timelineNowSinceLast": {
+    "placeholders": {
+      "star": { "type": "String" },
+      "n": { "type": "int" }
+    }
+  },
+  "timelineNowSinceCrossPool": "從上次 {star} 至今 {n} 抽",
+  "@timelineNowSinceCrossPool": {
+    "placeholders": {
+      "star": { "type": "String" },
+      "n": { "type": "int" }
+    }
+  },
+  "timelineMonthLabel": "{year} / {month}",
+  "@timelineMonthLabel": {
+    "placeholders": {
+      "year": { "type": "String" },
+      "month": { "type": "String" }
+    }
+  },
+
+  "timelineScrollLeft": "往左捲動",
+  "timelineScrollRight": "往右捲動",
+
+  "timelineLoadMore": "載入更多（剩餘 {n} 筆）",
+  "@timelineLoadMore": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+
+  "filterRarityAll": "全部稀有度",
+  "filterRarityRankOnly": "只看 {star}",
+  "@filterRarityRankOnly": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "filterKindAll": "全部類型",
+  "filterSearchHint": "搜尋名稱...",
+  "filterClear": "清除篩選",
+
+  "pagerFirst": "首頁",
+  "pagerLast": "末頁",
+  "pagerJumpTitle": "前往頁數",
+  "pagerJumpLabel": "頁碼（{min}–{max}）",
+  "@pagerJumpLabel": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "pagerJumpCurrent": "目前在第 {page} 頁，共 {total} 筆",
+  "@pagerJumpCurrent": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "pagerJumpGo": "前往",
+  "pagerJumpInvalid": "請輸入 {min}–{max} 的頁碼",
+  "@pagerJumpInvalid": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+
+  "settingsClearActive": "清除目前帳號資料",
+  "settingsClearAll": "清除所有資料",
+
+  "settingsRefetchItemImagesTitle": "強制重抓物品圖片",
+  "@settingsRefetchItemImagesTitle": {
+    "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
+  },
+  "settingsRefetchItemImagesEmpty": "尚無喚取記錄，無物品可重抓",
+  "@settingsRefetchItemImagesEmpty": {
+    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
+  },
+  "confirmRefetchItemImagesTitle": "強制重抓物品圖片",
+  "@confirmRefetchItemImagesTitle": {
+    "description": "Title of the AlertDialog confirming the refetch action."
+  },
+  "confirmRefetchItemImagesBody": "這會清除所有本機物品圖片快取並重新下載角色 icon。詳情圖會在下次開啟物品詳情時依需求下載。依物品數量，可能花費數分鐘的流量與時間。",
+  "@confirmRefetchItemImagesBody": {
+    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
+  },
+  "confirmRefetchItemImagesConfirm": "開始重抓",
+  "@confirmRefetchItemImagesConfirm": {
+    "description": "Confirm button label in the refetch AlertDialog."
+  },
+  "settingsItemData": "物品資料",
+  "@settingsItemData": {
+    "description": "Settings page section title for item metadata controls (non-destructive update)."
+  },
+  "settingsRefreshItemDataDesc": "重新抓取所有物品的最新詳細資料（簡介、圖片清單等），保留已下載的圖片；新增的圖片會在你開啟該物品詳情時才下載。",
+  "@settingsRefreshItemDataDesc": {
+    "description": "Description under the item data section explaining the non-destructive metadata refresh."
+  },
+  "settingsRefreshItemDataTitle": "更新物品資料",
+  "@settingsRefreshItemDataTitle": {
+    "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
+  },
+  "settingsRefreshItemDataEmpty": "尚無喚取記錄，無法更新物品資料",
+  "@settingsRefreshItemDataEmpty": {
+    "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
+  },
+  "confirmRefreshItemDataTitle": "更新物品資料？",
+  "@confirmRefreshItemDataTitle": {
+    "description": "Title of the confirm dialog for the non-destructive item data update."
+  },
+  "confirmRefreshItemDataBody": "將重新抓取所有物品的詳細資料，保留已下載的圖片，新增的圖片會在開啟詳情時才下載。確定要更新嗎？",
+  "@confirmRefreshItemDataBody": {
+    "description": "Body of the confirm dialog for the non-destructive item data update."
+  },
+  "confirmRefreshItemDataConfirm": "開始更新",
+  "@confirmRefreshItemDataConfirm": {
+    "description": "Confirm button label in the item data update dialog."
+  },
+  "progressDoneItemDataSummary": "已更新 {count} 個物品的資料",
+  "@progressDoneItemDataSummary": {
+    "description": "Completion summary main line for the update item data flow: number of items whose metadata was refreshed.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "progressDoneItemDataImagesSummary": "補下載 {count} 張物品圖片",
+  "@progressDoneItemDataImagesSummary": {
+    "description": "Completion line shown only when count > 0: item images back-filled during the update item data flow.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+  "progressDoneItemDataPrunedSummary": "已清理 {count} 個物品的殘留語言資料",
+  "@progressDoneItemDataPrunedSummary": {
+    "description": "Completion line shown only when count > 0: items whose stale-language metadata was pruned.",
+    "placeholders": { "count": { "type": "int" } }
+  },
+
+  "settingsImageCache": "圖片快取",
+  "@settingsImageCache": {
+    "description": "Settings page section title for image cache controls."
+  },
+  "settingsImageCacheTotal": "總計",
+  "@settingsImageCacheTotal": {
+    "description": "Label for total cache size (icon + gallery)."
+  },
+  "settingsImageCacheIcons": "小圖示",
+  "@settingsImageCacheIcons": {
+    "description": "Label for icon cache size (small thumbnails shown in record list)."
+  },
+  "settingsImageCacheGallery": "詳情圖",
+  "@settingsImageCacheGallery": {
+    "description": "Label for gallery cache size (large detail images shown in item dialog)."
+  },
+  "settingsImageCacheCalculating": "計算中...",
+  "@settingsImageCacheCalculating": {
+    "description": "Loading placeholder while scanning cache size."
+  },
+  "settingsImageCacheFailed": "無法讀取快取大小",
+  "@settingsImageCacheFailed": {
+    "description": "Shown when scanning cache size fails (e.g. permission denied)."
+  },
+  "settingsImageCacheClearGallery": "清除詳情圖快取",
+  "confirmClearGalleryCacheTitle": "清除詳情圖快取？",
+  "confirmClearGalleryCacheBody": "將刪除約 {size} 的物品詳情圖檔，小圖示快取保留。下次打開物品詳情時會重新下載。",
+  "@confirmClearGalleryCacheBody": {
+    "placeholders": {
+      "size": { "type": "String" }
+    }
+  },
+  "confirmClearGalleryCacheConfirm": "清除",
+  "settingsImageCacheClearGalleryFailed": "清除詳情圖快取失敗",
+  "settingsExportData": "匯出資料",
+  "settingsImportData": "匯入資料",
+  "settingsImportOtherPlatform": "從其他平台匯入",
+  "platformPickerTitle": "選擇匯入來源平台",
+  "platformPickerRequestHint": "沒有您想要的平台嗎？",
+  "platformPickerRequestLink": "建立 Issue 告訴我們",
+  "platformWuwaTracker": "WuWa Tracker",
+  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
+  "shareImageButton": "生成分享圖",
+  "shareImageDialogTitle": "分享圖設定",
+  "shareImageThemeLabel": "主題",
+  "shareImageThemeDark": "深色",
+  "shareImageThemeLight": "淺色",
+  "shareImageShowFullUid": "在圖上顯示完整 UID",
+  "shareImageShowFullUidHint": "關閉時只顯示前 3 碼，其餘以 • 遮罩",
+  "shareImageUpdatedAt": "資料更新 {time}",
+  "@shareImageUpdatedAt": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "shareImageCopiedOnly": "已複製到剪貼簿",
+  "shareImageSaved": "已儲存：{path}",
+  "@shareImageSaved": {
+    "placeholders": { "path": { "type": "String" } }
+  },
+  "shareImageCopyFailed": "複製到剪貼簿失敗",
+  "shareImageFailed": "分享圖生成失敗",
+  "shareImagePreviewGenerating": "正在產生預覽...",
+  "shareImagePreviewFailed": "預覽產生失敗",
+  "shareImagePreviewZoom": "放大檢視",
+  "exportDialogSuccessTitle": "匯出成功",
+  "exportDialogFailedTitle": "匯出失敗",
+  "settingsExportFailed": "匯出失敗：{error}",
+  "@settingsExportFailed": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "settingsExportSuccess": "已匯出至 {path}",
+  "@settingsExportSuccess": {
+    "placeholders": { "path": { "type": "String" } }
+  },
+  "settingsImportConfirmTitle": "匯入確認",
+  "settingsImportConfirmIntro": "即將匯入 {accounts} 個帳號（共 {records} 筆記錄）：",
+  "@settingsImportConfirmIntro": {
+    "placeholders": {
+      "accounts": { "type": "int" },
+      "records": { "type": "int" }
+    }
+  },
+  "settingsImportConfirmMergeHeader": "下列帳號將與本機資料合併，不會刪除既有記錄：",
+  "settingsImportConfirmNoConflict": "無資料衝突。",
+  "settingsImportConfirmPreserveFooter": "其他現有帳號（{uids}）將保留。",
+  "@settingsImportConfirmPreserveFooter": {
+    "placeholders": { "uids": { "type": "String" } }
+  },
+  "importReasonInvalidFormat": "檔案格式不正確或已損毀",
+  "importReasonIncompatibleVersion": "此備份的資料版本與目前 App 不相容，無法匯入",
+  "importReasonUnreadable": "無法讀取檔案",
+  "importReasonForeignApp": "此檔案不是由本軟體匯出的備份",
+  "importReasonNotPlatformFile": "此檔案不是有效的 {platform} 匯出檔",
+  "@importReasonNotPlatformFile": {
+    "placeholders": { "platform": { "type": "String" } }
+  },
+  "exportReasonWriteFailed": "無法寫入檔案，請確認儲存位置與權限",
+  "settingsImportFailed": "匯入失敗：{reason}",
+  "@settingsImportFailed": {
+    "placeholders": { "reason": { "type": "String" } }
+  },
+
+  "settingsExportSelectTitle": "選擇要匯出的帳號",
+  "settingsImportSelectTitle": "選擇要匯入的帳號",
+  "settingsImportMergeBadge": "合併",
+  "accountsPickerSelectAll": "全選",
+  "accountRecordCount": "{n} 筆記錄",
+  "@accountRecordCount": {
+    "placeholders": { "n": { "type": "int" } }
+  },
+
+  "confirmTitle": "確認操作",
+  "confirmClearActiveBody": "這會永久刪除 UID {uid} 的所有喚取記錄。輸入 UID 確認：",
+  "@confirmClearActiveBody": {
+    "placeholders": { "uid": { "type": "String" } }
+  },
+  "confirmClearAllBody": "這會永久刪除所有帳號的喚取記錄。輸入 DELETE 確認：",
+  "confirmDelete": "刪除",
+  "confirmImport": "匯入",
+  "confirmExport": "匯出",
+  "confirmContinue": "繼續",
+
+  "accountListEmpty": "目前沒有任何帳號",
+  "accountLastUpdated": "最後更新 {time}",
+  "@accountLastUpdated": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "accountActiveTag": "活躍",
+  "accountSetActive": "設為活躍",
+  "accountRemove": "移除",
+  "accountAdd": "新增帳號",
+  "accountAliasLabel": "別名",
+  "accountAliasHint": "為此帳號取一個好記的名稱",
+  "accountAliasNone": "未設定別名",
+  "accountActionEditAlias": "編輯別名",
+  "accountEditAliasTitle": "編輯別名",
+  "accountDragHandleTooltip": "拖曳排序",
+
+  "loadingBootstrap": "載入中...",
+
+  "timelineTopRarityTitle": "{star} 時間軸 ({n})",
+  "@timelineTopRarityTitle": {
+    "placeholders": {
+      "star": { "type": "String" },
+      "n": { "type": "int" }
+    }
+  },
+
+  "bannerTopRarityCountTitle": "各卡池最高稀有度件數",
+  "bannerTopRarityPullsSinceLast": "距上次 {star} {n} 抽",
+  "@bannerTopRarityPullsSinceLast": {
+    "placeholders": {
+      "star": { "type": "String" },
+      "n": { "type": "int" }
+    }
+  },
+
+  "updateTitle": "有新版本 {version} 可用",
+  "@updateTitle": {
+    "placeholders": { "version": { "type": "String" } }
+  },
+  "updateReleasedAt": "發布於 {date}",
+  "@updateReleasedAt": {
+    "placeholders": { "date": { "type": "String" } }
+  },
+  "updateButtonDownload": "前往下載",
+  "updateButtonUpdate": "更新",
+  "updateNotesUnavailable": "目前無法取得更新內容，詳情請見 Google Play。",
+  "updateDownloadingMessage": "正在下載新版本...",
+  "@updateDownloadingMessage": {
+    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
+  },
+  "updateDownloadedMessage": "新版本已下載完成",
+  "@updateDownloadedMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
+  },
+  "updateDownloadingVersionMessage": "正在下載新版本 {version}...",
+  "@updateDownloadingVersionMessage": {
+    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
+    "placeholders": { "version": { "type": "String" } }
+  },
+  "updateDownloadedVersionMessage": "新版本 {version} 已下載完成",
+  "@updateDownloadedVersionMessage": {
+    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
+    "placeholders": { "version": { "type": "String" } }
+  },
+  "updateRestartAction": "重新啟動",
+  "updateInAppUnavailable": "目前無法在 App 內更新，請到 Google Play 更新。",
+  "updateOpenPlayStore": "前往 Google Play",
+  "updateInstallRestartAction": "安裝並重新啟動",
+  "@updateInstallRestartAction": {
+    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
+  },
+  "updateInAppUnavailableWindows": "目前無法在軟體內更新，請到 GitHub 下載新版本。",
+  "@updateInAppUnavailableWindows": {
+    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
+  },
+  "updateOpenGitHub": "前往 GitHub",
+  "@updateOpenGitHub": {
+    "description": "Windows bottom status bar action that opens the latest GitHub release page"
+  },
+  "updateButtonSkip": "跳過此版本",
+  "updateButtonLater": "稍後再說",
+  "updateCheckButton": "檢查更新",
+  "updateChecking": "檢查中...",
+  "updateAlreadyLatest": "已是最新版本",
+  "updateCheckFailed": "檢查更新失敗：{reason}",
+  "@updateCheckFailed": {
+    "placeholders": { "reason": { "type": "String" } }
+  },
+  "updateErrorNetwork": "無法連線，請檢查網路",
+  "updateErrorTimeout": "請求逾時",
+  "updateErrorRateLimited": "GitHub API 配額用盡，請稍後再試",
+  "updateErrorServer": "伺服器錯誤 (HTTP {status})",
+  "@updateErrorServer": {
+    "placeholders": { "status": { "type": "String" } }
+  },
+  "updateErrorFormat": "回應格式異常",
+  "updateErrorPlay": "無法連線到 Google Play，或此版本不是從 Google Play 安裝",
+  "currentReleaseTitle": "目前版本的更新內容",
+  "@currentReleaseTitle": {
+    "description": "Title of the dialog showing release notes for the currently installed version."
+  },
+  "currentReleaseNotFound": "找不到 {version} 對應的更新內容",
+  "@currentReleaseNotFound": {
+    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
+    "placeholders": { "version": { "type": "String" } }
+  },
+  "currentReleaseOpenOnGithub": "前往 GitHub 查看",
+  "@currentReleaseOpenOnGithub": {
+    "description": "Action button: open this release page on github.com in the external browser."
+  },
+  "currentReleaseOpenReleasesPage": "前往 GitHub Releases 頁面",
+  "@currentReleaseOpenReleasesPage": {
+    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
+  },
+  "aboutViewReleaseNotes": "查看更新內容",
+  "@aboutViewReleaseNotes": {
+    "description": "Settings > About: button next to the version label that opens the current-release dialog."
+  },
+  "aboutRateOnPlay": "到 Google Play 評分",
+  "@aboutRateOnPlay": {
+    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
+  },
+  "updateErrorWipeItemImageCache": "清除物品圖片快取失敗：{detail}",
+  "@updateErrorWipeItemImageCache": {
+    "description": "Force-refetch flow: failed to clear the local item-image index or cache directory. {detail} is the sanitized exception message.",
+    "placeholders": {
+      "detail": { "type": "String" }
+    }
+  },
+  "settingsLogs": "Logs 偵錯",
+  "@settingsLogs": {},
+  "settingsLogsHint": "遇到問題時，可匯出 logs 給開發者協助排查。",
+  "@settingsLogsHint": {},
+  "settingsLogsReport": "回報問題",
+  "@settingsLogsReport": {},
+  "settingsLogsExport": "匯出 logs",
+  "@settingsLogsExport": {},
+  "settingsLogsOpenFolder": "開啟 logs 資料夾",
+  "@settingsLogsOpenFolder": {},
+  "settingsLogsClear": "清除所有 logs",
+  "@settingsLogsClear": {},
+  "settingsLogsExportSuccess": "已匯出 logs：{path}",
+  "@settingsLogsExportSuccess": {
+    "placeholders": {
+      "path": { "type": "String" }
+    }
+  },
+  "settingsLogsExportFailed": "logs 匯出失敗：{error}",
+  "@settingsLogsExportFailed": {
+    "placeholders": { "error": { "type": "String" } }
+  },
+  "settingsLogsClearConfirmBody": "這會永久刪除 logs/ 內所有檔案。若回報問題前需要 logs，請先匯出。輸入 CLEAR 確認。",
+
+  "galleryIllustrationLabel": "造型",
+  "@galleryIllustrationLabel": {
+    "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
+  },
+
+  "galleryLuckdrawLabel": "喚取",
+  "@galleryLuckdrawLabel": {
+    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
+  },
+
+  "galleryIconLabel": "圖示",
+  "@galleryIconLabel": {
+    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
+  },
+  "galleryPrevTab": "上一個",
+  "@galleryPrevTab": {
+    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll - it switches the selected gallery page."
+  },
+  "galleryNextTab": "下一個",
+  "@galleryNextTab": {
+    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
+  },
+
+  "detailScrollDown": "往下捲動",
+  "@detailScrollDown": {
+    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
+  },
+
+  "galleryLazyLoadFailed": "圖片載入失敗",
+  "@galleryLazyLoadFailed": {
+    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
+  },
+
+  "actionRetry": "重試",
+  "@actionRetry": {
+    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
+  },
+
+  "actionCopyImage": "複製圖片",
+  "@actionCopyImage": {
+    "description": "Menu item in item detail image overflow menu: copy the current image to clipboard."
+  },
+  "actionSaveImage": "儲存圖片",
+  "@actionSaveImage": {
+    "description": "Menu item in item detail image overflow menu: save the current image to a file."
+  },
+  "actionRefetchImage": "重抓圖片",
+  "@actionRefetchImage": {
+    "description": "Menu item in item detail image overflow menu: re-fetch the current image."
+  },
+  "itemImageSavedTo": "已儲存圖片至 {path}",
+  "@itemImageSavedTo": {
+    "placeholders": { "path": { "type": "String" } },
+    "description": "Snackbar after saving an item detail image to the given path."
+  },
+  "itemImageSaveFailed": "儲存圖片失敗",
+  "@itemImageSaveFailed": {
+    "description": "Snackbar when saving an item detail image fails."
+  },
+  "itemImageCopied": "已複製圖片到剪貼簿",
+  "@itemImageCopied": {
+    "description": "Snackbar after copying an item detail image to clipboard."
+  },
+  "itemImageCopyFailed": "複製圖片失敗",
+  "@itemImageCopyFailed": {
+    "description": "Snackbar when copying an item detail image to clipboard fails."
+  },
+
+  "actionCloseImagePreview": "關閉圖片預覽",
+  "@actionCloseImagePreview": {
+    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
+  },
+
+  "actionZoomIn": "放大",
+  "@actionZoomIn": {
+    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is at fit (a click will zoom in)."
+  },
+
+  "actionZoomOut": "縮小",
+  "@actionZoomOut": {
+    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
+  },
+
+  "actionViewOnEncore": "在 encore.moe 查看",
+  "@actionViewOnEncore": {
+    "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
+  },
+  "progressManualInputLink": "手動輸入喚取記錄網址",
+  "@progressManualInputLink": {
+    "description": "Link on the waiting screen that opens the manual convene record input dialog"
+  },
+  "manualCredentialTitle": "手動輸入喚取記錄網址",
+  "@manualCredentialTitle": {
+    "description": "Title of the manual convene record input dialog"
+  },
+  "manualCredentialHint": "貼上喚取記錄的網址，或包含網址的整段文字。",
+  "@manualCredentialHint": {
+    "description": "Explanation above the text field of the manual input dialog"
+  },
+  "manualCredentialFieldHint": "貼上網址...",
+  "@manualCredentialFieldHint": {
+    "description": "Placeholder of the text field in the manual input dialog"
+  },
+  "manualCredentialPaste": "從剪貼簿貼上",
+  "@manualCredentialPaste": {
+    "description": "Button that pastes the clipboard into the manual input field"
+  },
+  "manualCredentialPickLog": "選擇 Client.log 檔案",
+  "@manualCredentialPickLog": {
+    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
+  },
+  "manualCredentialHowTo": "如何取得網址？",
+  "@manualCredentialHowTo": {
+    "description": "Expandable heading that shows how to get the convene history URL"
+  },
+  "manualCredentialNotFound": "找不到喚取記錄網址",
+  "@manualCredentialNotFound": {
+    "description": "Error shown when the pasted text contains no valid convene history URL"
+  },
+  "manualCredentialNotFoundInLog": "這個檔案裡找不到喚取記錄網址，請先在遊戲開啟喚取記錄再選一次。",
+  "@manualCredentialNotFoundInLog": {
+    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
+  },
+  "manualCredentialHelpAndroid": "方法一：飛航模式\n1. 在遊戲進到「喚取」畫面\n2. 開啟飛航模式，再點「喚取記錄」\n3. 頁面會顯示載入失敗：長按 → 全選 → 複製\n4. 關閉飛航模式，回來貼上整段文字\n\n方法二：已有 Client.log 檔案\n按「選擇 Client.log 檔案」，本程式會自動找出網址。",
+  "@manualCredentialHelpAndroid": {
+    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
+  },
+  "manualCredentialHelpWindows": "選擇 Client.log 檔案\n1. 在遊戲開啟「喚取記錄」\n2. 按「選擇 Client.log 檔案」，位置在：\n遊戲資料夾\\Client\\Saved\\Logs\\Client.log\n\n其他工具取得的網址\n例如 WuWa Tracker 取得的網址，可以直接貼上。",
+  "@manualCredentialHelpWindows": {
+    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
+  },
+  "manualCredentialWarning": "網址含有帳號憑證，請勿公開分享。網址過一段時間會失效。",
+  "@manualCredentialWarning": {
+    "description": "Security warning at the bottom of the manual input help"
+  },
+  "manualCredentialSubmit": "確定",
+  "@manualCredentialSubmit": {
+    "description": "Confirm button of the manual convene record input dialog"
+  },
+  "progressWaitingLog": "等待在遊戲中開啟喚取記錄頁...",
+  "@progressWaitingLog": {
+    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
+  },
+  "progressCheckingLogAccess": "正在準備讀取遊戲 log 檔...",
+  "@progressCheckingLogAccess": {
+    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
+  },
+  "progressLogUnavailableTitle": "無法自動取得喚取記錄網址",
+  "@progressLogUnavailableTitle": {
+    "description": "Android waiting screen title when the game log cannot be read automatically"
+  },
+  "logUnavailableNotPaired": "尚未設定讀取遊戲 log 檔的方式。設定一次之後，每次更新都會自動讀取。",
+  "@logUnavailableNotPaired": {
+    "description": "Reason shown when wireless debugging has not been paired yet"
+  },
+  "logUnavailableNoWifi": "無線偵錯只能在連上 Wi‑Fi 時使用。連上 Wi‑Fi 後就會自動繼續，也可以改用手動輸入喚取記錄網址。",
+  "@logUnavailableNoWifi": {
+    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
+  },
+  "logRootDeniedHint": "偵測到 root，但本 App 沒有取得 root 授權。如果要用 root 讀取，請到 root 工具（例如 Magisk 的「超級使用者」）允許本 App，回到本 App 就會自動重試。",
+  "@logRootDeniedHint": {
+    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
+  },
+  "logSamsungAutoBlockerHint": "三星裝置如果無法開啟無線偵錯，請到「設定」→「安全性與隱私權」→「自動封鎖程式」把它關閉。",
+  "@logSamsungAutoBlockerHint": {
+    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
+  },
+  "logUnavailableAdbFailed": "連不上無線偵錯。可能是配對已失效，請重新配對。如果還是不行，這台裝置可能無法自動讀取，請改用手動輸入網址。",
+  "@logUnavailableAdbFailed": {
+    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
+  },
+  "logUnavailableWirelessOff": "你的裝置不允許本 App 自動開啟無線偵錯。請在無線偵錯頁打開開關，再回到本 App，就會自動繼續。",
+  "@logUnavailableWirelessOff": {
+    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
+  },
+  "logUnavailableNetworkNotAllowed": "這個 Wi‑Fi 還沒允許無線偵錯。請在系統視窗按「允許」（勾選「一律允許透過這個網路執行」之後就不會再問），就會自動繼續。如果已經關掉視窗，請按「重試」。",
+  "@logUnavailableNetworkNotAllowed": {
+    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
+  },
+  "logUnavailableStorage": "需要儲存空間權限才能讀取遊戲 log 檔。",
+  "@logUnavailableStorage": {
+    "description": "Reason shown on Android 10 or older when storage permission was denied"
+  },
+  "logUnavailableUnsupported": "這台裝置無法自動讀取遊戲 log 檔，請改用手動輸入網址。",
+  "@logUnavailableUnsupported": {
+    "description": "Reason shown when the device cannot read the game log automatically"
+  },
+  "actionOpenGame": "開啟鳴潮",
+  "@actionOpenGame": {
+    "description": "Button that opens Wuthering Waves from the waiting screen"
+  },
+  "actionOpenWirelessDebugging": "前往無線偵錯",
+  "@actionOpenWirelessDebugging": {
+    "description": "Button that opens the system Wireless debugging settings page"
+  },
+  "actionRegrantStorage": "重新授權",
+  "@actionRegrantStorage": {
+    "description": "Button that asks for storage permission again"
+  },
+  "progressLogConnectionLost": "與無線偵錯的連線中斷，正在重新連線...如果一直無法恢復，請確認 Wi‑Fi 是否連線，或改用手動輸入網址。",
+  "@progressLogConnectionLost": {
+    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
+  },
+  "progressWirelessLeftOnHint": "無線偵錯仍是開啟的，可以到系統設定自行關閉。",
+  "@progressWirelessLeftOnHint": {
+    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
+  },
+  "actionSetupLogAccess": "設定讀取方式",
+  "@actionSetupLogAccess": {
+    "description": "Waiting screen button that opens the log access setup page"
+  },
+  "actionRepair": "重新配對",
+  "@actionRepair": {
+    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
+  },
+  "setupTitle": "讀取遊戲 log 檔",
+  "@setupTitle": {
+    "description": "App bar title of the log access setup disclosure page"
+  },
+  "setupWhyTitle": "為什麼需要這個設定？",
+  "@setupWhyTitle": {
+    "description": "Disclosure page card title"
+  },
+  "setupWhyBody": "Android 不允許 App 直接讀取其他 App 的檔案。本 App 會透過系統內建的「無線偵錯」，讀取鳴潮的 log 檔，從中取得喚取記錄網址。",
+  "@setupWhyBody": {
+    "description": "Disclosure page: why the app needs wireless debugging"
+  },
+  "setupWhatTitle": "本 App 會做什麼",
+  "@setupWhatTitle": {
+    "description": "Disclosure page card title"
+  },
+  "setupWhatBody": "・只讀取鳴潮的 log 檔\n・讀完立刻中斷連線；無線偵錯若是本 App 打開的，會一併關閉\n・授權自己開關無線偵錯，之後不用再設定\n・可以隨時在設定頁解除",
+  "@setupWhatBody": {
+    "description": "Disclosure page bullet list. Keep the line breaks."
+  },
+  "setupNeedTitle": "使用條件",
+  "@setupNeedTitle": {
+    "description": "Disclosure page card title"
+  },
+  "setupNeedBody": "Android 11 以上、連上 Wi‑Fi、允許通知",
+  "@setupNeedBody": {
+    "description": "Disclosure page requirements"
+  },
+  "setupStart": "開始設定",
+  "@setupStart": {
+    "description": "Disclosure page primary button"
+  },
+  "setupUseManual": "改用手動輸入網址",
+  "@setupUseManual": {
+    "description": "Disclosure page link to manual input instead"
+  },
+  "setupPairTitle": "配對無線偵錯",
+  "@setupPairTitle": {
+    "description": "App bar title of the pairing guide page"
+  },
+  "setupStepDevOptions": "1. 開啟開發人員選項",
+  "@setupStepDevOptions": {
+    "description": "Pairing guide step 1 title"
+  },
+  "setupStepDevOptionsBody": "1. 開啟系統「設定」的「關於」頁面（例如「關於手機」或「關於平板電腦」）\n2. 找到「版本號碼」，連點 7 次\n3. 看到「你已成為開發人員」後回到本 App",
+  "@setupStepDevOptionsBody": {
+    "description": "Pairing guide step 1 instructions. Keep the line breaks."
+  },
+  "setupDevOptionsUndetected": "開發人員選項仍未開啟。如果連點版本號碼時，系統表示不需要再操作（例如「你已經是開發人員」），代表開發人員選項的總開關被關閉了，請到「開發人員選項」開啟最上方的開關後，再回到本 App。",
+  "@setupDevOptionsUndetected": {
+    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
+  },
+  "setupOpenAbout": "開啟「關於」頁面",
+  "@setupOpenAbout": {
+    "description": "Button that opens the system About page"
+  },
+  "setupStepDevOptionsDone": "1. 開發人員選項已開啟",
+  "@setupStepDevOptionsDone": {
+    "description": "Pairing guide step 1 done"
+  },
+  "setupStepNotifications": "2. 允許通知",
+  "@setupStepNotifications": {
+    "description": "Pairing guide step 2 title"
+  },
+  "setupStepNotificationsBody": "配對碼要從通知輸入，請允許本 App 顯示通知。",
+  "@setupStepNotificationsBody": {
+    "description": "Pairing guide step 2 explanation"
+  },
+  "setupAllowNotifications": "允許通知",
+  "@setupAllowNotifications": {
+    "description": "Button that requests notification permission"
+  },
+  "setupOpenNotificationSettings": "前往通知設定",
+  "@setupOpenNotificationSettings": {
+    "description": "Button that opens the app's notification settings after the permission was denied"
+  },
+  "setupStepNotificationsDone": "2. 已允許通知",
+  "@setupStepNotificationsDone": {
+    "description": "Pairing guide step 2 done"
+  },
+  "setupStepPair": "3. 配對",
+  "@setupStepPair": {
+    "description": "Pairing guide step 3 title"
+  },
+  "setupStepPairBody": "1. 按下方按鈕，會跳到「無線偵錯」\n2. 打開「無線偵錯」，點「使用配對碼配對裝置」\n3. 從螢幕頂端往下拉，在本 App 的通知中，輸入「無線偵錯」配對畫面上顯示的 6 位數配對碼",
+  "@setupStepPairBody": {
+    "description": "Pairing guide step 3 instructions. Keep the line breaks."
+  },
+  "setupSamsungAutoBlockerHint": "三星裝置：如果「無線偵錯」的開關是灰色、按了沒反應，請到「設定」→「安全性與隱私權」→「自動封鎖程式」把它關閉。",
+  "@setupSamsungAutoBlockerHint": {
+    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
+  },
+  "setupNoWifi": "無線偵錯只能在連上 Wi‑Fi 時使用。請先連上 Wi‑Fi，再按「前往無線偵錯」。",
+  "@setupNoWifi": {
+    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
+  },
+  "setupWaitingCode": "等待你在通知輸入配對碼...\n配對碼要在「無線偵錯」的配對畫面開著時輸入。",
+  "@setupWaitingCode": {
+    "description": "Pairing guide while waiting for the code. Keep the line break."
+  },
+  "setupOpenWirelessAgain": "再次前往無線偵錯",
+  "@setupOpenWirelessAgain": {
+    "description": "Button to open Wireless debugging again while waiting"
+  },
+  "setupPairing": "配對中...",
+  "@setupPairing": {
+    "description": "Shown while pairing and granting permission"
+  },
+  "setupConnectFailedTitle": "配對成功，但連不上無線偵錯",
+  "@setupConnectFailedTitle": {
+    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedBody": "本 App 已經和裝置配對，但連不上無線偵錯。部分裝置的系統會限制 App 在裝置上連線到無線偵錯。",
+  "@setupConnectFailedBody": {
+    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
+  },
+  "setupConnectFailedHowTitle": "可以試試",
+  "@setupConnectFailedHowTitle": {
+    "description": "Card title for things to try when the app cannot connect to wireless debugging"
+  },
+  "setupConnectFailedHowBody": "1. 到「無線偵錯」頁把開關關掉再打開\n2. 回到本 App 按「重試」\n\n如果還是不行，這台裝置可能無法自動讀取，請改用手動輸入網址。",
+  "@setupConnectFailedHowBody": {
+    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+  },
+  "setupGrantFailedTitle": "配對成功，但還差一步",
+  "@setupGrantFailedTitle": {
+    "description": "Card title when pairing worked but the permission grant failed"
+  },
+  "setupGrantFailedBody": "你的裝置有額外的安全性限制，需要再開啟一個選項，本 App 才能自動開關無線偵錯。",
+  "@setupGrantFailedBody": {
+    "description": "Explanation when the permission grant failed"
+  },
+  "setupGrantHowTitle": "開啟方式",
+  "@setupGrantHowTitle": {
+    "description": "Card title for how to enable the extra option"
+  },
+  "setupGrantHowBody": "1. 到「開發人員選項」\n2. 依裝置品牌打開對應的開關：\n・小米：「USB 偵錯（安全性設定）」\n・OPPO／realme：「停用權限監控」\n注意：要開的不是「USB 偵錯」，是上面列出的開關。\n3. 確認無線偵錯是開著的，再回到本 App 按「重試」\n\n找不到上面的開關？請按下方的「略過」，之後每次更新時手動開啟無線偵錯即可。",
+  "@setupGrantHowBody": {
+    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
+  },
+  "setupOpenDeveloperOptions": "前往開發人員選項",
+  "@setupOpenDeveloperOptions": {
+    "description": "Button that opens Developer options"
+  },
+  "setupRetry": "重試",
+  "@setupRetry": {
+    "description": "Button to retry granting the permission"
+  },
+  "setupSkipGrant": "略過（每次更新時手動開啟無線偵錯）",
+  "@setupSkipGrant": {
+    "description": "Link to skip the grant and use manual toggle mode"
+  },
+  "setupDoneTitle": "設定完成",
+  "@setupDoneTitle": {
+    "description": "Title when setup finished"
+  },
+  "setupDoneBody": "之後按「更新資料」都會自動讀取，不用再設定。",
+  "@setupDoneBody": {
+    "description": "Body when setup finished"
+  },
+  "setupDoneManualBody": "之後按「更新資料」時，請依提示開啟無線偵錯。",
+  "@setupDoneManualBody": {
+    "description": "Body when setup finished in manual toggle mode"
+  },
+  "setupDoneReturning": "即將返回並開始更新...",
+  "@setupDoneReturning": {
+    "description": "Shown just before returning and starting the update"
+  },
+  "settingsLogAccess": "讀取遊戲 log 檔",
+  "@settingsLogAccess": {
+    "description": "Settings section title (Android only) for how the app reads the game log"
+  },
+  "settingsLogAccessMethod": "讀取方式",
+  "@settingsLogAccessMethod": {
+    "description": "Settings row label: the current log access method"
+  },
+  "logAccessMethodRoot": "root",
+  "@logAccessMethodRoot": {
+    "description": "Log access method name: root. 'root' is a technical term, keep it."
+  },
+  "logAccessMethodLegacy": "直接讀取",
+  "@logAccessMethodLegacy": {
+    "description": "Log access method name: direct file access on Android 10 or older"
+  },
+  "logAccessMethodWireless": "無線偵錯",
+  "@logAccessMethodWireless": {
+    "description": "Log access method name: wireless debugging"
+  },
+  "logAccessMethodNone": "尚未設定",
+  "@logAccessMethodNone": {
+    "description": "Log access method not set up yet"
+  },
+  "settingsPairingStatus": "配對狀態",
+  "@settingsPairingStatus": {
+    "description": "Settings row label: wireless debugging pairing status"
+  },
+  "settingsPaired": "已配對",
+  "@settingsPaired": {
+    "description": "Pairing status: paired and the app can toggle wireless debugging"
+  },
+  "settingsPairedManual": "已配對（需手動開啟無線偵錯）",
+  "@settingsPairedManual": {
+    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
+  },
+  "settingsRetryGrant": "重試授權",
+  "@settingsRetryGrant": {
+    "description": "Settings button to retry granting the permission to toggle wireless debugging"
+  },
+  "settingsSetupLogAccess": "設定",
+  "@settingsSetupLogAccess": {
+    "description": "Settings button that opens the log access setup page"
+  },
+  "settingsUnpair": "解除配對",
+  "@settingsUnpair": {
+    "description": "Settings button to remove the wireless debugging pairing"
+  },
+  "settingsUnpairConfirmTitle": "解除配對？",
+  "@settingsUnpairConfirmTitle": {
+    "description": "Confirm dialog title for removing the pairing"
+  },
+  "settingsUnpairConfirmBody": "解除配對會刪除本 App 的配對金鑰，並收回本 App 開關無線偵錯的權限。之後要再使用無線偵錯，需要重新配對。",
+  "@settingsUnpairConfirmBody": {
+    "description": "Confirm dialog body for removing the pairing"
+  },
+  "settingsUnpairDone": "已解除配對",
+  "@settingsUnpairDone": {
+    "description": "Title of the dialog after the pairing was removed"
+  },
+  "settingsUnpairDoneBody": "已刪除本 App 的配對金鑰，並收回「開關無線偵錯」的權限。",
+  "@settingsUnpairDoneBody": {
+    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
+  },
+  "settingsUnpairUnreachableTitle": "已刪除配對金鑰",
+  "@settingsUnpairUnreachableTitle": {
+    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
+  },
+  "settingsUnpairUnreachableBody": "已刪除本 App 的配對金鑰，但這次連不上無線偵錯，「開關無線偵錯」的權限還沒收回。",
+  "@settingsUnpairUnreachableBody": {
+    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
+  },
+  "settingsUnpairUnreachableRevokeHint": "未配對時本 App 不會使用這個權限；想完全收回，可以連上 Wi‑Fi 後重新配對，再解除一次。",
+  "@settingsUnpairUnreachableRevokeHint": {
+    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
+  },
+  "settingsUnpairLeftover": "系統「無線偵錯」的配對清單裡還會留著「{name}」。這筆配對已經無法再連線，可以不用理會；想移除的話，點選它即可刪除。",
+  "@settingsUnpairLeftover": {
+    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "settingsUnpairLeftoverAlso": "系統「無線偵錯」的配對清單裡也還留著「{name}」，點選它即可刪除。",
+  "@settingsUnpairLeftoverAlso": {
+    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "progressCredentialReady": "已取得喚取記錄網址，回到本 App 後就會開始抓取喚取記錄。",
+  "@progressCredentialReady": {
+    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
+  },
+  "actionShare": "分享",
+  "shareFailed": "無法分享",
+  "dialogSaveAsTitle": "另存新檔",
+  "dialogOpenTitle": "開啟",
+  "dialogSelectFolderTitle": "選取資料夾",
+  "actionSave": "儲存",
+  "settingsLogsShare": "分享 logs",
+  "logUnavailableGameNotInstalled": "這台裝置上找不到國際服鳴潮，裝好後回到這裡會自動重新偵測。",
+  "@logUnavailableGameNotInstalled": {
+    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
+  },
+  "actionRedetectGame": "重新偵測",
+  "@actionRedetectGame": {
+    "description": "Button that checks again whether Wuthering Waves is installed"
+  },
+  "logChooseGameVersion": "這台裝置裝了多個版本的鳴潮，要讀取哪一個版本的記錄？",
+  "@logChooseGameVersion": {
+    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
+  },
+  "gameVersionGooglePlay": "Google Play 版",
+  "@gameVersionGooglePlay": {
+    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
+  },
+  "gameVersionGalaxyStore": "Galaxy Store 版",
+  "@gameVersionGalaxyStore": {
+    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
+  },
+  "progressGameVersion": "鳴潮版本：{name}",
+  "@progressGameVersion": {
+    "description": "Waiting screen line showing which Wuthering Waves version is being read",
+    "placeholders": {
+      "name": {
+        "type": "String",
+        "example": "Galaxy Store"
+      }
+    }
+  },
+  "actionSwitchGameVersion": "切換版本",
+  "@actionSwitchGameVersion": {
+    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
+  }
+}

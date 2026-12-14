@@ -1,0 +1,920 @@
+import 'dart:io';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:wuthering_waves_convene_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/state/localization_metadata.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/models/gacha_record.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/services/item_image_index.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/services/timeline_entries.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/state/item_image_index.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/theme/app_theme.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/theme/tokens.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/widgets/banner_colors.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/timeline_node.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/widgets/cards/timeline_vertical.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/widgets/gacha_item_icon.dart';
+import 'package:wuthering_waves_convene_gacha_analyzer/widgets/luck_legend.dart';
+
+TimelineEntry _e(String name, String gachaType, int pulls, DateTime time) =>
+    TimelineEntry(
+      name: name,
+      gachaType: gachaType,
+      time: time,
+      pullsSincePrev: pulls,
+    );
+
+Widget _wrap(Widget Function(BuildContext, BannerColors) build) => MaterialApp(
+  theme: buildDarkTheme(),
+  localizationsDelegates: appLocalizationsDelegates,
+  supportedLocales: AppLocalizations.supportedLocales,
+  home: Scaffold(
+    body: Builder(
+      builder: (ctx) {
+        final colors = BannerColors.of(Theme.of(ctx).brightness);
+        return SizedBox(width: 600, child: build(ctx, colors));
+      },
+    ),
+  ),
+);
+
+/// 在所有 Text.rich 子樹中遞迴找 text 等於 [text] 的 span，回傳其顏色。
+Color? richSpanColor(WidgetTester tester, String text) {
+  TextSpan? search(TextSpan span) {
+    if (span.text == text) return span;
+    for (final child in span.children ?? const <InlineSpan>[]) {
+      if (child is TextSpan) {
+        final r = search(child);
+        if (r != null) return r;
+      }
+    }
+    return null;
+  }
+
+  for (final w in tester.widgetList<Text>(find.byType(Text))) {
+    final span = w.textSpan;
+    if (span is TextSpan) {
+      final r = search(span);
+      if (r != null) return r.style?.color;
+    }
+  }
+  return null;
+}
+
+void main() {
+  testWidgets('every node is centred on the rail', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: [
+            _e('A', '1', 70, DateTime(2026, 6, 2)),
+            _e('B', '2', 30, DateTime(2026, 5, 20)),
+          ],
+          colors: colors,
+          targetRank: 5,
+          nowPulls: 5,
+        ),
+      ),
+    );
+    await tester.pump();
+    final rail = find.byWidgetPredicate((w) => w is Positioned && w.width == 2);
+    final railX = tester.getCenter(rail).dx;
+    expect(find.byType(TimelineNode), findsNWidgets(3));
+    for (final node in find.byType(TimelineNode).evaluate()) {
+      expect(
+        tester.getCenter(find.byWidget(node.widget)).dx,
+        closeTo(railX, 0.5),
+      );
+    }
+  });
+
+  testWidgets('empty + no nowPulls → shows timelineNoRecords', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) =>
+            TimelineVertical(entries: const [], colors: colors, targetRank: 5),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(TimelineVertical)),
+    )!;
+    expect(
+      find.text(l.timelineNoRecordsForRank(l.rarityStar(5))),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('title 參數：顯示於 TimelineVertical 卡片子樹內', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          title: 'X標題',
+          entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(TimelineVertical),
+        matching: find.text('X標題'),
+      ),
+      findsOneWidget,
+    );
+    // 既有內容仍正常顯示
+    expect(find.text('夜蘭'), findsOneWidget);
+  });
+
+  testWidgets('title 參數：空資料分支也顯示標題於卡內', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          title: 'X標題',
+          entries: const [],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(TimelineVertical)),
+    )!;
+    expect(
+      find.descendant(
+        of: find.byType(TimelineVertical),
+        matching: find.text('X標題'),
+      ),
+      findsOneWidget,
+    );
+    // 空資料文案仍存在
+    expect(
+      find.text(l.timelineNoRecordsForRank(l.rarityStar(5))),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('不傳 title（App 既有用法）：完全不顯示標題、行為不變', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    expect(find.text('X標題'), findsNothing);
+    expect(find.text('夜蘭'), findsOneWidget);
+  });
+
+  testWidgets('footerNote 參數：顯示於 TimelineVertical 卡片子樹內（有資料）', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          footerNote: '註腳X',
+          entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(TimelineVertical),
+        matching: find.text('註腳X'),
+      ),
+      findsOneWidget,
+    );
+    // 既有內容仍正常顯示
+    expect(find.text('夜蘭'), findsOneWidget);
+  });
+
+  testWidgets('footerNote 參數：空資料分支也顯示於卡內', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          footerNote: '註腳X',
+          entries: const [],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(TimelineVertical)),
+    )!;
+    expect(
+      find.descendant(
+        of: find.byType(TimelineVertical),
+        matching: find.text('註腳X'),
+      ),
+      findsOneWidget,
+    );
+    // 空資料文案仍存在
+    expect(
+      find.text(l.timelineNoRecordsForRank(l.rarityStar(5))),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('不傳 footerNote（App 既有用法）：完全不顯示、既有內容仍在', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    expect(find.text('註腳X'), findsNothing);
+    expect(find.text('夜蘭'), findsOneWidget);
+  });
+
+  testWidgets('同時傳 title + footerNote：兩者都在 TimelineVertical 子樹內', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          title: 'X標題',
+          footerNote: '註腳X',
+          entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    expect(
+      find.descendant(
+        of: find.byType(TimelineVertical),
+        matching: find.text('X標題'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.descendant(
+        of: find.byType(TimelineVertical),
+        matching: find.text('註腳X'),
+      ),
+      findsOneWidget,
+    );
+    // 既有內容仍正常顯示
+    expect(find.text('夜蘭'), findsOneWidget);
+  });
+
+  testWidgets('fillHeight: true → 卡片外框撐滿父給的有界高度（600）', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => SizedBox(
+          height: 600,
+          child: TimelineVertical(
+            fillHeight: true,
+            entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+            colors: colors,
+            targetRank: 5,
+          ),
+        ),
+      ),
+    );
+    // TimelineVertical 卡片容器（Container with decoration）的高度撐滿到 600。
+    final boxFinder = find.descendant(
+      of: find.byType(TimelineVertical),
+      matching: find.byType(Container),
+    );
+    expect(tester.getSize(boxFinder.first).height, closeTo(600, 0.5));
+    // 內容仍正常顯示（置頂，底部為卡內留白）
+    expect(find.text('夜蘭'), findsOneWidget);
+  });
+
+  testWidgets('fillHeight: true + 內容遠超有界高（300）→ 無 overflow、卡片恆 = 300、內容置頂', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => SizedBox(
+          height: 300,
+          child: TimelineVertical(
+            fillHeight: true,
+            entries: [
+              for (var i = 0; i < 30; i++)
+                _e(
+                  '五星$i',
+                  '301',
+                  80,
+                  DateTime(2026, 1, 1).subtract(Duration(days: 31 * i + 1)),
+                ),
+            ],
+            colors: colors,
+            targetRank: 5,
+          ),
+        ),
+      ),
+    );
+    // 解開內部高約束 + clip → 不可有 RenderFlex overflow / 任何 error。
+    expect(tester.takeException(), isNull);
+    // 卡片外框恆 = 父給的有界高 300（不被內容撐大、也不縮小）。
+    final boxFinder = find.descendant(
+      of: find.byType(TimelineVertical),
+      matching: find.byType(Container),
+    );
+    expect(tester.getSize(boxFinder.first).height, closeTo(300, 0.5));
+    // fillHeight 分支應包一層 ClipRect 負責裁切超出內容。
+    expect(
+      find.descendant(
+        of: find.byType(TimelineVertical),
+        matching: find.byType(ClipRect),
+      ),
+      findsWidgets,
+    );
+    // 最上方（最新）entry 仍可見（內容置頂、未被裁掉）。
+    expect(find.text('五星0'), findsOneWidget);
+  });
+
+  testWidgets('fillHeight: false（預設，App 既有用法）→ 卡片高依內容、未撐滿 600', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => SizedBox(
+          height: 600,
+          child: Align(
+            alignment: Alignment.topCenter,
+            child: TimelineVertical(
+              entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+              colors: colors,
+              targetRank: 5,
+            ),
+          ),
+        ),
+      ),
+    );
+    final boxFinder = find.descendant(
+      of: find.byType(TimelineVertical),
+      matching: find.byType(Container),
+    );
+    expect(tester.getSize(boxFinder.first).height, lessThan(600));
+    expect(find.text('夜蘭'), findsOneWidget);
+  });
+
+  testWidgets('renders entries with month tag per month group', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: [
+            _e('娜維婭', '301', 62, DateTime(2025, 4, 19)),
+            _e('夜蘭', '301', 87, DateTime(2025, 4, 1)),
+            _e('流浪者', '301', 74, DateTime(2025, 3, 1)),
+          ],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    final ctx = tester.element(find.byType(TimelineVertical));
+    final l = AppLocalizations.of(ctx)!;
+    expect(find.text(l.timelineMonthLabel('2025', '04')), findsOneWidget);
+    expect(find.text(l.timelineMonthLabel('2025', '03')), findsOneWidget);
+    expect(find.text('娜維婭'), findsOneWidget);
+    expect(find.text('夜蘭'), findsOneWidget);
+    expect(find.text('流浪者'), findsOneWidget);
+  });
+
+  testWidgets(
+    'nowPulls + isAcrossBanners=true → top row shows cross-pool i18n',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          (ctx, colors) => TimelineVertical(
+            entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+            colors: colors,
+            targetRank: 5,
+            nowPulls: 12,
+            isAcrossBanners: true,
+          ),
+        ),
+      );
+      final l = AppLocalizations.of(
+        tester.element(find.byType(TimelineVertical)),
+      )!;
+      expect(find.text(l.timelineNowLabel), findsOneWidget);
+      expect(
+        find.text(l.timelineNowSinceCrossPool(l.rarityStar(5), 12)),
+        findsOneWidget,
+      );
+      expect(
+        find.text(l.timelineNowSinceLast(l.rarityStar(5), 12)),
+        findsNothing,
+      );
+    },
+  );
+
+  testWidgets(
+    'nowPulls + isAcrossBanners=false → top row shows single-pool i18n',
+    (tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          (ctx, colors) => TimelineVertical(
+            entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+            colors: colors,
+            targetRank: 5,
+            nowPulls: 28,
+          ),
+        ),
+      );
+      final l = AppLocalizations.of(
+        tester.element(find.byType(TimelineVertical)),
+      )!;
+      expect(
+        find.text(l.timelineNowSinceLast(l.rarityStar(5), 28)),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets('empty + nowPulls → renders only Now row, no NoRecords', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: const [],
+          colors: colors,
+          targetRank: 5,
+          nowPulls: 5,
+        ),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(TimelineVertical)),
+    )!;
+    expect(find.text(l.timelineNowLabel), findsOneWidget);
+    expect(
+      find.text(l.timelineNoRecordsForRank(l.rarityStar(5))),
+      findsNothing,
+    );
+  });
+
+  testWidgets('loaded count survives being scrolled out of a lazy list', (
+    tester,
+  ) async {
+    final entries = List<TimelineEntry>.generate(
+      25,
+      (i) => _e('item-$i', '301', 10, DateTime(2025, 4, 28 - i)),
+    );
+    const listKey = Key('outer');
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => ListView(
+          key: listKey,
+          children: [
+            TimelineVertical(entries: entries, colors: colors, targetRank: 5),
+            const SizedBox(height: 5000),
+          ],
+        ),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(TimelineVertical)),
+    )!;
+    await tester.ensureVisible(find.text(l.timelineLoadMore(15)));
+    await tester.tap(find.text(l.timelineLoadMore(15)));
+    await tester.pumpAndSettle();
+
+    await tester.drag(find.byKey(listKey), const Offset(0, -8000));
+    await tester.pumpAndSettle();
+    expect(find.text('item-0'), findsNothing);
+    await tester.drag(find.byKey(listKey), const Offset(0, 8000));
+    await tester.pumpAndSettle();
+
+    expect(find.text('item-19', skipOffstage: false), findsOneWidget);
+    expect(
+      find.text(l.timelineLoadMore(5), skipOffstage: false),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('entries=11 → defaults to first 10 entries only', (tester) async {
+    final entries = List<TimelineEntry>.generate(
+      11,
+      (i) => _e('item-$i', '301', 10, DateTime(2025, 4, 20 - i)),
+    );
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => SingleChildScrollView(
+          child: TimelineVertical(
+            entries: entries,
+            colors: colors,
+            targetRank: 5,
+          ),
+        ),
+      ),
+    );
+    expect(find.text('item-0'), findsOneWidget);
+    expect(find.text('item-9'), findsOneWidget);
+    expect(find.text('item-10'), findsNothing);
+  });
+
+  testWidgets('entries=11 → load more button shows; tap reveals all', (
+    tester,
+  ) async {
+    final entries = List<TimelineEntry>.generate(
+      11,
+      (i) => _e('item-$i', '301', 10, DateTime(2025, 4, 20 - i)),
+    );
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => SingleChildScrollView(
+          child: TimelineVertical(
+            entries: entries,
+            colors: colors,
+            targetRank: 5,
+          ),
+        ),
+      ),
+    );
+    final ctx = tester.element(find.byType(TimelineVertical));
+    final l = AppLocalizations.of(ctx)!;
+
+    // 預設 10 筆 + 按鈕（剩 1 筆）
+    expect(find.text('item-10'), findsNothing);
+    expect(find.text(l.timelineLoadMore(1)), findsOneWidget);
+
+    // 捲動到按鈕再點擊 → 11 筆全顯示，按鈕消失
+    await tester.ensureVisible(find.text(l.timelineLoadMore(1)));
+    await tester.tap(find.text(l.timelineLoadMore(1)));
+    await tester.pumpAndSettle();
+    expect(find.text('item-10'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_more), findsNothing);
+  });
+
+  testWidgets('entries=10 → no load more button', (tester) async {
+    final entries = List<TimelineEntry>.generate(
+      10,
+      (i) => _e('item-$i', '301', 10, DateTime(2025, 4, 20 - i)),
+    );
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => SingleChildScrollView(
+          child: TimelineVertical(
+            entries: entries,
+            colors: colors,
+            targetRank: 5,
+          ),
+        ),
+      ),
+    );
+    expect(find.byIcon(Icons.expand_more), findsNothing);
+  });
+
+  testWidgets('entries=25 → two taps fully expand', (tester) async {
+    final entries = List<TimelineEntry>.generate(
+      25,
+      (i) => _e('item-$i', '301', 10, DateTime(2025, 4, 20 - i)),
+    );
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => SingleChildScrollView(
+          child: TimelineVertical(
+            entries: entries,
+            colors: colors,
+            targetRank: 5,
+          ),
+        ),
+      ),
+    );
+    final ctx = tester.element(find.byType(TimelineVertical));
+    final l = AppLocalizations.of(ctx)!;
+
+    // 預設 10 筆 + 按鈕（剩 15）
+    expect(find.text(l.timelineLoadMore(15)), findsOneWidget);
+
+    // 第一次點擊 → 20 筆 + 按鈕（剩 5）
+    await tester.ensureVisible(find.text(l.timelineLoadMore(15)));
+    await tester.tap(find.text(l.timelineLoadMore(15)));
+    await tester.pumpAndSettle();
+    expect(find.text('item-19'), findsOneWidget);
+    expect(find.text('item-20'), findsNothing);
+    expect(find.text(l.timelineLoadMore(5)), findsOneWidget);
+
+    // 第二次點擊 → 25 筆全顯示，按鈕消失
+    await tester.ensureVisible(find.text(l.timelineLoadMore(5)));
+    await tester.tap(find.text(l.timelineLoadMore(5)));
+    await tester.pumpAndSettle();
+    expect(find.text('item-24'), findsOneWidget);
+    expect(find.byIcon(Icons.expand_more), findsNothing);
+  });
+
+  testWidgets(
+    'signature changed (different dataset) → resets visibleCount to 10',
+    (tester) async {
+      final entriesA = List<TimelineEntry>.generate(
+        25,
+        (i) => _e('a-$i', '301', 10, DateTime(2025, 4, 20 - i)),
+      );
+      final entriesB = List<TimelineEntry>.generate(
+        15,
+        (i) => _e('b-$i', '301', 10, DateTime(2024, 12, 20 - i)),
+      );
+      Widget host(List<TimelineEntry> entries) => _wrap(
+        (ctx, colors) => SingleChildScrollView(
+          child: TimelineVertical(
+            entries: entries,
+            colors: colors,
+            targetRank: 5,
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(host(entriesA));
+      final ctx = tester.element(find.byType(TimelineVertical));
+      final l = AppLocalizations.of(ctx)!;
+
+      // 點一次展開到 20
+      await tester.ensureVisible(find.text(l.timelineLoadMore(15)));
+      await tester.tap(find.text(l.timelineLoadMore(15)));
+      await tester.pumpAndSettle();
+      expect(find.text('a-19'), findsOneWidget);
+
+      // 換 dataset B（length 與 firstTime 都不同）→ reset
+      await tester.pumpWidget(host(entriesB));
+      await tester.pumpAndSettle();
+
+      expect(find.text('b-9'), findsOneWidget); // 第 10 筆
+      expect(find.text('b-10'), findsNothing); // 第 11 筆已不顯示
+      expect(find.text(l.timelineLoadMore(5)), findsOneWidget); // 剩 15-10=5
+    },
+  );
+
+  testWidgets(
+    'same entries reference / signature → keeps expanded state, only clamps',
+    (tester) async {
+      final entries = List<TimelineEntry>.generate(
+        25,
+        (i) => _e('item-$i', '301', 10, DateTime(2025, 4, 20 - i)),
+      );
+      Widget host() => _wrap(
+        (ctx, colors) => SingleChildScrollView(
+          child: TimelineVertical(
+            entries: entries,
+            colors: colors,
+            targetRank: 5,
+          ),
+        ),
+      );
+
+      await tester.pumpWidget(host());
+      final ctx = tester.element(find.byType(TimelineVertical));
+      final l = AppLocalizations.of(ctx)!;
+
+      // 展開到 20
+      await tester.ensureVisible(find.text(l.timelineLoadMore(15)));
+      await tester.tap(find.text(l.timelineLoadMore(15)));
+      await tester.pumpAndSettle();
+      expect(find.text('item-19'), findsOneWidget);
+
+      // 用同樣 entries rebuild — 視為純視覺更新（signature 不變）→ 保持 20
+      await tester.pumpWidget(host());
+      await tester.pumpAndSettle();
+      expect(find.text('item-19'), findsOneWidget);
+      expect(find.text(l.timelineLoadMore(5)), findsOneWidget);
+    },
+  );
+
+  testWidgets('每筆 entry 名稱前顯示 GachaItemIcon', (tester) async {
+    late Directory tempDir;
+    await tester.runAsync(() async {
+      tempDir = await Directory.systemTemp.createTemp('timeline_v_icon_test_');
+    });
+    addTearDown(() async {
+      try {
+        await tempDir.delete(recursive: true);
+      } catch (_) {}
+    });
+    final container = ProviderContainer(
+      overrides: [
+        itemImageIndexStorageProvider.overrideWithValue(
+          ItemImageIndexStorage(tempDir),
+        ),
+        itemImageCacheDirProvider.overrideWithValue(tempDir),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.runAsync(
+      () => container.read(itemImageIndexProvider.notifier).waitForLoad(),
+    );
+
+    final records = [
+      GachaRecord(
+        resourceId: 1001,
+        qualityLevel: 5,
+        resourceType: '角色',
+        cardPoolType: '1',
+        name: '夜蘭',
+        count: 1,
+        time: DateTime(2025, 4, 1),
+      ),
+      GachaRecord(
+        resourceId: 1002,
+        qualityLevel: 5,
+        resourceType: '角色',
+        cardPoolType: '1',
+        name: '納西妲',
+        count: 1,
+        time: DateTime(2025, 3, 1),
+      ),
+    ];
+    final entries = buildTimelineEntries(records, targetRank: 5);
+
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: MaterialApp(
+          theme: buildDarkTheme(),
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            body: Builder(
+              builder: (ctx) {
+                final colors = BannerColors.of(Theme.of(ctx).brightness);
+                return SizedBox(
+                  width: 600,
+                  child: TimelineVertical(
+                    entries: entries,
+                    colors: colors,
+                    targetRank: 5,
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump();
+
+    expect(find.byType(GachaItemIcon), findsNWidgets(entries.length));
+  });
+
+  testWidgets('歐非色：節點名稱依抽數變色（40→success、70→danger）', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: [
+            _e('歐神', '1', 40, DateTime(2025, 4, 1)),
+            _e('非酋', '1', 70, DateTime(2025, 3, 1)),
+          ],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    Color nameColor(String name) =>
+        tester.widget<Text>(find.text(name)).style!.color!;
+    const t = GachaTokens.dark;
+    expect(nameColor('歐神'), t.stateSuccess);
+    expect(nameColor('非酋'), t.stateDanger);
+  });
+
+  testWidgets('歐非色：meta 幾抽 40→stateSuccess、70→stateDanger', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: [
+            _e('歐神', '1', 40, DateTime(2025, 4, 1)),
+            _e('非酋', '1', 70, DateTime(2025, 3, 1)),
+          ],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(TimelineVertical)),
+    )!;
+    const t = GachaTokens.dark;
+    expect(richSpanColor(tester, l.timelineSinceLast(40)), t.stateSuccess);
+    expect(richSpanColor(tester, l.timelineSinceLast(70)), t.stateDanger);
+  });
+
+  testWidgets('showLuckLegend=true 顯示圖例、預設不顯示', (tester) async {
+    Widget build({required bool legend}) => _wrap(
+      (ctx, colors) => TimelineVertical(
+        entries: [_e('歐神', '1', 40, DateTime(2025, 4, 1))],
+        colors: colors,
+        targetRank: 5,
+        showLuckLegend: legend,
+      ),
+    );
+    await tester.pumpWidget(build(legend: false));
+    expect(find.byType(LuckLegend), findsNothing);
+    await tester.pumpWidget(build(legend: true));
+    expect(find.byType(LuckLegend), findsOneWidget);
+  });
+
+  testWidgets(
+    'Tooltip 不被 GachaItemTapTarget 包裝破壞：longPress 名稱會疊出 tooltip overlay',
+    (tester) async {
+      late Directory tempDir;
+      await tester.runAsync(() async {
+        tempDir = await Directory.systemTemp.createTemp('timeline_v_tooltip_');
+      });
+      addTearDown(() async {
+        try {
+          await tempDir.delete(recursive: true);
+        } catch (_) {}
+      });
+      final container = ProviderContainer(
+        overrides: [
+          itemImageIndexStorageProvider.overrideWithValue(
+            ItemImageIndexStorage(tempDir),
+          ),
+          itemImageCacheDirProvider.overrideWithValue(tempDir),
+        ],
+      );
+      addTearDown(container.dispose);
+      await tester.runAsync(
+        () => container.read(itemImageIndexProvider.notifier).waitForLoad(),
+      );
+
+      final records = [
+        GachaRecord(
+          resourceId: 1001,
+          qualityLevel: 5,
+          resourceType: '角色',
+          cardPoolType: '1',
+          name: '夜蘭',
+          count: 1,
+          time: DateTime(2025, 4, 1),
+        ),
+      ];
+      final entries = buildTimelineEntries(records, targetRank: 5);
+
+      await tester.pumpWidget(
+        UncontrolledProviderScope(
+          container: container,
+          child: MaterialApp(
+            theme: buildDarkTheme(),
+            localizationsDelegates: appLocalizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: Scaffold(
+              body: Builder(
+                builder: (ctx) {
+                  final colors = BannerColors.of(Theme.of(ctx).brightness);
+                  return SizedBox(
+                    width: 600,
+                    child: TimelineVertical(
+                      entries: entries,
+                      colors: colors,
+                      targetRank: 5,
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      // 初始：元件內 name 只應有一個。
+      expect(find.text('夜蘭'), findsOneWidget);
+
+      // 長按名稱 → 觸發 Tooltip。Tooltip 在 GachaItemTapTarget 外層,
+      // 應該不被內層 GestureDetector(onTap) 吞掉。
+      await tester.longPress(find.text('夜蘭'));
+      await tester.pumpAndSettle();
+
+      // Tooltip overlay 疊上後,name 應為 2 個（元件內 + overlay）。
+      expect(find.text('夜蘭'), findsNWidgets(2));
+    },
+  );
+
+  testWidgets('on phones a tap on the node or the date shows the name', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: [_e('夜蘭', '301', 87, DateTime(2025, 4, 1))],
+          colors: colors,
+          targetRank: 5,
+        ),
+      ),
+    );
+    final tips = find.descendant(
+      of: find.byType(TimelineVertical),
+      matching: find.byType(Tooltip),
+    );
+    for (final tip in [tips.first, tips.last]) {
+      await tester.tap(tip);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(find.text('夜蘭'), findsNWidgets(2));
+      await tester.pumpAndSettle(const Duration(seconds: 3));
+    }
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+}
