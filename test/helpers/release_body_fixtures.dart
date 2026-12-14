@@ -32,34 +32,34 @@ On top of that, we also did:
 ---
 
 ## What's Changed
-* fix(privacy): mask UIDs in import and export dialogs by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/135
-* chore(deps): bump actions/download-artifact from 7 to 8 by @dependabot[bot] in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/103
-* chore(deps): bump Dart and Rust dependencies from Dependabot by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/139
-* chore(flutter): upgrade to Flutter 3.50.1 and migrate to material_ui by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/140
-* chore(deps): upgrade window_manager to 0.7.2 and screen_retriever to 0.4.2 by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/141
-* feat(review): ask for a Google Play review after successful updates by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/142
-* perf(export): write accounts JSON without indentation by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/144
-* New Crowdin updates by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/143
-* feat(android): show a Samsung Auto Blocker hint when wireless debugging is blocked by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/145
-* New Crowdin updates by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/146
-* New Crowdin updates by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/147
-* feat(android): block the pairing step when the device is not on Wi-Fi by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/148
-* New Crowdin updates by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/149
-* fix(android): detect Wi-Fi connecting while the no-Wi-Fi hint is shown by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/150
-* fix(l10n): clarify grant-failed hint so players stop enabling USB debugging by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/151
-* New Crowdin updates by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/152
-* fix(android): fall back to the Wi-Fi address and tell adb connect failures apart from grant failures by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/153
-* fix(android): stop waiting on the dead adb stream when unpairing by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/155
-* New Crowdin updates by @GoneTone in https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/154
+* fix(privacy): mask UIDs in import and export dialogs by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/135
+* chore(deps): bump actions/download-artifact from 7 to 8 by @dependabot[bot] in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/103
+* chore(deps): bump Dart and Rust dependencies from Dependabot by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/139
+* chore(flutter): upgrade to Flutter 3.50.1 and migrate to material_ui by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/140
+* chore(deps): upgrade window_manager to 0.7.2 and screen_retriever to 0.4.2 by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/141
+* feat(review): ask for a Google Play review after successful updates by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/142
+* perf(export): write accounts JSON without indentation by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/144
+* New Crowdin updates by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/143
+* feat(android): show a Samsung Auto Blocker hint when wireless debugging is blocked by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/145
+* New Crowdin updates by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/146
+* New Crowdin updates by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/147
+* feat(android): block the pairing step when the device is not on Wi-Fi by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/148
+* New Crowdin updates by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/149
+* fix(android): detect Wi-Fi connecting while the no-Wi-Fi hint is shown by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/150
+* fix(l10n): clarify grant-failed hint so players stop enabling USB debugging by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/151
+* New Crowdin updates by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/152
+* fix(android): fall back to the Wi-Fi address and tell adb connect failures apart from grant failures by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/153
+* fix(android): stop waiting on the dead adb stream when unpairing by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/155
+* New Crowdin updates by @GoneTone in https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/pull/154
 
 
-**Full Changelog**: https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/compare/v1.10.0...v1.11.0
+**Full Changelog**: https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/compare/v1.10.0...v1.11.0
 
 ---
 
 ## 下載 Download
 
-<a href="https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/releases/download/v1.11.0/Wuthering_Waves_Convene_Gacha_Analyzer-Setup-1.11.0.exe"><img src="https://raw.githubusercontent.com/GoneTone/wuthering-waves-convene-gacha-analyzer/master/docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a> <a href="https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+<a href="https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/releases/download/v1.11.0/Silver_Palace_Revelation_Gacha_Analyzer-Setup-1.11.0.exe"><img src="https://raw.githubusercontent.com/GoneTone/silver-palace-revelation-gacha-analyzer/master/docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a> <a href="https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
 
 > [!CAUTION]
 > Google Play 版需要經過商店審核，通常會比這裡晚幾小時到幾天才更新到這個版本；商店還沒出現新版本時請稍後再查看。
@@ -74,7 +74,7 @@ On top of that, we also did:
 
 Please help us translate this software!
 
-<https://crowdin.com/project/wuthering-waves-convene-gacha-analyzer>
+<https://crowdin.com/project/silver-palace-revelation-gacha-analyzer>
 
 ## 支援其他遊戲的版本 Versions for Other Games
 

@@ -74,6 +74,7 @@
         <package android:name="com.kurogame.wutheringwaves.global"/>
         <package android:name="com.kurogame.wutheringwaves.samsung"/>
         <!-- 「所有遊戲版本」頁偵測與開啟同一位開發者的其他 App（SisterAppsChannel）。 -->
+        <package android:name="tw.reh.wuwa.gacha"/>
         <package android:name="tw.reh.genshin.gacha"/>
         <intent>
             <action android:name="android.intent.action.MAIN"/>

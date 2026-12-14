@@ -97,7 +97,7 @@ Future<File> _installerFile(ProviderContainer container, String version) async {
 }
 
 /// 測試用的安裝位置。
-const _location = r'C:\Program Files\Wuthering_Waves_Convene_Gacha_Analyzer\';
+const _location = r'C:\Program Files\Silver_Palace_Revelation_Gacha_Analyzer\';
 
 /// 測試用 [PlayUpdateGateway]：回傳固定 [info]，[error] 非 null 時改拋出。
 class _FakePlayGateway implements PlayUpdateGateway {

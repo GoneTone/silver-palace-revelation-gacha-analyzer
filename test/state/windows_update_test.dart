@@ -46,7 +46,7 @@ class _FlushLog extends Fake implements LogService {
 }
 
 /// 測試用的安裝位置（與 Inno 寫入登錄檔相同，帶結尾 `\`）。
-const _location = r'C:\Program Files\Wuthering_Waves_Convene_Gacha_Analyzer\';
+const _location = r'C:\Program Files\Silver_Palace_Revelation_Gacha_Analyzer\';
 
 /// 收集 [Logger.root] 的記錄訊息，測試結束自動取消監聽。
 List<String> _collectLogs() {
@@ -437,7 +437,7 @@ void main() {
       expect(
         calls.first,
         contains(
-          r"-FilePath 'C:\Program Files\Wuthering_Waves_Convene_Gacha_Analyzer\wuthering_waves_convene_gacha_analyzer.exe'",
+          r"-FilePath 'C:\Program Files\Silver_Palace_Revelation_Gacha_Analyzer\silver_palace_revelation_gacha_analyzer.exe'",
         ),
       );
       expect(calls.first, contains("-FilePath '${installer('1.13.0').path}'"));

@@ -55,7 +55,7 @@ class _FakeApps extends SisterApps {
   }
 }
 
-const _wuwa = 'Wuthering Waves Convene Gacha Analyzer';
+const _current = 'Silver Palace Revelation Gacha Analyzer';
 const _genshin = 'Genshin Impact Wish Gacha Analyzer';
 const _openKey = ValueKey('gameVersions.open.genshin');
 
@@ -110,18 +110,21 @@ void main() {
     tester,
   ) async {
     await pump(tester);
-    final wuwaTop = tester.getTopLeft(find.text(_wuwa)).dy;
-    expect(wuwaTop, lessThan(tester.getTopLeft(find.text(_genshin)).dy));
+    final currentTop = tester.getTopLeft(find.text(_current)).dy;
+    expect(currentTop, lessThan(tester.getTopLeft(find.text(_genshin)).dy));
     expect(find.text('In use'), findsOneWidget);
     expect(find.textContaining('v1.11.0'), findsOneWidget);
-    expect(find.byKey(const ValueKey('gameVersions.open.wuwa')), findsNothing);
+    expect(
+      find.byKey(const ValueKey('gameVersions.open.silverPalace')),
+      findsNothing,
+    );
   });
 
   testWidgets('installed sibling shows installed chip and open button', (
     tester,
   ) async {
     await pump(tester);
-    expect(find.text('Installed'), findsOneWidget);
+    expect(find.text('Installed'), findsNWidgets(otherGameVersions.length));
     expect(find.byKey(_openKey), findsOneWidget);
     await tester.tap(find.byKey(_openKey));
     await tester.pumpAndSettle();
@@ -133,15 +136,15 @@ void main() {
   ) async {
     apps.installedVersion = '1.9.0';
     await pump(tester);
-    expect(find.text('Installed'), findsOneWidget);
-    expect(find.text('v1.9.0'), findsOneWidget);
+    expect(find.text('Installed'), findsNWidgets(otherGameVersions.length));
+    expect(find.text('v1.9.0'), findsNWidgets(otherGameVersions.length));
   });
 
   testWidgets('installed sibling without version shows only the chip', (
     tester,
   ) async {
     await pump(tester);
-    expect(find.text('Installed'), findsOneWidget);
+    expect(find.text('Installed'), findsNWidgets(otherGameVersions.length));
     // 只有目前使用中那張卡片帶版本號。
     expect(find.textContaining(RegExp(r'^v\d')), findsOneWidget);
   });
@@ -151,7 +154,7 @@ void main() {
   ) async {
     apps.nextInstalled = () async => false;
     await pump(tester);
-    expect(find.text('Not installed'), findsOneWidget);
+    expect(find.text('Not installed'), findsNWidgets(otherGameVersions.length));
     expect(find.byKey(_openKey), findsNothing);
   });
 
@@ -164,7 +167,7 @@ void main() {
     expect(find.byKey(_openKey), findsNothing);
     pending.complete(true);
     await tester.pumpAndSettle();
-    expect(find.text('Installed'), findsOneWidget);
+    expect(find.text('Installed'), findsNWidgets(otherGameVersions.length));
   });
 
   testWidgets('every card shows three links with the right urls', (
@@ -200,6 +203,7 @@ void main() {
       find.text("Couldn't open it. It may have been uninstalled."),
       findsOneWidget,
     );
+    // 只重新偵測開啟失敗的那一個。
     expect(apps.checks, before + 1);
     expect(find.text('Not installed'), findsOneWidget);
   });
@@ -234,16 +238,16 @@ void main() {
     apps.nextInstalled = () async => false;
     showPage.value = true;
     await tester.pumpAndSettle();
-    expect(apps.checks, 2);
-    expect(find.text('Not installed'), findsOneWidget);
+    expect(apps.checks, 2 * otherGameVersions.length);
+    expect(find.text('Not installed'), findsNWidgets(otherGameVersions.length));
   });
 
   testWidgets('status chip dot is smaller than the state icons', (
     tester,
   ) async {
     await pump(tester);
-    expect(tester.widget<Icon>(find.byIcon(Icons.circle)).size, 8);
-    expect(tester.widget<Icon>(find.byIcon(Icons.check)).size, 14);
+    expect(tester.widget<Icon>(find.byIcon(Icons.circle).first).size, 8);
+    expect(tester.widget<Icon>(find.byIcon(Icons.check).first).size, 14);
   });
 
   testWidgets('resume re-detects without flashing not installed', (
@@ -255,10 +259,10 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump();
-    expect(find.text('Installed'), findsOneWidget);
+    expect(find.text('Installed'), findsNWidgets(otherGameVersions.length));
     pending.complete(false);
     await tester.pumpAndSettle();
-    expect(find.text('Not installed'), findsOneWidget);
+    expect(find.text('Not installed'), findsNWidgets(otherGameVersions.length));
   });
 
   testWidgets('phone portrait puts open as a full-width 48dp bottom button', (

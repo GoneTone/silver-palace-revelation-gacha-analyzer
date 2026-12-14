@@ -197,7 +197,7 @@ void main() {
         : (
             l.updateInAppUnavailableWindows,
             l.updateOpenGitHub,
-            'https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/releases/latest',
+            'https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/releases/latest',
           );
 
     /// 把目前平台的 notifier 設為 [phase]。

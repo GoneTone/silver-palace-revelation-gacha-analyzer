@@ -51,7 +51,7 @@ const String _pageUrl = 'https://github.com/o/r/releases/tag/v1.0.0';
 /// v1.11.0 下載段落的 Windows 安裝檔網址。
 const String _exeUrl =
     '${AppRepo.githubUrl}/releases/download/v1.11.0/'
-    'Wuthering_Waves_Convene_Gacha_Analyzer-Setup-1.11.0.exe';
+    'Silver_Palace_Revelation_Gacha_Analyzer-Setup-1.11.0.exe';
 
 /// Google Play 商店頁網址。
 const String _playUrl =

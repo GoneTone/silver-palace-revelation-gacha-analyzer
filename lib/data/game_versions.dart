@@ -8,6 +8,9 @@ enum GameVersionId {
 
   /// 原神祈願卡池分析。
   genshin,
+
+  /// 白銀之城破幕卡池分析。
+  silverPalace,
 }
 
 /// 同一位開發者製作的一個遊戲版本（各姐妹專案這份清單內容一致）。
@@ -61,6 +64,9 @@ String _wuwaName(AppLocalizations l) => l.gameNameWuwa;
 /// 原神的在地化 App 名稱（const 清單需要 top-level function）。
 String _genshinName(AppLocalizations l) => l.gameNameGenshin;
 
+/// 白銀之城的在地化 App 名稱（const 清單需要 top-level function）。
+String _silverPalaceName(AppLocalizations l) => l.gameNameSilverPalace;
+
 /// 所有遊戲版本（含本 App），順序固定。新增遊戲時各姐妹專案都要補同一筆。
 const List<GameVersion> kGameVersions = [
   GameVersion(
@@ -81,6 +87,16 @@ const List<GameVersion> kGameVersions = [
     windowsAppId: '{50C50DF7-CB14-4D51-9618-0E5116DDA065}',
     windowsExeName: 'genshin_impact_wish_gacha_analyzer.exe',
     iconAsset: 'assets/game_versions/genshin.png',
+  ),
+  GameVersion(
+    id: GameVersionId.silverPalace,
+    name: _silverPalaceName,
+    githubUrl:
+        'https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer',
+    playPackage: 'tw.reh.silverpalace.gacha',
+    windowsAppId: '{2ADE7146-8ACD-405B-AD53-2B269EEC7311}',
+    windowsExeName: 'silver_palace_revelation_gacha_analyzer.exe',
+    iconAsset: 'assets/game_versions/silver_palace.png',
   ),
 ];
 

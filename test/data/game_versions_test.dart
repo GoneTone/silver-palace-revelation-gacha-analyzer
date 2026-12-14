@@ -14,13 +14,22 @@ void main() {
     expect(currentGameVersion.githubUrl, AppRepo.githubUrl);
     expect(currentGameVersion.windowsAppId, WindowsInstaller.appId);
     expect(currentGameVersion.windowsExeName, WindowsInstaller.exeName);
-    expect(currentGameVersion.playPackage, 'tw.reh.wuwa.gacha');
+    expect(currentGameVersion.playPackage, 'tw.reh.silverpalace.gacha');
+  });
+
+  test('currentGameVersion is Silver Palace', () {
+    expect(currentGameVersion.id, GameVersionId.silverPalace);
+    expect(
+      currentGameVersion.githubUrl,
+      'https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer',
+    );
   });
 
   test('list order is fixed and others exclude self', () {
     expect(kGameVersions.map((v) => v.id), [
       GameVersionId.wuwa,
       GameVersionId.genshin,
+      GameVersionId.silverPalace,
     ]);
     expect(otherGameVersions, isNot(contains(currentGameVersion)));
     expect(otherGameVersions, hasLength(kGameVersions.length - 1));
@@ -54,6 +63,13 @@ void main() {
     expect(genshin.windowsAppId, '{50C50DF7-CB14-4D51-9618-0E5116DDA065}');
     expect(genshin.windowsExeName, 'genshin_impact_wish_gacha_analyzer.exe');
     expect(genshin.playPackage, 'tw.reh.genshin.gacha');
+    final silverPalace = byId[GameVersionId.silverPalace]!;
+    expect(silverPalace.windowsAppId, '{2ADE7146-8ACD-405B-AD53-2B269EEC7311}');
+    expect(
+      silverPalace.windowsExeName,
+      'silver_palace_revelation_gacha_analyzer.exe',
+    );
+    expect(silverPalace.playPackage, 'tw.reh.silverpalace.gacha');
   });
 
   test('Android whitelist and package queries match the version list', () {

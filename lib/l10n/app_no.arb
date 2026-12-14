@@ -472,6 +472,10 @@
   "@gameNameGenshin": {
     "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
   },
+  "gameNameSilverPalace": "Silver Palace Revelation Gacha Analyzer",
+  "@gameNameSilverPalace": {
+    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
+  },
   "gameVersionsTitle": "Alle spillversjoner",
   "gameVersionsSubtitle": "Gacha-analyseverktøy for ulike spill fra samme utvikler. Hver app har sine egne data.",
   "gameVersionsCurrent": "Brukes nå",

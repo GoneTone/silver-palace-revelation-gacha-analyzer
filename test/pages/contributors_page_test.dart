@@ -69,7 +69,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/graphs/contributors',
+        'https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/graphs/contributors',
       ),
       findsOneWidget,
     );
@@ -89,7 +89,7 @@ void main() {
     expect(find.textContaining('沒有您的語言嗎'), findsOneWidget);
     expect(
       find.text(
-        'https://crowdin.com/project/wuthering-waves-convene-gacha-analyzer',
+        'https://crowdin.com/project/silver-palace-revelation-gacha-analyzer',
       ),
       findsOneWidget,
     );

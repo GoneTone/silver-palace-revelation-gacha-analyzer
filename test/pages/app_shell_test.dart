@@ -631,7 +631,7 @@ void main() {
       await tester.tap(find.text(l.updateOpenGitHub));
       await tester.pumpAndSettle();
       expect(launcher.launched, [
-        'https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/releases/latest',
+        'https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/releases/latest',
       ]);
       expect(find.text(l.updateInAppUnavailableWindows), findsNothing);
       expect(tester.getSize(statusBar()).height, 0);

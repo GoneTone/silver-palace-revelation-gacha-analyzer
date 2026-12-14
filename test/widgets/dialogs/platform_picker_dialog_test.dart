@@ -105,7 +105,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(launcher.launched, [
-      'https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/issues/new/choose',
+      'https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/issues/new/choose',
     ]);
     expect(find.text('選擇匯入來源平台'), findsOneWidget);
     expect(_completed, isFalse);

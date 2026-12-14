@@ -469,7 +469,7 @@ void main() {
   });
 
   group('installer asset', () {
-    const setup = 'Wuthering_Waves_Convene_Gacha_Analyzer-Setup-1.2.0.exe';
+    const setup = 'Silver_Palace_Revelation_Gacha_Analyzer-Setup-1.2.0.exe';
     final hex =
         'd92ed22396ebfcbf98225b3f3dfd8a518998478e59819827c088e9bf620e3aa8';
 

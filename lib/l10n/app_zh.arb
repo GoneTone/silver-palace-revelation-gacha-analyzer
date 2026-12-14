@@ -368,6 +368,10 @@
   "@gameNameGenshin": {
     "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
   },
+  "gameNameSilverPalace": "白銀之城破幕卡池分析",
+  "@gameNameSilverPalace": {
+    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
+  },
   "gameVersionsTitle": "所有遊戲版本",
   "gameVersionsSubtitle": "同一位開發者製作的各遊戲卡池分析工具，資料各自獨立。",
   "gameVersionsCurrent": "目前使用中",

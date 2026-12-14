@@ -34,12 +34,12 @@ const translationReviewers = <Contributor>[
 
 /// GitHub 貢獻者圖表頁面 URL。
 const githubContributorsUrl =
-    'https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/graphs/contributors';
+    'https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/graphs/contributors';
 
 /// Crowdin 翻譯專案 URL。
 const translationCrowdinUrl =
-    'https://crowdin.com/project/wuthering-waves-convene-gacha-analyzer';
+    'https://crowdin.com/project/silver-palace-revelation-gacha-analyzer';
 
 /// 授權條款 URL。
 const licenseUrl =
-    'https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/blob/master/LICENSE';
+    'https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/blob/master/LICENSE';

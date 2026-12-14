@@ -472,6 +472,10 @@
   "@gameNameGenshin": {
     "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
   },
+  "gameNameSilverPalace": "Silver Palace Revelation Gacha Analyzer",
+  "@gameNameSilverPalace": {
+    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
+  },
   "gameVersionsTitle": "모든 게임 버전",
   "gameVersionsSubtitle": "같은 개발자가 만든 게임별 뽑기 분석 도구입니다. 데이터는 앱마다 따로 저장됩니다.",
   "gameVersionsCurrent": "현재 사용 중",

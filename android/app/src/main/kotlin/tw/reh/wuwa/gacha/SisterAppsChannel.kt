@@ -21,7 +21,7 @@ class SisterAppsChannel(private val activity: Activity, messenger: BinaryMesseng
         const val CHANNEL = "tw.reh.wuwa.gacha/sister_apps"
         private const val TAG = "app.gameVersions"
         /** 與 Dart 端 `kGameVersions` 的套件名稱一致（test/data/game_versions_test.dart 會核對）。 */
-        private val ALLOWED = setOf("tw.reh.wuwa.gacha", "tw.reh.genshin.gacha")
+        private val ALLOWED = setOf("tw.reh.wuwa.gacha", "tw.reh.genshin.gacha", "tw.reh.silverpalace.gacha")
     }
 
     private val channel = MethodChannel(messenger, CHANNEL).also { it.setMethodCallHandler(this) }

@@ -472,6 +472,10 @@
   "@gameNameGenshin": {
     "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
   },
+  "gameNameSilverPalace": "Silver Palace Revelation Gacha Analyzer",
+  "@gameNameSilverPalace": {
+    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
+  },
   "gameVersionsTitle": "Tất cả phiên bản trò chơi",
   "gameVersionsSubtitle": "Công cụ phân tích gacha cho nhiều trò chơi của cùng một nhà phát triển. Mỗi ứng dụng lưu dữ liệu riêng.",
   "gameVersionsCurrent": "Đang sử dụng",

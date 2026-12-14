@@ -1,6 +1,6 @@
 ## Download 下載
 
-<a href="{{INSTALLER_URL}}"><img src="https://raw.githubusercontent.com/GoneTone/wuthering-waves-convene-gacha-analyzer/master/docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a> <a href="https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
+<a href="{{INSTALLER_URL}}"><img src="https://raw.githubusercontent.com/GoneTone/silver-palace-revelation-gacha-analyzer/master/docs/images/en/download-windows.svg" alt="Download for Windows" height="80"></a> <a href="https://play.google.com/store/apps/details?id=tw.reh.wuwa.gacha"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="80"></a>
 
 > [!CAUTION]
 > The Google Play version must pass store review, so it usually updates to this version a few hours to a few days later than this page. If the store doesn't show the new version yet, please check back later.
@@ -15,10 +15,11 @@ Please help us translate this software!
 
 請協助我們將軟體翻譯成各國語言！
 
-<https://crowdin.com/project/wuthering-waves-convene-gacha-analyzer>
+<https://crowdin.com/project/silver-palace-revelation-gacha-analyzer>
 
 ## Versions for Other Games 支援其他遊戲的版本
 
+- Wuthering Waves 鳴潮：<https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer>
 - Genshin Impact 原神：<https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer>
 - More games may be supported in the future... 未來可能新增支援更多遊戲...
 
