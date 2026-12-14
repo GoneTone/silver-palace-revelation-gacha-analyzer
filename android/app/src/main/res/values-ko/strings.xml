@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">명조: 워더링 웨이브 튜닝 분석기</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">무선 디버깅 페어링</string>
     <string name="pairing_searching_title">페어링 서비스를 찾는 중</string>
     <string name="pairing_searching_text">무선 디버깅에서 “페어링 코드로 기기 페어링”을 누르세요</string>

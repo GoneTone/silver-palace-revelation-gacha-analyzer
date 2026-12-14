@@ -1,6 +1,6 @@
 # scripts/build_installer/build_release.ps1
 #
-# Wuthering Waves Convene Gacha Analyzer — Windows 一鍵打包腳本
+# Silver Palace Revelation Gacha Analyzer — Windows 一鍵打包腳本
 #
 # 流程：
 #   1. 從 pubspec.yaml 讀版本號
@@ -167,7 +167,7 @@ else {
 }
 
 # --- 5. 報告產物 -------------------------------------------------------------
-$Output = Join-Path $InstallerDir "Wuthering_Waves_Convene_Gacha_Analyzer-Setup-$Version.exe"
+$Output = Join-Path $InstallerDir "Silver_Palace_Revelation_Gacha_Analyzer-Setup-$Version.exe"
 Write-Host ""
 Write-Host "Done! Output:" -ForegroundColor Green
 Write-Host "  $Output" -ForegroundColor Cyan

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Analisador de Invocações de Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Pareamento da depuração por Wi‑Fi</string>
     <string name="pairing_searching_title">Procurando o serviço de pareamento</string>
     <string name="pairing_searching_text">Na Depuração por Wi‑Fi, toque em \"Parear o dispositivo com um código de pareamento\"</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wuthering Waves idézéselemző</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Vezeték nélküli hibakeresés párosítása</string>
     <string name="pairing_searching_title">Párosítási szolgáltatás keresése</string>
     <string name="pairing_searching_text">A Vezeték nélküli hibakeresésben koppintson az „Eszköz párosítása párosítókóddal” elemre</string>

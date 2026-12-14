@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wuthering Waves Zusammenrufen-Analyse</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Kopplung für Debugging über WLAN</string>
     <string name="pairing_searching_title">Kopplungsdienst wird gesucht</string>
     <string name="pairing_searching_text">Tippe unter „Debugging über WLAN“ auf „Gerät mit Kopplungscode koppeln“</string>

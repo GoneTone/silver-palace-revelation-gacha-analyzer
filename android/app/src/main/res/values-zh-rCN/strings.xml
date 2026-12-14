@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">鸣潮唤取卡池分析</string>
+    <string name="app_name">白银之城破幕卡池分析</string>
     <string name="pairing_channel">无线调试配对</string>
     <string name="pairing_searching_title">正在寻找配对服务</string>
     <string name="pairing_searching_text">请在「无线调试」点「使用配对码配对设备」</string>

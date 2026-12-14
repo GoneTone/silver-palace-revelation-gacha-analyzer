@@ -148,7 +148,7 @@ void main() {
     );
     expect(
       bundle,
-      contains('Wuthering Waves Convene Gacha Analyzer log bundle'),
+      contains('Silver Palace Revelation Gacha Analyzer log bundle'),
     );
     expect(bundle, contains('app_version: 9.9.9'));
     expect(bundle, contains('os: TestOS'));

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Analisador de Invocações de Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Sincronização da depuração sem fios</string>
     <string name="pairing_searching_title">A procurar o serviço de sincronização</string>
     <string name="pairing_searching_text">Em Depuração sem fios, toque em \"Sincronizar dispositivo com código de sincronização\"</string>

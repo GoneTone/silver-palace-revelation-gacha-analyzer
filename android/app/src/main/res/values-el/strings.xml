@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Αναλυτής Convene για Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Σύζευξη ασύρματου εντοπισμού σφαλμάτων</string>
     <string name="pairing_searching_title">Αναζήτηση υπηρεσίας σύζευξης</string>
     <string name="pairing_searching_text">Στον Ασύρματο εντοπισμό σφαλμάτων, πατήστε «Σύζευξη συσκευής με κωδικό σύζευξης»</string>

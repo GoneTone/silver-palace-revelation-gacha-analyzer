@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wuthering Waves Convene -analysaattori</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Langattoman virheenkorjauksen laitepari</string>
     <string name="pairing_searching_title">Etsitään laiteparipalvelua</string>
     <string name="pairing_searching_text">Napauta Langattomassa virheenkorjauksessa ”Muodosta laitepari laiteparikoodilla”</string>

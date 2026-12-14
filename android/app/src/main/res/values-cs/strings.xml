@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Analyzátor přivolání Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Párování bezdrátového ladění</string>
     <string name="pairing_searching_title">Hledání služby párování</string>
     <string name="pairing_searching_text">V Bezdrátovém ladění klepněte na „Spárovat zařízení pomocí párovacího kódu“</string>

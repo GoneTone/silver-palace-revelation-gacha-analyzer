@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wuthering Waves Çağrı Analizcisi</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Kablosuz hata ayıklama eşlemesi</string>
     <string name="pairing_searching_title">Eşleme hizmeti aranıyor</string>
     <string name="pairing_searching_text">Kablosuz hata ayıklamada \"Cihazı eşleme koduyla eşle\"ye dokunun</string>

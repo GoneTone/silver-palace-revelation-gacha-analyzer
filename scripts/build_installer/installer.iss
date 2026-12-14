@@ -1,15 +1,15 @@
 ; scripts/build_installer/installer.iss
 ;
-; Wuthering Waves Convene Gacha Analyzer — Inno Setup 安裝檔
+; Silver Palace Revelation Gacha Analyzer — Inno Setup 安裝檔
 ;
 ; 編譯方式：
 ;   ISCC.exe /DMyAppVersion=1.0.0 scripts\build_installer\installer.iss
 ;
 ; AppId 為本產品專屬的固定 GUID，任何情況下不得變更（會破壞升級路徑）；與前身版本不同 GUID 以避免被當成升級而覆蓋安裝。
 
-#define MyAppId       "{27F3CD23-7E15-4570-8EBB-79D2801C9C85}"
-#define MyAppName     "Wuthering Waves Convene Gacha Analyzer"
-#define MyAppExeName  "wuthering_waves_convene_gacha_analyzer.exe"
+#define MyAppId       "{2ADE7146-8ACD-405B-AD53-2B269EEC7311}"
+#define MyAppName     "Silver Palace Revelation Gacha Analyzer"
+#define MyAppExeName  "silver_palace_revelation_gacha_analyzer.exe"
 #define MyAppPublisher "GoneTone"
 #define MyAppURL      "https://github.com/GoneTone"
 
@@ -38,7 +38,7 @@ VersionInfoProductTextVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
 AppPublisherURL={#MyAppURL}
 AppCopyright=Copyright (C) 2020-{#GetDateTimeString('yyyy','','')} {#MyAppPublisher}
-DefaultDirName={commonpf}\Wuthering_Waves_Convene_Gacha_Analyzer
+DefaultDirName={commonpf}\Silver_Palace_Revelation_Gacha_Analyzer
 DefaultGroupName={#MyAppName}
 DisableDirPage=no
 PrivilegesRequired=admin
@@ -56,7 +56,7 @@ Compression=lzma2/ultra
 SolidCompression=yes
 WizardStyle=windows11 dynamic
 OutputDir=..\..\build\installer
-OutputBaseFilename=Wuthering_Waves_Convene_Gacha_Analyzer-Setup-{#MyAppVersion}
+OutputBaseFilename=Silver_Palace_Revelation_Gacha_Analyzer-Setup-{#MyAppVersion}
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"
@@ -200,10 +200,10 @@ var
   CaParentDir: String;
 begin
   Exec(ExpandConstant('{sys}\certutil.exe'),
-    '-user -delstore Root "Wuthering Waves Convene Gacha Analyzer Root CA"', '',
+    '-user -delstore Root "Silver Palace Revelation Gacha Analyzer Root CA"', '',
     SW_SHOWNORMAL, ewWaitUntilTerminated, ResultCode);
   Log('uninstall: certutil -delstore Root exit code ' + IntToStr(ResultCode));
-  CaParentDir := ExpandConstant('{userappdata}\wuthering_waves_convene_gacha_analyzer');
+  CaParentDir := ExpandConstant('{userappdata}\silver_palace_revelation_gacha_analyzer');
   if not DelTree(CaParentDir + '\ca', True, True, True) then
     Log('uninstall: DelTree failed for ' + CaParentDir + '\ca');
   // 上層資料夾只放 ca；空了才移除，RemoveDir 遇到非空資料夾會直接失敗。
@@ -218,7 +218,7 @@ procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   UserDataDir: String;
 begin
-  UserDataDir := ExpandConstant('{userappdata}\tw.reh\wuthering_waves_convene_gacha_analyzer');
+  UserDataDir := ExpandConstant('{userappdata}\tw.reh\silver_palace_revelation_gacha_analyzer');
   case CurUninstallStep of
     usUninstall:
       begin
@@ -226,7 +226,7 @@ begin
         ReleaseWinDivertLock;
         ShouldRemoveUserData :=
           MsgBox(
-            FmtMessage(CustomMessage('UninstallRemoveDataBody'), ['wuthering_waves_convene_gacha_analyzer',
+            FmtMessage(CustomMessage('UninstallRemoveDataBody'), ['silver_palace_revelation_gacha_analyzer',
               '%APPDATA%\tw.reh\']),
             mbConfirmation,
             MB_YESNO or MB_DEFBUTTON2

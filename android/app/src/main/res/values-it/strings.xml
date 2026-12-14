@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wuthering Waves – Analizzatore convocazioni</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Accoppiamento debug wireless</string>
     <string name="pairing_searching_title">Ricerca del servizio di accoppiamento</string>
     <string name="pairing_searching_text">In Debug wireless, tocca «Accoppia dispositivo con codice di accoppiamento»</string>

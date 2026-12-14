@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">鳴潮集音分析ツール</string>
+    <string name="app_name">白銀の城撃幕分析ツール</string>
     <string name="pairing_channel">ワイヤレスデバッグのペア設定</string>
     <string name="pairing_searching_title">ペア設定サービスを探しています</string>
     <string name="pairing_searching_text">「ワイヤレスデバッグ」で「ペア設定コードによるデバイスのペア設定」をタップしてください</string>

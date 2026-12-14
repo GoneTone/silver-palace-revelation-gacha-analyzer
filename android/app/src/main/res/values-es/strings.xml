@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Analizador de Invocaciones de Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Vinculación de depuración inalámbrica</string>
     <string name="pairing_searching_title">Buscando el servicio de vinculación</string>
     <string name="pairing_searching_text">En Depuración inalámbrica, toca \"Vincular dispositivo con código de vinculación\"</string>

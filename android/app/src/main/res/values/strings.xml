@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wuthering Waves Convene Gacha Analyzer</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Wireless debugging pairing</string>
     <string name="pairing_searching_title">Looking for the pairing service</string>
     <string name="pairing_searching_text">In Wireless debugging, tap \"Pair device with pairing code\"</string>

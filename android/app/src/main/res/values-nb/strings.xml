@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wuthering Waves Convene-analyse</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Tilkobling for trådløs feilsøking</string>
     <string name="pairing_searching_title">Ser etter tilkoblingstjenesten</string>
     <string name="pairing_searching_text">Trykk på «Koble til enheten med tilkoblingskode» i Trådløs feilsøking</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Анализатор сазива за Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Упаривање за бежично отклањање грешака</string>
     <string name="pairing_searching_title">Тражи се услуга упаривања</string>
     <string name="pairing_searching_text">У „Бежичном отклањању грешака“ додирните „Упари уређај помоћу кода за упаривање“</string>

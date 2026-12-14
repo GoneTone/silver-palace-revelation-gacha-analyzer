@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Аналізатор скликань Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Підключення бездротового налагодження</string>
     <string name="pairing_searching_title">Пошук служби підключення</string>
     <string name="pairing_searching_text">У розділі «Бездротове налагодження» натисніть «Підключити пристрій за допомогою коду»</string>

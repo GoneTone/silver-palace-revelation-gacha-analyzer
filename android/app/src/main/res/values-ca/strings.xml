@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Analitzador de convocacions de Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Vinculació de la depuració sense fil</string>
     <string name="pairing_searching_title">S\'està cercant el servei de vinculació</string>
     <string name="pairing_searching_text">A Depuració sense fil, toca «Vincula el dispositiu amb un codi de vinculació»</string>

@@ -1,10 +1,10 @@
 # Project-level configuration.
 cmake_minimum_required(VERSION 3.14)
-project(wuthering_waves_convene_gacha_analyzer LANGUAGES CXX)
+project(silver_palace_revelation_gacha_analyzer LANGUAGES CXX)
 
 # The name of the executable created for the application. Change this to change
 # the on-disk name of your application.
-set(BINARY_NAME "wuthering_waves_convene_gacha_analyzer")
+set(BINARY_NAME "silver_palace_revelation_gacha_analyzer")
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
 # versions of CMake.

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Trình phân tích triệu hồi Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Ghép nối gỡ lỗi không dây</string>
     <string name="pairing_searching_title">Đang tìm dịch vụ ghép nối</string>
     <string name="pairing_searching_text">Trong Gỡ lỗi không dây, nhấn “Ghép nối thiết bị bằng mã ghép nối”</string>

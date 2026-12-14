@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">鳴潮喚取卡池分析</string>
+    <string name="app_name">白銀之城破幕卡池分析</string>
     <string name="pairing_channel">無線偵錯配對</string>
     <string name="pairing_searching_title">正在尋找配對服務</string>
     <string name="pairing_searching_text">請在「無線偵錯」點「使用配對碼配對裝置」</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Wuthering Waves – Analyseur de Convier</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Association du débogage sans fil</string>
     <string name="pairing_searching_title">Recherche du service d\'association</string>
     <string name="pairing_searching_text">Dans Débogage sans fil, appuyez sur « Associer l\'appareil avec un code d\'association »</string>

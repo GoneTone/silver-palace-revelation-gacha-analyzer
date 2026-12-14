@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">ตัววิเคราะห์การอัญเชิญ Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">การจับคู่สำหรับการแก้ไขข้อบกพร่องแบบไร้สาย</string>
     <string name="pairing_searching_title">กำลังค้นหาบริการจับคู่</string>
     <string name="pairing_searching_text">ในการแก้ไขข้อบกพร่องแบบไร้สาย ให้แตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่”</string>

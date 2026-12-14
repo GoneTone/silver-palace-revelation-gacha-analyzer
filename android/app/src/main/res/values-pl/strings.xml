@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Analizator przywołań Wuthering Waves</string>
+    <string name="app_name">Silver Palace Revelation Gacha Analyzer</string>
     <string name="pairing_channel">Parowanie debugowania bezprzewodowego</string>
     <string name="pairing_searching_title">Szukam usługi parowania</string>
     <string name="pairing_searching_text">W Debugowaniu bezprzewodowym dotknij „Sparuj urządzenie za pomocą kodu parowania”</string>
