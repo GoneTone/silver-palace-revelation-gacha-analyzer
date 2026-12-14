@@ -66,7 +66,7 @@ void main() {
     const text = '''
 {
   "schema_version": 2,
-  "app": "wuthering_waves_convene_gacha_analyzer",
+  "app": "silver_palace_revelation_gacha_analyzer",
   "exported_at": "2026-05-12T08:30:00.000Z",
   "app_version": "1.0.0",
   "last_active_uid": null,
@@ -89,6 +89,17 @@ void main() {
 {
   "schema_version": 2,
   "app": "genshin_impact_wish_gacha_analyzer",
+  "accounts": []
+}
+''';
+    expect(() => importAccounts(text), throwsA(isA<ForeignBundleException>()));
+  });
+
+  test('Wuthering Waves bundle → ForeignBundleException', () {
+    const text = '''
+{
+  "schema_version": 2,
+  "app": "wuthering_waves_convene_gacha_analyzer",
   "accounts": []
 }
 ''';
@@ -174,7 +185,7 @@ void main() {
         '''
 {
   "schema_version": 2,
-  "app": "wuthering_waves_convene_gacha_analyzer",
+  "app": "silver_palace_revelation_gacha_analyzer",
   "exported_at": "2026-05-12T08:30:00.000Z",
   "app_version": "1.0.0",
   "last_active_uid": null,

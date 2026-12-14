@@ -36,7 +36,7 @@ bool cloudSyncConfiguredFor({
 }) => clientId.isNotEmpty && (android || clientSecret.isNotEmpty);
 
 /// Google Drive appDataFolder 內的同步檔名，內容即 AccountsBundle JSON。
-const String cloudSyncFileName = 'wuwa_convene_sync.json';
+const String cloudSyncFileName = 'silver_palace_revelation_sync.json';
 
 /// 要求的 OAuth scopes：appDataFolder 最小權限＋email（設定頁顯示已連結帳號）。
 const List<String> cloudSyncScopes = [

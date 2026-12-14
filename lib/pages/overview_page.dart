@@ -202,7 +202,8 @@ class OverviewPage extends ConsumerWidget {
     await generateAndShareImage(
       context: context,
       l: l,
-      suggestedName: 'wuwa_convene_share_overview_${fileTimestamp()}.png',
+      suggestedName:
+          'silver_palace_revelation_share_overview_${fileTimestamp()}.png',
       recordsForPreload: activeData.banners.values.expand((records) => records),
       buildCard: (icon, options) => ShareCard.overview(
         l: l,

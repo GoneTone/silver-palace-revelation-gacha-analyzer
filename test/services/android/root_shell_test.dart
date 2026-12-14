@@ -40,7 +40,7 @@ class _FakeSu implements Process {
 
   void _onLine(String line) {
     if (line.startsWith('echo') || line.startsWith('printf')) {
-      final marker = RegExp(r'__wuwa_end_\w+__').firstMatch(line)!.group(0)!;
+      final marker = RegExp(r'__sp_end_\w+__').firstMatch(line)!.group(0)!;
       if (_pending == hangOn) return;
       final out = reply(_pending!);
       if (out == null) {

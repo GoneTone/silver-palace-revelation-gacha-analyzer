@@ -281,9 +281,8 @@ class AdbKeyStore {
 
   /// 金鑰在裝置「已配對的裝置」清單顯示的名稱。
   ///
-  /// 系統讀名稱時遇到空白就截斷，所以不能有空格。只影響之後的新配對；改名前配對的仍顯示舊名（`wuwa-gacha`），
-  /// 連線靠金鑰本身，舊配對照樣能用。
-  static const keyName = 'wuwa-convene-analyzer';
+  /// 系統讀名稱時遇到空白就截斷，所以不能有空格。
+  static const keyName = 'silver-palace-revelation-analyzer';
 
   /// 底層 secure storage。
   final FlutterSecureStorage _storage;

@@ -5,7 +5,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.da
 /// 本軟體的匯出識別字串，寫入備份檔的 `app` 欄位供匯入端辨識來源。
 ///
 /// 值對齊 pubspec 套件名；姐妹專案（原神）為 `genshin_impact_wish_gacha_analyzer`，天生相異。
-const String accountsBundleAppId = 'wuthering_waves_convene_gacha_analyzer';
+const String accountsBundleAppId = 'silver_palace_revelation_gacha_analyzer';
 
 /// 匯入檔的 schema 版本高於目前 App 支援版本時拋出，供 UI 給出「版本過新，請更新 App」訊息。
 class UnsupportedSchemaVersionException implements Exception {

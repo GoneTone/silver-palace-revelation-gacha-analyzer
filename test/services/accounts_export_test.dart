@@ -70,7 +70,7 @@ void main() {
       now: DateTime.utc(2026, 5, 12),
     );
     final decoded = jsonDecode(out) as Map<String, dynamic>;
-    expect(decoded['app'], 'wuthering_waves_convene_gacha_analyzer');
+    expect(decoded['app'], 'silver_palace_revelation_gacha_analyzer');
   });
 
   test('exports only the byUid subset it was given', () {

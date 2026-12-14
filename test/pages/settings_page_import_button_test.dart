@@ -257,7 +257,7 @@ void main() {
     (tester) async {
       final json = jsonEncode({
         'schema_version': 2,
-        'app': 'wuthering_waves_convene_gacha_analyzer',
+        'app': 'silver_palace_revelation_gacha_analyzer',
         'exported_at': '2026-05-12T08:30:00.000Z',
         'app_version': '1.0.0',
         'last_active_uid': null,

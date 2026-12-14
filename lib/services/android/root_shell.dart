@@ -60,7 +60,7 @@ class RootShell {
 
   /// 本 session 的結束標記（隨機，避免和檔案內容撞到）。
   final _marker =
-      '__wuwa_end_${Random.secure().nextInt(1 << 32).toRadixString(16)}__';
+      '__sp_end_${Random.secure().nextInt(1 << 32).toRadixString(16)}__';
 
   /// 常駐的 `su` 程序；尚未啟動或已結束時為 null。
   Process? _process;

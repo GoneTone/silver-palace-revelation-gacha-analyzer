@@ -208,7 +208,10 @@ void main() {
       await tester.tap(find.widgetWithText(FilledButton, l.actionSave));
       await pumpUntil(tester, () => saves.isNotEmpty);
       expect(saves, hasLength(1));
-      expect(saves.single.name, matches(r'^wuwa_convene_backup_.+\.json$'));
+      expect(
+        saves.single.name,
+        matches(r'^silver_palace_revelation_backup_.+\.json$'),
+      );
       expect(saves.single.ext, 'json');
       expect(saves.single.mime, 'application/json');
       expect(utf8.decode(saves.single.bytes), contains('1001'));
@@ -219,7 +222,7 @@ void main() {
   );
 
   testWidgets(
-    'sharing a backup sends wuwa_convene_backup_<stamp>.json as application/json',
+    'sharing a backup sends silver_palace_revelation_backup_<stamp>.json as application/json',
     (tester) async {
       final l = await pump(tester, android: true);
       await openBackupPicker(tester, l);
@@ -227,7 +230,10 @@ void main() {
       await pumpUntil(tester, () => shares.isNotEmpty);
       expect(saves, isEmpty);
       expect(shares, hasLength(1));
-      expect(shares.single.name, matches(r'^wuwa_convene_backup_.+\.json$'));
+      expect(
+        shares.single.name,
+        matches(r'^silver_palace_revelation_backup_.+\.json$'),
+      );
       expect(shares.single.mime, 'application/json');
       expect(find.text(l.shareFailed), findsNothing);
     },

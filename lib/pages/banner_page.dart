@@ -549,7 +549,8 @@ class _BannerPageState extends ConsumerState<BannerPage> {
     await generateAndShareImage(
       context: context,
       l: l,
-      suggestedName: 'wuwa_convene_share_${type.key}_${fileTimestamp()}.png',
+      suggestedName:
+          'silver_palace_revelation_share_${type.key}_${fileTimestamp()}.png',
       recordsForPreload: records,
       buildCard: (icon, options) => ShareCard.banner(
         l: l,
