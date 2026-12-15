@@ -322,9 +322,6 @@ class GachaRepository extends Notifier<GachaState> {
     final debut = gachaTypeFor('4001');
     final debutCount = state.byUid[uid]?.banners[debut.key]?.length ?? 0;
     final skipDebut = debutCount >= debut.primaryPity.threshold;
-    if (skipDebut) {
-      _captureLog.info('debut pool skipped, records=$debutCount');
-    }
     return [
       for (final t in gachaTypes)
         if (!(skipDebut && t.key == debut.key)) t.key,
@@ -360,7 +357,14 @@ class GachaRepository extends Notifier<GachaState> {
           return;
         }
         if (firstToken) {
-          needed = _neededPools(cred.roleId);
+          final forRole = _neededPools(cred.roleId);
+          if (!listEquals(forRole, needed)) {
+            _captureLog.info(
+              'needed pools updated for the captured account '
+              'needed=${forRole.join(',')}',
+            );
+          }
+          needed = forRole;
           collector.neededPools = needed;
         }
         _captureLog.info(

@@ -97,19 +97,27 @@ fn decode_backup(text: &str) -> Option<ProxyBackup> {
     })
 }
 
-/// 把備份寫入備份檔，上層資料夾不存在時建立。
+/// 把備份寫入備份檔，上層資料夾不存在時建立。先寫暫存檔再改名，寫到一半被中止時舊檔不受影響。
 fn write_backup(path: &Path, backup: &ProxyBackup) -> Result<()> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)
             .with_context(|| format!("failed to create proxy backup dir: {}", dir.display()))?;
     }
-    std::fs::write(path, encode_backup(backup))
-        .with_context(|| format!("failed to write proxy backup: {}", path.display()))
+    let tmp = path.with_extension("tmp");
+    std::fs::write(&tmp, encode_backup(backup))
+        .with_context(|| format!("failed to write proxy backup: {}", tmp.display()))?;
+    std::fs::rename(&tmp, path)
+        .with_context(|| format!("failed to replace proxy backup: {}", path.display()))
+}
+
+/// 讀取備份檔原文；不存在或讀不出來回 `None`。
+fn read_backup_text(path: &Path) -> Option<String> {
+    std::fs::read_to_string(path).ok()
 }
 
 /// 讀取備份檔；不存在或格式不符都回 `None`。
 fn read_backup(path: &Path) -> Option<ProxyBackup> {
-    decode_backup(&std::fs::read_to_string(path).ok()?)
+    decode_backup(&read_backup_text(path)?)
 }
 
 /// 刪除備份檔；檔案本來就不存在視為成功。
@@ -122,18 +130,17 @@ fn remove_backup(path: &Path) -> Result<()> {
     }
 }
 
+/// 備份檔內容仍是 `seen`（先前讀到的原文）時才刪除；期間被新的擷取改寫過就保留。
+fn remove_backup_if_unchanged(path: &Path, seen: Option<&str>) -> Result<()> {
+    if seen.is_some() && read_backup_text(path).as_deref() == seen {
+        remove_backup(path)?;
+    }
+    Ok(())
+}
+
 /// 代理是否啟用且指向 `target`。
 fn points_to(state: &SavedProxyState, target: &str) -> bool {
     state.enable == 1 && state.server.as_deref() == Some(target)
-}
-
-/// 決定擷取開始時要存成「原設定」的狀態：現況仍指向上次殘留的位址時沿用那份備份，
-/// 不能把自己存進去。
-fn state_to_save(current: SavedProxyState, existing: Option<ProxyBackup>) -> SavedProxyState {
-    match existing {
-        Some(backup) if points_to(&current, &backup.ours) => backup.saved,
-        _ => current,
-    }
 }
 
 /// 依 registry 現況與備份檔決定啟動清理的動作；沒有備份就認不出我們的位址，不動 registry。
@@ -156,30 +163,28 @@ fn decide_stale(current: &SavedProxyState, backup: Option<ProxyBackup>) -> Stale
 /// 改 registry 前先把 `addr` 與原設定寫進備份檔（`proxy_backup.txt`），擷取中途當掉時，下次啟動的
 /// `cleanup_stale` 能認出殘留的位址並照備份還原。連接埠每次由系統配發，沒有備份就認不出來，
 /// 所以備份檔寫不進去時不改 registry、直接回錯。
-/// 若任何步驟失敗會先嘗試回復到原本的 proxy 設定再傳播錯誤；
-/// 但若 `write_state` 之後的廣播失敗且 rollback 也失敗，
-/// registry 可能殘留本程式寫入的代理設定——此種極端情況依賴啟動時的 `cleanup_stale` 自我修復。
+///
+/// 開始前先跑一次 `cleanup_stale`：上次的還原若失敗，registry 仍指向舊位址、備份也還記著它，
+/// 必須先照那份備份還原，否則改寫備份後就再也認不出舊位址。清不掉就不擷取。
+/// 任何步驟失敗都先嘗試回復原設定，回復成功才刪備份；回復也失敗時留著備份，交給下次啟動處理。
 pub fn apply(addr: &str) -> Result<SysProxyGuard> {
-    let current = read_state().context("failed to read current proxy settings")?;
-    let path = backup_path();
-    let existing = path.as_deref().ok().and_then(read_backup);
-    let saved = state_to_save(current, existing);
+    cleanup_stale().context("failed to clean up a leftover proxy before capture")?;
+    let saved = read_state().context("failed to read current proxy settings")?;
     let backup = ProxyBackup {
         ours: addr.to_owned(),
         saved: saved.clone(),
     };
-    let backup_path = path.and_then(|p| write_backup(&p, &backup).map(|()| p))?;
-    if let Err(e) = write_state(1, Some(addr)) {
-        let _ = remove_backup(&backup_path);
-        return Err(e).context("failed to write proxy settings");
-    }
-    if let Err(e) = broadcast_change() {
-        // Best-effort rollback so we don't leave a stale proxy setting.
+    let backup_path = backup_path()?;
+    write_backup(&backup_path, &backup)?;
+    let applied = write_state(1, Some(addr))
+        .context("failed to write proxy settings")
+        .and_then(|()| broadcast_change().context("failed to broadcast proxy settings change"));
+    if let Err(e) = applied {
         if write_state(saved.enable, saved.server.as_deref()).is_ok() {
             let _ = remove_backup(&backup_path);
         }
         let _ = broadcast_change();
-        return Err(e).context("failed to broadcast proxy settings change");
+        return Err(e);
     }
     info!(target: "proxy", "proxy applied, previous enable={}", saved.enable);
     Ok(SysProxyGuard {
@@ -196,7 +201,8 @@ pub fn cleanup_stale() -> Result<bool> {
     // 先讀備份再讀 registry：guard drop 是先還原 registry 才刪檔，這個順序下讀到「沒有備份」時
     // registry 必定已不指向我們，不會在取消逾時的清理與 guard drop 交錯時誤把剛還原的代理關掉。
     let path = backup_path().ok();
-    let backup = path.as_deref().and_then(read_backup);
+    let seen = path.as_deref().and_then(read_backup_text);
+    let backup = seen.as_deref().and_then(decode_backup);
     let state = read_state().context("failed to read proxy settings")?;
     let action = decide_stale(&state, backup);
     info!(target: "proxy", "stale proxy cleanup action={}", action.label());
@@ -214,10 +220,11 @@ pub fn cleanup_stale() -> Result<bool> {
         }
         StaleAction::DropBackupOnly | StaleAction::Nothing => false,
     };
-    // 各情況都刪檔（已還原、registry 已被改過、或檔案解不開），免得每次啟動都卡著。
+    // 各情況都刪檔（已還原、registry 已被改過、或檔案解不開），免得每次啟動都卡著；
+    // 但期間被新的擷取改寫過就不刪（逾時清理可能和新的擷取同時進行）。
     // 刪檔失敗不影響已完成的還原，只記 warning；下次啟動會再刪一次。
     if let Some(p) = &path {
-        if let Err(e) = remove_backup(p) {
+        if let Err(e) = remove_backup_if_unchanged(p, seen.as_deref()) {
             warn!(target: "proxy", error = %format!("{e:#}"), "proxy backup remove failed during stale cleanup");
         }
     }
@@ -572,24 +579,25 @@ mod tests {
     }
 
     #[test]
-    fn state_to_save_keeps_foreign_state() {
-        assert_eq!(state_to_save(s(1, Some("a:1")), None), s(1, Some("a:1")));
+    fn remove_backup_if_unchanged_keeps_a_newer_backup() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join(BACKUP_FILE_NAME);
+        std::fs::write(&p, "newer").unwrap();
+        remove_backup_if_unchanged(&p, Some("older")).unwrap();
+        assert!(p.exists());
+        remove_backup_if_unchanged(&p, Some("newer")).unwrap();
+        assert!(!p.exists());
+        remove_backup_if_unchanged(&p, None).unwrap();
     }
 
     #[test]
-    fn state_to_save_ignores_a_backup_no_longer_in_effect() {
-        assert_eq!(
-            state_to_save(s(1, Some("a:1")), Some(b(s(0, None)))),
-            s(1, Some("a:1"))
-        );
-    }
-
-    #[test]
-    fn state_to_save_reuses_existing_backup_when_still_ours() {
-        assert_eq!(
-            state_to_save(s(1, Some(OURS)), Some(b(s(1, Some("a:1"))))),
-            s(1, Some("a:1"))
-        );
+    fn write_backup_replaces_existing_file_without_leftovers() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join(BACKUP_FILE_NAME);
+        write_backup(&p, &b(s(1, Some("a:1")))).unwrap();
+        write_backup(&p, &b(s(0, None))).unwrap();
+        assert_eq!(read_backup(&p), Some(b(s(0, None))));
+        assert_eq!(std::fs::read_dir(dir.path()).unwrap().count(), 1);
     }
 
     #[test]

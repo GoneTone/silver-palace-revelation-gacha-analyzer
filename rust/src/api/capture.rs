@@ -3,7 +3,7 @@ use crate::{ca, cert_store, mitm, sys_proxy};
 use anyhow::{anyhow, Result};
 use flutter_rust_bridge::frb;
 use once_cell::sync::Lazy;
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Mutex;
 
 /// 攔到的破幕紀錄入口頁（`GET /gacha/redirect`，狀態 200）。
@@ -28,15 +28,19 @@ struct Session {
 
 static SESSION: Lazy<Mutex<Option<Session>>> = Lazy::new(|| Mutex::new(None));
 
-/// `stop_capture` 已被呼叫、還在等 [`SESSION`] 鎖。啟動中（例如 Windows 憑證確認視窗還開著）
-/// 被取消時，啟動流程看到它就不改系統代理；由 `stop_capture` 拿到鎖後清除。
-static STOP_REQUESTED: AtomicBool = AtomicBool::new(false);
+/// 最近一次 `start_capture` 的世代編號，每次啟動加一。
+static START_GEN: AtomicU64 = AtomicU64::new(0);
+
+/// `stop_capture` 被呼叫時已發出的最大世代編號；世代不大於它的啟動（例如還卡在 Windows
+/// 憑證確認視窗）都已被取消，改系統代理前看到就中止。只增不減，不必清除。
+static CANCELLED_GEN: AtomicU64 = AtomicU64::new(0);
 
 /// 啟動捕獲會話；啟動失敗以 stream 錯誤事件回報，函式本身一律回 Ok。
 pub fn start_capture(sink: StreamSink<CapturedRedirect>) -> Result<()> {
     // FRB 產生的 Dart 端以 unawaited 呼叫本函式，回傳 Err 只會變成 Zone uncaught、呼叫端收不到；
     // 改送進 stream。外層持有的 sink clone 讓 stream 在送出錯誤前不會因 mitm drop 而先關閉。
-    if let Err(e) = start_session(sink.clone()) {
+    let generation = next_start_generation();
+    if let Err(e) = start_session(sink.clone(), generation) {
         let _ = sink.add_error(e);
     }
     Ok(())
@@ -44,7 +48,7 @@ pub fn start_capture(sink: StreamSink<CapturedRedirect>) -> Result<()> {
 
 /// 依序備妥 CA、安裝憑證、bind 系統配發的監聽埠、起 MITM、改系統代理，全部成功才登記為目前會話；
 /// 失敗訊息以 `<code>: <原因>` 開頭，供 Dart 對應錯誤訊息。
-fn start_session(sink: StreamSink<CapturedRedirect>) -> Result<()> {
+fn start_session(sink: StreamSink<CapturedRedirect>, generation: u64) -> Result<()> {
     let mut guard = SESSION.lock().unwrap_or_else(|e| e.into_inner());
     if guard.is_some() {
         return Err(anyhow!("capture already running"));
@@ -64,7 +68,7 @@ fn start_session(sink: StreamSink<CapturedRedirect>) -> Result<()> {
     let mitm = mitm::start(listener, &root.cert_pem, &root.key_pem, sink)
         .map_err(|e| tag("start_failed", e))?;
 
-    ensure_not_stopped()?;
+    ensure_not_cancelled(generation)?;
     let proxy = sys_proxy::apply(&addr).map_err(|e| tag("proxy_apply_failed", e))?;
 
     *guard = Some(Session {
@@ -79,9 +83,14 @@ pub(crate) fn tag(code: &str, e: anyhow::Error) -> anyhow::Error {
     anyhow!("{code}: {e:#}")
 }
 
-/// 啟動途中已有人要求停止時回錯，不再改系統代理。
-fn ensure_not_stopped() -> Result<()> {
-    if STOP_REQUESTED.load(Ordering::SeqCst) {
+/// 取得新的啟動世代編號。
+fn next_start_generation() -> u64 {
+    START_GEN.fetch_add(1, Ordering::SeqCst) + 1
+}
+
+/// 世代 `generation` 的啟動已被 `stop_capture` 取消時回錯，不再改系統代理。
+fn ensure_not_cancelled(generation: u64) -> Result<()> {
+    if CANCELLED_GEN.load(Ordering::SeqCst) >= generation {
         tracing::info!(target: "capture", "stop requested during start; proxy left untouched");
         return Err(anyhow!("start_failed: stop requested during start"));
     }
@@ -90,10 +99,9 @@ fn ensure_not_stopped() -> Result<()> {
 
 /// 停止擷取：drop 目前會話，回傳時系統代理已還原。
 pub fn stop_capture() -> Result<()> {
-    STOP_REQUESTED.store(true, Ordering::SeqCst);
+    CANCELLED_GEN.fetch_max(START_GEN.load(Ordering::SeqCst), Ordering::SeqCst);
     let mut guard = SESSION.lock().unwrap_or_else(|e| e.into_inner());
     *guard = None;
-    STOP_REQUESTED.store(false, Ordering::SeqCst);
     Ok(())
 }
 
@@ -108,11 +116,13 @@ mod tests {
     use super::*;
 
     #[test]
-    fn stop_request_aborts_a_starting_session_until_stop_completes() {
-        STOP_REQUESTED.store(true, Ordering::SeqCst);
-        assert!(ensure_not_stopped().is_err());
+    fn stop_cancels_only_starts_issued_before_it() {
+        let first = next_start_generation();
+        assert!(ensure_not_cancelled(first).is_ok());
         stop_capture().unwrap();
-        assert!(ensure_not_stopped().is_ok());
+        assert!(ensure_not_cancelled(first).is_err());
+        let second = next_start_generation();
+        assert!(ensure_not_cancelled(second).is_ok());
     }
 
     #[test]
