@@ -193,7 +193,8 @@ pub fn cleanup_stale(target: &str) -> Result<bool> {
     info!(target: "proxy", "stale proxy cleanup action={}", action.label());
     let changed = match action {
         StaleAction::Restore(saved) => {
-            write_state(saved.enable, saved.server.as_deref()).context("failed to restore proxy settings")?;
+            write_state(saved.enable, saved.server.as_deref())
+                .context("failed to restore proxy settings")?;
             broadcast_change().context("failed to broadcast proxy settings change")?;
             true
         }

@@ -1,158 +1,159 @@
-use crate::api::capture::CapturedRequest;
+use crate::api::capture::CapturedRedirect;
 use crate::frb_generated::StreamSink;
 use anyhow::{Context, Result};
 use bytes::Bytes;
 use http_body_util::BodyExt;
 use hudsucker::{
     certificate_authority::RcgenAuthority,
-    hyper::{Method, Request, Response, Uri},
+    decode_response,
+    hyper::{HeaderMap, Method, Request, Response, StatusCode, Uri},
     rcgen::{Issuer, KeyPair},
     rustls::{crypto::aws_lc_rs, ClientConfig},
     Body, HttpContext, HttpHandler, Proxy, RequestOrResponse,
 };
 use hyper_rustls::{ConfigBuilderExt, HttpsConnectorBuilder};
 use std::net::SocketAddr;
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
-use tokio::sync::oneshot;
+use std::time::Duration;
+use tokio::sync::watch;
 
-/// 鳴潮國際服喚取記錄 API 的 host（精確等值；YAGNI：不預留國服）。
-const TARGET_HOST: &str = "gmserver-api.aki-game2.net";
+/// 白銀之城抽卡網域的共同結尾，例如 `pd-release-asia-gacha.silverpalacegame.com`。
+const GACHA_HOST_SUFFIX: &str = "-gacha.silverpalacegame.com";
 
-/// 鳴潮喚取記錄查詢 API 的 path（精確等值，非 ends_with）。
-const TARGET_PATH: &str = "/gacha/record/query";
+/// 破幕紀錄入口頁的 path（精確等值）。
+const REDIRECT_PATH: &str = "/gacha/redirect";
 
+/// MITM 執行緒的拆除把手；drop 時通知關閉並等執行緒結束。
 pub struct MitmServerGuard {
-    shutdown_tx: Option<oneshot::Sender<()>>,
+    /// 拆除訊號：drop 時 send(true)，同時觸發 hudsucker graceful shutdown 與 thread block_on。
+    shutdown_tx: Option<watch::Sender<bool>>,
+    /// MITM runtime 所在的執行緒。
     handle: Option<std::thread::JoinHandle<()>>,
 }
 
 impl Drop for MitmServerGuard {
     fn drop(&mut self) {
         if let Some(tx) = self.shutdown_tx.take() {
-            let _ = tx.send(());
+            let _ = tx.send(true);
         }
+        // join 有界：thread 收到訊號後以 shutdown_timeout(2s) 強制結束 runtime。
         if let Some(h) = self.handle.take() {
+            tracing::info!(target: "mitm", "joining mitm runtime thread");
             let _ = h.join();
+            tracing::info!(target: "mitm", "mitm runtime thread joined");
         }
     }
 }
 
-/// 是否為要攔截的鳴潮喚取記錄查詢請求：POST + 精確 host + 精確 path。
-///
-/// 與前身版本差異：改用精確等值（非 `ends_with`），並加驗 method == POST，
-/// 避免攔到同端點的預檢 OPTIONS 或子網域偽冒（如 `evil.gmserver-api.aki-game2.net`）。
-fn is_target(method: &Method, uri: &Uri) -> bool {
-    let host_ok = uri.host().map(|h| h == TARGET_HOST).unwrap_or(false);
-    let path_ok = uri.path() == TARGET_PATH;
-    method == Method::POST && host_ok && path_ok
+/// host（不分大小寫）是否為白銀之城抽卡網域：以 `-gacha.silverpalacegame.com` 結尾，前綴非空且不含 `.`。
+fn is_gacha_host(host: &str) -> bool {
+    host.to_ascii_lowercase()
+        .strip_suffix(GACHA_HOST_SUFFIX)
+        .is_some_and(|prefix| !prefix.is_empty() && !prefix.contains('.'))
 }
 
-/// 把 hudsucker `Body`（streaming）整段收齊，回 `(body 字串, 收齊的 bytes)`。
-///
-/// 呼叫端用回傳的 bytes 重建 `Body` 放行（漏了重建＝上游收到空 body，遊戲端載入失敗）。
-/// 失敗（連線中斷等）回 `Err`，呼叫端據此放行原請求、不送事件、不 panic。
-async fn read_body_string(body: Body) -> Result<(String, Bytes)> {
-    let bytes = body
+/// 是否為要攔的破幕紀錄入口：GET＋抽卡網域＋path 剛好是 `/gacha/redirect`。
+fn is_redirect_request(method: &Method, uri: &Uri) -> bool {
+    method == Method::GET && uri.host().is_some_and(is_gacha_host) && uri.path() == REDIRECT_PATH
+}
+
+/// 同步 bind MITM 監聽埠並設成 non-blocking，讓「埠被佔用」在改系統代理前就回報。
+pub(crate) fn bind_listener(addr: SocketAddr) -> std::io::Result<std::net::TcpListener> {
+    let listener = std::net::TcpListener::bind(addr)?;
+    listener.set_nonblocking(true)?;
+    Ok(listener)
+}
+
+/// 依回應的 `Content-Encoding` 解壓原始 bytes，回傳 HTML 字串；不認得的編碼回 `Err`。
+async fn read_redirect_html(status: StatusCode, headers: &HeaderMap, raw: Bytes) -> Result<String> {
+    let mut res = Response::new(Body::from(raw));
+    *res.status_mut() = status;
+    *res.headers_mut() = headers.clone();
+    let bytes = decode_response(res)
+        .context("decode redirect response failed")?
+        .into_body()
         .collect()
         .await
-        .context("collect request body failed")?
+        .context("collect decoded redirect body failed")?
         .to_bytes();
-    let text = String::from_utf8_lossy(&bytes).into_owned();
-    Ok((text, bytes))
+    Ok(String::from_utf8_lossy(&bytes).into_owned())
 }
 
+// hudsucker 對每個請求 `self.clone().proxy(req)`，同一份副本先 handle_request 再 handle_response
+// （hudsucker-0.25.0/src/proxy/internal.rs 的 serve_stream 與 proxy），所以普通欄位就能把請求和回應對上。
+/// 攔下破幕紀錄入口頁的 handler；每個請求各用一份副本。
 #[derive(Clone)]
 struct LogHandler {
-    sink: StreamSink<CapturedRequest>,
-    // Arc-shared across handler clones so the first hit wins for the whole proxy.
-    fired: Arc<AtomicBool>,
-    // 命中後 set true；handle_response 第一次看到後 swap 為 false 並 spawn delayed stop。
-    // 不能在 handle_request 內直接 spawn stop：那時上游 response 還沒回來，
-    // hudsucker graceful shutdown 不等 outbound in-flight request，會直接切斷 connection。
-    pending_stop: Arc<AtomicBool>,
+    /// 攔到的入口頁送往 Dart 的 stream。
+    sink: StreamSink<CapturedRedirect>,
+    /// 本副本的請求是入口頁時記下其 URI，等回應時取用。
+    redirect_uri: Option<Uri>,
 }
 
 impl HttpHandler for LogHandler {
+    async fn should_intercept_connect(&mut self, _ctx: &HttpContext, req: &Request<Body>) -> bool {
+        req.uri().host().is_some_and(is_gacha_host)
+    }
+
     async fn handle_request(
         &mut self,
         _ctx: &HttpContext,
         req: Request<Body>,
     ) -> RequestOrResponse {
-        let (parts, body) = req.into_parts();
-
-        if !is_target(&parts.method, &parts.uri) {
-            return Request::from_parts(parts, body).into();
+        if is_redirect_request(req.method(), req.uri()) {
+            self.redirect_uri = Some(req.uri().clone());
         }
-
-        if self.fired.swap(true, Ordering::SeqCst) {
-            return Request::from_parts(parts, body).into();
-        }
-
-        // 命中：讀 body（含查詢憑證）。collect 失敗則放行原請求、不送事件、不 panic。
-        let (body_text, bytes) = match read_body_string(body).await {
-            Ok(v) => v,
-            Err(e) => {
-                tracing::warn!(target: "mitm", "read body failed, passthrough without capture: {e}");
-                // 已 swap fired=true 但讀失敗：此請求放行（用空 body 重建已不可能取回原 bytes），
-                // 不送 CapturedRequest；玩家重開喚取記錄頁會再觸發一次命中。
-                // 不重設 fired：避免同一次 session 反覆嘗試讀同一條失敗連線。
-                return Request::from_parts(parts, Body::empty()).into();
-            }
-        };
-
-        let method = parts.method.to_string();
-        let url = parts.uri.to_string();
-        let host = parts.uri.host().unwrap_or("").to_string();
-        let timestamp_ms = chrono::Utc::now().timestamp_millis();
-
-        // 只印命中事實 + body 長度，不印 body 原文（含 playerId）。
-        tracing::info!(
-            target: "mitm",
-            "hit convene endpoint: {} {} body_len={}",
-            method,
-            url,
-            bytes.len()
-        );
-
-        let _ = self.sink.add(CapturedRequest {
-            method,
-            url,
-            host,
-            timestamp_ms,
-            body: body_text,
-        });
-
-        // 暫不 spawn stop_capture：要等 response 從上游回來，避免 hudsucker 太早 shutdown 切斷 connection。
-        self.pending_stop.store(true, Ordering::SeqCst);
-
-        // 用收齊的 bytes 重建 body 放行（漏了＝上游收到空 body，遊戲端載入失敗）。
-        Request::from_parts(parts, Body::from(bytes)).into()
+        req.into()
     }
 
     async fn handle_response(&mut self, _ctx: &HttpContext, res: Response<Body>) -> Response<Body> {
-        if self.pending_stop.swap(false, Ordering::SeqCst) {
-            tracing::info!(target: "mitm", "handle_response after hit: status {}, scheduling stop", res.status());
-
-            // 在 mitm runtime 之外觸發 stop，避免 self-join 死鎖。
-            // 延遲 500ms 給 hudsucker 把 response body stream 完整寫回 client socket
-            // （handle_response 觸發 = 上游 headers 已到，body 仍在 stream）。
-            std::thread::spawn(|| {
-                std::thread::sleep(std::time::Duration::from_millis(500));
-                if let Err(e) = crate::api::capture::stop_capture() {
-                    tracing::error!(target: "mitm", "auto-stop after match failed: {e}");
-                }
-            });
+        let Some(uri) = self.redirect_uri.take() else {
+            return res;
+        };
+        let host = uri.host().unwrap_or("");
+        let path = uri.path();
+        let status = res.status();
+        if status != StatusCode::OK {
+            tracing::info!(target: "mitm", "redirect not captured host={host} path={path} status={status}");
+            return res;
         }
-        res
+
+        let (parts, body) = res.into_parts();
+        let raw = match body.collect().await {
+            Ok(collected) => collected.to_bytes(),
+            Err(e) => {
+                tracing::warn!(target: "mitm", "read redirect body failed host={host} path={path}: {e}");
+                return Response::from_parts(parts, Body::empty());
+            }
+        };
+        match read_redirect_html(parts.status, &parts.headers, raw.clone()).await {
+            Ok(html) => {
+                tracing::info!(
+                    target: "mitm",
+                    "redirect captured host={host} path={path} status={status} body_len={}",
+                    raw.len()
+                );
+                let _ = self.sink.add(CapturedRedirect {
+                    url: uri.to_string(),
+                    html,
+                    timestamp_ms: chrono::Utc::now().timestamp_millis(),
+                });
+            }
+            Err(e) => {
+                tracing::warn!(target: "mitm", "decode redirect body failed host={host} path={path}: {e:#}");
+            }
+        }
+        // 不論解析成敗，遊戲都拿到原始（未解壓）的回應。
+        Response::from_parts(parts, Body::from(raw))
     }
 }
 
+/// 在已 bind 好的 [listener] 上啟動 MITM，只解密抽卡網域；回傳的 guard drop 時有界關閉。
 pub fn start(
-    addr: SocketAddr,
+    listener: std::net::TcpListener,
     cert_pem: &str,
     key_pem: &str,
-    sink: StreamSink<CapturedRequest>,
+    sink: StreamSink<CapturedRedirect>,
 ) -> Result<MitmServerGuard> {
     let key_pair = KeyPair::from_pem(key_pem).context("rcgen KeyPair::from_pem failed")?;
     let issuer =
@@ -176,36 +177,49 @@ pub fn start(
         .enable_http2()
         .build();
 
-    let (shutdown_tx, shutdown_rx) = oneshot::channel::<()>();
+    let rt = tokio::runtime::Builder::new_multi_thread()
+        .enable_all()
+        .build()
+        .context("build tokio runtime for mitm failed")?;
+    let listener = {
+        let _guard = rt.enter();
+        tokio::net::TcpListener::from_std(listener).context("register mitm listener failed")?
+    };
+
+    // 單一拆除訊號：graceful shutdown future 與 thread 的 block_on 各持一個 receiver，一次觸發兩邊。
+    let (shutdown_tx, shutdown_rx) = watch::channel(false);
+    let mut graceful_rx = shutdown_rx.clone();
+    let mut block_rx = shutdown_rx;
 
     let handler = LogHandler {
         sink,
-        fired: Arc::new(AtomicBool::new(false)),
-        pending_stop: Arc::new(AtomicBool::new(false)),
+        redirect_uri: None,
     };
+    let proxy = Proxy::builder()
+        .with_listener(listener)
+        .with_ca(ca)
+        .with_http_connector(https_connector)
+        .with_http_handler(handler)
+        .with_graceful_shutdown(async move {
+            let _ = graceful_rx.wait_for(|stop| *stop).await;
+        })
+        .build()
+        .context("hudsucker proxy build failed")?;
+
+    rt.spawn(async move {
+        if let Err(e) = proxy.start().await {
+            tracing::error!(target: "mitm", "mitm proxy stopped: {e}");
+        }
+    });
 
     let handle = std::thread::spawn(move || {
-        let rt = tokio::runtime::Builder::new_multi_thread()
-            .enable_all()
-            .build()
-            .expect("build tokio rt for mitm");
-
         rt.block_on(async move {
-            let proxy = Proxy::builder()
-                .with_addr(addr)
-                .with_ca(ca)
-                .with_http_connector(https_connector)
-                .with_http_handler(handler)
-                .with_graceful_shutdown(async move {
-                    let _ = shutdown_rx.await;
-                })
-                .build()
-                .expect("hudsucker proxy build failed");
-
-            if let Err(e) = proxy.start().await {
-                tracing::error!(target: "mitm", "mitm proxy stopped: {e}");
-            }
+            let _ = block_rx.wait_for(|stop| *stop).await;
         });
+        tracing::info!(target: "mitm", "mitm teardown requested, forcing runtime shutdown");
+        // 給進行中的連線最多 2 秒；逾時強制結束 runtime，讓 drop 的 join 必定有界。
+        rt.shutdown_timeout(Duration::from_secs(2));
+        tracing::info!(target: "mitm", "mitm runtime shut down");
     });
 
     Ok(MitmServerGuard {
@@ -217,76 +231,91 @@ pub fn start(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use hudsucker::hyper::{Method, Uri};
+    use hudsucker::hyper::header::{HeaderValue, CONTENT_ENCODING};
 
-    /// 命中：POST + 精確 host + 精確 path。
     #[test]
-    fn matches_wuwa_convene_post() {
-        let uri: Uri = "https://gmserver-api.aki-game2.net/gacha/record/query"
-            .parse()
-            .unwrap();
-        assert!(is_target(&Method::POST, &uri));
-    }
-
-    /// method 非 POST → 不命中（避免攔到同端點的預檢 OPTIONS / 其他 verb）。
-    #[test]
-    fn rejects_non_post_method() {
-        let uri: Uri = "https://gmserver-api.aki-game2.net/gacha/record/query"
-            .parse()
-            .unwrap();
-        assert!(!is_target(&Method::GET, &uri));
-        assert!(!is_target(&Method::OPTIONS, &uri));
-    }
-
-    /// host 不符（含國服 host、子網域）→ 不命中（YAGNI：只支援國際服）。
-    #[test]
-    fn rejects_wrong_host() {
-        for url in [
-            "https://gmserver-api.aki-game.net/gacha/record/query", // 國服，不支援
-            "https://evil.gmserver-api.aki-game2.net/gacha/record/query",
-            "https://gmserver-api.aki-game2.net.evil.com/gacha/record/query",
+    fn gacha_host_matches_region_subdomains() {
+        for h in [
+            "pd-release-asia-gacha.silverpalacegame.com",
+            "PD-Release-Asia-Gacha.SilverPalaceGame.com",
         ] {
-            let uri: Uri = url.parse().unwrap();
-            assert!(!is_target(&Method::POST, &uri), "should reject {url}");
+            assert!(is_gacha_host(h), "{h}");
         }
     }
 
-    /// path 不符（前後綴、別的 path）→ 不命中（精確等值，非 ends_with）。
     #[test]
-    fn rejects_wrong_path() {
-        for url in [
-            "https://gmserver-api.aki-game2.net/gacha/record/query/extra",
-            "https://gmserver-api.aki-game2.net/x/gacha/record/query",
-            "https://gmserver-api.aki-game2.net/gacha/record",
-            "https://gmserver-api.aki-game2.net/",
+    fn gacha_host_rejects_spoofs() {
+        for h in [
+            "evil-gacha.silverpalacegame.com.attacker",
+            "x-gacha.silverpalacegame.comevil.com",
+            "gacha.silverpalacegame.com",
+            "-gacha.silverpalacegame.com",
+            "a.b-gacha.silverpalacegame.com",
+            "silverpalacegame.com",
+            "www.google.com",
         ] {
-            let uri: Uri = url.parse().unwrap();
-            assert!(!is_target(&Method::POST, &uri), "should reject {url}");
+            assert!(!is_gacha_host(h), "{h}");
         }
     }
 
-    /// 無 host（相對 URI）→ 不 panic、回 false。
     #[test]
-    fn rejects_uri_without_host() {
-        let uri: Uri = "/gacha/record/query".parse().unwrap();
-        assert!(!is_target(&Method::POST, &uri));
+    fn redirect_request_requires_get_and_exact_path() {
+        let ok: Uri =
+            "https://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect?pool_id=1001"
+                .parse()
+                .unwrap();
+        assert!(is_redirect_request(&Method::GET, &ok));
+        assert!(!is_redirect_request(&Method::POST, &ok));
+        // HTTP/1.1 經 CONNECT 進來時，hudsucker 用 CONNECT 的 authority 改寫 URI，會帶 :443。
+        let with_port: Uri =
+            "https://pd-release-asia-gacha.silverpalacegame.com:443/gacha/redirect?pool_id=1001"
+                .parse()
+                .unwrap();
+        assert!(is_redirect_request(&Method::GET, &with_port));
+        for url in [
+            "https://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect/x",
+            "https://pd-release-asia-gacha.silverpalacegame.com/server/index.php/gacha/get_list",
+            "https://evil-gacha.silverpalacegame.com.attacker/gacha/redirect",
+        ] {
+            assert!(
+                !is_redirect_request(&Method::GET, &url.parse().unwrap()),
+                "{url}"
+            );
+        }
     }
 
-    /// read_body_string：把 Body 收齊成字串並回傳同等 bytes 供重建。
-    #[tokio::test]
-    async fn read_body_string_collects_full_body() {
-        let json = r#"{"playerId":"701","cardPoolType":1}"#;
-        let body = Body::from(json.to_string());
-        let (text, bytes) = read_body_string(body).await.unwrap();
-        assert_eq!(text, json);
-        assert_eq!(bytes.as_ref(), json.as_bytes());
+    #[test]
+    fn connect_authority_host_is_matched() {
+        let uri: Uri = "pd-release-asia-gacha.silverpalacegame.com:443"
+            .parse()
+            .unwrap();
+        assert!(uri.host().is_some_and(is_gacha_host));
     }
 
-    /// 空 body 不報錯，回空字串。
+    #[test]
+    fn bind_listener_reports_port_in_use() {
+        let taken = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+        let err = bind_listener(taken.local_addr().unwrap()).unwrap_err();
+        assert_eq!(crate::api::capture::bind_error_code(&err), "port_in_use");
+    }
+
     #[tokio::test]
-    async fn read_body_string_handles_empty() {
-        let (text, bytes) = read_body_string(Body::empty()).await.unwrap();
-        assert_eq!(text, "");
-        assert!(bytes.is_empty());
+    async fn read_redirect_html_passes_identity_body() {
+        let html = r#"<script>window.GACHA_ACCESS_TOKEN = "t";</script>"#;
+        let got = read_redirect_html(StatusCode::OK, &HeaderMap::new(), Bytes::from(html))
+            .await
+            .unwrap();
+        assert_eq!(got, html);
+    }
+
+    #[tokio::test]
+    async fn read_redirect_html_errors_on_unknown_encoding() {
+        let mut headers = HeaderMap::new();
+        headers.insert(CONTENT_ENCODING, HeaderValue::from_static("x-unknown"));
+        assert!(
+            read_redirect_html(StatusCode::OK, &headers, Bytes::from_static(b"abc"))
+                .await
+                .is_err()
+        );
     }
 }

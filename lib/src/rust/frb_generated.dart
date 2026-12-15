@@ -79,7 +79,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
 abstract class RustLibApi extends BaseApi {
   Future<bool> crateApiCaptureCleanupStaleProxy();
 
-  Stream<CapturedRequest> crateApiCaptureStartCapture();
+  Stream<CapturedRedirect> crateApiCaptureStartCapture();
 
   Stream<LogEvent> crateApiLoggingStartLogStream();
 
@@ -122,14 +122,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "cleanup_stale_proxy", argNames: []);
 
   @override
-  Stream<CapturedRequest> crateApiCaptureStartCapture() {
-    final sink = RustStreamSink<CapturedRequest>();
+  Stream<CapturedRedirect> crateApiCaptureStartCapture() {
+    final sink = RustStreamSink<CapturedRedirect>();
     unawaited(
       handler.executeNormal(
         NormalTask(
           callFfi: (port_) {
             final serializer = SseSerializer(generalizedFrbRustBinding);
-            sse_encode_StreamSink_captured_request_Sse(sink, serializer);
+            sse_encode_StreamSink_captured_redirect_Sse(sink, serializer);
             pdeCallFfi(
               generalizedFrbRustBinding,
               serializer,
@@ -219,7 +219,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  RustStreamSink<CapturedRequest> dco_decode_StreamSink_captured_request_Sse(
+  RustStreamSink<CapturedRedirect> dco_decode_StreamSink_captured_redirect_Sse(
     dynamic raw,
   ) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
@@ -245,17 +245,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  CapturedRequest dco_decode_captured_request(dynamic raw) {
+  CapturedRedirect dco_decode_captured_redirect(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 5)
-      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
-    return CapturedRequest(
-      method: dco_decode_String(arr[0]),
-      url: dco_decode_String(arr[1]),
-      host: dco_decode_String(arr[2]),
-      timestampMs: dco_decode_i_64(arr[3]),
-      body: dco_decode_String(arr[4]),
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return CapturedRedirect(
+      url: dco_decode_String(arr[0]),
+      html: dco_decode_String(arr[1]),
+      timestampMs: dco_decode_i_64(arr[2]),
     );
   }
 
@@ -305,7 +303,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  RustStreamSink<CapturedRequest> sse_decode_StreamSink_captured_request_Sse(
+  RustStreamSink<CapturedRedirect> sse_decode_StreamSink_captured_redirect_Sse(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -334,19 +332,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  CapturedRequest sse_decode_captured_request(SseDeserializer deserializer) {
+  CapturedRedirect sse_decode_captured_redirect(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    var var_method = sse_decode_String(deserializer);
     var var_url = sse_decode_String(deserializer);
-    var var_host = sse_decode_String(deserializer);
+    var var_html = sse_decode_String(deserializer);
     var var_timestampMs = sse_decode_i_64(deserializer);
-    var var_body = sse_decode_String(deserializer);
-    return CapturedRequest(
-      method: var_method,
+    return CapturedRedirect(
       url: var_url,
-      host: var_host,
+      html: var_html,
       timestampMs: var_timestampMs,
-      body: var_body,
     );
   }
 
@@ -405,15 +399,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_StreamSink_captured_request_Sse(
-    RustStreamSink<CapturedRequest> self,
+  void sse_encode_StreamSink_captured_redirect_Sse(
+    RustStreamSink<CapturedRedirect> self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(
       self.setupAndSerialize(
         codec: SseCodec(
-          decodeSuccessData: sse_decode_captured_request,
+          decodeSuccessData: sse_decode_captured_redirect,
           decodeErrorData: sse_decode_AnyhowException,
         ),
       ),
@@ -451,16 +445,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
-  void sse_encode_captured_request(
-    CapturedRequest self,
+  void sse_encode_captured_redirect(
+    CapturedRedirect self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
-    sse_encode_String(self.method, serializer);
     sse_encode_String(self.url, serializer);
-    sse_encode_String(self.host, serializer);
+    sse_encode_String(self.html, serializer);
     sse_encode_i_64(self.timestampMs, serializer);
-    sse_encode_String(self.body, serializer);
   }
 
   @protected

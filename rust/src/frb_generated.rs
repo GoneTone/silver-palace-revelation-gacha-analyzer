@@ -103,7 +103,7 @@ fn wire__crate__api__capture__start_capture_impl(
             let mut deserializer =
                 flutter_rust_bridge::for_generated::SseDeserializer::new(message);
             let api_sink = <StreamSink<
-                crate::api::capture::CapturedRequest,
+                crate::api::capture::CapturedRedirect,
                 flutter_rust_bridge::for_generated::SseCodec,
             >>::sse_decode(&mut deserializer);
             deserializer.end();
@@ -203,7 +203,7 @@ impl SseDecode for flutter_rust_bridge::for_generated::anyhow::Error {
 
 impl SseDecode
     for StreamSink<
-        crate::api::capture::CapturedRequest,
+        crate::api::capture::CapturedRedirect,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -239,20 +239,16 @@ impl SseDecode for bool {
     }
 }
 
-impl SseDecode for crate::api::capture::CapturedRequest {
+impl SseDecode for crate::api::capture::CapturedRedirect {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
-        let mut var_method = <String>::sse_decode(deserializer);
         let mut var_url = <String>::sse_decode(deserializer);
-        let mut var_host = <String>::sse_decode(deserializer);
+        let mut var_html = <String>::sse_decode(deserializer);
         let mut var_timestampMs = <i64>::sse_decode(deserializer);
-        let mut var_body = <String>::sse_decode(deserializer);
-        return crate::api::capture::CapturedRequest {
-            method: var_method,
+        return crate::api::capture::CapturedRedirect {
             url: var_url,
-            host: var_host,
+            html: var_html,
             timestamp_ms: var_timestampMs,
-            body: var_body,
         };
     }
 }
@@ -343,26 +339,24 @@ fn pde_ffi_dispatcher_sync_impl(
 // Section: rust2dart
 
 // Codec=Dco (DartCObject based), see doc to use other codecs
-impl flutter_rust_bridge::IntoDart for crate::api::capture::CapturedRequest {
+impl flutter_rust_bridge::IntoDart for crate::api::capture::CapturedRedirect {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
-            self.method.into_into_dart().into_dart(),
             self.url.into_into_dart().into_dart(),
-            self.host.into_into_dart().into_dart(),
+            self.html.into_into_dart().into_dart(),
             self.timestamp_ms.into_into_dart().into_dart(),
-            self.body.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
 }
 impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
-    for crate::api::capture::CapturedRequest
+    for crate::api::capture::CapturedRedirect
 {
 }
-impl flutter_rust_bridge::IntoIntoDart<crate::api::capture::CapturedRequest>
-    for crate::api::capture::CapturedRequest
+impl flutter_rust_bridge::IntoIntoDart<crate::api::capture::CapturedRedirect>
+    for crate::api::capture::CapturedRedirect
 {
-    fn into_into_dart(self) -> crate::api::capture::CapturedRequest {
+    fn into_into_dart(self) -> crate::api::capture::CapturedRedirect {
         self
     }
 }
@@ -396,7 +390,7 @@ impl SseEncode for flutter_rust_bridge::for_generated::anyhow::Error {
 
 impl SseEncode
     for StreamSink<
-        crate::api::capture::CapturedRequest,
+        crate::api::capture::CapturedRedirect,
         flutter_rust_bridge::for_generated::SseCodec,
     >
 {
@@ -429,14 +423,12 @@ impl SseEncode for bool {
     }
 }
 
-impl SseEncode for crate::api::capture::CapturedRequest {
+impl SseEncode for crate::api::capture::CapturedRedirect {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
-        <String>::sse_encode(self.method, serializer);
         <String>::sse_encode(self.url, serializer);
-        <String>::sse_encode(self.host, serializer);
+        <String>::sse_encode(self.html, serializer);
         <i64>::sse_encode(self.timestamp_ms, serializer);
-        <String>::sse_encode(self.body, serializer);
     }
 }
 

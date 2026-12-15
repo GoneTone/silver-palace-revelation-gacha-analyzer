@@ -6,12 +6,12 @@
 import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `start_session`
+// These functions are ignored because they are not marked as `pub`: `bind_error_code`, `start_session`, `tag`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Session`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`
 
 /// 啟動捕獲會話；啟動失敗以 stream 錯誤事件回報，函式本身一律回 Ok。
-Stream<CapturedRequest> startCapture() =>
+Stream<CapturedRedirect> startCapture() =>
     RustLib.instance.api.crateApiCaptureStartCapture();
 
 /// 停止擷取：drop 目前會話，回傳時系統代理已還原。
@@ -21,40 +21,32 @@ Future<void> stopCapture() => RustLib.instance.api.crateApiCaptureStopCapture();
 Future<bool> cleanupStaleProxy() =>
     RustLib.instance.api.crateApiCaptureCleanupStaleProxy();
 
-class CapturedRequest {
-  final String method;
+/// 攔到的破幕紀錄入口頁（`GET /gacha/redirect`，狀態 200）。
+class CapturedRedirect {
+  /// 入口頁完整網址，query 含 `pool_id`、`role_id`、`lang` 等；Rust 端不印。
   final String url;
-  final String host;
+
+  /// 解壓後的 HTML，含單池 `GACHA_ACCESS_TOKEN`；Rust 端絕不印其原文。
+  final String html;
+
+  /// 攔到的時間（Unix 毫秒）。
   final PlatformInt64 timestampMs;
 
-  /// 攔到的 POST 請求 body 原文（JSON 字串）。鳴潮喚取憑證在此（playerId 等），
-  /// Dart 端用 `GachaCredential.fromCapturedBody` 解析；Rust 端絕不印其原文。
-  final String body;
-
-  const CapturedRequest({
-    required this.method,
+  const CapturedRedirect({
     required this.url,
-    required this.host,
+    required this.html,
     required this.timestampMs,
-    required this.body,
   });
 
   @override
-  int get hashCode =>
-      method.hashCode ^
-      url.hashCode ^
-      host.hashCode ^
-      timestampMs.hashCode ^
-      body.hashCode;
+  int get hashCode => url.hashCode ^ html.hashCode ^ timestampMs.hashCode;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      other is CapturedRequest &&
+      other is CapturedRedirect &&
           runtimeType == other.runtimeType &&
-          method == other.method &&
           url == other.url &&
-          host == other.host &&
-          timestampMs == other.timestampMs &&
-          body == other.body;
+          html == other.html &&
+          timestampMs == other.timestampMs;
 }
