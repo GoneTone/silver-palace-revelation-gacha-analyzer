@@ -15,11 +15,12 @@ import 'package:silver_palace_revelation_gacha_analyzer/pages/log_access_setup_p
 import 'package:silver_palace_revelation_gacha_analyzer/pages/settings_page.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
@@ -34,15 +35,6 @@ class _NullCapture implements GachaCapture {
   @override
   CaptureSession start() =>
       CaptureSession(result: Future.value(null), cancel: () async {});
-}
-
-/// 背景收尾由測試決定何時做完的 [GachaRepository] 替身。
-class _TeardownRepo extends GachaRepository {
-  /// 非 null 時 [waitAndroidTeardown] 等它完成。
-  static Completer<void>? gate;
-
-  @override
-  Future<void> waitAndroidTeardown() async => gate?.future;
 }
 
 /// 記錄「前往無線偵錯」被呼叫次數的 [LogAccessPlatform] 替身。
@@ -67,7 +59,6 @@ void main() {
     unpairs = 0;
     unpairReachable = true;
     unpairGate = null;
-    _TeardownRepo.gate = null;
     platform = _FakePlatform();
   });
 
@@ -81,14 +72,15 @@ void main() {
     LogAccessMethod? method,
     bool paired = true,
     bool canToggle = true,
+    bool logAccessEnabled = true,
   }) async {
     late ProviderContainer container;
     await tester.runAsync(() async {
       container = ProviderContainer(
         overrides: [
           noGameDirOverride,
-          gachaRepositoryProvider.overrideWith(_TeardownRepo.new),
           isAndroidProvider.overrideWithValue(android),
+          androidLogAccessEnabledProvider.overrideWithValue(logAccessEnabled),
           logAccessPlatformProvider.overrideWithValue(platform),
           wirelessPairingStatusProvider.overrideWith(
             (ref) async => (paired: paired, canToggle: canToggle),
@@ -178,6 +170,15 @@ void main() {
     expect(find.text(l.settingsLogAccess), findsNothing);
     expect(find.text(l.settingsGameDir), findsOneWidget);
   });
+
+  testWidgets(
+    'Android hides the log access section while capture is unavailable',
+    (tester) async {
+      final (_, l) = await pump(tester, logAccessEnabled: false);
+      expect(find.text(l.settingsLogAccess), findsNothing);
+      expect(find.byType(LogAccessSection), findsNothing);
+    },
+  );
 
   testWidgets('not set up offers setup', (tester) async {
     final (_, l) = await pump(tester, paired: false);
@@ -275,49 +276,6 @@ void main() {
     await tester.pumpAndSettle();
     expect(platform.opens, 0);
     expect(find.text(l.settingsUnpairUnreachableTitle), findsNothing);
-  });
-
-  testWidgets('unpair waits for a pending android teardown', (tester) async {
-    // 取消後背景的 release 還沒做完時解除配對，release 可能關掉解除配對要用的無線偵錯。
-    final gate = _TeardownRepo.gate = Completer<void>();
-    final (_, l) = await pump(
-      tester,
-      method: LogAccessMethod.wirelessDebugging,
-    );
-    await tester.tap(find.text(l.settingsUnpair));
-    await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, l.settingsUnpair));
-    await tester.pump();
-    await tester.pump();
-    expect(unpairs, 0);
-    expect(
-      find.descendant(
-        of: find.byType(LogAccessSection),
-        matching: find.byType(CircularProgressIndicator),
-      ),
-      findsOneWidget,
-    );
-    gate.complete();
-    await tester.pumpAndSettle();
-    expect(unpairs, 1);
-  });
-
-  testWidgets('setup waits for a pending android teardown', (tester) async {
-    final gate = _TeardownRepo.gate = Completer<void>();
-    final (_, l) = await pump(tester, paired: false);
-    final setup = find.widgetWithText(OutlinedButton, l.settingsSetupLogAccess);
-    await tester.tap(setup);
-    await tester.pump();
-    // 等待期間重複點擊不能疊開好幾個設定頁。
-    await tester.tap(setup);
-    await tester.pump();
-    expect(find.byType(LogAccessSetupPage), findsNothing);
-    gate.complete();
-    await tester.pumpAndSettle();
-    expect(
-      find.byType(LogAccessSetupPage, skipOffstage: false),
-      findsOneWidget,
-    );
   });
 
   testWidgets('unpair shows progress and cannot be started twice', (

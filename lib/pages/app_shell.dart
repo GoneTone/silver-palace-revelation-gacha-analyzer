@@ -23,6 +23,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/team_links_bar.d
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/uid_indicator.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_status_bar.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/android_update_unavailable_dialog.dart';
 
 /// 頂層 shell，包含 AppBar、側欄 rail（手機排版改為抽屜）、更新狀態列與頁尾。
 ///
@@ -196,8 +197,7 @@ class _AppShellState extends ConsumerState<AppShell> {
       );
     }
 
-    Future<void> update() =>
-        ref.read(gachaRepositoryProvider.notifier).update();
+    Future<void> update() => startGachaUpdate(context, ref);
 
     // 收合動畫每幀只重算標題列高度；其餘部分先建好，動畫期間同一個實例不會重建。
     final drawer = keepDrawer

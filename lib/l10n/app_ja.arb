@@ -1641,5 +1641,7 @@
   "actionSwitchGameVersion": "バージョンを切り替え",
   "@actionSwitchGameVersion": {
     "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  }
+  },
+  "androidUpdateUnavailableTitle": "スマートフォンでは記録を取得できません",
+  "androidUpdateUnavailableBody": "技術的な制約により、Android 版では現在、撃幕記録を自動で取得できません。ゲームがスマートフォンに記録ページのアドレスを残さず、記録ページのリンクも一度しか使えないためです。Windows 版で記録を取得し、クラウド同期でスマートフォンから確認してください。"
 }

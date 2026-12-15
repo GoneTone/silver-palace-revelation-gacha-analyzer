@@ -8,7 +8,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/section_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/manual_credential_dialog.dart';
@@ -65,16 +64,12 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
     super.dispose();
   }
 
-  /// 設定完成：停留一下後返回並開始一次更新（開始設定前沒開無線偵錯的話，用完會關掉）。
+  /// 設定完成：停留一下後返回。
   void _finish() {
     if (_leaving) return;
     _leaving = true;
-    final repo = ref.read(gachaRepositoryProvider.notifier);
-    final wasOn = ref.read(adbPairingProvider.notifier).wirelessWasOnAtStart;
     Future<void>.delayed(_doneDelay, () {
-      if (!mounted) return;
-      Navigator.of(context).pop();
-      unawaited(repo.update(afterPairing: !wasOn));
+      if (mounted) Navigator.of(context).pop();
     });
   }
 

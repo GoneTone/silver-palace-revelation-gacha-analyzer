@@ -10,8 +10,7 @@ import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_connection.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 
 /// 可設定狀態的平台替身。
@@ -165,11 +164,9 @@ void main() {
       overrides: [
         logAccessPlatformProvider.overrideWithValue(platform),
         adbPairingOpsProvider.overrideWithValue(ops),
-        logAccessResolverProvider.overrideWithValue(
-          LogAccessResolver(
+        adbConnectionProvider.overrideWithValue(
+          AdbConnection(
             platform: platform,
-            root: RootShell(),
-            keyStore: AdbKeyStore(),
             makeConnector: (_) async => ops.connect,
             discoverRetryDelay: Duration.zero,
             connectRetryDelay: Duration.zero,
@@ -456,22 +453,13 @@ void main() {
     expect(phase(), PairingPhase.grantFailed);
   });
 
-  test('records whether wireless debugging was on when setup starts', () async {
-    platform.adbWifiOn = true;
-    await ctl().startSetup();
-    expect(ctl().wirelessWasOnAtStart, isTrue);
-    platform.adbWifiOn = false;
-    await ctl().startAtGrant();
-    expect(ctl().wirelessWasOnAtStart, isFalse);
-  });
-
   group('unpairWirelessDebugging', () {
     late _Keys keys;
 
     Future<bool> unpair() => unpairWirelessDebugging(
       platform: platform,
       ops: ops,
-      resolver: c.read(logAccessResolverProvider),
+      connection: c.read(adbConnectionProvider),
       keyStore: keys,
     );
 

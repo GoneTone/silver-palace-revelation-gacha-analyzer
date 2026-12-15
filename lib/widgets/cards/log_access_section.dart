@@ -5,9 +5,8 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:silver_palace_revelation_gacha_analyzer/pages/log_access_setup_page.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
@@ -117,8 +116,6 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
     if (_openingSetup) return;
     _openingSetup = true;
     try {
-      await ref.read(gachaRepositoryProvider.notifier).waitAndroidTeardown();
-      if (!context.mounted) return;
       await openLogAccessSetup(context, retryGrant: retryGrant);
     } finally {
       _openingSetup = false;
@@ -150,7 +147,6 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
     setState(() => _unpairing = true);
     final bool revoked;
     try {
-      await ref.read(gachaRepositoryProvider.notifier).waitAndroidTeardown();
       revoked = await ref.read(unpairWirelessDebuggingProvider)();
     } finally {
       if (mounted) setState(() => _unpairing = false);

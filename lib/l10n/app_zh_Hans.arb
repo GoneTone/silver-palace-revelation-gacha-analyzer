@@ -1637,5 +1637,7 @@
   "actionSwitchGameVersion": "切换版本",
   "@actionSwitchGameVersion": {
     "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  }
+  },
+  "androidUpdateUnavailableTitle": "无法在手机上获取记录",
+  "androidUpdateUnavailableBody": "由于技术限制，Android 版目前无法自动获取破幕记录：游戏在手机上不会留下记录页的网址，记录页的链接也只能使用一次。请在电脑版获取记录后，通过云同步在手机上查看。"
 }

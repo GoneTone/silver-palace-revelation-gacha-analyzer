@@ -1394,5 +1394,13 @@
   "actionSwitchGameVersion": "切換版本",
   "@actionSwitchGameVersion": {
     "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
+  },
+  "androidUpdateUnavailableTitle": "無法在手機上取得紀錄",
+  "androidUpdateUnavailableBody": "因為技術限制，Android 版目前無法自動取得破幕紀錄：遊戲在手機上不會留下紀錄頁的網址，紀錄頁的連結也只能使用一次。請在電腦版取得紀錄後，透過雲端同步在手機上查看。",
+  "@androidUpdateUnavailableTitle": {
+    "description": "Title of the dialog shown on Android when the user tries to fetch records, which is not supported yet"
+  },
+  "@androidUpdateUnavailableBody": {
+    "description": "Body of the dialog explaining why Android cannot fetch records and pointing to the Windows version plus cloud sync"
   }
 }

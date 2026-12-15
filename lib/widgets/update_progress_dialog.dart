@@ -3,13 +3,11 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/utils/uid_display.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/widgets/android_log_wait_body.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/game_dir_help_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/manual_credential_dialog.dart';
@@ -46,12 +44,7 @@ class UpdateProgressDialog extends ConsumerWidget {
     final tokens = Theme.of(context).gacha;
     final android = ref.watch(isAndroidProvider);
     final maskUid = ref.watch(settingsProvider.select((s) => s.maskUidInUi));
-    final body = _Body(
-      progress: progress,
-      l: l,
-      android: android,
-      maskUid: maskUid,
-    );
+    final body = _Body(progress: progress, l: l, maskUid: maskUid);
 
     return _CloseIfIdleOnOpen(
       close: closeSelf,
@@ -64,12 +57,7 @@ class UpdateProgressDialog extends ConsumerWidget {
           scrollable: !android,
           // 進行中的更新只能用下方按鈕取消（會一併收掉擷取流程），不給 ✕ 直接關窗。
           showCloseButton: false,
-          title: _Title(
-            progress: progress,
-            l: l,
-            tokens: tokens,
-            android: android,
-          ),
+          title: _Title(progress: progress, l: l, tokens: tokens),
           content: android
               // 長語系加上三星提示時手動輸入會被擠到下面；捲軸常駐才看得出還能往下捲。
               ? Scrollbar(
@@ -159,15 +147,7 @@ class _CloseIfIdleOnOpenState extends ConsumerState<_CloseIfIdleOnOpen> {
 /// Dialog 標題列：依 [progress] 狀態切換圖示、顏色與文字。
 class _Title extends StatelessWidget {
   /// 建立 [_Title]。
-  const _Title({
-    required this.progress,
-    required this.l,
-    required this.tokens,
-    required this.android,
-  });
-
-  /// 是否為 Android（等待時標題改為「等待在遊戲中開啟喚取記錄頁」）。
-  final bool android;
+  const _Title({required this.progress, required this.l, required this.tokens});
 
   /// 當前更新進度狀態。
   final UpdateProgress? progress;
@@ -186,26 +166,11 @@ class _Title extends StatelessWidget {
         tokens.textPrimary,
         l.progressPreparing,
       ),
-      WaitingForCapture(
-        :final logAccessUnavailable,
-        :final checkingLogAccess,
-      ) =>
-        (
-          logAccessUnavailable == null ||
-                  logAccessUnavailable == LogAccessUnavailable.chooseGame
-              ? Icons.hourglass_top
-              : Icons.info_outline,
-          tokens.textPrimary,
-          !android
-              ? l.progressWaiting
-              // 選版本是準備讀取的一步，不是讀不到。
-              : checkingLogAccess ||
-                    logAccessUnavailable == LogAccessUnavailable.chooseGame
-              ? l.progressCheckingLogAccess
-              : logAccessUnavailable == null
-              ? l.progressWaitingLog
-              : l.progressLogUnavailableTitle,
-        ),
+      WaitingForCapture() => (
+        Icons.hourglass_top,
+        tokens.textPrimary,
+        l.progressWaiting,
+      ),
       FetchingBanner() => (
         Icons.cloud_download_outlined,
         tokens.textPrimary,
@@ -237,18 +202,10 @@ class _Title extends StatelessWidget {
 /// Dialog 內容區：依 [progress] 狀態切換進度列、說明文字或結果摘要。
 class _Body extends StatelessWidget {
   /// 建立 [_Body]。
-  const _Body({
-    required this.progress,
-    required this.l,
-    required this.android,
-    required this.maskUid,
-  });
+  const _Body({required this.progress, required this.l, required this.maskUid});
 
   /// 是否依介面隱私設定遮蔽 UID（`AppSettings.maskUidInUi`）。
   final bool maskUid;
-
-  /// 是否為 Android（等待畫面改用 [AndroidLogWaitBody]）。
-  final bool android;
 
   /// 當前更新進度狀態。
   final UpdateProgress? progress;
@@ -277,7 +234,6 @@ class _Body extends StatelessWidget {
           Text(l.progressPreparingHint),
         ],
       ),
-      final WaitingForCapture p when android => AndroidLogWaitBody(progress: p),
       WaitingForCapture(
         :final isFallback,
         :final captureUnavailable,
@@ -372,7 +328,6 @@ class _Body extends StatelessWidget {
         :final importSummary,
         :final itemDetailsRefreshed,
         :final staleItemsPruned,
-        :final wirelessDebuggingLeftOn,
       ) =>
         Column(
           mainAxisSize: MainAxisSize.min,
@@ -409,13 +364,6 @@ class _Body extends StatelessWidget {
                   failedBanners.map(resolveBannerName).join('、'),
                 ),
                 style: TextStyle(color: tokens.stateDanger),
-              ),
-            ],
-            if (wirelessDebuggingLeftOn) ...[
-              const SizedBox(height: AppSpacing.s),
-              Text(
-                l.progressWirelessLeftOnHint,
-                style: TextStyle(color: tokens.stateWarning),
               ),
             ],
             if (importSummary != null &&

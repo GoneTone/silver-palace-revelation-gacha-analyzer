@@ -14,6 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/utils/uid_display.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/confirm_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/edit_alias_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/relative_time_text.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/android_update_unavailable_dialog.dart';
 
 /// 帳號管理卡片：顯示所有已知 UID 的清單，支援排序、切換、編輯別名與刪除。
 class AccountManagement extends ConsumerWidget {
@@ -94,7 +95,7 @@ class AccountManagement extends ConsumerWidget {
         Align(
           alignment: AlignmentDirectional.centerStart,
           child: FilledButton.icon(
-            onPressed: () => notifier.forceRecaptureAndUpdate(),
+            onPressed: () => startGachaUpdate(context, ref, recapture: true),
             icon: const Icon(Icons.person_add_alt, size: 18),
             label: Text(l.accountAdd),
           ),

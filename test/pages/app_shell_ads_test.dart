@@ -50,7 +50,7 @@ class _Repo extends GachaRepository {
   );
 
   @override
-  Future<void> update({bool afterPairing = false}) async {}
+  Future<void> update() async {}
 }
 
 /// 狀態固定、不碰原生 SDK 的廣告控制器替身。

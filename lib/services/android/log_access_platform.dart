@@ -2,8 +2,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/wuwa_game_package.dart';
-
 /// 沒連 Wi‑Fi 時多久檢查一次是否已連上（設定頁與更新等待畫面共用）。
 const wifiPollInterval = Duration(seconds: 1);
 
@@ -109,19 +107,6 @@ class LogAccessPlatform {
       _call('requestStoragePermission', false, {
         'openSettingsIfBlocked': openSettingsIfBlocked,
       });
-
-  /// 手機上安裝的國際服鳴潮套件（已排序）；查詢失敗時回 null，與「沒有安裝」區分。
-  Future<List<String>?> installedGamePackages() async {
-    final found = await _call<List<Object?>?>('installedGames', null, {
-      'prefix': wuwaPackagePrefix,
-      'known': knownWuwaPackages,
-    });
-    return found == null ? null : sortWuwaPackages(found.whereType<String>());
-  }
-
-  /// 開啟 [package] 版本的鳴潮；沒有安裝時回 false。
-  Future<bool> launchGame(String package) =>
-      _call('launchGame', false, {'package': package});
 
   /// 啟動配對前景服務（找配對連接埠、顯示可輸入配對碼的通知）。
   Future<void> startPairingService() =>

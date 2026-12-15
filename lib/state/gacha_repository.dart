@@ -12,8 +12,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.da
 import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/client_log_source.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/concurrent_pool.dart';
@@ -25,15 +23,12 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/uid_ordering.da
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/game_dir_locator.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/client_log_watch.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/app_foreground.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
@@ -156,9 +151,6 @@ class GachaRepository extends Notifier<GachaState> {
   /// Client.log 憑證來源 logger（與監看器、locator 同一棵樹）。
   static final _clientLog = Logger('gacha.clientLog');
 
-  /// Android 讀取遊戲記錄流程的 logger。
-  static final _androidLog = Logger('capture.android');
-
   /// build() 內 `_bootstrapLoad()` 完成的 future，供測試 await。
   Completer<void>? _bootstrapCompleter;
 
@@ -247,11 +239,9 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 啟動喚取資料更新，優先使用快取 URL，無快取則等待取得憑證（電腦版攔截＋Client.log，Android 讀遊戲記錄）。
-  ///
-  /// [afterPairing] 為 true 表示剛完成無線偵錯配對、且開始設定前無線偵錯沒開：這次用完一律關閉（玩家照引導打開的也算 App 開的）。
-  Future<void> update({bool afterPairing = false}) async {
-    await _runUpdate(forceRecapture: false, afterPairing: afterPairing);
+  /// 啟動喚取資料更新，優先使用快取 URL，無快取則等待取得憑證（攔截＋Client.log）。
+  Future<void> update() async {
+    await _runUpdate(forceRecapture: false);
   }
 
   /// 使用者手動輸入的喚取記錄憑證（貼上網址或選 Client.log 檔案）。
@@ -278,15 +268,10 @@ class GachaRepository extends Notifier<GachaState> {
   Future<void> _runUpdate({
     required bool forceRecapture,
     GachaCredential? manual,
-    bool afterPairing = false,
   }) async {
     if (_isUpdating) return; // 防止重入
     _isUpdating = true;
-    final done = _updateDone = Completer<void>();
     _cancelTriggered = false;
-    _afterPairing = afterPairing;
-    _androidWaitRan = false;
-    _wirelessLeftOn = false;
     _log.info('update start, forceRecapture=$forceRecapture');
 
     final cancellable = ref.read(cancellableHttpClientFactoryProvider)();
@@ -320,7 +305,7 @@ class GachaRepository extends Notifier<GachaState> {
         }
       }
 
-      cred ??= await _acquireCredential(isFallback: false);
+      cred ??= await _runMitm(isFallback: false);
       if (!ref.mounted) return;
       if (cred == null) {
         _log.info('update aborted (user cancelled capture)');
@@ -342,7 +327,7 @@ class GachaRepository extends Notifier<GachaState> {
         _log.warning(
           'first pool failed (code=${e.apiError.code}), falling back to recapture',
         );
-        final newCred = await _acquireCredential(isFallback: true);
+        final newCred = await _runMitm(isFallback: true);
         if (!ref.mounted) return;
         if (newCred == null) {
           _log.info('recapture cancelled by user');
@@ -417,12 +402,10 @@ class GachaRepository extends Notifier<GachaState> {
       _log.severe('update failed while acquiring credential', e, st);
       state = state.copyWith(progress: UpdateFailed(_friendlyError(e)));
     } finally {
-      await _disableWirelessIfPairingUnused();
       _activeCancellable?.client.close();
       _activeCancellable = null;
       _cancelTriggered = false;
       _isUpdating = false;
-      done.complete();
     }
   }
 
@@ -502,311 +485,9 @@ class GachaRepository extends Notifier<GachaState> {
     return cred;
   }
 
-  /// 依平台取得憑證：Android 讀遊戲記錄，其他平台走攔截與 Client.log 競速。null 代表使用者取消。
-  Future<GachaCredential?> _acquireCredential({required bool isFallback}) =>
-      ref.read(isAndroidProvider)
-      ? _runAndroidWait(isFallback: isFallback)
-      : _runMitm(isFallback: isFallback);
-
-  /// 清掉記住的鳴潮版本、結束這次更新，等它真的結束後重新開始，讓玩家重新選版本。
-  ///
-  /// 取消後停輪詢、release 在背景做（連線中斷時要等逾時才停），重新開始的等待會先等它做完。
-  Future<void> switchGameVersion() async {
-    _androidLog.info('game switch requested');
-    await ref.read(settingsProvider.notifier).setGamePackage(null);
-    final running = _updateDone?.future;
-    await cancelCapture();
-    await running;
-    if (ref.mounted) await update();
-  }
-
-  /// Android 裝了多個版本的鳴潮時，記下玩家選的 [package] 並重新判斷讀取方式。
-  Future<void> selectGame(String package) async {
-    _androidLog.info('game selected package=$package');
-    await ref.read(settingsProvider.notifier).setGamePackage(package);
-    await retryLogAccess();
-  }
-
-  /// Android 沒有自動讀取方式而等待時重新判斷（玩家打開了無線偵錯、授權了權限、切回 App 時呼叫）；其他時候為 no-op。
-  Future<void> retryLogAccess() async {
-    final retry = _logAccessRetry;
-    if (retry == null || retry.isCompleted) return;
-    _androidLog.info('log access retry requested');
-    retry.complete();
-  }
-
-  /// [reason] 是否為找遊戲／選版本這一步（還沒試過任何讀取方式）。
-  static bool _isGameStep(LogAccessUnavailable reason) =>
-      reason == LogAccessUnavailable.gameNotInstalled ||
-      reason == LogAccessUnavailable.chooseGame;
-
-  /// Android 的等待流程：決定讀取方式、監看 Client.log，等命中、手動輸入或取消。null 代表使用者取消。
-  ///
-  /// 沒有自動讀取方式時改顯示原因並只等手動輸入，[retryLogAccess] 可以重新判斷。
-  /// 結束時一律先停監看再 release（中斷連線、依規則關閉無線偵錯）；
-  /// 沒拿到憑證（取消）時這段收尾改在背景做、接到 [_androidTeardown]，取消才不會卡在重連中的輪詢。
-  Future<GachaCredential?> _runAndroidWait({required bool isFallback}) async {
-    _androidWaitRan = true;
-    _manualHit = false;
-    state = state.copyWith(
-      progress: WaitingForCapture(
-        isFallback: isFallback,
-        checkingLogAccess: true,
-      ),
-    );
-    final logHit = Completer<GachaCredential>();
-    _logHit = logHit;
-    final cancelled = Completer<void>();
-    _waitCancelled = cancelled;
-    _captureCancelRequested = false;
-    LogAccessReady? ready;
-    Future<CaptureSession>? starting;
-    CaptureSession? watch;
-    var gotCred = false;
-    // 最後一次判斷沒有讀取方式、又沒權限關掉無線偵錯；之後拿到讀取方式就交給 release 決定。
-    var blockedLeftOn = false;
-    StreamSubscription<bool>? healthSub;
-    try {
-      // 只有第一次判斷可以跳權限詢問；回到前景的自動重試只檢查，否則永久拒絕時會一直跳去設定頁。
-      var requestPermissions = true;
-      var forceDisableAfterUse = _afterPairing;
-      // 判斷途中玩家取消或手動送出就不等了（root 授權視窗最多等 60 秒）。
-      final stop = Future.any<Object?>([
-        logHit.future,
-        cancelled.future.then((_) => null),
-      ]);
-      final previous = _androidTeardown;
-      if (previous != null) {
-        _androidLog.info('waiting for the previous android teardown');
-        await Future.any<Object?>([previous, stop]);
-        if (_captureCancelRequested || !ref.mounted) return null;
-        if (logHit.isCompleted) return await logHit.future;
-      }
-      while (true) {
-        final resolving = ref
-            .read(logAccessResolverProvider)
-            .resolve(
-              preferred: ref.read(settingsProvider).logAccessMethod,
-              preferredGame: ref.read(settingsProvider).gamePackage,
-              forceDisableAfterUse: forceDisableAfterUse,
-              requestPermissions: requestPermissions,
-              abort: stop,
-            );
-        final first = await Future.any<Object?>([resolving, stop]);
-        if (first is! LogAccessOutcome) {
-          _androidLog.info('log access resolve abandoned');
-          // 晚到的結果也要 release，否則連線或打開的無線偵錯會留著。
-          _queueAndroidTeardown(
-            resolving.then((late) async {
-              if (late is LogAccessReady) await late.release();
-            }),
-            'late log access release',
-          );
-          if (first is GachaCredential && !_captureCancelRequested) {
-            return first;
-          }
-          return null;
-        }
-        final outcome = first;
-        blockedLeftOn = outcome is LogAccessBlocked && outcome.wirelessLeftOn;
-        // 找遊戲、選版本時還沒試過讀取方式，權限詢問要留給真正試的那一次。
-        if (outcome is! LogAccessBlocked || !_isGameStep(outcome.reason)) {
-          requestPermissions = false;
-        }
-        if (outcome is LogAccessReady) {
-          ready = outcome;
-          if (_captureCancelRequested || !ref.mounted) return null;
-          state = state.copyWith(
-            progress: WaitingForCapture(
-              isFallback: isFallback,
-              gamePackage: outcome.game,
-              installedGames: outcome.games,
-            ),
-          );
-          break;
-        }
-        if (_captureCancelRequested || !ref.mounted) return null;
-        if (logHit.isCompleted) return await logHit.future;
-        final blocked = outcome as LogAccessBlocked;
-        // App 這次打開過無線偵錯，或請玩家自己打開；之後重試看到它開著，是系統（玩家按了允許）或玩家照引導開的，用完要關回去。
-        if (blocked.enabledWireless ||
-            blocked.reason == LogAccessUnavailable.wirelessDebuggingOff) {
-          forceDisableAfterUse = true;
-        }
-        state = state.copyWith(
-          progress: WaitingForCapture(
-            isFallback: isFallback,
-            logAccessUnavailable: blocked.reason,
-            rootDenied: blocked.rootDenied,
-            installedGames: blocked.games,
-          ),
-        );
-        final retry = Completer<void>();
-        _logAccessRetry = retry;
-        final next = await Future.any<Object?>([
-          logHit.future,
-          cancelled.future.then((_) => null),
-          retry.future.then((_) => retry),
-        ]);
-        _logAccessRetry = null;
-        if (next is GachaCredential) return next;
-        if (next == null || !ref.mounted) return null;
-        state = state.copyWith(
-          progress: WaitingForCapture(
-            isFallback: isFallback,
-            checkingLogAccess: true,
-          ),
-        );
-      }
-      await ref
-          .read(settingsProvider.notifier)
-          .setLogAccessMethod(ready.method);
-      final game = ready.game;
-      final games = ready.games;
-      healthSub = ready.healthChanges.listen((healthy) {
-        final p = state.progress;
-        if (p is! WaitingForCapture || p.logConnectionLost == !healthy) return;
-        _androidLog.info('log connection healthy=$healthy');
-        state = state.copyWith(
-          progress: WaitingForCapture(
-            isFallback: p.isFallback,
-            logConnectionLost: !healthy,
-            gamePackage: game,
-            installedGames: games,
-          ),
-        );
-      });
-      final start = ref.read(clientLogWatchProvider).start(ready.source);
-      starting = start;
-      // start 要先讀一次檔案長度當起點才回傳；連線卡住時這段期間的取消與手動輸入也要立刻生效。
-      final session = await Future.any<Object?>([start, stop]);
-      if (session is! CaptureSession) {
-        _androidLog.info('client log watch start abandoned');
-        if (session is GachaCredential && !_captureCancelRequested) {
-          return session;
-        }
-        return null;
-      }
-      watch = session;
-      _logSession = session;
-      if (_captureCancelRequested || !ref.mounted) return null;
-      unawaited(
-        session.result.then((c) {
-          if (c != null && !logHit.isCompleted) logHit.complete(c);
-        }),
-      );
-      final cred = await Future.any<GachaCredential?>([
-        logHit.future,
-        cancelled.future.then((_) => null),
-      ]);
-      if (cred == null || _captureCancelRequested) return null;
-      _logCredentialSource();
-      final foreground = ref.read(appForegroundProvider);
-      if (!foreground.isForeground) {
-        _androidLog.info('credential ready, waiting for the app to return');
-        state = state.copyWith(
-          progress: WaitingForCapture(
-            isFallback: isFallback,
-            credentialReady: true,
-            gamePackage: game,
-            installedGames: games,
-          ),
-        );
-        final resumed = await Future.any([
-          foreground.untilForeground().then((_) => true),
-          cancelled.future.then((_) => false),
-        ]);
-        if (!resumed || _captureCancelRequested || !ref.mounted) return null;
-      }
-      gotCred = true;
-      return cred;
-    } finally {
-      _logHit = null;
-      _waitCancelled = null;
-      _logAccessRetry = null;
-      await healthSub?.cancel();
-      if (blockedLeftOn) _wirelessLeftOn = true;
-      // 取消時 [cancelCapture] 已先拿走 session；這裡由 [_stopWatchThenRelease] 停 [starting] 的監看。
-      if (identical(_logSession, watch)) _logSession = null;
-      final r = ready;
-      if (r != null) {
-        final teardown = _stopWatchThenRelease(starting, r);
-        if (gotCred) {
-          if (await teardown) _wirelessLeftOn = true;
-        } else {
-          // 監看可能還在取起點或卡在重連中的輪詢：不讓取消卡在這裡，照樣先停監看再 release。
-          _queueAndroidTeardown(
-            teardown.then((leftOn) {
-              if (leftOn) {
-                _androidLog.info(
-                  'wireless debugging left on after a cancelled wait',
-                );
-              }
-            }),
-            'android teardown',
-          );
-        }
-      }
-    }
-  }
-
   /// 依 [_manualHit] 記下這次憑證的來源（手動輸入或 Client.log）。
   void _logCredentialSource() =>
       _clientLog.info('credential source=${_manualHit ? "manual" : "log"}');
-
-  /// 等背景還在做的 Android 收尾（停監看、release）做完；沒有時立刻返回。
-  ///
-  /// 設定頁的設定與解除配對要先等它，否則晚到的 release 可能關掉剛為了配對打開的無線偵錯。
-  Future<void> waitAndroidTeardown() async => _androidTeardown;
-
-  /// 把背景收尾接到 [_androidTeardown] 後面（不取代還沒做完的前一段）；錯誤只記 warning，不讓下一次更新失敗。
-  void _queueAndroidTeardown(Future<void> teardown, String what) {
-    final chained = Future.wait<void>([
-      ?_androidTeardown,
-      teardown.catchError(
-        (Object e, StackTrace st) => _androidLog.warning('$what failed', e, st),
-      ),
-    ]);
-    _androidTeardown = chained;
-    unawaited(
-      chained.then((_) {
-        if (identical(_androidTeardown, chained)) _androidTeardown = null;
-      }),
-    );
-  }
-
-  /// 剛配對完、這次卻沒跑 Android 等待（快取或手動憑證直接可用）時，關掉為了配對打開的無線偵錯；沒有權限關時讓完成畫面提示。
-  ///
-  /// 只做一次；有跑等待時改由無線偵錯的 release 依 [_afterPairing] 關閉，這裡不重複（等待改用 root 或手動輸入結束時不會關）。
-  Future<void> _disableWirelessIfPairingUnused() async {
-    if (!_afterPairing || _androidWaitRan || !ref.mounted) return;
-    _afterPairing = false;
-    final off = await ref
-        .read(logAccessPlatformProvider)
-        .setAdbWifiEnabled(false);
-    _androidLog.info(
-      'wireless debugging off after pairing without a wait ok=$off',
-    );
-    if (!off) _wirelessLeftOn = true;
-  }
-
-  /// 停掉 [starting] 的監看（還在啟動時等它回來，再等進行中的輪詢停下）再 release [ready]；回傳無線偵錯是否因沒有權限關而留著開。
-  ///
-  /// 進行中的輪詢停下前就 release，讀取失敗會觸發重連、把剛關掉的無線偵錯又打開。
-  Future<bool> _stopWatchThenRelease(
-    Future<CaptureSession>? starting,
-    LogAccessReady ready,
-  ) async {
-    try {
-      await (await starting)?.cancel();
-    } catch (e, st) {
-      _clientLog.warning('client log watch stop failed', e, st);
-    }
-    final leftOn = await ready.release();
-    // 連上時可能順便補回授權，設定頁的配對狀態要重讀。
-    if (ref.mounted) ref.invalidate(wirelessPairingStatusProvider);
-    return leftOn;
-  }
 
   /// 等 [logStart]（監看啟動流程）跑完後，判斷攔截失效時能否改為只等 Client.log。
   ///
@@ -1064,45 +745,22 @@ class GachaRepository extends Notifier<GachaState> {
       state = state.copyWith(clearProgress: true);
       return;
     }
-    await _disableWirelessIfPairingUnused();
-    if (!ref.mounted) return;
     state = state.copyWith(
       progress: UpdateCompleted(
         totalNewRecords: totalNew,
         failedBanners: failed,
         updatedAt: updatedAt,
         itemImagesDownloaded: itemImagesDownloaded,
-        wirelessDebuggingLeftOn: _wirelessLeftOn,
         fromRecordUpdate: true,
       ),
     );
   }
-
-  /// 本次更新是否剛完成配對、且設定前無線偵錯沒開（用完一律關閉無線偵錯）。
-  bool _afterPairing = false;
-
-  /// 本次更新讀完後無線偵錯是否因沒有權限而留著開（完成畫面要提示）。
-  bool _wirelessLeftOn = false;
-
-  /// 本次更新是否跑過 Android 等待（[_afterPairing] 已交給它處理）。
-  bool _androidWaitRan = false;
-
-  /// 沒拿到憑證的 Android 等待還在背景做的收尾（停監看、release）；下一次等待開始前先等它做完。
-  ///
-  /// root shell 與無線偵錯是共用的：下一次等待若搶先開始，晚到的 release 會關掉它剛拿到的 `su` 或剛打開的無線偵錯。
-  Future<void>? _androidTeardown;
-
-  /// Android 沒有自動讀取方式而等待時，[retryLogAccess] 會完成它以重新判斷。
-  Completer<void>? _logAccessRetry;
 
   /// 防 re-entrancy 旗標，update 進行中為 true。
   bool _isUpdating = false;
 
   /// 雲端同步合併時結果視窗還開著而延後的補圖；視窗關閉（[clearProgress]）時補跑一次。
   bool _imageFetchPending = false;
-
-  /// 最近一次 [_runUpdate] 結束時完成。
-  Completer<void>? _updateDone;
 
   /// 使用者觸發取消時設為 true，避免將 ClientException 誤判為錯誤。
   bool _cancelTriggered = false;

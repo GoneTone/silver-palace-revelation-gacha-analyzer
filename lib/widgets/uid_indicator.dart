@@ -12,6 +12,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/utils/uid_display.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/android_update_unavailable_dialog.dart';
 
 /// AppBar 上的 UID 切換按鈕，點擊後展開帳號選單。
 class UidIndicator extends ConsumerWidget {
@@ -120,7 +121,8 @@ class UidIndicator extends ConsumerWidget {
 
         if (key == '__recapture__') {
           Logger('ui.account').info('account add / recapture triggered');
-          await notifier.forceRecaptureAndUpdate();
+          if (!context.mounted) return;
+          await startGachaUpdate(context, ref, recapture: true);
         } else {
           Logger('ui.account').info('switch active uid -> ${sanitizeUid(key)}');
           await notifier.setActiveUid(key);

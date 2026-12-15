@@ -3,10 +3,10 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_connection.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 /// 無線偵錯設定流程的階段。
@@ -89,11 +89,8 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   /// 配對與連線操作。
   late AdbPairingOps _ops;
 
-  /// 用來找連接埠的 resolver。
-  late LogAccessResolver _resolver;
-
-  /// 開始設定時無線偵錯是否本來就開著；是的話設定完的那次更新不關它（只關照引導才打開的）。
-  bool wirelessWasOnAtStart = false;
+  /// 找連接埠並連上無線偵錯。
+  late AdbConnection _connection;
 
   /// 是否已檢查過一次開發人員選項（之後再偵測不到才顯示總開關的提示）。
   bool _devOptionsChecked = false;
@@ -113,7 +110,7 @@ class AdbPairingController extends Notifier<AdbPairingState> {
     final platform = ref.read(logAccessPlatformProvider);
     _platform = platform;
     _ops = ref.read(adbPairingOpsProvider);
-    _resolver = ref.read(logAccessResolverProvider);
+    _connection = ref.read(adbConnectionProvider);
     platform.setPairingCodeHandler(handlePairingCode);
     ref.onDispose(() {
       _wifiPoll?.cancel();
@@ -125,16 +122,14 @@ class AdbPairingController extends Notifier<AdbPairingState> {
 
   /// 玩家在說明頁按「開始設定」。
   Future<void> startSetup() async {
-    wirelessWasOnAtStart = await _platform.isAdbWifiEnabled();
-    _log.info('setup started wirelessWasOn=$wirelessWasOnAtStart');
+    _log.info('setup started');
     _go(PairingPhase.needDevOptions);
     await refresh();
   }
 
   /// 從設定頁「重試授權」進入：直接到授權步驟。
   Future<void> startAtGrant() async {
-    wirelessWasOnAtStart = await _platform.isAdbWifiEnabled();
-    _log.info('retry grant started wirelessWasOn=$wirelessWasOnAtStart');
+    _log.info('retry grant started');
     _go(PairingPhase.grantFailed);
   }
 
@@ -279,8 +274,8 @@ class AdbPairingController extends Notifier<AdbPairingState> {
     var connected = false;
     try {
       connected = retry
-          ? await _resolver.connectWithRetry(client)
-          : await client.connectAny(await _resolver.discoverConnectPorts());
+          ? await _connection.connectWithRetry(client)
+          : await client.connectAny(await _connection.discoverConnectPorts());
       if (connected) {
         final out = await client.exec(grantWriteSecureSettingsCommand);
         _log.info('grant command output="${pmOutputForLog(out)}"');
@@ -316,7 +311,7 @@ final adbPairingProvider =
 Future<bool> unpairWirelessDebugging({
   required LogAccessPlatform platform,
   required AdbPairingOps ops,
-  required LogAccessResolver resolver,
+  required AdbConnection connection,
   required AdbKeyStore keyStore,
 }) async {
   final log = Logger('capture.pairing');
@@ -325,7 +320,7 @@ Future<bool> unpairWirelessDebugging({
   final client = AdbShellClient(connect: ops.connect);
   var revoked = false;
   try {
-    if (await client.connectAny(await resolver.discoverConnectPorts())) {
+    if (await client.connectAny(await connection.discoverConnectPorts())) {
       await client.exec(revokeWriteSecureSettingsCommand);
       revoked = true;
       if (!wasOn) {
@@ -364,7 +359,7 @@ final unpairWirelessDebuggingProvider = Provider<Future<bool> Function()>(
     final revoked = await unpairWirelessDebugging(
       platform: ref.read(logAccessPlatformProvider),
       ops: ref.read(adbPairingOpsProvider),
-      resolver: ref.read(logAccessResolverProvider),
+      connection: ref.read(adbConnectionProvider),
       keyStore: ref.read(adbKeyStoreProvider),
     );
     await ref.read(settingsProvider.notifier).setLogAccessMethod(null);

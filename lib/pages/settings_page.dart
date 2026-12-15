@@ -128,20 +128,24 @@ class SettingsPage extends ConsumerWidget {
                 child: const _DataManagement(),
               ),
               const SizedBox(height: AppSpacing.m),
-              // 手機上的遊戲資料夾是固定的，改為顯示讀取遊戲記錄的方式。
-              if (ref.watch(isAndroidProvider))
-                SectionCard(
-                  title: l.settingsLogAccess,
-                  icon: Icons.sports_esports_outlined,
-                  child: const LogAccessSection(),
-                )
-              else
+              // 手機上的遊戲資料夾是固定的，改為顯示讀取遊戲記錄的方式（Android 擷取做好前先藏起來）。
+              if (ref.watch(isAndroidProvider)) ...[
+                if (ref.watch(androidLogAccessEnabledProvider)) ...[
+                  SectionCard(
+                    title: l.settingsLogAccess,
+                    icon: Icons.sports_esports_outlined,
+                    child: const LogAccessSection(),
+                  ),
+                  const SizedBox(height: AppSpacing.m),
+                ],
+              ] else ...[
                 SectionCard(
                   title: l.settingsGameDir,
                   icon: Icons.sports_esports_outlined,
                   child: _GameDirSection(pickDirectory: pickGameDir),
                 ),
-              const SizedBox(height: AppSpacing.m),
+                const SizedBox(height: AppSpacing.m),
+              ],
               SectionCard(
                 title: l.settingsCloudSync,
                 icon: Icons.cloud_sync_outlined,
