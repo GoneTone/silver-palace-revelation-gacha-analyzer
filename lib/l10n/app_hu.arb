@@ -189,7 +189,6 @@
   "progressDone": "A frissítés befejeződött",
   "progressFailed": "Sikertelen",
   "progressOpenGameHint": "Nyissa meg: Wuthering Waves → Convene → Convene Records",
-  "progressFallbackHint": "(Az idézési előzmények előző URL-je lejárt. Nyissa meg újra a Convene Records oldalt.)",
   "progressFetchingBanner": "Lekérés: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Ennek a fióknak még nincsenek idézési rekordjai",
   "errorNetwork": "Sikertelen hálózati kapcsolat. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "errorUnexpected": "Váratlan hiba történt. Próbálja újra később.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Frissítés\" to try again.",
   "pageOverviewTitle": "Áttekintés (minden banner)",
   "pageOverviewGachaSection": "Idézések áttekintése",
   "pageBannerRecordList": "Rekordlista",

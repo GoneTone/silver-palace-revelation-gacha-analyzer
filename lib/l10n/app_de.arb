@@ -189,7 +189,6 @@
   "progressDone": "Aktualisierung abgeschlossen",
   "progressFailed": "Fehlgeschlagen",
   "progressOpenGameHint": "Öffne Wuthering Waves → Zusammenrufen → Zusammenrufen-Informationen",
-  "progressFallbackHint": "(Die vorherige URL der Zusammenrufen-Informationen ist abgelaufen. Bitte öffne die Zusammenrufen-Informationen erneut.)",
   "progressFetchingBanner": "Wird abgerufen: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Dieses Konto hat noch keine Zusammenrufen-Einträge",
   "errorNetwork": "Netzwerkverbindung fehlgeschlagen. Bitte prüfe deine Verbindung und versuche es erneut.",
   "errorUnexpected": "Ein unerwarteter Fehler ist aufgetreten. Bitte versuche es später erneut.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Aktualisieren\" to try again.",
   "pageOverviewTitle": "Übersicht (alle Banner)",
   "pageOverviewGachaSection": "Zusammenrufen-Übersicht",
   "pageBannerRecordList": "Einträge",

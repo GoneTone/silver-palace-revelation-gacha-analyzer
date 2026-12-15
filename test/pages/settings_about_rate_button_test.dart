@@ -28,7 +28,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 class _NullCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 記錄 [openStoreListing] 呼叫次數的評分替身。

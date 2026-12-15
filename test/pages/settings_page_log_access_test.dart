@@ -33,7 +33,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/log_access
 class _NullCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 記錄「前往無線偵錯」被呼叫次數的 [LogAccessPlatform] 替身。

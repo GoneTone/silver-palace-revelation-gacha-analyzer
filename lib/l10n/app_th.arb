@@ -189,7 +189,6 @@
   "progressDone": "อัปเดตเสร็จสิ้น",
   "progressFailed": "ล้มเหลว",
   "progressOpenGameHint": "เปิด Wuthering Waves → หน้าอัญเชิญ → บันทึกการอัญเชิญ",
-  "progressFallbackHint": "(URL บันทึกการอัญเชิญครั้งก่อนหมดอายุแล้ว โปรดเปิดหน้าบันทึกการอัญเชิญอีกครั้ง)",
   "progressFetchingBanner": "กำลังดึงข้อมูล: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "บัญชีนี้ยังไม่มีบันทึกการอัญเชิญ",
   "errorNetwork": "เชื่อมต่อเครือข่ายไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "errorUnexpected": "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดลองอีกครั้งในภายหลัง",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"อัปเดต\" to try again.",
   "pageOverviewTitle": "ภาพรวม (ทุกแบนเนอร์)",
   "pageOverviewGachaSection": "ภาพรวมการอัญเชิญ",
   "pageBannerRecordList": "รายการบันทึก",

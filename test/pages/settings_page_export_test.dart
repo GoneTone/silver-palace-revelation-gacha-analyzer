@@ -35,7 +35,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 class _NullCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 不碰檔案系統的 [LogService] 替身，只回傳固定的日誌內容。

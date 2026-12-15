@@ -14,16 +14,8 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.d
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 
+import '../helpers/capture_fakes.dart';
 import '../helpers/fake_gacha_fetcher.dart';
-
-/// 直接回傳固定憑證的擷取。
-class _FakeCapture implements GachaCapture {
-  _FakeCapture(this._cred);
-  final GachaCredential? _cred;
-  @override
-  CaptureSession start() =>
-      CaptureSession(result: Future.value(_cred), cancel: () async {});
-}
 
 /// 攔截一啟動就丟錯的 fake（模擬擷取啟動失敗）。
 class _ThrowingCapture implements GachaCapture {
@@ -34,14 +26,23 @@ class _ThrowingCapture implements GachaCapture {
   CaptureSession start() {
     starts++;
     return CaptureSession(
-      result: Future.error(StateError('boom')),
-      cancel: () async {},
+      credentials: Stream.error(StateError('boom')),
+      stop: () async {},
     );
   }
 }
 
-/// 限時劇目（2001）的測試憑證。
-GachaCredential _cred() => testCredential(roleId: '701000000');
+/// [poolId] 的測試憑證（預設限時劇目 2001）。
+GachaCredential _cred([String poolId = '2001']) =>
+    testCredential(poolId: poolId, roleId: '701000000');
+
+/// 跑一次更新，擷取到 [creds]（預設只有 2001）。
+Future<void> _update(ProviderContainer c, [List<GachaCredential>? creds]) =>
+    updateWithCapture(
+      c.read(gachaRepositoryProvider.notifier),
+      c.read(gachaCaptureProvider) as ScriptedCapture,
+      creds ?? [_cred()],
+    );
 
 /// 一筆破幕紀錄（達妮婭）的 API 原始資料。
 Map<String, dynamic> _row() => {
@@ -79,13 +80,12 @@ void main() {
 
   ProviderContainer makeContainer({
     required GachaStorage storage,
-    GachaCredential? captured,
     GachaCapture? capture,
     GachaFetcher? fetcher,
   }) => ProviderContainer(
     overrides: [
       gachaStorageProvider.overrideWithValue(storage),
-      gachaCaptureProvider.overrideWithValue(capture ?? _FakeCapture(captured)),
+      gachaCaptureProvider.overrideWithValue(capture ?? ScriptedCapture()),
       gachaFetcherProvider.overrideWithValue(
         fetcher ?? _fetcherWith((_) async => const []),
       ),
@@ -103,15 +103,11 @@ void main() {
     () async {
       final storage = GachaStorage(tempDir);
       final fetcher = _fetcherWith((_) async => [_row()]);
-      final container = makeContainer(
-        storage: storage,
-        captured: _cred(),
-        fetcher: fetcher,
-      );
+      final container = makeContainer(storage: storage, fetcher: fetcher);
       addTearDown(container.dispose);
       await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
 
-      await container.read(gachaRepositoryProvider.notifier).update();
+      await _update(container);
 
       expect(fetcher.fetchedPools, ['2001']);
       final progress = container.read(gachaRepositoryProvider).progress;
@@ -157,12 +153,11 @@ void main() {
     ) async {
       final container = makeContainer(
         storage: storage,
-        captured: _cred(),
         fetcher: _fetcherWith((_) async => [_row()]),
       );
       addTearDown(container.dispose);
       await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
-      await container.read(gachaRepositoryProvider.notifier).update();
+      await _update(container);
       final progress = container.read(gachaRepositoryProvider).progress;
       expect(progress, isA<UpdateCompleted>());
       return (progress as UpdateCompleted, container);
@@ -219,15 +214,11 @@ void main() {
       ),
     );
     final fetcher = _fetcherWith((_) async => [_row()]);
-    final container = makeContainer(
-      storage: storage,
-      captured: _cred(),
-      fetcher: fetcher,
-    );
+    final container = makeContainer(storage: storage, fetcher: fetcher);
     addTearDown(container.dispose);
     await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
 
-    await container.read(gachaRepositoryProvider.notifier).update();
+    await _update(container);
 
     expect(fetcher.fetchedPools, ['2001']);
     expect(
@@ -245,33 +236,20 @@ void main() {
   test(
     'every fetched pool failing → UpdateFailed(UpdateErrorGachaFailed)',
     () async {
-      var captureCalls = 0;
-      final container = ProviderContainer(
-        overrides: [
-          gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
-          gachaCaptureProvider.overrideWith((ref) {
-            captureCalls++;
-            return _FakeCapture(_cred());
-          }),
-          gachaFetcherProvider.overrideWithValue(
-            FakeGachaFetcher(
-              (_) => Future.error(const GachaApiException(-1, 'x')),
-            ),
-          ),
-          cancellableHttpClientFactoryProvider.overrideWithValue(
-            () => CancellableHttpClient(
-              client: MockClient((_) async => http.Response('{}', 200)),
-              cancel: () {},
-            ),
-          ),
-        ],
+      final capture = ScriptedCapture();
+      final container = makeContainer(
+        storage: GachaStorage(tempDir),
+        capture: capture,
+        fetcher: FakeGachaFetcher(
+          (_) => Future.error(const GachaApiException(-1, 'x')),
+        ),
       );
       addTearDown(container.dispose);
       await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
 
-      await container.read(gachaRepositoryProvider.notifier).update();
+      await _update(container, [_cred(), _cred('3001')]);
 
-      expect(captureCalls, 1);
+      expect(capture.starts, 1);
       final progress = container.read(gachaRepositoryProvider).progress;
       expect(progress, isA<UpdateFailed>());
       expect((progress as UpdateFailed).error, isA<UpdateErrorGachaFailed>());
@@ -279,15 +257,40 @@ void main() {
     },
   );
 
-  test('all pools empty → UpdateErrorNoRecords', () async {
+  test('a failing pool keeps its old records and is reported', () async {
+    final fetcher = _fetcherWith(
+      (cred) async => cred.poolId == '3001'
+          ? throw const GachaApiException(-1, 'x')
+          : [_row()],
+    );
     final container = makeContainer(
       storage: GachaStorage(tempDir),
-      captured: _cred(),
+      fetcher: fetcher,
     );
     addTearDown(container.dispose);
     await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
 
-    await container.read(gachaRepositoryProvider.notifier).update();
+    await _update(container, [_cred(), _cred('3001')]);
+
+    expect(fetcher.fetchedPools, ['2001', '3001']);
+    final progress = container.read(gachaRepositoryProvider).progress;
+    expect(progress, isA<UpdateCompleted>());
+    expect((progress as UpdateCompleted).failedBanners, hasLength(1));
+    expect(
+      container
+          .read(gachaRepositoryProvider)
+          .byUid['701000000']!
+          .banners['2001'],
+      hasLength(1),
+    );
+  });
+
+  test('all pools empty → UpdateErrorNoRecords', () async {
+    final container = makeContainer(storage: GachaStorage(tempDir));
+    addTearDown(container.dispose);
+    await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
+
+    await _update(container);
 
     final progress = container.read(gachaRepositoryProvider).progress;
     expect(progress, isA<UpdateFailed>());

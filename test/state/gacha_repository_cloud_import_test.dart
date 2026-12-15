@@ -19,7 +19,7 @@ import '../helpers/wait_until.dart';
 class _FakeCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 單帳號 bundle（1 筆五星紀錄）。
@@ -157,7 +157,7 @@ void main() {
     () async {
       const inFlight = <UpdateProgress>[
         Preparing(),
-        WaitingForCapture(),
+        WaitingForCapture(neededPools: ['2001']),
         FetchingBanner(
           displayName: 'x',
           poolIndex: 1,

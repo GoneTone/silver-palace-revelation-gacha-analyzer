@@ -3,6 +3,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
@@ -231,16 +232,12 @@ class _Body extends StatelessWidget {
           Text(l.progressPreparingHint),
         ],
       ),
-      WaitingForCapture(:final isFallback) => Column(
+      WaitingForCapture() => Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const LinearProgressIndicator(),
           const SizedBox(height: AppSpacing.l),
           Text(l.progressOpenGameHint),
-          if (isFallback) ...[
-            const SizedBox(height: AppSpacing.s),
-            Text(l.progressFallbackHint, style: theme.textTheme.bodySmall),
-          ],
         ],
       ),
       FetchingBanner(
@@ -363,6 +360,13 @@ class _Body extends StatelessWidget {
         UpdateErrorNoRecords() => l.errorNoRecords,
         UpdateErrorNetwork() => l.errorNetwork,
         UpdateErrorUnexpected() => l.errorUnexpected,
+        UpdateErrorCapture(:final kind) => switch (kind) {
+          CaptureFailureKind.certInstall => l.errorCaptureCertInstall,
+          CaptureFailureKind.portInUse => l.errorCapturePortInUse,
+          CaptureFailureKind.proxyApply => l.errorCaptureProxy,
+          CaptureFailureKind.startFailed => l.errorCaptureStart,
+          CaptureFailureKind.interrupted => l.errorCaptureInterrupted,
+        },
         UpdateErrorWipeItemImageCache(:final detail) =>
           l.updateErrorWipeItemImageCache(detail),
       };

@@ -1,3 +1,5 @@
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
+
 /// 更新流程的錯誤類型，dialog 端用 i18n 解析顯示。
 sealed class UpdateError {
   const UpdateError();
@@ -14,6 +16,15 @@ class UpdateErrorGachaFailed extends UpdateError {
 
   /// API 回傳的 `message`（簡體中文，僅供日誌；UI 不直接顯示）。
   final String message;
+}
+
+/// 擷取失敗（啟動失敗或中途意外中止），依 [kind] 顯示對應訊息。
+class UpdateErrorCapture extends UpdateError {
+  /// 建立 [UpdateErrorCapture]。
+  const UpdateErrorCapture(this.kind);
+
+  /// 失敗原因。
+  final CaptureFailureKind kind;
 }
 
 /// 帳號無任何喚取紀錄。

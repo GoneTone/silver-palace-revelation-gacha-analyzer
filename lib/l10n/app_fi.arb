@@ -189,7 +189,6 @@
   "progressDone": "Päivitys valmis",
   "progressFailed": "Epäonnistui",
   "progressOpenGameHint": "Avaa Wuthering Waves → Convene → Convene Records",
-  "progressFallbackHint": "(Edellinen Convene-historian URL-osoite on vanhentunut. Avaa Convene Records -sivu uudelleen.)",
   "progressFetchingBanner": "Haetaan: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Tällä tilillä ei ole vielä Convene-historiaa",
   "errorNetwork": "Verkkoyhteys epäonnistui. Tarkista yhteys ja yritä uudelleen.",
   "errorUnexpected": "Tapahtui odottamaton virhe. Yritä myöhemmin uudelleen.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Päivitä\" to try again.",
   "pageOverviewTitle": "Yleiskatsaus (kaikki bannerit)",
   "pageOverviewGachaSection": "Convene-yleiskatsaus",
   "pageBannerRecordList": "Tapahtumaluettelo",

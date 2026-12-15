@@ -27,7 +27,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 class _NullCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 回傳固定 [AdsState] 並記錄 [showPrivacyOptions] 呼叫次數的假控制器。

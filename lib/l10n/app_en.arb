@@ -189,7 +189,6 @@
   "progressDone": "Update complete",
   "progressFailed": "Failed",
   "progressOpenGameHint": "Open Wuthering Waves → Convene → Convene Records",
-  "progressFallbackHint": "(The previous Convene Records URL expired. Please reopen the Convene Records page.)",
   "progressFetchingBanner": "Fetching: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "This account has no Convene records yet",
   "errorNetwork": "Network connection failed. Please check your connection and try again.",
   "errorUnexpected": "An unexpected error occurred. Please try again later.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Update\" to try again.",
   "pageOverviewTitle": "Overview (all banners)",
   "pageOverviewGachaSection": "Convene Overview",
   "pageBannerRecordList": "Record list",

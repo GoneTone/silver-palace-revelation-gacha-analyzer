@@ -189,7 +189,6 @@
   "progressDone": "Güncelleme tamamlandı",
   "progressFailed": "Başarısız",
   "progressOpenGameHint": "Wuthering Waves'i açın → Convene → Convene Records",
-  "progressFallbackHint": "(Önceki çağrı geçmişi URL'sinin süresi doldu. Lütfen Convene Records sayfasını yeniden açın.)",
   "progressFetchingBanner": "Alınıyor: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Bu hesabın henüz Çağrı kaydı yok",
   "errorNetwork": "Ağ bağlantısı başarısız oldu. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
   "errorUnexpected": "Beklenmeyen bir hata oluştu. Lütfen daha sonra tekrar deneyin.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Güncelle\" to try again.",
   "pageOverviewTitle": "Genel Bakış (tüm bannerlar)",
   "pageOverviewGachaSection": "Çağrı Genel Bakışı",
   "pageBannerRecordList": "Kayıt listesi",

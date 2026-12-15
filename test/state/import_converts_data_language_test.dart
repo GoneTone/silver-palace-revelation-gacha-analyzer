@@ -22,7 +22,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart
 class _FakeCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 建立標準測試容器。

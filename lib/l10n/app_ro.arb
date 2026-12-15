@@ -189,7 +189,6 @@
   "progressDone": "Actualizare finalizată",
   "progressFailed": "Eșuat",
   "progressOpenGameHint": "Deschideți Wuthering Waves → Convene → Convene Records",
-  "progressFallbackHint": "(URL-ul anterior al istoricului convocărilor a expirat. Redeschideți pagina Convene Records.)",
   "progressFetchingBanner": "Se preia: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Acest cont nu are încă înregistrări de convocări",
   "errorNetwork": "Conexiunea la rețea a eșuat. Verificați conexiunea și încercați din nou.",
   "errorUnexpected": "A apărut o eroare neașteptată. Încercați din nou mai târziu.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Actualizează\" to try again.",
   "pageOverviewTitle": "Prezentare generală (toate bannerele)",
   "pageOverviewGachaSection": "Prezentare generală convocări",
   "pageBannerRecordList": "Lista înregistrărilor",

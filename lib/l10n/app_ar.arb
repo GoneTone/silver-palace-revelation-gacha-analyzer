@@ -189,7 +189,6 @@
   "progressDone": "اكتمل التحديث",
   "progressFailed": "فشل",
   "progressOpenGameHint": "افتح Wuthering Waves ← Convene ← Convene Records",
-  "progressFallbackHint": "(انتهت صلاحية رابط سجل الاستدعاء السابق. يُرجى إعادة فتح صفحة Convene Records.)",
   "progressFetchingBanner": "جارٍ الجلب: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "لا توجد سجلات استدعاء لهذا الحساب بعد",
   "errorNetwork": "فشل الاتصال بالشبكة. يُرجى التحقق من اتصالك والمحاولة مجددًا.",
   "errorUnexpected": "حدث خطأ غير متوقع. يُرجى المحاولة لاحقًا.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"تحديث\" to try again.",
   "pageOverviewTitle": "نظرة عامة (كل البانرات)",
   "pageOverviewGachaSection": "نظرة عامة على الاستدعاء",
   "pageBannerRecordList": "قائمة السجلات",

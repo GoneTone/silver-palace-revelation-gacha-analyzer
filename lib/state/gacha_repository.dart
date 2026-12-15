@@ -21,6 +21,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/record_merge.da
 import 'package:silver_palace_revelation_gacha_analyzer/services/uid_ordering.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/capture_collector.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
@@ -34,6 +35,14 @@ export 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.da
 /// 抓到的卡池全部成功但 `data` 全空、本機也沒有資料（該帳號從未抽過）→ 轉成 [UpdateErrorNoRecords]。
 class _NoRecordsException implements Exception {
   const _NoRecordsException();
+}
+
+/// 擷取失敗，由 [GachaRepository._runUpdate] 轉成 [UpdateErrorCapture]。
+class _CaptureFailedException implements Exception {
+  const _CaptureFailedException(this.kind);
+
+  /// 失敗原因。
+  final CaptureFailureKind kind;
 }
 
 /// 雲端同步請求匯入時，已有更新或匯入進行中而無法執行時拋出；呼叫端應稍後重試。
@@ -121,6 +130,9 @@ final gachaRepositoryProvider = NotifierProvider<GachaRepository, GachaState>(
 /// 喚取資料狀態管理，統一處理 bootstrap、更新、匯入與刪除。
 class GachaRepository extends Notifier<GachaState> {
   static final _log = Logger('gacha.repo');
+
+  /// 擷取流程的 logger。
+  static final _captureLog = Logger('gacha.capture');
 
   /// Logger 實例（force-refetch 流程，獨立子樹以利日誌過濾）。
   static final _refetchLog = Logger('gacha.itemimage.refetch');
@@ -244,7 +256,7 @@ class GachaRepository extends Notifier<GachaState> {
       final storage = ref.read(gachaStorageProvider);
       final fetcher = ref.read(gachaFetcherProvider);
 
-      final creds = await _runMitm();
+      final creds = await _runCapture(_neededPools());
       if (!ref.mounted) return;
       if (creds == null) {
         _log.info('update aborted (user cancelled capture)');
@@ -281,11 +293,21 @@ class GachaRepository extends Notifier<GachaState> {
         _log.severe('update unexpected error', e, st);
         state = state.copyWith(progress: UpdateFailed(_friendlyError(e)));
       }
+    } on _CaptureFailedException catch (e) {
+      if (!ref.mounted) return;
+      _log.warning('update failed: capture ${e.kind.name}');
+      state = state.copyWith(
+        progress: UpdateFailed(UpdateErrorCapture(e.kind)),
+      );
     } catch (e, st) {
-      // 擷取出錯（例如擷取無法啟動）原本會逃出 update()、讓等待畫面卡住，在此轉成更新失敗。
+      // 擷取出錯原本會逃出 update()、讓等待畫面卡住，在此轉成更新失敗。
       if (!ref.mounted) return;
       _log.severe('update failed while acquiring credential', e, st);
-      state = state.copyWith(progress: UpdateFailed(_friendlyError(e)));
+      state = state.copyWith(
+        progress: const UpdateFailed(
+          UpdateErrorCapture(CaptureFailureKind.startFailed),
+        ),
+      );
     } finally {
       _activeCancellable?.client.close();
       _activeCancellable = null;
@@ -294,29 +316,91 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 啟動擷取並等它回傳各卡池憑證（key 為卡池 ID）；null 代表使用者取消或沒攔到。
-  ///
-  /// 擷取出錯直接往外丟，由 [_runUpdate] 轉成更新失敗。
-  Future<Map<String, GachaCredential>?> _runMitm() async {
-    state = state.copyWith(progress: const WaitingForCapture());
-    final session = ref.read(gachaCaptureProvider).start();
-    _activeCancel = session.cancel;
-    _captureCancelRequested = false;
-    _log.info('capture session started');
-    final GachaCredential? cred;
+  /// 等待畫面要列出的卡池：側欄順序的 5 個，目前帳號的首演劇目已抽滿保底門檻時排除。
+  List<String> _neededPools() {
+    final debut = gachaTypeFor('4001');
+    final debutCount =
+        state.byUid[state.activeUid]?.banners[debut.key]?.length ?? 0;
+    final skipDebut = debutCount >= debut.primaryPity.threshold;
+    if (skipDebut) {
+      _captureLog.info('debut pool skipped, records=$debutCount');
+    }
+    return [
+      for (final t in gachaTypes)
+        if (!(skipDebut && t.key == debut.key)) t.key,
+    ];
+  }
+
+  /// 啟動擷取，等需要的卡池到齊、使用者按完成或取消；回傳已取得的憑證（key 為卡池 ID），
+  /// 取消回 null，失敗丟 [_CaptureFailedException]。結束前一律先停止擷取（還原代理）。
+  Future<Map<String, GachaCredential>?> _runCapture(List<String> needed) async {
+    final collector = CaptureCollector(needed);
+    // true＝完成、false＝取消、錯誤＝失敗；先結局者勝。
+    final outcome = Completer<bool>();
+    state = state.copyWith(progress: WaitingForCapture(neededPools: needed));
+    _captureLog.info('capture started needed=${needed.join(',')}');
+
+    final CaptureSession session;
     try {
-      cred = await session.result;
+      session = ref.read(gachaCaptureProvider).start();
+    } catch (e, st) {
+      _captureLog.warning('capture start threw', e, st);
+      throw const _CaptureFailedException(CaptureFailureKind.startFailed);
+    }
+    _collector = collector;
+    _captureOutcome = outcome;
+
+    final sub = session.credentials.listen(
+      (cred) {
+        if (outcome.isCompleted || !ref.mounted || !collector.add(cred)) {
+          return;
+        }
+        _captureLog.info(
+          'pool arrived pool_id=${cred.poolId} '
+          'obtained=${collector.obtained.length}',
+        );
+        state = state.copyWith(
+          progress: WaitingForCapture(
+            neededPools: needed,
+            obtainedPools: collector.obtained.keys.toSet(),
+          ),
+        );
+        if (collector.isComplete) outcome.complete(true);
+      },
+      onError: (Object e, StackTrace st) {
+        if (outcome.isCompleted) return;
+        final kind = e is CaptureFailure
+            ? e.kind
+            : CaptureFailureKind.startFailed;
+        outcome.completeError(_CaptureFailedException(kind));
+      },
+      onDone: () {
+        if (outcome.isCompleted) return;
+        outcome.completeError(
+          const _CaptureFailedException(CaptureFailureKind.interrupted),
+        );
+      },
+    );
+
+    try {
+      final finished = await outcome.future;
+      _captureLog.info(
+        'capture ${finished ? 'finished' : 'cancelled'} '
+        'obtained=${collector.obtained.length}',
+      );
+      return finished ? collector.obtained : null;
+    } on _CaptureFailedException catch (e) {
+      _captureLog.warning(
+        'capture failed kind=${e.kind.name} '
+        'obtained=${collector.obtained.length}',
+      );
+      rethrow;
     } finally {
-      _activeCancel = null;
+      _collector = null;
+      _captureOutcome = null;
+      await sub.cancel();
+      await session.stop();
     }
-    _log.info('capture session done, hasCredential=${cred != null}');
-    // 攔截收尾可能跨越事件迴圈，期間按下的取消仍要生效。
-    if (cred != null && _captureCancelRequested) {
-      _log.info('user cancelled before fetch, discarding credential');
-      return null;
-    }
-    // shortcut: 擷取一次只回一個卡池，Task 4 改成收集多個卡池。
-    return cred == null ? null : {cred.poolId: cred};
   }
 
   /// 依側欄順序抓取 [creds] 有的卡池並合併存檔；沒擷取到的卡池沿用本機資料。
@@ -492,11 +576,11 @@ class GachaRepository extends Notifier<GachaState> {
   /// 使用者觸發取消時設為 true，避免將 ClientException 誤判為錯誤。
   bool _cancelTriggered = false;
 
-  /// 目前 MITM 會話的取消函式。
-  Future<void> Function()? _activeCancel;
+  /// 擷取中的收集器；擷取以外為 null。
+  CaptureCollector? _collector;
 
-  /// 本次等待期間使用者按過取消（含攔截收尾期間）。
-  bool _captureCancelRequested = false;
+  /// 擷取中的結局（true＝完成、false＝取消）；擷取以外為 null。
+  Completer<bool>? _captureOutcome;
 
   /// 目前 HTTP 請求的可取消 client，取消後關閉所有連線。
   CancellableHttpClient? _activeCancellable;
@@ -507,13 +591,24 @@ class GachaRepository extends Notifier<GachaState> {
     _activeCancellable?.cancel();
   }
 
-  /// 取消正在進行的 MITM 捕獲會話（含攔截收尾期間）。
-  Future<void> cancelCapture() async {
-    _captureCancelRequested = true;
-    final cancel = _activeCancel;
-    if (cancel != null) {
-      await cancel();
+  /// 使用者按「完成」：用目前取得的卡池開始抓取；一個都還沒取得時忽略。
+  void finishCapture() {
+    final outcome = _captureOutcome;
+    if (outcome == null ||
+        outcome.isCompleted ||
+        (_collector?.obtained.isEmpty ?? true)) {
+      return;
     }
+    _captureLog.info('capture finished by user');
+    outcome.complete(true);
+  }
+
+  /// 使用者按「取消」：停止擷取、不抓取；擷取已結束時忽略。
+  Future<void> cancelCapture() async {
+    final outcome = _captureOutcome;
+    if (outcome == null || outcome.isCompleted) return;
+    _captureLog.info('capture cancelled by user');
+    outcome.complete(false);
   }
 
   /// 強制重新 MITM 捕獲並更新（忽略快取 URL）。

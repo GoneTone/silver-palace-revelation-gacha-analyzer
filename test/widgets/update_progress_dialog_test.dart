@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
@@ -58,7 +59,7 @@ Future<void> _pumpDialog(
 void main() {
   for (final progress in const <UpdateProgress>[
     Preparing(),
-    WaitingForCapture(),
+    WaitingForCapture(neededPools: ['2001']),
   ]) {
     testWidgets('no close button while running (${progress.runtimeType})', (
       tester,
@@ -69,11 +70,38 @@ void main() {
   }
 
   testWidgets('desktop wait shows only the open-game hint', (tester) async {
-    await _pumpDialog(tester, progress: const WaitingForCapture());
+    await _pumpDialog(
+      tester,
+      progress: const WaitingForCapture(neededPools: ['2001']),
+    );
     final l = AppLocalizations.of(
       tester.element(find.byType(UpdateProgressDialog)),
     )!;
     expect(find.text(l.progressOpenGameHint), findsOneWidget);
+  });
+
+  testWidgets('shows the specific capture error for each failure kind', (
+    tester,
+  ) async {
+    for (final kind in CaptureFailureKind.values) {
+      // 換掉整棵樹，讓新的 ProviderScope 帶入這次的 progress。
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _pumpDialog(
+        tester,
+        progress: UpdateFailed(UpdateErrorCapture(kind)),
+      );
+      final l = AppLocalizations.of(
+        tester.element(find.byType(UpdateProgressDialog)),
+      )!;
+      final expected = switch (kind) {
+        CaptureFailureKind.certInstall => l.errorCaptureCertInstall,
+        CaptureFailureKind.portInUse => l.errorCapturePortInUse,
+        CaptureFailureKind.proxyApply => l.errorCaptureProxy,
+        CaptureFailureKind.startFailed => l.errorCaptureStart,
+        CaptureFailureKind.interrupted => l.errorCaptureInterrupted,
+      };
+      expect(find.text(expected), findsOneWidget, reason: kind.name);
+    }
   });
 
   group('UpdateProgressDialog — FetchingBanner 卡池本地化', () {

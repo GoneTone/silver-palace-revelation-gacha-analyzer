@@ -189,7 +189,6 @@
   "progressDone": "Обновление завершено",
   "progressFailed": "Ошибка",
   "progressOpenGameHint": "Откройте Wuthering Waves → Convene → Convene Records",
-  "progressFallbackHint": "(Предыдущий URL истории созывов устарел. Откройте страницу Convene Records ещё раз.)",
   "progressFetchingBanner": "Загрузка: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "У этого аккаунта пока нет записей созыва",
   "errorNetwork": "Ошибка сетевого подключения. Проверьте соединение и попробуйте снова.",
   "errorUnexpected": "Произошла непредвиденная ошибка. Попробуйте позже.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Обновить\" to try again.",
   "pageOverviewTitle": "Обзор (все баннеры)",
   "pageOverviewGachaSection": "Обзор созывов",
   "pageBannerRecordList": "Список записей",

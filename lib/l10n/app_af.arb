@@ -189,7 +189,6 @@
   "progressDone": "Bywerking voltooi",
   "progressFailed": "Misluk",
   "progressOpenGameHint": "Maak Wuthering Waves oop → Convene → Convene Records",
-  "progressFallbackHint": "(Die vorige Convene Records-URL het verval. Maak asseblief die Convene Records-bladsy weer oop.)",
   "progressFetchingBanner": "Haal op: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Hierdie rekening het nog geen Convene-rekords nie",
   "errorNetwork": "Netwerkverbinding het misluk. Gaan jou verbinding na en probeer weer.",
   "errorUnexpected": "’n Onverwagte fout het voorgekom. Probeer asseblief later weer.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Werk by\" to try again.",
   "pageOverviewTitle": "Oorsig (alle baniere)",
   "pageOverviewGachaSection": "Convene-oorsig",
   "pageBannerRecordList": "Rekordlys",

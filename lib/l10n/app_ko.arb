@@ -189,7 +189,6 @@
   "progressDone": "업데이트 완료",
   "progressFailed": "실패",
   "progressOpenGameHint": "명조 실행 → 튜닝 → 튜닝 기록을 열어 주세요",
-  "progressFallbackHint": "(이전 튜닝 기록 URL이 만료되었습니다. 튜닝 기록 페이지를 다시 열어 주세요.)",
   "progressFetchingBanner": "가져오는 중: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "이 계정에는 아직 튜닝 기록이 없습니다",
   "errorNetwork": "네트워크 연결에 실패했습니다. 연결 상태를 확인한 후 다시 시도해 주세요.",
   "errorUnexpected": "예기치 않은 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"업데이트\" to try again.",
   "pageOverviewTitle": "개요 (전체 배너)",
   "pageOverviewGachaSection": "튜닝 개요",
   "pageBannerRecordList": "기록 목록",

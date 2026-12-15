@@ -19,16 +19,15 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../helpers/capture_fakes.dart';
 import '../helpers/fake_gacha_fetcher.dart';
 import '../helpers/gacha_record_helpers.dart';
 
+/// 不會送出任何憑證的擷取（用在不跑更新的測試）。
 class _FakeCapture implements GachaCapture {
-  _FakeCapture(this._cred);
-  final GachaCredential? _cred;
-
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(_cred), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 測試用虛假憑證。
@@ -52,7 +51,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async {
@@ -115,7 +114,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -159,7 +158,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(_fakeCred())),
+        gachaCaptureProvider.overrideWithValue(ScriptedCapture()),
         gachaFetcherProvider.overrideWithValue(
           FakeGachaFetcher((_) => block.future),
         ),
@@ -191,8 +190,14 @@ void main() {
       reason: 'update() 應在第一個 await 之前同步進到等待擷取',
     );
 
-    // 跑數輪 microtask，讓擷取完成、進到首池 fetchPool 並 await 永不 complete
-    // 的抓取；此刻 state 已推進到 FetchingBanner。
+    // 送出憑證並按完成，進到首池 fetchPool 並 await 永不 complete 的抓取；
+    // 此刻 state 已推進到 FetchingBanner。
+    await pumpEventQueue();
+    await captureAndFinish(
+      notifier,
+      container.read(gachaCaptureProvider) as ScriptedCapture,
+      [_fakeCred()],
+    );
     await Future<void>.delayed(const Duration(milliseconds: 30));
     expect(
       container.read(gachaRepositoryProvider).progress,
@@ -229,7 +234,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(_fakeCred())),
+        gachaCaptureProvider.overrideWithValue(ScriptedCapture()),
         gachaFetcherProvider.overrideWithValue(
           FakeGachaFetcher((_) => block.future),
         ),
@@ -252,6 +257,12 @@ void main() {
 
     final notifier = container.read(gachaRepositoryProvider.notifier);
     final updateFut = notifier.update();
+    await pumpEventQueue();
+    await captureAndFinish(
+      notifier,
+      container.read(gachaCaptureProvider) as ScriptedCapture,
+      [_fakeCred()],
+    );
     await Future<void>.delayed(const Duration(milliseconds: 30));
 
     notifier.cancelPreparing();
@@ -286,7 +297,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(_fakeCred())),
+        gachaCaptureProvider.overrideWithValue(ScriptedCapture()),
         gachaFetcherProvider.overrideWithValue(
           FakeGachaFetcher(
             (cred) => Future.error(
@@ -307,7 +318,11 @@ void main() {
     container.read(gachaRepositoryProvider);
     await Future<void>.delayed(const Duration(milliseconds: 50));
 
-    await container.read(gachaRepositoryProvider.notifier).update();
+    await updateWithCapture(
+      container.read(gachaRepositoryProvider.notifier),
+      container.read(gachaCaptureProvider) as ScriptedCapture,
+      [_fakeCred()],
+    );
 
     final progress = container.read(gachaRepositoryProvider).progress;
     expect(progress, isA<UpdateFailed>());
@@ -318,7 +333,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -384,7 +399,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -443,7 +458,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -489,7 +504,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -550,7 +565,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -607,7 +622,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -673,7 +688,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -737,7 +752,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -782,7 +797,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -844,7 +859,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -891,7 +906,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -935,7 +950,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -990,7 +1005,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1070,7 +1085,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1166,7 +1181,7 @@ void main() {
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
             client: MockClient((_) async => http.Response('{}', 200)),
@@ -1220,7 +1235,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1297,7 +1312,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1344,7 +1359,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1407,7 +1422,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1481,7 +1496,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1557,7 +1572,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1642,7 +1657,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(_fakeCred())),
+          gachaCaptureProvider.overrideWithValue(ScriptedCapture()),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
               client: MockClient((_) async => http.Response('{}', 200)),
@@ -1674,7 +1689,11 @@ void main() {
       container.read(gachaRepositoryProvider);
       await Future<void>.delayed(const Duration(milliseconds: 50));
 
-      await container.read(gachaRepositoryProvider.notifier).update();
+      await updateWithCapture(
+        container.read(gachaRepositoryProvider.notifier),
+        container.read(gachaCaptureProvider) as ScriptedCapture,
+        [_fakeCred()],
+      );
 
       expect(
         records.where(

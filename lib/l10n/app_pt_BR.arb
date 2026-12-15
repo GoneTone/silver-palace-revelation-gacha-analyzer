@@ -189,7 +189,6 @@
   "progressDone": "Atualização concluída",
   "progressFailed": "Falhou",
   "progressOpenGameHint": "Abra Wuthering Waves → Invocação → Registros de invocação",
-  "progressFallbackHint": "(O URL anterior do histórico de invocações expirou. Abra a página Registros de invocação de novo.)",
   "progressFetchingBanner": "Buscando: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Esta conta ainda não tem registros de Invocação",
   "errorNetwork": "Falha na conexão. Verifique sua conexão e tente de novo.",
   "errorUnexpected": "Ocorreu um erro inesperado. Tente de novo mais tarde.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Atualizar\" to try again.",
   "pageOverviewTitle": "Visão geral (todos os banners)",
   "pageOverviewGachaSection": "Visão geral das Invocações",
   "pageBannerRecordList": "Lista de registros",

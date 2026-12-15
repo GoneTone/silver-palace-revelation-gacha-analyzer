@@ -21,7 +21,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetc
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
@@ -30,16 +29,8 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
 
+import '../helpers/capture_fakes.dart';
 import '../helpers/fake_gacha_fetcher.dart';
-
-/// 直接回傳固定憑證的擷取。
-class _FakeCapture implements GachaCapture {
-  @override
-  CaptureSession start() => CaptureSession(
-    result: Future.value(testCredential(roleId: '701000000')),
-    cancel: () async {},
-  );
-}
 
 /// 記錄呼叫次數、不打網路的 fetcher。
 class _CountingFetcher extends ItemImageFetcher {
@@ -95,11 +86,13 @@ void main() {
   late Directory tempDir;
   late _CountingFetcher fetcher;
   late int catalogRequests;
+  late ScriptedCapture capture;
 
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('feature_gates_');
     fetcher = _CountingFetcher();
     catalogRequests = 0;
+    capture = ScriptedCapture();
   });
 
   tearDown(() async {
@@ -110,7 +103,7 @@ void main() {
   ProviderContainer build({bool? enabled}) => ProviderContainer(
     overrides: [
       gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
-      gachaCaptureProvider.overrideWithValue(_FakeCapture()),
+      gachaCaptureProvider.overrideWithValue(capture),
       gachaFetcherProvider.overrideWithValue(_fetcher()),
       cancellableHttpClientFactoryProvider.overrideWithValue(
         () => CancellableHttpClient(
@@ -155,7 +148,9 @@ void main() {
     final repo = container.read(gachaRepositoryProvider.notifier);
     await repo.waitForBootstrap();
 
-    await repo.update();
+    await updateWithCapture(repo, capture, [
+      testCredential(roleId: '701000000'),
+    ]);
 
     expect(
       container.read(gachaRepositoryProvider).progress,
@@ -173,7 +168,9 @@ void main() {
     final repo = container.read(gachaRepositoryProvider.notifier);
     await repo.waitForBootstrap();
 
-    await repo.update();
+    await updateWithCapture(repo, capture, [
+      testCredential(roleId: '701000000'),
+    ]);
 
     final progress = container.read(gachaRepositoryProvider).progress;
     expect(progress, isA<UpdateCompleted>());
@@ -189,7 +186,9 @@ void main() {
       addTearDown(container.dispose);
       final repo = container.read(gachaRepositoryProvider.notifier);
       await repo.waitForBootstrap();
-      await repo.update();
+      await updateWithCapture(repo, capture, [
+        testCredential(roleId: '701000000'),
+      ]);
       repo.clearProgress();
       final callsAfterUpdate = fetcher.calls;
 
@@ -199,6 +198,7 @@ void main() {
       expect(container.read(gachaRepositoryProvider).progress, isNull);
       final next = repo.update();
       expect(container.read(gachaRepositoryProvider).progress, isNotNull);
+      await repo.cancelCapture();
       await next;
     },
   );
@@ -251,7 +251,9 @@ void main() {
       addTearDown(container.dispose);
       final repo = container.read(gachaRepositoryProvider.notifier);
       await repo.waitForBootstrap();
-      await repo.update();
+      await updateWithCapture(repo, capture, [
+        testCredential(roleId: '701000000'),
+      ]);
       repo.clearProgress();
 
       final result = await repo.unifyDataLanguage();

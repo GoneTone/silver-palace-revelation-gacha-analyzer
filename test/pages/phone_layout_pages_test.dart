@@ -53,7 +53,7 @@ import '../helpers/gacha_record_helpers.dart';
 class _NullCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 固定在 [phase] 的配對流程替身（讀取設定頁用）。

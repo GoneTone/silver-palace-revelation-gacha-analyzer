@@ -185,7 +185,6 @@
   "progressDone": "更新完成",
   "progressFailed": "失败",
   "progressOpenGameHint": "请打开鸣潮 → 唤取 → 唤取记录",
-  "progressFallbackHint": "（先前的唤取记录网址已失效，需重新获取）",
   "progressFetchingBanner": "正在抓取：{name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -288,6 +287,11 @@
   "errorNoRecords": "此账号尚无任何卡池记录",
   "errorNetwork": "网络连接失败，请检查网络后重试",
   "errorUnexpected": "发生意外错误，请稍后再试",
+  "errorCaptureCertInstall": "需要安装根证书才能捕获，请重试并在 Windows 的确认窗口中点击「是」。",
+  "errorCapturePortInUse": "端口 18090 被其他程序占用，请关闭占用的程序后重试。",
+  "errorCaptureProxy": "无法设置系统代理，详细原因请导出 log 查看。",
+  "errorCaptureStart": "无法启动捕获，详细原因请导出 log 查看。",
+  "errorCaptureInterrupted": "捕获意外中止，请重新点击「更新数据」再试一次。",
   "pageOverviewTitle": "综合数据（全卡池合计）",
   "pageOverviewGachaSection": "唤取综合",
   "pageBannerRecordList": "记录列表",

@@ -13,13 +13,19 @@ class Preparing extends UpdateProgress {
   const Preparing();
 }
 
-/// 等待 MITM 捕獲喚取憑證。
+/// 等待擷取各卡池的破幕紀錄 token。
 class WaitingForCapture extends UpdateProgress {
-  /// 建立 [WaitingForCapture]；[isFallback] 表示 recordId 全池失效後的二次（fallback）捕獲。
-  const WaitingForCapture({this.isFallback = false});
+  /// 建立 [WaitingForCapture]。
+  const WaitingForCapture({
+    required this.neededPools,
+    this.obtainedPools = const {},
+  });
 
-  /// true 表示 recordId 全池失效後的二次捕獲（UI 顯示重新攔取提示）。
-  final bool isFallback;
+  /// 等待畫面要列出的卡池 ID（側欄順序）。
+  final List<String> neededPools;
+
+  /// 已取得 token 的卡池 ID。
+  final Set<String> obtainedPools;
 }
 
 /// 正在拉取指定卡池的完整歷史。

@@ -128,5 +128,5 @@ class FakeRemote implements CloudSyncRemote {
 class FakeCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }

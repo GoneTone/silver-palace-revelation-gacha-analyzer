@@ -189,7 +189,6 @@
   "progressDone": "Η ενημέρωση ολοκληρώθηκε",
   "progressFailed": "Απέτυχε",
   "progressOpenGameHint": "Ανοίξτε Wuthering Waves → Convene → Convene Records",
-  "progressFallbackHint": "(Η προηγούμενη διεύθυνση URL ιστορικού Convene έληξε. Ανοίξτε ξανά τη σελίδα Convene Records.)",
   "progressFetchingBanner": "Λήψη: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Αυτός ο λογαριασμός δεν έχει ακόμα ιστορικό Convene",
   "errorNetwork": "Η σύνδεση δικτύου απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "errorUnexpected": "Παρουσιάστηκε μη αναμενόμενο σφάλμα. Δοκιμάστε ξανά αργότερα.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Ενημέρωση\" to try again.",
   "pageOverviewTitle": "Επισκόπηση (όλα τα banner)",
   "pageOverviewGachaSection": "Επισκόπηση Convene",
   "pageBannerRecordList": "Λίστα εγγραφών",

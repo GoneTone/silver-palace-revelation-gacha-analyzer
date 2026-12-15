@@ -26,7 +26,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart
 class _NullCapture implements GachaCapture {
   @override
   CaptureSession start() =>
-      CaptureSession(result: Future.value(null), cancel: () async {});
+      CaptureSession(credentials: const Stream.empty(), stop: () async {});
 }
 
 /// 建立並預熱 [ProviderContainer]（含所有 SettingsPage 所需 override）。

@@ -12,26 +12,23 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.d
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 
+import '../helpers/capture_fakes.dart';
 import '../helpers/fake_gacha_fetcher.dart';
-
-/// 假的 [GachaCapture]，直接回傳固定憑證而不啟動真實 MITM。
-class _FakeCapture implements GachaCapture {
-  _FakeCapture(this._cred);
-  final GachaCredential? _cred;
-
-  @override
-  CaptureSession start() =>
-      CaptureSession(result: Future.value(_cred), cancel: () async {});
-}
 
 /// 測試用限時劇目憑證（語言 `zh-Hant`，屬於 9 個可選語言之一）。
 GachaCredential _cred() => testCredential(roleId: '701000000');
+
+/// 跑一次更新，擷取到 [_cred]。
+Future<void> _update(ProviderContainer c) => updateWithCapture(
+  c.read(gachaRepositoryProvider.notifier),
+  c.read(gachaCaptureProvider) as ScriptedCapture,
+  [_cred()],
+);
 
 /// 一筆限時劇目的破幕紀錄（達妮婭）。
 Map<String, dynamic> _row() => {
@@ -46,13 +43,12 @@ Map<String, dynamic> _row() => {
 ProviderContainer _makeContainer({
   required GachaStorage storage,
   required http.Client client,
-  GachaCredential? captured,
   List<dynamic> extraOverrides = const [],
 }) => ProviderContainer(
   overrides: [
     itemDataEnabledProvider.overrideWithValue(true),
     gachaStorageProvider.overrideWithValue(storage),
-    gachaCaptureProvider.overrideWithValue(_FakeCapture(captured)),
+    gachaCaptureProvider.overrideWithValue(ScriptedCapture()),
     gachaFetcherProvider.overrideWithValue(
       FakeGachaFetcher(
         (cred) async => FetchedPoolResult([
@@ -94,11 +90,7 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final storage = GachaStorage(tempDir);
 
-      final container = _makeContainer(
-        storage: storage,
-        client: _mockClient(),
-        captured: _cred(),
-      );
+      final container = _makeContainer(storage: storage, client: _mockClient());
       addTearDown(container.dispose);
 
       // 讀入並等待 bootstrap 完成（settings load 發生於此）。
@@ -109,7 +101,7 @@ void main() {
       expect(container.read(settingsProvider).dataLanguage, isNull);
       expect(container.read(settingsProvider).dataLanguageSeeded, isFalse);
 
-      await container.read(gachaRepositoryProvider.notifier).update();
+      await _update(container);
 
       // 更新後 dataLanguage 應被播種為擷取語言 zh-Hant。
       expect(container.read(settingsProvider).dataLanguage, 'zh-Hant');
@@ -143,7 +135,6 @@ void main() {
       final container = _makeContainer(
         storage: storage,
         client: _mockClient(),
-        captured: _cred(),
         extraOverrides: [
           gachaLanguageConverterProvider.overrideWithValue(fakeConverter),
         ],
@@ -157,7 +148,7 @@ void main() {
       expect(container.read(settingsProvider).dataLanguage, 'en');
       expect(container.read(settingsProvider).dataLanguageSeeded, isTrue);
 
-      await container.read(gachaRepositoryProvider.notifier).update();
+      await _update(container);
 
       // dataLanguage 不應被更新為 zh-Hant。
       expect(container.read(settingsProvider).dataLanguage, 'en');
@@ -194,7 +185,6 @@ void main() {
       final container = _makeContainer(
         storage: storage,
         client: _mockClient(),
-        captured: _cred(),
         extraOverrides: [
           gachaLanguageConverterProvider.overrideWithValue(fakeConverter),
         ],
@@ -204,7 +194,7 @@ void main() {
       container.read(gachaRepositoryProvider);
       await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
 
-      await container.read(gachaRepositoryProvider.notifier).update();
+      await _update(container);
 
       expect(
         container.read(gachaRepositoryProvider).progress,

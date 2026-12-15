@@ -189,7 +189,6 @@
   "progressDone": "Oppdatering fullført",
   "progressFailed": "Mislyktes",
   "progressOpenGameHint": "Åpne Wuthering Waves → Convene → Convene Records",
-  "progressFallbackHint": "(Den forrige URL-en til Convene-historikken er utløpt. Åpne siden Convene Records på nytt.)",
   "progressFetchingBanner": "Henter: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -292,6 +291,11 @@
   "errorNoRecords": "Denne kontoen har ingen Convene-historikk ennå",
   "errorNetwork": "Nettverkstilkoblingen mislyktes. Sjekk tilkoblingen og prøv igjen.",
   "errorUnexpected": "Det oppstod en uventet feil. Prøv igjen senere.",
+  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
+  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
+  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
+  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Oppdater\" to try again.",
   "pageOverviewTitle": "Oversikt (alle bannere)",
   "pageOverviewGachaSection": "Convene-oversikt",
   "pageBannerRecordList": "Historikk",
