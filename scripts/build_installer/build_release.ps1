@@ -98,13 +98,6 @@ if ($LASTEXITCODE -ne 0) { throw "flutter pub get failed" }
 
 Write-Host ""
 Write-Host "==> flutter build windows --release" -ForegroundColor Green
-# flutter_inappwebview_windows 用 C++17 編譯並 include CppWinRT 的 winrt/base.h，後者在 C++17 下
-# 會引用已棄用的 <experimental/coroutine>；新版 MSVC（VS 18 / MSVC 14.51）把它從警告升級成
-# 硬錯誤（C2338 / STL1011）。在 plugin 上游修正前，透過 MSVC 的 CL 環境變數全域注入官方建議的抑制巨集。
-$SilenceCoroutine = '/D_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS'
-$env:CL = if ($env:CL) { "$env:CL $SilenceCoroutine" } else { $SilenceCoroutine }
-Write-Host "CL=$env:CL" -ForegroundColor DarkGray
-
 # 雲端同步 OAuth 憑證不進 repo（會被 GitHub push protection 攔），改由建置時
 # dart-define 注入：本機放 git-ignored 的 secrets/cloud_sync_defines.json，
 # CI 於建置前由 repo secrets 產生同一路徑檔案。檔案不存在時照常建置，
@@ -130,19 +123,6 @@ else {
     Write-Host ""
     Write-Host "==> Skip app exe signing (no cert configured)" -ForegroundColor DarkGray
 }
-
-# --- 3b. WebView2 Evergreen Bootstrapper（安裝檔隨附，缺 Runtime 時靜默安裝）-----
-# 喚取立繪功能依賴 WebView2。多數 Win10/11 已內建 Runtime；少數缺的機器由安裝程式
-# 偵測後靜默補裝（見 installer.iss 的 WebView2NotInstalled / [Run]）。此處於編譯安裝檔
-# 前把官方 Bootstrapper 下載到 installer.iss 同目錄供其嵌入。
-$WebView2Setup = Join-Path $PSScriptRoot 'MicrosoftEdgeWebview2Setup.exe'
-if (-not (Test-Path $WebView2Setup)) {
-    Write-Host ""
-    Write-Host "==> Downloading WebView2 Evergreen Bootstrapper" -ForegroundColor Green
-    Invoke-WebRequest -Uri 'https://go.microsoft.com/fwlink/p/?LinkId=2124703' `
-        -OutFile $WebView2Setup -UseBasicParsing
-}
-Write-Host "WebView2 Bootstrapper: $WebView2Setup" -ForegroundColor Cyan
 
 # --- 4. 編譯安裝檔 ----------------------------------------------------------
 $InstallerDir = Join-Path $ProjectRoot 'build\installer'

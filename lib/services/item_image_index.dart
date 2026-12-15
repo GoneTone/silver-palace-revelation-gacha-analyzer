@@ -372,7 +372,7 @@ File itemIllustrationCacheFile({
 
 /// 推導喚取（Luckdraw）立繪的 cache 路徑：`<resourceId>_luckdraw.png`。
 ///
-/// 喚取立繪由 WebView2 擷取 encore 渲染的 canvas 而來，無語言差異，每 id 一檔。
+/// 喚取立繪快取檔（立繪功能已移除，只保留讀舊快取的命名），無語言差異，每 id 一檔。
 File itemLuckdrawCacheFile({
   required Directory baseDir,
   required int resourceId,

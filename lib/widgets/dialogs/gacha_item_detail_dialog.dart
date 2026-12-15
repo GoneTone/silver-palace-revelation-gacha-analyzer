@@ -16,11 +16,9 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.da
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_cache_usage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/luckdraw_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/utils/encore_entry_text.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_html.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
@@ -51,10 +49,9 @@ bool hasItemDetailContent(WidgetRef ref, GachaRecord record) {
   ).existsSync();
 }
 
-/// 物品詳情 dialog：title 為 icon + 名稱；content 為 chip 切換器（喚取 / 造型 / Icon）。
+/// 物品詳情 dialog：title 為 icon + 名稱；content 為 chip 切換器（造型 / Icon）。
 ///
-/// chip 順序固定「喚取（角色且 hasLuckdraw 才有，永遠排第一）→ 造型（依序，每個 skin 一個）→
-/// Icon（永遠最後）」。只有一個 chip（如武器只有 icon）時自動隱藏 chip 列、直接放大顯示
+/// chip 順序固定「造型（依序，每個 skin 一個）→ Icon（永遠最後）」。只有一個 chip（如武器只有 icon）時自動隱藏 chip 列、直接放大顯示
 /// 該圖。造型 chip 的圖下方顯示該造型的 Name／SubDecName／BgDescription。
 class GachaItemDetailDialog extends ConsumerStatefulWidget {
   /// 建立 [GachaItemDetailDialog]。
@@ -158,15 +155,6 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
     _precachedPaths.remove(e.file.path);
     setState(() => _loadStates[e.file.path] = const _ImageLoading());
     switch (e.kind) {
-      case _ChipKind.luckdraw:
-        // 重抓必須略過服務的快取短路，否則只會回舊檔（disk 不變→畫面不變）。
-        unawaited(
-          _captureLuckdraw(
-            file: e.file,
-            lang: widget.record.languageCode,
-            force: true,
-          ),
-        );
       case _ChipKind.skin:
         unawaited(_fetchAndCache(url: e.url, file: e.file));
       case _ChipKind.icon:
@@ -211,42 +199,6 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
         e,
         st,
       );
-    }
-  }
-
-  /// 擷取喚取立繪：呼叫 [LuckdrawCaptureService]，成功 setState ready、失敗 failed。
-  ///
-  /// [force] 為 true（手動「重抓」）時略過服務的「快取檔已存在即回舊檔」短路、強制
-  /// 重新擷取；初始 lazy 載入維持預設 false（命中快取直接用）。
-  Future<void> _captureLuckdraw({
-    required File file,
-    required String lang,
-    bool force = false,
-  }) async {
-    final service = ref.read(luckdrawCaptureServiceProvider);
-    try {
-      final result = await service.capture(
-        resourceId: widget.record.resourceId,
-        kind: itemTypeKeyOf(widget.record, ref.read(itemImageIndexProvider)),
-        lang: lang,
-        force: force,
-      );
-      if (!mounted) return;
-      if (result == null) {
-        setState(() => _loadStates[file.path] = const _ImageFailed());
-        _log.warning('luckdraw capture null rid=${widget.record.resourceId}');
-        return;
-      }
-      setState(() => _loadStates[file.path] = _ImageReady(result));
-      ref.invalidate(itemImageCacheUsageProvider);
-      _log.info(
-        'luckdraw ready rid=${widget.record.resourceId} '
-        'path=${sanitizeFsPath(result.path)}',
-      );
-    } catch (e, st) {
-      if (!mounted) return;
-      setState(() => _loadStates[file.path] = const _ImageFailed());
-      _log.warning('luckdraw failed rid=${widget.record.resourceId}', e, st);
     }
   }
 
@@ -499,9 +451,8 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
     'p': Style(margin: Margins.zero),
   };
 
-  /// 詳情 dialog 用的 HTML 區塊（簡介與造型說明共用）：先以 [stripEntryLinkTags] 還原
-  /// encore 詞條標籤 `<te>` 為純文字（否則 flutter_html 會連同內文丟棄而缺字），再套
-  /// [_detailHtmlStyle]，並以 [DefaultTextStyle] 把環境字級重置為 bodyMedium。
+  /// 詳情 dialog 用的 HTML 區塊（簡介與造型說明共用）：套 [_detailHtmlStyle]，並以
+  /// [DefaultTextStyle] 把環境字級重置為 bodyMedium。
   ///
   /// flutter_html 會以 `DefaultTextStyle.of(context)` 當作 root 行高來源。簡介位於
   /// AlertDialog 的 title 區，環境 [DefaultTextStyle] 是大行高的 titleTextStyle，
@@ -514,10 +465,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
     textDirection: TextDirection.ltr,
     child: DefaultTextStyle(
       style: theme.textTheme.bodyMedium ?? const TextStyle(),
-      child: AppHtml(
-        data: stripEntryLinkTags(data),
-        style: _detailHtmlStyle(theme),
-      ),
+      child: AppHtml(data: data, style: _detailHtmlStyle(theme)),
     ),
   );
 
@@ -624,9 +572,8 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       if (f.existsSync()) iconFile = f;
     }
 
-    // chip 順序：造型（依序，每個 skin 一個）→ 喚取（角色 hasLuckdraw 才有）→ Icon（永遠最後）。
+    // chip 順序：造型（依序，每個 skin 一個）→ Icon（永遠最後）。
     final chipEntries = <_ImageChipEntry>[];
-    final isCharacter = itemTypeKeyOf(record, index) == kItemKindCharacter;
     for (final skin in skins) {
       if (skin.formationCard.isEmpty) continue;
       final f = itemIllustrationCacheFile(
@@ -644,19 +591,6 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
         ),
       );
     }
-    if (isCharacter && (entry?.hasLuckdraw ?? false)) {
-      chipEntries.add(
-        _ImageChipEntry(
-          label: l.galleryLuckdrawLabel,
-          url: '',
-          file: itemLuckdrawCacheFile(
-            baseDir: cacheDir,
-            resourceId: record.resourceId,
-          ),
-          kind: _ChipKind.luckdraw,
-        ),
-      );
-    }
     if (iconFile != null) {
       chipEntries.add(
         _ImageChipEntry(
@@ -668,24 +602,12 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       );
     }
 
-    // 同步 _loadStates：icon 永遠 ready；喚取／造型圖本地有檔→ready，否則 loading + 背景取圖。
+    // 同步 _loadStates：icon 永遠 ready；造型圖本地有檔→ready，否則 loading + 背景取圖。
     for (final ce in chipEntries) {
       if (_loadStates.containsKey(ce.file.path)) continue;
       switch (ce.kind) {
         case _ChipKind.icon:
           _loadStates[ce.file.path] = _ImageReady(ce.file);
-        case _ChipKind.luckdraw:
-          if (ce.file.existsSync()) {
-            _loadStates[ce.file.path] = _ImageReady(ce.file);
-          } else {
-            _loadStates[ce.file.path] = const _ImageLoading();
-            final theFile = ce.file;
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              if (!mounted) return;
-              final lang = widget.record.languageCode;
-              unawaited(_captureLuckdraw(file: theFile, lang: lang));
-            });
-          }
         case _ChipKind.skin:
           if (ce.file.existsSync()) {
             _loadStates[ce.file.path] = _ImageReady(ce.file);
@@ -1120,11 +1042,8 @@ class _PageDots extends StatelessWidget {
   }
 }
 
-/// chip 類別 — icon 永遠 ready（已快取），造型走 lazy，luckdraw 由 webview 擷取。
+/// chip 類別 — icon 永遠 ready（已快取），造型走 lazy。
 enum _ChipKind {
-  /// 喚取（Luckdraw）立繪：由 webview 擷取 encore canvas，僅角色且 hasLuckdraw。
-  luckdraw,
-
   /// 造型 formation 大圖（URL 取自 per-lang 詳情 [ItemDetailL10n.skins]，lazy 下載）。
   skin,
 

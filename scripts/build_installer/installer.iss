@@ -100,13 +100,6 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 [Files]
 Source: "..\..\build\windows\x64\runner\Release\*"; DestDir: "{app}"; \
     Flags: recursesubdirs createallsubdirs ignoreversion
-; WebView2 Evergreen Bootstrapper（喚取立繪功能所需）。由 build_release.ps1 於建置時
-; 下載到本目錄；缺檔時整段以 #if 略過，不影響手動編譯。僅在系統無 WebView2 Runtime
-; 時才解壓並於 [Run] 靜默安裝。
-#if FileExists(AddBackslash(SourcePath) + "MicrosoftEdgeWebview2Setup.exe")
-Source: "MicrosoftEdgeWebview2Setup.exe"; DestDir: "{tmp}"; \
-    Flags: deleteafterinstall; Check: WebView2NotInstalled
-#endif
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
@@ -114,19 +107,10 @@ Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{commondesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
-#if FileExists(AddBackslash(SourcePath) + "MicrosoftEdgeWebview2Setup.exe")
-; 系統缺 WebView2 Runtime 時靜默安裝（等它裝完再繼續），保證喚取立繪功能可用。
-Filename: "{tmp}\MicrosoftEdgeWebview2Setup.exe"; Parameters: "/silent /install"; \
-    StatusMsg: "{cm:InstallingWebView2}"; Check: WebView2NotInstalled; \
-    Flags: waituntilterminated
-#endif
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}"; \
     Flags: nowait postinstall skipifsilent
 
 [CustomMessages]
-InstallingWebView2=Installing Microsoft Edge WebView2 Runtime...
-tradchinese.InstallingWebView2=正在安裝 Microsoft Edge WebView2 執行階段...
-simpchinese.InstallingWebView2=正在安装 Microsoft Edge WebView2 运行时...
 ; Inno 7 自繪提示框（深色模式、windows11 樣式）不會替無法換行的長字串換行；超出寬度時路徑被截斷、
 ; 其後的行也會整段消失。因此路徑拆成 %1（資料夾名）與 %2（%APPDATA%\tw.reh\）兩行短字串；
 ; 資料夾名放前面，避免使用者誤以為整個 tw.reh（多個 App 共用）都會被刪。
@@ -140,27 +124,6 @@ var
   // usUninstall 階段由 MsgBox 設定，usPostUninstall 階段讀取以決定是否 DelTree。
   // Inno Setup 啟動 uninstaller process 時 Pascal Boolean 預設為 False，符合「預設不刪」語意。
   ShouldRemoveUserData: Boolean;
-
-// 偵測系統是否已安裝 WebView2 Evergreen Runtime（per-machine x64 或 per-user）。
-// 回傳 True＝未安裝，供 [Files]/[Run] 的 Check 決定是否解壓並靜默安裝隨附 Bootstrapper。
-// 以巢狀 if 判斷（不依賴布林短路）；GUID 為 WebView2 Runtime 的 EdgeUpdate client id。
-function WebView2NotInstalled: Boolean;
-var
-  pv: String;
-begin
-  Result := True;
-  if RegQueryStringValue(HKLM,
-      'SOFTWARE\WOW6432Node\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
-      'pv', pv) then
-    if (pv <> '') and (pv <> '0.0.0.0') then
-      Result := False;
-  if Result then
-    if RegQueryStringValue(HKCU,
-        'SOFTWARE\Microsoft\EdgeUpdate\Clients\{F3017226-FE2A-4295-8BDF-00C3A9A7E4C5}',
-        'pv', pv) then
-      if (pv <> '') and (pv <> '0.0.0.0') then
-        Result := False;
-end;
 
 // 釋放 WinDivert64.sys 的核心驅動鎖：先結束殘留的提權 helper（capture_helper.exe，
 // 仍持有 WinDivert handle 時驅動不會卸載），再停止並移除 WinDivert 驅動服務。
