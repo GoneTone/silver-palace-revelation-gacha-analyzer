@@ -179,11 +179,16 @@
 
   "progressPreparing": "準備中...",
   "progressPreparingHint": "正在準備資料來源...",
-  "progressWaiting": "等待攔截...",
+  "progressWaiting": "等待擷取...",
   "progressFetching": "抓取中...",
   "progressDone": "更新完成",
   "progressFailed": "失敗",
-  "progressOpenGameHint": "請開啟鳴潮 → 喚取 → 喚取記錄",
+  "progressOpenGameHint": "請在遊戲中開啟破幕紀錄，把「破幕類型」下拉選單的每個選項都切換一次。",
+  "progressCaptureFinish": "完成，開始抓取",
+  "progressCapturePremiereNote": "{pool}：抽滿 50 抽後遊戲不再顯示，看不到時請按完成",
+  "@progressCapturePremiereNote": {
+    "placeholders": { "pool": { "type": "String" } }
+  },
   "progressFetchingBanner": "正在抓取：{name}",
   "@progressFetchingBanner": {
     "placeholders": { "name": { "type": "String" } }

@@ -84,13 +84,18 @@ class UpdateProgressDialog extends ConsumerWidget {
           label: Text(l.actionCancel),
         ),
       ],
-      WaitingForCapture() => [
+      WaitingForCapture(:final obtainedPools) => [
         TextButton.icon(
           onPressed: () async {
             await r.cancelCapture();
           },
           icon: const Icon(Icons.close, size: 18),
           label: Text(l.actionCancel),
+        ),
+        FilledButton.icon(
+          onPressed: obtainedPools.isEmpty ? null : r.finishCapture,
+          icon: const Icon(Icons.check, size: 18),
+          label: Text(l.progressCaptureFinish),
         ),
       ],
       FetchingBanner() => const <Widget>[],
@@ -232,12 +237,49 @@ class _Body extends StatelessWidget {
           Text(l.progressPreparingHint),
         ],
       ),
-      WaitingForCapture() => Column(
+      WaitingForCapture(:final neededPools, :final obtainedPools) => Column(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const LinearProgressIndicator(),
           const SizedBox(height: AppSpacing.l),
           Text(l.progressOpenGameHint),
+          const SizedBox(height: AppSpacing.m),
+          Wrap(
+            spacing: AppSpacing.l,
+            runSpacing: AppSpacing.s,
+            children: [
+              for (final t in gachaTypes)
+                if (neededPools.contains(t.key))
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      obtainedPools.contains(t.key)
+                          ? Icon(
+                              Icons.check_circle,
+                              size: 18,
+                              color: tokens.stateSuccess,
+                            )
+                          : Icon(
+                              Icons.more_horiz,
+                              size: 18,
+                              color: tokens.textMuted,
+                            ),
+                      const SizedBox(width: AppSpacing.xs),
+                      Flexible(child: Text(t.resolveName(l))),
+                    ],
+                  ),
+            ],
+          ),
+          if (neededPools.contains('4001')) ...[
+            const SizedBox(height: AppSpacing.s),
+            Text(
+              l.progressCapturePremiereNote(
+                gachaTypeFor('4001').resolveName(l),
+              ),
+              style: theme.textTheme.bodySmall,
+            ),
+          ],
         ],
       ),
       FetchingBanner(

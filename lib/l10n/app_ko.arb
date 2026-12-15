@@ -188,7 +188,12 @@
   "progressFetching": "가져오는 중...",
   "progressDone": "업데이트 완료",
   "progressFailed": "실패",
-  "progressOpenGameHint": "명조 실행 → 튜닝 → 튜닝 기록을 열어 주세요",
+  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
+  "progressCaptureFinish": "Done, start fetching",
+  "progressCapturePremiereNote": "{pool}: hidden in the game after 50 pulls. If you can't see it, press Done.",
+  "@progressCapturePremiereNote": {
+    "placeholders": { "pool": { "type": "String" } }
+  },
   "progressFetchingBanner": "가져오는 중: {name}",
   "@progressFetchingBanner": {
     "placeholders": {

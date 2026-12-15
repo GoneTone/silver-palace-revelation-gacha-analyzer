@@ -188,7 +188,12 @@
   "progressFetching": "กำลังดึงข้อมูล...",
   "progressDone": "อัปเดตเสร็จสิ้น",
   "progressFailed": "ล้มเหลว",
-  "progressOpenGameHint": "เปิด Wuthering Waves → หน้าอัญเชิญ → บันทึกการอัญเชิญ",
+  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
+  "progressCaptureFinish": "Done, start fetching",
+  "progressCapturePremiereNote": "{pool}: hidden in the game after 50 pulls. If you can't see it, press Done.",
+  "@progressCapturePremiereNote": {
+    "placeholders": { "pool": { "type": "String" } }
+  },
   "progressFetchingBanner": "กำลังดึงข้อมูล: {name}",
   "@progressFetchingBanner": {
     "placeholders": {

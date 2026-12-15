@@ -188,7 +188,12 @@
   "progressFetching": "Đang tải...",
   "progressDone": "Cập nhật xong",
   "progressFailed": "Thất bại",
-  "progressOpenGameHint": "Mở Wuthering Waves → Convene → Convene Records",
+  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
+  "progressCaptureFinish": "Done, start fetching",
+  "progressCapturePremiereNote": "{pool}: hidden in the game after 50 pulls. If you can't see it, press Done.",
+  "@progressCapturePremiereNote": {
+    "placeholders": { "pool": { "type": "String" } }
+  },
   "progressFetchingBanner": "Đang tải: {name}",
   "@progressFetchingBanner": {
     "placeholders": {

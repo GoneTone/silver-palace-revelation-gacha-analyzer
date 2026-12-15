@@ -180,11 +180,16 @@
   "sortHintClickToSort": "点击排序",
   "progressPreparing": "准备中...",
   "progressPreparingHint": "正在准备数据源...",
-  "progressWaiting": "等待拦截...",
+  "progressWaiting": "等待捕获...",
   "progressFetching": "抓取中...",
   "progressDone": "更新完成",
   "progressFailed": "失败",
-  "progressOpenGameHint": "请打开鸣潮 → 唤取 → 唤取记录",
+  "progressOpenGameHint": "请在游戏中打开破幕记录，把「破幕类型」下拉菜单的每个选项都切换一次。",
+  "progressCaptureFinish": "完成，开始抓取",
+  "progressCapturePremiereNote": "{pool}：抽满 50 抽后游戏不再显示，看不到时请点击完成",
+  "@progressCapturePremiereNote": {
+    "placeholders": { "pool": { "type": "String" } }
+  },
   "progressFetchingBanner": "正在抓取：{name}",
   "@progressFetchingBanner": {
     "placeholders": {

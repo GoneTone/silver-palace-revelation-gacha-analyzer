@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
@@ -23,8 +24,14 @@ class _FakeGachaRepository extends GachaRepository {
   @override
   void cancelPreparing() {}
 
+  /// [finishCapture] 被呼叫的次數。
+  int finishCalls = 0;
+
   @override
   Future<void> cancelCapture() async {}
+
+  @override
+  void finishCapture() => finishCalls++;
 
   @override
   void clearProgress() {}
@@ -69,16 +76,109 @@ void main() {
     });
   }
 
-  testWidgets('desktop wait shows only the open-game hint', (tester) async {
+  /// 取得 dialog 所在位置的 [AppLocalizations]。
+  AppLocalizations l10nOf(WidgetTester tester) =>
+      AppLocalizations.of(tester.element(find.byType(UpdateProgressDialog)))!;
+
+  /// 由卡池 id 取在地化名稱。
+  String poolName(WidgetTester tester, String id) =>
+      gachaTypeFor(id).resolveName(l10nOf(tester));
+
+  testWidgets('waiting screen lists only the needed pools in rail order', (
+    tester,
+  ) async {
+    await _pumpDialog(
+      tester,
+      progress: const WaitingForCapture(
+        neededPools: ['1001', '2001'],
+        obtainedPools: {'1001'},
+      ),
+    );
+    final limited = find.text(poolName(tester, '2001'));
+    final standard = find.text(poolName(tester, '1001'));
+    expect(limited, findsOneWidget);
+    expect(standard, findsOneWidget);
+    for (final id in ['3001', '1002', '4001']) {
+      expect(find.text(poolName(tester, id)), findsNothing, reason: id);
+    }
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    expect(find.byIcon(Icons.more_horiz), findsOneWidget);
+    final a = tester.getTopLeft(limited);
+    final b = tester.getTopLeft(standard);
+    expect(a.dy < b.dy || (a.dy == b.dy && a.dx < b.dx), isTrue);
+  });
+
+  testWidgets('waiting screen shows the capture hint', (tester) async {
     await _pumpDialog(
       tester,
       progress: const WaitingForCapture(neededPools: ['2001']),
     );
-    final l = AppLocalizations.of(
-      tester.element(find.byType(UpdateProgressDialog)),
-    )!;
-    expect(find.text(l.progressOpenGameHint), findsOneWidget);
+    expect(find.text(l10nOf(tester).progressOpenGameHint), findsOneWidget);
   });
+
+  testWidgets('debut note appears only while the debut pool is needed', (
+    tester,
+  ) async {
+    await _pumpDialog(
+      tester,
+      progress: const WaitingForCapture(neededPools: ['2001', '4001']),
+    );
+    final note = l10nOf(
+      tester,
+    ).progressCapturePremiereNote(poolName(tester, '4001'));
+    expect(find.text(note), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pumpDialog(
+      tester,
+      progress: const WaitingForCapture(neededPools: ['2001']),
+    );
+    expect(find.text(note), findsNothing);
+  });
+
+  testWidgets('finish is disabled until a pool arrives', (tester) async {
+    await _pumpDialog(
+      tester,
+      progress: const WaitingForCapture(neededPools: ['2001', '3001']),
+    );
+    final finish = find.widgetWithText(
+      FilledButton,
+      l10nOf(tester).progressCaptureFinish,
+    );
+    expect(tester.widget<FilledButton>(finish).onPressed, isNull);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pumpDialog(
+      tester,
+      progress: const WaitingForCapture(
+        neededPools: ['2001', '3001'],
+        obtainedPools: {'3001'},
+      ),
+    );
+    await tester.tap(finish);
+    final repo =
+        ProviderScope.containerOf(
+              tester.element(find.byType(UpdateProgressDialog)),
+            ).read(gachaRepositoryProvider.notifier)
+            as _FakeGachaRepository;
+    expect(repo.finishCalls, 1);
+  });
+
+  for (final size in const [Size(360, 640), Size(1280, 800)]) {
+    testWidgets('waiting screen does not overflow at $size', (tester) async {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await _pumpDialog(
+        tester,
+        progress: WaitingForCapture(
+          neededPools: [for (final t in gachaTypes) t.key],
+          obtainedPools: const {'2001'},
+        ),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('shows the specific capture error for each failure kind', (
     tester,
