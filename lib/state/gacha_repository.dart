@@ -31,14 +31,14 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.da
 
 export 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
-/// 12 個卡池全部 `code==0` 且 `data` 全空（該帳號從未喚取）→ 轉成 [UpdateErrorNoRecords]。
+/// 5 個卡池全部 `code==0` 且 `data` 全空（該帳號從未喚取）→ 轉成 [UpdateErrorNoRecords]。
 class _NoRecordsException implements Exception {
   const _NoRecordsException();
 }
 
 /// recordId 疑似失效訊號，由 [_runUpdate] 接住後自動重攔一次；重攔後第二輪仍全失敗才轉成
-/// [UpdateErrorGachaFailed]。兩個觸發來源：①第一輪首抓的角色活動（pool 0）失敗即早退
-/// （recordId 為 12 池共用，pool 0 失敗 ≈ 全域失效）②第二輪跑滿 12 池且全部 `code != 0`。
+/// [UpdateErrorGachaFailed]。兩個觸發來源：①第一輪首抓的限時劇目（pool 0）失敗即早退
+/// （recordId 為 5 池共用，pool 0 失敗 ≈ 全域失效）②第二輪跑滿 5 池且全部 `code != 0`。
 class _AllPoolsFailedException implements Exception {
   /// 建立 [_AllPoolsFailedException]，[apiError] 為觸發訊號的失敗池 [GachaApiException]。
   const _AllPoolsFailedException(this.apiError);
@@ -405,15 +405,15 @@ class GachaRepository extends Notifier<GachaState> {
     return cred;
   }
 
-  /// 依序拉取 12 個 cardPoolType 的整池紀錄（約 6 個月內），合併存檔。
+  /// 依序拉取 5 個 cardPoolType 的整池紀錄（約 6 個月內），合併存檔。
   ///
   /// 逐池容錯：單池 `code!=0` 保留舊資料、記入 `failed` 後繼續（最終以
-  /// `UpdateCompleted.failedBanners` 顯示部分失敗紅字）；**12 池全失敗** → 丟
+  /// `UpdateCompleted.failedBanners` 顯示部分失敗紅字）；**5 池全失敗** → 丟
   /// [_AllPoolsFailedException]（由 [_runUpdate] 自動重攔一次）；全部成功但每池皆空且
   /// 無既有資料 → 丟 [_NoRecordsException]。網路層 [http.ClientException] 不在此攔截。
   ///
-  /// [abortOnFirstPoolFailure] 為 true（第一輪）時，首抓的角色活動（pool 0，`i == 0`）一
-  /// 失敗就立刻丟 [_AllPoolsFailedException] 早退、不再續抓其餘 11 池（recordId 為 12 池共用，
+  /// [abortOnFirstPoolFailure] 為 true（第一輪）時，首抓的限時劇目（pool 0，`i == 0`）一
+  /// 失敗就立刻丟 [_AllPoolsFailedException] 早退、不再續抓其餘 4 池（recordId 為 5 池共用，
   /// pool 0 失敗 ≈ 全域失效）；為 false（重攔後第二輪）時維持「跑滿全池、全失敗才判定」的容錯。
   Future<void> _fetchAllBanners({
     required GachaCredential cred,
@@ -490,7 +490,7 @@ class GachaRepository extends Notifier<GachaState> {
         if (merged.isNotEmpty) anyNonEmpty = true;
         totalNew += merged.length - existingForPool.length;
       } on GachaApiException catch (e) {
-        // 第一輪：首抓的角色活動（pool 0）失敗 ≈ 12 池共用的 recordId 失效。不續抓其餘 11
+        // 第一輪：首抓的限時劇目（pool 0）失敗 ≈ 5 池共用的 recordId 失效。不續抓其餘 4
         // 池，直接丟全池失效訊號交由 _runUpdate 自動重攔。
         if (abortOnFirstPoolFailure && i == 0) {
           _log.warning(

@@ -30,14 +30,14 @@ void main() {
     final t = DateTime(2026, 5, 1, 10);
     final activeBanners = <String, List<GachaRecord>>{
       '2001': [_r('2001', 5, '達妮婭', t), _r('2001', 3, '冷刃', t)],
-      '1001': [_r('1001', 5, '新旅角色', t.add(const Duration(hours: 1)))],
+      '1001': [_r('1001', 5, '首演角色', t.add(const Duration(hours: 1)))],
     };
 
     // 為各 record 的 resourceId 建立 index（hashCode & 0xffff）。
     final idx = _idx({
       '達妮婭'.hashCode & 0xffff: kItemKindCharacter,
       '冷刃'.hashCode & 0xffff: kItemKindWeapon,
-      '新旅角色'.hashCode & 0xffff: kItemKindCharacter,
+      '首演角色'.hashCode & 0xffff: kItemKindCharacter,
     });
 
     final sections = buildOverviewSections(activeBanners, idx);

@@ -389,7 +389,7 @@ void main() {
     await storage.saveCapturedCredential('701000000', _cred().toJsonString());
     var captureCalls = 0;
     var hits = 0;
-    // round 1 的 pool 0（首抓角色活動）一失敗就早退重攔：第 1 個 hit 視為過期失敗，第 2
+    // round 1 的 pool 0（首抓限時劇目）一失敗就早退重攔：第 1 個 hit 視為過期失敗，第 2
     // 個 hit 起為重攔後新 cred 的成功回應（完整 5 池）。
     final mock = MockClient((req) async {
       hits++;

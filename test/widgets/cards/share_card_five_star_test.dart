@@ -150,7 +150,7 @@ void main() {
           level: 3,
           resourceType: '角色',
           cardPoolType: '4001',
-          name: '新旅五星',
+          name: '首演五星',
           time: DateTime(2025, 4, 2),
         ),
       ],
@@ -197,7 +197,7 @@ void main() {
     expect(find.byType(FiveStarOverview), findsOneWidget);
     expect(find.text(l.rarityOverviewTitle(l.rarityStar(5))), findsOneWidget);
 
-    // 跨池兩筆 5★（夜蘭、新旅五星）聚合為兩個 icon chip 於同一段五星一覽內。
+    // 跨池兩筆 5★（夜蘭、首演五星）聚合為兩個 icon chip 於同一段五星一覽內。
     expect(
       find.descendant(
         of: find.byType(FiveStarOverview),

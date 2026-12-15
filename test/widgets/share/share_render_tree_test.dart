@@ -83,7 +83,7 @@ void main() {
         options: const ShareImageOptions(),
         uid: '800123456',
         updatedAt: DateTime(2026, 5, 18, 14, 30),
-        title: '角色活動喚取',
+        title: '限時劇目',
         records: [_r('1', 5, '那維萊特'), _r('1', 4, '菲謝爾'), _r('1', 3, '冷刃')],
         targetRank: 5,
         index: const ItemImageIndex.empty(),

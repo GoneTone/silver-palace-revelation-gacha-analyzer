@@ -98,7 +98,7 @@ void main() {
         _r(
           resourceId: 2,
           rank: 5,
-          name: '新旅角色',
+          name: '首演角色',
           cardPoolType: '8',
           time: DateTime(2025, 1, 2),
         ),
