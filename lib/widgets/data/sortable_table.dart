@@ -13,6 +13,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/pager.dart'
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_palette.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_tag.dart';
 
 /// 紀錄列表是否用卡片列呈現：手機排版（含橫向）或可用寬度小於 [kCompactBreakpoint]。
 bool recordListUsesCards(BuildContext context, double width) =>
@@ -378,16 +379,26 @@ class _RecordCard extends StatelessWidget {
                   Row(
                     children: [
                       Expanded(
-                        child: Text(
-                          record.name,
-                          style: accent == null
-                              ? null
-                              : TextStyle(
-                                  color: accent,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                        child: Row(
+                          children: [
+                            Flexible(
+                              child: Text(
+                                record.name,
+                                style: accent == null
+                                    ? null
+                                    : TextStyle(
+                                        color: accent,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                            if (record.isUp) ...[
+                              const SizedBox(width: AppSpacing.xs),
+                              UpTag(rank: record.qualityLevel),
+                            ],
+                          ],
                         ),
                       ),
                       const SizedBox(width: AppSpacing.s),
@@ -726,6 +737,10 @@ class _Row extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                     ),
+                    if (record.isUp) ...[
+                      const SizedBox(width: AppSpacing.xs),
+                      UpTag(rank: record.qualityLevel),
+                    ],
                   ],
                 ),
               ),

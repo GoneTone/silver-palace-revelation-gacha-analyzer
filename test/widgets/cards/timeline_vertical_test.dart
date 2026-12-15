@@ -682,7 +682,12 @@ void main() {
     },
   );
 
-  testWidgets('每筆 entry 名稱前顯示 GachaItemIcon', (tester) async {
+  /// 呈現帶圖示的直向時間軸（預設夜蘭、納西妲兩筆五星），回傳其條目。
+  Future<List<TimelineEntry>> pumpIconTimeline(
+    WidgetTester tester, {
+    List<GachaRecord>? records,
+    double width = 600,
+  }) async {
     late Directory tempDir;
     await tester.runAsync(() async {
       tempDir = await Directory.systemTemp.createTemp('timeline_v_icon_test_');
@@ -705,23 +710,25 @@ void main() {
       () => container.read(itemImageIndexProvider.notifier).waitForLoad(),
     );
 
-    final records = [
-      GachaRecord(
-        level: 3,
-        resourceType: '角色',
-        cardPoolType: '1',
-        name: '夜蘭',
-        time: DateTime(2025, 4, 1),
-      ),
-      GachaRecord(
-        level: 3,
-        resourceType: '角色',
-        cardPoolType: '1',
-        name: '納西妲',
-        time: DateTime(2025, 3, 1),
-      ),
-    ];
-    final entries = buildTimelineEntries(records, targetRank: 5);
+    final shown =
+        records ??
+        [
+          GachaRecord(
+            level: 3,
+            resourceType: '角色',
+            cardPoolType: '1',
+            name: '夜蘭',
+            time: DateTime(2025, 4, 1),
+          ),
+          GachaRecord(
+            level: 3,
+            resourceType: '角色',
+            cardPoolType: '1',
+            name: '納西妲',
+            time: DateTime(2025, 3, 1),
+          ),
+        ];
+    final entries = buildTimelineEntries(shown, targetRank: 5);
 
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -735,7 +742,7 @@ void main() {
               builder: (ctx) {
                 final colors = BannerColors.of(Theme.of(ctx).brightness);
                 return SizedBox(
-                  width: 600,
+                  width: width,
                   child: TimelineVertical(
                     entries: entries,
                     colors: colors,
@@ -749,8 +756,59 @@ void main() {
       ),
     );
     await tester.pump();
+    return entries;
+  }
 
+  testWidgets('每筆 entry 名稱前顯示 GachaItemIcon', (tester) async {
+    final entries = await pumpIconTimeline(tester);
     expect(find.byType(GachaItemIcon), findsNWidgets(entries.length));
+  });
+
+  testWidgets('UP tag follows rate-up five-star names only', (tester) async {
+    await pumpIconTimeline(
+      tester,
+      records: [
+        GachaRecord(
+          level: 4,
+          resourceType: '角色',
+          cardPoolType: '2001',
+          name: '法索',
+          time: DateTime(2025, 4, 1),
+        ),
+        GachaRecord(
+          level: 3,
+          resourceType: '角色',
+          cardPoolType: '2001',
+          name: '摩戈',
+          time: DateTime(2025, 3, 1),
+        ),
+      ],
+    );
+    expect(find.text('UP'), findsOneWidget);
+    final tagRow = find
+        .ancestor(of: find.text('UP'), matching: find.byType(Row))
+        .first;
+    expect(find.descendant(of: tagRow, matching: find.text('法索')), findsOne);
+  });
+
+  testWidgets('long rate-up name in a 320-wide timeline does not overflow', (
+    tester,
+  ) async {
+    await pumpIconTimeline(
+      tester,
+      width: 320,
+      records: [
+        GachaRecord(
+          level: 4,
+          resourceType: '角色',
+          cardPoolType: '2001',
+          name: '非常非常非常非常非常非常長的限定角色名稱',
+          time: DateTime(2025, 4, 1),
+        ),
+      ],
+    );
+    expect(find.text('UP'), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('歐非色：節點名稱依抽數變色（40→success、70→danger）', (tester) async {

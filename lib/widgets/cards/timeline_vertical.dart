@@ -12,6 +12,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_it
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_legend.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_palette.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_tag.dart';
 
 /// 左側月份標籤欄的固定寬度。
 const double _monthColumnWidth = 80;
@@ -375,6 +376,10 @@ class _EntryRow extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
       ),
+      if (entry.sourceRecord case final record? when record.isUp) ...[
+        const SizedBox(width: AppSpacing.xs),
+        UpTag(rank: record.qualityLevel),
+      ],
     ],
   );
 

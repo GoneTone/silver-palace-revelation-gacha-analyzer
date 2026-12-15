@@ -13,6 +13,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_it
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_palette.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/scroll/scroll_affordance.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_tag.dart';
 
 /// 每個時間軸欄的固定寬度。
 const double _colWidth = 90;
@@ -362,6 +363,30 @@ class _EntryColumn extends StatelessWidget {
             entry.time.month.toString().padLeft(2, '0'),
           )
         : null;
+    final nameLabel = Row(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Flexible(
+          child: Text(
+            entry.name,
+            maxLines: 1,
+            strutStyle: _labelStrut,
+            overflow: TextOverflow.ellipsis,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: luck,
+              fontWeight: FontWeight.bold,
+              fontSize: 12,
+            ),
+          ),
+        ),
+        if (entry.sourceRecord?.isUp == true) ...[
+          const SizedBox(width: AppSpacing.xs),
+          UpTag(rank: rank),
+        ],
+      ],
+    );
     return Tooltip(
       message: entry.name,
       preferBelow: false,
@@ -408,34 +433,12 @@ class _EntryColumn extends StatelessWidget {
                   children: [
                     GachaItemIcon(record: entry.sourceRecord!, size: _iconSize),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      entry.name,
-                      maxLines: 1,
-                      strutStyle: _labelStrut,
-                      overflow: TextOverflow.ellipsis,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: luck,
-                        fontWeight: FontWeight.bold,
-                        fontSize: 12,
-                      ),
-                    ),
+                    nameLabel,
                   ],
                 ),
               )
             else
-              Text(
-                entry.name,
-                maxLines: 1,
-                strutStyle: _labelStrut,
-                overflow: TextOverflow.ellipsis,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  color: luck,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 12,
-                ),
-              ),
+              nameLabel,
             const SizedBox(height: AppSpacing.xs),
             TimelineNode(color: luck, tokens: tokens),
             const SizedBox(height: AppSpacing.xs),

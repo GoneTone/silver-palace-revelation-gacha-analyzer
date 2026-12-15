@@ -623,6 +623,70 @@ void main() {
     });
   });
 
+  group('UP tag', () {
+    /// 以 [level] 與名稱造一筆紀錄，[seq] 為日期（越大越新）。
+    GachaRecord lv(int level, String name, int seq) => GachaRecord(
+      level: level,
+      resourceType: '角色',
+      cardPoolType: '2001',
+      name: name,
+      time: DateTime(2025, 1, seq),
+    );
+
+    /// 以 [width] 呈現 [records] 的表格（360 以下為卡片列、寬版為表格列）。
+    Future<void> pump(
+      WidgetTester tester,
+      List<GachaRecord> records, {
+      required double width,
+    }) async {
+      tester.view.physicalSize = Size(width, 2000);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        _wrapWidth(
+          SortableTable(
+            rows: buildRecordRows(records, _idxFor(records)),
+            sort: null,
+            mainRank: 5,
+            onSortColumnTapped: (_) {},
+          ),
+          width: width,
+          container: container,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    for (final width in [1280.0, 360.0]) {
+      testWidgets('UP tag shows only next to rate-up records ($width)', (
+        tester,
+      ) async {
+        await pump(tester, [
+          lv(2, '法索', 3),
+          lv(1, '梭閃', 2),
+          lv(3, '摩戈', 1),
+        ], width: width);
+        expect(find.text('UP'), findsOneWidget);
+        final tagRow = find
+            .ancestor(of: find.text('UP'), matching: find.byType(Row))
+            .first;
+        expect(
+          find.descendant(of: tagRow, matching: find.text('法索')),
+          findsOneWidget,
+        );
+      });
+    }
+
+    testWidgets(
+      'long rate-up name on a narrow phone truncates without overflow',
+      (tester) async {
+        await pump(tester, [lv(4, '非常非常非常非常非常非常長的限定角色名稱', 1)], width: 320);
+        expect(find.text('UP'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+  });
+
   group('record list cards and page change', () {
     /// 回傳 [recordListUsesCards] 在目前視窗與 [width] 下的結果。
     Future<bool> usesCards(WidgetTester tester, Size view, double width) async {

@@ -460,6 +460,8 @@ void main() {
   Future<List<TimelineEntry>> pumpIconTimeline(
     WidgetTester tester, {
     double? height = 240,
+    List<GachaRecord>? records,
+    double width = 1000,
   }) async {
     late Directory tempDir;
     await tester.runAsync(() async {
@@ -483,23 +485,25 @@ void main() {
       () => container.read(itemImageIndexProvider.notifier).waitForLoad(),
     );
 
-    final records = [
-      GachaRecord(
-        level: 3,
-        resourceType: '角色',
-        cardPoolType: '1',
-        name: '夜蘭',
-        time: DateTime(2025, 4, 1),
-      ),
-      GachaRecord(
-        level: 3,
-        resourceType: '角色',
-        cardPoolType: '1',
-        name: '納西妲',
-        time: DateTime(2025, 3, 1),
-      ),
-    ];
-    final entries = buildTimelineEntries(records, targetRank: 5);
+    final shown =
+        records ??
+        [
+          GachaRecord(
+            level: 3,
+            resourceType: '角色',
+            cardPoolType: '1',
+            name: '夜蘭',
+            time: DateTime(2025, 4, 1),
+          ),
+          GachaRecord(
+            level: 3,
+            resourceType: '角色',
+            cardPoolType: '1',
+            name: '納西妲',
+            time: DateTime(2025, 3, 1),
+          ),
+        ];
+    final entries = buildTimelineEntries(shown, targetRank: 5);
 
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -511,7 +515,7 @@ void main() {
           home: Scaffold(
             body: SingleChildScrollView(
               child: SizedBox(
-                width: 1000,
+                width: width,
                 height: height,
                 child: TimelineHorizontal(entries: entries, targetRank: 5),
               ),
@@ -523,6 +527,53 @@ void main() {
     await tester.pump();
     return entries;
   }
+
+  testWidgets('UP tag follows rate-up five-star names only', (tester) async {
+    await pumpIconTimeline(
+      tester,
+      records: [
+        GachaRecord(
+          level: 4,
+          resourceType: '角色',
+          cardPoolType: '2001',
+          name: '法索',
+          time: DateTime(2025, 4, 1),
+        ),
+        GachaRecord(
+          level: 3,
+          resourceType: '角色',
+          cardPoolType: '2001',
+          name: '摩戈',
+          time: DateTime(2025, 3, 1),
+        ),
+      ],
+    );
+    expect(find.text('UP'), findsOneWidget);
+    final tagRow = find
+        .ancestor(of: find.text('UP'), matching: find.byType(Row))
+        .first;
+    expect(find.descendant(of: tagRow, matching: find.text('法索')), findsOne);
+  });
+
+  testWidgets('long rate-up name in a 320-wide timeline does not overflow', (
+    tester,
+  ) async {
+    await pumpIconTimeline(
+      tester,
+      width: 320,
+      records: [
+        GachaRecord(
+          level: 4,
+          resourceType: '角色',
+          cardPoolType: '2001',
+          name: '非常非常非常非常非常非常長的限定角色名稱',
+          time: DateTime(2025, 4, 1),
+        ),
+      ],
+    );
+    expect(find.text('UP'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('每欄名稱上方顯示 GachaItemIcon', (tester) async {
     final entries = await pumpIconTimeline(tester);
