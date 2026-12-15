@@ -137,6 +137,36 @@ void main() {
     expect(find.textContaining('800123456'), findsNothing);
   });
 
+  testWidgets(
+    'limited-pool share image has no UP tag and names the rate-up five-star',
+    (t) async {
+      final l = await AppLocalizations.delegate.load(const Locale('zh'));
+      final card = ShareCard.banner(
+        l: l,
+        appVersion: '1.0.0',
+        appIcon: await _img(),
+        options: const ShareImageOptions(),
+        uid: '800123456',
+        updatedAt: DateTime(2026, 5, 18, 14, 30),
+        title: '限時劇目',
+        records: wailThenUp(),
+        targetRank: 5,
+        upOnly: true,
+        index: const ItemImageIndex.empty(),
+      );
+      await _pump(t, card, container);
+      expect(t.takeException(), isNull);
+      expect(find.text('UP'), findsNothing);
+      expect(
+        find.textContaining(
+          l.timelineNowSinceLast(l.rarityUpStar(l.rarityStar(5)), 5),
+          findRichText: true,
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
   testWidgets('頂部 stat 為水平橫排（三張同一橫列）', (t) async {
     final l = await AppLocalizations.delegate.load(const Locale('zh'));
     final card = ShareCard.banner(

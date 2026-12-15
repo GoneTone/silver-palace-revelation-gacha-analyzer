@@ -58,5 +58,13 @@ void main() {
     final l = AppLocalizations.of(tester.element(find.byType(BannerPage)))!;
     expect(find.text(l.pityCurrent(31, 100)), findsOneWidget);
     expect(find.text(l.pityCurrent(10, 100)), findsNothing);
+    // 只有歪過、還沒出 UP：文字要說「暫無 UP 5★」，不能說「暫無 5★」。
+    expect(
+      find.textContaining(
+        l.pityNoMainRarity(l.rarityUpStar(l.rarityStar(5))),
+        findRichText: true,
+      ),
+      findsOneWidget,
+    );
   });
 }

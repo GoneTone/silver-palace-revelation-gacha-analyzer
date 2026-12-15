@@ -235,8 +235,32 @@ void main() {
     final l = AppLocalizations.of(
       tester.element(find.byType(BannerTopRarityBars)),
     )!;
+    // 只有歪過、還沒出 UP。
     expect(
-      find.text(l.bannerTopRarityPullsSinceLast(l.rarityStar(5), 31)),
+      find.text(l.pityNoMainRarity(l.rarityUpStar(l.rarityStar(5)))),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('limited pool subtitle names the rate-up five-star', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => BannerTopRarityBars(
+          types: gachaTypes,
+          banners: {'2001': wailThenUp()},
+          colors: colors,
+        ),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(BannerTopRarityBars)),
+    )!;
+    expect(
+      find.text(
+        l.bannerTopRarityPullsSinceLast(l.rarityUpStar(l.rarityStar(5)), 5),
+      ),
       findsOneWidget,
     );
   });

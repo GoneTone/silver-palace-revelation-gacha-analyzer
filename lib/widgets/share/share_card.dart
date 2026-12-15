@@ -53,7 +53,11 @@ class _Section {
     required this.isAcrossBanners,
     required this.statLines,
     this.fiveStar = const [],
+    this.timelineUpOnly = false,
   });
+
+  /// 時間軸目標稀有度的保底是否只在 UP 歸零（限時池），決定「現在」row 的文案。
+  final bool timelineUpOnly;
 
   /// 段落標題文字（例如喚取段名稱或卡池名稱）。
   final String title;
@@ -132,6 +136,7 @@ class ShareCard extends StatelessWidget {
             upOnly: upOnly,
           ),
           timelineRank: targetRank,
+          timelineUpOnly: upOnly,
           timelineNowPulls: pullsSinceLastRanked(
             records,
             rank: targetRank,
@@ -411,6 +416,8 @@ class _SectionView extends StatelessWidget {
       entries: shown,
       colors: colors,
       targetRank: rank,
+      upOnly: section.timelineUpOnly,
+      showUpTag: false,
       nowPulls: section.timelineNowPulls,
       isAcrossBanners: section.isAcrossBanners,
       fillHeight: true,

@@ -251,6 +251,7 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                       final primaryCard = PityCard(
                         label: l.pityRank(l.rarityStar(primary.rank)),
                         rank: primary.rank,
+                        upOnly: primary.upOnly,
                         pity: primaryPityData,
                         accent: accentForRank(primary.rank, tokens),
                       );

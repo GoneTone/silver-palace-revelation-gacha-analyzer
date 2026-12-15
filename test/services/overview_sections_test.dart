@@ -85,4 +85,16 @@ void main() {
       expect(sections.timelineNowPulls, 5);
     },
   );
+
+  test('overview now row counts from the latest five-star of any kind', () {
+    // 跨卡池「從上次 5★ 至今」不是某一池的保底，歪的 5★ 也算。
+    final sections = buildOverviewSections({
+      '2001': recordsFromLevels([
+        ...List.filled(10, 0),
+        3,
+        ...List.filled(20, 0),
+      ]),
+    }, const ItemImageIndex.empty());
+    expect(sections.timelineNowPulls, 10);
+  });
 }

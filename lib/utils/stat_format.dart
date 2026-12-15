@@ -12,3 +12,10 @@ String formatRateWithAvg(AppLocalizations l, double rate, double? avg) {
   if (avg == null) return pct;
   return '$pct · ${l.pityAverageInterval(avg.toStringAsFixed(2))}';
 }
+
+/// 保底文案裡的稀有度字樣：[upOnly]（限時池五星只在 UP 歸零）時為「UP 5★」，
+/// 否則為「5★」。
+String formatPityStar(AppLocalizations l, int rank, {bool upOnly = false}) {
+  final star = l.rarityStar(rank);
+  return upOnly ? l.rarityUpStar(star) : star;
+}

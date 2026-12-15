@@ -75,10 +75,10 @@ OverviewSections buildOverviewSections(
     rankFor: rankFor,
     upOnlyFor: upOnlyFor,
   );
+  // 跨卡池「從上次 5★ 至今」不是某一池的保底，歪的 5★ 也算，不傳 upOnly。
   final timelineNowPulls = pullsSinceLastRankedAcrossBanners(
     gachaBanners,
     rankFor: rankFor,
-    upOnlyFor: upOnlyFor,
   );
 
   return OverviewSections(

@@ -197,8 +197,7 @@ void main() {
       [2],
     );
 
-    // 2001 最新的五星是歪：upOnly 時它不算歸零，改從 1001 那筆五星起算
-    // （1001 在它之後 1 筆 + 2001 全部 31 筆）。
+    // 跨卡池「從上次 5★ 至今」不是保底，2001 最新那筆歪的 5★ 也算。
     final wailOnTop = {
       '2001': recordsFromLevels([
         ...List.filled(10, 0),
@@ -207,14 +206,6 @@ void main() {
       ]),
       '1001': older,
     };
-    expect(
-      pullsSinceLastRankedAcrossBanners(
-        wailOnTop,
-        rankFor: (_) => 5,
-        upOnlyFor: upOnlyFor,
-      ),
-      32,
-    );
     expect(pullsSinceLastRankedAcrossBanners(wailOnTop, rankFor: (_) => 5), 10);
   });
 }

@@ -6,6 +6,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/banner_colors.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/stat_format.dart';
 
 /// 卡池主稀有度件數長條圖。
 ///
@@ -46,19 +47,21 @@ class BannerTopRarityBars extends StatelessWidget {
           final records = banners[type.key] ?? const <GachaRecord>[];
           final topCount = counts[type.key]!;
           final String subtitle;
+          final rule = type.primaryPity;
+          final star = formatPityStar(l, rule.rank, upOnly: rule.upOnly);
+          final pity = computePity(
+            records,
+            threshold: rule.threshold,
+            rank: rule.rank,
+            upOnly: rule.upOnly,
+          );
           if (topCount == 0) {
-            subtitle = l.pityNoMainRarity(l.rarityStar(type.primaryPity.rank));
+            subtitle = l.pityNoMainRarity(l.rarityStar(rule.rank));
+          } else if (pity.lastRecordAt == null) {
+            // 限時池只歪過、還沒出 UP。
+            subtitle = l.pityNoMainRarity(star);
           } else {
-            final pity = computePity(
-              records,
-              threshold: type.primaryPity.threshold,
-              rank: type.primaryPity.rank,
-              upOnly: type.primaryPity.upOnly,
-            ).current;
-            subtitle = l.bannerTopRarityPullsSinceLast(
-              l.rarityStar(type.primaryPity.rank),
-              pity,
-            );
+            subtitle = l.bannerTopRarityPullsSinceLast(star, pity.current);
           }
           return _BannerRow(
             name: type.resolveName(l),

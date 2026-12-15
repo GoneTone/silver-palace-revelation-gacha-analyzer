@@ -687,6 +687,7 @@ void main() {
     WidgetTester tester, {
     List<GachaRecord>? records,
     double width = 600,
+    bool showUpTag = true,
   }) async {
     late Directory tempDir;
     await tester.runAsync(() async {
@@ -747,6 +748,7 @@ void main() {
                     entries: entries,
                     colors: colors,
                     targetRank: 5,
+                    showUpTag: showUpTag,
                   ),
                 );
               },
@@ -789,6 +791,48 @@ void main() {
         .ancestor(of: find.text('UP'), matching: find.byType(Row))
         .first;
     expect(find.descendant(of: tagRow, matching: find.text('法索')), findsOne);
+  });
+
+  testWidgets('showUpTag false hides the UP tag', (tester) async {
+    await pumpIconTimeline(
+      tester,
+      showUpTag: false,
+      records: [
+        GachaRecord(
+          level: 4,
+          resourceType: '角色',
+          cardPoolType: '2001',
+          name: '法索',
+          time: DateTime(2025, 4, 1),
+        ),
+      ],
+    );
+    expect(find.text('法索'), findsOneWidget);
+    expect(find.text('UP'), findsNothing);
+  });
+
+  testWidgets('upOnly now row names the rate-up five-star', (tester) async {
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => TimelineVertical(
+          entries: const [],
+          colors: colors,
+          targetRank: 5,
+          nowPulls: 31,
+          upOnly: true,
+        ),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(TimelineVertical)),
+    )!;
+    expect(
+      find.textContaining(
+        l.timelineNowSinceLast(l.rarityUpStar(l.rarityStar(5)), 31),
+        findRichText: true,
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('long rate-up name in a 320-wide timeline does not overflow', (

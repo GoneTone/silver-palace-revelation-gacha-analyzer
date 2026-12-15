@@ -13,6 +13,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_legend.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_palette.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_tag.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/stat_format.dart';
 
 /// 左側月份標籤欄的固定寬度。
 const double _monthColumnWidth = 80;
@@ -43,6 +44,8 @@ class TimelineVertical extends StatefulWidget {
     this.nowPulls,
     this.isAcrossBanners = false,
     this.showLuckLegend = false,
+    this.upOnly = false,
+    this.showUpTag = true,
   });
 
   /// 要顯示的時間軸條目（由新到舊排序）。
@@ -85,6 +88,13 @@ class TimelineVertical extends StatefulWidget {
 
   /// true 時於卡片內容底部顯示 [LuckLegend]（App 頁面用）；分享圖維持 false。
   final bool showLuckLegend;
+
+  /// [targetRank] 的保底是否只在 UP 歸零（限時池）；為 true 時「現在」row 的文案
+  /// 寫「UP N★」。跨卡池時不適用。
+  final bool upOnly;
+
+  /// 是否在 UP 紀錄的名稱旁顯示 UP 標籤；分享圖傳 false（規格〈六〉）。
+  final bool showUpTag;
 
   @override
   State<TimelineVertical> createState() => _TimelineVerticalState();
@@ -294,6 +304,7 @@ class _TimelineVerticalState extends State<TimelineVertical>
                     _NowRow(
                       nowPulls: nowPulls,
                       targetRank: targetRank,
+                      upOnly: widget.upOnly,
                       isAcrossBanners: isAcrossBanners,
                       tokens: tokens,
                     ),
@@ -304,6 +315,7 @@ class _TimelineVerticalState extends State<TimelineVertical>
                       colors: colors,
                       tokens: tokens,
                       targetRank: targetRank,
+                      showUpTag: widget.showUpTag,
                     ),
                 ],
               ),
@@ -338,6 +350,7 @@ class _EntryRow extends StatelessWidget {
     required this.colors,
     required this.tokens,
     required this.targetRank,
+    required this.showUpTag,
   });
 
   /// 該 row 對應的時間軸條目。
@@ -354,6 +367,9 @@ class _EntryRow extends StatelessWidget {
 
   /// 主要顯示稀有度，用於查該筆保底門檻。
   final int targetRank;
+
+  /// 是否在 UP 紀錄的名稱旁顯示 [UpTag]。
+  final bool showUpTag;
 
   /// 名稱行：可選 icon + 粗體名稱文字的 [Row]，名稱以 [nameColor] 上色。
   Widget _nameRow(Color nameColor) => Row(
@@ -376,7 +392,8 @@ class _EntryRow extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
       ),
-      if (entry.sourceRecord case final record? when record.isUp) ...[
+      if (entry.sourceRecord case final record?
+          when showUpTag && record.isUp) ...[
         const SizedBox(width: AppSpacing.xs),
         UpTag(rank: record.qualityLevel),
       ],
@@ -504,6 +521,7 @@ class _NowRow extends StatelessWidget {
   const _NowRow({
     required this.nowPulls,
     required this.targetRank,
+    required this.upOnly,
     required this.isAcrossBanners,
     required this.tokens,
   });
@@ -513,6 +531,9 @@ class _NowRow extends StatelessWidget {
 
   /// 目標稀有度，用於 i18n 文案中的星數標示。
   final int targetRank;
+
+  /// 保底是否只在 UP 歸零；為 true 時文案寫「UP N★」。
+  final bool upOnly;
 
   /// true 時套用跨卡池的 i18n 文案。
   final bool isAcrossBanners;
@@ -525,7 +546,10 @@ class _NowRow extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     final meta = isAcrossBanners
         ? l.timelineNowSinceCrossPool(l.rarityStar(targetRank), nowPulls)
-        : l.timelineNowSinceLast(l.rarityStar(targetRank), nowPulls);
+        : l.timelineNowSinceLast(
+            formatPityStar(l, targetRank, upOnly: upOnly),
+            nowPulls,
+          );
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.m),
       child: Row(

@@ -3,6 +3,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/stat_format.dart';
 
 /// 顯示單一稀有度的保底進度卡片，包含抽數、進度條與副標題。
 class PityCard extends StatefulWidget {
@@ -13,6 +14,7 @@ class PityCard extends StatefulWidget {
     required this.rank,
     required this.pity,
     required this.accent,
+    this.upOnly = false,
   });
 
   /// 卡片標籤（顯示於最上方，轉 uppercase）。
@@ -27,6 +29,9 @@ class PityCard extends StatefulWidget {
 
   /// 左側邊條與進度條的主色。
   final Color accent;
+
+  /// 保底是否只在 UP 歸零（限時池五星）；為 true 時「暫無 N★」改寫成「暫無 UP N★」。
+  final bool upOnly;
 
   @override
   State<PityCard> createState() => _PityCardState();
@@ -125,6 +130,7 @@ class _PityCardState extends State<PityCard>
             phase: phase,
             pity: p,
             rank: widget.rank,
+            upOnly: widget.upOnly,
             tokens: tokens,
             l: l,
           ),
@@ -222,6 +228,7 @@ class _Subtitle extends StatelessWidget {
     required this.phase,
     required this.pity,
     required this.rank,
+    required this.upOnly,
     required this.tokens,
     required this.l,
   });
@@ -234,6 +241,9 @@ class _Subtitle extends StatelessWidget {
 
   /// 稀有度，用於「暫無 N★」文案。
   final int rank;
+
+  /// 保底是否只在 UP 歸零，決定文案是否寫「UP N★」。
+  final bool upOnly;
 
   /// 主題 token。
   final GachaTokens tokens;
@@ -250,7 +260,10 @@ class _Subtitle extends StatelessWidget {
       _Phase.close => (l.pityClose(pity.distance), tokens.stateWarning),
       _Phase.normal =>
         pity.lastRecordAt == null
-            ? (l.pityNoMainRarity(l.rarityStar(rank)), tokens.textMuted)
+            ? (
+                l.pityNoMainRarity(formatPityStar(l, rank, upOnly: upOnly)),
+                tokens.textMuted,
+              )
             : (l.pityDistance(pity.distance), tokens.textMuted),
     };
 

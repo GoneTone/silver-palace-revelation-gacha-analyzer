@@ -147,6 +147,11 @@
       }
     }
   },
+  "rarityUpStar": "UP {star}",
+  "@rarityUpStar": {
+    "description": "Rarity label for a rate-up item in a limited pool, used where the pity count resets only on a rate-up (e.g. \"UP 5\u2605\"). {star} is the rarityStar text.",
+    "placeholders": { "star": { "type": "String" } }
+  },
   "tableTotalIndex": "Tổng",
   "tableMainPity": "Bảo hiểm",
   "tableSortButton": "Sắp xếp: {column}",
