@@ -21,13 +21,11 @@ void main() {
     }
   });
 
-  GachaRecord makeRecord(int id) => GachaRecord(
-    resourceId: id,
-    qualityLevel: 5,
+  GachaRecord makeRecord(String name) => GachaRecord(
+    level: 4,
     resourceType: '角色',
-    cardPoolType: '1',
-    name: '達妮婭',
-    count: 1,
+    cardPoolType: '2001',
+    name: name,
     time: DateTime(2026, 5, 21, 10, 39, 3),
   );
 
@@ -36,8 +34,8 @@ void main() {
     languageCode: 'zh-Hant',
     lastUpdated: DateTime.utc(2026, 5, 21),
     banners: {
-      '1': [makeRecord(1211)],
-      '8': [],
+      '2001': [makeRecord('法索')],
+      '4001': [],
     },
   );
 
@@ -55,24 +53,26 @@ void main() {
     expect(loaded, isNotNull);
     expect(loaded!.playerId, '701000000');
     expect(loaded.languageCode, 'zh-Hant');
-    expect(loaded.banners['1']!.single.resourceId, 1211);
+    expect(loaded.banners['2001']!.single.name, '法索');
+    expect(loaded.banners['2001']!.single.level, 4);
   });
 
   test('load 不存在的 playerId → null', () async {
     expect(await storage.load('not_exist'), isNull);
   });
 
-  test('load 遇不相容舊版格式（缺 resource_id）→ 跳過回 null + 不 rethrow', () async {
-    // 模擬殘留的不相容舊版 schema 檔（手動以 .records.json 命名）
+  test('skips a records file whose records lack level', () async {
+    // 鳴潮格式的殘留檔：每筆有 resource_id、quality_level、count，沒有 level。
     await File('${tempDir.path}/legacy.records.json').writeAsString(
-      '{"player_id":"legacy","language_code":"zh-tw",'
+      '{"player_id":"legacy","language_code":"zh-Hant",'
       '"last_updated":"2026-01-01T00:00:00.000Z",'
-      '"banners":{"301":[{"id":"1","uid":"legacy","gacha_type":"301",'
-      '"name":"x","item_type":"角色","rank_type":5,'
-      '"time":"2025-01-01 00:00:00","lang":"zh-tw"}]}}',
+      '"banners":{"1":[{"resource_id":1211,"quality_level":5,'
+      '"resource_type":"角色","card_pool_type":"1","name":"x","count":1,'
+      '"time":"2025-01-01 00:00:00","language_code":"zh-Hant"}]}}',
     );
-    final loaded = await storage.load('legacy');
-    expect(loaded, isNull);
+    await storage.save(makeStorage('701000000'));
+    expect(await storage.load('legacy'), isNull);
+    expect(await storage.load('701000000'), isNotNull);
   });
 
   test('load 損毀的 JSON → 回 null，主 isolate 記 warning log', () async {
@@ -132,13 +132,13 @@ void main() {
     final v2 = makeStorage('999').copyWith(
       lastUpdated: DateTime.utc(2026, 6, 1),
       banners: {
-        '1': [makeRecord(9999)],
+        '2001': [makeRecord('梭閃')],
         '8': [],
       },
     );
     await storage.save(v2);
     final loaded = await storage.load('999');
-    expect(loaded!.banners['1']!.single.resourceId, 9999);
+    expect(loaded!.banners['2001']!.single.name, '梭閃');
     expect(loaded.lastUpdated, DateTime.utc(2026, 6, 1));
   });
 

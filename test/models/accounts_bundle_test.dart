@@ -4,12 +4,10 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.da
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 
 GachaRecord _r(int id) => GachaRecord(
-  resourceId: id,
-  qualityLevel: 5,
+  level: 3,
   resourceType: '角色',
   cardPoolType: '1',
   name: '達妮婭',
-  count: 1,
   time: DateTime(2026, 5, 21, 10, 39, 3),
 );
 

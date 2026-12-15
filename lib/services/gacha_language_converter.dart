@@ -37,7 +37,7 @@ class LangConvertResult {
 
 /// 把一份 [BannerStorage] 的紀錄名稱統一成目標語言。
 ///
-/// 只改 `name`／`resourceId`（回查補）／`languageCode`，不動 `resourceType`
+/// 只改 `name`／`languageCode`（`resourceId` 由名稱算出，會跟著新名稱變），不動 `resourceType`
 /// （類型標籤跟 UI 語言，見 spec D8）。轉不了的紀錄完全保持原狀。
 class GachaLanguageConverter {
   /// 建立 [GachaLanguageConverter]；[ensureCatalog] 取得某語言目錄（生產環境接
@@ -121,13 +121,7 @@ class GachaLanguageConverter {
         final realId = srcCats[r.languageCode]?.idByName[r.name];
         final viaBackfill = realId != null ? targetCat.byId[realId] : null;
         if (realId != null && viaBackfill != null) {
-          out.add(
-            r.copyWith(
-              resourceId: realId,
-              name: viaBackfill.name,
-              languageCode: targetLang,
-            ),
-          );
+          out.add(r.copyWith(name: viaBackfill.name, languageCode: targetLang));
           result =
               result + const LangConvertResult(converted: 1, backfilledId: 1);
           continue;

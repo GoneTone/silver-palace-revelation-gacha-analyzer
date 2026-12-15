@@ -1,7 +1,7 @@
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/record_merge.dart';
 
-/// 單一帳號（playerId）的全卡池喚取存檔。
+/// 單一帳號（playerId）的全卡池破幕紀錄存檔。
 ///
 /// [languageCode] 記錄最近一次擷取的語言，並作為載入舊存檔時缺逐筆
 /// `language_code` 紀錄的回填來源；逐筆顯示語言以 [GachaRecord.languageCode] 為準。
@@ -25,7 +25,7 @@ class BannerStorage {
   /// 最後更新時間（UTC）。
   final DateTime lastUpdated;
 
-  /// cardPoolType 字串（`'1'..'13'`，無 `'7'`）→ 該卡池紀錄（由新到舊）。
+  /// 卡池 `pool_id` 字串（如 `'2001'`）→ 該卡池紀錄（由新到舊）。
   final Map<String, List<GachaRecord>> banners;
 
   /// 從本地存檔 JSON 還原 [BannerStorage]。
@@ -54,9 +54,8 @@ class BannerStorage {
 
   /// 序列化為本地存檔 JSON。
   ///
-  /// 不額外寫入 schema 版本欄位：舊版/新鳴潮檔的辨識（§C）依賴每筆 record 是否含
-  /// `resource_id`（見 `GachaRecord.toStorageJson`），由 `GachaStorage.load` 解析時
-  /// 判定，缺即視為舊檔跳過。
+  /// 不額外寫入 schema 版本欄位：不相容檔的辨識依賴每筆 record 是否含 `level`
+  /// （見 `GachaRecord.toStorageJson`），由 `GachaStorage.load` 解析時判定，缺即跳過。
   Map<String, dynamic> toJson() => {
     'player_id': playerId,
     'language_code': languageCode,
@@ -128,11 +127,9 @@ class BannerStorage {
 
 /// 兩筆紀錄的所有欄位是否相同。
 bool _sameRecord(GachaRecord a, GachaRecord b) =>
-    a.resourceId == b.resourceId &&
-    a.qualityLevel == b.qualityLevel &&
+    a.level == b.level &&
     a.resourceType == b.resourceType &&
     a.cardPoolType == b.cardPoolType &&
     a.name == b.name &&
-    a.count == b.count &&
     a.time == b.time &&
     a.languageCode == b.languageCode;

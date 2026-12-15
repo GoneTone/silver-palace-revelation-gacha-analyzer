@@ -40,11 +40,9 @@ AccountsBundle _bundle(String uid) => AccountsBundle.fromJson(
                 '1': [
                   {
                     'card_pool_type': '1',
-                    'resource_id': 21050016,
-                    'quality_level': 5,
+                    'level': 3,
                     'resource_type': '武器',
                     'name': '測試武器',
-                    'count': 1,
                     'time': '2026-06-30 12:00:00',
                     'language_code': 'zh-Hant',
                   },

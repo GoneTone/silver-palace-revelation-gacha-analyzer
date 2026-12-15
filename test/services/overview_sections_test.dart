@@ -3,14 +3,13 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/overview_sections.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r(String cpt, int rank, String name, DateTime t) => GachaRecord(
-  resourceId: name.hashCode & 0xffff,
-  qualityLevel: rank,
+  level: levelForRank(rank),
   resourceType: rank == 5 ? '角色' : '武器',
   cardPoolType: cpt,
   name: name,
-  count: 1,
   time: t,
 );
 

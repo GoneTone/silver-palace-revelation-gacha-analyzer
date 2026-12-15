@@ -46,12 +46,10 @@ ProviderContainer _makeContainer({
 
 /// 建立一筆測試喚取紀錄（resourceId [id]，name [name]，languageCode [lang]）。
 GachaRecord _record(int id, String name, String lang) => GachaRecord(
-  resourceId: id,
-  qualityLevel: 5,
+  level: 3,
   resourceType: '角色',
   cardPoolType: '1',
   name: name,
-  count: 1,
   time: DateTime(2026, 5, 21, 11, 0, 0),
   languageCode: lang,
 );
@@ -209,7 +207,7 @@ void main() {
       SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
       final storage = GachaStorage(tempDir);
 
-      // Fake catalog：resourceId 1211 → 英文名 'Danjin'。
+      // Fake catalog：zh-Hant「達妮婭」回查 id 1211 → 英文名 'Danjin'。
       final enCatalog = LangCatalog(
         lang: 'en',
         fetchedAt: DateTime.utc(2026),
@@ -218,10 +216,11 @@ void main() {
       final fakeConverter = GachaLanguageConverter(
         ensureCatalog: (lang, {bool forceRefresh = false}) async {
           if (lang == 'en') return enCatalog;
+          // 來源語言：紀錄沒有真實 id，靠原名回查。
           return LangCatalog(
             lang: lang,
             fetchedAt: DateTime.utc(2026),
-            byId: const {},
+            byId: {1211: (name: '達妮婭', kind: 'character')},
           );
         },
       );

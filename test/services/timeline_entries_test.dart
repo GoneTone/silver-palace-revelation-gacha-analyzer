@@ -1,20 +1,18 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/timeline_entries.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({
   required String cpt,
   required int rank,
   required DateTime time,
-  int resourceId = 1,
   String name = 'x',
 }) => GachaRecord(
-  resourceId: resourceId,
-  qualityLevel: rank,
+  level: levelForRank(rank),
   resourceType: '角色',
   cardPoolType: cpt,
   name: name,
-  count: 1,
   time: time,
 );
 
@@ -142,16 +140,16 @@ void main() {
       final sameSec = DateTime(2025, 4, 19, 14, 32, 0);
       final banners = {
         '1': [
-          _r(cpt: '1', rank: 3, time: sameSec, resourceId: 31),
-          _r(cpt: '1', rank: 3, time: sameSec, resourceId: 32),
-          _r(cpt: '1', rank: 3, time: sameSec, resourceId: 33),
-          _r(cpt: '1', rank: 4, time: sameSec, resourceId: 41),
-          _r(cpt: '1', rank: 3, time: sameSec, resourceId: 34),
-          _r(cpt: '1', rank: 5, time: sameSec, resourceId: 51, name: 'Five'),
-          _r(cpt: '1', rank: 3, time: sameSec, resourceId: 35),
-          _r(cpt: '1', rank: 3, time: sameSec, resourceId: 36),
-          _r(cpt: '1', rank: 3, time: sameSec, resourceId: 37),
-          _r(cpt: '1', rank: 3, time: sameSec, resourceId: 38),
+          _r(cpt: '1', rank: 3, time: sameSec),
+          _r(cpt: '1', rank: 3, time: sameSec),
+          _r(cpt: '1', rank: 3, time: sameSec),
+          _r(cpt: '1', rank: 4, time: sameSec),
+          _r(cpt: '1', rank: 3, time: sameSec),
+          _r(cpt: '1', rank: 5, time: sameSec, name: 'Five'),
+          _r(cpt: '1', rank: 3, time: sameSec),
+          _r(cpt: '1', rank: 3, time: sameSec),
+          _r(cpt: '1', rank: 3, time: sameSec),
+          _r(cpt: '1', rank: 3, time: sameSec),
         ],
       };
       expect(pullsSinceLastRankedAcrossBanners(banners, rankFor: (_) => 5), 5);
@@ -162,8 +160,8 @@ void main() {
       // 故定位到 '2' 池那筆；'2' 池其前 0 筆、'1' 池整段（time 不 isAfter）→ 0。
       final sameSec = DateTime(2025, 4, 19, 14, 32, 0);
       final banners = {
-        '1': [_r(cpt: '1', rank: 5, time: sameSec, resourceId: 1)],
-        '2': [_r(cpt: '2', rank: 5, time: sameSec, resourceId: 2)],
+        '1': [_r(cpt: '1', rank: 5, time: sameSec)],
+        '2': [_r(cpt: '2', rank: 5, time: sameSec)],
       };
       expect(pullsSinceLastRankedAcrossBanners(banners, rankFor: (_) => 5), 0);
     });

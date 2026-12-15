@@ -19,6 +19,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 class _FakeCapture implements GachaCapture {
   _FakeCapture(this._cred);
@@ -1392,12 +1393,10 @@ void main() {
     'importAccounts: merges records, never drops local, counts added/duplicate',
     () async {
       GachaRecord gr(int id, int sec) => GachaRecord(
-        resourceId: id,
-        qualityLevel: 5,
+        level: 3,
         resourceType: '角色',
         cardPoolType: '1',
-        name: 'x',
-        count: 1,
+        name: itemNameForId(id),
         time: DateTime(2026, 5, 21, 11, 0, sec),
       );
 
@@ -1457,7 +1456,7 @@ void main() {
           .read(gachaRepositoryProvider)
           .byUid['100000001']!
           .banners['1']!
-          .map((r) => r.resourceId)
+          .map(itemIdOf)
           .toList();
       expect(merged, [3, 2, 1]); // 本機 id 3 沒被丟、降序
     },
@@ -1467,12 +1466,10 @@ void main() {
     'importAccounts: multi-banner merge counts added/duplicate across pools',
     () async {
       GachaRecord gr(int id, int sec) => GachaRecord(
-        resourceId: id,
-        qualityLevel: 5,
+        level: 3,
         resourceType: '角色',
         cardPoolType: '1',
-        name: 'x',
-        count: 1,
+        name: itemNameForId(id),
         time: DateTime(2026, 5, 21, 11, 0, sec),
       );
 
@@ -1535,9 +1532,9 @@ void main() {
       final merged = container
           .read(gachaRepositoryProvider)
           .byUid['100000001']!;
-      expect(merged.banners['1']!.map((r) => r.resourceId).toList(), [3, 2, 1]);
-      expect(merged.banners['2']!.map((r) => r.resourceId).toList(), [50]);
-      expect(merged.banners['3']!.map((r) => r.resourceId).toList(), [70]);
+      expect(merged.banners['1']!.map(itemIdOf).toList(), [3, 2, 1]);
+      expect(merged.banners['2']!.map(itemIdOf).toList(), [50]);
+      expect(merged.banners['3']!.map(itemIdOf).toList(), [70]);
     },
   );
 
@@ -1545,12 +1542,10 @@ void main() {
     'importAccounts: re-import with a mid-batch gap counts only new records, no duplication',
     () async {
       GachaRecord gr(int id, int sec) => GachaRecord(
-        resourceId: id,
-        qualityLevel: 5,
+        level: 3,
         resourceType: '角色',
         cardPoolType: '1',
-        name: 'x',
-        count: 1,
+        name: itemNameForId(id),
         time: DateTime(2026, 5, 21, 11, 0, sec),
       );
 
@@ -1613,7 +1608,7 @@ void main() {
           .read(gachaRepositoryProvider)
           .byUid['100000001']!
           .banners['1']!
-          .map((r) => r.resourceId)
+          .map(itemIdOf)
           .toList();
       expect(merged, [10, 9, 8, 7]); // 無複製、t8 仍在
     },
@@ -1670,13 +1665,11 @@ void main() {
                 final data = type == 2001
                     ? <Map<String, dynamic>>[
                         {
-                          'cardPoolType': '2001',
-                          'resourceId': 1211,
-                          'qualityLevel': 5,
-                          'resourceType': '角色',
-                          'name': '達妮婭',
-                          'count': 1,
-                          'time': '2026-05-21 10:39:03',
+                          'pool_type_name': '限時劇目',
+                          'item_name': '達妮婭',
+                          'item_type_name': '角色',
+                          'level': 4,
+                          'date': '2026-05-21 10:39:03',
                         },
                       ]
                     : const <Map<String, dynamic>>[];

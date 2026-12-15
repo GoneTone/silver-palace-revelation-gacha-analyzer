@@ -13,6 +13,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/share_image_ren
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_image_helper.dart';
+import '../../helpers/gacha_record_helpers.dart';
 
 // 自適應高度斷言用上下界（邏輯px × pixelRatio 3）：
 // 下界證明確有內容（非空白圖）；上界 = renderer 預設 maxHeight × pixelRatio，
@@ -31,12 +32,10 @@ Future<ui.Image> _img() async {
 }
 
 GachaRecord _r(String cpt, int rank, String name) => GachaRecord(
-  resourceId: name.hashCode & 0xffff,
-  qualityLevel: rank,
+  level: levelForRank(rank),
   resourceType: rank == 5 ? '角色' : '武器',
   cardPoolType: cpt,
   name: name,
-  count: 1,
   time: DateTime(2026, 5, 10, 12),
 );
 

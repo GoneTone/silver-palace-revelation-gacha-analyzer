@@ -14,12 +14,10 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_it
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
 
 GachaRecord _r(int resourceId, String name, DateTime time) => GachaRecord(
-  resourceId: resourceId,
-  qualityLevel: 5,
+  level: 3,
   resourceType: '角色',
   cardPoolType: '1',
   name: name,
-  count: 1,
   time: time,
 );
 

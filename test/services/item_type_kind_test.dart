@@ -4,18 +4,17 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({
   int resourceId = 1211,
   String resourceType = '角色',
   String lang = 'zh-Hant',
 }) => GachaRecord(
-  resourceId: resourceId,
-  qualityLevel: 5,
+  level: 3,
   resourceType: resourceType,
   cardPoolType: '1',
-  name: 'x',
-  count: 1,
+  name: itemNameForId(resourceId),
   time: DateTime(2026, 5, 21, 10, 39, 3),
   languageCode: lang,
 );
@@ -23,7 +22,7 @@ GachaRecord _r({
 ItemImageIndex _indexWith(Map<int, String> kinds) => ItemImageIndex(
   items: {
     for (final e in kinds.entries)
-      e.key: ItemImageEntry(
+      resourceIdForItem(e.key): ItemImageEntry(
         iconUrl: 'u',
         noImage: false,
         permanentNoImage: false,
@@ -55,7 +54,7 @@ void main() {
     test('index entry 有但 kind==null → fallback 原始字串', () {
       final index = ItemImageIndex(
         items: {
-          1211: const ItemImageEntry(
+          resourceIdForItem(1211): const ItemImageEntry(
             iconUrl: null,
             noImage: true,
             permanentNoImage: false,

@@ -3,6 +3,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_row.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({
   required int rank,
@@ -10,19 +11,17 @@ GachaRecord _r({
   String resourceType = '角色',
   int resourceId = 1211,
 }) => GachaRecord(
-  resourceId: resourceId,
-  qualityLevel: rank,
+  level: levelForRank(rank),
   resourceType: resourceType,
   cardPoolType: '1',
-  name: 'x',
-  count: 1,
+  name: itemNameForId(resourceId),
   time: time,
 );
 
 ItemImageIndex _idx(Map<int, String> kinds) => ItemImageIndex(
   items: {
     for (final e in kinds.entries)
-      e.key: ItemImageEntry(
+      resourceIdForItem(e.key): ItemImageEntry(
         iconUrl: 'u',
         noImage: false,
         permanentNoImage: false,

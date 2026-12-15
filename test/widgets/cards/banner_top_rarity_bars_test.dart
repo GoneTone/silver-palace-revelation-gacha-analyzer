@@ -9,21 +9,19 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/banner_colors.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/banner_top_rarity_bars.dart';
+import '../../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({
   required String cardPoolType,
   required int rank,
   required DateTime time,
-  int resourceId = 1001,
   String name = 'X',
   String resourceType = '角色',
 }) => GachaRecord(
-  resourceId: resourceId,
-  qualityLevel: rank,
+  level: levelForRank(rank),
   resourceType: resourceType,
   cardPoolType: cardPoolType,
   name: name,
-  count: 1,
   time: time,
 );
 

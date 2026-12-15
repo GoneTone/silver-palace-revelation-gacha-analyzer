@@ -31,7 +31,11 @@ class FetchedPoolResult {
   final List<GachaRecord> records;
 }
 
-/// 負責呼叫鳴潮喚取記錄 API（POST `/gacha/record/query`），逐 cardPoolType 各一次。
+/// 負責呼叫抓取紀錄的 API，逐卡池各一次。
+///
+/// 單筆紀錄已按白銀之城 `log_data` 的格式解析（見 [GachaRecord.fromApiJson]）；
+/// 請求方式（POST `/gacha/record/query`、一次回傳整池）仍沿用鳴潮版，階段 5 改成
+/// 白銀之城的 cursor 翻頁。
 class GachaFetcher {
   /// 建立 [GachaFetcher]，可調整速率限制與逾時設定。
   GachaFetcher({
@@ -39,7 +43,7 @@ class GachaFetcher {
     this.timeout = const Duration(seconds: 15),
   });
 
-  /// 兩次 API 呼叫之間的最短間隔（夾在 12 個 cardPoolType 之間，避免被擋）。
+  /// 兩次 API 呼叫之間的最短間隔（夾在各卡池之間，避免被擋）。
   final Duration rateLimit;
 
   /// 單次 HTTP 請求超時。

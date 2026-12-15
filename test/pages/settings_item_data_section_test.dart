@@ -74,12 +74,10 @@ BannerStorage _seeded() => BannerStorage(
   banners: {
     '1': [
       GachaRecord(
-        resourceId: 1301,
-        qualityLevel: 5,
+        level: 3,
         resourceType: '角色',
         cardPoolType: '1',
         name: 'r1301',
-        count: 1,
         time: DateTime(2026, 5, 24),
       ),
     ],

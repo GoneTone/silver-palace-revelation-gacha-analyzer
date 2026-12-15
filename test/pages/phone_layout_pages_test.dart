@@ -47,6 +47,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/sortable_ta
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/inline_section_title.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/pager.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/search_filter_bar.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 /// 空 [GachaCapture] 替身。
 class _NullCapture implements GachaCapture {
@@ -73,12 +74,10 @@ class _Ctl extends AdbPairingController {
 List<GachaRecord> _records() => [
   for (var i = 0; i < 30; i++)
     GachaRecord(
-      resourceId: 1000 + i,
-      qualityLevel: i % 10 == 0 ? 5 : (i % 3 == 0 ? 4 : 3),
+      level: levelForRank(i % 10 == 0 ? 5 : (i % 3 == 0 ? 4 : 3)),
       resourceType: i % 2 == 0 ? '角色' : '武器',
       cardPoolType: '1001',
       name: i % 10 == 0 ? 'Character With A Long Name $i' : 'Item $i',
-      count: 1,
       time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
     ),
 ];
@@ -610,12 +609,10 @@ void main() {
       records: [
         for (var i = 0; i < 60; i++)
           GachaRecord(
-            resourceId: 3000 + i,
-            qualityLevel: 3,
+            level: 0,
             resourceType: '武器',
             cardPoolType: '1001',
             name: 'Item $i',
-            count: 1,
             time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
           ),
       ],
@@ -691,12 +688,10 @@ void main() {
       records: [
         for (var i = 0; i < 45; i++)
           GachaRecord(
-            resourceId: 2000 + i,
-            qualityLevel: 3,
+            level: 0,
             resourceType: '武器',
             cardPoolType: '1001',
             name: 'Item $i',
-            count: 1,
             time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
           ),
       ],
@@ -954,12 +949,10 @@ void main() {
       records: [
         for (var i = 0; i < 120; i++)
           GachaRecord(
-            resourceId: 3000 + i,
-            qualityLevel: 5,
+            level: 3,
             resourceType: '角色',
             cardPoolType: '1001',
             name: 'Five Star $i',
-            count: 1,
             time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
           ),
       ],
@@ -972,12 +965,12 @@ void main() {
       List<GachaRecord> records({required bool withFiveStar}) => [
         for (var i = 0; i < 45; i++)
           GachaRecord(
-            resourceId: 2000 + i,
-            qualityLevel: withFiveStar && i == 44 ? 5 : (i % 3 == 0 ? 4 : 3),
+            level: levelForRank(
+              withFiveStar && i == 44 ? 5 : (i % 3 == 0 ? 4 : 3),
+            ),
             resourceType: '武器',
             cardPoolType: '1001',
             name: 'Item $i',
-            count: 1,
             time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
           ),
       ];
@@ -1029,12 +1022,10 @@ void main() {
   List<GachaRecord> manyFiveStars() => [
     for (var i = 0; i < 200; i++)
       GachaRecord(
-        resourceId: 3000 + i,
-        qualityLevel: 5,
+        level: 3,
         resourceType: '角色',
         cardPoolType: '1001',
         name: 'Star $i',
-        count: 1,
         time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
       ),
   ];

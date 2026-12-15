@@ -23,12 +23,10 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 /// 建立測試用 [GachaRecord]，[name] 代表資源名。
 GachaRecord _rec(int resourceId, String name, {String lang = 'zh-Hant'}) =>
     GachaRecord(
-      resourceId: resourceId,
-      qualityLevel: 5,
+      level: 3,
       resourceType: '角色',
       cardPoolType: '1',
       name: name,
-      count: 1,
       time: DateTime.utc(2026, 1, 1),
       languageCode: lang,
     );

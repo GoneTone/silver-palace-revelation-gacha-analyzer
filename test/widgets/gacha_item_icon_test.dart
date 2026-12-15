@@ -10,19 +10,17 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.d
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/preloaded_item_images.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _rec({
   required int resourceId,
-  required String name,
   int qualityLevel = 5,
   String resourceType = '角色',
 }) => GachaRecord(
-  resourceId: resourceId,
-  qualityLevel: qualityLevel,
+  level: levelForRank(qualityLevel),
   resourceType: resourceType,
   cardPoolType: '1',
-  name: name,
-  count: 1,
+  name: itemNameForId(resourceId),
   time: DateTime(2026, 5, 23),
 );
 
@@ -67,7 +65,7 @@ void main() {
     await tester.pumpWidget(
       _wrap(
         GachaItemIcon(
-          record: _rec(resourceId: 111, name: 'SomeWeapon', resourceType: '武器'),
+          record: _rec(resourceId: 111, resourceType: '武器'),
           size: 20,
         ),
         container,
@@ -85,17 +83,14 @@ void main() {
       await container
           .read(itemImageIndexProvider.notifier)
           .mergeIcon(
-            resourceId: 111,
+            resourceId: resourceIdForItem(111),
             iconUrl: 'https://x/icon.png',
             noImage: false,
             permanentNoImage: false,
           );
     });
     await tester.pumpWidget(
-      _wrap(
-        GachaItemIcon(record: _rec(resourceId: 111, name: 'Hu Tao'), size: 20),
-        container,
-      ),
+      _wrap(GachaItemIcon(record: _rec(resourceId: 111), size: 20), container),
     );
     expect(find.byType(Image), findsNothing);
   });
@@ -106,14 +101,14 @@ void main() {
       await container
           .read(itemImageIndexProvider.notifier)
           .mergeIcon(
-            resourceId: 111,
+            resourceId: resourceIdForItem(111),
             iconUrl: iconUrl,
             noImage: false,
             permanentNoImage: false,
           );
       final cacheFile = itemIconCacheFile(
         baseDir: tempDir,
-        resourceId: 111,
+        resourceId: resourceIdForItem(111),
         url: iconUrl,
       );
       await cacheFile.writeAsBytes(_minimalPng());
@@ -122,10 +117,7 @@ void main() {
     await tester.runAsync(() async {
       await tester.pumpWidget(
         _wrap(
-          GachaItemIcon(
-            record: _rec(resourceId: 111, name: 'Hu Tao'),
-            size: 20,
-          ),
+          GachaItemIcon(record: _rec(resourceId: 111), size: 20),
           container,
         ),
       );
@@ -143,14 +135,14 @@ void main() {
       await container
           .read(itemImageIndexProvider.notifier)
           .mergeIcon(
-            resourceId: 111,
+            resourceId: resourceIdForItem(111),
             iconUrl: iconUrl,
             noImage: false,
             permanentNoImage: false,
           );
       iconFile = itemIconCacheFile(
         baseDir: tempDir,
-        resourceId: 111,
+        resourceId: resourceIdForItem(111),
         url: iconUrl,
       );
       await iconFile.writeAsBytes(_minimalPng());
@@ -159,10 +151,7 @@ void main() {
     await tester.runAsync(() async {
       await tester.pumpWidget(
         _wrap(
-          GachaItemIcon(
-            record: _rec(resourceId: 111, name: 'Hu Tao'),
-            size: 48,
-          ),
+          GachaItemIcon(record: _rec(resourceId: 111), size: 48),
           container,
         ),
       );
@@ -182,7 +171,7 @@ void main() {
       await container
           .read(itemImageIndexProvider.notifier)
           .mergeIcon(
-            resourceId: 111,
+            resourceId: resourceIdForItem(111),
             iconUrl: 'https://x/icon.png',
             noImage: false,
             permanentNoImage: false,
@@ -199,11 +188,8 @@ void main() {
       await tester.pumpWidget(
         _wrap(
           PreloadedItemImages(
-            images: {111: img},
-            child: GachaItemIcon(
-              record: _rec(resourceId: 111, name: 'Hu Tao'),
-              size: 20,
-            ),
+            images: {resourceIdForItem(111): img},
+            child: GachaItemIcon(record: _rec(resourceId: 111), size: 20),
           ),
           container,
         ),
@@ -226,11 +212,7 @@ void main() {
       await tester.pumpWidget(
         _wrap(
           GachaItemIcon(
-            record: _rec(
-              resourceId: rank,
-              name: 'Missing $rank',
-              qualityLevel: rank,
-            ),
+            record: _rec(resourceId: rank, qualityLevel: rank),
             size: 32,
           ),
           container,
@@ -253,7 +235,7 @@ void main() {
     await tester.pumpWidget(
       _wrap(
         GachaItemIcon(
-          record: _rec(resourceId: 1001, name: '夜蘭', qualityLevel: 5),
+          record: _rec(resourceId: 1001, qualityLevel: 5),
           size: 48,
           circular: true,
         ),
@@ -281,7 +263,7 @@ void main() {
     await tester.pumpWidget(
       _wrap(
         GachaItemIcon(
-          record: _rec(resourceId: 1001, name: '夜蘭', qualityLevel: 5),
+          record: _rec(resourceId: 1001, qualityLevel: 5),
           size: 48,
         ),
         container,

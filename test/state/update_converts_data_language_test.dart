@@ -40,15 +40,13 @@ GachaCredential _cred() => GachaCredential(
 String _ok(List<Map<String, dynamic>> data) =>
     jsonEncode({'code': 0, 'message': 'success', 'data': data});
 
-/// 一筆 pool 1 喚取紀錄（resourceId 1211）。
+/// 一筆限時劇目的破幕紀錄（達妮婭）。
 Map<String, dynamic> _row() => {
-  'cardPoolType': '2001',
-  'resourceId': 1211,
-  'qualityLevel': 5,
-  'resourceType': '角色',
-  'name': '達妮婭',
-  'count': 1,
-  'time': '2026-05-21 10:39:03',
+  'pool_type_name': '限時劇目',
+  'item_name': '達妮婭',
+  'item_type_name': '角色',
+  'level': 4,
+  'date': '2026-05-21 10:39:03',
 };
 
 /// 建立標準測試容器，允許選擇性注入 [extraOverrides]。
@@ -182,7 +180,7 @@ void main() {
       SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
       final storage = GachaStorage(tempDir);
 
-      // Fake catalog：resourceId 1211 → 英文名 'Danjin'。
+      // Fake catalog：zh-Hant「達妮婭」回查 id 1211 → 英文名 'Danjin'。
       final enCatalog = LangCatalog(
         lang: 'en',
         fetchedAt: DateTime.utc(2026),
@@ -191,11 +189,11 @@ void main() {
       final fakeConverter = GachaLanguageConverter(
         ensureCatalog: (lang, {bool forceRefresh = false}) async {
           if (lang == 'en') return enCatalog;
-          // 其他語言（src lang zh-Hant）回空 catalog（backfill 不需要，resourceId 已知）。
+          // 來源語言 zh-Hant：紀錄沒有真實 id，靠原名回查。
           return LangCatalog(
             lang: lang,
             fetchedAt: DateTime.utc(2026),
-            byId: const {},
+            byId: {1211: (name: '達妮婭', kind: 'character')},
           );
         },
       );

@@ -18,6 +18,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_legend.dart
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/rarity_pie.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/left_driven_equal_height.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_card.dart';
+import '../../helpers/gacha_record_helpers.dart';
 
 Future<ui.Image> _img() async {
   final recorder = ui.PictureRecorder();
@@ -30,12 +31,10 @@ Future<ui.Image> _img() async {
 
 GachaRecord _r(String cpt, int rank, String name, {DateTime? time}) =>
     GachaRecord(
-      resourceId: name.hashCode & 0xffff,
-      qualityLevel: rank,
+      level: levelForRank(rank),
       resourceType: rank == 5 ? '角色' : '武器',
       cardPoolType: cpt,
       name: name,
-      count: 1,
       time: time ?? DateTime(2026, 5, 10, 12),
     );
 

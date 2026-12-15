@@ -88,13 +88,11 @@ http.Client _mockClient() => MockClient((req) async {
   final rows = body['cardPoolType'] == 2001
       ? [
           {
-            'cardPoolType': '2001',
-            'resourceId': 1211,
-            'qualityLevel': 5,
-            'resourceType': '角色',
-            'name': '達妮婭',
-            'count': 1,
-            'time': '2026-05-21 10:39:03',
+            'pool_type_name': '限時劇目',
+            'item_name': '達妮婭',
+            'item_type_name': '角色',
+            'level': 4,
+            'date': '2026-05-21 10:39:03',
           },
         ]
       : const [];
@@ -223,12 +221,10 @@ void main() {
     final repo = container.read(gachaRepositoryProvider.notifier);
     await repo.waitForBootstrap();
     final record = GachaRecord(
-      resourceId: 1211,
-      qualityLevel: 5,
+      level: 3,
       resourceType: '角色',
       cardPoolType: '2001',
       name: '達妮婭',
-      count: 1,
       time: DateTime(2026, 5, 21, 10, 39, 3),
       languageCode: 'zh-Hant',
     );
@@ -302,20 +298,18 @@ void main() {
     tester,
   ) async {
     final record = GachaRecord(
-      resourceId: 1211,
-      qualityLevel: 5,
+      level: 3,
       resourceType: '角色',
       cardPoolType: '2001',
       name: 'r1211',
-      count: 1,
       time: DateTime.utc(2026, 5, 21),
     );
     const url = 'https://x/1211.png';
     await tester.runAsync(() async {
       await ItemImageIndexStorage(tempDir).save(
-        const ItemImageIndex(
+        ItemImageIndex(
           items: {
-            1211: ItemImageEntry(
+            record.resourceId: const ItemImageEntry(
               iconUrl: url,
               noImage: false,
               permanentNoImage: false,
@@ -325,7 +319,7 @@ void main() {
       );
       await itemIconCacheFile(
         baseDir: tempDir,
-        resourceId: 1211,
+        resourceId: record.resourceId,
         url: url,
       ).writeAsBytes([0x89, 0x50, 0x4E, 0x47]);
     });

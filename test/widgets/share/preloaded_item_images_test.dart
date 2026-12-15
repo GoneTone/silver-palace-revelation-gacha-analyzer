@@ -22,12 +22,10 @@ void main() {
       cacheDir: tempDir,
       records: [
         GachaRecord(
-          resourceId: 111,
-          qualityLevel: 5,
+          level: 3,
           resourceType: '角色',
           cardPoolType: '1',
           name: 'x',
-          count: 1,
           time: DateTime(2026),
         ),
       ],

@@ -19,17 +19,16 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/item_type_pie.dart';
 
 import '../helpers/native_ad_fakes.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 /// 卡池 1 的 [count] 筆紀錄。
 List<GachaRecord> _records(int count) => [
   for (var i = 1; i <= count; i++)
     GachaRecord(
-      resourceId: 1000 + i,
-      qualityLevel: i % 10 == 0 ? 5 : 3,
+      level: levelForRank(i % 10 == 0 ? 5 : 3),
       resourceType: '武器',
       cardPoolType: '1001',
       name: 'Item $i',
-      count: 1,
       time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
     ),
 ];

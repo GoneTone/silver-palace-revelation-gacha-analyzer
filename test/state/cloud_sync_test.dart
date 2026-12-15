@@ -143,11 +143,9 @@ BannerStorage _localBannerStorage(String uid) => BannerStorage.fromJson(
             '1': [
               {
                 'card_pool_type': '1',
-                'resource_id': 21050016,
-                'quality_level': 5,
+                'level': 3,
                 'resource_type': '武器',
                 'name': '本機測試武器',
-                'count': 1,
                 'time': '2026-06-30 12:00:00',
                 'language_code': 'zh-Hant',
               },
@@ -174,11 +172,9 @@ String _cloudBundleJsonWithRecord(String uid) => jsonEncode({
         '1': [
           {
             'card_pool_type': '1',
-            'resource_id': 21050026,
-            'quality_level': 5,
+            'level': 3,
             'resource_type': '武器',
             'name': '雲端測試武器',
-            'count': 1,
             'time': '2026-06-29 12:00:00',
             'language_code': 'zh-Hant',
           },

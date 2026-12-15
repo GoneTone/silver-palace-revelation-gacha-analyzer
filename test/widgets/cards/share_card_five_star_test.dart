@@ -55,12 +55,10 @@ void main() {
 
     final records = [
       GachaRecord(
-        resourceId: 1001,
-        qualityLevel: 5,
+        level: 3,
         resourceType: '角色',
         cardPoolType: '1',
         name: '夜蘭',
-        count: 1,
         time: DateTime(2025, 4, 1),
       ),
     ];
@@ -140,23 +138,19 @@ void main() {
     final banners = {
       '1001': [
         GachaRecord(
-          resourceId: 1001,
-          qualityLevel: 5,
+          level: 3,
           resourceType: '角色',
           cardPoolType: '1001',
           name: '夜蘭',
-          count: 1,
           time: DateTime(2025, 4, 1),
         ),
       ],
       '4001': [
         GachaRecord(
-          resourceId: 1008,
-          qualityLevel: 5,
+          level: 3,
           resourceType: '角色',
           cardPoolType: '4001',
           name: '新旅五星',
-          count: 1,
           time: DateTime(2025, 4, 2),
         ),
       ],

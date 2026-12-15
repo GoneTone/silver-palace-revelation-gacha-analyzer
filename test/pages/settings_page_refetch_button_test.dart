@@ -118,12 +118,10 @@ void main() {
           banners: {
             '1': [
               GachaRecord(
-                resourceId: 1301,
-                qualityLevel: 5,
+                level: 3,
                 resourceType: 'Character',
                 cardPoolType: '1',
                 name: 'Hu Tao',
-                count: 1,
                 time: DateTime(2026, 5, 24),
               ),
             ],
@@ -162,12 +160,10 @@ void main() {
           banners: {
             '1': [
               GachaRecord(
-                resourceId: 1301,
-                qualityLevel: 5,
+                level: 3,
                 resourceType: 'Character',
                 cardPoolType: '1',
                 name: 'Hu Tao',
-                count: 1,
                 time: DateTime(2026, 5, 24),
               ),
             ],

@@ -84,13 +84,11 @@ String _fail(int code) =>
     jsonEncode({'code': code, 'message': '请求游戏获取日志异常!', 'data': <dynamic>[]});
 
 Map<String, dynamic> _row(String poolType) => {
-  'cardPoolType': poolType,
-  'resourceId': 1211,
-  'qualityLevel': 5,
-  'resourceType': '角色',
-  'name': '達妮婭',
-  'count': 1,
-  'time': '2026-05-21 10:39:03',
+  'pool_type_name': '限時劇目',
+  'item_name': '達妮婭',
+  'item_type_name': '角色',
+  'level': 4,
+  'date': '2026-05-21 10:39:03',
 };
 
 void main() {

@@ -1,14 +1,13 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({required int rank, DateTime? time}) => GachaRecord(
-  resourceId: 1211,
-  qualityLevel: rank,
+  level: levelForRank(rank),
   resourceType: '角色',
   cardPoolType: '1',
   name: 'x',
-  count: 1,
   time: time ?? DateTime(2025),
 );
 
@@ -88,48 +87,38 @@ void main() {
       // records (新→舊): 3★(1/5), 5★(1/4), 3★(1/3), 4★(1/2), 3★(1/1)
       final records = [
         GachaRecord(
-          resourceId: 1211,
-          qualityLevel: 3,
+          level: 0,
           resourceType: '角色',
           cardPoolType: '1',
           name: 'a',
-          count: 1,
           time: DateTime(2025, 1, 5),
         ),
         GachaRecord(
-          resourceId: 1211,
-          qualityLevel: 5,
+          level: 3,
           resourceType: '角色',
           cardPoolType: '1',
           name: 'b',
-          count: 1,
           time: DateTime(2025, 1, 4),
         ),
         GachaRecord(
-          resourceId: 1211,
-          qualityLevel: 3,
+          level: 0,
           resourceType: '角色',
           cardPoolType: '1',
           name: 'c',
-          count: 1,
           time: DateTime(2025, 1, 3),
         ),
         GachaRecord(
-          resourceId: 1211,
-          qualityLevel: 4,
+          level: 1,
           resourceType: '角色',
           cardPoolType: '1',
           name: 'd',
-          count: 1,
           time: DateTime(2025, 1, 2),
         ),
         GachaRecord(
-          resourceId: 1211,
-          qualityLevel: 3,
+          level: 0,
           resourceType: '角色',
           cardPoolType: '1',
           name: 'e',
-          count: 1,
           time: DateTime(2025, 1, 1),
         ),
       ];
@@ -273,21 +262,17 @@ void main() {
       // desc by time：最新一筆是 4★ 道具，視為命中 rank 4。
       final records = [
         GachaRecord(
-          resourceId: 21040084,
-          qualityLevel: 4,
+          level: 1,
           resourceType: '道具',
           cardPoolType: '1',
           name: '塵雲旋臂',
-          count: 1,
           time: DateTime(2026, 2, 7, 16, 19, 41),
         ),
         GachaRecord(
-          resourceId: 21020023,
-          qualityLevel: 3,
+          level: 0,
           resourceType: '武器',
           cardPoolType: '1',
           name: '源能迅刀·測貳',
-          count: 1,
           time: DateTime(2026, 2, 7, 16, 19, 40),
         ),
       ];

@@ -28,20 +28,18 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_it
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/zoomable_image_overlay.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/scroll/scroll_affordance.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
+import '../../helpers/gacha_record_helpers.dart';
 
 GachaRecord _rec({
-  required int resourceId,
   required String name,
   int qualityLevel = 5,
   String resourceType = '角色',
   String languageCode = '',
 }) => GachaRecord(
-  resourceId: resourceId,
-  qualityLevel: qualityLevel,
+  level: levelForRank(qualityLevel),
   resourceType: resourceType,
   cardPoolType: '1',
   name: name,
-  count: 1,
   time: DateTime(2026, 5, 24),
   languageCode: languageCode,
 );
@@ -135,19 +133,13 @@ void main() {
   group('hasItemDetailContent', () {
     testWidgets('空 index → false（武器/道具均同）', (tester) async {
       expect(
-        await checkContent(
-          tester,
-          _rec(resourceId: 99, name: 'WeaponX', resourceType: '武器'),
-        ),
+        await checkContent(tester, _rec(name: 'WeaponX', resourceType: '武器')),
         isFalse,
       );
     });
 
     testWidgets('lookup miss → false', (tester) async {
-      expect(
-        await checkContent(tester, _rec(resourceId: 999, name: 'Unknown')),
-        isFalse,
-      );
+      expect(await checkContent(tester, _rec(name: 'Unknown')), isFalse);
     });
 
     testWidgets('entry iconUrl 空 → false', (tester) async {
@@ -155,16 +147,13 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('X'),
               iconUrl: '',
               noImage: true,
               permanentNoImage: false,
             );
       });
-      expect(
-        await checkContent(tester, _rec(resourceId: 111, name: 'X')),
-        isFalse,
-      );
+      expect(await checkContent(tester, _rec(name: 'X')), isFalse);
     });
 
     testWidgets('icon URL 存在但 cache file 未到 → false', (tester) async {
@@ -172,16 +161,13 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('X'),
               iconUrl: 'https://cdn.example.com/x_icon.png',
               noImage: false,
               permanentNoImage: false,
             );
       });
-      expect(
-        await checkContent(tester, _rec(resourceId: 111, name: 'X')),
-        isFalse,
-      );
+      expect(await checkContent(tester, _rec(name: 'X')), isFalse);
     });
 
     testWidgets('icon file 存在 → true', (tester) async {
@@ -190,22 +176,19 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('X'),
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName('X'),
           url: iconUrl,
         );
         await _touchFile(tempDir, cacheFile.uri.pathSegments.last);
       });
-      expect(
-        await checkContent(tester, _rec(resourceId: 111, name: 'X')),
-        isTrue,
-      );
+      expect(await checkContent(tester, _rec(name: 'X')), isTrue);
     });
   });
 
@@ -247,20 +230,20 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('X'),
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName('X'),
           url: iconUrl,
         );
         await _touchFile(tempDir, cacheFile.uri.pathSegments.last);
       });
 
-      await pumpDialog(tester, _rec(resourceId: 111, name: 'X'));
+      await pumpDialog(tester, _rec(name: 'X'));
 
       expect(find.byType(GachaItemDetailDialog), findsOneWidget);
       expect(find.text('X'), findsOneWidget);
@@ -274,7 +257,7 @@ void main() {
     });
 
     testWidgets('icon 不存在 → dialog 只顯示 name，title 無 Image', (tester) async {
-      await pumpDialog(tester, _rec(resourceId: 999, name: 'NoImage'));
+      await pumpDialog(tester, _rec(name: 'NoImage'));
 
       expect(find.byType(GachaItemDetailDialog), findsOneWidget);
       expect(find.text('NoImage'), findsOneWidget);
@@ -295,7 +278,7 @@ void main() {
         tester.view.resetDevicePixelRatio();
       });
 
-      await pumpDialog(tester, _rec(resourceId: 999, name: 'X'));
+      await pumpDialog(tester, _rec(name: 'X'));
       expect(tester.takeException(), isNull);
     });
 
@@ -315,13 +298,13 @@ void main() {
         await loadIndex();
         final notifier = container.read(itemImageIndexProvider.notifier);
         await notifier.mergeIcon(
-          resourceId: 222,
+          resourceId: syntheticResourceIdForName('LongIntro'),
           iconUrl: iconUrl,
           noImage: false,
           permanentNoImage: false,
         );
         await notifier.mergeItemDetail(
-          resourceId: 222,
+          resourceId: syntheticResourceIdForName('LongIntro'),
           lang: 'zh-Hant',
           detail: ItemDetailL10n(
             intro: longIntro,
@@ -332,7 +315,7 @@ void main() {
         );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 222,
+          resourceId: syntheticResourceIdForName('LongIntro'),
           url: iconUrl,
         );
         await _touchFile(tempDir, cacheFile.uri.pathSegments.last);
@@ -340,7 +323,7 @@ void main() {
 
       await pumpDialog(
         tester,
-        _rec(resourceId: 222, name: 'LongIntro', languageCode: 'zh-Hant'),
+        _rec(name: 'LongIntro', languageCode: 'zh-Hant'),
       );
 
       // 長簡介確實渲染（width 測試才有意義）。
@@ -352,7 +335,7 @@ void main() {
     });
 
     testWidgets('actions 區有 encore 外部連結按鈕（含 open_in_new icon）', (tester) async {
-      await pumpDialog(tester, _rec(resourceId: 999, name: 'X'));
+      await pumpDialog(tester, _rec(name: 'X'));
       expect(find.byIcon(Icons.open_in_new), findsOneWidget);
       expect(find.text('在 encore.moe 查看'), findsOneWidget);
     });
@@ -364,23 +347,20 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 77,
+              resourceId: syntheticResourceIdForName('WeaponX'),
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
             );
         iconFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 77,
+          resourceId: syntheticResourceIdForName('WeaponX'),
           url: iconUrl,
         );
         await _touchFile(tempDir, iconFile.uri.pathSegments.last);
       });
 
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 77, name: 'WeaponX', resourceType: '武器'),
-      );
+      await pumpDialog(tester, _rec(name: 'WeaponX', resourceType: '武器'));
 
       // 單一 chip → chip 列隱藏。
       expect(find.byType(ChoiceChip), findsNothing);
@@ -399,7 +379,7 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('Char'),
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
@@ -407,7 +387,7 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeItemDetail(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('Char'),
               lang: 'zh-Hant',
               detail: const ItemDetailL10n(
                 intro: '',
@@ -425,13 +405,13 @@ void main() {
             );
         iconFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName('Char'),
           url: iconUrl,
         );
         await _touchFile(tempDir, iconFile.uri.pathSegments.last);
         illustFile = itemIllustrationCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName('Char'),
           url: illustUrl,
         );
         await _touchFile(tempDir, illustFile.uri.pathSegments.last);
@@ -439,10 +419,7 @@ void main() {
       rebuildContainer();
       await tester.runAsync(loadIndex);
 
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
 
       // 2 chips。
       expect(find.byType(ChoiceChip), findsNWidgets(2));
@@ -500,7 +477,7 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeIcon(
-                resourceId: 1503,
+                resourceId: syntheticResourceIdForName('Char'),
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
@@ -508,7 +485,7 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeItemDetail(
-                resourceId: 1503,
+                resourceId: syntheticResourceIdForName('Char'),
                 lang: 'zh-Hant',
                 detail: const ItemDetailL10n(
                   intro: '<p>角色簡介內文</p>',
@@ -526,13 +503,13 @@ void main() {
               );
           final iconCacheFile = itemIconCacheFile(
             baseDir: tempDir,
-            resourceId: 1503,
+            resourceId: syntheticResourceIdForName('Char'),
             url: iconUrl,
           );
           await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
           final illustCacheFile = itemIllustrationCacheFile(
             baseDir: tempDir,
-            resourceId: 1503,
+            resourceId: syntheticResourceIdForName('Char'),
             url: illustUrl,
           );
           await _touchFile(tempDir, illustCacheFile.uri.pathSegments.last);
@@ -545,12 +522,7 @@ void main() {
 
         await pumpDialog(
           tester,
-          _rec(
-            resourceId: 1503,
-            name: 'Char',
-            resourceType: '角色',
-            languageCode: 'zh-Hant',
-          ),
+          _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
         );
 
         // 簡介＋造型 BgDescription 各一個 Html。
@@ -577,7 +549,7 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeIcon(
-                resourceId: 21010011,
+                resourceId: syntheticResourceIdForName('WeaponX'),
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
@@ -585,7 +557,7 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeItemDetail(
-                resourceId: 21010011,
+                resourceId: syntheticResourceIdForName('WeaponX'),
                 lang: 'zh-Hant',
                 detail: const ItemDetailL10n(
                   intro: '<p>武器簡介</p>',
@@ -596,7 +568,7 @@ void main() {
               );
           iconFile = itemIconCacheFile(
             baseDir: tempDir,
-            resourceId: 21010011,
+            resourceId: syntheticResourceIdForName('WeaponX'),
             url: iconUrl,
           );
           await _touchFile(tempDir, iconFile.uri.pathSegments.last);
@@ -606,12 +578,7 @@ void main() {
 
         await pumpDialog(
           tester,
-          _rec(
-            resourceId: 21010011,
-            name: 'WeaponX',
-            resourceType: '武器',
-            languageCode: 'zh-Hant',
-          ),
+          _rec(name: 'WeaponX', resourceType: '武器', languageCode: 'zh-Hant'),
         );
 
         // 只有 icon 一張圖 → chip 列隱藏。
@@ -631,7 +598,7 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 1503,
+              resourceId: syntheticResourceIdForName('Char'),
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
@@ -639,7 +606,7 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeItemDetail(
-              resourceId: 1503,
+              resourceId: syntheticResourceIdForName('Char'),
               lang: 'en',
               detail: const ItemDetailL10n(
                 intro: '<p>English intro</p>',
@@ -650,7 +617,7 @@ void main() {
             );
         final iconCacheFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 1503,
+          resourceId: syntheticResourceIdForName('Char'),
           url: iconUrl,
         );
         await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
@@ -661,12 +628,7 @@ void main() {
 
       await pumpDialog(
         tester,
-        _rec(
-          resourceId: 1503,
-          name: 'Char',
-          resourceType: '角色',
-          languageCode: 'zh-Hant',
-        ),
+        _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
       );
 
       expect(find.byType(Html), findsOneWidget);
@@ -681,23 +643,20 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeIcon(
-                resourceId: 1503,
+                resourceId: syntheticResourceIdForName('Char'),
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
               );
           final iconCacheFile = itemIconCacheFile(
             baseDir: tempDir,
-            resourceId: 1503,
+            resourceId: syntheticResourceIdForName('Char'),
             url: iconUrl,
           );
           await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
         });
 
-        await pumpDialog(
-          tester,
-          _rec(resourceId: 1503, name: 'Char', resourceType: '角色'),
-        );
+        await pumpDialog(tester, _rec(name: 'Char', resourceType: '角色'));
 
         expect(tester.takeException(), isNull);
         expect(find.text('Char'), findsOneWidget);
@@ -711,7 +670,7 @@ void main() {
     testWidgets('encore 外部連結 label 存在（findsOneWidget）', (tester) async {
       await seedWithDetail(
         tester,
-        resourceId: 1503,
+        resourceId: syntheticResourceIdForName('Char'),
         lang: 'zh-Hant',
         detail: const ItemDetailL10n(
           intro: '<p>x</p>',
@@ -725,12 +684,7 @@ void main() {
 
       await pumpDialog(
         tester,
-        _rec(
-          resourceId: 1503,
-          name: 'Char',
-          resourceType: '角色',
-          languageCode: 'zh-Hant',
-        ),
+        _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
       );
 
       expect(find.text('在 encore.moe 查看'), findsOneWidget);
@@ -750,13 +704,13 @@ void main() {
         await loadIndex();
         final n = container.read(itemImageIndexProvider.notifier);
         await n.mergeIcon(
-          resourceId: 1503,
+          resourceId: syntheticResourceIdForName('NameX'),
           iconUrl: 'https://x/i.png',
           noImage: false,
           permanentNoImage: false,
         );
         await n.mergeItemDetail(
-          resourceId: 1503,
+          resourceId: syntheticResourceIdForName('NameX'),
           lang: 'zh-Hant',
           detail: ItemDetailL10n(
             intro: intro,
@@ -767,19 +721,14 @@ void main() {
         );
         final f = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 1503,
+          resourceId: syntheticResourceIdForName('NameX'),
           url: 'https://x/i.png',
         );
         await _touchFile(tempDir, f.uri.pathSegments.last);
       });
       await pumpDialog(
         tester,
-        _rec(
-          resourceId: 1503,
-          name: 'NameX',
-          resourceType: '角色',
-          languageCode: 'zh-Hant',
-        ),
+        _rec(name: 'NameX', resourceType: '角色', languageCode: 'zh-Hant'),
       );
       final nameBottom = tester.getRect(find.text('NameX')).bottom;
       final rich = find
@@ -816,14 +765,14 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('X'),
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName('X'),
           url: iconUrl,
         );
         await _touchFile(tempDir, cacheFile.uri.pathSegments.last);
@@ -838,7 +787,7 @@ void main() {
             supportedLocales: AppLocalizations.supportedLocales,
             home: Scaffold(
               body: GachaItemTapTarget(
-                record: _rec(resourceId: 111, name: 'X'),
+                record: _rec(name: 'X'),
                 child: const Text('tap-me'),
               ),
             ),
@@ -862,11 +811,7 @@ void main() {
           child: MaterialApp(
             home: Scaffold(
               body: GachaItemTapTarget(
-                record: _rec(
-                  resourceId: 77,
-                  name: 'WeaponX',
-                  resourceType: '武器',
-                ),
+                record: _rec(name: 'WeaponX', resourceType: '武器'),
                 child: const Text('tap-me'),
               ),
             ),
@@ -898,7 +843,7 @@ void main() {
           child: MaterialApp(
             home: Scaffold(
               body: GachaItemTapTarget(
-                record: _rec(resourceId: 999, name: 'Unknown'),
+                record: _rec(name: 'Unknown'),
                 child: const Text('tap-me'),
               ),
             ),
@@ -923,7 +868,7 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeIcon(
-                resourceId: 111,
+                resourceId: syntheticResourceIdForName('Char'),
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
@@ -931,7 +876,7 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeItemDetail(
-                resourceId: 111,
+                resourceId: syntheticResourceIdForName('Char'),
                 lang: 'zh-Hant',
                 detail: const ItemDetailL10n(
                   intro: '',
@@ -950,14 +895,14 @@ void main() {
           // 建立 icon cache 檔
           final iconCacheFile = itemIconCacheFile(
             baseDir: tempDir,
-            resourceId: 111,
+            resourceId: syntheticResourceIdForName('Char'),
             url: iconUrl,
           );
           await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
           // 建立 illustration cache 檔
           final illustCacheFile = itemIllustrationCacheFile(
             baseDir: tempDir,
-            resourceId: 111,
+            resourceId: syntheticResourceIdForName('Char'),
             url: illustUrl,
           );
           await _touchFile(tempDir, illustCacheFile.uri.pathSegments.last);
@@ -965,10 +910,7 @@ void main() {
         rebuildContainer();
         await tester.runAsync(loadIndex);
 
-        await pumpDialog(
-          tester,
-          _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-        );
+        await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
 
         final mouseRegions = tester.widgetList<MouseRegion>(
           find.descendant(
@@ -991,7 +933,7 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('Char'),
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
@@ -999,7 +941,7 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeItemDetail(
-              resourceId: 111,
+              resourceId: syntheticResourceIdForName('Char'),
               lang: 'zh-Hant',
               detail: const ItemDetailL10n(
                 intro: '',
@@ -1017,13 +959,13 @@ void main() {
             );
         final iconCacheFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName('Char'),
           url: iconUrl,
         );
         await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
         illustFile = itemIllustrationCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName('Char'),
           url: illustUrl,
         );
         await _touchFile(tempDir, illustFile.uri.pathSegments.last);
@@ -1042,7 +984,7 @@ void main() {
               builder: (ctx) => ElevatedButton(
                 onPressed: () => showGachaItemDetailDialog(
                   ctx,
-                  _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
+                  _rec(name: 'Char', languageCode: 'zh-Hant'),
                 ),
                 child: const Text('open'),
               ),
@@ -1089,6 +1031,7 @@ void main() {
       bool android = false,
       String intro = '',
       String bgDescription = '',
+      String name = 'Char',
     }) async {
       const iconUrl = 'https://cdn.example.com/m_icon.png';
       const illustUrl = 'https://cdn.example.com/m_illust.png';
@@ -1096,13 +1039,13 @@ void main() {
       await tester.runAsync(() async {
         final n = container.read(itemImageIndexProvider.notifier);
         await n.mergeIcon(
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName(name),
           iconUrl: iconUrl,
           noImage: false,
           permanentNoImage: false,
         );
         await n.mergeItemDetail(
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName(name),
           lang: 'zh-Hant',
           detail: ItemDetailL10n(
             intro: intro,
@@ -1120,13 +1063,13 @@ void main() {
         );
         final iconCacheFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName(name),
           url: iconUrl,
         );
         await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
         illustFile = itemIllustrationCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName(name),
           url: illustUrl,
         );
         await _touchFile(tempDir, illustFile.uri.pathSegments.last);
@@ -1138,10 +1081,7 @@ void main() {
 
     testWidgets('ready 圖 → 圖片區有溢出選單按鈕（more_vert）', (tester) async {
       await seedCharacterWithSkin(tester);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       expect(
         find.descendant(
           of: find.byType(GachaItemDetailDialog),
@@ -1153,10 +1093,7 @@ void main() {
 
     testWidgets('選單三項：複製圖片 / 儲存圖片 / 重抓圖片', (tester) async {
       await seedCharacterWithSkin(tester);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await tester.tap(
         find.descendant(
           of: find.byType(GachaItemDetailDialog),
@@ -1172,10 +1109,7 @@ void main() {
 
     testWidgets('右鍵圖片 → 叫出同一選單（複製 / 儲存 / 重抓）', (tester) async {
       final illustFile = await seedCharacterWithSkin(tester);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       // 右鍵（secondary button）點圖。
       await tester.tap(
         find.byKey(ValueKey(illustFile.path)),
@@ -1193,10 +1127,7 @@ void main() {
       tester,
     ) async {
       final illustFile = await seedCharacterWithSkin(tester);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await tester.longPressAt(
         tester.getCenter(find.byKey(ValueKey(illustFile.path))),
         kind: PointerDeviceKind.mouse,
@@ -1208,10 +1139,7 @@ void main() {
 
     testWidgets('long press on the image opens the image menu', (tester) async {
       final illustFile = await seedCharacterWithSkin(tester);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await tester.longPress(find.byKey(ValueKey(illustFile.path)));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
@@ -1236,7 +1164,7 @@ void main() {
       );
       await pumpDialog(
         tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
+        _rec(name: 'Char', languageCode: 'zh-Hant'),
         theme: theme,
       );
       expect(tester.takeException(), isNull);
@@ -1340,10 +1268,7 @@ void main() {
         tester.view.devicePixelRatio = 1.0;
         addTearDown(tester.view.reset);
         final illustFile = await seedCharacterWithSkin(tester);
-        await pumpDialog(
-          tester,
-          _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-        );
+        await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
         expect(
           gapBelowClose(tester, find.byKey(ValueKey(illustFile.path))),
           closeTo(AppSpacing.m, 0.5),
@@ -1362,22 +1287,19 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeIcon(
-                resourceId: 77,
+                resourceId: syntheticResourceIdForName('WeaponX'),
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
               );
           iconFile = itemIconCacheFile(
             baseDir: tempDir,
-            resourceId: 77,
+            resourceId: syntheticResourceIdForName('WeaponX'),
             url: iconUrl,
           );
           await _touchFile(tempDir, iconFile.uri.pathSegments.last);
         });
-        await pumpDialog(
-          tester,
-          _rec(resourceId: 77, name: 'WeaponX', resourceType: '武器'),
-        );
+        await pumpDialog(tester, _rec(name: 'WeaponX', resourceType: '武器'));
         expect(find.byType(ChoiceChip), findsNothing);
         expect(close, findsOneWidget);
         expect(
@@ -1694,12 +1616,12 @@ void main() {
         final skin = await seedCharacterWithSkin(tester);
         final icon = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 111,
+          resourceId: syntheticResourceIdForName('Char'),
           url: iconUrl,
         );
         await pumpDialog(
           tester,
-          _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
+          _rec(name: 'Char', languageCode: 'zh-Hant'),
           theme: theme,
         );
         return (skin, icon);
@@ -1879,27 +1801,24 @@ void main() {
           await container
               .read(itemImageIndexProvider.notifier)
               .mergeIcon(
-                resourceId: 222,
+                resourceId: syntheticResourceIdForName('Weapon'),
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
               );
           final f = itemIconCacheFile(
             baseDir: tempDir,
-            resourceId: 222,
+            resourceId: syntheticResourceIdForName('Weapon'),
             url: iconUrl,
           );
           await _touchFile(tempDir, f.uri.pathSegments.last);
         });
         rebuildContainer();
         await tester.runAsync(loadIndex);
-        await pumpDialog(
-          tester,
-          _rec(resourceId: 222, name: 'Weapon', resourceType: '武器'),
-        );
+        await pumpDialog(tester, _rec(name: 'Weapon', resourceType: '武器'));
         final icon = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 222,
+          resourceId: syntheticResourceIdForName('Weapon'),
           url: iconUrl,
         );
         expect(dots(), findsNothing);
@@ -1915,10 +1834,7 @@ void main() {
       tester,
     ) async {
       await seedCharacterWithSkin(tester);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       expect(find.byType(GachaItemDetailDialog), findsOneWidget);
       // 點視窗左上角 (5,5)，落在置中 dialog 之外 → barrierDismissible 關閉。
       await tester.tapAt(const Offset(5, 5));
@@ -1932,10 +1848,7 @@ void main() {
       itemImageEncoder = (_) async => Uint8List.fromList([1, 2, 3, 4]);
       pngClipboardWriter = (_) async => true;
       await seedCharacterWithSkin(tester);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await tester.tap(
         find.descendant(
           of: find.byType(GachaItemDetailDialog),
@@ -1968,20 +1881,14 @@ void main() {
 
     testWidgets('item image menu offers share only on Android', (tester) async {
       await seedCharacterWithSkin(tester, android: true);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await openImageMenu(tester);
       expect(find.text('分享'), findsOneWidget);
     });
 
     testWidgets('item image menu hides share on desktop', (tester) async {
       await seedCharacterWithSkin(tester);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await openImageMenu(tester);
       expect(find.text('分享'), findsNothing);
     });
@@ -1999,10 +1906,7 @@ void main() {
         mime = mimeType;
       };
       await seedCharacterWithSkin(tester, android: true);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await openImageMenu(tester);
       await tester.tap(find.text('分享'));
       await tester.pump();
@@ -2023,10 +1927,10 @@ void main() {
           return null;
         };
         fileSharer = (_, name, _) async => names.add(name);
-        await seedCharacterWithSkin(tester, android: true);
+        await seedCharacterWithSkin(tester, android: true, name: 'Ch:ar/x');
         await pumpDialog(
           tester,
-          _rec(resourceId: 111, name: 'Ch:ar/x', languageCode: 'zh-Hant'),
+          _rec(name: 'Ch:ar/x', languageCode: 'zh-Hant'),
         );
         for (final label in ['儲存圖片', '分享']) {
           await openImageMenu(tester);
@@ -2044,10 +1948,7 @@ void main() {
       itemImageEncoder = (_) async => Uint8List.fromList([1, 2, 3, 4]);
       fileSharer = (_, _, _) async => throw Exception('boom');
       await seedCharacterWithSkin(tester, android: true);
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await openImageMenu(tester);
       await tester.tap(find.text('分享'));
       await tester.pump();
@@ -2062,10 +1963,7 @@ void main() {
 
     /// 開 dialog、選單點 [label]，並等動作與 toast 動畫跑完。
     Future<void> runMenuAction(WidgetTester tester, String label) async {
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       await openImageMenu(tester);
       await tester.tap(find.text(label));
       await tester.pump();
@@ -2135,10 +2033,7 @@ void main() {
         tester,
         fetcher: _HangingFetcher(),
       );
-      await pumpDialog(
-        tester,
-        _rec(resourceId: 111, name: 'Char', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
       expect(find.byKey(ValueKey(illustFile.path)), findsOneWidget);
       expect(find.byType(CircularProgressIndicator), findsNothing);
 
@@ -2167,14 +2062,14 @@ void main() {
         await container
             .read(itemImageIndexProvider.notifier)
             .mergeIcon(
-              resourceId: 77,
+              resourceId: syntheticResourceIdForName('WeaponX'),
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
             );
         iconFile = itemIconCacheFile(
           baseDir: tempDir,
-          resourceId: 77,
+          resourceId: syntheticResourceIdForName('WeaponX'),
           url: iconUrl,
         );
         await _touchFile(tempDir, iconFile.uri.pathSegments.last);
@@ -2184,12 +2079,7 @@ void main() {
 
       await pumpDialog(
         tester,
-        _rec(
-          resourceId: 77,
-          name: 'WeaponX',
-          resourceType: '武器',
-          languageCode: 'zh-Hant',
-        ),
+        _rec(name: 'WeaponX', resourceType: '武器', languageCode: 'zh-Hant'),
       );
 
       // 初始 revision 0：標題縮圖 key 帶 #0。
@@ -2211,14 +2101,14 @@ void main() {
     await tester.runAsync(() async {
       final n = container.read(itemImageIndexProvider.notifier);
       await n.mergeIcon(
-        resourceId: 1211,
+        resourceId: syntheticResourceIdForName('Char'),
         iconUrl: iconUrl,
         noImage: false,
         permanentNoImage: false,
         kind: kItemKindCharacter,
       );
       await n.mergeItemDetail(
-        resourceId: 1211,
+        resourceId: syntheticResourceIdForName('Char'),
         lang: 'zh-Hant',
         detail: const ItemDetailL10n(
           intro: '',
@@ -2230,22 +2120,20 @@ void main() {
       );
       final iconFile = itemIconCacheFile(
         baseDir: tempDir,
-        resourceId: 1211,
+        resourceId: syntheticResourceIdForName('Char'),
         url: iconUrl,
       );
       await _touchFile(tempDir, iconFile.uri.pathSegments.last);
-      luckdrawFile = itemLuckdrawCacheFile(baseDir: tempDir, resourceId: 1211);
+      luckdrawFile = itemLuckdrawCacheFile(
+        baseDir: tempDir,
+        resourceId: syntheticResourceIdForName('Char'),
+      );
       await _touchFile(tempDir, luckdrawFile.uri.pathSegments.last);
     });
 
     await pumpDialog(
       tester,
-      _rec(
-        resourceId: 1211,
-        name: 'Char',
-        resourceType: '角色',
-        languageCode: 'zh-Hant',
-      ),
+      _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
     );
 
     expect(find.text('喚取'), findsNothing);

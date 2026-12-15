@@ -6,12 +6,10 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 
 /// 建立指定卡池的測試紀錄。
 GachaRecord _r(String cpt) => GachaRecord(
-  resourceId: 1001,
-  qualityLevel: 5,
+  level: 3,
   resourceType: '角色',
   cardPoolType: cpt,
   name: '卡卡羅',
-  count: 1,
   time: DateTime.utc(2026, 1, 1),
 );
 

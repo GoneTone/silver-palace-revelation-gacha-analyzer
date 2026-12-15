@@ -1,46 +1,38 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import '../helpers/gacha_record_helpers.dart';
 
+/// 以 [id] 產生名稱的五星紀錄（名稱即識別）。
 GachaRecord _r(int id) => GachaRecord(
-  resourceId: id,
-  qualityLevel: 5,
+  level: 3,
   resourceType: '角色',
   cardPoolType: '1',
-  name: '達妮婭',
-  count: 1,
+  name: itemNameForId(id),
   time: DateTime(2026, 5, 21, 10, 39, 3),
 );
 
+/// 同 [_r]，另指定秒數讓每筆時間不同。
 GachaRecord _rt(int id, int sec) => GachaRecord(
-  resourceId: id,
-  qualityLevel: 5,
+  level: 3,
   resourceType: '角色',
   cardPoolType: '1',
-  name: 'x',
-  count: 1,
+  name: itemNameForId(id),
   time: DateTime(2026, 5, 21, 10, 39, sec),
 );
 
 void main() {
-  test('toJson 落 player_id / language_code / 12 個 cardPoolType key', () {
+  test('toJson 落 player_id / language_code / 各卡池 key', () {
     final storage = BannerStorage(
       playerId: '701000000',
       languageCode: 'zh-Hant',
       lastUpdated: DateTime.utc(2026, 5, 21, 3, 30),
       banners: {
-        '1': [_r(1211)],
-        '2': [],
-        '3': [],
-        '4': [],
-        '5': [],
-        '6': [],
-        '8': [],
-        '9': [],
-        '10': [],
-        '11': [],
-        '12': [],
-        '13': [],
+        '2001': [_r(1211)],
+        '3001': [],
+        '1001': [],
+        '1002': [],
+        '4001': [],
       },
     );
     final json = storage.toJson();
@@ -48,20 +40,13 @@ void main() {
     expect(json['language_code'], 'zh-Hant');
     expect(json['last_updated'], '2026-05-21T03:30:00.000Z');
     expect((json['banners'] as Map).keys.toSet(), {
-      '1',
-      '2',
-      '3',
-      '4',
-      '5',
-      '6',
-      '8',
-      '9',
-      '10',
-      '11',
-      '12',
-      '13',
+      '2001',
+      '3001',
+      '1001',
+      '1002',
+      '4001',
     });
-    expect((json['banners'] as Map)['1'], hasLength(1));
+    expect((json['banners'] as Map)['2001'], hasLength(1));
   });
 
   test('fromJson roundtrip 保留 playerId / languageCode / banners', () {
@@ -78,7 +63,7 @@ void main() {
     expect(restored.playerId, '701000000');
     expect(restored.languageCode, 'en');
     expect(restored.lastUpdated, original.lastUpdated);
-    expect(restored.banners['1']!.single.resourceId, 1211);
+    expect(restored.banners['1']!.single.name, itemNameForId(1211));
     expect(restored.banners['8'], isEmpty);
   });
 
@@ -92,7 +77,11 @@ void main() {
         '8': [_r(3)],
       },
     );
-    expect(storage.allRecords.map((e) => e.resourceId).toSet(), {1, 2, 3});
+    expect(storage.allRecords.map((e) => e.name).toSet(), {
+      itemNameForId(1),
+      itemNameForId(2),
+      itemNameForId(3),
+    });
   });
 
   test('copyWith 可覆寫 languageCode / lastUpdated / banners，playerId 不變', () {
@@ -121,12 +110,10 @@ void main() {
         'banners': {
           '1': [
             {
-              'resource_id': 1211,
-              'quality_level': 5,
+              'level': 3,
               'resource_type': '角色',
               'card_pool_type': '1',
               'name': '達妮婭',
-              'count': 1,
               'time': '2026-05-21 10:39:03',
             },
           ],
@@ -155,7 +142,11 @@ void main() {
       },
     );
     final merged = local.mergeWith(incoming);
-    expect(merged.banners['1']!.map((r) => r.resourceId).toList(), [3, 2, 1]);
+    expect(merged.banners['1']!.map((r) => r.name).toList(), [
+      itemNameForId(3),
+      itemNameForId(2),
+      itemNameForId(1),
+    ]);
   });
 
   test('mergeWith: banner key 取聯集', () {
@@ -177,8 +168,8 @@ void main() {
     );
     final merged = local.mergeWith(incoming);
     expect(merged.banners.keys.toSet(), {'1', '8'});
-    expect(merged.banners['1']!.single.resourceId, 1);
-    expect(merged.banners['8']!.single.resourceId, 2);
+    expect(merged.banners['1']!.single.name, itemNameForId(1));
+    expect(merged.banners['8']!.single.name, itemNameForId(2));
   });
 
   test('mergeWith: lastUpdated 與 languageCode 取較新一方', () {
@@ -236,7 +227,10 @@ void main() {
       },
     );
     final merged = local.mergeWith(incoming);
-    expect(merged.banners['1']!.map((r) => r.resourceId).toList(), [2, 1]);
+    expect(merged.banners['1']!.map((r) => r.name).toList(), [
+      itemNameForId(2),
+      itemNameForId(1),
+    ]);
   });
 
   group('sameContentAs', () {

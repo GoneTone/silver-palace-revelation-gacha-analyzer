@@ -2,24 +2,20 @@ import 'package:logging/logging.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 
-/// Logger 實例（喚取記錄合併）。
+/// Logger 實例（破幕紀錄合併）。
 final _log = Logger('gacha.merge');
 
 /// anchor 長度：取 existing 開頭連續 N 筆作為對齊指紋。
 const _anchorBase = 3;
 
-/// 判斷兩筆喚取紀錄在「同一抽」意義上是否對齊（語言無關對齊指紋）。
+/// 判斷兩筆破幕紀錄在「同一抽」意義上是否對齊（語言無關對齊指紋）。
 ///
-/// 比對 `(time, resourceId, qualityLevel, count)` 全等，刻意排除 `name`／
-/// `resourceType`／`languageCode` —— 換遊戲語言重抓時這些在地化欄位會變，唯有
-/// 排除它們，舊紀錄才能被辨識為同一抽而保留原語言。`cardPoolType` 由呼叫端分池後
-/// 已隱式保證一致，不需再比。鳴潮無唯一 id 且同十連 time 相同，故只用於序列對齊
-/// 輔助、不可單獨當主鍵。
+/// 只比對 `(time, level)`：官方紀錄沒有與語言無關的物品 id，`name`／`resourceType`
+/// （以及由名稱算出的 `resourceId`）在換遊戲語言重抓時都會變，只有時間與稀有度跨語言
+/// 不變。指紋較粗，所以只用於「連續多筆」的序列對齊與多重數封頂，不可單獨當主鍵。
+/// `cardPoolType` 由呼叫端分池後已隱式保證一致，不需再比。
 bool recordsEqual(GachaRecord a, GachaRecord b) =>
-    a.time == b.time &&
-    a.resourceId == b.resourceId &&
-    a.qualityLevel == b.qualityLevel &&
-    a.count == b.count;
+    a.time == b.time && a.level == b.level;
 
 /// 比較 [fresh]（API 回的整池全歷史，由新到舊）與 [existing]（舊存檔，由新到舊），
 /// 回傳合併後的完整有序清單。
@@ -108,9 +104,7 @@ List<GachaRecord> mergeBackupRecords(
 ) {
   if (local.isEmpty) return List<GachaRecord>.from(incoming);
   if (incoming.isEmpty) return List<GachaRecord>.from(local);
-  return _dropSupersededSynthetic(
-    _capMultiplicity(_alignedMerge(local, incoming), local, incoming),
-  );
+  return _capMultiplicity(_alignedMerge(local, incoming), local, incoming);
 }
 
 /// 縫合兩份紀錄（未封頂）：Cases 1-2 為連續重疊的 O(n) 對齊快路徑，對不到一致重疊
@@ -238,11 +232,9 @@ List<GachaRecord> _mergeBySupersequence(
   return merged;
 }
 
-/// 指紋字串（對齊 [recordsEqual] 的四欄位：time/resourceId/qualityLevel/count），
-/// 供多重數封頂統計用。
+/// 指紋字串（對齊 [recordsEqual] 的 time 與 level），供多重數封頂統計用。
 String _fingerprint(GachaRecord r) =>
-    '${r.time.microsecondsSinceEpoch}|${r.time.isUtc}|${r.resourceId}'
-    '|${r.qualityLevel}|${r.count}';
+    '${r.time.microsecondsSinceEpoch}|${r.time.isUtc}|${r.level}';
 
 /// 將 [merged] 中每個指紋的出現次數封頂為 max(在 [local] 的次數, 在 [incoming] 的次數)，
 /// 移除 SCS 為同時滿足兩序列順序而生的多餘複本。封頂值不低於任一來源的次數，故任何
@@ -278,28 +270,4 @@ List<GachaRecord> _capMultiplicity(
     }
   }
   return capped;
-}
-
-/// heal 鍵：對齊「合成↔真實」雙胞所需欄位。刻意含 [GachaRecord.name]（跨合成／
-/// 真實配對需要，兩者 resourceId 本就不同）、排除 resourceId。僅供
-/// [_dropSupersededSynthetic]，不污染通用 [recordsEqual]（後者排除 name 保跨語言對齊）。
-String _healKey(GachaRecord r) =>
-    '${r.time.microsecondsSinceEpoch}|${r.time.isUtc}|${r.qualityLevel}'
-    '|${r.count}|${r.name}';
-
-/// 去除「已有真實 id 雙胞」的合成 id 紀錄：同 [_healKey] 若同時存在真實 id 與合成
-/// id 紀錄，丟棄合成那份（真實 id 取代）。根治「同檔先離線（合成）、後線上（encore
-/// 真實 id）各匯一次」的重複。count 不漏 —— 合成與真實源自同份實體抽卡、同鍵數量相等。
-List<GachaRecord> _dropSupersededSynthetic(List<GachaRecord> records) {
-  final realKeys = <String>{
-    for (final r in records)
-      if (!isSyntheticResourceId(r.resourceId)) _healKey(r),
-  };
-  if (realKeys.isEmpty) return records;
-  return [
-    for (final r in records)
-      if (!isSyntheticResourceId(r.resourceId) ||
-          !realKeys.contains(_healKey(r)))
-        r,
-  ];
 }

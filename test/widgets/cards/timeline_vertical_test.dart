@@ -707,21 +707,17 @@ void main() {
 
     final records = [
       GachaRecord(
-        resourceId: 1001,
-        qualityLevel: 5,
+        level: 3,
         resourceType: '角色',
         cardPoolType: '1',
         name: '夜蘭',
-        count: 1,
         time: DateTime(2025, 4, 1),
       ),
       GachaRecord(
-        resourceId: 1002,
-        qualityLevel: 5,
+        level: 3,
         resourceType: '角色',
         cardPoolType: '1',
         name: '納西妲',
-        count: 1,
         time: DateTime(2025, 3, 1),
       ),
     ];
@@ -840,12 +836,10 @@ void main() {
 
       final records = [
         GachaRecord(
-          resourceId: 1001,
-          qualityLevel: 5,
+          level: 3,
           resourceType: '角色',
           cardPoolType: '1',
           name: '夜蘭',
-          count: 1,
           time: DateTime(2025, 4, 1),
         ),
       ];

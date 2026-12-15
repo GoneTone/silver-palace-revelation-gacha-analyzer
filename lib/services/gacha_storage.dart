@@ -36,14 +36,13 @@ class GachaStorage {
   File _credFile(String playerId) =>
       File('${baseDir.path}/$playerId$_credSuffix');
 
-  /// 讀取 [playerId] 的喚取資料；不存在回 null。
+  /// 讀取 [playerId] 的破幕紀錄；不存在回 null。
   ///
-  /// 舊檔辨識標記（§C）：鳴潮新 schema 每筆 record 必含 `resource_id`（整數），不相容
-  /// 的舊版 schema 則無（其鍵為 `id`/`gacha_type`/`item_type`/`rank_type`/`lang`）。
-  /// 因此本 `load` 以「`GachaRecord.fromStorageJson` 解析時缺 `resource_id` 而拋例外」
-  /// 作為舊檔偵測依據——不另在 `BannerStorage.toJson` 加版本欄位，缺 `resource_id`
-  /// 即足以區分。遇此情形時跳過該檔並 log warning、回 null，**不可 rethrow**（否則
-  /// 殘留舊檔會讓整個 App 開不起來，spec D2）。
+  /// 不相容檔辨識：本 schema 每筆 record 必含 `level`（整數），鳴潮格式等不相容的
+  /// 殘留檔則無。因此本 `load` 以「`GachaRecord.fromStorageJson` 解析時缺 `level`
+  /// 而拋例外」作為偵測依據——不另在 `BannerStorage.toJson` 加版本欄位。遇此情形
+  /// 時跳過該檔並 log warning、回 null，**不可 rethrow**（否則殘留舊檔會讓整個 App
+  /// 開不起來）。
   Future<BannerStorage?> load(String playerId) async {
     final f = recordsFile(playerId);
     if (!await f.exists()) return null;

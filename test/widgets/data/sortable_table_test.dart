@@ -17,15 +17,14 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/pager.dart'
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/sortable_table.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
+import '../../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({required int seq, required int rank, required String name}) =>
     GachaRecord(
-      resourceId: seq,
-      qualityLevel: rank,
+      level: levelForRank(rank),
       resourceType: '角色',
       cardPoolType: '1',
       name: name,
-      count: 1,
       time: DateTime(2025, 1, seq),
     );
 

@@ -4,6 +4,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_filter.da
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_row.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({
   required int rank,
@@ -11,12 +12,10 @@ GachaRecord _r({
   required String name,
   required DateTime time,
 }) => GachaRecord(
-  resourceId: name.hashCode & 0xffff,
-  qualityLevel: rank,
+  level: levelForRank(rank),
   resourceType: resourceType,
   cardPoolType: '1',
   name: name,
-  count: 1,
   time: time,
 );
 

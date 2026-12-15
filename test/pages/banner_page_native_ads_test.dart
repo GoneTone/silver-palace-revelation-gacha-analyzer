@@ -21,6 +21,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/inline_section_title.dart';
 
 import '../helpers/native_ad_fakes.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 /// 卡池 [pool] 的 [count] 筆紀錄（名稱 `Item 1`..）；[withFive] 時每 10 筆有一筆 5★。
 List<GachaRecord> _records(
@@ -30,12 +31,10 @@ List<GachaRecord> _records(
 }) => [
   for (var i = 1; i <= count; i++)
     GachaRecord(
-      resourceId: 1000 + i,
-      qualityLevel: withFive && i % 10 == 0 ? 5 : 3,
+      level: levelForRank(withFive && i % 10 == 0 ? 5 : 3),
       resourceType: '武器',
       cardPoolType: pool,
       name: 'Item $i',
-      count: 1,
       time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
     ),
 ];

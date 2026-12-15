@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/five_star_collection.dart';
+import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({
   required int resourceId,
@@ -10,12 +11,10 @@ GachaRecord _r({
   String name = 'x',
   String resourceType = '角色',
 }) => GachaRecord(
-  resourceId: resourceId,
-  qualityLevel: rank,
+  level: levelForRank(rank),
   resourceType: resourceType,
   cardPoolType: cardPoolType,
   name: name,
-  count: 1,
   time: time,
 );
 
@@ -64,7 +63,8 @@ void main() {
       ]);
     });
 
-    test('跨語系：同 resourceId 不同語系名稱合併為一', () {
+    // 物品 id 由名稱算出：接上物品資料（子專案 D）前，換過遊戲語言的同一角色會分成兩格。
+    test('跨語系：名稱不同的同一角色暫時分成兩格', () {
       final records = [
         _r(resourceId: 1211, rank: 5, name: '達妮婭', time: DateTime(2025, 1, 1)),
         _r(
@@ -75,9 +75,7 @@ void main() {
         ),
       ];
       final result = buildFiveStarCollection(records);
-      expect(result, hasLength(1));
-      expect(result.single.count, 2);
-      expect(result.single.representative.name, 'Dania'); // 最近一筆
+      expect(result.map((e) => e.representative.name), ['Dania', '達妮婭']);
     });
 
     test('不同 resourceId 不誤併', () {
@@ -88,7 +86,7 @@ void main() {
       expect(buildFiveStarCollection(records), hasLength(2));
     });
 
-    test('不再排除任何卡池（所有 12 池的 5★ 都納入）', () {
+    test('不排除任何卡池（所有卡池的 5★ 都納入）', () {
       final records = [
         _r(
           resourceId: 1,

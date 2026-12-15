@@ -31,19 +31,16 @@ http.Response _fail(int code, String message) => http.Response(
 );
 
 Map<String, dynamic> _row({
-  required int resourceId,
-  required int quality,
+  required int level,
   required String type,
   required String name,
   required String time,
 }) => {
-  'cardPoolType': '1',
-  'resourceId': resourceId,
-  'qualityLevel': quality,
-  'resourceType': type,
-  'name': name,
-  'count': 1,
-  'time': time,
+  'pool_type_name': '限時劇目',
+  'item_name': name,
+  'item_type_name': type,
+  'level': level,
+  'date': time,
 };
 
 void main() {
@@ -57,13 +54,7 @@ void main() {
         expect(req.method, 'POST');
         expect(req.url, _endpoint);
         return _ok([
-          _row(
-            resourceId: 1211,
-            quality: 5,
-            type: '角色',
-            name: '達妮婭',
-            time: '2026-05-21 10:39:03',
-          ),
+          _row(level: 4, type: '角色', name: '達妮婭', time: '2026-05-21 10:39:03'),
         ]);
       });
       final fetcher = GachaFetcher(rateLimit: Duration.zero);
@@ -74,7 +65,8 @@ void main() {
         client: mock,
       );
       expect(result.records, hasLength(1));
-      expect(result.records.first.resourceId, 1211);
+      expect(result.records.first.name, '達妮婭');
+      expect(result.records.first.level, 4);
       expect(result.records.first.cardPoolType, '1');
       // request body carries the credential + cardPoolType (int)
       final sent = jsonDecode(capturedBody!) as Map<String, dynamic>;

@@ -1,6 +1,15 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 
+/// 測試輔助：只指定 [level] 的紀錄，其餘欄位固定。
+GachaRecord _at(int level) => GachaRecord(
+  level: level,
+  resourceType: '角色',
+  cardPoolType: '2001',
+  name: 'x',
+  time: DateTime(2026),
+);
+
 void main() {
   group('parseGachaTime / formatGachaTime', () {
     test('parse "YYYY-MM-DD HH:mm:ss" → DateTime（本地時間語意）', () {
@@ -25,187 +34,134 @@ void main() {
   });
 
   group('GachaRecord.fromApiJson', () {
-    test('解析角色 5★ 記錄', () {
-      final json = {
-        'cardPoolType': '1',
-        'resourceId': 1211,
-        'qualityLevel': 5,
-        'resourceType': '角色',
-        'name': '達妮婭',
-        'count': 1,
-        'time': '2026-05-21 10:39:03',
-      };
+    test('fromApiJson reads a Silver Palace log_data row', () {
       final r = GachaRecord.fromApiJson(
-        json,
-        cardPoolType: '1',
+        {
+          'pool_type_name': '限時劇目',
+          'item_name': '法索',
+          'item_type_name': '角色',
+          'date': '2026-12-15 11:01:12',
+          'level': 2,
+        },
+        cardPoolType: '2001',
         languageCode: 'zh-Hant',
       );
-      expect(r.resourceId, 1211);
-      expect(r.qualityLevel, 5);
+      expect(r.name, '法索');
       expect(r.resourceType, '角色');
-      expect(r.cardPoolType, '1');
-      expect(r.name, '達妮婭');
-      expect(r.count, 1);
-      expect(r.time, DateTime(2026, 5, 21, 10, 39, 3));
+      expect(r.cardPoolType, '2001');
+      expect(r.languageCode, 'zh-Hant');
+      expect(r.time, DateTime(2026, 12, 15, 11, 1, 12));
+      expect([r.level, r.qualityLevel, r.isUp], [2, 4, true]);
+      expect(r.resourceId, syntheticResourceIdForName('法索'));
     });
 
-    test('解析道具 4★ 記錄（同卡池可混入道具）', () {
-      final json = {
-        'cardPoolType': '1',
-        'resourceId': 21040084,
-        'qualityLevel': 4,
-        'resourceType': '道具',
-        'name': '塵雲旋臂',
-        'count': 1,
-        'time': '2026-02-07 16:19:41',
-      };
+    test('cardPoolType 以呼叫端傳入值為準（不讀 pool_type_name）', () {
       final r = GachaRecord.fromApiJson(
-        json,
-        cardPoolType: '1',
-        languageCode: 'zh-Hant',
+        {
+          'pool_type_name': '固定劇目',
+          'item_name': '阿芙',
+          'item_type_name': '角色',
+          'date': '2026-12-14 13:19:51',
+          'level': 1,
+        },
+        cardPoolType: '1001',
+        languageCode: 'ja',
       );
-      expect(r.resourceType, '道具');
-      expect(r.qualityLevel, 4);
-      expect(r.resourceId, 21040084);
+      expect(r.cardPoolType, '1001');
+      expect(r.languageCode, 'ja');
+    });
+  });
+
+  group('level', () {
+    test('level maps to rarity and rate-up', () {
+      expect(
+        [for (var l = 0; l <= 4; l++) _at(l).qualityLevel],
+        [3, 4, 4, 5, 5],
+      );
+      expect(
+        [for (var l = 0; l <= 4; l++) _at(l).isUp],
+        [false, false, true, false, true],
+      );
     });
 
-    test('cardPoolType 以呼叫端傳入值為準（回應內字串一致時不衝突）', () {
-      final json = {
-        'cardPoolType': '1',
-        'resourceId': 1601,
-        'qualityLevel': 4,
-        'resourceType': '角色',
-        'name': '桃祈',
-        'count': 1,
-        'time': '2026-05-21 11:03:18',
-      };
-      final r = GachaRecord.fromApiJson(
-        json,
-        cardPoolType: '8',
-        languageCode: 'zh-Hant',
-      );
-      expect(r.cardPoolType, '8');
+    test('unknown level falls back to three-star without rate-up', () {
+      expect([_at(7).qualityLevel, _at(7).isUp], [3, false]);
     });
   });
 
   group('GachaRecord 存檔序列化', () {
-    test('toStorageJson key 為鳴潮 snake_case', () {
-      final r = GachaRecord(
-        resourceId: 1211,
-        qualityLevel: 5,
-        resourceType: '角色',
-        cardPoolType: '1',
-        name: '達妮婭',
-        count: 1,
-        time: DateTime(2026, 5, 21, 10, 39, 3),
-      );
-      final json = r.toStorageJson();
-      expect(json['resource_id'], 1211);
-      expect(json['quality_level'], 5);
-      expect(json['resource_type'], '角色');
-      expect(json['card_pool_type'], '1');
-      expect(json['name'], '達妮婭');
-      expect(json['count'], 1);
-      expect(json['time'], '2026-05-21 10:39:03');
-      expect(json['language_code'], '');
-    });
-
-    test('toStorageJson / fromStorageJson roundtrip', () {
+    test('storage round trip keeps level and drops resource_id', () {
       final original = GachaRecord(
-        resourceId: 21020023,
-        qualityLevel: 3,
-        resourceType: '武器',
-        cardPoolType: '1',
-        name: '源能迅刀·測貳',
-        count: 1,
-        time: DateTime(2026, 5, 21, 11, 3, 18),
+        level: 4,
+        resourceType: '角色',
+        cardPoolType: '2001',
+        name: '法索',
+        time: DateTime(2026, 12, 15, 11, 1, 12),
+        languageCode: 'zh-Hant',
       );
-      final restored = GachaRecord.fromStorageJson(original.toStorageJson());
-      expect(restored.resourceId, original.resourceId);
-      expect(restored.qualityLevel, original.qualityLevel);
+      final json = original.toStorageJson();
+      expect(json, {
+        'level': 4,
+        'resource_type': '角色',
+        'card_pool_type': '2001',
+        'name': '法索',
+        'time': '2026-12-15 11:01:12',
+        'language_code': 'zh-Hant',
+      });
+      final restored = GachaRecord.fromStorageJson(json);
+      expect(restored.level, 4);
       expect(restored.resourceType, original.resourceType);
       expect(restored.cardPoolType, original.cardPoolType);
       expect(restored.name, original.name);
-      expect(restored.count, original.count);
       expect(restored.time, original.time);
-    });
-  });
-
-  group('GachaRecord per-record languageCode', () {
-    test('toStorageJson/fromStorageJson round-trips languageCode', () {
-      final rec = GachaRecord(
-        resourceId: 1211,
-        qualityLevel: 5,
-        resourceType: '角色',
-        cardPoolType: '1',
-        name: '達妮婭',
-        count: 1,
-        time: _t,
-        languageCode: 'zh-Hant',
-      );
-      final restored = GachaRecord.fromStorageJson(rec.toStorageJson());
       expect(restored.languageCode, 'zh-Hant');
     });
 
-    test(
-      'fromStorageJson uses fallbackLanguageCode when language_code missing',
-      () {
-        final legacy = {
+    test('fromStorageJson rejects a record without level', () {
+      expect(
+        () => GachaRecord.fromStorageJson({
           'resource_id': 1211,
           'quality_level': 5,
           'resource_type': '角色',
           'card_pool_type': '1',
-          'name': '達妮婭',
+          'name': 'x',
           'count': 1,
-          'time': '2026-05-21 10:39:03',
-        };
-        final restored = GachaRecord.fromStorageJson(
-          legacy,
-          fallbackLanguageCode: 'en',
-        );
-        expect(restored.languageCode, 'en');
-      },
-    );
-
-    test(
-      'fromStorageJson uses fallbackLanguageCode when language_code is empty string',
-      () {
-        final record = {
-          'resource_id': 1211,
-          'quality_level': 5,
-          'resource_type': '角色',
-          'card_pool_type': '1',
-          'name': '達妮婭',
-          'count': 1,
-          'time': '2026-05-21 10:39:03',
-          'language_code': '',
-        };
-        final restored = GachaRecord.fromStorageJson(
-          record,
-          fallbackLanguageCode: 'en',
-        );
-        expect(restored.languageCode, 'en');
-      },
-    );
-
-    test('fromApiJson tags record with the given languageCode', () {
-      final rec = GachaRecord.fromApiJson(
-        {
-          'resourceId': 1211,
-          'qualityLevel': 5,
-          'resourceType': '角色',
-          'name': '達妮婭',
-          'count': 1,
-          'time': '2026-05-21 10:39:03',
-        },
-        cardPoolType: '1',
-        languageCode: 'ja',
+          'time': '2026-12-15 11:01:12',
+          'language_code': 'zh-Hant',
+        }),
+        throwsA(anything),
       );
-      expect(rec.languageCode, 'ja');
+    });
+
+    test('fromStorageJson 缺 language_code 或為空字串時用 fallbackLanguageCode', () {
+      final json = _at(0).toStorageJson()..remove('language_code');
+      expect(
+        GachaRecord.fromStorageJson(
+          json,
+          fallbackLanguageCode: 'en',
+        ).languageCode,
+        'en',
+      );
+      json['language_code'] = '';
+      expect(
+        GachaRecord.fromStorageJson(
+          json,
+          fallbackLanguageCode: 'en',
+        ).languageCode,
+        'en',
+      );
+    });
+
+    test('copyWith 換名稱時 resourceId 跟著新名稱', () {
+      final r = _at(3).copyWith(name: 'Faso', languageCode: 'en');
+      expect(r.name, 'Faso');
+      expect(r.languageCode, 'en');
+      expect(r.level, 3);
+      expect(r.resourceId, syntheticResourceIdForName('Faso'));
     });
   });
 
-  group('syntheticResourceIdForName / isSyntheticResourceId', () {
+  group('syntheticResourceIdForName', () {
     test('同名決定性且為負', () {
       final a = syntheticResourceIdForName('Camellya');
       final b = syntheticResourceIdForName('Camellya');
@@ -219,16 +175,5 @@ void main() {
         isNot(syntheticResourceIdForName('Jinhsi')),
       );
     });
-
-    test('isSyntheticResourceId 區分合成（負）與真實（正）', () {
-      expect(
-        isSyntheticResourceId(syntheticResourceIdForName('Yinlin')),
-        isTrue,
-      );
-      expect(isSyntheticResourceId(1211), isFalse);
-      expect(isSyntheticResourceId(21010023), isFalse);
-    });
   });
 }
-
-final DateTime _t = DateTime(2026, 5, 21, 10, 39, 3);

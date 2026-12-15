@@ -34,12 +34,10 @@ class _Repo extends GachaRepository {
         banners: {
           '1': [
             GachaRecord(
-              resourceId: 1000,
-              qualityLevel: 5,
+              level: 3,
               resourceType: '角色',
               cardPoolType: '1',
               name: 'Item',
-              count: 1,
               time: DateTime(2026, 5, 1),
             ),
           ],
