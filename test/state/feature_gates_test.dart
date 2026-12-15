@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
@@ -15,7 +14,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.da
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/pages/settings_page.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
@@ -32,19 +30,13 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
 
+import '../helpers/fake_gacha_fetcher.dart';
+
 /// 直接回傳固定憑證的擷取。
 class _FakeCapture implements GachaCapture {
   @override
   CaptureSession start() => CaptureSession(
-    result: Future.value(
-      GachaCredential(
-        playerId: '701000000',
-        cardPoolId: '2e23deadbeef2768',
-        serverId: '86d5deadbeef9650',
-        recordId: '0632deadbeef8550',
-        languageCode: 'zh-Hant',
-      ),
-    ),
+    result: Future.value(testCredential(roleId: '701000000')),
     cancel: () async {},
   );
 }
@@ -82,26 +74,22 @@ class _CountingFetcher extends ItemImageFetcher {
   }
 }
 
-/// 限時劇目（2001）回一筆紀錄、其餘空的 mock API。
-http.Client _mockClient() => MockClient((req) async {
-  final body = jsonDecode(req.body) as Map<String, dynamic>;
-  final rows = body['cardPoolType'] == 2001
-      ? [
-          {
-            'pool_type_name': '限時劇目',
-            'item_name': '達妮婭',
-            'item_type_name': '角色',
-            'level': 4,
-            'date': '2026-05-21 10:39:03',
-          },
-        ]
-      : const [];
-  return http.Response(
-    jsonEncode({'code': 0, 'message': 'success', 'data': rows}),
-    200,
-    headers: {'content-type': 'application/json'},
-  );
-});
+/// 每個卡池回一筆紀錄（達妮婭）的抓取器。
+FakeGachaFetcher _fetcher() => FakeGachaFetcher(
+  (cred) async => FetchedPoolResult([
+    GachaRecord.fromApiJson(
+      const {
+        'pool_type_name': '限時劇目',
+        'item_name': '達妮婭',
+        'item_type_name': '角色',
+        'level': 4,
+        'date': '2026-05-21 10:39:03',
+      },
+      cardPoolType: cred.poolId,
+      languageCode: cred.languageCode,
+    ),
+  ]),
+);
 
 void main() {
   late Directory tempDir;
@@ -123,11 +111,12 @@ void main() {
     overrides: [
       gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
       gachaCaptureProvider.overrideWithValue(_FakeCapture()),
-      gachaFetcherProvider.overrideWithValue(
-        GachaFetcher(rateLimit: Duration.zero),
-      ),
+      gachaFetcherProvider.overrideWithValue(_fetcher()),
       cancellableHttpClientFactoryProvider.overrideWithValue(
-        () => CancellableHttpClient(client: _mockClient(), cancel: () {}),
+        () => CancellableHttpClient(
+          client: MockClient((_) async => http.Response('{}', 200)),
+          cancel: () {},
+        ),
       ),
       itemImageFetcherProvider.overrideWithValue(fetcher),
       itemImageIndexStorageProvider.overrideWithValue(

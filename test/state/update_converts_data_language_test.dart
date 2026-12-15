@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
@@ -17,6 +17,8 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_con
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
+
+import '../helpers/fake_gacha_fetcher.dart';
 
 /// 假的 [GachaCapture]，直接回傳固定憑證而不啟動真實 MITM。
 class _FakeCapture implements GachaCapture {
@@ -28,17 +30,8 @@ class _FakeCapture implements GachaCapture {
       CaptureSession(result: Future.value(_cred), cancel: () async {});
 }
 
-/// 測試用憑證（語言 `zh-Hant`，屬於 9 個可選語言之一）。
-GachaCredential _cred() => GachaCredential(
-  playerId: '701000000',
-  cardPoolId: '2e23deadbeef2768',
-  serverId: '86d5deadbeef9650',
-  recordId: '0632deadbeef8550',
-  languageCode: 'zh-Hant',
-);
-
-String _ok(List<Map<String, dynamic>> data) =>
-    jsonEncode({'code': 0, 'message': 'success', 'data': data});
+/// 測試用限時劇目憑證（語言 `zh-Hant`，屬於 9 個可選語言之一）。
+GachaCredential _cred() => testCredential(roleId: '701000000');
 
 /// 一筆限時劇目的破幕紀錄（達妮婭）。
 Map<String, dynamic> _row() => {
@@ -61,7 +54,15 @@ ProviderContainer _makeContainer({
     gachaStorageProvider.overrideWithValue(storage),
     gachaCaptureProvider.overrideWithValue(_FakeCapture(captured)),
     gachaFetcherProvider.overrideWithValue(
-      GachaFetcher(rateLimit: Duration.zero),
+      FakeGachaFetcher(
+        (cred) async => FetchedPoolResult([
+          GachaRecord.fromApiJson(
+            _row(),
+            cardPoolType: cred.poolId,
+            languageCode: cred.languageCode,
+          ),
+        ]),
+      ),
     ),
     cancellableHttpClientFactoryProvider.overrideWithValue(
       () => CancellableHttpClient(client: client, cancel: () {}),
@@ -70,16 +71,8 @@ ProviderContainer _makeContainer({
   ],
 );
 
-/// Mock HTTP client：pool 1 回傳一筆紀錄，其餘空。
-http.Client _mockClient() => MockClient((req) async {
-  final body = jsonDecode(req.body) as Map<String, dynamic>;
-  final type = body['cardPoolType'] as int;
-  return http.Response(
-    type == 2001 ? _ok([_row()]) : _ok(const []),
-    200,
-    headers: {'content-type': 'application/json'},
-  );
-});
+/// 不會被抓取流程用到的 HTTP client（抓取改由 [FakeGachaFetcher] 負責）。
+http.Client _mockClient() => MockClient((_) async => http.Response('{}', 200));
 
 void main() {
   late Directory tempDir;

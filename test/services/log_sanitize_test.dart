@@ -214,41 +214,35 @@ void main() {
     });
   });
 
-  group('sanitizeCredential', () {
-    const body =
-        '{"playerId":"701000000",'
-        '"cardPoolId":"2e2300000000000000000000002768",'
-        '"cardPoolType":1,'
-        '"serverId":"86d500000000000000000000009650",'
-        '"languageCode":"zh-Hant",'
-        '"recordId":"0632000000000000000000008550"}';
+  group('silver palace secrets', () {
+    const url =
+        'https://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect'
+        '?inapp=1&lang=c_zhtw&packtype=release&pool_id=1001&region=asia'
+        '&role_id=123456789&ticket=T&timeoffset=28800&timestamp=1765700000'
+        '&udid=U&user_id=9&world_id=976&sign=S';
 
-    test('playerId 走 sanitizeUid、hash 欄位前4後4遮罩、languageCode 保留', () {
-      final out = sanitizeCredential(body);
-      expect(out, isNot(contains('701000000')));
-      expect(out, contains(sanitizeUid('701000000')));
-      // cardPoolId 前4後4：2e23...2768
-      expect(out, contains('2e23'));
-      expect(out, contains('2768'));
-      expect(out, isNot(contains('2e2300000000000000000000002768')));
-      // recordId / serverId 中段遮罩
-      expect(out, isNot(contains('0632000000000000000000008550')));
-      expect(out, isNot(contains('86d500000000000000000000009650')));
-      // languageCode 非敏感、保留
-      expect(out, contains('zh-Hant'));
-      // cardPoolType 非敏感、保留
-      expect(out, contains('1'));
+    test('sanitizeUrl masks redirect secrets', () {
+      final out = sanitizeUrl(url);
+      for (final key in ['ticket', 'sign', 'udid', 'user_id', 'role_id']) {
+        expect(out, contains('$key=***'), reason: key);
+      }
+      expect(out, contains('pool_id=1001'));
+      expect(out, contains('lang=c_zhtw'));
+      expect(out, isNot(contains('123456789')));
     });
 
-    test('非 JSON 字串 → 回退標記，不洩漏原文', () {
-      final out = sanitizeCredential('not a json body');
-      expect(out, '<malformed credential>');
+    test('sanitizeUrl masks access_token', () {
+      expect(
+        sanitizeUrl('https://x.example.com/y?access_token=abc'),
+        contains('access_token=***'),
+      );
     });
 
-    test('輸出為可解析 JSON', () {
-      final out = sanitizeCredential(body);
-      expect(() => out, returnsNormally);
-      expect(out, contains('"playerId"'));
+    test('sanitizeLogMessage masks bearer tokens', () {
+      expect(
+        sanitizeLogMessage('Authorization: Bearer abc.DEF-123_x'),
+        'Authorization: Bearer ***',
+      );
     });
   });
 }

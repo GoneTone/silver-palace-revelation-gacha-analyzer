@@ -1,94 +1,123 @@
-import 'dart:convert';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 
-void main() {
-  const sampleBody = '''
-{
-  "playerId": "701000000",
-  "cardPoolId": "2e2300000000000000000000002768",
-  "cardPoolType": 1,
-  "serverId": "86d500000000000000000000009650",
-  "languageCode": "zh-Hant",
-  "recordId": "0632000000000000000000008550"
+const _url =
+    'https://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect'
+    '?inapp=1&lang=c_zhtw&packtype=release&pool_id=1001&region=asia'
+    '&role_id=123456789&ticket=T&timeoffset=28800&timestamp=1765700000'
+    '&udid=U&user_id=9&world_id=976&sign=S';
+
+/// 組出入口頁 HTML；[list] 為 null 時不放 `GACHA_LIST_URL` 那一行。
+String _html({
+  String token = 'tok',
+  String? list = '/server/index.php/gacha/get_list',
+}) =>
+    '<script>window.GACHA_LANG = "c_zhtw";\n'
+    '${list == null ? '' : 'window.GACHA_LIST_URL = "$list";\n'}'
+    'window.GACHA_ACCESS_TOKEN = "$token";</script>';
+
+/// 把 [_url] 的 query 參數 [key] 換成 [value]；[value] 為 null 時移除。
+String _urlWith(String key, String? value) {
+  final uri = Uri.parse(_url);
+  final params = Map<String, String>.from(uri.queryParameters);
+  if (value == null) {
+    params.remove(key);
+  } else {
+    params[key] = value;
+  }
+  return uri.replace(queryParameters: params).toString();
 }
-''';
 
-  group('GachaCredential.fromCapturedBody', () {
-    test('解析典型 body 五欄位', () {
-      final cred = GachaCredential.fromCapturedBody(sampleBody);
-      expect(cred.playerId, '701000000');
-      expect(cred.cardPoolId, '2e2300000000000000000000002768');
-      expect(cred.serverId, '86d500000000000000000000009650');
-      expect(cred.languageCode, 'zh-Hant');
-      expect(cred.recordId, '0632000000000000000000008550');
-    });
+final _at = DateTime.utc(2026, 12, 15);
 
-    test('cardPoolType 為數字時不影響五欄位解析（迭代時自行替換）', () {
-      final cred = GachaCredential.fromCapturedBody(sampleBody);
-      expect(cred.playerId, isNotEmpty);
-    });
+/// 以預設 HTML 解析 [url]。
+GachaCredential? _parse(String url, {String? html}) =>
+    GachaCredential.fromRedirect(
+      url: url,
+      html: html ?? _html(),
+      capturedAt: _at,
+    );
 
-    test('缺必要欄位時丟 FormatException', () {
-      const missing = '{"playerId":"701","cardPoolId":"x"}';
-      expect(
-        () => GachaCredential.fromCapturedBody(missing),
-        throwsA(isA<FormatException>()),
-      );
-    });
-
-    test('非 JSON 字串丟 FormatException', () {
-      expect(
-        () => GachaCredential.fromCapturedBody('not json at all'),
-        throwsA(isA<FormatException>()),
-      );
-    });
+void main() {
+  test('parses a redirect page into a single-pool credential', () {
+    final c = _parse(_url)!;
+    expect(c.poolId, '1001');
+    expect(c.playerId, '123456789');
+    expect(c.region, 'asia');
+    expect(c.worldId, '976');
+    expect(c.timeOffset, const Duration(hours: 8));
+    expect(c.origin, 'https://pd-release-asia-gacha.silverpalacegame.com');
+    expect(c.listPath, '/server/index.php/gacha/get_list');
+    expect(c.accessToken, 'tok');
+    expect(c.languageCode, 'zh-Hant');
+    expect(c.capturedAt, _at);
   });
 
-  group('GachaCredential.toRequestBody', () {
-    test('共用五欄位、只換 cardPoolType（int）', () {
-      final cred = GachaCredential.fromCapturedBody(sampleBody);
-      final body = cred.toRequestBody(8);
-      expect(body['playerId'], '701000000');
-      expect(body['cardPoolId'], '2e2300000000000000000000002768');
-      expect(body['serverId'], '86d500000000000000000000009650');
-      expect(body['languageCode'], 'zh-Hant');
-      expect(body['recordId'], '0632000000000000000000008550');
-      expect(body['cardPoolType'], 8);
-      expect(body['cardPoolType'], isA<int>());
-    });
-
-    test('toRequestBody 可被 jsonEncode 序列化', () {
-      final cred = GachaCredential.fromCapturedBody(sampleBody);
-      final encoded = jsonEncode(cred.toRequestBody(2));
-      expect(jsonDecode(encoded), isA<Map<String, dynamic>>());
-    });
+  test('maps every gacha lang code', () {
+    const expected = {
+      'c_zhtw': 'zh-Hant',
+      'c_zh': 'zh-Hans',
+      'c_en': 'en',
+      'c_ja': 'ja',
+      'c_ko': 'ko',
+      'c_id': 'id',
+      'c_th': 'th',
+      'c_de': 'de',
+      'c_fr': 'fr',
+      'c_es': 'es',
+      'c_pt': 'pt',
+      'c_ru': 'ru',
+    };
+    expected.forEach(
+      (k, v) => expect(languageCodeForGachaLang(k), v, reason: k),
+    );
+    expect(languageCodeForGachaLang('c_xx'), 'en');
   });
 
-  group('GachaCredential.toJsonString 往返', () {
-    test('輸出五欄位 JSON，可被 fromCapturedBody 還原（roundtrip）', () {
-      final cred = GachaCredential.fromCapturedBody(sampleBody);
-      final restored = GachaCredential.fromCapturedBody(cred.toJsonString());
-      expect(restored.playerId, cred.playerId);
-      expect(restored.cardPoolId, cred.cardPoolId);
-      expect(restored.serverId, cred.serverId);
-      expect(restored.recordId, cred.recordId);
-      expect(restored.languageCode, cred.languageCode);
-    });
+  test('ignores a page whose token is empty', () {
+    expect(_parse(_url, html: _html(token: '')), isNull);
+  });
 
-    test('toJsonString 含全部五欄位 key', () {
-      final cred = GachaCredential.fromCapturedBody(sampleBody);
-      final json = jsonDecode(cred.toJsonString()) as Map<String, dynamic>;
-      expect(json.keys.toSet(), {
-        'playerId',
-        'cardPoolId',
-        'serverId',
-        'recordId',
-        'languageCode',
-      });
-      expect(json['playerId'], '701000000');
-      expect(json['languageCode'], 'zh-Hant');
-    });
+  test('ignores unknown pools', () {
+    expect(_parse(_urlWith('pool_id', '9999')), isNull);
+  });
+
+  test('ignores pages missing role_id, lang or timeoffset', () {
+    for (final key in ['role_id', 'lang', 'timeoffset']) {
+      expect(_parse(_urlWith(key, null)), isNull, reason: key);
+    }
+    expect(_parse(_urlWith('timeoffset', 'abc')), isNull);
+  });
+
+  test('ignores pages missing GACHA_LIST_URL', () {
+    expect(_parse(_url, html: _html(list: null)), isNull);
+  });
+
+  test('rejects list URLs that leave the origin', () {
+    for (final list in ['https://evil.example/x', '//evil.example/x']) {
+      expect(
+        _parse(_url, html: _html(list: list)),
+        isNull,
+        reason: list,
+      );
+    }
+  });
+
+  test('keeps region and world_id optional', () {
+    final url = Uri.parse(_urlWith('region', null)).replace(
+      queryParameters: Map.of(
+        Uri.parse(_urlWith('region', null)).queryParameters,
+      )..remove('world_id'),
+    );
+    final c = _parse(url.toString())!;
+    expect(c.region, '');
+    expect(c.worldId, '');
+  });
+
+  test('drops the default port from origin', () {
+    final c = _parse(
+      _url.replaceFirst('silverpalacegame.com/', 'silverpalacegame.com:443/'),
+    )!;
+    expect(c.origin, 'https://pd-release-asia-gacha.silverpalacegame.com');
   });
 }

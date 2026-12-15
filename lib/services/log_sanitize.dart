@@ -1,6 +1,4 @@
-import 'dart:convert';
-
-/// 把 authkey / authkey_ver / sign_type / game_biz 等敏感 query value 改成 `***`,
+/// 把 authkey、ticket、sign、role_id、access_token 等敏感 query value 改成 `***`,
 /// 其餘 query 保留。malformed URL 回 `<malformed url>`。
 String sanitizeUrl(String raw) {
   final Uri uri;
@@ -12,7 +10,18 @@ String sanitizeUrl(String raw) {
   if (uri.host.isEmpty && uri.scheme.isEmpty) {
     return '<malformed url>';
   }
-  const redactKeys = {'authkey', 'authkey_ver', 'sign_type', 'game_biz'};
+  const redactKeys = {
+    'authkey',
+    'authkey_ver',
+    'sign_type',
+    'game_biz',
+    'ticket',
+    'sign',
+    'udid',
+    'user_id',
+    'role_id',
+    'access_token',
+  };
   if (uri.queryParameters.isEmpty) return uri.toString();
   // Build query string manually to avoid Uri percent-encoding the `*` markers.
   final parts = uri.queryParameters.entries.map((e) {
@@ -48,13 +57,17 @@ final _homeDirPattern = RegExp(
 /// 記錄檔與憑證檔檔名（`<playerId>.records.json`、`<playerId>.cred.json`，含 `.tmp`）裡的 playerId：group(1) 是路徑分隔符號。
 final _uidFilePattern = RegExp(r'([\\/])(\d{6,})(?=\.(?:records|cred)\.json)');
 
-/// 把要寫進 log 的整段文字脫敏：網址套 [sanitizeUrl]、家目錄的使用者名稱換成 `***`、
+/// log 文字中的 Bearer token。
+final _bearerPattern = RegExp(r'Bearer\s+[A-Za-z0-9._~+/=-]+');
+
+/// 把要寫進 log 的整段文字脫敏：網址套 [sanitizeUrl]、Bearer token 換成 `***`、家目錄的使用者名稱換成 `***`、
 /// 記錄檔名裡的 playerId 套 [sanitizeUid]，其餘內容原樣保留。
 ///
 /// `LogService` 寫入每一筆 log 前統一呼叫，涵蓋訊息、例外物件與 stack trace，
 /// 呼叫端照常把例外物件傳給 `Logger` 即可。
 String sanitizeLogMessage(String message) => message
     .replaceAllMapped(_urlPattern, (m) => sanitizeUrl(m.group(0)!))
+    .replaceAll(_bearerPattern, 'Bearer ***')
     .replaceAllMapped(_homeDirPattern, (m) => '${m.group(1)}***')
     .replaceAllMapped(
       _uidFilePattern,
@@ -79,39 +92,4 @@ String sanitizeFsPath(String raw) {
     }
   }
   return raw;
-}
-
-/// 把攔到的喚取 body JSON 脫敏後輸出，供 log 使用。
-///
-/// playerId 走 [sanitizeUid]；recordId / serverId / cardPoolId 等 hash 走前 4 後 4
-/// 遮罩；languageCode / cardPoolType 等非敏感欄位原樣保留。非 JSON 物件時回
-/// `<malformed credential>`，避免原文（含 playerId）漏進 log。
-String sanitizeCredential(String bodyJson) {
-  final Object? decoded;
-  try {
-    decoded = jsonDecode(bodyJson);
-  } catch (_) {
-    return '<malformed credential>';
-  }
-  if (decoded is! Map<String, dynamic>) {
-    return '<malformed credential>';
-  }
-  const hashKeys = {'recordId', 'serverId', 'cardPoolId'};
-  final out = <String, dynamic>{};
-  decoded.forEach((key, value) {
-    if (key == 'playerId' && value is String) {
-      out[key] = sanitizeUid(value);
-    } else if (hashKeys.contains(key) && value is String) {
-      out[key] = _maskHash(value);
-    } else {
-      out[key] = value;
-    }
-  });
-  return jsonEncode(out);
-}
-
-/// hash 字串遮罩：保留前 4 後 4，中段以 `****` 取代；長度 < 9 全遮 `***`。
-String _maskHash(String raw) {
-  if (raw.length < 9) return '***';
-  return '${raw.substring(0, 4)}****${raw.substring(raw.length - 4)}';
 }

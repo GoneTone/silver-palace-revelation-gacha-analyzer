@@ -19,6 +19,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../helpers/fake_gacha_fetcher.dart';
 import '../helpers/gacha_record_helpers.dart';
 
 class _FakeCapture implements GachaCapture {
@@ -31,13 +32,7 @@ class _FakeCapture implements GachaCapture {
 }
 
 /// 測試用虛假憑證。
-GachaCredential _fakeCred() => GachaCredential(
-  playerId: '100000001',
-  cardPoolId: '2e23deadbeef2768',
-  serverId: '86d5deadbeef9650',
-  recordId: '0632deadbeef8550',
-  languageCode: 'zh-Hant',
-);
+GachaCredential _fakeCred() => testCredential(roleId: '100000001');
 
 void main() {
   late Directory tempDir;
@@ -139,9 +134,8 @@ void main() {
     expect(state.activeUid, '100000002');
   });
 
-  test('update() 立刻設定 Preparing（在第一個 await 之前）', () async {
+  test('update() 立刻進到等待擷取（在第一個 await 之前）', () async {
     final storage = GachaStorage(tempDir);
-    // seed cached credential，update 走 fetch 路徑（不進 MITM）
     await storage.save(
       BannerStorage(
         playerId: '100000001',
@@ -159,21 +153,19 @@ void main() {
         },
       ),
     );
-    await storage.saveCapturedCredential(
-      '100000001',
-      _fakeCred().toJsonString(),
-    );
 
-    // 用一個永遠不 complete 的 Completer 阻塞 HTTP，這樣 _runUpdate
-    // 在進到 probe 階段時會卡住，state 維持在 Preparing
-    final block = Completer<http.Response>();
+    // 用一個永遠不 complete 的 Completer 阻塞抓取，state 停在首池抓取。
+    final block = Completer<FetchedPoolResult>();
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture(_fakeCred())),
+        gachaFetcherProvider.overrideWithValue(
+          FakeGachaFetcher((_) => block.future),
+        ),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
-            client: MockClient((_) => block.future),
+            client: MockClient((_) async => http.Response('{}', 200)),
             cancel: () {
               if (!block.isCompleted) {
                 block.completeError(http.ClientException('cancelled'));
@@ -191,21 +183,21 @@ void main() {
     final notifier = container.read(gachaRepositoryProvider.notifier);
     final updateFut = notifier.update();
 
-    // update() 在第一個 await 之前同步 emit Preparing；此刻尚未跑任何 microtask，
-    // state.progress 應已是 Preparing（ref.listen 可立刻彈出 dialog）。
+    // update() 在第一個 await 之前同步經過 Preparing 進到等待擷取；此刻尚未跑任何
+    // microtask，state.progress 已非 null（ref.listen 可立刻彈出 dialog）。
     expect(
       container.read(gachaRepositoryProvider).progress,
-      isA<Preparing>(),
-      reason: 'update() 應在第一個 await 之前同步設定 Preparing',
+      isA<WaitingForCapture>(),
+      reason: 'update() 應在第一個 await 之前同步進到等待擷取',
     );
 
-    // 跑數輪 microtask，讓 loadCapturedCredential 完成、進到第一池 fetchPool 並
-    // await 永不 complete 的 mock client；此刻 state 已推進到 FetchingBanner。
+    // 跑數輪 microtask，讓擷取完成、進到首池 fetchPool 並 await 永不 complete
+    // 的抓取；此刻 state 已推進到 FetchingBanner。
     await Future<void>.delayed(const Duration(milliseconds: 30));
     expect(
       container.read(gachaRepositoryProvider).progress,
       isA<FetchingBanner>(),
-      reason: '取得快取憑證後直接進首池抓取，state 應為 FetchingBanner',
+      reason: '擷取到憑證後進首池抓取，state 應為 FetchingBanner',
     );
 
     // cleanup
@@ -232,19 +224,18 @@ void main() {
         },
       ),
     );
-    await storage.saveCapturedCredential(
-      '100000001',
-      _fakeCred().toJsonString(),
-    );
 
-    final block = Completer<http.Response>();
+    final block = Completer<FetchedPoolResult>();
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture(_fakeCred())),
+        gachaFetcherProvider.overrideWithValue(
+          FakeGachaFetcher((_) => block.future),
+        ),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
-            client: MockClient((_) => block.future),
+            client: MockClient((_) async => http.Response('{}', 200)),
             cancel: () {
               if (!block.isCompleted) {
                 block.completeError(http.ClientException('cancelled by test'));
@@ -291,20 +282,21 @@ void main() {
         },
       ),
     );
-    await storage.saveCapturedCredential(
-      '100000001',
-      _fakeCred().toJsonString(),
-    );
 
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
-        gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+        gachaCaptureProvider.overrideWithValue(_FakeCapture(_fakeCred())),
+        gachaFetcherProvider.overrideWithValue(
+          FakeGachaFetcher(
+            (cred) => Future.error(
+              http.ClientException('network down', Uri.parse(cred.origin)),
+            ),
+          ),
+        ),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
-            client: MockClient((req) {
-              throw http.ClientException('network down', req.url);
-            }),
+            client: MockClient((_) async => http.Response('{}', 200)),
             cancel: () {},
           ),
         ),
@@ -1646,44 +1638,34 @@ void main() {
           },
         ),
       );
-      await storage.saveCapturedCredential(
-        '100000001',
-        _fakeCred().toJsonString(),
-      );
 
       final container = ProviderContainer(
         overrides: [
           gachaStorageProvider.overrideWithValue(storage),
-          gachaCaptureProvider.overrideWithValue(_FakeCapture(null)),
+          gachaCaptureProvider.overrideWithValue(_FakeCapture(_fakeCred())),
           cancellableHttpClientFactoryProvider.overrideWithValue(
             () => CancellableHttpClient(
-              client: MockClient((req) async {
-                // 第一池回傳一筆紀錄、其餘空 → 走 happy path（非 NoRecords），
-                // 確保抵達 `update completed` log。
-                final body = jsonDecode(req.body) as Map<String, dynamic>;
-                final type = body['cardPoolType'] as int;
-                final data = type == 2001
-                    ? <Map<String, dynamic>>[
-                        {
-                          'pool_type_name': '限時劇目',
-                          'item_name': '達妮婭',
-                          'item_type_name': '角色',
-                          'level': 4,
-                          'date': '2026-05-21 10:39:03',
-                        },
-                      ]
-                    : const <Map<String, dynamic>>[];
-                return http.Response(
-                  jsonEncode({'code': 0, 'message': 'success', 'data': data}),
-                  200,
-                  headers: {'content-type': 'application/json'},
-                );
-              }),
+              client: MockClient((_) async => http.Response('{}', 200)),
               cancel: () {},
             ),
           ),
+          // 回一筆紀錄 → 走 happy path（非 NoRecords），確保抵達 `update completed` log。
           gachaFetcherProvider.overrideWithValue(
-            GachaFetcher(rateLimit: Duration.zero),
+            FakeGachaFetcher(
+              (cred) async => FetchedPoolResult([
+                GachaRecord.fromApiJson(
+                  const {
+                    'pool_type_name': '限時劇目',
+                    'item_name': '達妮婭',
+                    'item_type_name': '角色',
+                    'level': 4,
+                    'date': '2026-05-21 10:39:03',
+                  },
+                  cardPoolType: cred.poolId,
+                  languageCode: cred.languageCode,
+                ),
+              ]),
+            ),
           ),
         ],
       );

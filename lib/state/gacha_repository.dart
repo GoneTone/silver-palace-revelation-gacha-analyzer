@@ -31,20 +31,9 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.da
 
 export 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
-/// 5 個卡池全部 `code==0` 且 `data` 全空（該帳號從未抽過）→ 轉成 [UpdateErrorNoRecords]。
+/// 抓到的卡池全部成功但 `data` 全空、本機也沒有資料（該帳號從未抽過）→ 轉成 [UpdateErrorNoRecords]。
 class _NoRecordsException implements Exception {
   const _NoRecordsException();
-}
-
-/// recordId 疑似失效訊號，由 [_runUpdate] 接住後自動重攔一次；重攔後第二輪仍全失敗才轉成
-/// [UpdateErrorGachaFailed]。兩個觸發來源：①第一輪首抓的限時劇目（pool 0）失敗即早退
-/// （recordId 為 5 池共用，pool 0 失敗 ≈ 全域失效）②第二輪跑滿 5 池且全部 `code != 0`。
-class _AllPoolsFailedException implements Exception {
-  /// 建立 [_AllPoolsFailedException]，[apiError] 為觸發訊號的失敗池 [GachaApiException]。
-  const _AllPoolsFailedException(this.apiError);
-
-  /// 觸發此訊號的失敗池資訊（早退時為 pool 0，全失敗時為最後一個失敗池；供 log 與錯誤文案）。
-  final GachaApiException apiError;
 }
 
 /// 雲端同步請求匯入時，已有更新或匯入進行中而無法執行時拋出；呼叫端應稍後重試。
@@ -233,12 +222,12 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 啟動喚取資料更新，優先使用快取 URL，無快取則等待攔截取得憑證。
+  /// 啟動破幕紀錄更新：擷取各卡池 token 後抓取、合併並存檔。
   Future<void> update() async {
     await _runUpdate(forceRecapture: false);
   }
 
-  /// 實際執行更新流程；[forceRecapture] 為 true 時強制重新 MITM 捕獲。
+  /// 實際執行更新流程；[forceRecapture] 目前只記 log，階段 5 重用 token 時才有差別。
   Future<void> _runUpdate({required bool forceRecapture}) async {
     if (_isUpdating) return; // 防止重入
     _isUpdating = true;
@@ -252,33 +241,12 @@ class GachaRepository extends Notifier<GachaState> {
     state = state.copyWith(progress: const Preparing());
 
     try {
-      final initialActiveUid = state.activeUid;
       final storage = ref.read(gachaStorageProvider);
       final fetcher = ref.read(gachaFetcherProvider);
 
-      GachaCredential? cred;
-
-      if (!forceRecapture && initialActiveUid != null) {
-        final cachedJson = await storage.loadCapturedCredential(
-          initialActiveUid,
-        );
-        if (!ref.mounted) return;
-        if (cachedJson != null) {
-          try {
-            cred = GachaCredential.fromCapturedBody(cachedJson);
-            _log.info(
-              'using cached credential for playerId='
-              '${sanitizeUid(initialActiveUid)}',
-            );
-          } catch (e, st) {
-            _log.warning('cached credential malformed, recapturing', e, st);
-          }
-        }
-      }
-
-      cred ??= await _runMitm(isFallback: false);
+      final creds = await _runMitm();
       if (!ref.mounted) return;
-      if (cred == null) {
+      if (creds == null) {
         _log.info('update aborted (user cancelled capture)');
         state = state.copyWith(clearProgress: true);
         return;
@@ -286,65 +254,11 @@ class GachaRepository extends Notifier<GachaState> {
 
       try {
         await _fetchAllBanners(
-          cred: cred,
+          creds: creds,
           fetcher: fetcher,
           storage: storage,
           client: cancellable.client,
-          abortOnFirstPoolFailure: true,
         );
-      } on _AllPoolsFailedException catch (e) {
-        // 第一輪 pool 0 失敗（≈ recordId 失效）：沿用既有 recordId 失效流程自動重攔一次。
-        if (!ref.mounted) return;
-        _log.warning(
-          'first pool failed (code=${e.apiError.code}), falling back to recapture',
-        );
-        final newCred = await _runMitm(isFallback: true);
-        if (!ref.mounted) return;
-        if (newCred == null) {
-          _log.info('recapture cancelled by user');
-          state = state.copyWith(clearProgress: true);
-          return;
-        }
-        try {
-          await _fetchAllBanners(
-            cred: newCred,
-            fetcher: fetcher,
-            storage: storage,
-            client: cancellable.client,
-            abortOnFirstPoolFailure: false,
-          );
-        } on _AllPoolsFailedException catch (e2) {
-          // 重攔後仍全失敗才放棄；文案已改為不再要求重開頁（errorGachaFailed）。
-          if (!ref.mounted) return;
-          _log.warning(
-            'still all-failing after recapture, code=${e2.apiError.code}',
-          );
-          state = state.copyWith(
-            progress: UpdateFailed(
-              UpdateErrorGachaFailed(e2.apiError.code, e2.apiError.message),
-            ),
-          );
-        } on _NoRecordsException {
-          if (!ref.mounted) return;
-          state = state.copyWith(
-            progress: const UpdateFailed(UpdateErrorNoRecords()),
-          );
-        } on http.ClientException catch (e2) {
-          if (!ref.mounted) return;
-          if (_cancelTriggered) {
-            state = state.copyWith(clearProgress: true);
-          } else {
-            _log.warning(
-              'http client error (post-recapture): ${e2.message}'
-              '${e2.uri != null ? " uri=${sanitizeUrl(e2.uri!.toString())}" : ""}',
-            );
-            state = state.copyWith(progress: UpdateFailed(_friendlyError(e2)));
-          }
-        } catch (e2, st) {
-          if (!ref.mounted) return;
-          _log.severe('update unexpected error (post-recapture)', e2, st);
-          state = state.copyWith(progress: UpdateFailed(_friendlyError(e2)));
-        }
       } on _NoRecordsException {
         if (!ref.mounted) return;
         state = state.copyWith(
@@ -380,63 +294,65 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 啟動 MITM 捕獲會話並等它回傳 [GachaCredential]；null 代表使用者取消或沒攔到。
+  /// 啟動擷取並等它回傳各卡池憑證（key 為卡池 ID）；null 代表使用者取消或沒攔到。
   ///
-  /// [isFallback] true 表示此為 recordId 全池失效後觸發的補救（fallback）捕獲。
   /// 擷取出錯直接往外丟，由 [_runUpdate] 轉成更新失敗。
-  Future<GachaCredential?> _runMitm({required bool isFallback}) async {
-    state = state.copyWith(progress: WaitingForCapture(isFallback: isFallback));
+  Future<Map<String, GachaCredential>?> _runMitm() async {
+    state = state.copyWith(progress: const WaitingForCapture());
     final session = ref.read(gachaCaptureProvider).start();
     _activeCancel = session.cancel;
     _captureCancelRequested = false;
-    _log.info('MITM ${isFallback ? "fallback" : "primary"} session started');
+    _log.info('capture session started');
     final GachaCredential? cred;
     try {
       cred = await session.result;
     } finally {
       _activeCancel = null;
     }
-    _log.info('MITM session done, hasCredential=${cred != null}');
+    _log.info('capture session done, hasCredential=${cred != null}');
     // 攔截收尾可能跨越事件迴圈，期間按下的取消仍要生效。
     if (cred != null && _captureCancelRequested) {
       _log.info('user cancelled before fetch, discarding credential');
       return null;
     }
-    return cred;
+    // shortcut: 擷取一次只回一個卡池，Task 4 改成收集多個卡池。
+    return cred == null ? null : {cred.poolId: cred};
   }
 
-  /// 依序拉取 5 個 cardPoolType 的整池紀錄（約 6 個月內），合併存檔。
+  /// 依側欄順序抓取 [creds] 有的卡池並合併存檔；沒擷取到的卡池沿用本機資料。
   ///
-  /// 逐池容錯：單池 `code!=0` 保留舊資料、記入 `failed` 後繼續（最終以
-  /// `UpdateCompleted.failedBanners` 顯示部分失敗紅字）；**5 池全失敗** → 丟
-  /// [_AllPoolsFailedException]（由 [_runUpdate] 自動重攔一次）；全部成功但每池皆空且
-  /// 無既有資料 → 丟 [_NoRecordsException]。網路層 [http.ClientException] 不在此攔截。
-  ///
-  /// [abortOnFirstPoolFailure] 為 true（第一輪）時，首抓的限時劇目（pool 0，`i == 0`）一
-  /// 失敗就立刻丟 [_AllPoolsFailedException] 早退、不再續抓其餘 4 池（recordId 為 5 池共用，
-  /// pool 0 失敗 ≈ 全域失效）；為 false（重攔後第二輪）時維持「跑滿全池、全失敗才判定」的容錯。
+  /// 逐池容錯：單池 [GachaApiException] 保留舊資料、記入 `failed` 後繼續（最終以
+  /// `UpdateCompleted.failedBanners` 顯示部分失敗紅字）；要抓的卡池全部失敗 →
+  /// [UpdateErrorGachaFailed]；全部成功但每池皆空且無既有資料 → 丟 [_NoRecordsException]。
+  /// 網路層 [http.ClientException] 不在此攔截。
   Future<void> _fetchAllBanners({
-    required GachaCredential cred,
+    required Map<String, GachaCredential> creds,
     required GachaFetcher fetcher,
     required GachaStorage storage,
     required http.Client client,
-    required bool abortOnFirstPoolFailure,
   }) async {
-    final endpoint = Uri.parse(
-      'https://gmserver-api.aki-game2.net/gacha/record/query',
-    );
-    final playerId = cred.playerId;
+    final first = creds.values.first;
+    final playerId = first.playerId;
+    final languageCode = first.languageCode;
 
     final existing =
         state.byUid[playerId] ??
         BannerStorage(
           playerId: playerId,
-          languageCode: cred.languageCode,
+          languageCode: languageCode,
           lastUpdated: DateTime.utc(1970),
           banners: {for (final t in gachaTypes) t.key: <GachaRecord>[]},
         );
 
-    final mergedBanners = <String, List<GachaRecord>>{};
+    final targets = [
+      for (final t in gachaTypes)
+        if (creds.containsKey(t.key)) t,
+    ];
+    final mergedBanners = <String, List<GachaRecord>>{
+      for (final t in gachaTypes)
+        if (!creds.containsKey(t.key))
+          t.key: existing.banners[t.key] ?? const <GachaRecord>[],
+    };
     final failed = <String>[];
     final retentionGaps = <String>[];
     final fetchStartedAt = DateTime.now().toUtc();
@@ -444,8 +360,8 @@ class GachaRepository extends Notifier<GachaState> {
     var totalNew = 0;
     var anyNonEmpty = false;
 
-    for (var i = 0; i < gachaTypes.length; i++) {
-      final t = gachaTypes[i];
+    for (var i = 0; i < targets.length; i++) {
+      final t = targets[i];
       if (i > 0) {
         await Future<void>.delayed(fetcher.rateLimit);
         if (!ref.mounted) return;
@@ -454,16 +370,14 @@ class GachaRepository extends Notifier<GachaState> {
         progress: FetchingBanner(
           displayName: t.nameKey,
           poolIndex: i + 1,
-          poolCount: gachaTypes.length,
+          poolCount: targets.length,
           newRecordsSoFar: totalNew,
         ),
       );
 
       try {
         final result = await fetcher.fetchPool(
-          endpoint: endpoint,
-          cred: cred,
-          cardPoolType: t.cardPoolType,
+          cred: creds[t.key]!,
           client: client,
         );
         if (!ref.mounted) return;
@@ -489,18 +403,7 @@ class GachaRepository extends Notifier<GachaState> {
         if (merged.isNotEmpty) anyNonEmpty = true;
         totalNew += merged.length - existingForPool.length;
       } on GachaApiException catch (e) {
-        // 第一輪：首抓的限時劇目（pool 0）失敗 ≈ 5 池共用的 recordId 失效。不續抓其餘 4
-        // 池，直接丟全池失效訊號交由 _runUpdate 自動重攔。
-        if (abortOnFirstPoolFailure && i == 0) {
-          _log.warning(
-            'first pool ${t.key} failed code=${e.code} msg=${e.message}, '
-            'aborting to recapture',
-          );
-          throw _AllPoolsFailedException(e);
-        }
-        // 單池 code!=0：保留舊資料、記入 failed，繼續抓其他池；全池皆失敗時於迴圈後
-        // 轉成 _AllPoolsFailedException 觸發自動重攔。http.ClientException 不在此攔截，
-        // 往上拋給 _runUpdate 當作網路層失敗。
+        // 單池失敗：保留舊資料、記入 failed，繼續抓其他池。
         _log.warning('pool ${t.key} failed code=${e.code} msg=${e.message}');
         lastApiError = e;
         mergedBanners[t.key] = existing.banners[t.key] ?? const <GachaRecord>[];
@@ -508,11 +411,16 @@ class GachaRepository extends Notifier<GachaState> {
       }
     }
 
-    if (failed.length == gachaTypes.length) {
+    if (failed.length == targets.length) {
       _log.warning(
-        'all ${gachaTypes.length} pools failed, code=${lastApiError!.code}',
+        'all ${targets.length} fetched pools failed, code=${lastApiError!.code}',
       );
-      throw _AllPoolsFailedException(lastApiError);
+      state = state.copyWith(
+        progress: UpdateFailed(
+          UpdateErrorGachaFailed(lastApiError.code, lastApiError.message),
+        ),
+      );
+      return;
     }
     // 僅在「無任何池失敗」時才能斷定帳號從未抽過；有池失敗時失敗池可能其實有紀錄，
     // 不可誤判為 NoRecords，應走存檔＋部分失敗紅字。
@@ -525,7 +433,7 @@ class GachaRepository extends Notifier<GachaState> {
     final updatedAt = DateTime.now().toUtc();
     var newData = BannerStorage(
       playerId: playerId,
-      languageCode: cred.languageCode,
+      languageCode: languageCode,
       lastUpdated: updatedAt,
       banners: mergedBanners,
       serverUtcOffset: existing.serverUtcOffset,
@@ -534,8 +442,6 @@ class GachaRepository extends Notifier<GachaState> {
     newData = await _convertAccountToDataLanguage(newData);
     if (!ref.mounted) return;
     await storage.save(newData);
-    if (!ref.mounted) return;
-    await storage.saveCapturedCredential(playerId, cred.toJsonString());
     if (!ref.mounted) return;
 
     final newByUid = Map<String, BannerStorage>.from(state.byUid)
@@ -550,7 +456,7 @@ class GachaRepository extends Notifier<GachaState> {
     // 首次更新自動播種資料語言（以本次擷取語言；落在 9 選項外則 no-op）。
     await ref
         .read(settingsProvider.notifier)
-        .seedDataLanguageIfUnset(cred.languageCode);
+        .seedDataLanguageIfUnset(languageCode);
     if (!ref.mounted) return;
 
     // 圖片補抓階段（best-effort，不影響 UpdateCompleted）。

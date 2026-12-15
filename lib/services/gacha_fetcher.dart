@@ -1,6 +1,3 @@
-import 'dart:convert';
-
-import 'package:flutter/foundation.dart' show compute;
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
@@ -33,9 +30,7 @@ class FetchedPoolResult {
 
 /// 負責呼叫抓取紀錄的 API，逐卡池各一次。
 ///
-/// 單筆紀錄已按白銀之城 `log_data` 的格式解析（見 [GachaRecord.fromApiJson]）；
-/// 請求方式（POST `/gacha/record/query`、一次回傳整池）仍沿用鳴潮版，階段 5 改成
-/// 白銀之城的 cursor 翻頁。
+/// 單筆紀錄的格式見 [GachaRecord.fromApiJson]；實際抓取在階段 5 實作。
 class GachaFetcher {
   /// 建立 [GachaFetcher]，可調整速率限制與逾時設定。
   GachaFetcher({
@@ -52,71 +47,13 @@ class GachaFetcher {
   /// Logger 實例（gacha 抓取）。
   static final _log = Logger('gacha.fetcher');
 
-  /// 單池紀錄可能上千筆，超過此長度改用 [compute] 在 isolate 解析避免卡 UI。
-  static const _isolateDecodeThreshold = 50 * 1024;
-
-  /// 抓單一 [cardPoolType] 的整池紀錄（約 6 個月內）。
-  ///
-  /// 對 [endpoint] 發 POST，body 為 `cred.toRequestBody(cardPoolType)` 的 JSON。
-  /// 回應 `{code,message,data[]}`：`code==0` → 取 `data`（空 = 空池，正常）；
-  /// `code!=0` → 丟 [GachaApiException]（任一池失敗由呼叫端中止整次更新）。
+  /// 抓 [cred] 所屬卡池的紀錄。
+  // shortcut: 階段 4 只接上介面，階段 5 改成 GET 翻頁抓取。
   Future<FetchedPoolResult> fetchPool({
-    required Uri endpoint,
     required GachaCredential cred,
-    required int cardPoolType,
     required http.Client client,
   }) async {
-    _log.fine(
-      'fetchPool cardPoolType=$cardPoolType '
-      'playerId=${_maskTail(cred.playerId)}',
-    );
-    final res = await client
-        .post(
-          endpoint,
-          headers: const {'content-type': 'application/json'},
-          body: jsonEncode(cred.toRequestBody(cardPoolType)),
-        )
-        .timeout(timeout);
-
-    final body = await _decodeJson(res.body);
-    final code = (body['code'] as num?)?.toInt() ?? -999;
-    final message = body['message'] as String? ?? '';
-    if (code != 0) {
-      _log.severe(
-        'fetchPool failed cardPoolType=$cardPoolType code=$code msg=$message',
-      );
-      throw GachaApiException(code, message);
-    }
-    final data = (body['data'] as List<dynamic>?) ?? const [];
-    final cardPoolTypeKey = cardPoolType.toString();
-    final records = data
-        .map(
-          (e) => GachaRecord.fromApiJson(
-            e as Map<String, dynamic>,
-            cardPoolType: cardPoolTypeKey,
-            languageCode: cred.languageCode,
-          ),
-        )
-        .toList(growable: false);
-    _log.info(
-      'fetchPool ok cardPoolType=$cardPoolType records=${records.length}',
-    );
-    return FetchedPoolResult(records);
+    _log.warning('fetch not implemented until phase 5 pool_id=${cred.poolId}');
+    throw UnimplementedError('Silver Palace fetching lands in phase 5');
   }
-
-  /// 大 payload 在 isolate 解析避免卡 UI；小 payload 直接 [jsonDecode]。
-  Future<Map<String, dynamic>> _decodeJson(String raw) async {
-    if (raw.length >= _isolateDecodeThreshold) {
-      return compute(_jsonDecodeMap, raw);
-    }
-    return jsonDecode(raw) as Map<String, dynamic>;
-  }
-
-  /// playerId 末段遮罩（僅供 fine log；正式脫敏在 [sanitizeUid]）。
-  String _maskTail(String s) =>
-      s.length <= 4 ? '***' : '***${s.substring(s.length - 4)}';
 }
-
-/// 頂層函式：供 [compute] 在 isolate 內解析 JSON Map。
-Map<String, dynamic> _jsonDecodeMap(String raw) =>
-    jsonDecode(raw) as Map<String, dynamic>;
