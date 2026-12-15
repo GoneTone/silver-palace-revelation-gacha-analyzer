@@ -39,6 +39,7 @@ class _NoRecordsException implements Exception {
 
 /// 擷取失敗，由 [GachaRepository._runUpdate] 轉成 [UpdateErrorCapture]。
 class _CaptureFailedException implements Exception {
+  /// 建立 [_CaptureFailedException]。
   const _CaptureFailedException(this.kind);
 
   /// 失敗原因。
@@ -611,7 +612,7 @@ class GachaRepository extends Notifier<GachaState> {
     outcome.complete(false);
   }
 
-  /// 強制重新 MITM 捕獲並更新（忽略快取 URL）。
+  /// 重新擷取並更新；階段 4 不保存憑證，行為與 [update] 相同。
   Future<void> forceRecaptureAndUpdate() async {
     await _runUpdate(forceRecapture: true);
   }

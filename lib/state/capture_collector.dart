@@ -15,10 +15,14 @@ class CaptureCollector {
 
   /// 已接受的帳號；第一個憑證到達前為 null。
   String? get roleId => _roleId;
+
+  /// [roleId] 的實際儲存欄位。
   String? _roleId;
 
   /// 已取得的憑證，key 為卡池 ID；不在 [neededPools] 的卡池也會收。
   Map<String, GachaCredential> get obtained => Map.unmodifiable(_obtained);
+
+  /// [obtained] 的實際儲存欄位。
   final _obtained = <String, GachaCredential>{};
 
   /// 收下 [cred]，回傳狀態是否改變；其他帳號的憑證忽略。
