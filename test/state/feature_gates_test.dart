@@ -29,7 +29,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metad
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
-import '../helpers/no_game_dir.dart';
 
 /// 直接回傳固定憑證的擷取。
 class _FakeCapture implements GachaCapture {
@@ -122,7 +121,6 @@ void main() {
   /// 建立會轉換成英文、會抓圖的容器；[enabled] 非 null 時 override 閘門。
   ProviderContainer build({bool? enabled}) => ProviderContainer(
     overrides: [
-      noGameDirOverride,
       gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
       gachaCaptureProvider.overrideWithValue(_FakeCapture()),
       gachaFetcherProvider.overrideWithValue(
@@ -288,7 +286,6 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final container = ProviderContainer(
       overrides: [
-        noGameDirOverride,
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
         itemImageIndexStorageProvider.overrideWithValue(
           ItemImageIndexStorage(tempDir),

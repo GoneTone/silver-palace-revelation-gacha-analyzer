@@ -30,7 +30,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/log_service.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
-import '../helpers/no_game_dir.dart';
 
 /// 空 [GachaCapture] 替身。
 class _NullCapture implements GachaCapture {
@@ -129,7 +128,6 @@ void main() {
       );
       container = ProviderContainer(
         overrides: [
-          noGameDirOverride,
           isAndroidProvider.overrideWithValue(android),
           logServiceProvider.overrideWithValue(logService),
           gachaStorageProvider.overrideWithValue(storage),

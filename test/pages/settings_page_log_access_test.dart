@@ -28,7 +28,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/log_access_section.dart';
-import '../helpers/no_game_dir.dart';
 
 /// 空 [GachaCapture] 替身。
 class _NullCapture implements GachaCapture {
@@ -78,7 +77,6 @@ void main() {
     await tester.runAsync(() async {
       container = ProviderContainer(
         overrides: [
-          noGameDirOverride,
           isAndroidProvider.overrideWithValue(android),
           androidLogAccessEnabledProvider.overrideWithValue(logAccessEnabled),
           logAccessPlatformProvider.overrideWithValue(platform),
@@ -138,15 +136,12 @@ void main() {
     );
   }
 
-  testWidgets('android shows log access section and hides game dir', (
-    tester,
-  ) async {
+  testWidgets('android shows log access section', (tester) async {
     final (_, l) = await pump(
       tester,
       method: LogAccessMethod.wirelessDebugging,
     );
     expect(find.text(l.settingsLogAccess), findsOneWidget);
-    expect(find.text(l.settingsGameDir), findsNothing);
     expect(find.text(l.logAccessMethodWireless), findsOneWidget);
     expect(find.text(l.settingsPaired), findsOneWidget);
   });
@@ -168,7 +163,6 @@ void main() {
   testWidgets('windows hides log access section', (tester) async {
     final (_, l) = await pump(tester, android: false);
     expect(find.text(l.settingsLogAccess), findsNothing);
-    expect(find.text(l.settingsGameDir), findsOneWidget);
   });
 
   testWidgets(

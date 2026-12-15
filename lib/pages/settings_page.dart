@@ -19,7 +19,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/accounts_export
 import 'package:silver_palace_revelation_gacha_analyzer/services/accounts_import.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/file_access.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/file_reveal.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/game_dir_locator.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/platform_import.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
@@ -53,17 +52,13 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/confirm_
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/current_release_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/export_result_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/platform_picker_dialog.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/widgets/game_dir_picker.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/page_header.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/translator_text.dart';
 
 /// 設定頁，包含外觀、語言、資料管理、帳號管理、日誌、關於等 section。
 class SettingsPage extends ConsumerWidget {
-  /// 建立 [SettingsPage]；[pickGameDir] 讓測試替換系統選資料夾視窗。
-  const SettingsPage({super.key, this.pickGameDir});
-
-  /// 選遊戲資料夾的函式，null 時使用系統選資料夾視窗。
-  final Future<String?> Function()? pickGameDir;
+  /// 建立 [SettingsPage]。
+  const SettingsPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -128,21 +123,13 @@ class SettingsPage extends ConsumerWidget {
                 child: const _DataManagement(),
               ),
               const SizedBox(height: AppSpacing.m),
-              // 手機上的遊戲資料夾是固定的，改為顯示讀取遊戲記錄的方式（Android 擷取做好前先藏起來）。
-              if (ref.watch(isAndroidProvider)) ...[
-                if (ref.watch(androidLogAccessEnabledProvider)) ...[
-                  SectionCard(
-                    title: l.settingsLogAccess,
-                    icon: Icons.sports_esports_outlined,
-                    child: const LogAccessSection(),
-                  ),
-                  const SizedBox(height: AppSpacing.m),
-                ],
-              ] else ...[
+              // Android 讀取遊戲記錄的方式；Android 擷取做好前先藏起來。
+              if (ref.watch(isAndroidProvider) &&
+                  ref.watch(androidLogAccessEnabledProvider)) ...[
                 SectionCard(
-                  title: l.settingsGameDir,
+                  title: l.settingsLogAccess,
                   icon: Icons.sports_esports_outlined,
-                  child: _GameDirSection(pickDirectory: pickGameDir),
+                  child: const LogAccessSection(),
                 ),
                 const SizedBox(height: AppSpacing.m),
               ],
@@ -593,74 +580,6 @@ class _AboutContent extends ConsumerWidget {
       return l.updateErrorServer(status);
     }
     return token;
-  }
-}
-
-/// 以手動設定 [manual] 為起點解析實際使用的遊戲資料夾（設定失效時退回自動偵測）。
-final _gameDirLocationProvider = FutureProvider.autoDispose
-    .family<GameDirLocation?, String?>(
-      (ref, manual) =>
-          ref.read(gameDirLocatorProvider).locate(settingDir: manual),
-    );
-
-/// 遊戲資料夾區塊：顯示目前使用的資料夾來源與路徑，並可手動選擇或清除。
-class _GameDirSection extends ConsumerWidget {
-  /// 建立 [_GameDirSection]；[pickDirectory] 為 null 時使用系統選資料夾視窗。
-  const _GameDirSection({this.pickDirectory});
-
-  /// 選資料夾的函式，供測試注入。
-  final Future<String?> Function()? pickDirectory;
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = AppLocalizations.of(context)!;
-    final manual = ref.watch(settingsProvider.select((s) => s.gameDir));
-    final location = ref.watch(_gameDirLocationProvider(manual));
-    final text = location.isLoading
-        ? ''
-        : switch (location.value) {
-            null => l.settingsGameDirNone,
-            final loc when loc.source == GameDirSource.setting =>
-              l.settingsGameDirManual(loc.path),
-            final loc => l.settingsGameDirAuto(loc.path),
-          };
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(text, maxLines: 3, overflow: TextOverflow.ellipsis),
-        const SizedBox(height: AppSpacing.s),
-        Wrap(
-          spacing: AppSpacing.s,
-          runSpacing: AppSpacing.s,
-          children: [
-            OutlinedButton.icon(
-              key: const ValueKey('settings.gameDirChoose'),
-              onPressed: () => _choose(context, ref),
-              icon: const Icon(Icons.folder_open_outlined, size: 18),
-              label: Text(l.actionChooseGameDir),
-            ),
-            if (manual != null)
-              OutlinedButton.icon(
-                key: const ValueKey('settings.gameDirClear'),
-                onPressed: () =>
-                    ref.read(settingsProvider.notifier).setGameDir(null),
-                icon: const Icon(Icons.clear, size: 18),
-                label: Text(l.actionClearGameDir),
-              ),
-          ],
-        ),
-      ],
-    );
-  }
-
-  /// 開啟選資料夾流程，選到無效資料夾時以 SnackBar 提示。
-  Future<void> _choose(BuildContext ctx, WidgetRef ref) async {
-    final l = AppLocalizations.of(ctx)!;
-    final outcome = await pickAndSaveGameDir(ref, pickDirectory: pickDirectory);
-    if (outcome == GameDirPickOutcome.invalid && ctx.mounted) {
-      _showSnack(ctx, l.gameDirInvalid);
-    }
   }
 }
 

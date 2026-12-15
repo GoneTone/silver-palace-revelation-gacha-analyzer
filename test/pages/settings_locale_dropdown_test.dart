@@ -20,7 +20,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
-import '../helpers/no_game_dir.dart';
 
 /// 空 [GachaCapture] 替身，避免測試啟動真實 MITM session。
 class _NullCapture implements GachaCapture {
@@ -36,7 +35,6 @@ Future<ProviderContainer> _setupContainer({
 }) async {
   final container = ProviderContainer(
     overrides: [
-      noGameDirOverride,
       gachaStorageProvider.overrideWithValue(storage),
       gachaCaptureProvider.overrideWithValue(_NullCapture()),
       cancellableHttpClientFactoryProvider.overrideWithValue(

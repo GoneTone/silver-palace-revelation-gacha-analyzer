@@ -19,7 +19,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/account_management.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
-import '../../helpers/no_game_dir.dart';
 
 class _NullCapture implements GachaCapture {
   @override
@@ -38,7 +37,6 @@ Future<ProviderContainer> _setupContainer({
   SharedPreferences.setMockInitialValues(Map<String, Object>.from(prefs));
   final container = ProviderContainer(
     overrides: [
-      noGameDirOverride,
       gachaStorageProvider.overrideWithValue(storage),
       gachaCaptureProvider.overrideWithValue(_NullCapture()),
       cancellableHttpClientFactoryProvider.overrideWithValue(

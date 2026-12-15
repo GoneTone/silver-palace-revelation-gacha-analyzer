@@ -6,19 +6,14 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
-import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/client_log_source.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/game_dir_locator.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/client_log_watch.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
-import '../helpers/no_game_dir.dart';
 import '../helpers/wait_until.dart';
 
 class _FakeCapture implements GachaCapture {
@@ -59,74 +54,18 @@ class _ControlledCapture implements GachaCapture {
   }
 }
 
-/// 記錄每次 `start` 的 log 監看 fake；命中與取消都由測試控制。
-class _FakeWatch implements ClientLogWatch {
-  /// 每個 session 的結果，依 `start` 順序排列。
-  final hits = <Completer<GachaCredential?>>[];
-
-  /// 每次 `start` 收到的 Client.log 路徑。
-  final paths = <String>[];
-
-  /// 被 `cancel()` 的 session 索引。
-  final cancelled = <int>[];
+/// 攔截一啟動就丟錯的 fake（模擬 UAC 被拒等失敗）。
+class _ThrowingCapture implements GachaCapture {
+  /// `start()` 被呼叫的次數。
+  int starts = 0;
 
   @override
-  Future<CaptureSession> start(ClientLogSource source) async {
-    final i = hits.length;
-    final c = Completer<GachaCredential?>();
-    hits.add(c);
-    paths.add((source as LocalFileLogSource).path);
+  CaptureSession start() {
+    starts++;
     return CaptureSession(
-      result: c.future,
-      cancel: () async {
-        cancelled.add(i);
-        if (!c.isCompleted) c.complete(null);
-        await cancelGate?.future;
-      },
+      result: Future.error(StateError('boom')),
+      cancel: () async {},
     );
-  }
-
-  /// 設定後 `cancel()` 會等它完成才返回（模擬真實監看器等待進行中的輪詢）。
-  Completer<void>? cancelGate;
-}
-
-/// 回傳固定定位結果並計數的 locator fake。
-class _FakeLocator extends GameDirLocator {
-  /// 建立 fake，[location] 為 `locate` 的固定回傳值。
-  _FakeLocator(this.location);
-
-  /// `locate` 的回傳值；null 代表找不到遊戲資料夾。
-  GameDirLocation? location;
-
-  /// 非 null 時 `locate` 丟出它。
-  Object? error;
-
-  /// 為 true 時每次 `locate` 改回傳一個存進 [gates] 的 Completer，由測試決定何時完成。
-  bool gated = false;
-
-  /// [gated] 模式下各次 `locate` 的待完成結果，依呼叫順序排列。
-  final gates = <Completer<GameDirLocation?>>[];
-
-  /// `locate` 被呼叫的次數。
-  int calls = 0;
-
-  @override
-  Future<GameDirLocation?> locate({String? settingDir}) async {
-    calls++;
-    if (error != null) throw error!;
-    if (gated) {
-      final g = Completer<GameDirLocation?>();
-      gates.add(g);
-      return g.future;
-    }
-    return location;
-  }
-}
-
-/// 讓出事件迴圈數輪，讓尚在排程中的非同步工作有機會執行。
-Future<void> _settle() async {
-  for (var i = 0; i < 20; i++) {
-    await Future<void>.delayed(Duration.zero);
   }
 }
 
@@ -172,7 +111,6 @@ void main() {
     GachaCapture? capture,
   }) => ProviderContainer(
     overrides: [
-      noGameDirOverride,
       gachaStorageProvider.overrideWithValue(storage),
       gachaCaptureProvider.overrideWithValue(capture ?? _FakeCapture(captured)),
       gachaFetcherProvider.overrideWithValue(
@@ -259,7 +197,6 @@ void main() {
       });
       final container = ProviderContainer(
         overrides: [
-          noGameDirOverride,
           gachaStorageProvider.overrideWithValue(storage),
           gachaCaptureProvider.overrideWith((ref) {
             captureCalls++;
@@ -336,7 +273,6 @@ void main() {
       });
       final container = ProviderContainer(
         overrides: [
-          noGameDirOverride,
           gachaStorageProvider.overrideWithValue(storage),
           gachaCaptureProvider.overrideWith((ref) {
             captureCalls++;
@@ -413,7 +349,6 @@ void main() {
     });
     final container = ProviderContainer(
       overrides: [
-        noGameDirOverride,
         gachaStorageProvider.overrideWithValue(storage),
         gachaCaptureProvider.overrideWith((ref) {
           captureCalls++;
@@ -492,7 +427,6 @@ void main() {
       });
       final container = ProviderContainer(
         overrides: [
-          noGameDirOverride,
           gachaStorageProvider.overrideWithValue(storage),
           gachaCaptureProvider.overrideWith((ref) {
             captureCalls++;
@@ -557,7 +491,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        noGameDirOverride,
         gachaStorageProvider.overrideWithValue(storage),
         gachaCaptureProvider.overrideWith((ref) {
           captureCalls++;
@@ -692,7 +625,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        noGameDirOverride,
         gachaStorageProvider.overrideWithValue(storage),
         gachaCaptureProvider.overrideWith((ref) {
           captureCalls++;
@@ -777,625 +709,25 @@ void main() {
     },
   );
 
-  group('client log race', () {
-    const gameDir = r'D:\Games\Wuthering Waves Game';
-    const loc = GameDirLocation(gameDir, GameDirSource.setting);
+  test('capture error fails the update instead of waiting for a log', () async {
+    final capture = _ThrowingCapture();
+    final container = makeContainer(
+      storage: GachaStorage(tempDir),
+      client: MockClient((_) async => http.Response(_ok(const []), 200)),
+      capture: capture,
+    );
+    addTearDown(container.dispose);
+    final repo = container.read(gachaRepositoryProvider.notifier);
+    await repo.waitForBootstrap();
 
-    /// 建立比快測試用的 container，並回傳 HTTP 請求計數器。
-    ({ProviderContainer container, List<int> hits}) raceContainer({
-      required _ControlledCapture capture,
-      required _FakeWatch watch,
-      required _FakeLocator locator,
-      GachaStorage? storage,
-      String Function(int hit, int type)? respond,
-    }) {
-      final hits = <int>[];
-      final mock = MockClient((req) async {
-        final type =
-            (jsonDecode(req.body) as Map<String, dynamic>)['cardPoolType']
-                as int;
-        hits.add(type);
-        final payload =
-            respond?.call(hits.length, type) ??
-            (type == 1 ? _ok([_row('1')]) : _ok(const []));
-        return http.Response(
-          payload,
-          200,
-          headers: {'content-type': 'application/json'},
-        );
-      });
-      final container = ProviderContainer(
-        overrides: [
-          gachaStorageProvider.overrideWithValue(
-            storage ?? GachaStorage(tempDir),
-          ),
-          gachaCaptureProvider.overrideWithValue(capture),
-          clientLogWatchProvider.overrideWithValue(watch),
-          gameDirLocatorProvider.overrideWithValue(locator),
-          gachaFetcherProvider.overrideWithValue(
-            GachaFetcher(rateLimit: Duration.zero),
-          ),
-          cancellableHttpClientFactoryProvider.overrideWithValue(
-            () => CancellableHttpClient(client: mock, cancel: () {}),
-          ),
-        ],
-      );
-      addTearDown(container.dispose);
-      return (container: container, hits: hits);
-    }
-
-    /// 讀出 repository notifier 並等 bootstrap 完成。
-    Future<GachaRepository> bootstrap(ProviderContainer c) async {
-      c.read(gachaRepositoryProvider);
-      final n = c.read(gachaRepositoryProvider.notifier);
-      await n.waitForBootstrap();
-      return n;
-    }
-
-    test('log wins: waits capture teardown before fetching', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final t = raceContainer(
-        capture: capture,
-        watch: watch,
-        locator: _FakeLocator(loc),
-      );
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      expect(watch.paths.single, GameDirLocator.clientLogPath(gameDir));
-      watch.hits[0].complete(_cred());
-
-      await waitUntil(() => capture.cancelCalls > 0);
-      await _settle();
-      expect(t.hits, isEmpty, reason: 'no fetch before capture teardown');
-
-      capture.result.complete(null);
-      await done;
-
-      expect(t.hits, hasLength(12));
-      expect(
-        t.container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
-      );
-    });
-
-    test('log wins: capture teardown error is ignored', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final t = raceContainer(
-        capture: capture,
-        watch: watch,
-        locator: _FakeLocator(loc),
-      );
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      watch.hits[0].complete(_cred());
-      await waitUntil(() => capture.cancelCalls > 0);
-      capture.result.completeError(Exception('helper stop failed'));
-      await done;
-
-      expect(
-        t.container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
-      );
-    });
-
-    test('capture wins: log watch cancelled', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final t = raceContainer(
-        capture: capture,
-        watch: watch,
-        locator: _FakeLocator(loc),
-      );
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      capture.result.complete(_cred());
-      await done;
-
-      expect(watch.cancelled, [0]);
-      expect(capture.cancelCalls, 0);
-      expect(
-        t.container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
-      );
-    });
-
-    test(
-      'capture error with log active: keeps waiting on log and tells user',
-      () async {
-        final capture = _ControlledCapture();
-        final watch = _FakeWatch();
-        final t = raceContainer(
-          capture: capture,
-          watch: watch,
-          locator: _FakeLocator(loc),
-        );
-        final repo = await bootstrap(t.container);
-
-        final done = repo.update();
-        await waitUntil(() => watch.hits.isNotEmpty);
-        capture.result.completeError(Exception('uac denied'));
-        await _settle();
-
-        final waiting = t.container.read(gachaRepositoryProvider).progress;
-        expect(waiting, isA<WaitingForCapture>());
-        expect((waiting! as WaitingForCapture).captureUnavailable, isTrue);
-        expect(watch.cancelled, isEmpty);
-
-        watch.hits[0].complete(_cred());
-        await done;
-
-        expect(t.hits, hasLength(12));
-        expect(
-          t.container.read(gachaRepositoryProvider).progress,
-          isA<UpdateCompleted>(),
-        );
-      },
+    await repo.update().timeout(const Duration(seconds: 5));
+    expect(
+      container.read(gachaRepositoryProvider).progress,
+      isA<UpdateFailed>(),
     );
 
-    test(
-      'capture error without game dir: shows pick-folder notice, recovers after pick',
-      () async {
-        final capture = _ControlledCapture();
-        final watch = _FakeWatch();
-        final locator = _FakeLocator(null);
-        final t = raceContainer(
-          capture: capture,
-          watch: watch,
-          locator: locator,
-        );
-        final repo = await bootstrap(t.container);
-
-        final done = repo.update();
-        await waitUntil(() => locator.calls > 0);
-        capture.result.completeError(Exception('uac denied'));
-        await _settle();
-
-        var waiting =
-            t.container.read(gachaRepositoryProvider).progress!
-                as WaitingForCapture;
-        expect(waiting.captureUnavailable, isTrue);
-        expect(waiting.gameDirMissing, isTrue);
-
-        // 使用者在說明視窗選好資料夾 → 監看啟動，提示換成「只靠 log」。
-        locator.location = loc;
-        await repo.restartClientLogWatch();
-        await waitUntil(() => watch.hits.isNotEmpty);
-        waiting =
-            t.container.read(gachaRepositoryProvider).progress!
-                as WaitingForCapture;
-        expect(waiting.captureUnavailable, isTrue);
-        expect(waiting.gameDirMissing, isFalse);
-
-        watch.hits[0].complete(_cred());
-        await done;
-        expect(t.hits, hasLength(12));
-        expect(
-          t.container.read(gachaRepositoryProvider).progress,
-          isA<UpdateCompleted>(),
-        );
-      },
-    );
-
-    test(
-      'capture ends without hit and no game dir: notice instead of silent close',
-      () async {
-        final capture = _ControlledCapture();
-        final watch = _FakeWatch();
-        final locator = _FakeLocator(null);
-        final t = raceContainer(
-          capture: capture,
-          watch: watch,
-          locator: locator,
-        );
-        final repo = await bootstrap(t.container);
-
-        final done = repo.update();
-        await waitUntil(() => locator.calls > 0);
-        capture.result.complete(null);
-        await _settle();
-
-        final waiting =
-            t.container.read(gachaRepositoryProvider).progress!
-                as WaitingForCapture;
-        expect(waiting.gameDirMissing, isTrue);
-
-        await repo.cancelCapture();
-        await done;
-        expect(t.container.read(gachaRepositoryProvider).progress, isNull);
-      },
-    );
-
-    test(
-      'capture ends without hit (not cancelled) with log active: falls back',
-      () async {
-        final capture = _ControlledCapture();
-        final watch = _FakeWatch();
-        final t = raceContainer(
-          capture: capture,
-          watch: watch,
-          locator: _FakeLocator(loc),
-        );
-        final repo = await bootstrap(t.container);
-
-        final done = repo.update();
-        await waitUntil(() => watch.hits.isNotEmpty);
-        capture.result.complete(null);
-        await _settle();
-
-        final waiting = t.container.read(gachaRepositoryProvider).progress;
-        expect((waiting! as WaitingForCapture).captureUnavailable, isTrue);
-
-        watch.hits[0].complete(_cred());
-        await done;
-        expect(
-          t.container.read(gachaRepositoryProvider).progress,
-          isA<UpdateCompleted>(),
-        );
-      },
-    );
-
-    test('user cancel during log-only wait clears progress', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final t = raceContainer(
-        capture: capture,
-        watch: watch,
-        locator: _FakeLocator(loc),
-      );
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      capture.result.completeError(Exception('uac denied'));
-      await _settle();
-      await repo.cancelCapture();
-      await done;
-
-      expect(watch.cancelled, contains(0));
-      expect(t.hits, isEmpty);
-      expect(t.container.read(gachaRepositoryProvider).progress, isNull);
-    });
-
-    test('user cancel stops both', () async {
-      final capture = _ControlledCapture(completeOnCancel: true);
-      final watch = _FakeWatch();
-      final t = raceContainer(
-        capture: capture,
-        watch: watch,
-        locator: _FakeLocator(loc),
-      );
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      await repo.cancelCapture();
-      await done;
-
-      expect(capture.cancelCalls, greaterThan(0));
-      expect(watch.cancelled, contains(0));
-      expect(t.hits, isEmpty);
-      expect(t.container.read(gachaRepositoryProvider).progress, isNull);
-    });
-
-    test('user cancel during log-won teardown aborts', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final t = raceContainer(
-        capture: capture,
-        watch: watch,
-        locator: _FakeLocator(loc),
-      );
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      watch.hits[0].complete(_cred());
-      await waitUntil(() => capture.cancelCalls > 0);
-      await repo.cancelCapture();
-      capture.result.complete(null);
-      await done;
-
-      expect(t.hits, isEmpty);
-      expect(t.container.read(gachaRepositoryProvider).progress, isNull);
-    });
-
-    test('no game dir: capture only', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final locator = _FakeLocator(null);
-      final t = raceContainer(capture: capture, watch: watch, locator: locator);
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => locator.calls > 0);
-      await _settle();
-      capture.result.complete(_cred());
-      await done;
-
-      expect(watch.hits, isEmpty);
-      expect(t.hits, hasLength(12));
-      expect(
-        t.container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
-      );
-    });
-
-    test('restartClientLogWatch re-locates and restarts', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final locator = _FakeLocator(loc);
-      final t = raceContainer(capture: capture, watch: watch, locator: locator);
-      final repo = await bootstrap(t.container);
-
-      // 不在等待攔截時呼叫應為 no-op。
-      await repo.restartClientLogWatch();
-      expect(locator.calls, 0);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      await repo.restartClientLogWatch();
-
-      expect(locator.calls, 2);
-      expect(watch.hits, hasLength(2));
-      expect(watch.cancelled, [0]);
-
-      watch.hits[1].complete(_cred());
-      await waitUntil(() => capture.cancelCalls > 0);
-      capture.result.complete(null);
-      await done;
-
-      expect(t.hits, hasLength(12));
-      expect(
-        t.container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
-      );
-    });
-
-    test('fallback recapture also races the client log', () async {
-      final storage = GachaStorage(tempDir);
-      await storage.save(
-        BannerStorage(
-          playerId: '701000000',
-          languageCode: 'zh-Hant',
-          lastUpdated: DateTime.utc(2026),
-          banners: const {'1': [], '2': []},
-        ),
-      );
-      await storage.saveCapturedCredential('701000000', _cred().toJsonString());
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final t = raceContainer(
-        capture: capture,
-        watch: watch,
-        locator: _FakeLocator(loc),
-        storage: storage,
-        // 第一輪 pool 0（第 1 個請求）失敗 → 重攔；第二輪正常。
-        respond: (hit, type) => hit == 1
-            ? _fail(-1)
-            : (type == 1 ? _ok([_row('1')]) : _ok(const [])),
-      );
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      final waiting = t.container.read(gachaRepositoryProvider).progress;
-      expect((waiting as WaitingForCapture).isFallback, isTrue);
-      watch.hits[0].complete(_cred());
-      await waitUntil(() => capture.cancelCalls > 0);
-      capture.result.complete(null);
-      await done;
-
-      expect(t.hits, hasLength(13));
-      expect(
-        t.container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
-      );
-    });
-    test('locator failure is logged and never fails the update', () async {
-      final records = <LogRecord>[];
-      final sub = Logger.root.onRecord.listen(records.add);
-      addTearDown(sub.cancel);
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final locator = _FakeLocator(loc)..error = StateError('boom');
-      final t = raceContainer(capture: capture, watch: watch, locator: locator);
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => locator.calls > 0);
-      await repo.restartClientLogWatch();
-      capture.result.complete(_cred());
-      await done;
-
-      expect(locator.calls, 2);
-      expect(watch.hits, isEmpty);
-      expect(
-        records.where(
-          (r) =>
-              r.loggerName == 'gacha.clientLog' &&
-              r.level == Level.WARNING &&
-              r.message.startsWith('client log watch start failed'),
-        ),
-        hasLength(2),
-      );
-      expect(
-        t.container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
-      );
-    });
-
-    test('cancel during slow watcher stop aborts before fetching', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch()..cancelGate = Completer<void>();
-      final t = raceContainer(
-        capture: capture,
-        watch: watch,
-        locator: _FakeLocator(loc),
-      );
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      capture.result.complete(_cred());
-      await waitUntil(() => watch.cancelled.isNotEmpty);
-      await repo.cancelCapture();
-      watch.cancelGate!.complete();
-      await done;
-
-      expect(t.hits, isEmpty);
-      expect(t.container.read(gachaRepositoryProvider).progress, isNull);
-    });
-
-    test('stale locate result is dropped after restart', () async {
-      const newDir = r'E:\Moved\Wuthering Waves Game';
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final locator = _FakeLocator(loc)..gated = true;
-      final t = raceContainer(capture: capture, watch: watch, locator: locator);
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => locator.gates.length == 1);
-      final restart = repo.restartClientLogWatch();
-      await waitUntil(() => locator.gates.length == 2);
-      locator.gates[1].complete(
-        const GameDirLocation(newDir, GameDirSource.setting),
-      );
-      await restart;
-      locator.gates[0].complete(loc);
-      await _settle();
-
-      expect(watch.paths, [GameDirLocator.clientLogPath(newDir)]);
-      await repo.cancelCapture();
-      capture.result.complete(null);
-      await done;
-      expect(watch.cancelled, [0]);
-    });
-
-    test('restart without game dir stops old session', () async {
-      final capture = _ControlledCapture();
-      final watch = _FakeWatch();
-      final locator = _FakeLocator(loc);
-      final t = raceContainer(capture: capture, watch: watch, locator: locator);
-      final repo = await bootstrap(t.container);
-
-      final done = repo.update();
-      await waitUntil(() => watch.hits.isNotEmpty);
-      locator.location = null;
-      await repo.restartClientLogWatch();
-
-      expect(watch.cancelled, [0]);
-      expect(watch.hits, hasLength(1));
-      capture.result.complete(_cred());
-      await done;
-      expect(
-        t.container.read(gachaRepositoryProvider).progress,
-        isA<UpdateCompleted>(),
-      );
-    });
-
-    group('manual credential', () {
-      test('completes the pending wait and fetches', () async {
-        final capture = _ControlledCapture(completeOnCancel: true);
-        final watch = _FakeWatch();
-        final t = raceContainer(
-          capture: capture,
-          watch: watch,
-          locator: _FakeLocator(loc),
-        );
-        final repo = await bootstrap(t.container);
-
-        final done = repo.update();
-        await waitUntil(() => watch.hits.isNotEmpty);
-        await repo.submitManualCredential(_cred());
-        await done;
-
-        expect(capture.cancelCalls, 1, reason: 'capture torn down');
-        expect(t.hits, hasLength(12));
-        expect(
-          t.container.read(gachaRepositoryProvider).progress,
-          isA<UpdateCompleted>(),
-        );
-      });
-
-      test('logs the credential source as manual or log', () async {
-        final sources = <String>[];
-        final sub = Logger('gacha.clientLog').onRecord.listen((r) {
-          if (r.message.startsWith('credential source=')) {
-            sources.add(r.message);
-          }
-        });
-        addTearDown(sub.cancel);
-        final capture = _ControlledCapture(completeOnCancel: true);
-        final watch = _FakeWatch();
-        final t = raceContainer(
-          capture: capture,
-          watch: watch,
-          locator: _FakeLocator(loc),
-        );
-        final repo = await bootstrap(t.container);
-
-        var done = repo.update();
-        await waitUntil(() => watch.hits.isNotEmpty);
-        await repo.submitManualCredential(_cred());
-        await done;
-        done = repo.forceRecaptureAndUpdate();
-        await waitUntil(() => watch.hits.length == 2);
-        watch.hits[1].complete(_cred());
-        await done;
-
-        expect(sources, [
-          'credential source=manual (completing wait)',
-          'credential source=manual',
-          'credential source=log',
-        ]);
-      });
-
-      test('when idle starts an update without capturing', () async {
-        final capture = _ControlledCapture();
-        final watch = _FakeWatch();
-        final t = raceContainer(
-          capture: capture,
-          watch: watch,
-          locator: _FakeLocator(loc),
-        );
-        final repo = await bootstrap(t.container);
-
-        await repo.submitManualCredential(_cred());
-
-        expect(capture.starts, 0);
-        expect(watch.hits, isEmpty);
-        expect(t.hits, hasLength(12));
-        expect(
-          t.container.read(gachaRepositoryProvider).progress,
-          isA<UpdateCompleted>(),
-        );
-      });
-
-      test('while fetching is ignored', () async {
-        final capture = _ControlledCapture();
-        final watch = _FakeWatch();
-        final t = raceContainer(
-          capture: capture,
-          watch: watch,
-          locator: _FakeLocator(loc),
-        );
-        final repo = await bootstrap(t.container);
-
-        final first = repo.submitManualCredential(_cred());
-        await repo.submitManualCredential(_cred());
-        await first;
-
-        expect(t.hits, hasLength(12), reason: 'no second update');
-      });
-    });
+    // 失敗後要釋放更新鎖，再按一次會重新擷取。
+    await repo.update().timeout(const Duration(seconds: 5));
+    expect(capture.starts, 2);
   });
 }

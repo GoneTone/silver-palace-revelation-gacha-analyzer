@@ -30,7 +30,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 
 import '../helpers/cloud_sync_fakes.dart';
-import '../helpers/no_game_dir.dart';
 import '../helpers/wait_until.dart';
 
 /// 記錄雲端同步計次呼叫的 [ReviewPrompt] 替身。
@@ -250,7 +249,6 @@ void main() {
         ...extra,
         reviewPromptProvider.overrideWithValue(prompt),
         appVersionProvider.overrideWithValue('1.5.0'),
-        noGameDirOverride,
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
         gachaCaptureProvider.overrideWithValue(FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(() {
@@ -275,7 +273,6 @@ void main() {
       overrides: [
         itemDataEnabledProvider.overrideWithValue(true),
         appVersionProvider.overrideWithValue('1.5.0'),
-        noGameDirOverride,
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
         gachaCaptureProvider.overrideWithValue(FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
@@ -632,7 +629,6 @@ void main() {
       overrides: [
         itemDataEnabledProvider.overrideWithValue(true),
         appVersionProvider.overrideWithValue('1.5.0'),
-        noGameDirOverride,
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
         gachaCaptureProvider.overrideWithValue(FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(

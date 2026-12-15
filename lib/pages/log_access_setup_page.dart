@@ -10,7 +10,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/wireles
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/section_card.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/manual_credential_dialog.dart';
 
 /// 開啟「讀取遊戲 log 檔」設定頁；[retryGrant] 為 true 時直接進到授權步驟（設定頁的「重試授權」）。
 Future<void> openLogAccessSetup(
@@ -73,13 +72,6 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
     });
   }
 
-  /// 返回並開啟手動輸入對話框。
-  void _useManual() {
-    final nav = Navigator.of(context);
-    nav.pop();
-    showManualCredentialDialog(nav.context);
-  }
-
   @override
   Widget build(BuildContext context) {
     ref.listen(adbPairingProvider.select((s) => s.phase), (_, phase) {
@@ -125,7 +117,6 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
       onPressed: () => ref.read(adbPairingProvider.notifier).startSetup(),
       child: Text(l.setupStart),
     ),
-    TextButton(onPressed: _useManual, child: Text(l.setupUseManual)),
   ];
 
   /// 配對引導的三個步驟；只有目前的步驟展開內容。
@@ -259,13 +250,6 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
       ),
       const SizedBox(height: AppSpacing.l),
       FilledButton(onPressed: ctl.retryGrant, child: Text(l.setupRetry)),
-      TextButton(
-        onPressed: () {
-          unawaited(ctl.abandonPairing());
-          _useManual();
-        },
-        child: Text(l.setupUseManual),
-      ),
     ];
   }
 

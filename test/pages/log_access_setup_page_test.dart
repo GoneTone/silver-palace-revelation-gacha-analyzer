@@ -10,7 +10,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/wireles
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
-import '../helpers/no_game_dir.dart';
 
 /// 固定階段、記錄呼叫的控制器替身。
 class _Ctl extends AdbPairingController {
@@ -82,7 +81,6 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          noGameDirOverride,
           adbPairingProvider.overrideWith(() => ctl),
           gachaRepositoryProvider.overrideWith(() => repo),
           logAccessPlatformProvider.overrideWithValue(platform),
@@ -282,27 +280,22 @@ void main() {
     expect(platform.calls, ['dev']);
   });
 
-  testWidgets(
-    'connect failed offers wireless debugging, retry and manual entry',
-    (tester) async {
-      final l = await pump(
-        tester,
-        const AdbPairingState(PairingPhase.connectFailed),
-      );
-      expect(find.text(l.setupConnectFailedTitle), findsOneWidget);
-      expect(find.text(l.setupConnectFailedHowBody), findsOneWidget);
-      expect(find.text(l.setupSkipGrant), findsNothing);
-      await tester.tap(find.text(l.actionOpenWirelessDebugging));
-      expect(platform.calls, ['wireless']);
-      await tester.tap(find.text(l.setupRetry));
-      expect(ctl.calls, contains('retryGrant'));
-      await tester.tap(find.text(l.setupUseManual));
-      expect(ctl.calls, contains('abandonPairing'));
-      await tester.pumpAndSettle();
-      expect(find.byType(LogAccessSetupPage), findsNothing);
-      expect(find.text(l.manualCredentialTitle), findsOneWidget);
-    },
-  );
+  testWidgets('connect failed offers wireless debugging and retry', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const AdbPairingState(PairingPhase.connectFailed),
+    );
+    expect(find.text(l.setupConnectFailedTitle), findsOneWidget);
+    expect(find.text(l.setupConnectFailedHowBody), findsOneWidget);
+    expect(find.text(l.setupSkipGrant), findsNothing);
+    await tester.tap(find.text(l.actionOpenWirelessDebugging));
+    expect(platform.calls, ['wireless']);
+    await tester.tap(find.text(l.setupRetry));
+    expect(ctl.calls, contains('retryGrant'));
+    expect(find.text(l.setupUseManual), findsNothing);
+  });
 
   testWidgets('done pops without starting an update', (tester) async {
     final l = await pump(tester, const AdbPairingState(PairingPhase.ready));

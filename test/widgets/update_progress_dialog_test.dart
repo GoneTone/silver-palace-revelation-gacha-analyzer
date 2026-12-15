@@ -8,7 +8,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
-import '../helpers/no_game_dir.dart';
 
 /// [GachaRepository] 測試替身：覆寫 [build] 傳回固定 [GachaState]，
 /// 不執行任何真實 bootstrap 或 I/O。
@@ -38,7 +37,6 @@ Future<void> _pumpDialog(
   await tester.pumpWidget(
     ProviderScope(
       overrides: [
-        noGameDirOverride,
         gachaRepositoryProvider.overrideWith(
           () => _FakeGachaRepository(progress),
         ),
@@ -70,82 +68,15 @@ void main() {
     });
   }
 
-  testWidgets('WaitingForCapture shows not-detected link that opens help', (
-    tester,
-  ) async {
+  testWidgets('desktop wait shows only the open-game hint', (tester) async {
     await _pumpDialog(tester, progress: const WaitingForCapture());
-    await tester.tap(find.text('已經開啟喚取記錄，卻一直沒有反應？'));
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('偵測不到喚取記錄'), findsOneWidget);
+    final l = AppLocalizations.of(
+      tester.element(find.byType(UpdateProgressDialog)),
+    )!;
+    expect(find.text(l.progressOpenGameHint), findsOneWidget);
+    expect(find.text(l.progressManualInputLink), findsNothing);
+    expect(find.text(l.progressNotDetectedLink), findsNothing);
   });
-
-  testWidgets('WaitingForCapture shows manual input link that opens dialog', (
-    tester,
-  ) async {
-    await _pumpDialog(tester, progress: const WaitingForCapture());
-    await tester.tap(find.text('手動輸入喚取記錄網址'));
-    await tester.pump(const Duration(milliseconds: 100));
-    await tester.pump(const Duration(milliseconds: 100));
-    expect(find.text('如何取得網址？'), findsOneWidget);
-  });
-
-  testWidgets('manual input link also shown when game dir is missing', (
-    tester,
-  ) async {
-    await _pumpDialog(
-      tester,
-      progress: const WaitingForCapture(
-        captureUnavailable: true,
-        gameDirMissing: true,
-      ),
-    );
-    expect(find.text('手動輸入喚取記錄網址'), findsOneWidget);
-  });
-
-  const captureUnavailableNotice =
-      '無法啟動攔截程式（可能是 Windows 權限提示被拒絕），改為只從遊戲 log 檔偵測。請在遊戲中開啟喚取記錄頁。';
-  const chooseGameDir = '選擇遊戲資料夾';
-
-  testWidgets('normal wait does not show log-only notice', (tester) async {
-    await _pumpDialog(tester, progress: const WaitingForCapture());
-    expect(find.text(captureUnavailableNotice), findsNothing);
-    expect(find.text(chooseGameDir), findsNothing);
-  });
-
-  testWidgets('captureUnavailable shows log-only notice and keeps the link', (
-    tester,
-  ) async {
-    await _pumpDialog(
-      tester,
-      progress: const WaitingForCapture(captureUnavailable: true),
-    );
-    expect(find.text(captureUnavailableNotice), findsOneWidget);
-    expect(find.text('已經開啟喚取記錄，卻一直沒有反應？'), findsOneWidget);
-    expect(find.text(chooseGameDir), findsNothing);
-  });
-
-  testWidgets(
-    'captureUnavailable without game dir shows choose-folder button instead of link',
-    (tester) async {
-      await _pumpDialog(
-        tester,
-        progress: const WaitingForCapture(
-          captureUnavailable: true,
-          gameDirMissing: true,
-        ),
-      );
-      expect(
-        find.text(
-          '無法啟動攔截程式（可能是 Windows 權限提示被拒絕），也找不到遊戲資料夾。請按下方「選擇遊戲資料夾」手動指定；或取消後再按一次「更新資料」，並在權限提示中選「是」。',
-        ),
-        findsOneWidget,
-      );
-      expect(find.text(captureUnavailableNotice), findsNothing);
-      expect(find.text(chooseGameDir), findsOneWidget);
-      expect(find.text('已經開啟喚取記錄，卻一直沒有反應？'), findsNothing);
-    },
-  );
 
   group('UpdateProgressDialog — FetchingBanner 卡池本地化', () {
     testWidgets('gachaTypeCharacter（既有池）顯示本地化名稱，不顯示原始 key', (tester) async {
@@ -239,7 +170,6 @@ void main() {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          noGameDirOverride,
           gachaRepositoryProvider.overrideWith(
             () => _FakeGachaRepository(null),
           ),

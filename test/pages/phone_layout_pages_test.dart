@@ -48,8 +48,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/inline_section_t
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/pager.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/search_filter_bar.dart';
 
-import '../helpers/no_game_dir.dart';
-
 /// 空 [GachaCapture] 替身。
 class _NullCapture implements GachaCapture {
   @override
@@ -128,7 +126,6 @@ void main() {
       }
       container = ProviderContainer(
         overrides: [
-          noGameDirOverride,
           isAndroidProvider.overrideWithValue(true),
           wirelessPairingStatusProvider.overrideWith(
             (ref) async => (paired: true, canToggle: false),
