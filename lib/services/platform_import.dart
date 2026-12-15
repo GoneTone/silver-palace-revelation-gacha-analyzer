@@ -9,7 +9,7 @@ typedef ItemNameResolver = ({int id, String kind})? Function(String name);
 /// 既有匯入下游（帳號挑選 → 確認 → 合併寫入＋補圖）。新增平台＝加一個實作類別
 /// 並在 [kPlatformImporters] 註冊一行。
 abstract interface class PlatformImporter {
-  /// 穩定識別鍵（如 `'wuwa_tracker'`）。
+  /// 穩定識別鍵（平台名稱的 snake_case）。
   String get id;
 
   /// 平台顯示名（在地化）。

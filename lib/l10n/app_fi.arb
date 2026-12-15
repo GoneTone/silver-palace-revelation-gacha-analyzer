@@ -199,51 +199,6 @@
   "progressFailed": "Epäonnistui",
   "progressOpenGameHint": "Avaa Wuthering Waves → Convene → Convene Records",
   "progressFallbackHint": "(Edellinen Convene-historian URL-osoite on vanhentunut. Avaa Convene Records -sivu uudelleen.)",
-  "progressCaptureUnavailableHint": "Sieppausapuria ei voitu käynnistää (Windowsin käyttöoikeuskehote on ehkä hylätty). Haetaan nyt vain pelin lokitiedostosta. Avaa pelissä Convene Records -sivu.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "Sieppausapuria ei voitu käynnistää (Windowsin käyttöoikeuskehote on ehkä hylätty), eikä pelikansiota löytynyt. Valitse kansio itse painamalla alta ”Valitse pelikansio”, tai peruuta, paina uudelleen ”Päivitä” ja valitse käyttöoikeuskehotteessa ”Kyllä”.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "Avasitko Convene Records -sivun, mutta mitään ei tapahdu?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "Convene-historiaa ei havaittu",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "Wuthering Wavesin pelikansiota ei löytynyt. Kun valitset sen, työkalu voi hakea Convene-historian URL-osoitteen myös pelin lokitiedostosta.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "Käytössä oleva pelikansio: {path}. Jos polku on väärä (esimerkiksi jos pelistä on asennettu useampi kopio), paina ”Valitse uudelleen”.",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "Pelikansio tallennettu. Palaa peliin ja avaa Convene Records vielä kerran.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "Tästä kansiosta ei löytynyt pelin lokitiedostoa. Valitse kansio ”Wuthering Waves Game”.",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "Valitse pelikansio",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "Valitse uudelleen",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "Haetaan: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "Muunnos epäonnistui, tietoja ei muutettu. Tarkista yhteys ja yritä uudelleen.",
   "settingsDataManagement": "Tietojen hallinta",
-  "settingsGameDir": "Pelikansio",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "Tunnistettu automaattisesti: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "Asetettu manuaalisesti: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "Pelikansiota ei löytynyt",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "Tyhjennä",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "Pilvisynkronointi",
   "cloudSyncIntro": "Yhdistä Google-tilisi, niin Convene-historia varmuuskopioidaan automaattisesti Google Driveen ja pidetään synkronoituna useilla laitteilla.",
   "cloudSyncUnconfigured": "Tähän versioon ei ole määritetty Google OAuth -tunnuksia, joten pilvisynkronointi ei ole käytettävissä.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "Valitse lähdealusta",
   "platformPickerRequestHint": "Etkö löydä haluamaasi alustaa?",
   "platformPickerRequestLink": "Luo Issue ja kerro meille",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com · pulls JSON",
   "shareImageButton": "Luo jakokuva",
   "shareImageDialogTitle": "Jakokuvan asetukset",
   "shareImageThemeLabel": "Teema",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "Convene",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "Kuvake",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "Syötä Convene-historian URL-osoite manuaalisesti",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "Syötä Convene-historian URL-osoite manuaalisesti",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "Liitä Convene-historian URL-osoite tai mikä tahansa teksti, joka sisältää sen.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "Liitä URL...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "Liitä leikepöydältä",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Valitse Client.log-tiedosto",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "Miten saan URL-osoitteen?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "Convene-historian URL-osoitetta ei löytynyt",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "Tiedostossa ei ole Convene-historian URL-osoitetta. Avaa ensin Convene Records pelissä ja valitse tiedosto sitten uudelleen.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "Tapa 1: Lentokonetila\n1. Siirry pelissä Convene-näkymään\n2. Kytke lentokonetila päälle ja napauta Convene Records\n3. Sivu ei lataudu: paina pitkään → Valitse kaikki → Kopioi\n4. Kytke lentokonetila pois ja liitä koko teksti tähän\n\nTapa 2: Sinulla on jo Client.log-tiedosto\nNapauta ”Valitse Client.log-tiedosto”, niin sovellus etsii URL-osoitteen puolestasi.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Valitse Client.log-tiedosto\n1. Avaa Convene Records pelissä\n2. Napauta ”Valitse Client.log-tiedosto”. Se sijaitsee täällä:\nPelikansio\\Client\\Saved\\Logs\\Client.log\n\nURL toisesta työkalusta\nWuWa Trackerin kaltaisilla työkaluilla saadun URL-osoitteen voi liittää suoraan.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "URL-osoite sisältää tilisi tunnistetiedot. Älä jaa sitä julkisesti. Se vanhenee jonkin ajan kuluttua.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "OK",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "Odotetaan, että avaat pelissä Convene Records -sivun...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "Valmistellaan pelin lokitiedoston lukemista...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "Convene-historian URL-osoitetta ei voi hakea automaattisesti",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "Pelin lokitiedoston lukemista ei ole vielä määritetty. Kertaluonteisen määrityksen jälkeen se luetaan automaattisesti jokaisella päivityksellä.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "Langaton virheenkorjaus toimii vain Wi‑Fi-verkossa. Kun yhdistät Wi‑Fi-verkkoon, sovellus jatkaa automaattisesti. Voit myös syöttää Convene-historian URL-osoitteen manuaalisesti.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "Root löytyi, mutta tälle sovellukselle ei ole myönnetty root-oikeuksia. Jos haluat lukea rootilla, salli sovellus root-hallintasovelluksessa (esimerkiksi Magiskin Superuser-luettelossa) ja palaa sitten. Sovellus yrittää automaattisesti uudelleen.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "Samsung-laitteissa: Jos langatonta virheenkorjausta ei voi ottaa käyttöön, siirry kohtaan ”Asetukset” → ”Tietoturva ja tietosuoja” → ”Automaattinen esto” ja poista se käytöstä.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "Langattomaan virheenkorjaukseen ei saatu yhteyttä. Laitepari on ehkä vanhentunut. Muodosta laitepari uudelleen. Jos se ei vieläkään toimi, laite ei ehkä tue automaattista lukemista. Syötä URL-osoite manuaalisesti.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "Laitteesi ei salli tämän sovelluksen ottaa langatonta virheenkorjausta käyttöön. Ota se käyttöön Langaton virheenkorjaus -sivulla ja palaa, niin sovellus jatkaa automaattisesti.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "Tätä Wi‑Fi-verkkoa ei ole vielä sallittu langattomalle virheenkorjaukselle. Napauta järjestelmän kehotteessa Salli (valitse ”Salli aina tässä verkossa”, niin kysymys ei toistu), niin sovellus jatkaa automaattisesti. Jos suljit kehotteen, napauta Yritä uudelleen.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "Pelin lokitiedoston lukemiseen tarvitaan tallennustilan käyttöoikeus.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "Tämä laite ei pysty lukemaan pelin lokitiedostoa automaattisesti. Syötä URL-osoite manuaalisesti.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "Avaa Wuthering Waves",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "Avaa Langaton virheenkorjaus",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "Myönnä käyttöoikeus",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "Yhteys langattomaan virheenkorjaukseen katkesi, yhdistetään uudelleen... Jos yhteys ei palaa, tarkista Wi‑Fi tai syötä URL-osoite manuaalisesti.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "Langaton virheenkorjaus on yhä päällä. Voit poistaa sen käytöstä järjestelmän asetuksista.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "Määritä",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "Muodosta laitepari uudelleen",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "Pelin lokitiedoston lukeminen",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "Aloita määritys",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "Syötä URL-osoite mieluummin manuaalisesti",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "Langattoman virheenkorjauksen laitepari",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "Convene-historian URL-osoite löytyi. Convene-historian haku alkaa, kun palaat tähän sovellukseen.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "Jaa",
   "shareFailed": "Jakaminen epäonnistui",
   "dialogSaveAsTitle": "Tallenna nimellä",
   "dialogOpenTitle": "Avaa",
-  "dialogSelectFolderTitle": "Valitse kansio",
   "actionSave": "Tallenna",
   "settingsLogsShare": "Jaa lokit",
-  "logUnavailableGameNotInstalled": "Wuthering Wavesin maailmanlaajuista versiota ei löytynyt tästä laitteesta. Palaa tänne asennuksen jälkeen, niin peli tunnistetaan automaattisesti.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "Tarkista uudelleen",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "Tähän laitteeseen on asennettu useampi kuin yksi Wuthering Waves -versio. Mikä niistä luetaan?",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Google Play -versio",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Galaxy Store -versio",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "Wuthering Waves -versio: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "Vaihda versiota",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

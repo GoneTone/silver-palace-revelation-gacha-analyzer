@@ -199,51 +199,6 @@
   "progressFailed": "ล้มเหลว",
   "progressOpenGameHint": "เปิด Wuthering Waves → หน้าอัญเชิญ → บันทึกการอัญเชิญ",
   "progressFallbackHint": "(URL บันทึกการอัญเชิญครั้งก่อนหมดอายุแล้ว โปรดเปิดหน้าบันทึกการอัญเชิญอีกครั้ง)",
-  "progressCaptureUnavailableHint": "ไม่สามารถเริ่มตัวช่วยดักจับได้ (คุณอาจปฏิเสธคำขอสิทธิ์ของ Windows) ตอนนี้จะตรวจจับจากไฟล์ล็อกของเกมเท่านั้น โปรดเปิดหน้าบันทึกการอัญเชิญในเกม",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "ไม่สามารถเริ่มตัวช่วยดักจับได้ (คุณอาจปฏิเสธคำขอสิทธิ์ของ Windows) และไม่พบโฟลเดอร์เกม กด “เลือกโฟลเดอร์เกม” ด้านล่างเพื่อกำหนดเอง หรือยกเลิกแล้วกด “อัปเดต” อีกครั้งและเลือก “ใช่” ในคำขอสิทธิ์",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "เปิดบันทึกการอัญเชิญแล้วแต่ไม่มีอะไรเกิดขึ้น?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "ตรวจไม่พบบันทึกการอัญเชิญ",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "ไม่พบโฟลเดอร์เกม Wuthering Waves เมื่อเลือกโฟลเดอร์แล้ว เครื่องมือนี้จะรับ URL บันทึกการอัญเชิญจากไฟล์ล็อกของเกมได้ด้วย",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "โฟลเดอร์เกมที่ใช้อยู่: {path} หากพาธนี้ไม่ถูกต้อง (เช่น ติดตั้งเกมไว้มากกว่าหนึ่งชุด) ให้กด “เลือกใหม่”",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "บันทึกโฟลเดอร์เกมแล้ว กลับไปที่เกมแล้วเปิดบันทึกการอัญเชิญอีกครั้ง",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "ไม่พบไฟล์ล็อกของเกมในโฟลเดอร์นี้ โปรดเลือกโฟลเดอร์ “Wuthering Waves Game”",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "เลือกโฟลเดอร์เกม",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "เลือกใหม่",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "กำลังดึงข้อมูล: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "แปลงไม่สำเร็จ ข้อมูลไม่มีการเปลี่ยนแปลง โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "settingsDataManagement": "การจัดการข้อมูล",
-  "settingsGameDir": "โฟลเดอร์เกม",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "ตรวจพบอัตโนมัติ: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "กำหนดเอง: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "ไม่พบโฟลเดอร์เกม",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "ล้าง",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "ซิงค์คลาวด์",
   "cloudSyncIntro": "เชื่อมต่อบัญชี Google เพื่อสำรองบันทึกการอัญเชิญไปยัง Google Drive โดยอัตโนมัติ และซิงค์ข้อมูลระหว่างหลายอุปกรณ์",
   "cloudSyncUnconfigured": "บิลด์นี้ไม่ได้ตั้งค่าข้อมูลรับรอง Google OAuth จึงใช้การซิงค์คลาวด์ไม่ได้",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "เลือกแพลตฟอร์มต้นทาง",
   "platformPickerRequestHint": "ไม่มีแพลตฟอร์มที่คุณต้องการใช่ไหม?",
   "platformPickerRequestLink": "สร้าง Issue เพื่อแจ้งให้เราทราบ",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "สร้างรูปสำหรับแชร์",
   "shareImageDialogTitle": "ตัวเลือกรูปสำหรับแชร์",
   "shareImageThemeLabel": "ธีม",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "การอัญเชิญ",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "ไอคอน",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "ป้อน URL บันทึกการอัญเชิญด้วยตนเอง",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "ป้อน URL บันทึกการอัญเชิญด้วยตนเอง",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "วาง URL บันทึกการอัญเชิญ หรือข้อความใดก็ได้ที่มี URL นั้นอยู่",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "วาง URL...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "วางจากคลิปบอร์ด",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "เลือกไฟล์ Client.log",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "จะหา URL ได้อย่างไร?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "ไม่พบ URL บันทึกการอัญเชิญ",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "ไม่มี URL บันทึกการอัญเชิญในไฟล์นี้ โปรดเปิดบันทึกการอัญเชิญในเกมก่อน แล้วเลือกไฟล์อีกครั้ง",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "วิธีที่ 1: โหมดเครื่องบิน\n1. ในเกม ไปที่หน้าอัญเชิญ\n2. เปิดโหมดเครื่องบิน แล้วแตะบันทึกการอัญเชิญ\n3. เมื่อหน้าโหลดไม่ขึ้น: กดค้าง → เลือกทั้งหมด → คัดลอก\n4. ปิดโหมดเครื่องบิน แล้ววางข้อความทั้งหมดที่นี่\n\nวิธีที่ 2: มีไฟล์ Client.log อยู่แล้ว\nแตะ “เลือกไฟล์ Client.log” แล้วแอปจะหา URL ให้",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "เลือกไฟล์ Client.log\n1. เปิดบันทึกการอัญเชิญในเกม\n2. แตะ “เลือกไฟล์ Client.log” ไฟล์อยู่ที่:\nโฟลเดอร์เกม\\Client\\Saved\\Logs\\Client.log\n\nURL จากเครื่องมืออื่น\nURL ที่ได้จากเครื่องมืออย่าง WuWa Tracker สามารถวางได้โดยตรง",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "URL นี้มีข้อมูลรับรองบัญชีของคุณ อย่าแชร์แบบสาธารณะ และจะหมดอายุเมื่อผ่านไปสักระยะ",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "ตกลง",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "กำลังรอให้คุณเปิดหน้าบันทึกการอัญเชิญในเกม...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "กำลังเตรียมอ่านไฟล์ล็อกของเกม...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "รับ URL บันทึกการอัญเชิญอัตโนมัติไม่ได้",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "ยังไม่ได้ตั้งค่าการอ่านไฟล์ล็อกของเกม ตั้งค่าเพียงครั้งเดียว แล้วทุกครั้งที่อัปเดตจะอ่านให้อัตโนมัติ",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ใช้ได้เฉพาะบน Wi‑Fi เมื่อเชื่อมต่อ Wi‑Fi แล้ว แอปจะดำเนินการต่อโดยอัตโนมัติ หรือจะป้อน URL บันทึกการอัญเชิญด้วยตนเองก็ได้",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "พบสิทธิ์ root แต่แอปนี้ไม่ได้รับสิทธิ์ root หากต้องการอ่านด้วย root ให้อนุญาตแอปนี้ในตัวจัดการ root (เช่น รายการ Superuser ของ Magisk) แล้วกลับมา แอปจะลองใหม่โดยอัตโนมัติ",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "บนอุปกรณ์ Samsung: หากเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ ให้ไปที่ “การตั้งค่า” → “ความปลอดภัยและความเป็นส่วนตัว” → “ตัวบล็อกอัตโนมัติ” แล้วปิด",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "เชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ไม่ได้ การจับคู่อาจหมดอายุ โปรดจับคู่ใหม่ หากยังใช้ไม่ได้ อุปกรณ์นี้อาจไม่รองรับการอ่านอัตโนมัติ ให้ป้อน URL ด้วยตนเองแทน",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "อุปกรณ์ของคุณไม่อนุญาตให้แอปนี้เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi โปรดเปิดเองในหน้าการแก้ไขข้อบกพร่องผ่าน Wi‑Fi แล้วกลับมา แอปจะดำเนินการต่อโดยอัตโนมัติ",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "เครือข่าย Wi‑Fi นี้ยังไม่ได้รับอนุญาตสำหรับการแก้ไขข้อบกพร่องผ่าน Wi‑Fi แตะอนุญาตในหน้าต่างของระบบ (ติ๊ก “อนุญาตในเครือข่ายนี้เสมอ” เพื่อไม่ให้ถามอีก) แล้วแอปจะดำเนินการต่อโดยอัตโนมัติ หากปิดหน้าต่างไปแล้ว ให้แตะลองอีกครั้ง",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "ต้องใช้สิทธิ์พื้นที่เก็บข้อมูลเพื่ออ่านไฟล์ล็อกของเกม",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "อุปกรณ์นี้อ่านไฟล์ล็อกของเกมอัตโนมัติไม่ได้ โปรดป้อน URL ด้วยตนเอง",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "เปิด Wuthering Waves",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "ให้สิทธิ์",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "การเชื่อมต่อการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ขาดหาย กำลังเชื่อมต่อใหม่... หากไม่กลับมา โปรดตรวจสอบ Wi‑Fi หรือป้อน URL ด้วยตนเอง",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "การแก้ไขข้อบกพร่องผ่าน Wi‑Fi ยังเปิดอยู่ คุณปิดได้ในการตั้งค่าระบบ",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "ตั้งค่า",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "จับคู่ใหม่",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "อ่านไฟล์ล็อกของเกม",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "เริ่มตั้งค่า",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "ป้อน URL ด้วยตนเองแทน",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "จับคู่การแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "ได้ URL บันทึกการอัญเชิญแล้ว จะเริ่มดึงบันทึกการอัญเชิญเมื่อคุณกลับมาที่แอปนี้",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "แชร์",
   "shareFailed": "แชร์ไม่ได้",
   "dialogSaveAsTitle": "บันทึกเป็น",
   "dialogOpenTitle": "เปิด",
-  "dialogSelectFolderTitle": "เลือกโฟลเดอร์",
   "actionSave": "บันทึก",
   "settingsLogsShare": "แชร์ล็อก",
-  "logUnavailableGameNotInstalled": "ไม่พบ Wuthering Waves เวอร์ชันสากลในอุปกรณ์นี้ เมื่อติดตั้งแล้วให้กลับมาที่นี่ ระบบจะตรวจหาให้อัตโนมัติ",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "ตรวจหาอีกครั้ง",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "อุปกรณ์นี้มี Wuthering Waves ติดตั้งอยู่มากกว่าหนึ่งเวอร์ชัน ต้องการอ่านบันทึกจากเวอร์ชันใด",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "เวอร์ชัน Google Play",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "เวอร์ชัน Galaxy Store",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "เวอร์ชัน Wuthering Waves: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "สลับเวอร์ชัน",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

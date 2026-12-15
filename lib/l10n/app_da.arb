@@ -199,51 +199,6 @@
   "progressFailed": "Mislykkedes",
   "progressOpenGameHint": "Åbn Wuthering Waves → Convene → Convene Records",
   "progressFallbackHint": "(Den tidligere URL til Convene-historikken er udløbet. Åbn siden Convene Records igen.)",
-  "progressCaptureUnavailableHint": "Opsnapningshjælperen kunne ikke startes (Windows-tilladelsesprompten er muligvis blevet afvist). Der søges nu kun i spillets logfil. Åbn siden Convene Records i spillet.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "Opsnapningshjælperen kunne ikke startes (Windows-tilladelsesprompten er muligvis blevet afvist), og spilmappen blev ikke fundet. Tryk på \"Vælg spilmappe\" nedenfor for at angive den manuelt, eller annuller, tryk på \"Opdater\" igen, og vælg \"Ja\" i tilladelsesprompten.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "Har du åbnet Convene Records, men der sker ingenting?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "Convene-historik ikke registreret",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "Spilmappen til Wuthering Waves blev ikke fundet. Når du har valgt den, kan værktøjet også hente URL'en til Convene-historikken fra spillets logfil.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "Spilmappe i brug: {path}. Hvis stien er forkert (fx hvis spillet er installeret flere gange), skal du trykke på \"Vælg igen\".",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "Spilmappen er gemt. Gå tilbage til spillet, og åbn Convene Records én gang til.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "Der blev ikke fundet nogen logfil fra spillet i denne mappe. Vælg mappen \"Wuthering Waves Game\".",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "Vælg spilmappe",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "Vælg igen",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "Henter: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "Konverteringen mislykkedes; data er uændrede. Tjek din forbindelse, og prøv igen.",
   "settingsDataManagement": "Datahåndtering",
-  "settingsGameDir": "Spilmappe",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "Fundet automatisk: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "Angivet manuelt: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "Spilmappe ikke fundet",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "Ryd",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "Cloudsynkronisering",
   "cloudSyncIntro": "Tilknyt din Google-konto for automatisk at sikkerhedskopiere Convene-poster til dit Google Drive og holde flere enheder synkroniseret.",
   "cloudSyncUnconfigured": "Denne build har ingen Google OAuth-loginoplysninger; cloudsynkronisering er ikke tilgængelig.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "Vælg en kildeplatform",
   "platformPickerRequestHint": "Mangler den platform, du ønsker?",
   "platformPickerRequestLink": "Opret et Issue og fortæl os det",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "Opret delingsbillede",
   "shareImageDialogTitle": "Indstillinger for delingsbillede",
   "shareImageThemeLabel": "Tema",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "Convene",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "Ikon",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "Angiv URL'en til Convene-historikken manuelt",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "Angiv URL'en til Convene-historikken manuelt",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "Indsæt URL'en til Convene-historikken eller en tekst, der indeholder den.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "Indsæt URL...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "Indsæt fra udklipsholder",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Vælg Client.log-fil",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "Hvordan får jeg URL'en?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "Der blev ikke fundet nogen URL til Convene-historik",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "Der er ingen URL til Convene-historik i denne fil. Åbn først Convene Records i spillet, og vælg derefter filen igen.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "Mulighed 1: Flytilstand\n1. Gå til Convene-skærmen i spillet\n2. Slå flytilstand til, og tryk på Convene Records\n3. Siden kan ikke indlæses: tryk længe → Vælg alle → Kopiér\n4. Slå flytilstand fra, og indsæt hele teksten her\n\nMulighed 2: Du har allerede en Client.log-fil\nTryk på \"Vælg Client.log-fil\", så finder appen URL'en for dig.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Vælg filen Client.log\n1. Åbn Convene Records i spillet\n2. Tryk på \"Vælg Client.log-fil\". Den ligger her:\nSpilmappe\\Client\\Saved\\Logs\\Client.log\n\nURL fra et andet værktøj\nEn URL, du har fået med værktøjer som WuWa Tracker, kan indsættes direkte.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "URL'en indeholder loginoplysningerne til din konto. Del den ikke offentligt. Den udløber efter et stykke tid.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "OK",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "Venter på, at du åbner siden Convene Records i spillet...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "Gør klar til at læse spillets logfil...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "URL'en til Convene-historikken kan ikke hentes automatisk",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "Læsning af spillets logfil er ikke konfigureret endnu. Efter en engangsopsætning læses den automatisk ved hver opdatering.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "Trådløs fejlretning virker kun via Wi‑Fi. Når du har forbindelse til Wi‑Fi, fortsætter appen automatisk. Du kan også angive URL'en til Convene-historikken manuelt.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "Root blev fundet, men appen har ikke fået root-adgang. Hvis du vil læse med root, skal du give appen tilladelse i din root-administrator (fx Superuser-listen i Magisk) og komme tilbage; appen prøver igen automatisk.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "På Samsung-enheder: Hvis trådløs fejlretning ikke kan slås til, skal du gå til \"Indstillinger\" → \"Sikkerhed og fortrolighed\" → \"Automatisk blokering\" og slå den fra.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "Kunne ikke oprette forbindelse til trådløs fejlretning. Parringen er muligvis udløbet; par igen. Hvis det stadig ikke virker, understøtter enheden muligvis ikke automatisk læsning. Angiv URL'en manuelt i stedet.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "Din enhed tillader ikke, at appen slår trådløs fejlretning til. Slå det til på siden Trådløs fejlretning, og kom tilbage; appen fortsætter automatisk.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "Dette Wi‑Fi-netværk er endnu ikke tilladt til trådløs fejlretning. Tryk på Tillad i systemprompten (sæt flueben ved \"Tillad altid på dette netværk\", så du ikke bliver spurgt igen), og appen fortsætter automatisk. Hvis du har lukket prompten, skal du trykke på Prøv igen.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "Der kræves lagertilladelse for at læse spillets logfil.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "Denne enhed kan ikke læse spillets logfil automatisk. Angiv URL'en manuelt.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "Åbn Wuthering Waves",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "Åbn Trådløs fejlretning",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "Giv tilladelse",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "Forbindelsen til trådløs fejlretning blev afbrudt. Opretter forbindelse igen... Hvis det ikke lykkes, skal du tjekke dit Wi‑Fi eller angive URL'en manuelt.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "Trådløs fejlretning er stadig slået til. Du kan slå det fra i systemindstillingerne.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "Konfigurer",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "Par igen",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "Læs spillets logfil",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "Start opsætning",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "Angiv URL'en manuelt i stedet",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "Par trådløs fejlretning",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "URL'en til Convene-historikken er modtaget. Hentningen af din Convene-historik starter, når du vender tilbage til appen.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "Del",
   "shareFailed": "Kunne ikke dele",
   "dialogSaveAsTitle": "Gem som",
   "dialogOpenTitle": "Åbn",
-  "dialogSelectFolderTitle": "Vælg mappe",
   "actionSave": "Gem",
   "settingsLogsShare": "Del logs",
-  "logUnavailableGameNotInstalled": "Den globale version af Wuthering Waves blev ikke fundet på denne enhed. Kom tilbage hertil efter installationen, så registreres spillet automatisk.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "Tjek igen",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "Der er installeret mere end én version af Wuthering Waves på denne enhed. Hvilken skal læses?",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Google Play-version",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Galaxy Store-version",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "Wuthering Waves-version: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "Skift version",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

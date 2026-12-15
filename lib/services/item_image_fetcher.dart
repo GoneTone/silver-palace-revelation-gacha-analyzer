@@ -175,7 +175,7 @@ class EncoreCatalog {
   final Map<String, Map<int, String>> nameByKindId;
 
   /// 物品名稱 → (resourceId, kind)；跨 kind union，同名以首個命中為準。
-  /// 供第三方匯入回填缺 id 紀錄（見 `wuwa_tracker_importer`）。
+  /// 供第三方匯入回填缺 id 紀錄。
   final Map<String, ({int id, String kind})> idByName;
 
   /// 查 [kind] 的 [id] 對應 icon URL；查無回 null。

@@ -294,7 +294,8 @@ void main() {
     expect(platform.calls, ['wireless']);
     await tester.tap(find.text(l.setupRetry));
     expect(ctl.calls, contains('retryGrant'));
-    expect(find.text(l.setupUseManual), findsNothing);
+    // 手動輸入網址已隨 Client.log 一起移除。
+    expect(find.text('改用手動輸入網址'), findsNothing);
   });
 
   testWidgets('done pops without starting an update', (tester) async {

@@ -199,51 +199,6 @@
   "progressFailed": "Error",
   "progressOpenGameHint": "Obre Wuthering Waves → Convene → Convene Records",
   "progressFallbackHint": "(L'URL anterior de l'historial de convocacions ha caducat. Torna a obrir la pàgina Convene Records.)",
-  "progressCaptureUnavailableHint": "No s'ha pogut iniciar l'assistent de captura (potser s'ha rebutjat la sol·licitud de permís de Windows). Ara només es detecta a partir del fitxer de registre del joc. Obre la pàgina Convene Records al joc.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "No s'ha pogut iniciar l'assistent de captura (potser s'ha rebutjat la sol·licitud de permís de Windows) i no s'ha trobat la carpeta del joc. Prem «Tria la carpeta del joc» a sota per definir-la manualment, o cancel·la, torna a prémer «Actualitza» i tria «Sí» a la sol·licitud de permís.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "Has obert Convene Records però no passa res?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "No s'ha detectat l'historial de convocacions",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "No s'ha trobat la carpeta del joc Wuthering Waves. Quan la triïs, aquesta eina també podrà obtenir l'URL de l'historial de convocacions des del fitxer de registre del joc.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "Carpeta del joc en ús: {path}. Si aquest camí és incorrecte (per exemple, si tens més d'una còpia del joc instal·lada), prem «Torna a triar».",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "S'ha desat la carpeta del joc. Torna al joc i obre Convene Records una altra vegada.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "No s'ha trobat cap fitxer de registre del joc en aquesta carpeta. Tria la carpeta «Wuthering Waves Game».",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "Tria la carpeta del joc",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "Torna a triar",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "S'està obtenint: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "Ha fallat la conversió; les dades no han canviat. Comprova la connexió i torna-ho a provar.",
   "settingsDataManagement": "Gestió de dades",
-  "settingsGameDir": "Carpeta del joc",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "Detectada automàticament: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "Definida manualment: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "No s'ha trobat la carpeta del joc",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "Esborra",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "Sincronització al núvol",
   "cloudSyncIntro": "Vincula el teu compte de Google per fer còpies de seguretat automàtiques dels registres de convocacions a Google Drive i mantenir diversos dispositius sincronitzats.",
   "cloudSyncUnconfigured": "Aquesta compilació no té credencials de Google OAuth configurades; la sincronització al núvol no està disponible.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "Tria la plataforma d'origen",
   "platformPickerRequestHint": "No trobes la plataforma que vols?",
   "platformPickerRequestLink": "Crea una Issue per fer-nos-ho saber",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "Genera una imatge per compartir",
   "shareImageDialogTitle": "Opcions de la imatge per compartir",
   "shareImageThemeLabel": "Tema",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "Convocació",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "Icona",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "Introdueix manualment l'URL de l'historial de convocacions",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "Introducció manual de l'URL de l'historial de convocacions",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "Enganxa l'URL de l'historial de convocacions o qualsevol text que el contingui.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "Enganxa l'URL...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "Enganxa del porta-retalls",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Tria el fitxer Client.log",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "Com puc obtenir l'URL?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "No s'ha trobat cap URL de l'historial de convocacions",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "Aquest fitxer no conté cap URL de l'historial de convocacions. Obre primer Convene Records al joc i després torna a triar el fitxer.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "Opció 1: Mode d'avió\n1. Al joc, ves a la pantalla Convene\n2. Activa el mode d'avió i toca Convene Records\n3. La pàgina no es carrega: mantén premut → Selecciona-ho tot → Copia\n4. Desactiva el mode d'avió i enganxa aquí tot el text\n\nOpció 2: Ja tens un fitxer Client.log\nToca «Tria el fitxer Client.log» i l'aplicació hi trobarà l'URL.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Tria el fitxer Client.log\n1. Obre Convene Records al joc\n2. Toca «Tria el fitxer Client.log». Es troba a:\nCarpeta del joc\\Client\\Saved\\Logs\\Client.log\n\nURL d'una altra eina\nPots enganxar directament un URL obtingut amb eines com WuWa Tracker.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "L'URL conté les credencials del teu compte. No el comparteixis públicament. Caduca al cap d'un temps.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "D'acord",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "S'està esperant que obris la pàgina Convene Records al joc...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "S'està preparant la lectura del fitxer de registre del joc...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "No es pot obtenir automàticament l'URL de l'historial de convocacions",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "La lectura del fitxer de registre del joc encara no està configurada. Després d'una configuració única, cada actualització el llegirà automàticament.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "La depuració sense fil només funciona amb Wi‑Fi. Quan et connectis a una xarxa Wi‑Fi, l'aplicació continuarà automàticament. També pots introduir manualment l'URL de l'historial de convocacions.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "S'ha detectat root, però aquesta aplicació no té accés root. Per llegir amb root, permet aquesta aplicació al gestor de root (per exemple, la llista de Superusuari de Magisk) i torna; l'aplicació ho tornarà a provar automàticament.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "En dispositius Samsung: si no es pot activar la depuració sense fil, ves a «Ajustos» → «Seguretat i privadesa» → «Bloquejador automàtic» i desactiva'l.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "No s'ha pogut connectar a la depuració sense fil. Potser la vinculació ha caducat; torna a vincular el dispositiu. Si continua sense funcionar, és possible que aquest dispositiu no admeti la lectura automàtica. Introdueix l'URL manualment.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "El dispositiu no permet que aquesta aplicació activi la depuració sense fil. Activa-la a la pàgina Depuració sense fil i torna; l'aplicació continuarà automàticament.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "Aquesta xarxa Wi‑Fi encara no està permesa per a la depuració sense fil. Toca Permet a l'avís del sistema (marca «Permet sempre en aquesta xarxa» perquè no t'ho torni a preguntar) i l'aplicació continuarà automàticament. Si has tancat l'avís, toca Torna-ho a provar.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "Cal el permís d'emmagatzematge per llegir el fitxer de registre del joc.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "Aquest dispositiu no pot llegir automàticament el fitxer de registre del joc. Introdueix l'URL manualment.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "Obre Wuthering Waves",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "Obre Depuració sense fil",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "Concedeix el permís",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "S'ha perdut la connexió de depuració sense fil; s'està tornant a connectar... Si no es recupera, comprova la Wi‑Fi o introdueix l'URL manualment.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "La depuració sense fil continua activada. Pots desactivar-la a la configuració del sistema.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "Configura",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "Torna a vincular",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "Lectura del fitxer de registre del joc",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "Comença la configuració",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "Introdueix l'URL manualment",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "Vincula la depuració sense fil",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "S'ha obtingut l'URL de l'historial de convocacions. L'obtenció de l'historial de convocacions començarà quan tornis a aquesta aplicació.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "Comparteix",
   "shareFailed": "No s'ha pogut compartir",
   "dialogSaveAsTitle": "Desa com a",
   "dialogOpenTitle": "Obre",
-  "dialogSelectFolderTitle": "Tria una carpeta",
   "actionSave": "Desa",
   "settingsLogsShare": "Comparteix els registres",
-  "logUnavailableGameNotInstalled": "No s'ha trobat la versió global de Wuthering Waves en aquest dispositiu. Un cop instal·lada, torna aquí i es detectarà automàticament.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "Torna a comprovar",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "Hi ha més d'una versió de Wuthering Waves instal·lada en aquest dispositiu. Quina vols llegir?",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Versió de Google Play",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Versió de Galaxy Store",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "Versió de Wuthering Waves: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "Canvia de versió",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

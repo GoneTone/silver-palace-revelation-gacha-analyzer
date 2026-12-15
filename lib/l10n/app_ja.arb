@@ -199,51 +199,6 @@
   "progressFailed": "失敗",
   "progressOpenGameHint": "鳴潮 → 集音 → 集音履歴 を開いてください",
   "progressFallbackHint": "（前回の集音履歴の URL が失効しました。集音履歴ページを開き直してください）",
-  "progressCaptureUnavailableHint": "キャプチャ用プログラムを起動できませんでした（Windows の権限確認が拒否された可能性があります）。ゲームのログファイルのみで検出します。ゲームで集音履歴ページを開いてください。",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "キャプチャ用プログラムを起動できず（Windows の権限確認が拒否された可能性があります）、ゲームフォルダも見つかりませんでした。下の「ゲームフォルダを選択」から手動で指定するか、キャンセルして「データ更新」をもう一度押し、権限確認で「はい」を選んでください。",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "集音履歴を開いたのに反応がありませんか？",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "集音履歴を検出できません",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "鳴潮のゲームフォルダが見つかりません。ゲームフォルダを選択すると、ゲームのログファイルからも集音履歴の URL を取得できます。",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "現在読み取っているゲームフォルダ：{path}。パスが正しくない場合（例：ゲームを複数インストールしている）は、「選び直す」を押してください。",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "ゲームフォルダを設定しました。ゲームに戻り、もう一度集音履歴を開いてください。",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "このフォルダにゲームのログファイルが見つかりません。「Wuthering Waves Game」フォルダを選択してください。",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "ゲームフォルダを選択",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "選び直す",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "取得中：{name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "変換に失敗しました。データは変更されていません。接続を確認して再試行してください。",
   "settingsDataManagement": "データ管理",
-  "settingsGameDir": "ゲームフォルダ",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "自動検出：{path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "手動設定：{path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "ゲームフォルダが見つかりません",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "クリア",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "クラウド同期",
   "cloudSyncIntro": "Google アカウントを連携すると、喚起履歴が自動的に Google ドライブへバックアップされ、複数のデバイス間で同期されます。",
   "cloudSyncUnconfigured": "このビルドには Google OAuth 認証情報が設定されていないため、クラウド同期は利用できません。",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "インポート元のプラットフォームを選択",
   "platformPickerRequestHint": "ご希望のプラットフォームがありませんか？",
   "platformPickerRequestLink": "Issue を作成してお知らせください",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "シェア画像を生成",
   "shareImageDialogTitle": "シェア画像の設定",
   "shareImageThemeLabel": "テーマ",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "募集",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "アイコン",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "集音履歴の URL を手動で入力",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "集音履歴の URL を手動で入力",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "集音履歴の URL、または URL を含むテキストを貼り付けてください。",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "URL を貼り付け...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "クリップボードから貼り付け",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Client.log ファイルを選択",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "URL の取得方法",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "集音履歴の URL が見つかりません",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "このファイルに集音履歴の URL が見つかりません。ゲームで集音履歴を開いてから、もう一度選択してください。",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "方法 1：機内モード\n1. ゲームで「集音」画面を開く\n2. 機内モードをオンにしてから「集音履歴」をタップ\n3. 読み込み失敗のページが表示されたら、長押し → すべて選択 → コピー\n4. 機内モードをオフにして、テキストをそのまま貼り付け\n\n方法 2：Client.log ファイルがある場合\n「Client.log ファイルを選択」をタップすると、URL を自動で見つけます。",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Client.log ファイルを選択\n1. ゲームで「集音履歴」を開く\n2. 「Client.log ファイルを選択」をクリック。場所：\nゲームフォルダ\\Client\\Saved\\Logs\\Client.log\n\n他のツールで取得した URL\nWuWa Tracker などで取得した URL もそのまま貼り付けられます。",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "URL にはアカウントの認証情報が含まれます。公開しないでください。URL はしばらくすると無効になります。",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "OK",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "ゲームで集音履歴ページが開かれるのを待っています...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "ゲームのログファイルを読み取る準備をしています...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "集音履歴の URL を自動で取得できません",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "ゲームのログファイルの読み取り方法がまだ設定されていません。一度設定すれば、以降の更新では自動で読み取ります。",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "ワイヤレス デバッグは Wi‑Fi 接続時のみ使えます。Wi‑Fi に接続すると自動で続行します。集音履歴の URL を手動で入力することもできます。",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "root を検出しましたが、このアプリには root 権限が許可されていません。root で読み取るには、root 管理アプリ（Magisk の「スーパーユーザー」など）でこのアプリを許可してから戻ってください。自動で再試行します。",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "Samsung 端末でワイヤレス デバッグをオンにできない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "ワイヤレス デバッグに接続できません。ペア設定が無効になった可能性があります。もう一度ペア設定してください。それでも接続できない場合、このデバイスは自動読み取りに対応していない可能性があります。代わりに URL を手動で入力してください。",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "このデバイスでは、アプリがワイヤレス デバッグを自動でオンにできません。ワイヤレス デバッグの画面でオンにしてからアプリに戻ると、自動で続行します。",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "この Wi‑Fi ではまだワイヤレス デバッグが許可されていません。システムの確認画面で「許可」をタップすると自動で続行します（「このネットワークで常に許可する」にチェックすると次回から確認されません）。確認画面を閉じた場合は「再試行」をタップしてください。",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "ゲームのログファイルを読み取るにはストレージの権限が必要です。",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "このデバイスではゲームのログファイルを自動で読み取れません。URL を手動で入力してください。",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "鳴潮を開く",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "ワイヤレス デバッグを開く",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "権限を許可",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "ワイヤレス デバッグとの接続が切れました。再接続しています...復旧しない場合は Wi‑Fi の接続を確認するか、URL を手動で入力してください。",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "ワイヤレス デバッグはオンのままです。システム設定でオフにできます。",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "読み取り方法を設定",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "もう一度ペア設定",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "ゲームのログファイルの読み取り",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "設定を開始",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "URL を手動で入力する",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "ワイヤレス デバッグのペア設定",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "集音履歴の URL を取得しました。アプリに戻ると集音履歴の取得を開始します。",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "共有",
   "shareFailed": "共有できませんでした",
   "dialogSaveAsTitle": "名前を付けて保存",
   "dialogOpenTitle": "開く",
-  "dialogSelectFolderTitle": "フォルダーの選択",
   "actionSave": "保存",
   "settingsLogsShare": "ログを共有",
-  "logUnavailableGameNotInstalled": "このデバイスにグローバル版の鳴潮が見つかりません。インストール後にここへ戻ると自動で再検出します。",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "再検出",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "このデバイスには鳴潮が複数のバージョンでインストールされています。どのバージョンの記録を読み取りますか？",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Google Play 版",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Galaxy Store 版",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "鳴潮のバージョン：{name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "バージョンを切り替え",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "スマートフォンでは記録を取得できません",
   "androidUpdateUnavailableBody": "技術的な制約により、Android 版では現在、撃幕記録を自動で取得できません。ゲームがスマートフォンに記録ページのアドレスを残さず、記録ページのリンクも一度しか使えないためです。Windows 版で記録を取得し、クラウド同期でスマートフォンから確認してください。"
 }

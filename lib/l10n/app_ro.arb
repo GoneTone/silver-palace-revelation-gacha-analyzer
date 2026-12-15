@@ -199,51 +199,6 @@
   "progressFailed": "Eșuat",
   "progressOpenGameHint": "Deschideți Wuthering Waves → Convene → Convene Records",
   "progressFallbackHint": "(URL-ul anterior al istoricului convocărilor a expirat. Redeschideți pagina Convene Records.)",
-  "progressCaptureUnavailableHint": "Nu s-a putut porni utilitarul de captură (este posibil ca solicitarea de permisiune Windows să fi fost refuzată). Acum se detectează doar din fișierul jurnal al jocului. Deschideți pagina Convene Records în joc.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "Nu s-a putut porni utilitarul de captură (este posibil ca solicitarea de permisiune Windows să fi fost refuzată), iar dosarul jocului nu a fost găsit. Apăsați „Alege dosarul jocului” mai jos pentru a-l seta manual sau anulați, apăsați din nou „Actualizează” și alegeți „Da” în solicitarea de permisiune.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "Ați deschis Convene Records, dar nu se întâmplă nimic?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "Istoricul convocărilor nu a fost detectat",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "Dosarul jocului Wuthering Waves nu a fost găsit. După ce îl alegeți, acest instrument poate obține URL-ul istoricului convocărilor și din fișierul jurnal al jocului.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "Dosarul jocului folosit: {path}. Dacă această cale este greșită (de exemplu, aveți mai multe copii ale jocului instalate), apăsați „Alege din nou”.",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "Dosarul jocului a fost salvat. Reveniți în joc și deschideți încă o dată Convene Records.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "În acest dosar nu s-a găsit niciun fișier jurnal al jocului. Alegeți dosarul „Wuthering Waves Game”.",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "Alege dosarul jocului",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "Alege din nou",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "Se preia: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "Conversia a eșuat; datele nu au fost modificate. Verificați conexiunea și încercați din nou.",
   "settingsDataManagement": "Gestionarea datelor",
-  "settingsGameDir": "Dosarul jocului",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "Detectat automat: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "Setat manual: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "Dosarul jocului nu a fost găsit",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "Șterge",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "Sincronizare în cloud",
   "cloudSyncIntro": "Conectați contul Google pentru a face automat backup înregistrărilor de convocări în Google Drive și a menține mai multe dispozitive sincronizate.",
   "cloudSyncUnconfigured": "Această versiune nu are configurate credențiale Google OAuth; sincronizarea în cloud nu este disponibilă.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "Selectați platforma sursă",
   "platformPickerRequestHint": "Nu găsiți platforma dorită?",
   "platformPickerRequestLink": "Creați un Issue pentru a ne anunța",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "Generează imagine de partajat",
   "shareImageDialogTitle": "Opțiuni imagine de partajat",
   "shareImageThemeLabel": "Temă",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "Convocare",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "Pictogramă",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "Introduceți manual URL-ul istoricului convocărilor",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "Introducere manuală a URL-ului istoricului convocărilor",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "Lipiți URL-ul istoricului convocărilor sau orice text care îl conține.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "Lipiți URL-ul...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "Lipește din clipboard",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Alege fișierul Client.log",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "Cum obțin URL-ul?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "Nu s-a găsit niciun URL al istoricului convocărilor",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "Acest fișier nu conține niciun URL al istoricului convocărilor. Deschideți mai întâi Convene Records în joc, apoi alegeți-l din nou.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "Opțiunea 1: Modul Avion\n1. În joc, accesați ecranul Convene\n2. Activați modul Avion, apoi atingeți Convene Records\n3. Pagina nu se încarcă: atingeți lung → Selectează tot → Copiază\n4. Dezactivați modul Avion și lipiți aici tot textul\n\nOpțiunea 2: Aveți deja un fișier Client.log\nAtingeți „Alege fișierul Client.log”, iar aplicația găsește URL-ul în locul dvs.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Alegeți fișierul Client.log\n1. Deschideți Convene Records în joc\n2. Atingeți „Alege fișierul Client.log”. Acesta se află la:\nDosarul jocului\\Client\\Saved\\Logs\\Client.log\n\nURL de la alt instrument\nUn URL obținut cu instrumente precum WuWa Tracker poate fi lipit direct.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "URL-ul conține credențialele contului dvs. Nu îl partajați public. Expiră după un timp.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "OK",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "Se așteaptă să deschideți pagina Convene Records în joc...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "Se pregătește citirea fișierului jurnal al jocului...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "URL-ul istoricului convocărilor nu poate fi obținut automat",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "Citirea fișierului jurnal al jocului nu este încă configurată. După o configurare unică, fiecare actualizare îl citește automat.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "Remedierea erorilor wireless funcționează doar prin Wi‑Fi. După ce vă conectați la Wi‑Fi, aplicația continuă automat. Puteți introduce și manual URL-ul istoricului convocărilor.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "S-a găsit acces root, dar această aplicație nu a primit acces root. Pentru a citi cu root, permiteți această aplicație în managerul root (de exemplu, lista Superuser din Magisk), apoi reveniți; aplicația reîncearcă automat.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "Pe dispozitivele Samsung: dacă remedierea erorilor wireless nu poate fi activată, accesați „Setări” → „Securitate și confidențialitate” → „Auto Blocker” și dezactivați-l.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "Nu s-a putut conecta la remedierea erorilor wireless. Asocierea poate să fi expirat; asociați din nou. Dacă tot nu funcționează, este posibil ca acest dispozitiv să nu accepte citirea automată. Introduceți manual URL-ul.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "Dispozitivul nu permite acestei aplicații să activeze remedierea erorilor wireless. Activați-o din pagina Remedierea erorilor wireless și reveniți; aplicația continuă automat.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "Această rețea Wi‑Fi nu este încă permisă pentru remedierea erorilor wireless. Atingeți Permiteți în solicitarea sistemului (bifați „Permiteți întotdeauna în această rețea” ca să nu mai fiți întrebat) și aplicația continuă automat. Dacă ați închis solicitarea, atingeți Reîncearcă.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "Este necesară permisiunea de stocare pentru a citi fișierul jurnal al jocului.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "Acest dispozitiv nu poate citi automat fișierul jurnal al jocului. Introduceți manual URL-ul.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "Deschide Wuthering Waves",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "Deschide Remedierea erorilor wireless",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "Acordă permisiunea",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "Conexiunea de remediere a erorilor wireless s-a pierdut, se reconectează... Dacă nu se restabilește, verificați Wi‑Fi-ul sau introduceți manual URL-ul.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "Remedierea erorilor wireless este încă activată. O puteți dezactiva din setările sistemului.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "Configurează",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "Asociază din nou",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "Citirea fișierului jurnal al jocului",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "Începe configurarea",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "Introduceți manual URL-ul",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "Asociere prin remedierea erorilor wireless",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "URL-ul istoricului convocărilor a fost obținut. Preluarea istoricului convocărilor începe când reveniți în această aplicație.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "Distribuie",
   "shareFailed": "Distribuirea a eșuat",
   "dialogSaveAsTitle": "Salvează ca",
   "dialogOpenTitle": "Deschide",
-  "dialogSelectFolderTitle": "Selectați dosarul",
   "actionSave": "Salvează",
   "settingsLogsShare": "Distribuie jurnalele",
-  "logUnavailableGameNotInstalled": "Versiunea globală Wuthering Waves nu a fost găsită pe acest dispozitiv. După instalare, reveniți aici și jocul va fi detectat automat.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "Verificați din nou",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "Pe acest dispozitiv sunt instalate mai multe versiuni de Wuthering Waves. Pe care doriți să o citiți?",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Versiunea Google Play",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Versiunea Galaxy Store",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "Versiunea Wuthering Waves: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "Schimbați versiunea",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

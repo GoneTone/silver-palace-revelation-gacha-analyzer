@@ -199,51 +199,6 @@
   "progressFailed": "Başarısız",
   "progressOpenGameHint": "Wuthering Waves'i açın → Convene → Convene Records",
   "progressFallbackHint": "(Önceki çağrı geçmişi URL'sinin süresi doldu. Lütfen Convene Records sayfasını yeniden açın.)",
-  "progressCaptureUnavailableHint": "Yakalama yardımcısı başlatılamadı (Windows izin istemi reddedilmiş olabilir). Şu anda yalnızca oyunun günlük dosyasından algılama yapılıyor. Lütfen oyunda Convene Records sayfasını açın.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "Yakalama yardımcısı başlatılamadı (Windows izin istemi reddedilmiş olabilir) ve oyun klasörü bulunamadı. Klasörü elle ayarlamak için aşağıdaki \"Oyun klasörünü seç\" düğmesine basın ya da iptal edip yeniden \"Güncelle\"ye basın ve izin isteminde \"Evet\"i seçin.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "Convene Records sayfasını açtınız ama hiçbir şey olmuyor mu?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "Çağrı geçmişi algılanmadı",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "Wuthering Waves oyun klasörü bulunamadı. Klasörü seçtiğinizde bu araç çağrı geçmişi URL'sini oyunun günlük dosyasından da alabilir.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "Kullanılan oyun klasörü: {path}. Bu yol yanlışsa (örneğin oyunun birden fazla kopyası yüklüyse) \"Yeniden seç\"e basın.",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "Oyun klasörü kaydedildi. Oyuna dönüp Convene Records sayfasını bir kez daha açın.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "Bu klasörde oyun günlük dosyası bulunamadı. Lütfen \"Wuthering Waves Game\" klasörünü seçin.",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "Oyun klasörünü seç",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "Yeniden seç",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "Alınıyor: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "Dönüştürme başarısız oldu; veriler değişmedi. Bağlantınızı kontrol edip tekrar deneyin.",
   "settingsDataManagement": "Veri yönetimi",
-  "settingsGameDir": "Oyun klasörü",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "Otomatik algılandı: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "Elle ayarlandı: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "Oyun klasörü bulunamadı",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "Temizle",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "Bulut eşitleme",
   "cloudSyncIntro": "Çağrı kayıtlarınızı Google Drive'ınıza otomatik olarak yedeklemek ve birden fazla cihazı eşit tutmak için Google hesabınızı bağlayın.",
   "cloudSyncUnconfigured": "Bu sürümde Google OAuth kimlik bilgileri yapılandırılmamış; bulut eşitleme kullanılamıyor.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "Kaynak platform seçin",
   "platformPickerRequestHint": "İstediğiniz platform listede yok mu?",
   "platformPickerRequestLink": "Bize bildirmek için bir Issue oluşturun",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "Paylaşım görseli oluştur",
   "shareImageDialogTitle": "Paylaşım görseli seçenekleri",
   "shareImageThemeLabel": "Tema",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "Çağrı",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "Simge",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "Çağrı geçmişi URL'sini elle gir",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "Çağrı Geçmişi URL'sini Elle Gir",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "Çağrı geçmişi URL'sini veya onu içeren herhangi bir metni yapıştırın.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "URL yapıştırın...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "Panodan yapıştır",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Client.log dosyasını seç",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "URL'yi nasıl alırım?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "Çağrı geçmişi URL'si bulunamadı",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "Bu dosyada çağrı geçmişi URL'si yok. Önce oyunda Convene Records sayfasını açın, ardından dosyayı yeniden seçin.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "Yöntem 1: Uçak modu\n1. Oyunda Convene ekranına gidin\n2. Uçak modunu açın, ardından Convene Records düğmesine dokunun\n3. Sayfa yüklenemez: uzun basın → Tümünü seç → Kopyala\n4. Uçak modunu kapatın ve metnin tamamını buraya yapıştırın\n\nYöntem 2: Zaten bir Client.log dosyanız var\n\"Client.log dosyasını seç\"e dokunun, uygulama URL'yi sizin için bulur.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Client.log dosyasını seçin\n1. Oyunda Convene Records sayfasını açın\n2. \"Client.log dosyasını seç\"e dokunun. Dosyanın konumu:\nOyun klasörü\\Client\\Saved\\Logs\\Client.log\n\nBaşka bir araçtan alınan URL\nWuWa Tracker gibi araçlarla alınan bir URL doğrudan yapıştırılabilir.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "URL, hesabınızın kimlik bilgilerini içerir. Herkese açık şekilde paylaşmayın. Bir süre sonra geçerliliğini yitirir.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "Tamam",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "Oyunda Convene Records sayfasını açmanız bekleniyor...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "Oyun günlük dosyasını okumaya hazırlanılıyor...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "Çağrı geçmişi URL'si otomatik olarak alınamıyor",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "Oyun günlük dosyasını okuma henüz ayarlanmadı. Tek seferlik bir kurulumdan sonra her güncellemede otomatik olarak okunur.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "Kablosuz hata ayıklama yalnızca Wi‑Fi'de çalışır. Wi‑Fi'ye bağlandığınızda uygulama otomatik olarak devam eder. Çağrı geçmişi URL'sini elle de girebilirsiniz.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "Root bulundu ancak bu uygulamaya root erişimi verilmedi. Root ile okumak için root yöneticinizde (örneğin Magisk'in Superuser listesi) bu uygulamaya izin verip geri dönün; uygulama otomatik olarak yeniden dener.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "Samsung cihazlarda kablosuz hata ayıklama açılamıyorsa \"Ayarlar\" → \"Güvenlik ve gizlilik\" → \"Otomatik Engelleyici\" bölümüne gidip kapatın.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "Kablosuz hata ayıklamaya bağlanılamadı. Eşlemenin süresi dolmuş olabilir; lütfen yeniden eşleyin. Hâlâ çalışmıyorsa bu cihaz otomatik okumayı desteklemiyor olabilir. Bunun yerine URL'yi elle girin.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "Cihazınız bu uygulamanın kablosuz hata ayıklamayı açmasına izin vermiyor. Kablosuz hata ayıklama sayfasından açıp geri dönün; uygulama otomatik olarak devam eder.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "Bu Wi‑Fi ağına henüz kablosuz hata ayıklama için izin verilmedi. Sistem isteminde \"İzin ver\"e dokunun (tekrar sorulmaması için \"Bu ağda her zaman izin ver\"i işaretleyin), uygulama otomatik olarak devam eder. İstemi kapattıysanız \"Yeniden dene\"ye dokunun.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "Oyun günlük dosyasını okumak için depolama izni gerekiyor.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "Bu cihaz oyun günlük dosyasını otomatik olarak okuyamıyor. Lütfen URL'yi elle girin.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "Wuthering Waves'i aç",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "Kablosuz hata ayıklamayı aç",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "İzin ver",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "Kablosuz hata ayıklama bağlantısı koptu, yeniden bağlanılıyor... Düzelmezse Wi‑Fi bağlantınızı kontrol edin veya URL'yi elle girin.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "Kablosuz hata ayıklama hâlâ açık. Sistem ayarlarından kapatabilirsiniz.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "Kur",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "Yeniden eşle",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "Oyun Günlük Dosyasını Oku",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "Kurulumu başlat",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "Bunun yerine URL'yi elle gir",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "Kablosuz Hata Ayıklamayı Eşle",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "Çağrı geçmişi URL'si alındı. Bu uygulamaya döndüğünüzde çağrı geçmişiniz alınmaya başlayacak.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "Paylaş",
   "shareFailed": "Paylaşılamadı",
   "dialogSaveAsTitle": "Farklı kaydet",
   "dialogOpenTitle": "Aç",
-  "dialogSelectFolderTitle": "Klasör seç",
   "actionSave": "Kaydet",
   "settingsLogsShare": "Günlükleri paylaş",
-  "logUnavailableGameNotInstalled": "Bu cihazda Wuthering Waves'in global sürümü bulunamadı. Yükledikten sonra buraya dönün, oyun otomatik olarak algılanır.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "Yeniden kontrol et",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "Bu cihazda Wuthering Waves'in birden fazla sürümü yüklü. Hangisi okunsun?",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Google Play sürümü",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Galaxy Store sürümü",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "Wuthering Waves sürümü: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "Sürümü değiştir",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

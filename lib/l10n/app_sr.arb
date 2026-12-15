@@ -199,51 +199,6 @@
   "progressFailed": "Неуспешно",
   "progressOpenGameHint": "Отворите Wuthering Waves → Convene → Convene Records",
   "progressFallbackHint": "(Претходни URL историје сазива је истекао. Поново отворите страницу Convene Records.)",
-  "progressCaptureUnavailableHint": "Помоћник за пресретање није могао да се покрене (можда је Windows захтев за дозволу одбијен). Сада се претражује само лог датотека игре. Отворите страницу Convene Records у игри.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "Помоћник за пресретање није могао да се покрене (можда је Windows захтев за дозволу одбијен), а фасцикла игре није пронађена. Притисните „Изабери фасциклу игре“ испод да бисте је ручно подесили, или откажите, поново притисните „Ажурирај“ и изаберите „Да“ у захтеву за дозволу.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "Отворили сте страницу Convene Records, али ништа се не дешава?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "Историја сазива није откривена",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "Фасцикла игре Wuthering Waves није пронађена. Када је изаберете, ова алатка може да добије URL историје сазива и из лог датотеке игре.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "Користи се фасцикла игре: {path}. Ако је путања погрешна (на пример, инсталирано је више примерака игре), притисните „Изабери поново“.",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "Фасцикла игре је сачувана. Вратите се у игру и још једном отворите страницу Convene Records.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "У овој фасцикли није пронађена лог датотека игре. Изаберите фасциклу „Wuthering Waves Game“.",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "Изабери фасциклу игре",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "Изабери поново",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "Преузимање: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "Претварање није успело, подаци нису промењени. Проверите везу и покушајте поново.",
   "settingsDataManagement": "Управљање подацима",
-  "settingsGameDir": "Фасцикла игре",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "Аутоматски откривено: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "Ручно подешено: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "Фасцикла игре није пронађена",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "Обриши",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "Синхронизација у облаку",
   "cloudSyncIntro": "Повежите Google налог да би се записи сазива аутоматски чували на вашем Google Drive-у и синхронизовали између уређаја.",
   "cloudSyncUnconfigured": "Ова верзија нема подешене Google OAuth акредитиве, синхронизација у облаку није доступна.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "Изаберите изворну платформу",
   "platformPickerRequestHint": "Нема платформе коју желите?",
   "platformPickerRequestLink": "Направите Issue и јавите нам",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "Направи слику за дељење",
   "shareImageDialogTitle": "Опције слике за дељење",
   "shareImageThemeLabel": "Тема",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "Сазив",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "Икона",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "Ручно унеси URL историје сазива",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "Ручни унос URL-а историје сазива",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "Налепите URL историје сазива или било који текст који га садржи.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "Налепите URL...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "Налепи из привремене меморије",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Изабери датотеку Client.log",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "Како да добијем URL?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "URL историје сазива није пронађен",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "У овој датотеци нема URL-а историје сазива. Прво отворите страницу Convene Records у игри, па поново изаберите датотеку.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "Начин 1: режим рада у авиону\n1. У игри идите на екран Convene\n2. Укључите режим рада у авиону, па додирните „Convene Records“\n3. Страница неће успети да се учита: дуги притисак → „Изабери све“ → „Копирај“\n4. Искључите режим рада у авиону и налепите цео текст овде\n\nНачин 2: већ имате датотеку Client.log\nДодирните „Изабери датотеку Client.log“ и апликација ће сама пронаћи URL.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Изаберите датотеку Client.log\n1. Отворите страницу Convene Records у игри\n2. Додирните „Изабери датотеку Client.log“. Налази се на:\nФасцикла игре\\Client\\Saved\\Logs\\Client.log\n\nURL из друге алатке\nURL добијен помоћу алатки као што је WuWa Tracker може се директно налепити.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "URL садржи акредитиве вашег налога. Немојте га јавно делити. Истиче након неког времена.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "У реду",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "Чека се да у игри отворите страницу Convene Records...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "Припрема за читање лог датотеке игре...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "URL историје сазива не може аутоматски да се добије",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "Читање лог датотеке игре још није подешено. Након једнократног подешавања, свако ажурирање ће је читати аутоматски.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "Бежично отклањање грешака ради само на Wi‑Fi мрежи. Чим се повежете на Wi‑Fi, апликација ће аутоматски наставити. URL историје сазива можете унети и ручно.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "Root је пронађен, али овој апликацији није одобрен root приступ. Да бисте читали помоћу root-а, дозволите ову апликацију у root менаџеру (на пример, на Superuser листи у Magisk-у), па се вратите; апликација ће аутоматски покушати поново.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "На Samsung уређајима: ако не може да се укључи бежично отклањање грешака, идите у „Подешавања“ → „Заштита и приватност“ → „Аутоматско блокирање“ и искључите га.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "Повезивање са бежичним отклањањем грешака није успело. Упаривање је можда истекло; упарите поново. Ако и даље не ради, овај уређај можда не подржава аутоматско читање. Унесите URL ручно.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "Уређај не дозвољава овој апликацији да укључи бежично отклањање грешака. Укључите га на страници „Бежично отклањање грешака“ и вратите се; апликација ће аутоматски наставити.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "Ова Wi‑Fi мрежа још није дозвољена за бежично отклањање грешака. Додирните „Дозволи“ у системском упиту (означите „Увек дозволи на овој мрежи“ да више не пита) и апликација ће аутоматски наставити. Ако сте затворили упит, додирните „Покушај поново“.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "За читање лог датотеке игре потребна је дозвола за складиште.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "Овај уређај не може аутоматски да чита лог датотеку игре. Унесите URL ручно.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "Отвори Wuthering Waves",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "Отвори бежично отклањање грешака",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "Одобри дозволу",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "Веза са бежичним отклањањем грешака је прекинута, поновно повезивање... Ако се не опорави, проверите Wi‑Fi или унесите URL ручно.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "Бежично отклањање грешака је и даље укључено. Можете га искључити у системским подешавањима.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "Подеси",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "Упари поново",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "Читање лог датотеке игре",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "Започни подешавање",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "Уместо тога унеси URL ручно",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "Упаривање бежичног отклањања грешака",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "URL историје сазива је добијен. Преузимање историје сазива почиње када се вратите у ову апликацију.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "Дели",
   "shareFailed": "Дељење није успело",
   "dialogSaveAsTitle": "Сачувај као",
   "dialogOpenTitle": "Отвори",
-  "dialogSelectFolderTitle": "Изаберите фасциклу",
   "actionSave": "Сачувај",
   "settingsLogsShare": "Дели евиденције",
-  "logUnavailableGameNotInstalled": "Глобална верзија игре Wuthering Waves није пронађена на овом уређају. Након инсталације вратите се овде и игра ће бити аутоматски откривена.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "Провери поново",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "На овом уређају је инсталирано више верзија игре Wuthering Waves. Коју треба читати?",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Google Play верзија",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Galaxy Store верзија",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "Верзија игре Wuthering Waves: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "Промени верзију",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

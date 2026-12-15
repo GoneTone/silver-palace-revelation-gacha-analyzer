@@ -199,51 +199,6 @@
   "progressFailed": "Sikertelen",
   "progressOpenGameHint": "Nyissa meg: Wuthering Waves → Convene → Convene Records",
   "progressFallbackHint": "(Az idézési előzmények előző URL-je lejárt. Nyissa meg újra a Convene Records oldalt.)",
-  "progressCaptureUnavailableHint": "Nem sikerült elindítani a rögzítő segédprogramot (lehet, hogy elutasította a Windows engedélykérését). Az észlelés most csak a játék naplófájljából történik. Nyissa meg a játékban a Convene Records oldalt.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "Nem sikerült elindítani a rögzítő segédprogramot (lehet, hogy elutasította a Windows engedélykérését), és a játék mappája sem található. Nyomja meg lent a „Játékmappa kiválasztása” gombot a kézi beállításhoz, vagy válassza a Mégse lehetőséget, nyomja meg újra a „Frissítés” gombot, és az engedélykérésben válassza az „Igen” lehetőséget.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "Megnyitotta a Convene Records oldalt, de semmi sem történik?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "Nem észlelhetők az idézési előzmények",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "Nem található a Wuthering Waves játékmappája. Ha kiválasztja, az eszköz a játék naplófájljából is meg tudja szerezni az idézési előzmények URL-jét.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "Használt játékmappa: {path}. Ha ez az útvonal hibás (például a játék több példánya is telepítve van), nyomja meg az „Újraválasztás” gombot.",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "A játékmappa mentve. Térjen vissza a játékba, és nyissa meg még egyszer a Convene Records oldalt.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "Ebben a mappában nem található a játék naplófájlja. Válassza ki a „Wuthering Waves Game” mappát.",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "Játékmappa kiválasztása",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "Újraválasztás",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "Lekérés: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "Az átalakítás sikertelen; az adatok nem változtak. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "settingsDataManagement": "Adatkezelés",
-  "settingsGameDir": "Játékmappa",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "Automatikusan észlelve: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "Kézzel beállítva: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "A játékmappa nem található",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "Törlés",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "Felhőszinkronizálás",
   "cloudSyncIntro": "Kapcsolja össze Google-fiókját, hogy az idézési rekordokról automatikusan biztonsági mentés készüljön a Google Drive-ra, és több eszköz is szinkronban maradjon.",
   "cloudSyncUnconfigured": "Ebben a buildben nincsenek beállítva Google OAuth hitelesítő adatok; a felhőszinkronizálás nem érhető el.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "Válassza ki a forrásplatformot",
   "platformPickerRequestHint": "Nem találja a kívánt platformot?",
   "platformPickerRequestLink": "Hozzon létre egy Issue-t, és jelezze nekünk",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "Megosztható kép készítése",
   "shareImageDialogTitle": "Megosztható kép beállításai",
   "shareImageThemeLabel": "Téma",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "Idézés",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "Ikon",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "Az idézési előzmények URL-jének kézi megadása",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "Az idézési előzmények URL-jének kézi megadása",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "Illessze be az idézési előzmények URL-jét, vagy bármilyen szöveget, amely tartalmazza.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "URL beillesztése...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "Beillesztés a vágólapról",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Client.log fájl kiválasztása",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "Hogyan szerezhetem meg az URL-t?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "Nem található idézési előzmény URL",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "Ebben a fájlban nincs idézési előzmény URL. Először nyissa meg a Convene Records oldalt a játékban, majd válassza ki újra a fájlt.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "1. módszer: Repülőgép üzemmód\n1. A játékban lépjen a Convene képernyőre\n2. Kapcsolja be a repülőgép üzemmódot, majd koppintson a Convene Records elemre\n3. Az oldal nem töltődik be: nyomja le hosszan → Összes kijelölése → Másolás\n4. Kapcsolja ki a repülőgép üzemmódot, és illessze be ide a teljes szöveget\n\n2. módszer: Már van Client.log fájlja\nKoppintson a „Client.log fájl kiválasztása” gombra, és az alkalmazás megkeresi az URL-t.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Client.log fájl kiválasztása\n1. Nyissa meg a Convene Records oldalt a játékban\n2. Kattintson a „Client.log fájl kiválasztása” gombra. A fájl helye:\nJátékmappa\\Client\\Saved\\Logs\\Client.log\n\nURL másik eszközből\nA például WuWa Trackerrel megszerzett URL közvetlenül is beilleszthető.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "Az URL a fiókja hitelesítő adatait tartalmazza. Ne ossza meg nyilvánosan. Egy idő után lejár.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "OK",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "Várakozás arra, hogy megnyissa a játékban a Convene Records oldalt...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "A játék naplófájljának beolvasása előkészítés alatt...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "Az idézési előzmények URL-je nem szerezhető meg automatikusan",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "A játék naplófájljának beolvasása még nincs beállítva. Egyszeri beállítás után minden frissítés automatikusan beolvassa.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "A vezeték nélküli hibakeresés csak Wi‑Fi-n működik. Amint Wi‑Fi-hálózathoz csatlakozik, az alkalmazás automatikusan folytatja. Az idézési előzmények URL-jét kézzel is megadhatja.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "Root észlelhető, de ez az alkalmazás nem kapott root-hozzáférést. A roottal történő beolvasáshoz engedélyezze az alkalmazást a rootkezelőben (például a Magisk Superuser listájában), majd térjen vissza; az alkalmazás automatikusan újrapróbálja.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "Samsung-eszközökön: Ha a vezeték nélküli hibakeresés nem kapcsolható be, nyissa meg a „Beállítások” → „Biztonság és adatvédelem” → „Autoblokkoló” menüt, és kapcsolja ki.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "Nem sikerült csatlakozni a vezeték nélküli hibakereséshez. Lehet, hogy a párosítás lejárt; párosítsa újra. Ha továbbra sem működik, előfordulhat, hogy az eszköz nem támogatja az automatikus beolvasást. Adja meg inkább kézzel az URL-t.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "Az eszköze nem engedi, hogy ez az alkalmazás bekapcsolja a vezeték nélküli hibakeresést. Kapcsolja be a Vezeték nélküli hibakeresés oldalon, majd térjen vissza; az alkalmazás automatikusan folytatja.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "Ez a Wi‑Fi-hálózat még nincs engedélyezve a vezeték nélküli hibakereséshez. Koppintson az Engedélyezés gombra a rendszerüzenetben (jelölje be a „Mindig engedélyezés ezen a hálózaton” lehetőséget, hogy ne kérdezzen újra), és az alkalmazás automatikusan folytatja. Ha bezárta az üzenetet, koppintson az Újra gombra.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "A játék naplófájljának beolvasásához tárhely-engedély szükséges.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "Ez az eszköz nem tudja automatikusan beolvasni a játék naplófájlját. Adja meg kézzel az URL-t.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "Wuthering Waves megnyitása",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "Vezeték nélküli hibakeresés megnyitása",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "Engedély megadása",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "Megszakadt a kapcsolat a vezeték nélküli hibakereséssel, újracsatlakozás... Ha nem áll helyre, ellenőrizze a Wi‑Fi-t, vagy adja meg kézzel az URL-t.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "A vezeték nélküli hibakeresés még be van kapcsolva. A rendszerbeállításokban kikapcsolhatja.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "Beállítás",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "Újrapárosítás",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "A játék naplófájljának beolvasása",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "Beállítás indítása",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "Inkább az URL kézi megadása",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "Vezeték nélküli hibakeresés párosítása",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "Az idézési előzmények URL-je megvan. Az idézési előzmények lekérése akkor indul, amikor visszatér az alkalmazásba.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "Megosztás",
   "shareFailed": "Nem sikerült megosztani",
   "dialogSaveAsTitle": "Mentés másként",
   "dialogOpenTitle": "Megnyitás",
-  "dialogSelectFolderTitle": "Mappa kiválasztása",
   "actionSave": "Mentés",
   "settingsLogsShare": "Naplók megosztása",
-  "logUnavailableGameNotInstalled": "A Wuthering Waves globális verziója nem található ezen az eszközön. Telepítés után térjen vissza ide, és az alkalmazás automatikusan felismeri a játékot.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "Újbóli ellenőrzés",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "Ezen az eszközön a Wuthering Waves több verziója is telepítve van. Melyiket olvassa be az alkalmazás?",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Google Play-verzió",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Galaxy Store-verzió",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "Wuthering Waves-verzió: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "Verzió váltása",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

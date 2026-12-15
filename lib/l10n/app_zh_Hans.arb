@@ -195,51 +195,6 @@
   "progressFailed": "失败",
   "progressOpenGameHint": "请打开鸣潮 → 唤取 → 唤取记录",
   "progressFallbackHint": "（先前的唤取记录网址已失效，需重新获取）",
-  "progressCaptureUnavailableHint": "无法启动拦截程序（可能是 Windows 权限提示被拒绝），改为只从游戏 log 文件检测。请在游戏中打开唤取记录页。",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "无法启动拦截程序（可能是 Windows 权限提示被拒绝），也找不到游戏文件夹。请按下方「选择游戏文件夹」手动指定；或取消后再按一次「更新数据」，并在权限提示中选「是」。",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "已经打开唤取记录，却一直没有反应？",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "检测不到唤取记录",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "找不到鸣潮的游戏文件夹。选择游戏文件夹后，本工具也能改从游戏 log 文件获取唤取记录网址。",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "当前读取的游戏文件夹：{path}。若路径不正确（例如电脑上装了多份游戏），请按「重新选择」。",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "已设置游戏文件夹。请回到游戏，再打开一次唤取记录。",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "这个文件夹里找不到游戏 log 文件，请选择「Wuthering Waves Game」文件夹。",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "选择游戏文件夹",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "重新选择",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "正在抓取：{name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -377,36 +332,6 @@
   },
   "settingsDataLanguageUnifyFailed": "转换失败，数据未变更。请检查网络后重试。",
   "settingsDataManagement": "数据管理",
-  "settingsGameDir": "游戏文件夹",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "自动检测：{path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "手动设置：{path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "找不到游戏文件夹",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "清除",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "云端同步",
   "cloudSyncIntro": "关联 Google 账号后，唤取记录会自动备份到你的 Google 云端硬盘，并在多台设备间同步。",
   "cloudSyncUnconfigured": "此构建未设置 Google OAuth 凭据，云端同步无法使用。",
@@ -808,8 +733,6 @@
   "platformPickerTitle": "选择导入来源平台",
   "platformPickerRequestHint": "没有您想要的平台吗？",
   "platformPickerRequestLink": "创建 Issue 告诉我们",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "生成分享图",
   "shareImageDialogTitle": "分享图设置",
   "shareImageThemeLabel": "主题",
@@ -1126,10 +1049,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "唤取",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "图标",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1203,133 +1122,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "手动输入唤取记录网址",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "手动输入唤取记录网址",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "粘贴唤取记录的网址，或包含网址的整段文字。",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "粘贴网址...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "从剪贴板粘贴",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "选择 Client.log 文件",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "如何获取网址？",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "找不到唤取记录网址",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "这个文件里找不到唤取记录网址，请先在游戏打开唤取记录再选一次。",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "方法一：飞行模式\n1. 在游戏进入「唤取」画面\n2. 开启飞行模式，再点「唤取记录」\n3. 页面会显示加载失败：长按 → 全选 → 复制\n4. 关闭飞行模式，回来粘贴整段文字\n\n方法二：已有 Client.log 文件\n点「选择 Client.log 文件」，本程序会自动找出网址。",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "选择 Client.log 文件\n1. 在游戏打开「唤取记录」\n2. 点「选择 Client.log 文件」，位置在：\n游戏文件夹\\Client\\Saved\\Logs\\Client.log\n\n其他工具获取的网址\n例如 WuWa Tracker 获取的网址，可以直接粘贴。",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "网址含有账号凭证，请勿公开分享。网址过一段时间会失效。",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "确定",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "等待在游戏中打开唤取记录页...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "正在准备读取游戏 log 文件...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "无法自动获取唤取记录网址",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "尚未设置读取游戏 log 文件的方式。设置一次之后，每次更新都会自动读取。",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "无线调试只能在连上 Wi‑Fi 时使用。连上 Wi‑Fi 后就会自动继续，也可以改用手动输入唤取记录网址。",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "检测到 root，但本 App 没有获得 root 授权。如果要用 root 读取，请到 root 工具（例如 Magisk 的“超级用户”）允许本 App，回到本 App 就会自动重试。",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "三星设备如果无法开启无线调试，请到「设置」→「安全与隐私」→「自动拦截程序」把它关闭。",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "连不上无线调试。可能是配对已失效，请重新配对。如果还是不行，这台设备可能无法自动读取，请改用手动输入网址。",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "你的设备不允许本 App 自动开启无线调试。请在无线调试页面打开开关，再回到本 App，就会自动继续。",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "这个 Wi‑Fi 还没允许无线调试。请在系统窗口点“允许”（勾选“始终允许通过此网络”之后就不会再问），就会自动继续。如果已经关闭窗口，请点“重试”。",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "需要存储空间权限才能读取游戏 log 文件。",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "这台设备无法自动读取游戏 log 文件，请改用手动输入网址。",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "打开鸣潮",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "前往无线调试",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "重新授权",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "与无线调试的连接中断，正在重新连接...如果一直无法恢复，请确认 Wi‑Fi 是否连接，或改用手动输入网址。",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "无线调试仍是开启的，可以到系统设置自行关闭。",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "设置读取方式",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "重新配对",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "读取游戏 log 文件",
   "@setupTitle": {
@@ -1362,10 +1157,6 @@
   "setupStart": "开始设置",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "改用手动输入网址",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "配对无线调试",
   "@setupPairTitle": {
@@ -1593,51 +1384,12 @@
       }
     }
   },
-  "progressCredentialReady": "已获取唤取记录网址，回到本 App 后就会开始抓取唤取记录。",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "分享",
   "shareFailed": "无法分享",
   "dialogSaveAsTitle": "另存为",
   "dialogOpenTitle": "打开",
-  "dialogSelectFolderTitle": "选择文件夹",
   "actionSave": "保存",
   "settingsLogsShare": "分享日志",
-  "logUnavailableGameNotInstalled": "这台设备上找不到国际服鸣潮，装好后回到这里会自动重新检测。",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "重新检测",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "这台设备装了多个版本的鸣潮，要读取哪一个版本的记录？",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Google Play 版",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Galaxy Store 版",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "鸣潮版本：{name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "切换版本",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "无法在手机上获取记录",
   "androidUpdateUnavailableBody": "由于技术限制，Android 版目前无法自动获取破幕记录：游戏在手机上不会留下记录页的网址，记录页的链接也只能使用一次。请在电脑版获取记录后，通过云同步在手机上查看。"
 }

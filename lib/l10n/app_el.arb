@@ -199,51 +199,6 @@
   "progressFailed": "Απέτυχε",
   "progressOpenGameHint": "Ανοίξτε Wuthering Waves → Convene → Convene Records",
   "progressFallbackHint": "(Η προηγούμενη διεύθυνση URL ιστορικού Convene έληξε. Ανοίξτε ξανά τη σελίδα Convene Records.)",
-  "progressCaptureUnavailableHint": "Δεν ήταν δυνατή η εκκίνηση του βοηθού καταγραφής (ίσως απορρίφθηκε το αίτημα δικαιωμάτων των Windows). Γίνεται πλέον ανίχνευση μόνο από το αρχείο καταγραφής του παιχνιδιού. Ανοίξτε τη σελίδα Convene Records στο παιχνίδι.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "Δεν ήταν δυνατή η εκκίνηση του βοηθού καταγραφής (ίσως απορρίφθηκε το αίτημα δικαιωμάτων των Windows) και δεν βρέθηκε ο φάκελος του παιχνιδιού. Πατήστε «Επιλογή φακέλου παιχνιδιού» παρακάτω για να τον ορίσετε χειροκίνητα ή ακυρώστε, πατήστε ξανά «Ενημέρωση» και επιλέξτε «Ναι» στο αίτημα δικαιωμάτων.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "Ανοίξατε το Convene Records αλλά δεν συμβαίνει τίποτα;",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "Δεν εντοπίστηκε ιστορικό Convene",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "Δεν βρέθηκε ο φάκελος του Wuthering Waves. Μόλις τον επιλέξετε, το εργαλείο μπορεί να λάβει τη διεύθυνση URL του ιστορικού Convene και από το αρχείο καταγραφής του παιχνιδιού.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "Φάκελος παιχνιδιού σε χρήση: {path}. Αν η διαδρομή είναι λάθος (π.χ. έχουν εγκατασταθεί περισσότερα από ένα αντίγραφα του παιχνιδιού), πατήστε «Νέα επιλογή».",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "Ο φάκελος του παιχνιδιού αποθηκεύτηκε. Επιστρέψτε στο παιχνίδι και ανοίξτε ξανά το Convene Records.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "Δεν βρέθηκε αρχείο καταγραφής του παιχνιδιού σε αυτόν τον φάκελο. Επιλέξτε τον φάκελο «Wuthering Waves Game».",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "Επιλογή φακέλου παιχνιδιού",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "Νέα επιλογή",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "Λήψη: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "Η μετατροπή απέτυχε. Τα δεδομένα δεν άλλαξαν. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "settingsDataManagement": "Διαχείριση δεδομένων",
-  "settingsGameDir": "Φάκελος παιχνιδιού",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "Αυτόματος εντοπισμός: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "Χειροκίνητη ρύθμιση: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "Δεν βρέθηκε ο φάκελος του παιχνιδιού",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "Απαλοιφή",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "Συγχρονισμός στο cloud",
   "cloudSyncIntro": "Συνδέστε τον λογαριασμό σας Google για αυτόματη δημιουργία αντιγράφων ασφαλείας του ιστορικού Convene στο Google Drive και συγχρονισμό μεταξύ πολλών συσκευών.",
   "cloudSyncUnconfigured": "Σε αυτή την έκδοση δεν έχουν ρυθμιστεί διαπιστευτήρια Google OAuth. Ο συγχρονισμός στο cloud δεν είναι διαθέσιμος.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "Επιλέξτε πλατφόρμα προέλευσης",
   "platformPickerRequestHint": "Δεν βρίσκετε την πλατφόρμα που θέλετε;",
   "platformPickerRequestLink": "Δημιουργήστε ένα Issue για να μας ενημερώσετε",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com · pulls JSON",
   "shareImageButton": "Δημιουργία εικόνας κοινοποίησης",
   "shareImageDialogTitle": "Επιλογές εικόνας κοινοποίησης",
   "shareImageThemeLabel": "Θέμα",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "Convene",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "Εικονίδιο",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "Χειροκίνητη εισαγωγή διεύθυνσης URL ιστορικού Convene",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "Χειροκίνητη εισαγωγή διεύθυνσης URL ιστορικού Convene",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "Επικολλήστε τη διεύθυνση URL του ιστορικού Convene ή οποιοδήποτε κείμενο την περιέχει.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "Επικόλληση URL...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "Επικόλληση από το πρόχειρο",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "Επιλογή αρχείου Client.log",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "Πώς βρίσκω τη διεύθυνση URL;",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "Δεν βρέθηκε διεύθυνση URL ιστορικού Convene",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "Αυτό το αρχείο δεν περιέχει διεύθυνση URL ιστορικού Convene. Ανοίξτε πρώτα το Convene Records στο παιχνίδι και μετά επιλέξτε ξανά το αρχείο.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "Επιλογή 1: Λειτουργία πτήσης\n1. Στο παιχνίδι, μεταβείτε στην οθόνη Convene\n2. Ενεργοποιήστε τη λειτουργία πτήσης και πατήστε Convene Records\n3. Η σελίδα δεν φορτώνει: παρατεταμένο πάτημα → Επιλογή όλων → Αντιγραφή\n4. Απενεργοποιήστε τη λειτουργία πτήσης και επικολλήστε όλο το κείμενο εδώ\n\nΕπιλογή 2: Έχετε ήδη ένα αρχείο Client.log\nΠατήστε «Επιλογή αρχείου Client.log» και η εφαρμογή θα βρει τη διεύθυνση URL για εσάς.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "Επιλογή αρχείου Client.log\n1. Ανοίξτε το Convene Records στο παιχνίδι\n2. Πατήστε «Επιλογή αρχείου Client.log». Βρίσκεται στη θέση:\nΦάκελος παιχνιδιού\\Client\\Saved\\Logs\\Client.log\n\nURL από άλλο εργαλείο\nΜια διεύθυνση URL που λάβατε με εργαλεία όπως το WuWa Tracker μπορεί να επικολληθεί απευθείας.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "Η διεύθυνση URL περιέχει τα διαπιστευτήρια του λογαριασμού σας. Μην την κοινοποιείτε δημόσια. Λήγει μετά από λίγο.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "OK",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "Αναμονή να ανοίξετε τη σελίδα Convene Records στο παιχνίδι...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "Προετοιμασία ανάγνωσης του αρχείου καταγραφής του παιχνιδιού...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "Δεν είναι δυνατή η αυτόματη λήψη της διεύθυνσης URL του ιστορικού Convene",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "Η ανάγνωση του αρχείου καταγραφής του παιχνιδιού δεν έχει ρυθμιστεί ακόμα. Μετά από μια εφάπαξ ρύθμιση, διαβάζεται αυτόματα σε κάθε ενημέρωση.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "Ο ασύρματος εντοπισμός σφαλμάτων λειτουργεί μόνο μέσω Wi‑Fi. Μόλις συνδεθείτε σε Wi‑Fi, η εφαρμογή θα συνεχίσει αυτόματα. Μπορείτε επίσης να εισαγάγετε χειροκίνητα τη διεύθυνση URL ιστορικού Convene.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "Εντοπίστηκε root, αλλά δεν δόθηκε πρόσβαση root σε αυτή την εφαρμογή. Για ανάγνωση με root, επιτρέψτε την εφαρμογή στη διαχείριση root (π.χ. στη λίστα Superuser του Magisk) και επιστρέψτε. Η εφαρμογή θα δοκιμάσει ξανά αυτόματα.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "Σε συσκευές Samsung: Αν δεν είναι δυνατή η ενεργοποίηση του ασύρματου εντοπισμού σφαλμάτων, μεταβείτε στις «Ρυθμίσεις» → «Ασφάλεια και απόρρητο» → «Εργαλείο αυτόματου αποκλεισμού» και απενεργοποιήστε το.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "Δεν ήταν δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων. Η σύζευξη ίσως έχει λήξει. Κάντε ξανά σύζευξη. Αν εξακολουθεί να μη λειτουργεί, η συσκευή ίσως δεν υποστηρίζει την αυτόματη ανάγνωση. Εισαγάγετε τη διεύθυνση URL χειροκίνητα.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "Η συσκευή σας δεν επιτρέπει σε αυτή την εφαρμογή να ενεργοποιήσει τον ασύρματο εντοπισμό σφαλμάτων. Ενεργοποιήστε τον στη σελίδα Ασύρματος εντοπισμός σφαλμάτων και επιστρέψτε. Η εφαρμογή θα συνεχίσει αυτόματα.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "Αυτό το δίκτυο Wi‑Fi δεν επιτρέπεται ακόμα για ασύρματο εντοπισμό σφαλμάτων. Πατήστε Να επιτρέπεται στο μήνυμα του συστήματος (επιλέξτε «Να επιτρέπεται πάντα σε αυτό το δίκτυο» για να μην ερωτηθείτε ξανά) και η εφαρμογή θα συνεχίσει αυτόματα. Αν κλείσατε το μήνυμα, πατήστε Επανάληψη.",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "Απαιτείται άδεια αποθηκευτικού χώρου για την ανάγνωση του αρχείου καταγραφής του παιχνιδιού.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "Αυτή η συσκευή δεν μπορεί να διαβάσει αυτόματα το αρχείο καταγραφής του παιχνιδιού. Εισαγάγετε τη διεύθυνση URL χειροκίνητα.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "Άνοιγμα Wuthering Waves",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "Άνοιγμα ασύρματου εντοπισμού σφαλμάτων",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "Παραχώρηση άδειας",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "Η σύνδεση με τον ασύρματο εντοπισμό σφαλμάτων χάθηκε, γίνεται επανασύνδεση... Αν δεν αποκατασταθεί, ελέγξτε το Wi‑Fi ή εισαγάγετε τη διεύθυνση URL χειροκίνητα.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "Ο ασύρματος εντοπισμός σφαλμάτων είναι ακόμα ενεργός. Μπορείτε να τον απενεργοποιήσετε στις ρυθμίσεις συστήματος.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "Ρύθμιση",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "Νέα σύζευξη",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "Ανάγνωση αρχείου καταγραφής του παιχνιδιού",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "Έναρξη ρύθμισης",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "Χειροκίνητη εισαγωγή διεύθυνσης URL",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "Σύζευξη ασύρματου εντοπισμού σφαλμάτων",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "Βρέθηκε η διεύθυνση URL του ιστορικού Convene. Η λήψη του ιστορικού Convene θα ξεκινήσει όταν επιστρέψετε σε αυτή την εφαρμογή.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "Κοινοποίηση",
   "shareFailed": "Η κοινοποίηση απέτυχε",
   "dialogSaveAsTitle": "Αποθήκευση ως",
   "dialogOpenTitle": "Άνοιγμα",
-  "dialogSelectFolderTitle": "Επιλογή φακέλου",
   "actionSave": "Αποθήκευση",
   "settingsLogsShare": "Κοινοποίηση αρχείων καταγραφής",
-  "logUnavailableGameNotInstalled": "Η παγκόσμια έκδοση του Wuthering Waves δεν βρέθηκε σε αυτή τη συσκευή. Μετά την εγκατάσταση επιστρέψτε εδώ και θα εντοπιστεί αυτόματα.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "Νέος έλεγχος",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "Σε αυτή τη συσκευή έχουν εγκατασταθεί περισσότερες από μία εκδόσεις του Wuthering Waves. Ποια θέλετε να διαβαστεί;",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "Έκδοση Google Play",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "Έκδοση Galaxy Store",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "Έκδοση Wuthering Waves: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "Αλλαγή έκδοσης",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }

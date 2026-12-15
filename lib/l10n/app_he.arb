@@ -199,51 +199,6 @@
   "progressFailed": "נכשל",
   "progressOpenGameHint": "פתחו את Wuthering Waves ← Convene ← Convene Records",
   "progressFallbackHint": "(תוקף כתובת ה-URL הקודמת של היסטוריית הזימונים פג. פתחו שוב את דף Convene Records.)",
-  "progressCaptureUnavailableHint": "לא ניתן היה להפעיל את רכיב הלכידה (ייתכן שבקשת ההרשאה של Windows נדחתה). כעת מתבצע זיהוי מקובץ היומן של המשחק בלבד. פתחו את דף Convene Records במשחק.",
-  "@progressCaptureUnavailableHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run (e.g. the UAC prompt was declined); the app keeps waiting by reading the game's Client.log only"
-  },
-  "progressCaptureUnavailableNoGameDirHint": "לא ניתן היה להפעיל את רכיב הלכידה (ייתכן שבקשת ההרשאה של Windows נדחתה), ותיקיית המשחק לא נמצאה. הקישו על \"בחירת תיקיית המשחק\" למטה כדי להגדיר אותה ידנית, או בטלו, הקישו שוב על \"עדכון\" ובחרו \"כן\" בבקשת ההרשאה.",
-  "@progressCaptureUnavailableNoGameDirHint": {
-    "description": "Notice on the capture-waiting screen when the elevated capture helper could not run AND no game folder was found, so nothing can be detected until the user picks the game folder via the link below or retries with administrator permission"
-  },
-  "progressNotDetectedLink": "פתחתם את Convene Records ושום דבר לא קורה?",
-  "@progressNotDetectedLink": {
-    "description": "Link on the capture-waiting screen for users whose convene record page is open but nothing is detected; opens the detection help dialog"
-  },
-  "gameDirHelpTitle": "היסטוריית הזימונים לא זוהתה",
-  "@gameDirHelpTitle": {
-    "description": "Title of the detection help dialog shown when the convene record is not detected"
-  },
-  "gameDirHelpNotFound": "תיקיית המשחק Wuthering Waves לא נמצאה. אחרי שתבחרו אותה, הכלי יוכל לקבל את כתובת ה-URL של היסטוריית הזימונים גם מקובץ היומן של המשחק.",
-  "@gameDirHelpNotFound": {
-    "description": "Help text shown when the Wuthering Waves game folder cannot be found; explains that choosing the folder lets the tool read convene records from the game log instead"
-  },
-  "gameDirHelpFound": "תיקיית המשחק שבשימוש: {path}. אם הנתיב שגוי (למשל, כשמותקן יותר מעותק אחד של המשחק), הקישו על \"בחירה מחדש\".",
-  "@gameDirHelpFound": {
-    "description": "Help text shown when the game folder was found; {path} is the folder currently being read. Asks the user to choose again if it is not the installation they play",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "gameDirHelpReopen": "תיקיית המשחק נשמרה. חזרו למשחק ופתחו שוב את Convene Records.",
-  "@gameDirHelpReopen": {
-    "description": "Hint shown after the user picked a game folder: go back to the game and open the convene record again"
-  },
-  "gameDirInvalid": "לא נמצא קובץ יומן של המשחק בתיקייה זו. בחרו את התיקייה \"Wuthering Waves Game\".",
-  "@gameDirInvalid": {
-    "description": "Error shown when the chosen folder contains no game log file; asks for the \"Wuthering Waves Game\" folder"
-  },
-  "actionChooseGameDir": "בחירת תיקיית המשחק",
-  "@actionChooseGameDir": {
-    "description": "Button that opens a folder picker to choose the game folder"
-  },
-  "actionRechooseGameDir": "בחירה מחדש",
-  "@actionRechooseGameDir": {
-    "description": "Button to pick a different game folder when one is already set"
-  },
   "progressFetchingBanner": "מאחזר: {name}",
   "@progressFetchingBanner": {
     "placeholders": {
@@ -381,36 +336,6 @@
   },
   "settingsDataLanguageUnifyFailed": "ההמרה נכשלה והנתונים לא השתנו. בדקו את החיבור ונסו שוב.",
   "settingsDataManagement": "ניהול נתונים",
-  "settingsGameDir": "תיקיית המשחק",
-  "@settingsGameDir": {
-    "description": "Title of the game folder section in the settings page"
-  },
-  "settingsGameDirAuto": "זוהתה אוטומטית: {path}",
-  "@settingsGameDirAuto": {
-    "description": "Description when the game folder was detected automatically from the registry or common locations; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirManual": "הוגדרה ידנית: {path}",
-  "@settingsGameDirManual": {
-    "description": "Description when the game folder was set manually by the user; {path} is the folder path",
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
-  "settingsGameDirNone": "תיקיית המשחק לא נמצאה",
-  "@settingsGameDirNone": {
-    "description": "Description when no game folder is set and none can be detected"
-  },
-  "actionClearGameDir": "ניקוי",
-  "@actionClearGameDir": {
-    "description": "Button that clears the manually set game folder"
-  },
   "settingsCloudSync": "סנכרון בענן",
   "cloudSyncIntro": "קשרו את חשבון Google שלכם כדי לגבות אוטומטית את רשומות הזימון ל-Google Drive ולשמור על סנכרון בין כמה מכשירים.",
   "cloudSyncUnconfigured": "בגרסה זו לא הוגדרו פרטי OAuth של Google, ולכן סנכרון בענן אינו זמין.",
@@ -812,8 +737,6 @@
   "platformPickerTitle": "בחירת פלטפורמת מקור",
   "platformPickerRequestHint": "לא מוצאים את הפלטפורמה שרציתם?",
   "platformPickerRequestLink": "פתחו Issue וספרו לנו",
-  "platformWuwaTracker": "WuWa Tracker",
-  "platformWuwaTrackerSubtitle": "wuwatracker.com・pulls JSON",
   "shareImageButton": "יצירת תמונה לשיתוף",
   "shareImageDialogTitle": "אפשרויות תמונת השיתוף",
   "shareImageThemeLabel": "ערכת נושא",
@@ -1130,10 +1053,6 @@
   "@galleryIllustrationLabel": {
     "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
   },
-  "galleryLuckdrawLabel": "זימון",
-  "@galleryLuckdrawLabel": {
-    "description": "Item detail dialog: chip label for the character convene (Luckdraw) splash art page. Placed first. Characters only; absent if the character has no Luckdraw spine."
-  },
   "galleryIconLabel": "סמל",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1207,133 +1126,9 @@
   "@actionViewOnEncore": {
     "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
   },
-  "progressManualInputLink": "הזנה ידנית של כתובת ה-URL של היסטוריית הזימונים",
-  "@progressManualInputLink": {
-    "description": "Link on the waiting screen that opens the manual convene record input dialog"
-  },
-  "manualCredentialTitle": "הזנה ידנית של כתובת ה-URL של היסטוריית הזימונים",
-  "@manualCredentialTitle": {
-    "description": "Title of the manual convene record input dialog"
-  },
-  "manualCredentialHint": "הדביקו את כתובת ה-URL של היסטוריית הזימונים, או כל טקסט שמכיל אותה.",
-  "@manualCredentialHint": {
-    "description": "Explanation above the text field of the manual input dialog"
-  },
-  "manualCredentialFieldHint": "הדביקו URL...",
-  "@manualCredentialFieldHint": {
-    "description": "Placeholder of the text field in the manual input dialog"
-  },
-  "manualCredentialPaste": "הדבקה מהלוח",
-  "@manualCredentialPaste": {
-    "description": "Button that pastes the clipboard into the manual input field"
-  },
-  "manualCredentialPickLog": "בחירת קובץ Client.log",
-  "@manualCredentialPickLog": {
-    "description": "Button that lets the user choose the game's Client.log file. 'Client.log' is a file name, do not translate."
-  },
-  "manualCredentialHowTo": "איך משיגים את ה-URL?",
-  "@manualCredentialHowTo": {
-    "description": "Expandable heading that shows how to get the convene history URL"
-  },
-  "manualCredentialNotFound": "לא נמצאה כתובת URL של היסטוריית הזימונים",
-  "@manualCredentialNotFound": {
-    "description": "Error shown when the pasted text contains no valid convene history URL"
-  },
-  "manualCredentialNotFoundInLog": "אין בקובץ הזה כתובת URL של היסטוריית הזימונים. פתחו קודם את Convene Records במשחק, ואז בחרו אותו שוב.",
-  "@manualCredentialNotFoundInLog": {
-    "description": "Error shown when the chosen Client.log file contains no valid convene history URL"
-  },
-  "manualCredentialHelpAndroid": "אפשרות 1: מצב טיסה\n1. במשחק, עברו למסך Convene\n2. הפעילו מצב טיסה, ואז הקישו על Convene Records\n3. הדף לא ייטען: לחיצה ארוכה ← בחירת הכול ← העתקה\n4. כבו את מצב הטיסה והדביקו כאן את כל הטקסט\n\nאפשרות 2: כבר יש לכם קובץ Client.log\nהקישו על \"בחירת קובץ Client.log\" והאפליקציה תמצא את ה-URL בשבילכם.",
-  "@manualCredentialHelpAndroid": {
-    "description": "Help text in the manual input dialog on Android. Keep the line breaks."
-  },
-  "manualCredentialHelpWindows": "בחירת קובץ Client.log\n1. פתחו את Convene Records במשחק\n2. הקישו על \"בחירת קובץ Client.log\". הקובץ נמצא ב:\nתיקיית המשחק\\Client\\Saved\\Logs\\Client.log\n\nURL מכלי אחר\nאפשר להדביק ישירות URL שהתקבל מכלים כמו WuWa Tracker.",
-  "@manualCredentialHelpWindows": {
-    "description": "Help text in the manual input dialog on Windows. Keep the line breaks and the file path."
-  },
-  "manualCredentialWarning": "ה-URL מכיל את פרטי הגישה לחשבון שלכם. אל תשתפו אותו בפומבי. תוקפו פג לאחר זמן מה.",
-  "@manualCredentialWarning": {
-    "description": "Security warning at the bottom of the manual input help"
-  },
-  "manualCredentialSubmit": "אישור",
-  "@manualCredentialSubmit": {
-    "description": "Confirm button of the manual convene record input dialog"
-  },
-  "progressWaitingLog": "ממתין שתפתחו את דף Convene Records במשחק...",
-  "@progressWaitingLog": {
-    "description": "Android waiting screen title while the app watches the game log for the convene history URL"
-  },
-  "progressCheckingLogAccess": "מתכונן לקריאת קובץ היומן של המשחק...",
-  "@progressCheckingLogAccess": {
-    "description": "Android waiting screen title while the app checks whether it can read the game log automatically (no open-game button yet)"
-  },
-  "progressLogUnavailableTitle": "לא ניתן לקבל אוטומטית את כתובת ה-URL של היסטוריית הזימונים",
-  "@progressLogUnavailableTitle": {
-    "description": "Android waiting screen title when the game log cannot be read automatically"
-  },
-  "logUnavailableNotPaired": "קריאת קובץ היומן של המשחק עדיין לא הוגדרה. אחרי הגדרה חד־פעמית, כל עדכון יקרא אותו אוטומטית.",
-  "@logUnavailableNotPaired": {
-    "description": "Reason shown when wireless debugging has not been paired yet"
-  },
-  "logUnavailableNoWifi": "ניפוי באגים אלחוטי פועל רק ב-Wi‑Fi. אחרי שתתחברו ל-Wi‑Fi, האפליקציה תמשיך אוטומטית. אפשר גם להזין ידנית את כתובת ה-URL של היסטוריית הזימונים.",
-  "@logUnavailableNoWifi": {
-    "description": "Reason shown when the device is not on Wi-Fi so wireless debugging cannot be used"
-  },
-  "logRootDeniedHint": "נמצאה גישת Root, אבל האפליקציה לא קיבלה הרשאת Root. כדי לקרוא עם Root, אשרו את האפליקציה במנהל ה-Root (למשל ברשימת Superuser של Magisk) וחזרו; האפליקציה תנסה שוב אוטומטית.",
-  "@logRootDeniedHint": {
-    "description": "Extra hint when the device has su but root access was denied or never granted (root managers like Magisk may remember the denial and stop asking)"
-  },
-  "logSamsungAutoBlockerHint": "במכשירי Samsung: אם לא ניתן להפעיל ניפוי באגים אלחוטי, עברו אל \"הגדרות\" ← \"אבטחה ופרטיות\" ← \"חסימה אוטומטית\" וכבו אותה.",
-  "@logSamsungAutoBlockerHint": {
-    "description": "Extra hint on Samsung devices when the app cannot turn on wireless debugging during an update (Auto Blocker may block it). Use Samsung's official names for the Settings path."
-  },
-  "logUnavailableAdbFailed": "לא ניתן להתחבר לניפוי באגים אלחוטי. ייתכן שתוקף ההתאמה פג; בצעו התאמה מחדש. אם זה עדיין לא עובד, ייתכן שהמכשיר לא תומך בקריאה אוטומטית. הזינו את כתובת ה-URL ידנית.",
-  "@logUnavailableAdbFailed": {
-    "description": "Reason shown when the app is paired but cannot connect to wireless debugging"
-  },
-  "logUnavailableWirelessOff": "המכשיר שלכם לא מאפשר לאפליקציה להפעיל ניפוי באגים אלחוטי. הפעילו אותו בדף ניפוי באגים אלחוטי וחזרו; האפליקציה תמשיך אוטומטית.",
-  "@logUnavailableWirelessOff": {
-    "description": "Reason shown when wireless debugging is off and the app is not allowed to turn it on"
-  },
-  "logUnavailableNetworkNotAllowed": "רשת ה-Wi‑Fi הזו עדיין לא אושרה לניפוי באגים אלחוטי. הקישו על \"אישור\" בהודעת המערכת (סמנו \"אפשר תמיד ברשת זו\" כדי שלא תישאלו שוב) והאפליקציה תמשיך אוטומטית. אם סגרתם את ההודעה, הקישו על \"ניסיון חוזר\".",
-  "@logUnavailableNetworkNotAllowed": {
-    "description": "Reason shown when the current Wi-Fi network has not been allowed for wireless debugging yet and the system is showing its allow prompt"
-  },
-  "logUnavailableStorage": "נדרשת הרשאת אחסון כדי לקרוא את קובץ היומן של המשחק.",
-  "@logUnavailableStorage": {
-    "description": "Reason shown on Android 10 or older when storage permission was denied"
-  },
-  "logUnavailableUnsupported": "המכשיר הזה לא יכול לקרוא את קובץ היומן של המשחק אוטומטית. הזינו את כתובת ה-URL ידנית.",
-  "@logUnavailableUnsupported": {
-    "description": "Reason shown when the device cannot read the game log automatically"
-  },
-  "actionOpenGame": "פתיחת Wuthering Waves",
-  "@actionOpenGame": {
-    "description": "Button that opens Wuthering Waves from the waiting screen"
-  },
   "actionOpenWirelessDebugging": "פתיחת ניפוי באגים אלחוטי",
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
-  },
-  "actionRegrantStorage": "מתן הרשאה",
-  "@actionRegrantStorage": {
-    "description": "Button that asks for storage permission again"
-  },
-  "progressLogConnectionLost": "החיבור לניפוי באגים אלחוטי אבד, מתחבר מחדש... אם הוא לא יתחדש, בדקו את ה-Wi‑Fi או הזינו את כתובת ה-URL ידנית.",
-  "@progressLogConnectionLost": {
-    "description": "Warning on the waiting screen when the wireless debugging connection dropped and the app is retrying"
-  },
-  "progressWirelessLeftOnHint": "ניפוי באגים אלחוטי עדיין פועל. אפשר לכבות אותו בהגדרות המערכת.",
-  "@progressWirelessLeftOnHint": {
-    "description": "Note on the completion screen when wireless debugging was left on because the app may not turn it off"
-  },
-  "actionSetupLogAccess": "הגדרה",
-  "@actionSetupLogAccess": {
-    "description": "Waiting screen button that opens the log access setup page"
-  },
-  "actionRepair": "התאמה מחדש",
-  "@actionRepair": {
-    "description": "Waiting screen button that opens the setup page to pair wireless debugging again"
   },
   "setupTitle": "קריאת קובץ היומן של המשחק",
   "@setupTitle": {
@@ -1366,10 +1161,6 @@
   "setupStart": "התחלת ההגדרה",
   "@setupStart": {
     "description": "Disclosure page primary button"
-  },
-  "setupUseManual": "הזנה ידנית של כתובת ה-URL במקום זאת",
-  "@setupUseManual": {
-    "description": "Disclosure page link to manual input instead"
   },
   "setupPairTitle": "התאמת ניפוי באגים אלחוטי",
   "@setupPairTitle": {
@@ -1597,51 +1388,12 @@
       }
     }
   },
-  "progressCredentialReady": "כתובת ה-URL של היסטוריית הזימונים התקבלה. אחזור היסטוריית הזימונים יתחיל כשתחזרו לאפליקציה.",
-  "@progressCredentialReady": {
-    "description": "Android waiting screen once the convene URL was found while the app was in the background; fetching starts when the user returns"
-  },
   "actionShare": "שיתוף",
   "shareFailed": "השיתוף נכשל",
   "dialogSaveAsTitle": "שמירה בשם",
   "dialogOpenTitle": "פתיחה",
-  "dialogSelectFolderTitle": "בחירת תיקייה",
   "actionSave": "שמירה",
   "settingsLogsShare": "שיתוף היומנים",
-  "logUnavailableGameNotInstalled": "הגרסה הגלובלית של Wuthering Waves לא נמצאה במכשיר הזה. אחרי ההתקנה חזרו לכאן והמשחק יזוהה אוטומטית.",
-  "@logUnavailableGameNotInstalled": {
-    "description": "Waiting screen on Android when no global Wuthering Waves app is installed on the device (phone or tablet)"
-  },
-  "actionRedetectGame": "בדיקה חוזרת",
-  "@actionRedetectGame": {
-    "description": "Button that checks again whether Wuthering Waves is installed"
-  },
-  "logChooseGameVersion": "במכשיר הזה מותקנת יותר מגרסה אחת של Wuthering Waves. איזו גרסה לקרוא?",
-  "@logChooseGameVersion": {
-    "description": "Shown above a list of installed Wuthering Waves versions (Google Play, Galaxy Store) so the user picks which one to read"
-  },
-  "gameVersionGooglePlay": "גרסת Google Play",
-  "@gameVersionGooglePlay": {
-    "description": "Name of the Wuthering Waves version installed from Google Play. \"Google Play\" is a store name, do not translate."
-  },
-  "gameVersionGalaxyStore": "גרסת Galaxy Store",
-  "@gameVersionGalaxyStore": {
-    "description": "Name of the Wuthering Waves version installed from Samsung Galaxy Store. \"Galaxy Store\" is a store name, do not translate."
-  },
-  "progressGameVersion": "גרסת Wuthering Waves: {name}",
-  "@progressGameVersion": {
-    "description": "Waiting screen line showing which Wuthering Waves version is being read",
-    "placeholders": {
-      "name": {
-        "type": "String",
-        "example": "Galaxy Store"
-      }
-    }
-  },
-  "actionSwitchGameVersion": "החלפת גרסה",
-  "@actionSwitchGameVersion": {
-    "description": "Button on the waiting screen to pick another installed Wuthering Waves version"
-  },
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
   "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
 }
