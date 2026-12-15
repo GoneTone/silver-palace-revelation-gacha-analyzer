@@ -212,6 +212,35 @@ void main() {
     );
   });
 
+  testWidgets('limited pool counts pulls since the last rate-up five-star', (
+    tester,
+  ) async {
+    // 由新到舊：10 抽一般 → 歪 → 20 抽一般；限時劇目從上一個 UP 起算 → 31。
+    final banners = {
+      '2001': recordsFromLevels([
+        ...List.filled(10, 0),
+        3,
+        ...List.filled(20, 0),
+      ]),
+    };
+    await tester.pumpWidget(
+      _wrap(
+        (ctx, colors) => BannerTopRarityBars(
+          types: gachaTypes,
+          banners: banners,
+          colors: colors,
+        ),
+      ),
+    );
+    final l = AppLocalizations.of(
+      tester.element(find.byType(BannerTopRarityBars)),
+    )!;
+    expect(
+      find.text(l.bannerTopRarityPullsSinceLast(l.rarityStar(5), 31)),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('bar widthFactor = topCount / max(topCount across banners)', (
     tester,
   ) async {

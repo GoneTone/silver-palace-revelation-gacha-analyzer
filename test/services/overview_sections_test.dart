@@ -74,4 +74,15 @@ void main() {
       4001,
     ]);
   });
+
+  test(
+    'overview timeline counts limited-pool five-stars from the last rate-up',
+    () {
+      final sections = buildOverviewSections({
+        '2001': wailThenUp(),
+      }, const ItemImageIndex.empty());
+      expect(sections.timeline.map((e) => e.pullsSincePrev), [52, 21]);
+      expect(sections.timelineNowPulls, 5);
+    },
+  );
 }

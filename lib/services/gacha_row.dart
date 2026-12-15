@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 
@@ -35,11 +36,13 @@ class RecordRow {
 /// records 必須以時間 desc 排序（與 gacha_repository 一致）。
 /// 回傳順序與 records 相同（desc by time）。
 /// [index] 提供 encore catalog 歸屬的 kind，供 [itemTypeKeyOf] 語言無關分類。
-/// [mainRank] 預設 5（鳴潮卡池主稀有度）。
+/// [mainRank] 預設 5（卡池主稀有度）。[upOnly] 為 true 時只有 UP 會讓
+/// [RecordRow.mainPityIndex] 歸零（見 `resetsPityCount`）。
 List<RecordRow> buildRecordRows(
   List<GachaRecord> records,
   ItemImageIndex index, {
   int mainRank = 5,
+  bool upOnly = false,
 }) {
   if (records.isEmpty) return const [];
   // 以 asc 順序累計再 reverse，保持輸出順序與輸入一致。
@@ -58,7 +61,7 @@ List<RecordRow> buildRecordRows(
         itemTypeKey: itemTypeKeyOf(r, index),
       ),
     );
-    if (r.qualityLevel == mainRank) {
+    if (resetsPityCount(r, rank: mainRank, upOnly: upOnly)) {
       pity = 0;
     }
   }

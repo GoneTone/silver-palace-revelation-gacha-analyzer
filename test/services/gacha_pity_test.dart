@@ -349,4 +349,30 @@ void main() {
       expect(result, isNull);
     });
   });
+
+  group('upOnly', () {
+    test(
+      'limited pool pity keeps counting through an off-banner five-star',
+      () {
+        final records = recordsFromLevels([
+          ...List.filled(10, 0),
+          3,
+          ...List.filled(20, 0),
+        ]);
+        final p = computePity(records, threshold: 100, upOnly: true);
+        expect(p.current, 31);
+        expect(p.lastRecordAt, isNull);
+        expect(computePity(records, threshold: 80).current, 10);
+        expect(p.hitCount, 1); // 平均出貨仍算剛好 5★，含歪
+      },
+    );
+
+    test('resetsPityCount needs a rate-up only when upOnly is set', () {
+      final wail = recordsFromLevels([3]).single;
+      final up = recordsFromLevels([4]).single;
+      expect(resetsPityCount(wail, rank: 5), isTrue);
+      expect(resetsPityCount(wail, rank: 5, upOnly: true), isFalse);
+      expect(resetsPityCount(up, rank: 5, upOnly: true), isTrue);
+    });
+  });
 }

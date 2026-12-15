@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart';
 
 /// 時間軸條目：一筆目標稀有度紀錄 + 距該卡池上一筆同稀有度的抽數。
 @immutable
@@ -32,10 +33,12 @@ class TimelineEntry {
 
 /// 從單一卡池 desc-by-time 排序的 records 萃取 [targetRank] 條目，
 /// 並計算每筆距該卡池上一筆 [targetRank] 的抽數。
-/// 回傳結果依時間 desc（最新在前）。
+/// 回傳結果依時間 desc（最新在前）。[upOnly] 為 true 時歪的那筆照樣列出，但只有 UP
+/// 會讓抽數歸零（見 `resetsPityCount`），每筆都從上一個 UP 算起。
 List<TimelineEntry> buildTimelineEntries(
   List<GachaRecord> records, {
   int targetRank = 5,
+  bool upOnly = false,
 }) {
   final asc = records.reversed.toList(growable: false);
   final out = <TimelineEntry>[];
@@ -52,43 +55,55 @@ List<TimelineEntry> buildTimelineEntries(
           sourceRecord: r,
         ),
       );
-      pull = 0;
     }
+    if (resetsPityCount(r, rank: targetRank, upOnly: upOnly)) pull = 0;
   }
   return out.reversed.toList(growable: false);
 }
 
+/// 預設的 `upOnlyFor`：所有卡池都不限 UP。
+bool _neverUpOnly(String _) => false;
+
 /// 跨卡池：合併所有卡池的 entries，依時間 desc 排序。
-/// 每個卡池用 [rankFor] 決定要萃取的稀有度。
+/// 每個卡池用 [rankFor] 決定要萃取的稀有度、[upOnlyFor] 決定是否只在 UP 歸零。
 /// 每筆 entry 的 pullsSincePrev 仍以「該 entry 所屬卡池的上一筆同稀有度」為基準，
 /// 不是「跨卡池上一筆」——保底計算永遠 per-pool。
 List<TimelineEntry> buildTimelineEntriesAcrossBanners(
   Map<String, List<GachaRecord>> banners, {
   required int Function(String gachaType) rankFor,
+  bool Function(String gachaType) upOnlyFor = _neverUpOnly,
 }) {
   final out = <TimelineEntry>[];
   for (final entry in banners.entries) {
     out.addAll(
-      buildTimelineEntries(entry.value, targetRank: rankFor(entry.key)),
+      buildTimelineEntries(
+        entry.value,
+        targetRank: rankFor(entry.key),
+        upOnly: upOnlyFor(entry.key),
+      ),
     );
   }
   out.sort((a, b) => b.time.compareTo(a.time));
   return out;
 }
 
-/// 從 desc 排序的 records 計算「最後一個 [rank] 之後又抽了多少抽」。
-/// 若無任何符合的，回傳 records.length（視為從頭累計）。
-int pullsSinceLastRanked(List<GachaRecord> records, {required int rank}) {
+/// 從 desc 排序的 records 計算「最後一筆讓 [rank] 保底歸零的紀錄之後又抽了多少抽」
+/// （[upOnly] 見 `resetsPityCount`）。若無任何符合的，回傳 records.length（視為從頭累計）。
+int pullsSinceLastRanked(
+  List<GachaRecord> records, {
+  required int rank,
+  bool upOnly = false,
+}) {
   var count = 0;
   for (final r in records) {
-    if (r.qualityLevel == rank) return count;
+    if (resetsPityCount(r, rank: rank, upOnly: upOnly)) return count;
     count++;
   }
   return count;
 }
 
 /// 跨卡池：找跨卡池最新「該卡池主稀有度」記錄，計算其後跨全部卡池 record 總數。
-/// 每個卡池用 [rankFor] 決定主稀有度。
+/// 每個卡池用 [rankFor] 決定主稀有度、[upOnlyFor] 決定是否只有 UP 才算。
 ///
 /// 鳴潮記錄無唯一 id 且同十連同秒，故同池內以**清單索引**（該筆在記錄清單中的
 /// 位置）定位該 5★，計其前段（desc 排序中排在前 = 抽得較晚）的 record 數。
@@ -98,6 +113,7 @@ int pullsSinceLastRanked(List<GachaRecord> records, {required int rank}) {
 int pullsSinceLastRankedAcrossBanners(
   Map<String, List<GachaRecord>> banners, {
   required int Function(String gachaType) rankFor,
+  bool Function(String gachaType) upOnlyFor = _neverUpOnly,
 }) {
   // Phase 1：找跨卡池最新的目標稀有度——記錄其所在池 key、在該池清單中的索引、時間。
   String? latestPool;
@@ -105,9 +121,10 @@ int pullsSinceLastRankedAcrossBanners(
   DateTime? latestTime;
   for (final entry in banners.entries) {
     final rank = rankFor(entry.key);
+    final upOnly = upOnlyFor(entry.key);
     final records = entry.value;
     for (var i = 0; i < records.length; i++) {
-      if (records[i].qualityLevel == rank) {
+      if (resetsPityCount(records[i], rank: rank, upOnly: upOnly)) {
         // records 已 desc，該池第一筆目標稀有度即該池最新一筆。
         final isNewer =
             latestTime == null ||

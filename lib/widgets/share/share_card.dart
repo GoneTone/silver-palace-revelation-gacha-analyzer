@@ -96,7 +96,7 @@ class ShareCard extends StatelessWidget {
     required List<_Section> sections,
   }) : _sections = sections;
 
-  /// 單一卡池頁分享。
+  /// 單一卡池頁分享。[upOnly] 為 true 時時間軸抽數只在 UP 歸零（限時池）。
   factory ShareCard.banner({
     required AppLocalizations l,
     required String appVersion,
@@ -108,6 +108,7 @@ class ShareCard extends StatelessWidget {
     required List<GachaRecord> records,
     required int targetRank,
     required ItemImageIndex index,
+    bool upOnly = false,
   }) {
     final stats = computeGachaStats(records, index);
     // threshold: 0 — 此處只取 averageInterval，不需 pity progress/distance
@@ -125,9 +126,17 @@ class ShareCard extends StatelessWidget {
         _Section(
           title: title,
           stats: stats,
-          timeline: buildTimelineEntries(records, targetRank: targetRank),
+          timeline: buildTimelineEntries(
+            records,
+            targetRank: targetRank,
+            upOnly: upOnly,
+          ),
           timelineRank: targetRank,
-          timelineNowPulls: pullsSinceLastRanked(records, rank: targetRank),
+          timelineNowPulls: pullsSinceLastRanked(
+            records,
+            rank: targetRank,
+            upOnly: upOnly,
+          ),
           isAcrossBanners: false,
           statLines: [
             (l.statsTotal, '${stats.total}', null, _StatAccent.primary),

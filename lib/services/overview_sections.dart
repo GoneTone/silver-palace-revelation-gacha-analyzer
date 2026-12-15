@@ -68,14 +68,17 @@ OverviewSections buildOverviewSections(
   final typesByKey = <String, GachaType>{for (final t in gachaList) t.key: t};
   final timelineRank = gachaList.first.primaryPity.rank;
   int rankFor(String key) => typesByKey[key]!.primaryPity.rank;
+  bool upOnlyFor(String key) => typesByKey[key]!.primaryPity.upOnly;
 
   final timeline = buildTimelineEntriesAcrossBanners(
     gachaBanners,
     rankFor: rankFor,
+    upOnlyFor: upOnlyFor,
   );
   final timelineNowPulls = pullsSinceLastRankedAcrossBanners(
     gachaBanners,
     rankFor: rankFor,
+    upOnlyFor: upOnlyFor,
   );
 
   return OverviewSections(

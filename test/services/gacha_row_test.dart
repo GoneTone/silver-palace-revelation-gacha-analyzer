@@ -129,4 +129,18 @@ void main() {
       expect(rows[2].itemTypeKey, 'kind:item');
     });
   });
+
+  test('limited pool row index resets only after the rate-up five-star', () {
+    final rows = buildRecordRows(
+      wailThenUp(),
+      const ItemImageIndex.empty(),
+      upOnly: true,
+    );
+    final byLevel = {
+      for (final row in rows)
+        if (row.record.level >= 3) row.record.level: row.mainPityIndex,
+    };
+    expect(byLevel, {3: 21, 4: 52});
+    expect(rows.first.mainPityIndex, 5);
+  });
 }

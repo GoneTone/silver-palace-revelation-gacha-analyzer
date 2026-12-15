@@ -166,4 +166,55 @@ void main() {
       expect(pullsSinceLastRankedAcrossBanners(banners, rankFor: (_) => 5), 0);
     });
   });
+
+  test(
+    'limited pool timeline counts each five-star from the previous rate-up',
+    () {
+      final entries = buildTimelineEntries(wailThenUp(), upOnly: true);
+      expect(entries.map((e) => e.pullsSincePrev), [52, 21]);
+      expect(pullsSinceLastRanked(wailThenUp(), rank: 5, upOnly: true), 5);
+    },
+  );
+
+  test('across banners each pool counts with its own upOnly rule', () {
+    bool upOnlyFor(String key) => key == '2001';
+    final older = recordsFromLevels(
+      [0, 3, 0],
+      pool: '1001',
+      newest: DateTime(2026, 5, 1),
+    );
+    final entries = buildTimelineEntriesAcrossBanners(
+      {'2001': wailThenUp(), '1001': older},
+      rankFor: (_) => 5,
+      upOnlyFor: upOnlyFor,
+    );
+    expect(
+      entries.where((e) => e.gachaType == '2001').map((e) => e.pullsSincePrev),
+      [52, 21],
+    );
+    expect(
+      entries.where((e) => e.gachaType == '1001').map((e) => e.pullsSincePrev),
+      [2],
+    );
+
+    // 2001 最新的五星是歪：upOnly 時它不算歸零，改從 1001 那筆五星起算
+    // （1001 在它之後 1 筆 + 2001 全部 31 筆）。
+    final wailOnTop = {
+      '2001': recordsFromLevels([
+        ...List.filled(10, 0),
+        3,
+        ...List.filled(20, 0),
+      ]),
+      '1001': older,
+    };
+    expect(
+      pullsSinceLastRankedAcrossBanners(
+        wailOnTop,
+        rankFor: (_) => 5,
+        upOnlyFor: upOnlyFor,
+      ),
+      32,
+    );
+    expect(pullsSinceLastRankedAcrossBanners(wailOnTop, rankFor: (_) => 5), 10);
+  });
 }

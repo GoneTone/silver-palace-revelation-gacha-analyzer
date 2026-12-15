@@ -168,6 +168,7 @@ class _BannerPageState extends ConsumerState<BannerPage> {
       records,
       threshold: primary.threshold,
       rank: primary.rank,
+      upOnly: primary.upOnly,
     );
     final secondaryPityData = secondary == null
         ? null
@@ -175,12 +176,14 @@ class _BannerPageState extends ConsumerState<BannerPage> {
             records,
             threshold: secondary.threshold,
             rank: secondary.rank,
+            upOnly: secondary.upOnly,
           );
     final filterState = ref.watch(recordFilterProvider(cardPoolType));
     final allRows = buildRecordRows(
       records,
       imageIndex,
       mainRank: primary.rank,
+      upOnly: primary.upOnly,
     );
     final filtered = filterRecordRows(allRows, filterState.filter);
     final sorted = sortRecordRows(filtered, filterState.sort);
@@ -396,11 +399,13 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                                 entries: buildTimelineEntries(
                                   records,
                                   targetRank: primary.rank,
+                                  upOnly: primary.upOnly,
                                 ),
                                 targetRank: primary.rank,
                                 nowPulls: pullsSinceLastRanked(
                                   records,
                                   rank: primary.rank,
+                                  upOnly: primary.upOnly,
                                 ),
                               ),
                             ),
@@ -562,6 +567,7 @@ class _BannerPageState extends ConsumerState<BannerPage> {
         title: type.resolveName(l),
         records: records,
         targetRank: type.primaryPity.rank,
+        upOnly: type.primaryPity.upOnly,
         index: ref.read(itemImageIndexProvider),
       ),
     );

@@ -53,6 +53,7 @@ class BannerTopRarityBars extends StatelessWidget {
               records,
               threshold: type.primaryPity.threshold,
               rank: type.primaryPity.rank,
+              upOnly: type.primaryPity.upOnly,
             ).current;
             subtitle = l.bannerTopRarityPullsSinceLast(
               l.rarityStar(type.primaryPity.rank),

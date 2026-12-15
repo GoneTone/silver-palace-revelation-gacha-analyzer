@@ -52,16 +52,25 @@ class Pity {
   }
 }
 
+/// [r] 是否讓 [rank] 星的保底計數歸零：抽到 [rank] 星以上即歸零；[upOnly]（限時池
+/// 五星「從上一個 UP 起算」）時還要是 UP，歪的那抽不算。保底進度、表格序號、時間軸
+/// 抽數共用此判斷。
+bool resetsPityCount(GachaRecord r, {required int rank, bool upOnly = false}) =>
+    r.qualityLevel >= rank && (!upOnly || r.isUp);
+
 /// 計算單一卡池對指定 [rank] 的保底狀態。預設 rank=5，4★ pity 傳 rank=4。
 ///
 /// 距離／進度（[Pity.current]）以「`qualityLevel >= rank`」為重置事件 ——
 /// 抽到更高星也滿足該 rank 的保底，會一併重置（如 4★ 保底遇到 5★ 即重置）。
 /// 平均間隔（[Pity.averageInterval]）則以「`== rank`」為命中，刻意與距離解耦，
 /// 維持「平均幾抽出一張剛好 rank 星」的語意。對 rank=5 兩者等價、無差異。
+/// [upOnly] 為 true 時只有 UP 會重置距離／進度（見 [resetsPityCount]），平均間隔
+/// 與命中數仍含歪的那抽。
 Pity computePity(
   List<GachaRecord> records, {
   required int threshold,
   int rank = 5,
+  bool upOnly = false,
 }) {
   var current = 0; // 距上次 >= rank（保底重置）的抽數 → 距離／進度
   var currentPure = 0; // 距上次 == rank 命中的抽數 → 平均間隔分子
@@ -69,7 +78,7 @@ Pity computePity(
   DateTime? lastAt; // 上次 >= rank 事件時間
   var pureLocked = false; // 首次 == rank 命中後鎖定 currentPure
   for (final r in records) {
-    if (r.qualityLevel >= rank) {
+    if (resetsPityCount(r, rank: rank, upOnly: upOnly)) {
       lastAt ??= r.time; // 首次重置事件後鎖定，之後不再累加 current
     } else if (lastAt == null) {
       current++;
