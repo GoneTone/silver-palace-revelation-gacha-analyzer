@@ -190,9 +190,12 @@
   "progressFailed": "失敗",
   "progressOpenGameHint": "ゲーム内で撃幕記録を開き、「撃幕タイプ」のプルダウンの各項目を一度ずつ切り替えてください。",
   "progressCaptureFinish": "完了して取得開始",
-  "progressCapturePremiereNote": "{pool}：50 回引くとゲームに表示されなくなります。見当たらない場合は「完了」を押してください。",
+  "progressCapturePremiereNote": "{pool}：{count} 回引くとゲームに表示されなくなります。見当たらない場合は「完了」を押してください。",
   "@progressCapturePremiereNote": {
-    "placeholders": { "pool": { "type": "String" } }
+    "placeholders": {
+      "pool": { "type": "String" },
+      "count": { "type": "int" }
+    }
   },
   "progressFetchingBanner": "取得中：{name}",
   "@progressFetchingBanner": {

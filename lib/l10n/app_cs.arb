@@ -190,9 +190,12 @@
   "progressFailed": "Nezdařilo se",
   "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
   "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after 50 pulls. If you can't see it, press Done.",
+  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
   "@progressCapturePremiereNote": {
-    "placeholders": { "pool": { "type": "String" } }
+    "placeholders": {
+      "pool": { "type": "String" },
+      "count": { "type": "int" }
+    }
   },
   "progressFetchingBanner": "Načítání: {name}",
   "@progressFetchingBanner": {

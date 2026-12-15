@@ -186,9 +186,12 @@
   "progressFailed": "失败",
   "progressOpenGameHint": "请在游戏中打开破幕记录，把「破幕类型」下拉菜单的每个选项都切换一次。",
   "progressCaptureFinish": "完成，开始抓取",
-  "progressCapturePremiereNote": "{pool}：抽满 50 抽后游戏不再显示，看不到时请点击完成",
+  "progressCapturePremiereNote": "{pool}：抽满 {count} 抽后游戏不再显示，看不到时请点击完成",
   "@progressCapturePremiereNote": {
-    "placeholders": { "pool": { "type": "String" } }
+    "placeholders": {
+      "pool": { "type": "String" },
+      "count": { "type": "int" }
+    }
   },
   "progressFetchingBanner": "正在抓取：{name}",
   "@progressFetchingBanner": {

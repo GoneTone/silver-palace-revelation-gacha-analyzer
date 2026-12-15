@@ -84,16 +84,18 @@ class UpdateProgressDialog extends ConsumerWidget {
           label: Text(l.actionCancel),
         ),
       ],
-      WaitingForCapture(:final obtainedPools) => [
+      WaitingForCapture(:final obtainedPools, :final stopping) => [
         TextButton.icon(
-          onPressed: () async {
-            await r.cancelCapture();
-          },
+          onPressed: stopping
+              ? null
+              : () async {
+                  await r.cancelCapture();
+                },
           icon: const Icon(Icons.close, size: 18),
           label: Text(l.actionCancel),
         ),
         FilledButton.icon(
-          onPressed: obtainedPools.isEmpty ? null : r.finishCapture,
+          onPressed: stopping || obtainedPools.isEmpty ? null : r.finishCapture,
           icon: const Icon(Icons.check, size: 18),
           label: Text(l.progressCaptureFinish),
         ),
@@ -276,6 +278,7 @@ class _Body extends StatelessWidget {
             Text(
               l.progressCapturePremiereNote(
                 gachaTypeFor('4001').resolveName(l),
+                gachaTypeFor('4001').primaryPity.threshold,
               ),
               style: theme.textTheme.bodySmall,
             ),

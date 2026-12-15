@@ -123,9 +123,10 @@ void main() {
       tester,
       progress: const WaitingForCapture(neededPools: ['2001', '4001']),
     );
-    final note = l10nOf(
-      tester,
-    ).progressCapturePremiereNote(poolName(tester, '4001'));
+    final note = l10nOf(tester).progressCapturePremiereNote(
+      poolName(tester, '4001'),
+      gachaTypeFor('4001').primaryPity.threshold,
+    );
     expect(find.text(note), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
@@ -162,6 +163,34 @@ void main() {
             ).read(gachaRepositoryProvider.notifier)
             as _FakeGachaRepository;
     expect(repo.finishCalls, 1);
+  });
+
+  testWidgets('both buttons are disabled while the capture stops', (
+    tester,
+  ) async {
+    await _pumpDialog(
+      tester,
+      progress: const WaitingForCapture(
+        neededPools: ['2001'],
+        obtainedPools: {'2001'},
+        stopping: true,
+      ),
+    );
+    final l = l10nOf(tester);
+    expect(
+      tester
+          .widget<FilledButton>(
+            find.widgetWithText(FilledButton, l.progressCaptureFinish),
+          )
+          .onPressed,
+      isNull,
+    );
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, l.actionCancel))
+          .onPressed,
+      isNull,
+    );
   });
 
   for (final size in const [Size(360, 640), Size(1280, 800)]) {

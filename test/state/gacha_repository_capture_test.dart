@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -68,27 +69,28 @@ void main() {
     return (container, repo);
   }
 
-  /// 存一個首演劇目有 [count] 筆紀錄的帳號。
-  Future<void> seedDebut(int count) => GachaStorage(tempDir).save(
-    BannerStorage(
-      playerId: '123456789',
-      languageCode: 'zh-Hant',
-      lastUpdated: DateTime.utc(2026),
-      banners: {
-        '4001': [
-          for (var i = 0; i < count; i++)
-            GachaRecord(
-              level: 3,
-              resourceType: '角色',
-              cardPoolType: '首演劇目',
-              name: 'item$i',
-              time: DateTime(2026, 1, 1).add(Duration(minutes: i)),
-              languageCode: 'zh-Hant',
-            ),
-        ],
-      },
-    ),
-  );
+  /// 存一個首演劇目有 [count] 筆紀錄的帳號 [playerId]。
+  Future<void> seedDebut(int count, {String playerId = '123456789'}) =>
+      GachaStorage(tempDir).save(
+        BannerStorage(
+          playerId: playerId,
+          languageCode: 'zh-Hant',
+          lastUpdated: DateTime.utc(2026),
+          banners: {
+            '4001': [
+              for (var i = 0; i < count; i++)
+                GachaRecord(
+                  level: 3,
+                  resourceType: '角色',
+                  cardPoolType: '首演劇目',
+                  name: 'item$i',
+                  time: DateTime(2026, 1, 1).add(Duration(minutes: i)),
+                  languageCode: 'zh-Hant',
+                ),
+            ],
+          },
+        ),
+      );
 
   /// 目前的進度。
   UpdateProgress? progressOf(ProviderContainer c) =>
@@ -118,6 +120,42 @@ void main() {
       await repo.cancelCapture();
       await run;
     }
+  });
+
+  test('re-evaluates the debut pool for the captured account', () async {
+    await seedDebut(50);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await pumpEventQueue();
+    expect(
+      (progressOf(c)! as WaitingForCapture).neededPools.contains('4001'),
+      isFalse,
+    );
+
+    capture.controller.add(testCredential(poolId: '2001', roleId: '987654321'));
+    await pumpEventQueue();
+    expect((progressOf(c)! as WaitingForCapture).neededPools, _allPools);
+
+    await repo.cancelCapture();
+    await run;
+  });
+
+  test('auto-finishes without the debut pool when the captured account '
+      'already filled it', () async {
+    await seedDebut(0, playerId: '111111111');
+    await seedDebut(50);
+    final (c, repo) = await setUpRepo();
+    await repo.setActiveUid('111111111');
+    final run = repo.update();
+    await pumpEventQueue();
+    expect((progressOf(c)! as WaitingForCapture).neededPools, _allPools);
+
+    for (final pool in ['2001', '3001', '1001', '1002']) {
+      capture.controller.add(testCredential(poolId: pool));
+    }
+    await run;
+
+    expect(fetcher.fetchedPools, ['2001', '3001', '1001', '1002']);
   });
 
   test('marks each arriving pool as obtained', () async {
@@ -239,6 +277,28 @@ void main() {
       );
       expect(fetcher.fetchedPools, isEmpty);
       expect(capture.stops, 1);
+    },
+  );
+
+  test(
+    'marks the waiting screen as stopping until the capture stops',
+    () async {
+      final (c, repo) = await setUpRepo();
+      capture.stopGate = Completer<void>();
+      final run = repo.update();
+      await pumpEventQueue();
+      capture.controller.add(testCredential(poolId: '2001'));
+      await pumpEventQueue();
+      expect((progressOf(c)! as WaitingForCapture).stopping, isFalse);
+
+      repo.finishCapture();
+      await pumpEventQueue();
+      final waiting = progressOf(c)! as WaitingForCapture;
+      expect(waiting.stopping, isTrue);
+      expect(waiting.obtainedPools, {'2001'});
+
+      capture.stopGate!.complete();
+      await run;
     },
   );
 

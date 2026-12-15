@@ -16,6 +16,9 @@ class ScriptedCapture implements GachaCapture {
   /// 會話 `stop` 被呼叫的次數。
   int stops = 0;
 
+  /// 設定時，會話 `stop` 等它完成才返回，用來模擬停止需要時間。
+  Completer<void>? stopGate;
+
   @override
   CaptureSession start() {
     starts++;
@@ -24,6 +27,7 @@ class ScriptedCapture implements GachaCapture {
       credentials: controller.stream,
       stop: () async {
         stops++;
+        await stopGate?.future;
         if (!controller.isClosed) await controller.close();
       },
     );

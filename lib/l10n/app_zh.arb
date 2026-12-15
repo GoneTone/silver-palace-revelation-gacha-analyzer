@@ -185,9 +185,12 @@
   "progressFailed": "失敗",
   "progressOpenGameHint": "請在遊戲中開啟破幕紀錄，把「破幕類型」下拉選單的每個選項都切換一次。",
   "progressCaptureFinish": "完成，開始抓取",
-  "progressCapturePremiereNote": "{pool}：抽滿 50 抽後遊戲不再顯示，看不到時請按完成",
+  "progressCapturePremiereNote": "{pool}：抽滿 {count} 抽後遊戲不再顯示，看不到時請按完成",
   "@progressCapturePremiereNote": {
-    "placeholders": { "pool": { "type": "String" } }
+    "placeholders": {
+      "pool": { "type": "String" },
+      "count": { "type": "int" }
+    }
   },
   "progressFetchingBanner": "正在抓取：{name}",
   "@progressFetchingBanner": {

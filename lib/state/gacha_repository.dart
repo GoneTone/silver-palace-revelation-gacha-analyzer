@@ -257,7 +257,7 @@ class GachaRepository extends Notifier<GachaState> {
       final storage = ref.read(gachaStorageProvider);
       final fetcher = ref.read(gachaFetcherProvider);
 
-      final creds = await _runCapture(_neededPools());
+      final creds = await _runCapture();
       if (!ref.mounted) return;
       if (creds == null) {
         _log.info('update aborted (user cancelled capture)');
@@ -317,11 +317,10 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 等待畫面要列出的卡池：側欄順序的 5 個，目前帳號的首演劇目已抽滿保底門檻時排除。
-  List<String> _neededPools() {
+  /// 等待畫面要列出的卡池：側欄順序的 5 個，帳號 [uid] 的首演劇目已抽滿保底門檻時排除。
+  List<String> _neededPools(String? uid) {
     final debut = gachaTypeFor('4001');
-    final debutCount =
-        state.byUid[state.activeUid]?.banners[debut.key]?.length ?? 0;
+    final debutCount = state.byUid[uid]?.banners[debut.key]?.length ?? 0;
     final skipDebut = debutCount >= debut.primaryPity.threshold;
     if (skipDebut) {
       _captureLog.info('debut pool skipped, records=$debutCount');
@@ -334,7 +333,10 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 啟動擷取，等需要的卡池到齊、使用者按完成或取消；回傳已取得的憑證（key 為卡池 ID），
   /// 取消回 null，失敗丟 [_CaptureFailedException]。結束前一律先停止擷取（還原代理）。
-  Future<Map<String, GachaCredential>?> _runCapture(List<String> needed) async {
+  ///
+  /// 需要的卡池先依 App 目前的帳號決定，第一個 token 帶來 role_id 後改依該帳號重新決定。
+  Future<Map<String, GachaCredential>?> _runCapture() async {
+    var needed = _neededPools(state.activeUid);
     final collector = CaptureCollector(needed);
     // true＝完成、false＝取消、錯誤＝失敗；先結局者勝。
     final outcome = Completer<bool>();
@@ -353,8 +355,13 @@ class GachaRepository extends Notifier<GachaState> {
 
     final sub = session.credentials.listen(
       (cred) {
+        final firstToken = collector.roleId == null;
         if (outcome.isCompleted || !ref.mounted || !collector.add(cred)) {
           return;
+        }
+        if (firstToken) {
+          needed = _neededPools(cred.roleId);
+          collector.neededPools = needed;
         }
         _captureLog.info(
           'pool arrived pool_id=${cred.poolId} '
@@ -399,6 +406,16 @@ class GachaRepository extends Notifier<GachaState> {
     } finally {
       _collector = null;
       _captureOutcome = null;
+      final waiting = state.progress;
+      if (ref.mounted && waiting is WaitingForCapture) {
+        state = state.copyWith(
+          progress: WaitingForCapture(
+            neededPools: waiting.neededPools,
+            obtainedPools: waiting.obtainedPools,
+            stopping: true,
+          ),
+        );
+      }
       await sub.cancel();
       await session.stop();
     }

@@ -19,6 +19,7 @@ class WaitingForCapture extends UpdateProgress {
   const WaitingForCapture({
     required this.neededPools,
     this.obtainedPools = const {},
+    this.stopping = false,
   });
 
   /// 等待畫面要列出的卡池 ID（側欄順序）。
@@ -26,6 +27,9 @@ class WaitingForCapture extends UpdateProgress {
 
   /// 已取得 token 的卡池 ID。
   final Set<String> obtainedPools;
+
+  /// 已按完成或取消（或自動結束），正在等擷取停止；期間按鈕停用。
+  final bool stopping;
 }
 
 /// 正在拉取指定卡池的完整歷史。

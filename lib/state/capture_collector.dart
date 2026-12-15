@@ -7,8 +7,8 @@ class CaptureCollector {
   /// 建立 [CaptureCollector]，[neededPools] 決定何時算收齊。
   CaptureCollector(this.neededPools);
 
-  /// 等待畫面列出、到齊即自動結束的卡池。
-  final List<String> neededPools;
+  /// 等待畫面列出、到齊即自動結束的卡池；第一個憑證到達後依其帳號重新決定。
+  List<String> neededPools;
 
   /// 本模組的 logger。
   static final _log = Logger('gacha.capture');
