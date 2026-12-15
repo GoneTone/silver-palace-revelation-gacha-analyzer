@@ -229,7 +229,8 @@
 
 - WinDivert helper 全套：見〈八〉，加上 `windows/CMakeLists.txt` 的 `capture_helper` 目標與安裝項目、`installer.iss` 的 `ReleaseWinDivertLock` 與相關呼叫、`.gitignore` 的對應行、相關測試。
 - Client.log 憑證路徑全套：`client_log_credential.dart`、`client_log_source.dart`、`state/client_log_watch.dart`、`game_dir_locator.dart`、`widgets/game_dir_picker.dart`、`dialogs/game_dir_help_dialog.dart`、`dialogs/manual_credential_dialog.dart`、設定頁的遊戲資料夾區塊、`pref.gameDir`、`repository` 裡與 Client.log 競速、`submitManualCredential` 相關的程式，以及只屬於它們的 ARB 鍵與測試。
-- encore.moe 網路用戶端與喚取立繪：`luckdraw_capture_service.dart` 與其 state、`utils/encore_entry_text.dart`、encore 抓取與目錄下載。`flutter_inappwebview` 只有喚取立繪在用，一併移除，安裝程式的 WebView2 bootstrapper（`build_release.ps1` 與 `installer.iss` 對應段落）也移除。
+- 喚取立繪：`luckdraw_capture_service.dart` 與其 state、`utils/encore_entry_text.dart`。`flutter_inappwebview` 只有喚取立繪在用，一併移除，安裝程式的 WebView2 bootstrapper（`build_release.ps1` 與 `installer.iss` 對應段落）也移除。
+- encore.moe 網路用戶端與抓圖管線（`ItemImageFetcher`、`GachaRepository._fetchItemImages`、語言轉換）**改為切斷呼叫、程式先留著**：盤點後發現它和更新、匯入、雲端同步、重抓圖示、統一資料語言都綁在一起，D 時把用戶端換成 sp.csxylic.com 即可沿用管線。A 期間由功能閘門擋下所有觸發點。**【使用者決定，2026-12-15】**
 - WuWa Tracker 匯入：`importers/wuwa_tracker_importer.dart`、`assets/platforms/wuwa_tracker.png`。`platform_import.dart` 與平台選擇對話框是「匯入其他平台」的骨架，保留給之後的 exporter 匯入，設定頁入口隱藏。
 - Android 的鳴潮專屬部分：`wuwa_game_package.dart`、`log_access_resolver.dart` 中組出 Client.log 來源與選遊戲版本的部分、`android_log_wait_body.dart`、`repository` 的 `_runAndroidWait`／`selectGame`／`switchGameVersion`、`AndroidManifest.xml` 對 `com.kurogame.*` 的 `<queries>`、`LogAccessChannel.kt` 中鳴潮套件與遊戲啟動相關的方法。
 - `win32_registry` 只有 `game_dir_locator` 在用，一併移除。
