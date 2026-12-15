@@ -6,13 +6,20 @@
 import '../frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+// These functions are ignored because they are not marked as `pub`: `start_session`
 // These types are ignored because they are neither used by any `pub` functions nor (for structs and enums) marked `#[frb(unignore)]`: `Session`
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `clone`
 
+/// 啟動捕獲會話；啟動失敗以 stream 錯誤事件回報，函式本身一律回 Ok。
 Stream<CapturedRequest> startCapture() =>
     RustLib.instance.api.crateApiCaptureStartCapture();
 
+/// 停止擷取：drop 目前會話，回傳時系統代理已還原。
 Future<void> stopCapture() => RustLib.instance.api.crateApiCaptureStopCapture();
+
+/// 還原上次擷取中途結束時殘留的系統代理，回傳是否動到 registry。
+Future<bool> cleanupStaleProxy() =>
+    RustLib.instance.api.crateApiCaptureCleanupStaleProxy();
 
 class CapturedRequest {
   final String method;
