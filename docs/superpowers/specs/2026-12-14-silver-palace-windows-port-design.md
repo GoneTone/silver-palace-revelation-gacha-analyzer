@@ -136,7 +136,7 @@
    - 錨點對不上時改走非破壞性雙向合併 `mergeBackupRecords`，不再整池取代。
    - `hasRetentionGap` 與 `kOfficialRecordRetention`（180 天）：上次同步早於可查範圍起點、且新舊兩段不重疊時，在「更新完成」視窗提示該卡池可能有缺口。
    - 提示字串 `progressRetentionGapHint` 採用鳴潮版後續 [PR #182](https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/pull/182)（merge commit `d4fa1d4e`）改過的寫法：講清楚是「沒有抓取紀錄」，避免被誤會成「沒有更新 App」。遊戲用語換成白銀之城的，名詞依本專案「名詞用紀錄、動詞用記錄」的約定，例如繁中「⚠ {names}超過 6 個月沒有抓取破幕紀錄。官方只保留 6 個月內的紀錄，中間這段期間可能缺少紀錄。」。四大語言的確切文字在階段 3 計畫定稿，其餘 27 種語言先放英文。
-   - PR #180 中只與 WuWa Tracker 匯入有關的部分（`kWuwaServerUtcOffset` 從匯入器搬到紀錄模型）改為：伺服器時區用擷取到的 `timeoffset`（秒）換算，不寫死 UTC+8。存檔時把 `timeoffset` 存在帳號層級（`BannerStorage.serverUtcOffset`，JSON 鍵 `server_utc_offset_seconds`，單位秒，沒有值時不寫入），讓 `hasRetentionGap` 取用；階段 3 只加欄位與讀取，階段 5 才由擷取結果寫入。
+   - PR #180 中只與 WuWa Tracker 匯入有關的部分（`kWuwaServerUtcOffset` 從匯入器搬到紀錄模型）改為：伺服器時區用擷取到的 `timeoffset`（秒）換算，不寫死 UTC+8。存檔時把 `timeoffset` 存在帳號層級（`BannerStorage.serverUtcOffset`，JSON 鍵 `server_utc_offset_seconds`，單位秒，沒有值時不寫入），供紀錄時間與「現在」比較時換算（例如「幾小時前」的相對時間）；階段 3 只加欄位與讀取，階段 5 才由擷取結果寫入。`hasRetentionGap` 不用它：缺口比的兩筆都是同一台伺服器的牆上時間，扣同一個時差不影響先後（2026-12-15 最終審查後【使用者決定】）。
 2. **`recordsEqual` 改比對 `(time, level)`**，不再比對 `resourceId` 與 `count`。理由：白銀之城在 A 階段沒有與語言無關的 ID，只有時間與稀有度跨語言不變；錨點本來就是「連續多筆」比對，且同十連重複的處理（多重數封頂）以指紋計數，改用較粗的指紋不會漏也不會重複。
 3. 鳴潮版「合成 ID 被官方 ID 取代」的合併邏輯，在白銀之城因為存檔沒有 ID、`resourceId` 一律由名稱算出而不會觸發，移植時可以直接拿掉，以減少無用分支。
 
@@ -302,7 +302,8 @@ A 只保證 Android 版能編譯、能開啟、能瀏覽由雲端同步或匯入
 4. **擷取**（〈八〉〈九〉）：Rust 系統代理與 MITM、Dart 擷取流程與等待畫面；紀錄頁 `lang`→語言碼、`role_id`→`playerId` 的對照與憑證解析一起在這裡實作（階段 3 還沒有呼叫端）。階段 2 留下兩個要在這裡一併處理的問題：
    - 暫時的空殼 `RustGachaCapture` 會丟 `UnsupportedError`，畫面顯示籠統的「未預期的錯誤」，而且每次都記 severe。換成正式實作後，啟動代理或 MITM 失敗要有具體的錯誤訊息。
    - `GachaRepository._runMitm` 遇到「擷取結束、沒取得任何卡池、使用者也沒取消」時，會像取消一樣直接清掉進度。新流程要改成顯示更新失敗。
-5. **抓取與 token 重用**（〈十〉〈十一〉），以及實機驗收。
+5. **抓取與 token 重用**（〈十〉〈十一〉），以及實機驗收。另外：
+   - 擷取到的 `timeoffset` 寫入 `BannerStorage.serverUtcOffset`，並讓紀錄的相對時間（`relativeTime`，表格與時間軸的「幾小時前」）依伺服器時差換算。現在是直接用電腦的「現在」減伺服器牆上時間，玩家與伺服器不同時區時會差好幾小時（例如台灣玩家玩 UTC-5 的伺服器，剛抽的會顯示成 13 小時前）。
 
 ## 十八、留給實作者
 

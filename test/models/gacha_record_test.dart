@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 
 /// 測試輔助：只指定 [level] 的紀錄，其餘欄位固定。
@@ -34,6 +35,32 @@ void main() {
   });
 
   group('GachaRecord.fromApiJson', () {
+    test('fromApiJson logs a warning for a level outside 0..4', () {
+      final logs = <LogRecord>[];
+      Logger.root.level = Level.ALL;
+      final sub = Logger.root.onRecord.listen(logs.add);
+      addTearDown(sub.cancel);
+
+      final r = GachaRecord.fromApiJson(
+        {
+          'item_name': '法索',
+          'item_type_name': '角色',
+          'date': '2026-12-15 11:01:12',
+          'level': 7,
+        },
+        cardPoolType: '2001',
+        languageCode: 'zh-Hant',
+      );
+
+      expect(r.level, 7);
+      expect(
+        logs.where(
+          (e) => e.level == Level.WARNING && e.message.contains('level=7'),
+        ),
+        hasLength(1),
+      );
+    });
+
     test('fromApiJson reads a Silver Palace log_data row', () {
       final r = GachaRecord.fromApiJson(
         {

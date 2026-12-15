@@ -1,5 +1,10 @@
 import 'dart:convert';
 
+import 'package:logging/logging.dart';
+
+/// Logger 實例（破幕紀錄解析）。
+final _log = Logger('gacha.record');
+
 /// 把 API/存檔的 `YYYY-MM-DD HH:mm:ss` 字串解析為本地語意 [DateTime]。
 DateTime parseGachaTime(String raw) =>
     DateTime.parse(raw.replaceFirst(' ', 'T'));
@@ -69,8 +74,15 @@ class GachaRecord {
     required String cardPoolType,
     required String languageCode,
   }) {
+    final level = json['level'] as int;
+    if (level < 0 || level > 4) {
+      // 照 qualityLevel 的對照會被當成非 UP 的 3★，記下來方便發現官方新增的稀有度。
+      _log.warning(
+        'unknown level=$level in pool $cardPoolType, treated as 3-star',
+      );
+    }
     return GachaRecord(
-      level: json['level'] as int,
+      level: level,
       resourceType: json['item_type_name'] as String,
       cardPoolType: cardPoolType,
       name: json['item_name'] as String,

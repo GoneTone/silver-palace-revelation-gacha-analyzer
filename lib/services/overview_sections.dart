@@ -6,7 +6,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dar
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/timeline_entries.dart';
 
-/// OverviewPage 與 ShareCard 共用的喚取彙整結果（鳴潮單段喚取）。
+/// OverviewPage 與 ShareCard 共用的破幕紀錄彙整結果（所有卡池合成一段）。
 ///
 /// 扁平結構（R8）：直接持有所有卡池的彙整欄位，無 `GachaSectionData` wrapper、
 /// 無 `.gacha` 中介層。消費端（plan 07 的 `overview_page`／`share_card`）直接用
@@ -37,7 +37,7 @@ class OverviewSections {
   /// 跨卡池合併的時間軸條目。
   final List<TimelineEntry> timeline;
 
-  /// 時間軸目標星級（鳴潮所有卡池主保底皆 5★）。
+  /// 時間軸目標星級（目前所有卡池主保底皆 5★）。
   final int timelineRank;
 
   /// 距上次 timelineRank 出貨的累積抽數（供 TimelineVertical「現在」row 顯示）。

@@ -18,7 +18,7 @@ class TimelineEntry {
   /// 物品名稱。
   final String name;
 
-  /// 所屬卡池類型字串（持 cardPoolType 字串，如 `'1'`、`'8'`）。
+  /// 所屬卡池類型字串（持 cardPoolType 字串，如 `'2001'`、`'4001'`）。
   final String gachaType;
 
   /// 抽取時間。
@@ -105,7 +105,7 @@ int pullsSinceLastRanked(
 /// 跨卡池：找跨卡池最新「該卡池主稀有度」記錄，計算其後跨全部卡池 record 總數。
 /// 每個卡池用 [rankFor] 決定主稀有度。
 ///
-/// 鳴潮記錄無唯一 id 且同十連同秒，故同池內以**清單索引**（該筆在記錄清單中的
+/// 破幕紀錄無唯一 id 且同十連同秒，故同池內以**清單索引**（該筆在記錄清單中的
 /// 位置）定位該 5★，計其前段（desc 排序中排在前 = 抽得較晚）的 record 數。
 /// 跨池同秒以 cardPoolType key 字串比較做穩定 tie-break（較大者視為較新），
 /// 避免「同秒」造成定位不穩定。

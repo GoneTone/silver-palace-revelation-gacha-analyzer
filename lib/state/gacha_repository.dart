@@ -31,7 +31,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.da
 
 export 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
-/// 5 個卡池全部 `code==0` 且 `data` 全空（該帳號從未喚取）→ 轉成 [UpdateErrorNoRecords]。
+/// 5 個卡池全部 `code==0` 且 `data` 全空（該帳號從未抽過）→ 轉成 [UpdateErrorNoRecords]。
 class _NoRecordsException implements Exception {
   const _NoRecordsException();
 }
@@ -476,7 +476,6 @@ class GachaRepository extends Notifier<GachaState> {
           existing: existingForPool,
           lastSynced: existing.lastUpdated,
           now: fetchStartedAt,
-          serverUtcOffset: existing.serverUtcOffset ?? Duration.zero,
         )) {
           _log.warning(
             'pool ${t.key} retention gap: last sync ${existing.lastUpdated} '
@@ -515,7 +514,7 @@ class GachaRepository extends Notifier<GachaState> {
       );
       throw _AllPoolsFailedException(lastApiError);
     }
-    // 僅在「無任何池失敗」時才能斷定帳號從未喚取；有池失敗時失敗池可能其實有紀錄，
+    // 僅在「無任何池失敗」時才能斷定帳號從未抽過；有池失敗時失敗池可能其實有紀錄，
     // 不可誤判為 NoRecords，應走存檔＋部分失敗紅字。
     if (failed.isEmpty &&
         !anyNonEmpty &&

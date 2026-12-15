@@ -95,7 +95,7 @@ class BannerStorage {
   /// 逐卡池以 [mergeBackupRecords] 對齊去重；本機既有紀錄一律保留（含重疊那筆保留
   /// 本機版本）。[lastUpdated] 與帳號級 [languageCode] 取較新者（[incoming] 的
   /// lastUpdated 較新時採用 incoming 的）；[serverUtcOffset] 在 incoming 較新且有值時
-  /// 採用 incoming 的，否則保留本機的。playerId 不變。
+  /// 採用 incoming 的，本機沒有值時也採用 incoming 的，否則保留本機的。playerId 不變。
   BannerStorage mergeWith(BannerStorage incoming) {
     final keys = {...banners.keys, ...incoming.banners.keys};
     final mergedBanners = <String, List<GachaRecord>>{
@@ -110,7 +110,9 @@ class BannerStorage {
       languageCode: incomingNewer ? incoming.languageCode : null,
       lastUpdated: incomingNewer ? incoming.lastUpdated : null,
       banners: mergedBanners,
-      serverUtcOffset: incomingNewer ? incoming.serverUtcOffset : null,
+      serverUtcOffset: incomingNewer
+          ? incoming.serverUtcOffset
+          : serverUtcOffset ?? incoming.serverUtcOffset,
     );
   }
 

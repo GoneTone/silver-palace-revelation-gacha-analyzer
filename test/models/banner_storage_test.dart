@@ -303,7 +303,7 @@ void main() {
     });
 
     test(
-      'mergeWith keeps the local offset unless the newer incoming one has a value',
+      'mergeWith takes the newer incoming offset, or any offset when local has none',
       () {
         const local = Duration(hours: 8);
         const other = Duration(hours: -5);
@@ -335,7 +335,7 @@ void main() {
           make(
             updated: newer,
           ).mergeWith(make(updated: older, offset: other)).serverUtcOffset,
-          isNull,
+          other,
         );
       },
     );

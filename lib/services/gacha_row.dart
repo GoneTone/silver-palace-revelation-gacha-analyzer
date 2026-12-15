@@ -23,7 +23,7 @@ class RecordRow {
   final int totalIndex;
 
   /// 距上一個「主稀有度」紀錄後的第幾抽（含自己）。「主稀有度」由
-  /// [buildRecordRows.mainRank] 決定（鳴潮所有卡池主稀有度皆 5★）。
+  /// [buildRecordRows.mainRank] 決定（目前所有卡池主稀有度皆 5★）。
   /// 該主稀有度那一抽 = 抵達該主稀有度的累積值；下一抽從 1 重新累計。
   /// 若該卡池從未出現符合主稀有度的紀錄，則持續累計，與 totalIndex 相同。
   final int mainPityIndex;

@@ -414,14 +414,24 @@ void main() {
       () {
         final a = DateTime(2026, 12, 15, 11, 1, 12);
         final b = DateTime(2026, 12, 16, 9);
-        List<GachaRecord> tenPull(DateTime t) => [
+        // 本機是中文、新抓的是英文：同一批十連名稱全不同，仍要對齊且保留本機名稱。
+        List<GachaRecord> tenPull(DateTime t, String prefix, String lang) => [
           for (final l in [0, 2, 0, 1, 0, 3, 0, 2, 0, 0])
-            rec(t, l, 'n$l', 'zh-Hant'),
+            rec(t, l, '$prefix$l', lang),
         ];
-        final existing = tenPull(a);
-        final fresh = [...tenPull(b), ...tenPull(a)];
-        expect(mergeOrderedRecords(fresh, existing), hasLength(20));
-        expect(mergeBackupRecords(existing, fresh), hasLength(20));
+        final existing = tenPull(a, 'n', 'zh-Hant');
+        final fresh = [...tenPull(b, 'e', 'en'), ...tenPull(a, 'e', 'en')];
+        final names = existing.map((r) => r.name).toList();
+
+        final ordered = mergeOrderedRecords(fresh, existing);
+        expect(ordered, hasLength(20));
+        expect(ordered.skip(10).map((r) => r.name), names);
+
+        final backup = mergeBackupRecords(existing, fresh);
+        expect(backup, hasLength(20));
+        expect(backup.skip(10).map((r) => r.name), names);
+        expect(backup.take(10).map((r) => r.languageCode).toSet(), {'en'});
+
         expect(mergeBackupRecords(fresh, existing), hasLength(20));
       },
     );
@@ -513,30 +523,6 @@ void main() {
         ),
         isFalse,
       );
-    });
-
-    test('server UTC offset is applied to both sides of the gap check', () {
-      // existing 最新一筆與 fresh 最舊一筆相差 1 小時；兩邊用同一個時區換算，結論不變。
-      final now = DateTime.utc(2027, 9, 1);
-      final existing = [rec(DateTime(2027, 1, 1, 10), 0, 'x', 'zh-Hant')];
-      final fresh = [rec(DateTime(2027, 1, 1, 11), 0, 'x', 'zh-Hant')];
-      final lastSynced = DateTime.utc(2027, 1, 1, 3);
-      for (final offset in [
-        Duration.zero,
-        const Duration(hours: 8),
-        const Duration(hours: -5),
-      ]) {
-        expect(
-          hasRetentionGap(
-            fresh: fresh,
-            existing: existing,
-            lastSynced: lastSynced,
-            now: now,
-            serverUtcOffset: offset,
-          ),
-          isTrue,
-        );
-      }
     });
   });
 }
