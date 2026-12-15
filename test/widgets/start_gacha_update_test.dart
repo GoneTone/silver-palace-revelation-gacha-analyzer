@@ -10,7 +10,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/account_management.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/android_update_unavailable_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/start_gacha_update.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/uid_indicator.dart';
 
 /// 已有一個帳號、記錄更新呼叫次數的 repository 替身。

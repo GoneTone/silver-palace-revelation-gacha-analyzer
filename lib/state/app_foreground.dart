@@ -1,12 +1,9 @@
-import 'dart:async';
-
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// App 是否在前景，以及等它回到前景。
+/// App 是否在前景。
 ///
-/// 新版 Android 會擋背景 App 的網路（`APP_BACKGROUND`），玩家還在遊戲裡時就拿到喚取記錄網址，
-/// 抓資料會立刻 DNS 失敗；所以要等玩家切回本 App 再開始抓。
+/// 新版 Android 會擋背景 App 的網路（`APP_BACKGROUND`），背景時發出的請求會立刻 DNS 失敗。
 class AppForeground {
   /// App 目前是否在前景；還沒有 binding（純 Dart 測試）時視為前景。
   bool get isForeground {
@@ -16,20 +13,6 @@ class AppForeground {
     } catch (_) {
       return true;
     }
-  }
-
-  /// 等到 App 回到前景（已在前景時立刻完成）。
-  Future<void> untilForeground() {
-    if (isForeground) return Future.value();
-    final resumed = Completer<void>();
-    late final AppLifecycleListener listener;
-    listener = AppLifecycleListener(
-      onResume: () {
-        listener.dispose();
-        if (!resumed.isCompleted) resumed.complete();
-      },
-    );
-    return resumed.future;
   }
 }
 

@@ -1246,9 +1246,9 @@
   "@setupConnectFailedHowTitle": {
     "description": "Card title for things to try when the app cannot connect to wireless debugging"
   },
-  "setupConnectFailedHowBody": "1. Na stránce Bezdrátové ladění ho vypněte a znovu zapněte\n2. Vraťte se do aplikace a klepněte na Zkusit znovu\n\nPokud to stále nefunguje, toto zařízení možná nepodporuje automatické načítání. Zadejte URL ručně.",
+  "setupConnectFailedHowBody": "1. Na stránce Bezdrátové ladění ho vypněte a znovu zapněte\n2. Vraťte se do aplikace a klepněte na Zkusit znovu",
   "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Spárováno, zbývá jeden krok",
   "@setupGrantFailedTitle": {

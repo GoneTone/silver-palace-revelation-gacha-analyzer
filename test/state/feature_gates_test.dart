@@ -10,6 +10,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/pages/settings_page.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
@@ -211,6 +213,88 @@ void main() {
       final next = repo.update();
       expect(container.read(gachaRepositoryProvider).progress, isNotNull);
       await next;
+    },
+  );
+
+  test('import with a data language set leaves records unconverted', () async {
+    SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
+    final container = build();
+    addTearDown(container.dispose);
+    final repo = container.read(gachaRepositoryProvider.notifier);
+    await repo.waitForBootstrap();
+    final record = GachaRecord(
+      resourceId: 1211,
+      qualityLevel: 5,
+      resourceType: '角色',
+      cardPoolType: '1',
+      name: '達妮婭',
+      count: 1,
+      time: DateTime(2026, 5, 21, 10, 39, 3),
+      languageCode: 'zh-Hant',
+    );
+
+    await repo.debugImportOnly(
+      AccountsBundle(
+        exportedAt: DateTime.utc(2026, 6, 1),
+        appVersion: 'x',
+        lastActiveUid: null,
+        accounts: [
+          ExportedAccount(
+            data: BannerStorage(
+              playerId: '701000000',
+              languageCode: 'zh-Hant',
+              lastUpdated: DateTime.utc(2026, 6, 1),
+              banners: {
+                '1': [record],
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+
+    expect(catalogRequests, 0);
+    final saved = await GachaStorage(tempDir).load('701000000');
+    expect(saved!.banners['1']!.single.name, '達妮婭');
+  });
+
+  test(
+    'unifyDataLanguage converts nothing while item data is disabled',
+    () async {
+      SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
+      final container = build();
+      addTearDown(container.dispose);
+      final repo = container.read(gachaRepositoryProvider.notifier);
+      await repo.waitForBootstrap();
+      await repo.update();
+      repo.clearProgress();
+
+      final result = await repo.unifyDataLanguage();
+
+      expect(result.total, 0);
+      expect(catalogRequests, 0);
+      expect(container.read(gachaRepositoryProvider).progress, isNull);
+      final saved = await GachaStorage(tempDir).load('701000000');
+      expect(saved!.banners['1']!.single.name, '達妮婭');
+    },
+  );
+
+  test(
+    'forceRefetchAllItemImages keeps the image cache while item data is disabled',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final container = build();
+      addTearDown(container.dispose);
+      final repo = container.read(gachaRepositoryProvider.notifier);
+      await repo.waitForBootstrap();
+      final cached = File('${tempDir.path}/1211_icon.png')
+        ..writeAsBytesSync([0x89, 0x50, 0x4E, 0x47]);
+
+      await repo.forceRefetchAllItemImages();
+
+      expect(cached.existsSync(), isTrue);
+      expect(fetcher.calls, 0);
+      expect(container.read(gachaRepositoryProvider).progress, isNull);
     },
   );
 

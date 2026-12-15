@@ -289,7 +289,7 @@ class ItemImageIndexStorage {
 
   /// 刪除 [baseDir] 內所有造型大圖檔（檔名含 `_illustration` 或 `_luckdraw`），
   /// 保留 icon 小圖；回傳刪除的檔案數。index 不動 —— 下次打開角色詳情會 lazy
-  /// 重新下載造型圖，luckdraw 立繪則由 headless webview 擷取補回。
+  /// 重新下載造型圖。
   Future<int> deleteIllustrationCacheFiles() async {
     if (!await baseDir.exists()) return 0;
     var deleted = 0;
@@ -372,7 +372,7 @@ File itemIllustrationCacheFile({
 
 /// 推導喚取（Luckdraw）立繪的 cache 路徑：`<resourceId>_luckdraw.png`。
 ///
-/// 喚取立繪快取檔（立繪功能已移除，只保留讀舊快取的命名），無語言差異，每 id 一檔。
+/// 擷取立繪的功能已移除，目前沒有程式會寫入這個檔；清除快取與用量統計仍辨識 `_luckdraw` 檔名。
 File itemLuckdrawCacheFile({
   required Directory baseDir,
   required int resourceId,

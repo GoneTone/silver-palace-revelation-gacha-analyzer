@@ -1246,9 +1246,9 @@
   "@setupConnectFailedHowTitle": {
     "description": "Card title for things to try when the app cannot connect to wireless debugging"
   },
-  "setupConnectFailedHowBody": "1. Nella pagina Debug wireless, disattivalo e riattivalo\n2. Torna nell'app e tocca Riprova\n\nSe continua a non funzionare, questo dispositivo potrebbe non supportare la lettura automatica. Inserisci invece l'URL manualmente.",
+  "setupConnectFailedHowBody": "1. Nella pagina Debug wireless, disattivalo e riattivalo\n2. Torna nell'app e tocca Riprova",
   "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Accoppiato, manca un passaggio",
   "@setupGrantFailedTitle": {

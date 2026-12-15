@@ -23,7 +23,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/team_links_bar.d
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/uid_indicator.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_status_bar.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/android_update_unavailable_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/start_gacha_update.dart';
 
 /// 頂層 shell，包含 AppBar、側欄 rail（手機排版改為抽屜）、更新狀態列與頁尾。
 ///

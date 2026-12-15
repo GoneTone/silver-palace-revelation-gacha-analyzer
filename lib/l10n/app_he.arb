@@ -1246,9 +1246,9 @@
   "@setupConnectFailedHowTitle": {
     "description": "Card title for things to try when the app cannot connect to wireless debugging"
   },
-  "setupConnectFailedHowBody": "1. בדף ניפוי באגים אלחוטי, כבו את המתג והפעילו אותו שוב\n2. חזרו לאפליקציה והקישו על \"ניסיון חוזר\"\n\nאם זה עדיין לא עובד, ייתכן שהמכשיר לא תומך בקריאה אוטומטית. הזינו את כתובת ה-URL ידנית.",
+  "setupConnectFailedHowBody": "1. בדף ניפוי באגים אלחוטי, כבו את המתג והפעילו אותו שוב\n2. חזרו לאפליקציה והקישו על \"ניסיון חוזר\"",
   "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "ההתאמה הצליחה, נותר עוד שלב אחד",
   "@setupGrantFailedTitle": {

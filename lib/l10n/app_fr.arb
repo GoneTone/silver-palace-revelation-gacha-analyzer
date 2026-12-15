@@ -1246,9 +1246,9 @@
   "@setupConnectFailedHowTitle": {
     "description": "Card title for things to try when the app cannot connect to wireless debugging"
   },
-  "setupConnectFailedHowBody": "1. Sur la page Débogage sans fil, désactivez puis réactivez l'option\n2. Revenez dans l'application et appuyez sur Réessayer\n\nSi cela ne fonctionne toujours pas, cet appareil ne prend peut-être pas en charge la lecture automatique. Saisissez plutôt l'URL manuellement.",
+  "setupConnectFailedHowBody": "1. Sur la page Débogage sans fil, désactivez puis réactivez l'option\n2. Revenez dans l'application et appuyez sur Réessayer",
   "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Associé, encore une étape",
   "@setupGrantFailedTitle": {

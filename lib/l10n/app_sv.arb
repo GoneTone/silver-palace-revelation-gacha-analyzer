@@ -1246,9 +1246,9 @@
   "@setupConnectFailedHowTitle": {
     "description": "Card title for things to try when the app cannot connect to wireless debugging"
   },
-  "setupConnectFailedHowBody": "1. Stäng av och slå på trådlös felsökning igen på sidan Trådlös felsökning\n2. Gå tillbaka till appen och tryck på Försök igen\n\nOm det fortfarande inte fungerar kanske enheten inte stöder automatisk läsning. Ange URL:en manuellt i stället.",
+  "setupConnectFailedHowBody": "1. Stäng av och slå på trådlös felsökning igen på sidan Trådlös felsökning\n2. Gå tillbaka till appen och tryck på Försök igen",
   "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Parkopplad, ett steg till",
   "@setupGrantFailedTitle": {

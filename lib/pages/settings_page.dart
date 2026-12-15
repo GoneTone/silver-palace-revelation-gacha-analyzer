@@ -986,10 +986,10 @@ class _DataManagement extends ConsumerWidget {
     await _runBundleImport(ctx, ref, bundle);
   }
 
-  /// 為第三方匯入預抓 encore 清單（lang `en`，WuWa Tracker 名稱為英文），組
-  /// name→(id, kind) 解析器供回填缺 id 紀錄；離線／失敗回 null（importer 落合成
-  /// id）。best-effort，不阻斷匯入。
+  /// 為第三方匯入預抓英文物品清單，組 name→(id, kind) 解析器供回填缺 id 紀錄；
+  /// 物品資料閘門關閉、離線或失敗時回 null（importer 落合成 id）。best-effort，不阻斷匯入。
   Future<ItemNameResolver?> _buildEncoreNameResolver(WidgetRef ref) async {
+    if (!ref.read(itemDataEnabledProvider)) return null;
     final fetcher = ref.read(itemImageFetcherProvider);
     final client = http.Client();
     try {

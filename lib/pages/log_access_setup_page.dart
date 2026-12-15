@@ -36,7 +36,7 @@ class LogAccessSetupPage extends ConsumerStatefulWidget {
   ConsumerState<LogAccessSetupPage> createState() => _LogAccessSetupPageState();
 }
 
-/// [LogAccessSetupPage] 的狀態：切回前景時更新步驟、完成後返回並開始更新。
+/// [LogAccessSetupPage] 的狀態：切回前景時更新步驟、完成後返回。
 class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
   /// 切回前景時重新檢查開發人員選項、通知與配對服務。
   late final AppLifecycleListener _lifecycle;
@@ -221,7 +221,7 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
     ];
   }
 
-  /// 配對成功但連不上無線偵錯：教玩家重開無線偵錯再試，不行就改用手動輸入。
+  /// 配對成功但連不上無線偵錯：教玩家重開無線偵錯再試。
   ///
   /// 不放「略過」：改成手動開關後每次更新一樣要連得上，略過沒有幫助。
   List<Widget> _connectFailed(AppLocalizations l) {

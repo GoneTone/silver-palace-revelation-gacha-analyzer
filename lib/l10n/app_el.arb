@@ -1246,9 +1246,9 @@
   "@setupConnectFailedHowTitle": {
     "description": "Card title for things to try when the app cannot connect to wireless debugging"
   },
-  "setupConnectFailedHowBody": "1. Στη σελίδα ασύρματου εντοπισμού σφαλμάτων, απενεργοποιήστε τον και ενεργοποιήστε τον ξανά\n2. Επιστρέψτε στην εφαρμογή και πατήστε Επανάληψη\n\nΑν εξακολουθεί να μη λειτουργεί, η συσκευή ίσως δεν υποστηρίζει την αυτόματη ανάγνωση. Εισαγάγετε τη διεύθυνση URL χειροκίνητα.",
+  "setupConnectFailedHowBody": "1. Στη σελίδα ασύρματου εντοπισμού σφαλμάτων, απενεργοποιήστε τον και ενεργοποιήστε τον ξανά\n2. Επιστρέψτε στην εφαρμογή και πατήστε Επανάληψη",
   "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Η σύζευξη έγινε, απομένει ένα βήμα",
   "@setupGrantFailedTitle": {

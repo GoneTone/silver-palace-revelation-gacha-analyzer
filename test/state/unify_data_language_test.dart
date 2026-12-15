@@ -13,6 +13,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.d
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
@@ -92,6 +93,7 @@ ProviderContainer _buildContainer({
   );
   return ProviderContainer(
     overrides: [
+      itemDataEnabledProvider.overrideWithValue(true),
       gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
       itemImageIndexStorageProvider.overrideWithValue(
         ItemImageIndexStorage(tempDir),
@@ -413,6 +415,7 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
+        itemDataEnabledProvider.overrideWithValue(true),
         gachaStorageProvider.overrideWithValue(failStorage),
         itemImageIndexStorageProvider.overrideWithValue(
           ItemImageIndexStorage(tempDir),

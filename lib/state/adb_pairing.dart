@@ -243,18 +243,6 @@ class AdbPairingController extends Notifier<AdbPairingState> {
     await _grant(retry: true);
   }
 
-  /// 連不上後玩家改用手動輸入：刪掉配對金鑰，之後更新就不會每次打開無線偵錯空等再失敗。
-  ///
-  /// 裝置「已配對的裝置」清單裡的舊紀錄留著，連不上也收不回。刪除失敗只記 log。
-  Future<void> abandonPairing() async {
-    try {
-      await _ops.keyStore.delete();
-      _log.info('connect failed, switched to manual entry: adb key removed');
-    } catch (e, st) {
-      _log.warning('adb key removal failed', e, st);
-    }
-  }
-
   /// 玩家略過授權：之後每次更新手動開啟無線偵錯。
   void skipGrant() {
     _log.info('grant skipped, manual toggle mode');

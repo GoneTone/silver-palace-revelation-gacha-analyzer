@@ -400,11 +400,6 @@ void main() {
     expect(phase(), PairingPhase.done);
   });
 
-  test('abandonPairing removes the pairing key', () async {
-    await ctl().abandonPairing();
-    expect(await ops.keyStore.hasKey(), isFalse);
-  });
-
   test('refresh keeps connectFailed', () async {
     ops.reachable = false;
     await ctl().startSetup();

@@ -1246,9 +1246,9 @@
   "@setupConnectFailedHowTitle": {
     "description": "Card title for things to try when the app cannot connect to wireless debugging"
   },
-  "setupConnectFailedHowBody": "1. Skakel die skakelaar op die bladsy “Draadlose ontfouting” af en weer aan\n2. Kom terug na die app en tik op Probeer weer\n\nAs dit steeds nie werk nie, ondersteun hierdie toestel dalk nie outomatiese lees nie. Voer die URL eerder handmatig in.",
+  "setupConnectFailedHowBody": "1. Skakel die skakelaar op die bladsy “Draadlose ontfouting” af en weer aan\n2. Kom terug na die app en tik op Probeer weer",
   "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "Saamgebind, nog een stap",
   "@setupGrantFailedTitle": {

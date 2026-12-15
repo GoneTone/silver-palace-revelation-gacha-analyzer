@@ -54,7 +54,7 @@ class _ControlledCapture implements GachaCapture {
   }
 }
 
-/// 攔截一啟動就丟錯的 fake（模擬 UAC 被拒等失敗）。
+/// 攔截一啟動就丟錯的 fake（模擬擷取啟動失敗）。
 class _ThrowingCapture implements GachaCapture {
   /// `start()` 被呼叫的次數。
   int starts = 0;
@@ -569,6 +569,50 @@ void main() {
     // …and must not destroy the existing cached credential
     expect(await storage.loadCapturedCredential('701000000'), isNotNull);
   });
+
+  test(
+    'all pools fail → recapture throws → UpdateFailed and a new update can start',
+    () async {
+      final storage = GachaStorage(tempDir);
+      await storage.save(
+        BannerStorage(
+          playerId: '701000000',
+          languageCode: 'zh-Hant',
+          lastUpdated: DateTime.utc(2026),
+          banners: const {'1': []},
+        ),
+      );
+      await storage.saveCapturedCredential('701000000', _cred().toJsonString());
+      final mock = MockClient(
+        (req) async => http.Response(
+          _fail(-1),
+          200,
+          headers: {'content-type': 'application/json'},
+        ),
+      );
+      final capture = _ThrowingCapture();
+      final container = makeContainer(
+        storage: storage,
+        client: mock,
+        capture: capture,
+      );
+      addTearDown(container.dispose);
+      container.read(gachaRepositoryProvider);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      final repo = container.read(gachaRepositoryProvider.notifier);
+
+      await repo.update();
+
+      expect(capture.starts, 1);
+      final progress = container.read(gachaRepositoryProvider).progress;
+      expect(progress, isA<UpdateFailed>());
+      expect((progress as UpdateFailed).error, isA<UpdateErrorUnexpected>());
+
+      repo.clearProgress();
+      await repo.update();
+      expect(capture.starts, 2);
+    },
+  );
 
   test('all 12 pools empty → UpdateErrorNoRecords', () async {
     final storage = GachaStorage(tempDir);

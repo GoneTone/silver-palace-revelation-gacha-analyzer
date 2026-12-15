@@ -368,7 +368,7 @@ class GachaRepository extends Notifier<GachaState> {
         state = state.copyWith(progress: UpdateFailed(_friendlyError(e)));
       }
     } catch (e, st) {
-      // 攔截錯誤（例如 UAC 被拒）原本會逃出 update()、讓等待畫面卡住，在此轉成更新失敗。
+      // 擷取出錯（例如擷取無法啟動）原本會逃出 update()、讓等待畫面卡住，在此轉成更新失敗。
       if (!ref.mounted) return;
       _log.severe('update failed while acquiring credential', e, st);
       state = state.copyWith(progress: UpdateFailed(_friendlyError(e)));
@@ -600,13 +600,17 @@ class GachaRepository extends Notifier<GachaState> {
   /// 強制重抓所有帳號物品的角色圖片。
   ///
   /// 流程：
-  ///   1. 互斥檢查：`state.progress != null` 直接 no-op（UI 應已 disable 按鈕）。
+  ///   1. 閘門與互斥檢查：物品資料閘門關閉或 `state.progress != null` 時直接 no-op（UI 應已 disable 按鈕）。
   ///   2. emit `Preparing`、建 cancellable client。
   ///   3. `itemImageIndexProvider.notifier.resetAll()` 清 index + 刪 cache 目錄。
   ///   4. 呼叫 [_fetchItemImages] 跑單階段補圖管線。
   ///   5. 結束依取消狀態 emit `UpdateCompleted` 或清 progress。
   ///   6. 清檔失敗時 emit `UpdateFailed(UpdateErrorWipeItemImageCache)`。
   Future<void> forceRefetchAllItemImages() async {
+    if (!ref.read(itemDataEnabledProvider)) {
+      _refetchLog.info('skip: item data disabled');
+      return;
+    }
     if (state.progress != null) {
       _refetchLog.info('skip: another progress in-flight');
       return;
@@ -1092,10 +1096,11 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 將所有已知帳號的資料統一成目前設定的資料語言，存檔並刷新 state 與圖片。
   ///
-  /// 未設定資料語言時直接回零結果（呼叫端按鈕應已禁用）。逐帳號轉換，單一帳號
+  /// 未設定資料語言或物品資料閘門關閉時直接回零結果（呼叫端按鈕應已禁用）。逐帳號轉換，單一帳號
   /// 轉換失敗（吞例外）回原樣、不中斷其他帳號；最後 best-effort 補抓目標語言的
   /// icon／詳情（含 backfill 到的真實 id）。
   Future<LangConvertResult> unifyDataLanguage() async {
+    if (!ref.read(itemDataEnabledProvider)) return const LangConvertResult();
     final target = ref.read(dataLanguageProvider);
     if (target == null) return const LangConvertResult();
 

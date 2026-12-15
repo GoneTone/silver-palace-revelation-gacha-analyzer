@@ -49,14 +49,14 @@ class UpdateProgressDialog extends ConsumerWidget {
         canPop: false,
         child: AppDialog(
           // size 預設 sm，符合短訊息 + LinearProgressIndicator 語意。
-          // 手機橫向高度只剩約 390，等待畫面放不下，要能捲動；Android 改由下方自帶捲軸的
+          // 手機橫向高度只剩約 390，內容可能放不下，要能捲動；Android 改由下方自帶捲軸的
           // 捲動區處理。
           scrollable: !android,
           // 進行中的更新只能用下方按鈕取消（會一併收掉擷取流程），不給 ✕ 直接關窗。
           showCloseButton: false,
           title: _Title(progress: progress, l: l, tokens: tokens),
           content: android
-              // 長語系加上三星提示時手動輸入會被擠到下面；捲軸常駐才看得出還能往下捲。
+              // 長語系的內容可能超出畫面；捲軸常駐才看得出還能往下捲。
               ? Scrollbar(
                   thumbVisibility: true,
                   child: SingleChildScrollView(primary: true, child: body),

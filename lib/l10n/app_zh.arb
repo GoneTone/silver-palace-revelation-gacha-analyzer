@@ -1014,9 +1014,9 @@
   "@setupConnectFailedHowTitle": {
     "description": "Card title for things to try when the app cannot connect to wireless debugging"
   },
-  "setupConnectFailedHowBody": "1. 到「無線偵錯」頁把開關關掉再打開\n2. 回到本 App 按「重試」\n\n如果還是不行，這台裝置可能無法自動讀取，請改用手動輸入網址。",
+  "setupConnectFailedHowBody": "1. 到「無線偵錯」頁把開關關掉再打開\n2. 回到本 App 按「重試」",
   "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging; the last paragraph points to entering the URL manually. Keep the line breaks. Say device, not phone."
+    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
   },
   "setupGrantFailedTitle": "配對成功，但還差一步",
   "@setupGrantFailedTitle": {
