@@ -294,7 +294,7 @@ void main() {
     expect(platform.calls, ['wireless']);
     await tester.tap(find.text(l.setupRetry));
     expect(ctl.calls, contains('retryGrant'));
-    // 手動輸入網址已隨 Client.log 一起移除。
+    // 手動輸入網址已隨讀 log 的流程一起移除。
     expect(find.text('改用手動輸入網址'), findsNothing);
   });
 

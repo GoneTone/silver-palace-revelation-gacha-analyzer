@@ -74,7 +74,7 @@ void main() {
       tester.element(find.byType(UpdateProgressDialog)),
     )!;
     expect(find.text(l.progressOpenGameHint), findsOneWidget);
-    // 手動輸入與「沒有反應？」說明已隨 Client.log 一起移除。
+    // 手動輸入與「沒有反應？」說明已隨讀 log 的流程一起移除。
     expect(find.text('手動輸入喚取記錄網址'), findsNothing);
     expect(find.text('已經開啟喚取記錄，卻一直沒有反應？'), findsNothing);
   });
