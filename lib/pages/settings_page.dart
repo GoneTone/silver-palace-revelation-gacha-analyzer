@@ -693,13 +693,15 @@ class _DataManagement extends ConsumerWidget {
           icon: const Icon(Icons.upload_outlined, size: 18),
           label: Text(l.settingsImportData),
         ),
-        OutlinedButton.icon(
-          onPressed: progress != null
-              ? null
-              : () => _importFromPlatform(context, ref),
-          icon: const Icon(Icons.cloud_sync_outlined, size: 18),
-          label: Text(l.settingsImportOtherPlatform),
-        ),
+        // 沒有註冊任何匯入器時隱藏；之後加入 exporter 匯入就會出現。
+        if (kPlatformImporters.isNotEmpty)
+          OutlinedButton.icon(
+            onPressed: progress != null
+                ? null
+                : () => _importFromPlatform(context, ref),
+            icon: const Icon(Icons.cloud_sync_outlined, size: 18),
+            label: Text(l.settingsImportOtherPlatform),
+          ),
         FilledButton.icon(
           style: FilledButton.styleFrom(
             backgroundColor: Theme.of(context).gacha.stateDanger,

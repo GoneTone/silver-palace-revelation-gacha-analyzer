@@ -67,7 +67,6 @@ flutter:
     - assets/icons/
     - assets/game_versions/
     - assets/banners/
-    - assets/platforms/
 
 # window_manager／screen_retriever 底層的 cnativeapi 會在建置時編 C++ 核心；
 # 只有 Windows 會呼叫：跳過 Android 以免多編一份進 APK，跳過 Linux 讓

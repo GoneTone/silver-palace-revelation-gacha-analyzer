@@ -1,12 +1,10 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:logging/logging.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/importers/wuwa_tracker_importer.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/platform_import.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/platform_picker_dialog.dart';
@@ -59,31 +57,6 @@ void _setSurface(WidgetTester tester, Size size) {
 }
 
 void main() {
-  testWidgets('lists WuWa Tracker and returns it on tap', (tester) async {
-    await _open(tester);
-    expect(find.text('選擇匯入來源平台'), findsOneWidget);
-    expect(find.text('WuWa Tracker'), findsOneWidget);
-
-    await tester.tap(find.text('WuWa Tracker'));
-    await tester.pumpAndSettle();
-
-    expect(_completed, isTrue);
-    expect(_result, isA<WuwaTrackerImporter>());
-  });
-
-  testWidgets('shows each platform icon asset', (tester) async {
-    await _open(tester);
-
-    for (final importer in kPlatformImporters) {
-      expect(
-        find.image(AssetImage(importer.iconAsset)),
-        findsOneWidget,
-        reason: importer.id,
-      );
-      expect(await rootBundle.load(importer.iconAsset), isNotNull);
-    }
-  });
-
   testWidgets('cancel returns null', (tester) async {
     await _open(tester);
 
