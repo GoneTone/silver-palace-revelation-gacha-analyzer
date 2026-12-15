@@ -271,6 +271,73 @@ void main() {
         isFalse,
       );
       expect(base.sameContentAs(make(records: [_r(1), _rt(2, 4)])), isFalse);
+      expect(
+        base.sameContentAs(
+          base.copyWith(serverUtcOffset: const Duration(hours: 8)),
+        ),
+        isFalse,
+      );
     });
+  });
+
+  group('serverUtcOffset', () {
+    BannerStorage make({DateTime? updated, Duration? offset}) => BannerStorage(
+      playerId: '701000000',
+      languageCode: 'zh-Hant',
+      lastUpdated: updated ?? DateTime.utc(2026, 5, 21),
+      banners: const {},
+      serverUtcOffset: offset,
+    );
+
+    test('serverUtcOffset round-trips as seconds and is omitted when null', () {
+      final json = make(offset: const Duration(hours: 8)).toJson();
+      expect(json['server_utc_offset_seconds'], 28800);
+      expect(
+        BannerStorage.fromJson(json).serverUtcOffset,
+        const Duration(hours: 8),
+      );
+
+      final noOffset = make().toJson();
+      expect(noOffset.containsKey('server_utc_offset_seconds'), isFalse);
+      expect(BannerStorage.fromJson(noOffset).serverUtcOffset, isNull);
+    });
+
+    test(
+      'mergeWith keeps the local offset unless the newer incoming one has a value',
+      () {
+        const local = Duration(hours: 8);
+        const other = Duration(hours: -5);
+        final older = DateTime.utc(2026, 5, 1);
+        final newer = DateTime.utc(2026, 6, 1);
+
+        expect(
+          make(
+            updated: older,
+            offset: local,
+          ).mergeWith(make(updated: newer, offset: other)).serverUtcOffset,
+          other,
+        );
+        expect(
+          make(
+            updated: older,
+            offset: local,
+          ).mergeWith(make(updated: newer)).serverUtcOffset,
+          local,
+        );
+        expect(
+          make(
+            updated: newer,
+            offset: local,
+          ).mergeWith(make(updated: older, offset: other)).serverUtcOffset,
+          local,
+        );
+        expect(
+          make(
+            updated: newer,
+          ).mergeWith(make(updated: older, offset: other)).serverUtcOffset,
+          isNull,
+        );
+      },
+    );
   });
 }

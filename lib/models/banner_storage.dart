@@ -12,6 +12,7 @@ class BannerStorage {
     required this.languageCode,
     required this.lastUpdated,
     required this.banners,
+    this.serverUtcOffset,
   });
 
   /// 玩家 UID（取代前身版本 uid）。
@@ -28,14 +29,21 @@ class BannerStorage {
   /// 卡池 `pool_id` 字串（如 `'2001'`）→ 該卡池紀錄（由新到舊）。
   final Map<String, List<GachaRecord>> banners;
 
+  /// 伺服器相對 UTC 的時差（紀錄時間是伺服器牆上時間）；未知時為 null。
+  final Duration? serverUtcOffset;
+
   /// 從本地存檔 JSON 還原 [BannerStorage]。
   factory BannerStorage.fromJson(Map<String, dynamic> json) {
     final bannersJson = json['banners'] as Map<String, dynamic>;
     final bannerLang = json['language_code'] as String;
+    final offsetSeconds = json['server_utc_offset_seconds'] as int?;
     return BannerStorage(
       playerId: json['player_id'] as String,
       languageCode: bannerLang,
       lastUpdated: DateTime.parse(json['last_updated'] as String),
+      serverUtcOffset: offsetSeconds == null
+          ? null
+          : Duration(seconds: offsetSeconds),
       banners: bannersJson.map(
         (k, v) => MapEntry(
           k,
@@ -60,6 +68,8 @@ class BannerStorage {
     'player_id': playerId,
     'language_code': languageCode,
     'last_updated': lastUpdated.toUtc().toIso8601String(),
+    if (serverUtcOffset case final offset?)
+      'server_utc_offset_seconds': offset.inSeconds,
     'banners': banners.map(
       (k, v) =>
           MapEntry(k, v.map((r) => r.toStorageJson()).toList(growable: false)),
@@ -71,18 +81,21 @@ class BannerStorage {
     String? languageCode,
     DateTime? lastUpdated,
     Map<String, List<GachaRecord>>? banners,
+    Duration? serverUtcOffset,
   }) => BannerStorage(
     playerId: playerId,
     languageCode: languageCode ?? this.languageCode,
     lastUpdated: lastUpdated ?? this.lastUpdated,
     banners: banners ?? this.banners,
+    serverUtcOffset: serverUtcOffset ?? this.serverUtcOffset,
   );
 
   /// 將 [incoming]（同一 playerId 的另一份存檔）合併進本份，回傳新的 [BannerStorage]。
   ///
   /// 逐卡池以 [mergeBackupRecords] 對齊去重；本機既有紀錄一律保留（含重疊那筆保留
   /// 本機版本）。[lastUpdated] 與帳號級 [languageCode] 取較新者（[incoming] 的
-  /// lastUpdated 較新時採用 incoming 的）。playerId 不變。
+  /// lastUpdated 較新時採用 incoming 的）；[serverUtcOffset] 在 incoming 較新且有值時
+  /// 採用 incoming 的，否則保留本機的。playerId 不變。
   BannerStorage mergeWith(BannerStorage incoming) {
     final keys = {...banners.keys, ...incoming.banners.keys};
     final mergedBanners = <String, List<GachaRecord>>{
@@ -97,16 +110,18 @@ class BannerStorage {
       languageCode: incomingNewer ? incoming.languageCode : null,
       lastUpdated: incomingNewer ? incoming.lastUpdated : null,
       banners: mergedBanners,
+      serverUtcOffset: incomingNewer ? incoming.serverUtcOffset : null,
     );
   }
 
-  /// 與 [other] 的內容（語言、更新時間、各卡池每筆紀錄的所有欄位）是否完全相同。
+  /// 與 [other] 的內容（語言、更新時間、伺服器時差、各卡池每筆紀錄的所有欄位）是否完全相同。
   ///
   /// 合併後沒有任何變化時用來省掉寫檔與 state 替換；[GachaRecord] 刻意不定義 `==`。
   bool sameContentAs(BannerStorage other) {
     if (playerId != other.playerId ||
         languageCode != other.languageCode ||
         lastUpdated != other.lastUpdated ||
+        serverUtcOffset != other.serverUtcOffset ||
         banners.length != other.banners.length) {
       return false;
     }

@@ -17,15 +17,55 @@ const _anchorBase = 3;
 bool recordsEqual(GachaRecord a, GachaRecord b) =>
     a.time == b.time && a.level == b.level;
 
-/// 比較 [fresh]（API 回的整池全歷史，由新到舊）與 [existing]（舊存檔，由新到舊），
-/// 回傳合併後的完整有序清單。
+/// 官方破幕紀錄的保留期（官方只提供約 6 個月內的紀錄）。
+// shortcut: 以 180 天近似官方「6 個月」，官方公布確切天數時再校正。
+const kOfficialRecordRetention = Duration(days: 180);
+
+/// 判斷本次更新的 [fresh] 與舊存檔 [existing]（皆由新到舊）之間，是否可能有一段
+/// 官方已查不到的紀錄缺口。
+///
+/// 同時成立才算：上次同步 [lastSynced] 早於本次可查範圍起點（[now] − 保留期），
+/// 且 existing 最新一筆比 fresh 最舊一筆還舊（兩段時間不重疊）。只看「不重疊」會
+/// 誤報「池子久未抽、近期才又抽」：上次同步若仍在保留期內，中間其實已被涵蓋。
+/// fresh 為空（保留期內沒抽）時資料上無從判斷，回 false。紀錄時間是伺服器牆上
+/// 時間，以 [serverUtcOffset] 換成時間點後再比較。
+bool hasRetentionGap({
+  required List<GachaRecord> fresh,
+  required List<GachaRecord> existing,
+  required DateTime lastSynced,
+  required DateTime now,
+  Duration serverUtcOffset = Duration.zero,
+}) {
+  if (fresh.isEmpty || existing.isEmpty) return false;
+  if (!lastSynced.isBefore(now.subtract(kOfficialRecordRetention))) {
+    return false;
+  }
+  return _serverInstant(
+    existing.first.time,
+    serverUtcOffset,
+  ).isBefore(_serverInstant(fresh.last.time, serverUtcOffset));
+}
+
+/// 把破幕紀錄的伺服器牆上時間換成 UTC 時間點（[offset] 為伺服器相對 UTC 的時差）。
+DateTime _serverInstant(DateTime wall, Duration offset) => DateTime.utc(
+  wall.year,
+  wall.month,
+  wall.day,
+  wall.hour,
+  wall.minute,
+  wall.second,
+).subtract(offset);
+
+/// 比較 [fresh]（API 回的整池紀錄，只含約 6 個月內，由新到舊）與 [existing]（舊存檔，
+/// 由新到舊），回傳合併後的完整有序清單。
 ///
 /// 演算法：以 existing 開頭連續 N 筆作 anchor，在 fresh 找到對齊的連續子序列起點，
 /// 取「fresh 對齊點之前的新筆」拼上「existing 全部」。
 /// 邊界（皆有測試）：
 /// - existing 空 → 回 fresh；fresh 空 → 回 existing。
-/// - anchor 在 fresh 找不到（換服/清號/recordId 指向別帳號）→ 以 fresh 完整取代並
-///   log warning（不靜默拼接，避免污染存檔）。
+/// - anchor 在 fresh 找不到（官方只回約 6 個月，existing 頂端已超出保留期）→ 退回
+///   [mergeBackupRecords] 非破壞性合併並 log warning，絕不以 fresh 覆蓋（覆蓋會刪掉
+///   超出保留期、官方再也查不到的舊紀錄）。
 /// - 多個匹配 → 取最靠頂端（最新）的對齊點。
 /// - anchor 同批重複（同十連同道具）→ 因用「連續子序列」比對而非單筆，能正確對齊。
 List<GachaRecord> mergeOrderedRecords(
@@ -56,9 +96,10 @@ List<GachaRecord> mergeOrderedRecords(
 
   _log.warning(
     'merge anchor not found (existing top not in fresh); '
-    'replacing with fresh (fresh=${fresh.length} existing=${existing.length})',
+    'falling back to non-destructive merge '
+    '(fresh=${fresh.length} existing=${existing.length})',
   );
-  return List<GachaRecord>.from(fresh);
+  return mergeBackupRecords(existing, fresh);
 }
 
 /// 在 [fresh] 中尋找與 [existing] 開頭連續 [anchorLen] 筆對齊的子序列起點。
@@ -97,7 +138,7 @@ int? _findAlignment(
 /// 任何指紋的數量）。
 ///
 /// 與 [mergeOrderedRecords]（更新流程的單向增量）刻意分開：匯入的備份可能比本機
-/// 更舊（補回早期段），單向版對不到錨點會丟掉另一段。
+/// 更舊（補回早期段），單向版預設只在頂端接新筆，對不到錨點時才退回本函式。
 List<GachaRecord> mergeBackupRecords(
   List<GachaRecord> local,
   List<GachaRecord> incoming,

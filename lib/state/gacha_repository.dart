@@ -405,7 +405,7 @@ class GachaRepository extends Notifier<GachaState> {
     return cred;
   }
 
-  /// 依序拉取 12 個 cardPoolType 的整池全歷史，合併存檔。
+  /// 依序拉取 12 個 cardPoolType 的整池紀錄（約 6 個月內），合併存檔。
   ///
   /// 逐池容錯：單池 `code!=0` 保留舊資料、記入 `failed` 後繼續（最終以
   /// `UpdateCompleted.failedBanners` 顯示部分失敗紅字）；**12 池全失敗** → 丟
@@ -438,6 +438,8 @@ class GachaRepository extends Notifier<GachaState> {
 
     final mergedBanners = <String, List<GachaRecord>>{};
     final failed = <String>[];
+    final retentionGaps = <String>[];
+    final fetchStartedAt = DateTime.now().toUtc();
     GachaApiException? lastApiError;
     var totalNew = 0;
     var anyNonEmpty = false;
@@ -469,6 +471,21 @@ class GachaRepository extends Notifier<GachaState> {
         final existingForPool =
             existing.banners[t.key] ?? const <GachaRecord>[];
         final merged = mergeOrderedRecords(result.records, existingForPool);
+        if (hasRetentionGap(
+          fresh: result.records,
+          existing: existingForPool,
+          lastSynced: existing.lastUpdated,
+          now: fetchStartedAt,
+          serverUtcOffset: existing.serverUtcOffset ?? Duration.zero,
+        )) {
+          _log.warning(
+            'pool ${t.key} retention gap: last sync ${existing.lastUpdated} '
+            'older than ${kOfficialRecordRetention.inDays}d and no overlap '
+            '(existingTop=${existingForPool.first.time} '
+            'freshOldest=${result.records.last.time})',
+          );
+          retentionGaps.add(t.nameKey);
+        }
         mergedBanners[t.key] = merged;
         if (merged.isNotEmpty) anyNonEmpty = true;
         totalNew += merged.length - existingForPool.length;
@@ -512,6 +529,7 @@ class GachaRepository extends Notifier<GachaState> {
       languageCode: cred.languageCode,
       lastUpdated: updatedAt,
       banners: mergedBanners,
+      serverUtcOffset: existing.serverUtcOffset,
     );
     // 資料語言轉換（已設定時）：轉失敗回原樣，不中斷更新（D11）。
     newData = await _convertAccountToDataLanguage(newData);
@@ -555,6 +573,7 @@ class GachaRepository extends Notifier<GachaState> {
         updatedAt: updatedAt,
         itemImagesDownloaded: itemImagesDownloaded,
         fromRecordUpdate: true,
+        retentionGapBanners: retentionGaps,
       ),
     );
   }

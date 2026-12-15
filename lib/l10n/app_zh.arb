@@ -207,6 +207,11 @@
   "@progressPartialFailed": {
     "placeholders": { "names": { "type": "String" } }
   },
+  "progressRetentionGapHint": "⚠ {names}超過 6 個月沒有抓取破幕紀錄。官方只保留 6 個月內的紀錄，中間這段期間可能缺少紀錄。",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": { "names": { "type": "String" } }
+  },
   "progressDoneImportSummary": "已匯入 {accounts} 個帳號：新增 {added} 筆、已存在 {duplicate} 筆",
   "@progressDoneImportSummary": {
     "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",

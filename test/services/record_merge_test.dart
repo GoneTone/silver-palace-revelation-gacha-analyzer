@@ -116,11 +116,12 @@ void main() {
       expect(merged.map(id), [40, 20, 10, 5]);
     });
 
-    test('anchor 在 fresh 找不到（換服/清號）→ 以 fresh 完整取代', () {
+    test('超過 API 保留期未更新（fresh 與 existing 不重疊）→ 舊紀錄全數保留', () {
+      // existing 最新一筆已超出官方 6 個月範圍，fresh 只含其後的新抽。
       final old3 = [r(30, sec: 30), r(20, sec: 20), r(10, sec: 10)];
-      final fresh = [r(900, sec: 9), r(800, sec: 8)];
+      final fresh = [r(900, sec: 50), r(800, sec: 40)];
       final merged = mergeOrderedRecords(fresh, old3);
-      expect(merged.map(id), [900, 800]);
+      expect(merged.map(id), [900, 800, 30, 20, 10]);
     });
 
     test('existing 僅一筆、anchor 帶內同批重複，新頂端正確接上且重複不重算', () {
@@ -448,5 +449,94 @@ void main() {
         expect(merged.skip(5).map((r) => r.name), existing.map((r) => r.name));
       },
     );
+  });
+
+  group('hasRetentionGap', () {
+    /// 測試輔助：以伺服器牆上時間的日期造一筆紀錄。
+    GachaRecord at(int month, int day) =>
+        rec(DateTime(2026, month, day, 12), 0, 'x', 'zh-Hant');
+    final now = DateTime.utc(2026, 12, 14);
+
+    test('上次更新超過保留期且新舊不重疊 → true', () {
+      expect(
+        hasRetentionGap(
+          fresh: [at(11, 1), at(8, 1)],
+          existing: [at(3, 1)],
+          lastSynced: DateTime.utc(2026, 3, 2),
+          now: now,
+        ),
+        isTrue,
+      );
+    });
+
+    test('上次更新仍在保留期內（池子久未抽後再抽）→ false', () {
+      expect(
+        hasRetentionGap(
+          fresh: [at(11, 1)],
+          existing: [at(3, 1)],
+          lastSynced: DateTime.utc(2026, 9, 1),
+          now: now,
+        ),
+        isFalse,
+      );
+    });
+
+    test('新舊有重疊 → false', () {
+      expect(
+        hasRetentionGap(
+          fresh: [at(11, 1), at(6, 1)],
+          existing: [at(6, 1), at(3, 1)],
+          lastSynced: DateTime.utc(2026, 3, 2),
+          now: now,
+        ),
+        isFalse,
+      );
+    });
+
+    test('fresh 或 existing 為空 → false', () {
+      final old = DateTime.utc(2026, 1, 1);
+      expect(
+        hasRetentionGap(
+          fresh: [],
+          existing: [at(3, 1)],
+          lastSynced: old,
+          now: now,
+        ),
+        isFalse,
+      );
+      expect(
+        hasRetentionGap(
+          fresh: [at(11, 1)],
+          existing: [],
+          lastSynced: old,
+          now: now,
+        ),
+        isFalse,
+      );
+    });
+
+    test('server UTC offset is applied to both sides of the gap check', () {
+      // existing 最新一筆與 fresh 最舊一筆相差 1 小時；兩邊用同一個時區換算，結論不變。
+      final now = DateTime.utc(2027, 9, 1);
+      final existing = [rec(DateTime(2027, 1, 1, 10), 0, 'x', 'zh-Hant')];
+      final fresh = [rec(DateTime(2027, 1, 1, 11), 0, 'x', 'zh-Hant')];
+      final lastSynced = DateTime.utc(2027, 1, 1, 3);
+      for (final offset in [
+        Duration.zero,
+        const Duration(hours: 8),
+        const Duration(hours: -5),
+      ]) {
+        expect(
+          hasRetentionGap(
+            fresh: fresh,
+            existing: existing,
+            lastSynced: lastSynced,
+            now: now,
+            serverUtcOffset: offset,
+          ),
+          isTrue,
+        );
+      }
+    });
   });
 }

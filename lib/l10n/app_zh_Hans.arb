@@ -228,6 +228,11 @@
       }
     }
   },
+  "progressRetentionGapHint": "⚠ {names}超过 6 个月没有抓取破幕记录。官方只保留 6 个月内的记录，中间这段期间可能缺少记录。",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": { "names": { "type": "String" } }
+  },
   "progressDoneImportSummary": "已导入 {accounts} 个账号：新增 {added} 条、已存在 {duplicate} 条",
   "@progressDoneImportSummary": {
     "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",

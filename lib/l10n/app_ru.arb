@@ -232,6 +232,11 @@
       }
     }
   },
+  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "@progressRetentionGapHint": {
+    "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
+    "placeholders": { "names": { "type": "String" } }
+  },
   "progressDoneImportSummary": "{accounts, plural, one{Импортирован {accounts} аккаунт} few{Импортировано {accounts} аккаунта} many{Импортировано {accounts} аккаунтов} other{Импортировано {accounts} аккаунта}}: новых {added}, уже было {duplicate}",
   "@progressDoneImportSummary": {
     "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",
