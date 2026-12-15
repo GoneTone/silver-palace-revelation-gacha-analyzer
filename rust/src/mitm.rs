@@ -6,13 +6,15 @@ use http_body_util::BodyExt;
 use hudsucker::{
     certificate_authority::RcgenAuthority,
     decode_response,
-    hyper::{HeaderMap, Method, Request, Response, StatusCode, Uri},
+    hyper::{
+        header::{CONTENT_ENCODING, CONTENT_LENGTH},
+        HeaderMap, Method, Request, Response, StatusCode, Uri,
+    },
     rcgen::{Issuer, KeyPair},
     rustls::{crypto::aws_lc_rs, ClientConfig},
     Body, HttpContext, HttpHandler, Proxy, RequestOrResponse,
 };
 use hyper_rustls::{ConfigBuilderExt, HttpsConnectorBuilder};
-use std::net::SocketAddr;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::sync::watch;
@@ -57,11 +59,19 @@ fn is_redirect_request(method: &Method, uri: &Uri) -> bool {
     method == Method::GET && uri.host().is_some_and(is_gacha_host) && uri.path() == REDIRECT_PATH
 }
 
-/// 同步 bind MITM 監聽埠並設成 non-blocking，讓「埠被佔用」在改系統代理前就回報。
-pub(crate) fn bind_listener(addr: SocketAddr) -> std::io::Result<std::net::TcpListener> {
-    let listener = std::net::TcpListener::bind(addr)?;
+/// 同步 bind 本機回環位址上由系統配發的空閒連接埠並設成 non-blocking；
+/// 不用固定埠，避開被其他程式佔用或落在 Windows（Hyper-V、WSL）保留範圍的情況。
+pub(crate) fn bind_listener() -> std::io::Result<std::net::TcpListener> {
+    let listener = std::net::TcpListener::bind((std::net::Ipv4Addr::LOCALHOST, 0))?;
     listener.set_nonblocking(true)?;
     Ok(listener)
+}
+
+/// 原始 body 讀不出來時回給遊戲的空回應：拿掉長度與壓縮標頭，避免與空 body 對不上。
+fn empty_body_response(mut parts: hudsucker::hyper::http::response::Parts) -> Response<Body> {
+    parts.headers.remove(CONTENT_LENGTH);
+    parts.headers.remove(CONTENT_ENCODING);
+    Response::from_parts(parts, Body::empty())
 }
 
 /// 依回應的 `Content-Encoding` 解壓原始 bytes，回傳 HTML 字串；不認得的編碼回 `Err`。
@@ -123,7 +133,7 @@ impl HttpHandler for LogHandler {
             Ok(collected) => collected.to_bytes(),
             Err(e) => {
                 tracing::warn!(target: "mitm", "read redirect body failed host={host} path={path}: {e}");
-                return Response::from_parts(parts, Body::empty());
+                return empty_body_response(parts);
             }
         };
         match read_redirect_html(parts.status, &parts.headers, raw.clone()).await {
@@ -231,7 +241,7 @@ pub fn start(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use hudsucker::hyper::header::{HeaderValue, CONTENT_ENCODING};
+    use hudsucker::hyper::header::{HeaderValue, CONTENT_TYPE};
 
     #[test]
     fn gacha_host_matches_region_subdomains() {
@@ -293,10 +303,29 @@ mod tests {
     }
 
     #[test]
-    fn bind_listener_reports_port_in_use() {
-        let taken = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
-        let err = bind_listener(taken.local_addr().unwrap()).unwrap_err();
-        assert_eq!(crate::api::capture::bind_error_code(&err), "port_in_use");
+    fn bind_listener_gets_a_free_loopback_port_each_time() {
+        let a = bind_listener().unwrap();
+        let b = bind_listener().unwrap();
+        let (a, b) = (a.local_addr().unwrap(), b.local_addr().unwrap());
+        assert!(a.ip().is_loopback() && b.ip().is_loopback());
+        assert_ne!(a.port(), 0);
+        assert_ne!(a.port(), b.port());
+    }
+
+    #[test]
+    fn empty_body_response_drops_length_and_encoding() {
+        let mut res = Response::new(Body::empty());
+        res.headers_mut()
+            .insert(CONTENT_ENCODING, HeaderValue::from_static("gzip"));
+        res.headers_mut()
+            .insert(CONTENT_LENGTH, HeaderValue::from_static("1011"));
+        res.headers_mut()
+            .insert(CONTENT_TYPE, HeaderValue::from_static("text/html"));
+        let (parts, _) = res.into_parts();
+        let out = empty_body_response(parts);
+        assert!(out.headers().get(CONTENT_ENCODING).is_none());
+        assert!(out.headers().get(CONTENT_LENGTH).is_none());
+        assert_eq!(out.headers().get(CONTENT_TYPE).unwrap(), "text/html");
     }
 
     #[tokio::test]

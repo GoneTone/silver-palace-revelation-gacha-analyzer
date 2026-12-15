@@ -57,10 +57,6 @@ void main() {
       CaptureFailureKind.certInstall,
     );
     expect(
-      captureFailureKindOf(AnyhowException('port_in_use: x')),
-      CaptureFailureKind.portInUse,
-    );
-    expect(
       captureFailureKindOf(AnyhowException('proxy_apply_failed: x')),
       CaptureFailureKind.proxyApply,
     );
@@ -114,11 +110,11 @@ void main() {
         onError: errors.add,
         onDone: done.complete,
       );
-      redirects.addError(AnyhowException('port_in_use: x'));
+      redirects.addError(AnyhowException('proxy_apply_failed: x'));
       await redirects.close();
       await done.future;
       expect(errors, hasLength(1));
-      expect(errors.single, _failure(CaptureFailureKind.portInUse));
+      expect(errors.single, _failure(CaptureFailureKind.proxyApply));
     },
   );
 }

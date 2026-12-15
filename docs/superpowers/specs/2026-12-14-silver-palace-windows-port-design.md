@@ -150,11 +150,12 @@
 
 - **移除** `rust/src/helper.rs`、`rust/src/log_relay.rs`、`rust_capture_helper/`、`tool/windivert_poc/`，以及 `lib.rs` 的對應 `mod`。`rust/src/api/logging.rs` 保留（它是所有 Rust tracing 送到 Dart 的通道），只拿掉 `capture.helper` 相關部分。
 - **新增** `sys_proxy.rs`，**以原神版合併 [PR #225](https://github.com/GoneTone/genshin-impact-wish-gacha-analyzer/pull/225)（merge commit `b7837fc2`）之後的版本為準** **【使用者決定】**：
-  - 改代理之前先把原設定寫進備份檔 `%APPDATA%\silver_palace_revelation_gacha_analyzer\proxy_backup.txt`，正常結束且還原成功才刪除備份；還原失敗就保留備份，交給下次啟動處理。
-  - `cleanup_stale_proxy` 在 App 啟動時依「系統代理是否仍指向我們」與「是否有備份檔」決定：仍指向我們且有備份 → 照備份還原；已不指向我們 → 保留現況、刪除備份；仍指向我們但沒有備份 → 關閉代理。先讀備份再讀系統代理；備份檔損毀或內容是我們自己的位址時，視為沒有備份；開始擷取時若代理已指向我們（上次殘留），不把它存成原設定；只有要寫備份時才建立資料夾。
+  - 改代理之前先把「我們寫進代理的位址」與原設定寫進備份檔 `%APPDATA%\silver_palace_revelation_gacha_analyzer\proxy_backup.txt`，正常結束且還原成功才刪除備份；還原失敗就保留備份，交給下次啟動處理。備份檔寫不進去時不改代理、擷取以「代理設定失敗」結束（連接埠由系統配發，沒有備份就認不出殘留的位址）。**【使用者決定，2026-12-15】**
+  - `cleanup_stale_proxy` 在 App 啟動時依「系統代理是否仍指向備份記下的位址」決定：仍指向且有備份 → 照備份還原（備份的原設定也指向該位址時改為關閉代理）；已不指向 → 保留現況、刪除備份；沒有備份（或備份檔損毀）→ 不動代理。先讀備份再讀系統代理；開始擷取時若代理仍指向上次殘留的位址，沿用那份備份的原設定；只有要寫備份時才建立資料夾。
   - `lib/main.dart` 在 Windows 啟動時呼叫它，照原神版 `main.dart` 的寫法並記 log。解除安裝時一併刪除備份檔（`installer.iss`）。
   - 與原神版相同，**不在範圍內**：偵測自動設定腳本（PAC）並提示、擷取期間轉接使用者原本的代理。
-- **連接埠** 改用與原神版 `18080` 不同的固定值，例如 `18090`。原因：兩個 App 的 `cleanup_stale` 都只認「代理指向自己的位址」，用同一個埠的話，原神版一啟動就會把白銀之城擷取中的代理清掉。**【我的決定】**
+- **連接埠** 不用固定值，每次擷取 bind `127.0.0.1:0`，由系統配發空閒的連接埠，再把這個位址寫進系統代理。原因：固定埠會被其他程式佔用，或落在 Windows 為 Hyper-V、WSL、Docker 保留的連接埠範圍（通常一次保留約 100 個連續號碼），使用者無從排除；系統配發的埠落在動態範圍，也不會和原神版固定的 `18080` 撞在一起，原神版啟動清理不會誤清我們的代理。**【使用者決定，2026-12-15】**
+- **取消正在啟動的擷取**：Windows 憑證確認視窗開著時 `start_capture` 會卡在安裝憑證，`stop_capture` 先設「已要求停止」旗標再等鎖；啟動流程在改代理前看到旗標就中止，不改代理。
 - **Session drop 順序** 照原神版：先停 MITM（讓進行中的回應送完），再還原代理。
 - **`start_capture` 的錯誤** 維持本專案寫法：啟動失敗以 stream 錯誤事件回報、函式本身回 Ok（FRB 以 unawaited 呼叫，直接回 Err 呼叫端收不到）。
 - **只解密抽卡網域**：實作 hudsucker 0.25 的 `should_intercept_tls`（或 `should_intercept_connect`），只有 host 符合 `*-gacha.silverpalacegame.com`（精確比對字尾與點，不可被 `evil-gacha.silverpalacegame.com.attacker` 之類繞過）才解密；其他 CONNECT 一律原樣轉送、不解密。原神版沒有這一層，擷取期間會解密所有連線，這裡不沿用。

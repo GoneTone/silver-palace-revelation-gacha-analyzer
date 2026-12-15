@@ -300,7 +300,6 @@
   "errorNetwork": "Kết nối mạng thất bại. Vui lòng kiểm tra kết nối và thử lại.",
   "errorUnexpected": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau.",
   "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
   "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
   "errorCaptureStart": "Could not start capturing. Export the log for details.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Cập nhật\" to try again.",

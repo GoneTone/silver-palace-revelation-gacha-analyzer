@@ -296,7 +296,6 @@
   "errorNetwork": "网络连接失败，请检查网络后重试",
   "errorUnexpected": "发生意外错误，请稍后再试",
   "errorCaptureCertInstall": "需要安装根证书才能捕获，请重试并在 Windows 的确认窗口中点击「是」。",
-  "errorCapturePortInUse": "端口 18090 被其他程序占用，请关闭占用的程序后重试。",
   "errorCaptureProxy": "无法设置系统代理，详细原因请导出 log 查看。",
   "errorCaptureStart": "无法启动捕获，详细原因请导出 log 查看。",
   "errorCaptureInterrupted": "捕获意外中止，请重新点击「更新数据」再试一次。",

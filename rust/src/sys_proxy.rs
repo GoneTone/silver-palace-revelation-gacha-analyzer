@@ -23,12 +23,21 @@ pub struct SavedProxyState {
     pub server: Option<String>,
 }
 
+/// 備份檔內容：擷取時寫進系統代理的位址，與擷取前的原設定。
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct ProxyBackup {
+    /// 我們寫進 registry 的代理位址；連接埠由系統配發，靠這個認出殘留設定。
+    ours: String,
+    /// 擷取前的代理設定。
+    saved: SavedProxyState,
+}
+
 /// 啟動清理時對殘留代理設定要採取的動作。
 #[derive(Debug, PartialEq, Eq)]
 enum StaleAction {
     /// registry 仍指向我們，照備份還原。
     Restore(SavedProxyState),
-    /// registry 仍指向我們但沒有備份（舊版當掉），關閉代理。
+    /// registry 仍指向我們，但備份的原設定也指向我們（不該發生），關閉代理。
     Disable,
     /// 有備份但 registry 已被改過，保留現況、只刪備份檔。
     DropBackupOnly,
@@ -48,20 +57,27 @@ impl StaleAction {
     }
 }
 
-/// 把代理狀態編成備份檔內容：`enable=<n>`，`server` 有值時再加一行 `server=<值>`。
-fn encode_backup(state: &SavedProxyState) -> String {
+/// 把備份編成檔案內容：`ours=<位址>`、`enable=<n>`，`server` 有值時再加一行 `server=<值>`。
+fn encode_backup(backup: &ProxyBackup) -> String {
+    let state = &backup.saved;
+    let head = format!("ours={}\nenable={}\n", backup.ours, state.enable);
     match &state.server {
-        Some(server) => format!("enable={}\nserver={server}\n", state.enable),
-        None => format!("enable={}\n", state.enable),
+        Some(server) => format!("{head}server={server}\n"),
+        None => head,
     }
 }
 
-/// 解析備份檔內容；格式不符（含沒有結尾換行的截斷檔、`enable` 不是 0 或 1）回 `None`。
-fn decode_backup(text: &str) -> Option<SavedProxyState> {
+/// 解析備份檔內容；格式不符（含沒有結尾換行的截斷檔、`ours` 空白、`enable` 不是 0 或 1）回 `None`。
+fn decode_backup(text: &str) -> Option<ProxyBackup> {
     if !text.ends_with('\n') {
         return None;
     }
     let mut lines = text.lines();
+    let ours = lines
+        .next()?
+        .strip_prefix("ours=")
+        .filter(|v| !v.is_empty())?
+        .to_owned();
     let enable = lines
         .next()?
         .strip_prefix("enable=")?
@@ -75,21 +91,24 @@ fn decode_backup(text: &str) -> Option<SavedProxyState> {
     if lines.next().is_some() {
         return None;
     }
-    Some(SavedProxyState { enable, server })
+    Some(ProxyBackup {
+        ours,
+        saved: SavedProxyState { enable, server },
+    })
 }
 
-/// 把代理狀態寫入備份檔，上層資料夾不存在時建立。
-fn write_backup(path: &Path, state: &SavedProxyState) -> Result<()> {
+/// 把備份寫入備份檔，上層資料夾不存在時建立。
+fn write_backup(path: &Path, backup: &ProxyBackup) -> Result<()> {
     if let Some(dir) = path.parent() {
         std::fs::create_dir_all(dir)
             .with_context(|| format!("failed to create proxy backup dir: {}", dir.display()))?;
     }
-    std::fs::write(path, encode_backup(state))
+    std::fs::write(path, encode_backup(backup))
         .with_context(|| format!("failed to write proxy backup: {}", path.display()))
 }
 
 /// 讀取備份檔；不存在或格式不符都回 `None`。
-fn read_backup(path: &Path) -> Option<SavedProxyState> {
+fn read_backup(path: &Path) -> Option<ProxyBackup> {
     decode_backup(&std::fs::read_to_string(path).ok()?)
 }
 
@@ -108,39 +127,35 @@ fn points_to(state: &SavedProxyState, target: &str) -> bool {
     state.enable == 1 && state.server.as_deref() == Some(target)
 }
 
-/// 決定擷取開始時要存成「原設定」的狀態；現況已指向我們時不能把自己存進去。
-fn state_to_save(
-    current: SavedProxyState,
-    existing_backup: Option<SavedProxyState>,
-    target: &str,
-) -> SavedProxyState {
-    if !points_to(&current, target) {
-        return current;
+/// 決定擷取開始時要存成「原設定」的狀態：現況仍指向上次殘留的位址時沿用那份備份，
+/// 不能把自己存進去。
+fn state_to_save(current: SavedProxyState, existing: Option<ProxyBackup>) -> SavedProxyState {
+    match existing {
+        Some(backup) if points_to(&current, &backup.ours) => backup.saved,
+        _ => current,
     }
-    existing_backup.unwrap_or(SavedProxyState {
-        enable: 0,
-        server: None,
-    })
 }
 
-/// 依 registry 現況與備份檔決定啟動清理的動作；備份本身指向我們時視同沒有備份。
-fn decide_stale(
-    current: &SavedProxyState,
-    backup: Option<SavedProxyState>,
-    target: &str,
-) -> StaleAction {
-    match (points_to(current, target), backup) {
-        (true, Some(saved)) if !points_to(&saved, target) => StaleAction::Restore(saved),
-        (true, _) => StaleAction::Disable,
-        (false, Some(_)) => StaleAction::DropBackupOnly,
-        (false, None) => StaleAction::Nothing,
+/// 依 registry 現況與備份檔決定啟動清理的動作；沒有備份就認不出我們的位址，不動 registry。
+fn decide_stale(current: &SavedProxyState, backup: Option<ProxyBackup>) -> StaleAction {
+    match backup {
+        Some(b) if points_to(current, &b.ours) => {
+            if points_to(&b.saved, &b.ours) {
+                StaleAction::Disable
+            } else {
+                StaleAction::Restore(b.saved)
+            }
+        }
+        Some(_) => StaleAction::DropBackupOnly,
+        None => StaleAction::Nothing,
     }
 }
 
 /// 啟用全系統 proxy 指向 `addr`，回傳 RAII guard，drop 時自動還原到啟動前狀態。
 ///
-/// 改 registry 前先把原設定寫進備份檔（`proxy_backup.txt`），擷取中途當掉時，下次啟動的
-/// `cleanup_stale` 能照備份還原。備份檔寫不進去只記 warning、照常擷取，當掉時退回「關閉代理」。
+/// 改 registry 前先把 `addr` 與原設定寫進備份檔（`proxy_backup.txt`），擷取中途當掉時，下次啟動的
+/// `cleanup_stale` 能認出殘留的位址並照備份還原。連接埠每次由系統配發，沒有備份就認不出來，
+/// 所以備份檔寫不進去時不改 registry、直接回錯。
 /// 若任何步驟失敗會先嘗試回復到原本的 proxy 設定再傳播錯誤；
 /// 但若 `write_state` 之後的廣播失敗且 rollback 也失敗，
 /// registry 可能殘留本程式寫入的代理設定——此種極端情況依賴啟動時的 `cleanup_stale` 自我修復。
@@ -148,26 +163,20 @@ pub fn apply(addr: &str) -> Result<SysProxyGuard> {
     let current = read_state().context("failed to read current proxy settings")?;
     let path = backup_path();
     let existing = path.as_deref().ok().and_then(read_backup);
-    let saved = state_to_save(current, existing, addr);
-    let backup_path = match path.and_then(|p| write_backup(&p, &saved).map(|()| p)) {
-        Ok(p) => Some(p),
-        Err(e) => {
-            warn!(target: "proxy", error = %format!("{e:#}"), "proxy backup write failed; crash recovery will fall back to disabling the proxy");
-            None
-        }
+    let saved = state_to_save(current, existing);
+    let backup = ProxyBackup {
+        ours: addr.to_owned(),
+        saved: saved.clone(),
     };
+    let backup_path = path.and_then(|p| write_backup(&p, &backup).map(|()| p))?;
     if let Err(e) = write_state(1, Some(addr)) {
-        if let Some(p) = &backup_path {
-            let _ = remove_backup(p);
-        }
+        let _ = remove_backup(&backup_path);
         return Err(e).context("failed to write proxy settings");
     }
     if let Err(e) = broadcast_change() {
         // Best-effort rollback so we don't leave a stale proxy setting.
         if write_state(saved.enable, saved.server.as_deref()).is_ok() {
-            if let Some(p) = &backup_path {
-                let _ = remove_backup(p);
-            }
+            let _ = remove_backup(&backup_path);
         }
         let _ = broadcast_change();
         return Err(e).context("failed to broadcast proxy settings change");
@@ -181,15 +190,15 @@ pub fn apply(addr: &str) -> Result<SysProxyGuard> {
 
 /// 啟動時清理擷取中途當掉留下的代理設定，回傳是否動到 registry。
 ///
-/// 只有 registry 仍指向 `target` 才動 registry：有備份檔就照備份還原，沒有（舊版當掉）就關閉代理。
+/// 只有 registry 仍指向備份檔記下的位址才動 registry，照備份還原。
 /// registry 已不指向我們時代表使用者或其他工具改過，保留現況、只刪備份檔。
-pub fn cleanup_stale(target: &str) -> Result<bool> {
+pub fn cleanup_stale() -> Result<bool> {
     // 先讀備份再讀 registry：guard drop 是先還原 registry 才刪檔，這個順序下讀到「沒有備份」時
     // registry 必定已不指向我們，不會在取消逾時的清理與 guard drop 交錯時誤把剛還原的代理關掉。
     let path = backup_path().ok();
     let backup = path.as_deref().and_then(read_backup);
     let state = read_state().context("failed to read proxy settings")?;
-    let action = decide_stale(&state, backup, target);
+    let action = decide_stale(&state, backup);
     info!(target: "proxy", "stale proxy cleanup action={}", action.label());
     let changed = match action {
         StaleAction::Restore(saved) => {
@@ -219,8 +228,8 @@ pub fn cleanup_stale(target: &str) -> Result<bool> {
 pub struct SysProxyGuard {
     /// 擷取前的代理設定。
     saved: Option<SavedProxyState>,
-    /// 備份檔路徑；寫入失敗時為 `None`。
-    backup_path: Option<PathBuf>,
+    /// 備份檔路徑。
+    backup_path: PathBuf,
 }
 
 impl Drop for SysProxyGuard {
@@ -229,10 +238,8 @@ impl Drop for SysProxyGuard {
             match write_state(saved.enable, saved.server.as_deref()) {
                 Ok(()) => {
                     info!(target: "proxy", "proxy restored, enable={}", saved.enable);
-                    if let Some(p) = &self.backup_path {
-                        if let Err(e) = remove_backup(p) {
-                            warn!(target: "proxy", error = %format!("{e:#}"), "proxy backup remove failed after restore");
-                        }
+                    if let Err(e) = remove_backup(&self.backup_path) {
+                        warn!(target: "proxy", error = %format!("{e:#}"), "proxy backup remove failed after restore");
                     }
                 }
                 Err(e) => {
@@ -461,7 +468,8 @@ fn read_string(hkey: windows::Win32::System::Registry::HKEY, name: &str) -> Resu
 mod tests {
     use super::*;
 
-    const T: &str = "127.0.0.1:18090";
+    /// 擷取時寫進系統代理的位址（由系統配發的連接埠）。
+    const OURS: &str = "127.0.0.1:50123";
 
     /// 建立測試用的代理狀態。
     fn s(enable: u32, server: Option<&str>) -> SavedProxyState {
@@ -471,37 +479,48 @@ mod tests {
         }
     }
 
+    /// 建立指向 [`OURS`] 的備份。
+    fn b(saved: SavedProxyState) -> ProxyBackup {
+        ProxyBackup {
+            ours: OURS.to_owned(),
+            saved,
+        }
+    }
+
     #[test]
     fn backup_roundtrip_enabled() {
-        let st = s(1, Some("127.0.0.1:7890"));
-        assert_eq!(encode_backup(&st), "enable=1\nserver=127.0.0.1:7890\n");
-        assert_eq!(decode_backup(&encode_backup(&st)), Some(st));
+        let bk = b(s(1, Some("127.0.0.1:7890")));
+        assert_eq!(
+            encode_backup(&bk),
+            "ours=127.0.0.1:50123\nenable=1\nserver=127.0.0.1:7890\n"
+        );
+        assert_eq!(decode_backup(&encode_backup(&bk)), Some(bk));
     }
 
     #[test]
     fn backup_roundtrip_no_server() {
-        let st = s(0, None);
-        assert_eq!(encode_backup(&st), "enable=0\n");
-        assert_eq!(decode_backup(&encode_backup(&st)), Some(st));
+        let bk = b(s(0, None));
+        assert_eq!(encode_backup(&bk), "ours=127.0.0.1:50123\nenable=0\n");
+        assert_eq!(decode_backup(&encode_backup(&bk)), Some(bk));
     }
 
     #[test]
     fn backup_roundtrip_disabled_with_server() {
-        let st = s(0, Some("127.0.0.1:7890"));
-        assert_eq!(decode_backup(&encode_backup(&st)), Some(st));
+        let bk = b(s(0, Some("127.0.0.1:7890")));
+        assert_eq!(decode_backup(&encode_backup(&bk)), Some(bk));
     }
 
     #[test]
     fn backup_roundtrip_server_with_equals() {
-        let st = s(1, Some("http=1.2.3.4:80;https=1.2.3.4:443"));
-        assert_eq!(decode_backup(&encode_backup(&st)), Some(st));
+        let bk = b(s(1, Some("http=1.2.3.4:80;https=1.2.3.4:443")));
+        assert_eq!(decode_backup(&encode_backup(&bk)), Some(bk));
     }
 
     #[test]
     fn decode_accepts_crlf() {
         assert_eq!(
-            decode_backup("enable=1\r\nserver=a:1\r\n"),
-            Some(s(1, Some("a:1")))
+            decode_backup("ours=127.0.0.1:50123\r\nenable=1\r\nserver=a:1\r\n"),
+            Some(b(s(1, Some("a:1"))))
         );
     }
 
@@ -509,13 +528,16 @@ mod tests {
     fn decode_rejects_malformed() {
         for bad in [
             "",
-            "enable=x\n",
-            "server=a:1\n",
-            "enable=1\nfoo=bar\n",
-            "enable=1\nserver=a\nextra\n",
-            "enable=1\nserver=127.0.0",
-            "enable=1",
-            "enable=7\n",
+            "enable=1\n",
+            "ours=\nenable=1\n",
+            "ours=a:1\n",
+            "ours=a:1\nenable=x\n",
+            "ours=a:1\nserver=a:1\n",
+            "ours=a:1\nenable=1\nfoo=bar\n",
+            "ours=a:1\nenable=1\nserver=a\nextra\n",
+            "ours=a:1\nenable=1\nserver=127.0.0",
+            "ours=a:1\nenable=1",
+            "ours=a:1\nenable=7\n",
         ] {
             assert_eq!(decode_backup(bad), None, "{bad:?}");
         }
@@ -526,8 +548,8 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let p = dir.path().join(BACKUP_FILE_NAME);
         assert_eq!(read_backup(&p), None);
-        write_backup(&p, &s(1, Some("a:1"))).unwrap();
-        assert_eq!(read_backup(&p), Some(s(1, Some("a:1"))));
+        write_backup(&p, &b(s(1, Some("a:1")))).unwrap();
+        assert_eq!(read_backup(&p), Some(b(s(1, Some("a:1")))));
         remove_backup(&p).unwrap();
         assert!(!p.exists());
         remove_backup(&p).unwrap();
@@ -542,27 +564,38 @@ mod tests {
     }
 
     #[test]
-    fn state_to_save_keeps_foreign_state() {
-        assert_eq!(state_to_save(s(1, Some("a:1")), None, T), s(1, Some("a:1")));
+    fn write_backup_creates_missing_parent_dir() {
+        let dir = tempfile::tempdir().unwrap();
+        let p = dir.path().join("nested").join(BACKUP_FILE_NAME);
+        write_backup(&p, &b(s(0, None))).unwrap();
+        assert_eq!(read_backup(&p), Some(b(s(0, None))));
     }
 
     #[test]
-    fn state_to_save_reuses_existing_backup_when_already_ours() {
+    fn state_to_save_keeps_foreign_state() {
+        assert_eq!(state_to_save(s(1, Some("a:1")), None), s(1, Some("a:1")));
+    }
+
+    #[test]
+    fn state_to_save_ignores_a_backup_no_longer_in_effect() {
         assert_eq!(
-            state_to_save(s(1, Some(T)), Some(s(1, Some("a:1"))), T),
+            state_to_save(s(1, Some("a:1")), Some(b(s(0, None)))),
             s(1, Some("a:1"))
         );
     }
 
     #[test]
-    fn state_to_save_falls_back_to_disabled_when_already_ours() {
-        assert_eq!(state_to_save(s(1, Some(T)), None, T), s(0, None));
+    fn state_to_save_reuses_existing_backup_when_still_ours() {
+        assert_eq!(
+            state_to_save(s(1, Some(OURS)), Some(b(s(1, Some("a:1"))))),
+            s(1, Some("a:1"))
+        );
     }
 
     #[test]
     fn stale_ours_with_backup_restores() {
         assert_eq!(
-            decide_stale(&s(1, Some(T)), Some(s(1, Some("a:1"))), T),
+            decide_stale(&s(1, Some(OURS)), Some(b(s(1, Some("a:1"))))),
             StaleAction::Restore(s(1, Some("a:1")))
         );
     }
@@ -570,34 +603,27 @@ mod tests {
     #[test]
     fn stale_backup_but_not_ours_drops_backup_only() {
         assert_eq!(
-            decide_stale(&s(1, Some("b:2")), Some(s(1, Some("a:1"))), T),
+            decide_stale(&s(1, Some("b:2")), Some(b(s(1, Some("a:1"))))),
+            StaleAction::DropBackupOnly
+        );
+        assert_eq!(
+            decide_stale(&s(0, Some(OURS)), Some(b(s(1, Some("a:1"))))),
             StaleAction::DropBackupOnly
         );
     }
 
     #[test]
-    fn stale_ours_without_backup_disables() {
-        assert_eq!(decide_stale(&s(1, Some(T)), None, T), StaleAction::Disable);
-    }
-
-    #[test]
     fn stale_backup_pointing_at_us_disables() {
         assert_eq!(
-            decide_stale(&s(1, Some(T)), Some(s(1, Some(T))), T),
+            decide_stale(&s(1, Some(OURS)), Some(b(s(1, Some(OURS))))),
             StaleAction::Disable
         );
     }
 
     #[test]
-    fn write_backup_creates_missing_parent_dir() {
-        let dir = tempfile::tempdir().unwrap();
-        let p = dir.path().join("nested").join(BACKUP_FILE_NAME);
-        write_backup(&p, &s(0, None)).unwrap();
-        assert_eq!(read_backup(&p), Some(s(0, None)));
-    }
-
-    #[test]
-    fn stale_nothing() {
-        assert_eq!(decide_stale(&s(0, Some(T)), None, T), StaleAction::Nothing);
+    fn stale_without_backup_leaves_registry_alone() {
+        // 沒有備份就認不出是不是我們的位址（連接埠由系統配發），不動 registry。
+        assert_eq!(decide_stale(&s(1, Some(OURS)), None), StaleAction::Nothing);
+        assert_eq!(decide_stale(&s(0, None), None), StaleAction::Nothing);
     }
 }

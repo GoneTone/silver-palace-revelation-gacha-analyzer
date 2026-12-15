@@ -300,7 +300,6 @@
   "errorNetwork": "네트워크 연결에 실패했습니다. 연결 상태를 확인한 후 다시 시도해 주세요.",
   "errorUnexpected": "예기치 않은 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
   "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
   "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
   "errorCaptureStart": "Could not start capturing. Export the log for details.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"업데이트\" to try again.",

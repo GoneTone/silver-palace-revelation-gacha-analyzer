@@ -300,7 +300,6 @@
   "errorNetwork": "Nätverksanslutningen misslyckades. Kontrollera anslutningen och försök igen.",
   "errorUnexpected": "Ett oväntat fel uppstod. Försök igen senare.",
   "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
   "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
   "errorCaptureStart": "Could not start capturing. Export the log for details.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Uppdatera\" to try again.",

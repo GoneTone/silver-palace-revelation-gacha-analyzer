@@ -237,14 +237,14 @@ void main() {
     await pumpEventQueue();
 
     capture.controller.addError(
-      const CaptureFailure(CaptureFailureKind.portInUse),
+      const CaptureFailure(CaptureFailureKind.certInstall),
     );
     await run;
 
     final progress = progressOf(c)! as UpdateFailed;
     expect(
       (progress.error as UpdateErrorCapture).kind,
-      CaptureFailureKind.portInUse,
+      CaptureFailureKind.certInstall,
     );
     expect(capture.stops, 1);
 

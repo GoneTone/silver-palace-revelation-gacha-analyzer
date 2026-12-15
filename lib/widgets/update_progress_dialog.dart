@@ -407,7 +407,6 @@ class _Body extends StatelessWidget {
         UpdateErrorUnexpected() => l.errorUnexpected,
         UpdateErrorCapture(:final kind) => switch (kind) {
           CaptureFailureKind.certInstall => l.errorCaptureCertInstall,
-          CaptureFailureKind.portInUse => l.errorCapturePortInUse,
           CaptureFailureKind.proxyApply => l.errorCaptureProxy,
           CaptureFailureKind.startFailed => l.errorCaptureStart,
           CaptureFailureKind.interrupted => l.errorCaptureInterrupted,

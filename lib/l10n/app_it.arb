@@ -300,7 +300,6 @@
   "errorNetwork": "Connessione di rete non riuscita. Controlla la connessione e riprova.",
   "errorUnexpected": "Si è verificato un errore imprevisto. Riprova più tardi.",
   "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
   "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
   "errorCaptureStart": "Could not start capturing. Export the log for details.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Aggiorna\" to try again.",

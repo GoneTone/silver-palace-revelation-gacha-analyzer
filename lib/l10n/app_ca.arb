@@ -300,7 +300,6 @@
   "errorNetwork": "Ha fallat la connexió de xarxa. Comprova la connexió i torna-ho a provar.",
   "errorUnexpected": "S'ha produït un error inesperat. Torna-ho a provar més tard.",
   "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCapturePortInUse": "Port 18090 is in use by another program. Close that program and try again.",
   "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
   "errorCaptureStart": "Could not start capturing. Export the log for details.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Actualitza\" to try again.",

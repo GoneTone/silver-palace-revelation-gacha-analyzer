@@ -11,9 +11,6 @@ enum CaptureFailureKind {
   /// 根憑證安裝失敗（多半是使用者在 Windows 確認視窗按了「否」）。
   certInstall,
 
-  /// 擷取用的連接埠被其他程式佔用。
-  portInUse,
-
   /// 系統代理設定失敗。
   proxyApply,
 
@@ -43,7 +40,6 @@ CaptureFailureKind captureFailureKindOf(Object error) {
     if (message.startsWith('cert_install_failed:')) {
       return CaptureFailureKind.certInstall;
     }
-    if (message.startsWith('port_in_use:')) return CaptureFailureKind.portInUse;
     if (message.startsWith('proxy_apply_failed:')) {
       return CaptureFailureKind.proxyApply;
     }

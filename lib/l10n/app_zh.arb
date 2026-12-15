@@ -258,7 +258,6 @@
   "errorNetwork": "網路連線失敗，請檢查網路後重試",
   "errorUnexpected": "發生未預期的錯誤，請稍後再試",
   "errorCaptureCertInstall": "需要安裝根憑證才能擷取，請重試並在 Windows 的確認視窗按「是」。",
-  "errorCapturePortInUse": "連接埠 18090 被其他程式佔用，請關閉佔用的程式後重試。",
   "errorCaptureProxy": "無法設定系統代理，詳細原因請匯出 log 查看。",
   "errorCaptureStart": "無法啟動擷取，詳細原因請匯出 log 查看。",
   "errorCaptureInterrupted": "擷取意外中止，請重新按「更新資料」再試一次。",
