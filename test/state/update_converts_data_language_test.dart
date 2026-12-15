@@ -16,6 +16,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import '../helpers/no_game_dir.dart';
 
 /// 假的 [GachaCapture]，直接回傳固定憑證而不啟動真實 MITM。
@@ -59,6 +60,7 @@ ProviderContainer _makeContainer({
   List<dynamic> extraOverrides = const [],
 }) => ProviderContainer(
   overrides: [
+    itemDataEnabledProvider.overrideWithValue(true),
     noGameDirOverride,
     gachaStorageProvider.overrideWithValue(storage),
     gachaCaptureProvider.overrideWithValue(_FakeCapture(captured)),

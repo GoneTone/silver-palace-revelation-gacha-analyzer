@@ -24,6 +24,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.da
 import 'package:silver_palace_revelation_gacha_analyzer/services/platform_import.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
@@ -70,6 +71,7 @@ class SettingsPage extends ConsumerWidget {
     final themeMode = ref.watch(settingsProvider.select((s) => s.themeMode));
     final localePref = ref.watch(settingsProvider.select((s) => s.locale));
     final notifier = ref.read(settingsProvider.notifier);
+    final itemDataEnabled = ref.watch(itemDataEnabledProvider);
 
     return SingleChildScrollView(
       padding: EdgeInsets.all(pagePaddingOf(context)),
@@ -100,12 +102,14 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.m),
-              SectionCard(
-                title: l.settingsDataLanguage,
-                icon: Icons.translate_outlined,
-                child: const _DataLanguageSection(),
-              ),
-              const SizedBox(height: AppSpacing.m),
+              if (itemDataEnabled) ...[
+                SectionCard(
+                  title: l.settingsDataLanguage,
+                  icon: Icons.translate_outlined,
+                  child: const _DataLanguageSection(),
+                ),
+                const SizedBox(height: AppSpacing.m),
+              ],
               SectionCard(
                 title: l.settingsPrivacySectionTitle,
                 icon: Icons.shield_outlined,
@@ -144,18 +148,20 @@ class SettingsPage extends ConsumerWidget {
                 child: const CloudSyncSection(),
               ),
               const SizedBox(height: AppSpacing.m),
-              SectionCard(
-                title: l.settingsItemData,
-                icon: Icons.dataset_outlined,
-                child: const _ItemDataSection(),
-              ),
-              const SizedBox(height: AppSpacing.m),
-              SectionCard(
-                title: l.settingsImageCache,
-                icon: Icons.image_outlined,
-                child: const _ImageCacheSection(),
-              ),
-              const SizedBox(height: AppSpacing.m),
+              if (itemDataEnabled) ...[
+                SectionCard(
+                  title: l.settingsItemData,
+                  icon: Icons.dataset_outlined,
+                  child: const _ItemDataSection(),
+                ),
+                const SizedBox(height: AppSpacing.m),
+                SectionCard(
+                  title: l.settingsImageCache,
+                  icon: Icons.image_outlined,
+                  child: const _ImageCacheSection(),
+                ),
+                const SizedBox(height: AppSpacing.m),
+              ],
               SectionCard(
                 title: l.settingsLogs,
                 icon: Icons.bug_report_outlined,

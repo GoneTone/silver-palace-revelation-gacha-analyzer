@@ -29,6 +29,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dial
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/zoomable_image_overlay.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/scroll/scroll_affordance.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 
 GachaRecord _rec({
   required int resourceId,
@@ -110,6 +111,7 @@ void main() {
   }) {
     container = ProviderContainer(
       overrides: [
+        itemDataEnabledProvider.overrideWithValue(true),
         isAndroidProvider.overrideWithValue(android),
         itemImageIndexStorageProvider.overrideWithValue(
           ItemImageIndexStorage(tempDir),

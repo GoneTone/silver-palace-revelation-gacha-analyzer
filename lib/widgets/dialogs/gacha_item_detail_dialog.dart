@@ -14,6 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_inde
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_cache_usage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/luckdraw_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
@@ -36,6 +37,7 @@ final _log = Logger('gacha.itemimage.detail');
 ///
 /// 無 icon（負取／未抓）回 false，呼叫端據此不包 [GachaItemTapTarget]（passthrough）。
 bool hasItemDetailContent(WidgetRef ref, GachaRecord record) {
+  if (!ref.watch(itemDataEnabledProvider)) return false;
   final index = ref.watch(itemImageIndexProvider);
   final entry = index.lookupImage(record.resourceId);
   if (entry == null) return false;

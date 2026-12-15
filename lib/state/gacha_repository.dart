@@ -28,6 +28,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/game_dir_locato
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/client_log_watch.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
@@ -1720,6 +1721,7 @@ class GachaRepository extends Notifier<GachaState> {
   Future<BannerStorage> _convertAccountToDataLanguage(
     BannerStorage data,
   ) async {
+    if (!ref.read(itemDataEnabledProvider)) return data;
     final target = ref.read(dataLanguageProvider);
     if (target == null) return data;
     try {
@@ -1770,6 +1772,9 @@ class GachaRepository extends Notifier<GachaState> {
     bool forceDetailRefetch = false,
     bool pruneStaleLangs = false,
   }) async {
+    if (!ref.read(itemDataEnabledProvider)) {
+      return (imagesDownloaded: 0, itemsRefreshed: 0, staleItemsPruned: 0);
+    }
     var downloaded = 0;
     var staleItemsPruned = 0;
     final refreshedIds = <int>{};
@@ -2050,6 +2055,10 @@ class GachaRepository extends Notifier<GachaState> {
   /// best-effort：補圖失敗僅記 log，仍照常收尾；更新／匯入進行中或
   /// bootstrap 未完成時直接略過，缺圖留待下次「更新」自然補齊。
   Future<void> fetchItemImagesForCloudSync() async {
+    if (!ref.read(itemDataEnabledProvider)) {
+      _cloudSyncLog.fine('image fetch skipped: item data disabled');
+      return;
+    }
     final progress = state.progress;
     if (progress != null) {
       // 只是結果視窗還開著（合併可在此時進行）：等視窗關閉（[clearProgress]）再補。
