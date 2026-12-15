@@ -122,16 +122,16 @@ void main() {
     ],
   );
 
-  test('happy path: 12 pools fetched, stored, UpdateCompleted', () async {
+  test('happy path: all 5 pools fetched, stored, UpdateCompleted', () async {
     final storage = GachaStorage(tempDir);
     final hitTypes = <int>[];
     final mock = MockClient((req) async {
       final body = jsonDecode(req.body) as Map<String, dynamic>;
       final type = body['cardPoolType'] as int;
       hitTypes.add(type);
-      // pool 1 returns one record, others empty
+      // pool 2001 returns one record, others empty
       return http.Response(
-        type == 1 ? _ok([_row('1')]) : _ok(const []),
+        type == 2001 ? _ok([_row('2001')]) : _ok(const []),
         200,
         headers: {'content-type': 'application/json'},
       );
@@ -147,14 +147,14 @@ void main() {
 
     await container.read(gachaRepositoryProvider.notifier).update();
 
-    expect(hitTypes, [1, 2, 3, 4, 5, 6, 8, 9, 10, 11, 12, 13]);
+    expect(hitTypes, [2001, 3001, 1001, 1002, 4001]);
     final progress = container.read(gachaRepositoryProvider).progress;
     expect(progress, isA<UpdateCompleted>());
     expect((progress as UpdateCompleted).totalNewRecords, 1);
     expect(progress.fromRecordUpdate, isTrue);
     final state = container.read(gachaRepositoryProvider);
     expect(state.activeUid, '701000000');
-    expect(state.byUid['701000000']!.banners['1'], hasLength(1));
+    expect(state.byUid['701000000']!.banners['2001'], hasLength(1));
     expect(state.byUid['701000000']!.languageCode, 'zh-Hant');
   });
 
@@ -178,13 +178,13 @@ void main() {
         poolHits++;
         final body = jsonDecode(req.body) as Map<String, dynamic>;
         final type = body['cardPoolType'] as int;
-        // pool 1 succeeds with a record, pool 2 fails, the rest succeed empty.
-        // gachaTypes[0] 是 cardPoolType 1：pool 0 必須成功，否則第一輪 abortOnFirstPoolFailure
+        // pool 2001 succeeds with a record, pool 3001 fails, the rest succeed empty.
+        // gachaTypes[0] 是 2001：pool 0 必須成功，否則第一輪 abortOnFirstPoolFailure
         // 早退會改走重攔，poolHits/captureCalls 斷言就不再驗證「部分失敗」這條路徑。
         final String payload;
-        if (type == 1) {
-          payload = _ok([_row('1')]);
-        } else if (type == 2) {
+        if (type == 2001) {
+          payload = _ok([_row('2001')]);
+        } else if (type == 3001) {
           payload = _fail(-1);
         } else {
           payload = _ok(const []);
@@ -220,11 +220,11 @@ void main() {
       expect(progress, isA<UpdateCompleted>());
       // exactly one pool (pool 2) recorded as failed
       expect((progress as UpdateCompleted).failedBanners, hasLength(1));
-      // all 12 pools attempted (did NOT abort at pool 2)
-      expect(poolHits, 12);
-      // pool 1's record was still saved despite pool 2 failing
+      // all 5 pools attempted (did NOT abort at pool 3001)
+      expect(poolHits, 5);
+      // pool 2001's record was still saved despite pool 2 failing
       final state = container.read(gachaRepositoryProvider);
-      expect(state.byUid['701000000']!.banners['1'], hasLength(1));
+      expect(state.byUid['701000000']!.banners['2001'], hasLength(1));
       // capture invoked once (primary), no recapture fallback
       expect(captureCalls, 1);
     },
@@ -240,14 +240,11 @@ void main() {
           languageCode: 'zh-Hant',
           lastUpdated: DateTime.utc(2026),
           banners: const {
-            '1': [],
-            '2': [],
-            '3': [],
-            '4': [],
-            '5': [],
-            '6': [],
-            '8': [],
-            '9': [],
+            '2001': [],
+            '3001': [],
+            '1001': [],
+            '1002': [],
+            '4001': [],
           },
         ),
       );
@@ -261,10 +258,10 @@ void main() {
         final body = jsonDecode(req.body) as Map<String, dynamic>;
         final type = body['cardPoolType'] as int;
         // round 1：pool 0（hit 1）失敗 → 早退重攔；
-        // round 2（hits 2-13）：完整 12 池，pool 1 給一筆紀錄。
+        // round 2（hits 2-6）：完整 5 池，2001 給一筆紀錄。
         final String payload = hits == 1
             ? _fail(-1)
-            : (type == 1 ? _ok([_row('1')]) : _ok(const []));
+            : (type == 2001 ? _ok([_row('2001')]) : _ok(const []));
         return http.Response(
           payload,
           200,
@@ -297,8 +294,8 @@ void main() {
       expect(round1Fetches, 1);
       // cached cred 供第一輪使用，只有 fallback 那次重攔
       expect(captureCalls, 1);
-      // 1 次早退 + 12 次第二輪
-      expect(hits, 13);
+      // 1 次早退 + 5 次第二輪
+      expect(hits, 6);
       final progress = container.read(gachaRepositoryProvider).progress;
       expect(progress, isA<UpdateCompleted>());
       expect((progress as UpdateCompleted).totalNewRecords, 1);
@@ -314,14 +311,11 @@ void main() {
         languageCode: 'zh-Hant',
         lastUpdated: DateTime.utc(2026),
         banners: const {
-          '1': [],
-          '2': [],
-          '3': [],
-          '4': [],
-          '5': [],
-          '6': [],
-          '8': [],
-          '9': [],
+          '2001': [],
+          '3001': [],
+          '1001': [],
+          '1002': [],
+          '4001': [],
         },
       ),
     );
@@ -329,17 +323,17 @@ void main() {
     var captureCalls = 0;
     var hits = 0;
     // round 1 的 pool 0（首抓角色活動）一失敗就早退重攔：第 1 個 hit 視為過期失敗，第 2
-    // 個 hit 起為重攔後新 cred 的成功回應（完整 12 池）。
+    // 個 hit 起為重攔後新 cred 的成功回應（完整 5 池）。
     final mock = MockClient((req) async {
       hits++;
       final body = jsonDecode(req.body) as Map<String, dynamic>;
       final type = body['cardPoolType'] as int;
-      // round 1 (hit 1): pool 0 fails → early abort; round 2 (hits 2-13): pool 1 yields a record
+      // round 1 (hit 1): pool 0 fails → early abort; round 2 (hits 2-6): pool 2001 yields a record
       final String payload;
       if (hits <= 1) {
         payload = _fail(-1);
       } else {
-        payload = type == 1 ? _ok([_row('1')]) : _ok(const []);
+        payload = type == 2001 ? _ok([_row('2001')]) : _ok(const []);
       }
       return http.Response(
         payload,
@@ -371,8 +365,8 @@ void main() {
 
     // cached cred used for round 1 (no primary capture); only the fallback captured
     expect(captureCalls, 1);
-    // round 1 aborted after a single fetch (pool 0); round 2 fetched all 12 pools
-    expect(hits, 13);
+    // round 1 aborted after a single fetch (pool 0); round 2 fetched all 5 pools
+    expect(hits, 6);
     final progress = container.read(gachaRepositoryProvider).progress;
     expect(progress, isA<UpdateCompleted>());
     expect((progress as UpdateCompleted).totalNewRecords, 1);
@@ -389,14 +383,11 @@ void main() {
           languageCode: 'zh-Hant',
           lastUpdated: DateTime.utc(2026),
           banners: const {
-            '1': [],
-            '2': [],
-            '3': [],
-            '4': [],
-            '5': [],
-            '6': [],
-            '8': [],
-            '9': [],
+            '2001': [],
+            '3001': [],
+            '1001': [],
+            '1002': [],
+            '4001': [],
           },
         ),
       );
@@ -412,10 +403,10 @@ void main() {
           // round 1：pool 0 失敗 → 早退重攔
           payload = _fail(-1);
         } else {
-          // round 2（hits 2-13）：pool 0（type 1）仍失敗，pool 2（type 2）給一筆，其餘空
+          // round 2（hits 2-6）：pool 0（2001）仍失敗，pool 1（3001）給一筆，其餘空
           payload = switch (type) {
-            1 => _fail(-1),
-            2 => _ok([_row('2')]),
+            2001 => _fail(-1),
+            3001 => _ok([_row('3001')]),
             _ => _ok(const []),
           };
         }
@@ -448,16 +439,16 @@ void main() {
 
       // 只重攔一次：第二輪 pool 0 失敗不觸發第三輪
       expect(captureCalls, 1);
-      // 1 次早退 + 12 次第二輪
-      expect(hits, 13);
+      // 1 次早退 + 5 次第二輪
+      expect(hits, 6);
       final progress = container.read(gachaRepositoryProvider).progress;
       expect(progress, isA<UpdateCompleted>());
-      // 第二輪只有 pool 0（cardPoolType 1）記為失敗
+      // 第二輪只有 pool 0（2001）記為失敗
       expect((progress as UpdateCompleted).failedBanners, hasLength(1));
-      // pool 2 的紀錄有存進去
+      // 3001 的紀錄有存進去
       expect(progress.totalNewRecords, 1);
       final state = container.read(gachaRepositoryProvider);
-      expect(state.byUid['701000000']!.banners['2'], hasLength(1));
+      expect(state.byUid['701000000']!.banners['3001'], hasLength(1));
     },
   );
 
@@ -469,14 +460,11 @@ void main() {
         languageCode: 'zh-Hant',
         lastUpdated: DateTime.utc(2026),
         banners: const {
-          '1': [],
-          '2': [],
-          '3': [],
-          '4': [],
-          '5': [],
-          '6': [],
-          '8': [],
-          '9': [],
+          '2001': [],
+          '3001': [],
+          '1001': [],
+          '1002': [],
+          '4001': [],
         },
       ),
     );
@@ -526,14 +514,11 @@ void main() {
         languageCode: 'zh-Hant',
         lastUpdated: DateTime.utc(2026),
         banners: const {
-          '1': [],
-          '2': [],
-          '3': [],
-          '4': [],
-          '5': [],
-          '6': [],
-          '8': [],
-          '9': [],
+          '2001': [],
+          '3001': [],
+          '1001': [],
+          '1002': [],
+          '4001': [],
         },
       ),
     );
@@ -579,7 +564,7 @@ void main() {
           playerId: '701000000',
           languageCode: 'zh-Hant',
           lastUpdated: DateTime.utc(2026),
-          banners: const {'1': []},
+          banners: const {'2001': []},
         ),
       );
       await storage.saveCapturedCredential('701000000', _cred().toJsonString());
@@ -614,7 +599,7 @@ void main() {
     },
   );
 
-  test('all 12 pools empty → UpdateErrorNoRecords', () async {
+  test('all pools empty → UpdateErrorNoRecords', () async {
     final storage = GachaStorage(tempDir);
     final mock = MockClient(
       (req) async => http.Response(
@@ -647,14 +632,11 @@ void main() {
         languageCode: 'zh-Hant',
         lastUpdated: DateTime.utc(2026),
         banners: const {
-          '1': [],
-          '2': [],
-          '3': [],
-          '4': [],
-          '5': [],
-          '6': [],
-          '8': [],
-          '9': [],
+          '2001': [],
+          '3001': [],
+          '1001': [],
+          '1002': [],
+          '4001': [],
         },
       ),
     );
@@ -662,7 +644,7 @@ void main() {
     var captureCalls = 0;
     final mock = MockClient(
       (req) async => http.Response(
-        _ok([_row('1')]),
+        _ok([_row('2001')]),
         200,
         headers: {'content-type': 'application/json'},
       ),
@@ -706,14 +688,11 @@ void main() {
           languageCode: 'zh-Hant',
           lastUpdated: DateTime.utc(2026),
           banners: const {
-            '1': [],
-            '2': [],
-            '3': [],
-            '4': [],
-            '5': [],
-            '6': [],
-            '8': [],
-            '9': [],
+            '2001': [],
+            '3001': [],
+            '1001': [],
+            '1002': [],
+            '4001': [],
           },
         ),
       );

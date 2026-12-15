@@ -27,11 +27,11 @@ ItemImageIndex _idx(Map<int, String> kinds) => ItemImageIndex(
 );
 
 void main() {
-  test('buildOverviewSections 聚合全部 12 池於單段、統計正確', () {
+  test('buildOverviewSections 聚合全部卡池於單段、統計正確', () {
     final t = DateTime(2026, 5, 1, 10);
     final activeBanners = <String, List<GachaRecord>>{
-      '1': [_r('1', 5, '達妮婭', t), _r('1', 3, '冷刃', t)],
-      '8': [_r('8', 5, '新旅角色', t.add(const Duration(hours: 1)))],
+      '2001': [_r('2001', 5, '達妮婭', t), _r('2001', 3, '冷刃', t)],
+      '1001': [_r('1001', 5, '新旅角色', t.add(const Duration(hours: 1)))],
     };
 
     // 為各 record 的 resourceId 建立 index（hashCode & 0xffff）。
@@ -62,24 +62,17 @@ void main() {
     expect(sections.timelineNowPulls, 0);
   });
 
-  test('types 含全部 12 個卡池', () {
+  test('types 含全部 5 個卡池', () {
     final sections = buildOverviewSections(
       const <String, List<GachaRecord>>{},
       const ItemImageIndex.empty(),
     );
     expect(sections.types.map((t) => t.cardPoolType).toList(), [
-      1,
-      2,
-      3,
-      4,
-      5,
-      6,
-      8,
-      9,
-      10,
-      11,
-      12,
-      13,
+      2001,
+      3001,
+      1001,
+      1002,
+      4001,
     ]);
   });
 }

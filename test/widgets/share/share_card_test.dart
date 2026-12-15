@@ -242,15 +242,15 @@ void main() {
       uid: '800123456',
       updatedAt: DateTime(2026, 5, 18, 14, 30),
       banners: {
-        '1': [_r('1', 5, '那維萊特'), _r('1', 3, '冷刃')],
-        '8': [_r('8', 5, '某五星')],
+        '2001': [_r('2001', 5, '那維萊特'), _r('2001', 3, '冷刃')],
+        '1001': [_r('1001', 5, '某五星')],
       },
       index: const ItemImageIndex.empty(),
     );
     await _pump(t, card, container);
     expect(t.takeException(), isNull);
 
-    // 綜合模式現為 12 池聚合單段：總計 / 5★ / 4★ 共 3 張 StatCard、1 條時間軸。
+    // 綜合模式為全部卡池聚合單段：總計 / 5★ / 4★ 共 3 張 StatCard、1 條時間軸。
     expect(find.byType(StatCard), findsNWidgets(3));
     expect(find.byType(TimelineVertical), findsOneWidget);
     expect(find.byType(InlineSectionTitle), findsNothing);
@@ -380,8 +380,8 @@ void main() {
       uid: '800123456',
       updatedAt: DateTime(2026, 5, 18, 14, 30),
       banners: {
-        '1': [_r('1', 5, '那維萊特'), _r('1', 3, '冷刃')],
-        '8': [_r('8', 5, '某五星')],
+        '2001': [_r('2001', 5, '那維萊特'), _r('2001', 3, '冷刃')],
+        '1001': [_r('1001', 5, '某五星')],
       },
       index: const ItemImageIndex.empty(),
     );
@@ -403,7 +403,7 @@ void main() {
         options: const ShareImageOptions(),
         uid: '800123456',
         updatedAt: DateTime(2026, 5, 18, 14, 30),
-        title: l.gachaTypeCharacter,
+        title: l.gachaTypeLimitedRepertoire,
         records: [_r('1', 5, '那維萊特'), _r('1', 4, '菲謝爾')],
         targetRank: 5,
         index: const ItemImageIndex.empty(),

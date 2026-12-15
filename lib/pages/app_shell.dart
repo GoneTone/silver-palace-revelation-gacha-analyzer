@@ -974,22 +974,14 @@ class _SectionLabel extends StatelessWidget {
 
 /// 將 [nameKey] 對應至側欄 rail 的短標籤。
 ///
-/// 側欄已在區段標題顯示「喚取」，項目再帶「喚取」後綴顯得冗餘且占空間，故用
-/// 去後綴的短名（`gachaType*Short`）；完整卡池名仍由 `gachaType*` 用於分頁標題、
-/// 更新進度等處。
+/// 白銀之城的卡池名本來就短，各語言目前與全名（`gachaType*`）相同；保留獨立的
+/// `gachaType*Short` 鍵，讓翻譯在側欄寬度不夠時可以另外縮短。
 String _railLabel(String nameKey, AppLocalizations l) => switch (nameKey) {
-  'gachaTypeCharacter' => l.gachaTypeCharacterShort,
-  'gachaTypeWeapon' => l.gachaTypeWeaponShort,
-  'gachaTypeStandardCharacter' => l.gachaTypeStandardCharacterShort,
-  'gachaTypeStandardWeapon' => l.gachaTypeStandardWeaponShort,
-  'gachaTypeBeginner' => l.gachaTypeBeginnerShort,
-  'gachaTypeBeginnerChoice' => l.gachaTypeBeginnerChoiceShort,
-  'gachaTypeNewVoyageCharacter' => l.gachaTypeNewVoyageCharacterShort,
-  'gachaTypeNewVoyageWeapon' => l.gachaTypeNewVoyageWeaponShort,
-  'gachaTypeCollabCharacter' => l.gachaTypeCollabCharacterShort,
-  'gachaTypeCollabWeapon' => l.gachaTypeCollabWeaponShort,
-  'gachaTypeReverbCharacter' => l.gachaTypeReverbCharacterShort,
-  'gachaTypeReverbWeapon' => l.gachaTypeReverbWeaponShort,
+  'gachaTypeLimitedRepertoire' => l.gachaTypeLimitedRepertoireShort,
+  'gachaTypeLimitedMonologue' => l.gachaTypeLimitedMonologueShort,
+  'gachaTypeStandardRepertoire' => l.gachaTypeStandardRepertoireShort,
+  'gachaTypeStandardMonologue' => l.gachaTypeStandardMonologueShort,
+  'gachaTypeDebutPerformance' => l.gachaTypeDebutPerformanceShort,
   _ => nameKey,
 };
 
@@ -998,18 +990,11 @@ IconData _railIconInactive(String nameKey) => gachaTypeOutlinedIcon(nameKey);
 
 /// 將 [nameKey] 對應至選中狀態的 rail 圖示。
 IconData _railIconActive(String nameKey) => switch (nameKey) {
-  'gachaTypeCharacter' => Icons.person,
-  'gachaTypeWeapon' => Icons.shield,
-  'gachaTypeStandardCharacter' => Icons.person_pin,
-  'gachaTypeStandardWeapon' => Icons.gpp_good,
-  'gachaTypeBeginner' => Icons.school,
-  'gachaTypeBeginnerChoice' => Icons.checklist,
-  'gachaTypeNewVoyageCharacter' => Icons.sailing,
-  'gachaTypeNewVoyageWeapon' => Icons.explore,
-  'gachaTypeCollabCharacter' => Icons.diversity_3,
-  'gachaTypeCollabWeapon' => Icons.handshake,
-  'gachaTypeReverbCharacter' => Icons.auto_stories,
-  'gachaTypeReverbWeapon' => Icons.history_edu,
+  'gachaTypeLimitedRepertoire' => Icons.theater_comedy,
+  'gachaTypeLimitedMonologue' => Icons.record_voice_over,
+  'gachaTypeStandardRepertoire' => Icons.person_pin,
+  'gachaTypeStandardMonologue' => Icons.menu_book,
+  'gachaTypeDebutPerformance' => Icons.school,
   _ => Icons.casino,
 };
 

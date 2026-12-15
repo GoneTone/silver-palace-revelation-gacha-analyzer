@@ -27,7 +27,7 @@ List<GachaRecord> _records(int count) => [
       resourceId: 1000 + i,
       qualityLevel: i % 10 == 0 ? 5 : 3,
       resourceType: '武器',
-      cardPoolType: '1',
+      cardPoolType: '1001',
       name: 'Item $i',
       count: 1,
       time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
@@ -59,7 +59,7 @@ void main() {
       overrides: [
         gachaRepositoryProvider.overrideWith(
           () => FixedGachaRepository(
-            banners ?? {'1': _records(25)},
+            banners ?? {'1001': _records(25)},
             bootstrapping: bootstrapping,
           ),
         ),
@@ -131,7 +131,7 @@ void main() {
         android: android,
         canRequestAds: canRequestAds,
         bootstrapping: bootstrapping,
-        banners: noRecords ? {'1': const []} : null,
+        banners: noRecords ? {'1001': const []} : null,
       );
       await pumpPage(tester);
       expect(loader.loads, isEmpty);
@@ -178,7 +178,7 @@ void main() {
 
   testWidgets('捲到按需建構範圍外再捲回來：不重新載入、不釋放', (tester) async {
     // 300 筆有 30 個 5★，五星一覽與時間軸夠長，捲到底時廣告會離開建構範圍。
-    setUpContainer(banners: {'1': _records(300)});
+    setUpContainer(banners: {'1001': _records(300)});
     await pumpPage(tester, size: const Size(360, 800));
     final ad = loader.loads.single;
     expect(find.byKey(ad.key), findsOneWidget);

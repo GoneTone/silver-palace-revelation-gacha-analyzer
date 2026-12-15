@@ -136,25 +136,25 @@ void main() {
     final icon = await tester.runAsync(_solidImage);
     addTearDown(() => icon!.dispose());
 
-    // 兩個卡池各有一筆 5★（角色活動 '1'、新旅角色 '8'），聚合後同屬單一綜合段。
+    // 兩個卡池各有一筆 5★（固定劇目 '1001'、首演劇目 '4001'），聚合後同屬單一綜合段。
     final banners = {
-      '1': [
+      '1001': [
         GachaRecord(
           resourceId: 1001,
           qualityLevel: 5,
           resourceType: '角色',
-          cardPoolType: '1',
+          cardPoolType: '1001',
           name: '夜蘭',
           count: 1,
           time: DateTime(2025, 4, 1),
         ),
       ],
-      '8': [
+      '4001': [
         GachaRecord(
           resourceId: 1008,
           qualityLevel: 5,
           resourceType: '角色',
-          cardPoolType: '8',
+          cardPoolType: '4001',
           name: '新旅五星',
           count: 1,
           time: DateTime(2025, 4, 2),

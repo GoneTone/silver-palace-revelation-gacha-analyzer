@@ -103,14 +103,14 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final t0 = DateTime(2025, 1, 1);
       final banners = <String, List<GachaRecord>>{
-        '1': [
+        '1001': [
           for (var i = 0; i < 25; i++)
             _r(
-              cardPoolType: '1',
+              cardPoolType: '1001',
               rank: 4,
               time: t0.add(Duration(days: 30 - i)),
             ),
-          _r(cardPoolType: '1', rank: 5, time: t0),
+          _r(cardPoolType: '1001', rank: 5, time: t0),
         ],
       };
       await tester.pumpWidget(
@@ -160,7 +160,7 @@ void main() {
     for (final t in gachaTypes) {
       expect(find.text(t.resolveName(l)), findsOneWidget);
     }
-    // 鳴潮 12 池主稀有度皆 5★，空資料時每列顯示「暫無 5★」。
+    // 各卡池主稀有度皆 5★，空資料時每列顯示「暫無 5★」。
     expect(
       find.text(l.pityNoMainRarity(l.rarityStar(5))),
       findsNWidgets(gachaTypes.length),
@@ -176,10 +176,22 @@ void main() {
     // 卡池 1 character: desc-by-time → [4★, 4★, 5★A] → 5★ count = 1, pulls since last 5★ = 2
     final t0 = DateTime(2025, 1, 1);
     final banners = <String, List<GachaRecord>>{
-      '1': [
-        _r(cardPoolType: '1', rank: 4, time: t0.add(const Duration(days: 3))),
-        _r(cardPoolType: '1', rank: 4, time: t0.add(const Duration(days: 2))),
-        _r(cardPoolType: '1', rank: 5, time: t0.add(const Duration(days: 1))),
+      '1001': [
+        _r(
+          cardPoolType: '1001',
+          rank: 4,
+          time: t0.add(const Duration(days: 3)),
+        ),
+        _r(
+          cardPoolType: '1001',
+          rank: 4,
+          time: t0.add(const Duration(days: 2)),
+        ),
+        _r(
+          cardPoolType: '1001',
+          rank: 5,
+          time: t0.add(const Duration(days: 1)),
+        ),
       ],
     };
     await tester.pumpWidget(
@@ -206,31 +218,24 @@ void main() {
     tester,
   ) async {
     expect(gachaTypes.map((t) => t.key).toList(), const [
-      '1',
-      '2',
-      '3',
-      '4',
-      '5',
-      '6',
-      '8',
-      '9',
-      '10',
-      '11',
-      '12',
-      '13',
+      '2001',
+      '3001',
+      '1001',
+      '1002',
+      '4001',
     ], reason: 'test assumes gachaTypes order — update if order changes');
     final t0 = DateTime(2025, 1, 1);
-    // 卡池 1: 4×5★; 卡池 2: 1×5★; others: 0
+    // 卡池 2001: 4×5★; 卡池 3001: 1×5★; others: 0
     final banners = <String, List<GachaRecord>>{
-      '1': [
+      '2001': [
         for (var i = 0; i < 4; i++)
           _r(
-            cardPoolType: '1',
+            cardPoolType: '2001',
             rank: 5,
             time: t0.add(Duration(days: i)),
           ),
       ],
-      '2': [_r(cardPoolType: '2', rank: 5, time: t0)],
+      '3001': [_r(cardPoolType: '3001', rank: 5, time: t0)],
     };
     await tester.pumpWidget(
       _wrap(
@@ -298,19 +303,27 @@ void main() {
   });
 
   testWidgets('依每個 type 自己的 primaryPity.rank 算件數（皆 5★）', (tester) async {
-    final character = gachaTypes.firstWhere((t) => t.key == '1');
-    final weapon = gachaTypes.firstWhere((t) => t.key == '2');
+    final character = gachaTypes.firstWhere((t) => t.key == '1001');
+    final weapon = gachaTypes.firstWhere((t) => t.key == '1002');
     final t0 = DateTime(2025, 1, 1);
     final banners = <String, List<GachaRecord>>{
-      // 角色活動 primary = 5★：只有 1 件 5★ 算入（4★ 不算）
-      '1': [
-        _r(cardPoolType: '1', rank: 5, time: t0),
-        _r(cardPoolType: '1', rank: 4, time: t0.add(const Duration(days: 1))),
+      // 固定劇目 primary = 5★：只有 1 件 5★ 算入（4★ 不算）
+      '1001': [
+        _r(cardPoolType: '1001', rank: 5, time: t0),
+        _r(
+          cardPoolType: '1001',
+          rank: 4,
+          time: t0.add(const Duration(days: 1)),
+        ),
       ],
-      // 武器活動 primary = 5★：只有 1 件 5★ 算入（3★ 不算）
-      '2': [
-        _r(cardPoolType: '2', rank: 5, time: t0),
-        _r(cardPoolType: '2', rank: 3, time: t0.add(const Duration(days: 1))),
+      // 固定獨白 primary = 5★：只有 1 件 5★ 算入（3★ 不算）
+      '1002': [
+        _r(cardPoolType: '1002', rank: 5, time: t0),
+        _r(
+          cardPoolType: '1002',
+          rank: 3,
+          time: t0.add(const Duration(days: 1)),
+        ),
       ],
     };
     await tester.pumpWidget(
@@ -346,7 +359,7 @@ void main() {
     )!;
 
     // 名稱 Text 不得有 ellipsis（完整換行顯示）
-    // 取 gachaTypes.first（卡池 1 角色活動）的 en 名稱
+    // 取 gachaTypes.first（限時劇目）的 en 名稱
     final firstName = gachaTypes.first.resolveName(l);
     final nameText = tester.widget<Text>(find.text(firstName));
     expect(nameText.overflow, isNot(TextOverflow.ellipsis));

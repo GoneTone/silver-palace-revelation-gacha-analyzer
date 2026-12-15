@@ -42,7 +42,7 @@ String _ok(List<Map<String, dynamic>> data) =>
 
 /// 一筆 pool 1 喚取紀錄（resourceId 1211）。
 Map<String, dynamic> _row() => {
-  'cardPoolType': '1',
+  'cardPoolType': '2001',
   'resourceId': 1211,
   'qualityLevel': 5,
   'resourceType': '角色',
@@ -77,7 +77,7 @@ http.Client _mockClient() => MockClient((req) async {
   final body = jsonDecode(req.body) as Map<String, dynamic>;
   final type = body['cardPoolType'] as int;
   return http.Response(
-    type == 1 ? _ok([_row()]) : _ok(const []),
+    type == 2001 ? _ok([_row()]) : _ok(const []),
     200,
     headers: {'content-type': 'application/json'},
   );
@@ -224,7 +224,7 @@ void main() {
       final records = container
           .read(gachaRepositoryProvider)
           .byUid['701000000']
-          ?.banners['1'];
+          ?.banners['2001'];
       expect(records, isNotNull);
       expect(records, hasLength(1));
       expect(records!.first.name, 'Danjin');
@@ -233,7 +233,7 @@ void main() {
       // 驗證寫入磁碟的存檔也已轉換（重新 load 確認）。
       final saved = await storage.load('701000000');
       expect(saved, isNotNull);
-      final savedRecords = saved!.banners['1'];
+      final savedRecords = saved!.banners['2001'];
       expect(savedRecords, hasLength(1));
       expect(savedRecords!.first.name, 'Danjin');
     },

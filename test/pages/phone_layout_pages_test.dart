@@ -69,14 +69,14 @@ class _Ctl extends AdbPairingController {
   Future<void> refresh() async {}
 }
 
-/// 角色活動池的測試紀錄：5★、4★、3★ 交錯，名稱刻意偏長。
+/// 固定劇目池的測試紀錄：5★、4★、3★ 交錯，名稱刻意偏長。
 List<GachaRecord> _records() => [
   for (var i = 0; i < 30; i++)
     GachaRecord(
       resourceId: 1000 + i,
       qualityLevel: i % 10 == 0 ? 5 : (i % 3 == 0 ? 4 : 3),
       resourceType: i % 2 == 0 ? '角色' : '武器',
-      cardPoolType: '1',
+      cardPoolType: '1001',
       name: i % 10 == 0 ? 'Character With A Long Name $i' : 'Item $i',
       count: 1,
       time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
@@ -105,7 +105,7 @@ void main() {
     List<GachaRecord>? records,
     bool synced = true,
     Locale locale = const Locale('zh'),
-    String pool = '1',
+    String pool = '1001',
   }) async {
     tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
@@ -198,7 +198,7 @@ void main() {
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
     testWidgets('banner page fits a phone ($name)', (tester) async {
-      await pump(tester, size, const BannerPage(cardPoolType: '1'));
+      await pump(tester, size, const BannerPage(cardPoolType: '1001'));
       await scrollToEnd(tester);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
@@ -250,7 +250,7 @@ void main() {
     await pump(
       tester,
       const Size(360, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
       keyboard: 300,
     );
     await scrollToEnd(tester);
@@ -258,7 +258,7 @@ void main() {
 
   for (final (name, page) in [
     ('overview', const OverviewPage()),
-    ('banner', const BannerPage(cardPoolType: '1')),
+    ('banner', const BannerPage(cardPoolType: '1001')),
   ]) {
     testWidgets('$name header shows last updated in phone landscape', (
       tester,
@@ -312,7 +312,7 @@ void main() {
       tester,
     ) async {
       // 原本放在固定 320 高的框裡，只在那一段置中，畫面下方空一大塊。
-      await pump(tester, size, const BannerPage(cardPoolType: '2'));
+      await pump(tester, size, const BannerPage(cardPoolType: '1002'));
       expectNoException(tester);
       final header = tester.getRect(find.byType(PageHeader));
       final content = tester.getRect(
@@ -336,7 +336,7 @@ void main() {
     await pump(
       tester,
       const Size(360, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
     );
     expect(tester.getTopLeft(find.byType(PityCard).first).dx, 12);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
@@ -384,7 +384,7 @@ void main() {
     await pump(
       tester,
       const Size(1280, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
     );
     expect(tester.getTopLeft(find.byType(PityCard).first).dx, 16);
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
@@ -407,7 +407,7 @@ void main() {
     await pump(
       tester,
       const Size(360, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
     );
     expect(find.byType(SortableTable, skipOffstage: false), findsNothing);
     await tester.scrollUntilVisible(
@@ -420,7 +420,7 @@ void main() {
 
   for (final (name, page) in [
     ('overview', const OverviewPage()),
-    ('banner', const BannerPage(cardPoolType: '1')),
+    ('banner', const BannerPage(cardPoolType: '1001')),
   ]) {
     testWidgets('$name page does not rebuild when only progress changes', (
       tester,
@@ -484,7 +484,7 @@ void main() {
     await pump(
       tester,
       const Size(360, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
     );
     expectNoException(tester);
     final pity = find.byType(PityCard);
@@ -504,7 +504,7 @@ void main() {
   for (final size in const [Size(800, 360), Size(640, 360)]) {
     testWidgets('banner page shows three cards in a row in phone landscape '
         '(${size.width.toInt()}x${size.height.toInt()})', (tester) async {
-      await pump(tester, size, const BannerPage(cardPoolType: '1'));
+      await pump(tester, size, const BannerPage(cardPoolType: '1001'));
       expectNoException(tester);
       final pity = find.byType(PityCard);
       expect(pity, findsNWidgets(2));
@@ -538,18 +538,18 @@ void main() {
   for (final size in const [Size(914, 411), Size(640, 360)]) {
     testWidgets('long ja pool title fits the landscape header at 1.3x '
         '(${size.width.toInt()}x${size.height.toInt()})', (tester) async {
-      // 日文卡池名最長的是「初心者応援セレクト集音」；標題旁還有最後更新與分享按鈕。
+      // 日文卡池名最長的是「限定モノローグ」；標題旁還有最後更新與分享按鈕。
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await pump(
         tester,
         size,
-        const BannerPage(cardPoolType: '6'),
+        const BannerPage(cardPoolType: '3001'),
         locale: const Locale('ja'),
-        pool: '6',
+        pool: '3001',
       );
       expectNoException(tester);
-      expect(find.text('初心者応援セレクト集音'), findsWidgets);
+      expect(find.text('限定モノローグ'), findsWidgets);
       expect(
         tester.getRect(find.byType(ShareActionButton)).right,
         size.width - 12,
@@ -563,7 +563,7 @@ void main() {
     await pump(
       tester,
       const Size(360, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
     );
     await tester.scrollUntilVisible(
       find.byType(SortableTable),
@@ -586,7 +586,7 @@ void main() {
     await pump(
       tester,
       const Size(800, 360),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
     );
     await tester.scrollUntilVisible(
       find.byType(SortableTable),
@@ -606,14 +606,14 @@ void main() {
     await pump(
       tester,
       const Size(360, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
       records: [
         for (var i = 0; i < 60; i++)
           GachaRecord(
             resourceId: 3000 + i,
             qualityLevel: 3,
             resourceType: '武器',
-            cardPoolType: '1',
+            cardPoolType: '1001',
             name: 'Item $i',
             count: 1,
             time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
@@ -637,7 +637,7 @@ void main() {
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   for (final (name, page) in [
-    ('banner', const BannerPage(cardPoolType: '1')),
+    ('banner', const BannerPage(cardPoolType: '1001')),
     ('overview', const OverviewPage()),
   ]) {
     testWidgets(
@@ -687,14 +687,14 @@ void main() {
     await pump(
       tester,
       const Size(360, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
       records: [
         for (var i = 0; i < 45; i++)
           GachaRecord(
             resourceId: 2000 + i,
             qualityLevel: 3,
             resourceType: '武器',
-            cardPoolType: '1',
+            cardPoolType: '1001',
             name: 'Item $i',
             count: 1,
             time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
@@ -724,7 +724,7 @@ void main() {
   for (final locale in AppLocalizations.supportedLocales) {
     for (final (name, page) in [
       ('overview', const OverviewPage() as Widget),
-      ('banner', const BannerPage(cardPoolType: '1')),
+      ('banner', const BannerPage(cardPoolType: '1001')),
       ('settings', const SettingsPage()),
     ]) {
       testWidgets('$name at 1.3x text scale in $locale does not overflow', (
@@ -755,7 +755,7 @@ void main() {
 
   for (final (name, page) in [
     ('overview', const OverviewPage() as Widget),
-    ('banner', const BannerPage(cardPoolType: '1')),
+    ('banner', const BannerPage(cardPoolType: '1001')),
   ]) {
     testWidgets('$name pie cards are compact on a portrait phone', (
       tester,
@@ -849,7 +849,7 @@ void main() {
   ]) {
     testWidgets('banner timeline card spans the row and fits its content '
         'on a phone ($name)', (tester) async {
-      await pump(tester, size, const BannerPage(cardPoolType: '1'));
+      await pump(tester, size, const BannerPage(cardPoolType: '1001'));
       await tester.scrollUntilVisible(
         find.byType(TimelineHorizontal),
         200,
@@ -891,7 +891,7 @@ void main() {
     await pump(
       tester,
       const Size(1280, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
     );
     expectNoException(tester);
     final card = tester.getRect(timelineCard());
@@ -909,7 +909,7 @@ void main() {
     await pump(
       tester,
       const Size(1280, 800),
-      const BannerPage(cardPoolType: '1'),
+      const BannerPage(cardPoolType: '1001'),
     );
     expectNoException(tester);
     expect(
@@ -936,7 +936,7 @@ void main() {
       await pump(
         tester,
         const Size(1280, 400),
-        const BannerPage(cardPoolType: '1'),
+        const BannerPage(cardPoolType: '1001'),
       );
       expect(find.byType(SortableTable, skipOffstage: false), findsOneWidget);
       expectNoException(tester);
@@ -946,7 +946,24 @@ void main() {
   testWidgets('android tablets still build the overview on demand', (
     tester,
   ) async {
-    await pump(tester, const Size(1280, 800), const OverviewPage());
+    // 只有 5 個卡池時綜合頁不夠長，多放一些不同的五星，讓時間軸落在預先建構的範圍外。
+    await pump(
+      tester,
+      const Size(1280, 800),
+      const OverviewPage(),
+      records: [
+        for (var i = 0; i < 120; i++)
+          GachaRecord(
+            resourceId: 3000 + i,
+            qualityLevel: 5,
+            resourceType: '角色',
+            cardPoolType: '1001',
+            name: 'Five Star $i',
+            count: 1,
+            time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
+          ),
+      ],
+    );
     expect(find.byType(TimelineVertical, skipOffstage: false), findsNothing);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   testWidgets(
@@ -958,7 +975,7 @@ void main() {
             resourceId: 2000 + i,
             qualityLevel: withFiveStar && i == 44 ? 5 : (i % 3 == 0 ? 4 : 3),
             resourceType: '武器',
-            cardPoolType: '1',
+            cardPoolType: '1001',
             name: 'Item $i',
             count: 1,
             time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
@@ -967,7 +984,7 @@ void main() {
       final container = await pump(
         tester,
         const Size(360, 800),
-        const BannerPage(cardPoolType: '1'),
+        const BannerPage(cardPoolType: '1001'),
         records: records(withFiveStar: false),
       );
       await tester.scrollUntilVisible(
@@ -995,7 +1012,7 @@ void main() {
               playerId: '701000000',
               languageCode: 'zh-Hant',
               lastUpdated: DateTime.utc(2026, 5, 1),
-              banners: {'1': records(withFiveStar: true)},
+              banners: {'1001': records(withFiveStar: true)},
             ),
           );
       await tester.pump();
@@ -1015,7 +1032,7 @@ void main() {
         resourceId: 3000 + i,
         qualityLevel: 5,
         resourceType: '角色',
-        cardPoolType: '1',
+        cardPoolType: '1001',
         name: 'Star $i',
         count: 1,
         time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
@@ -1024,7 +1041,7 @@ void main() {
 
   for (final (name, page) in [
     ('overview', const OverviewPage() as Widget),
-    ('banner page', const BannerPage(cardPoolType: '1')),
+    ('banner page', const BannerPage(cardPoolType: '1001')),
   ]) {
     testWidgets('$name builds the five-star overview row by row', (
       tester,

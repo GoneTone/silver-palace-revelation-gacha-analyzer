@@ -1667,10 +1667,10 @@ void main() {
                 // 確保抵達 `update completed` log。
                 final body = jsonDecode(req.body) as Map<String, dynamic>;
                 final type = body['cardPoolType'] as int;
-                final data = type == 1
+                final data = type == 2001
                     ? <Map<String, dynamic>>[
                         {
-                          'cardPoolType': '1',
+                          'cardPoolType': '2001',
                           'resourceId': 1211,
                           'qualityLevel': 5,
                           'resourceType': '角色',

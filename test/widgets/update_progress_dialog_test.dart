@@ -77,51 +77,36 @@ void main() {
   });
 
   group('UpdateProgressDialog — FetchingBanner 卡池本地化', () {
-    testWidgets('gachaTypeCharacter（既有池）顯示本地化名稱，不顯示原始 key', (tester) async {
+    testWidgets('gachaTypeLimitedRepertoire 顯示本地化名稱，不顯示原始 key', (tester) async {
       await _pumpDialog(
         tester,
         progress: const FetchingBanner(
-          displayName: 'gachaTypeCharacter',
+          displayName: 'gachaTypeLimitedRepertoire',
           poolIndex: 1,
-          poolCount: 10,
-          newRecordsSoFar: 0,
-        ),
-      );
-
-      // 驗證既有池重構後仍可正確本地化（ARB: "角色活動喚取"）
-      expect(find.textContaining('角色活動喚取'), findsOneWidget);
-      expect(find.textContaining('gachaTypeCharacter'), findsNothing);
-    });
-
-    testWidgets('gachaTypeCollabCharacter 顯示本地化名稱，不顯示原始 key', (tester) async {
-      await _pumpDialog(
-        tester,
-        progress: const FetchingBanner(
-          displayName: 'gachaTypeCollabCharacter',
-          poolIndex: 9,
-          poolCount: 10,
+          poolCount: 5,
           newRecordsSoFar: 0,
         ),
       );
 
       // progressFetchingBanner ARB = "正在抓取：{name}"，故用 textContaining
-      expect(find.textContaining('角色聯動喚取'), findsOneWidget);
-      expect(find.textContaining('gachaTypeCollabCharacter'), findsNothing);
+      expect(find.textContaining('限時劇目'), findsOneWidget);
+      expect(find.textContaining('gachaTypeLimitedRepertoire'), findsNothing);
     });
 
-    testWidgets('gachaTypeCollabWeapon 顯示本地化名稱，不顯示原始 key', (tester) async {
+    testWidgets('gachaTypeDebutPerformance 顯示本地化名稱，不顯示原始 key', (tester) async {
       await _pumpDialog(
         tester,
         progress: const FetchingBanner(
-          displayName: 'gachaTypeCollabWeapon',
-          poolIndex: 10,
-          poolCount: 10,
+          displayName: 'gachaTypeDebutPerformance',
+          poolIndex: 5,
+          poolCount: 5,
           newRecordsSoFar: 0,
         ),
       );
 
-      expect(find.textContaining('武器聯動喚取'), findsOneWidget);
-      expect(find.textContaining('gachaTypeCollabWeapon'), findsNothing);
+      // progressFetchingBanner ARB = "正在抓取：{name}"，故用 textContaining
+      expect(find.textContaining('首演劇目'), findsOneWidget);
+      expect(find.textContaining('gachaTypeDebutPerformance'), findsNothing);
     });
   });
 

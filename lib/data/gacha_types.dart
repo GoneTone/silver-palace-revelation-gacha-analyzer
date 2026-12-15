@@ -3,13 +3,20 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 /// 保底規則：指定 rank 的抽數門檻。
 class PityRule {
   /// 建立 [PityRule]。
-  const PityRule({required this.rank, required this.threshold});
+  const PityRule({
+    required this.rank,
+    required this.threshold,
+    this.upOnly = false,
+  });
 
   /// 觸發保底的星級。
   final int rank;
 
   /// 觸發保底所需的抽數。
   final int threshold;
+
+  /// 只有抽到 UP 才讓計數歸零（限時池五星：歪到非限定五星不歸零）。
+  final bool upOnly;
 }
 
 /// 卡池類型定義，含 API cardPoolType、名稱 i18n key 與保底規則。
@@ -21,7 +28,7 @@ class GachaType {
     required this.pities,
   });
 
-  /// 對應喚取記錄 API 的 `cardPoolType`（int，集合 [1,2,3,4,5,6,8,9,10,11,12,13]，無 7）。
+  /// 白銀之城紀錄頁的 `pool_id`（2001、3001、1001、1002、4001）。
   final int cardPoolType;
 
   /// 對外 key/route/map 用的字串（即 [cardPoolType] 的字串形式）。
@@ -42,92 +49,56 @@ class GachaType {
 
   /// 將 [nameKey] 對應到目前語言的顯示字串。
   String resolveName(AppLocalizations l) => switch (nameKey) {
-    'gachaTypeCharacter' => l.gachaTypeCharacter,
-    'gachaTypeWeapon' => l.gachaTypeWeapon,
-    'gachaTypeStandardCharacter' => l.gachaTypeStandardCharacter,
-    'gachaTypeStandardWeapon' => l.gachaTypeStandardWeapon,
-    'gachaTypeBeginner' => l.gachaTypeBeginner,
-    'gachaTypeBeginnerChoice' => l.gachaTypeBeginnerChoice,
-    'gachaTypeNewVoyageCharacter' => l.gachaTypeNewVoyageCharacter,
-    'gachaTypeNewVoyageWeapon' => l.gachaTypeNewVoyageWeapon,
-    'gachaTypeCollabCharacter' => l.gachaTypeCollabCharacter,
-    'gachaTypeCollabWeapon' => l.gachaTypeCollabWeapon,
-    'gachaTypeReverbCharacter' => l.gachaTypeReverbCharacter,
-    'gachaTypeReverbWeapon' => l.gachaTypeReverbWeapon,
+    'gachaTypeLimitedRepertoire' => l.gachaTypeLimitedRepertoire,
+    'gachaTypeLimitedMonologue' => l.gachaTypeLimitedMonologue,
+    'gachaTypeStandardRepertoire' => l.gachaTypeStandardRepertoire,
+    'gachaTypeStandardMonologue' => l.gachaTypeStandardMonologue,
+    'gachaTypeDebutPerformance' => l.gachaTypeDebutPerformance,
     _ => nameKey,
   };
 }
 
-/// 五星保底 80 抽（角色／武器活動、常駐、新手自選、新旅）。
+/// 限時劇目五星保底：100 抽，從上一個 UP 五星起算。
+const _pityFive100Up = PityRule(rank: 5, threshold: 100, upOnly: true);
+
+/// 限時獨白五星保底：80 抽，從上一個 UP 五星起算。
+const _pityFive80Up = PityRule(rank: 5, threshold: 80, upOnly: true);
+
+/// 固定劇目、固定獨白五星保底：80 抽。
 const _pityFive80 = PityRule(rank: 5, threshold: 80);
 
-/// 五星保底 50 抽（新手喚取）。
+/// 首演劇目五星保底：50 抽。
 const _pityFive50 = PityRule(rank: 5, threshold: 50);
 
-/// 四星保底 10 抽（所有卡池統一）。
+/// 四星保底 10 抽（所有卡池統一，不分 UP）。
 const _pityFour10 = PityRule(rank: 4, threshold: 10);
 
 /// 全部支援的卡池類型定義，順序對應側欄顯示順序。
 const gachaTypes = <GachaType>[
   GachaType(
-    cardPoolType: 1,
-    nameKey: 'gachaTypeCharacter',
+    cardPoolType: 2001,
+    nameKey: 'gachaTypeLimitedRepertoire',
+    pities: [_pityFive100Up, _pityFour10],
+  ),
+  GachaType(
+    cardPoolType: 3001,
+    nameKey: 'gachaTypeLimitedMonologue',
+    pities: [_pityFive80Up, _pityFour10],
+  ),
+  GachaType(
+    cardPoolType: 1001,
+    nameKey: 'gachaTypeStandardRepertoire',
     pities: [_pityFive80, _pityFour10],
   ),
   GachaType(
-    cardPoolType: 2,
-    nameKey: 'gachaTypeWeapon',
+    cardPoolType: 1002,
+    nameKey: 'gachaTypeStandardMonologue',
     pities: [_pityFive80, _pityFour10],
   ),
   GachaType(
-    cardPoolType: 3,
-    nameKey: 'gachaTypeStandardCharacter',
-    pities: [_pityFive80, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 4,
-    nameKey: 'gachaTypeStandardWeapon',
-    pities: [_pityFive80, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 5,
-    nameKey: 'gachaTypeBeginner',
+    cardPoolType: 4001,
+    nameKey: 'gachaTypeDebutPerformance',
     pities: [_pityFive50, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 6,
-    nameKey: 'gachaTypeBeginnerChoice',
-    pities: [_pityFive80, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 8,
-    nameKey: 'gachaTypeNewVoyageCharacter',
-    pities: [_pityFive80, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 9,
-    nameKey: 'gachaTypeNewVoyageWeapon',
-    pities: [_pityFive80, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 10,
-    nameKey: 'gachaTypeCollabCharacter',
-    pities: [_pityFive80, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 11,
-    nameKey: 'gachaTypeCollabWeapon',
-    pities: [_pityFive80, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 12,
-    nameKey: 'gachaTypeReverbCharacter',
-    pities: [_pityFive80, _pityFour10],
-  ),
-  GachaType(
-    cardPoolType: 13,
-    nameKey: 'gachaTypeReverbWeapon',
-    pities: [_pityFive80, _pityFour10],
   ),
 ];
 

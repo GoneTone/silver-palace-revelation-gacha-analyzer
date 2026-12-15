@@ -82,13 +82,13 @@ class _CountingFetcher extends ItemImageFetcher {
   }
 }
 
-/// pool 1 回一筆紀錄、其餘空的 mock API。
+/// 限時劇目（2001）回一筆紀錄、其餘空的 mock API。
 http.Client _mockClient() => MockClient((req) async {
   final body = jsonDecode(req.body) as Map<String, dynamic>;
-  final rows = body['cardPoolType'] == 1
+  final rows = body['cardPoolType'] == 2001
       ? [
           {
-            'cardPoolType': '1',
+            'cardPoolType': '2001',
             'resourceId': 1211,
             'qualityLevel': 5,
             'resourceType': '角色',
@@ -176,7 +176,7 @@ void main() {
     );
     expect(catalogRequests, 0);
     final saved = await GachaStorage(tempDir).load('701000000');
-    expect(saved!.banners['1']!.single.name, '達妮婭');
+    expect(saved!.banners['2001']!.single.name, '達妮婭');
   });
 
   test('update fetches no item images', () async {
@@ -226,7 +226,7 @@ void main() {
       resourceId: 1211,
       qualityLevel: 5,
       resourceType: '角色',
-      cardPoolType: '1',
+      cardPoolType: '2001',
       name: '達妮婭',
       count: 1,
       time: DateTime(2026, 5, 21, 10, 39, 3),
@@ -245,7 +245,7 @@ void main() {
               languageCode: 'zh-Hant',
               lastUpdated: DateTime.utc(2026, 6, 1),
               banners: {
-                '1': [record],
+                '2001': [record],
               },
             ),
           ),
@@ -255,7 +255,7 @@ void main() {
 
     expect(catalogRequests, 0);
     final saved = await GachaStorage(tempDir).load('701000000');
-    expect(saved!.banners['1']!.single.name, '達妮婭');
+    expect(saved!.banners['2001']!.single.name, '達妮婭');
   });
 
   test(
@@ -275,7 +275,7 @@ void main() {
       expect(catalogRequests, 0);
       expect(container.read(gachaRepositoryProvider).progress, isNull);
       final saved = await GachaStorage(tempDir).load('701000000');
-      expect(saved!.banners['1']!.single.name, '達妮婭');
+      expect(saved!.banners['2001']!.single.name, '達妮婭');
     },
   );
 
@@ -305,7 +305,7 @@ void main() {
       resourceId: 1211,
       qualityLevel: 5,
       resourceType: '角色',
-      cardPoolType: '1',
+      cardPoolType: '2001',
       name: 'r1211',
       count: 1,
       time: DateTime.utc(2026, 5, 21),

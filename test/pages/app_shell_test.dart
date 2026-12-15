@@ -653,8 +653,8 @@ void main() {
     await tester.pumpAndSettle();
     for (final label in [
       l.navOverview,
-      l.gachaTypeCharacterShort,
-      l.gachaTypeReverbWeaponShort,
+      l.gachaTypeLimitedRepertoireShort,
+      l.gachaTypeDebutPerformanceShort,
       l.navContributors,
       l.navSettings,
     ]) {
@@ -686,7 +686,7 @@ void main() {
     final l = await pump(tester, const Size(360, 800));
     await tester.tap(drawerButton(tester));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(l.gachaTypeWeaponShort));
+    await tester.tap(find.text(l.gachaTypeLimitedMonologueShort));
     await tester.pumpAndSettle();
     expect(find.text('page:/banner/${gachaTypes[1].key}'), findsOneWidget);
     expect(find.byType(Drawer), findsNothing);
