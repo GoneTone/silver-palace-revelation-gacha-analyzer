@@ -44,19 +44,26 @@ void main() {
   });
 
   group('sanitizeLogMessage', () {
-    test('redacts authkey inside a rust mitm log line', () {
+    test('redacts secrets inside a log line with a redirect url', () {
       const msg =
-          'hit gacha endpoint: GET https://gmserver-api.aki-game2.net/gacha/record/query?authkey_ver=1&sign_type=2&authkey=X%2bYD8cYuvO2c&game_biz=wuthering_global&gacha_type=301&region=os_asia&page=1';
+          'redirect seen: GET https://tw-gacha.silverpalacegame.com/gacha/redirect?pool_id=2001&role_id=123456789&region=tw&lang=c_zhtw&ticket=TICKETSECRET&sign=SIGNSECRET&authkey=X%2bYD8cYuvO2c';
       final out = sanitizeLogMessage(msg);
-      expect(out, startsWith('hit gacha endpoint: GET https://'));
+      expect(out, startsWith('redirect seen: GET https://'));
+      expect(out, contains('ticket=***'));
+      expect(out, contains('sign=***'));
+      expect(out, contains('role_id=***'));
       expect(out, contains('authkey=***'));
-      expect(out, contains('authkey_ver=***'));
-      expect(out, contains('sign_type=***'));
-      expect(out, contains('game_biz=***'));
-      expect(out, contains('gacha_type=301'));
-      expect(out, contains('region=os_asia'));
-      expect(out, isNot(contains('X%2bYD8cYuvO2c')));
-      expect(out, isNot(contains('XYD8cYuvO2c')));
+      expect(out, contains('pool_id=2001'));
+      expect(out, contains('region=tw'));
+      for (final secret in [
+        'TICKETSECRET',
+        'SIGNSECRET',
+        '123456789',
+        'X%2bYD8cYuvO2c',
+        'XYD8cYuvO2c',
+      ]) {
+        expect(out, isNot(contains(secret)), reason: secret);
+      }
     });
 
     test('returns message without url unchanged', () {
