@@ -65,20 +65,6 @@ set(CARGOKIT_RUST_PROJECT "gacha_capture_core")
 include("${CMAKE_CURRENT_SOURCE_DIR}/../rust_builder/cargokit/cmake/cargokit.cmake")
 apply_cargokit(${CARGOKIT_RUST_PROJECT} ../rust ${CARGOKIT_RUST_PROJECT} "")
 
-# === 提權攔截 helper（capture_helper.exe，獨立 cargo binary）===
-# 用 WinDivert 把喚取記錄 WebView（KRWebView／KRWebClient／KRWebRender）的 :443 重導向進主程式 hudsucker。需 admin（由主程式 UAC
-# spawn）。建置需 WINDIVERT_PATH 指向 vendored 的 WinDivert.lib；執行期需 WinDivert.dll +
-# WinDivert64.sys 在 exe 同目錄（下方 install 一併複製）。
-set(CAPTURE_HELPER_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../rust_capture_helper")
-set(WINDIVERT_DIR "${CAPTURE_HELPER_DIR}/windivert/x64")
-set(CAPTURE_HELPER_EXE "${CAPTURE_HELPER_DIR}/target/release/capture_helper.exe")
-add_custom_target(capture_helper ALL
-  COMMAND ${CMAKE_COMMAND} -E env "WINDIVERT_PATH=${WINDIVERT_DIR}"
-    cargo build --release --manifest-path "${CAPTURE_HELPER_DIR}/Cargo.toml"
-  WORKING_DIRECTORY "${CAPTURE_HELPER_DIR}"
-  COMMENT "Building capture_helper.exe (WinDivert redirect helper)"
-  VERBATIM)
-
 # === Installation ===
 # Support files are copied into place next to the executable, so that it can
 # run in place. This is done instead of making a separate bundle (as on Linux)
@@ -111,19 +97,6 @@ endif()
 # Install the Rust dynamic library (gacha_capture_core.dll) built by cargokit.
 install(FILES "${${CARGOKIT_RUST_PROJECT}_cargokit_lib}"
   DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
-  COMPONENT Runtime)
-
-# Install the elevated capture helper + WinDivert runtime files next to the exe.
-install(PROGRAMS "${CAPTURE_HELPER_EXE}"
-  DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
-  COMPONENT Runtime)
-install(FILES "${WINDIVERT_DIR}/WinDivert.dll" "${WINDIVERT_DIR}/WinDivert64.sys"
-  DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
-  COMPONENT Runtime)
-# WinDivert 是 LGPLv3／GPLv2 雙授權，散布時要附上授權全文。
-install(FILES "${CAPTURE_HELPER_DIR}/windivert/LICENSE"
-  DESTINATION "${INSTALL_BUNDLE_LIB_DIR}"
-  RENAME "WinDivert-LICENSE.txt"
   COMPONENT Runtime)
 
 # Copy the native assets provided by the build.dart from all packages.

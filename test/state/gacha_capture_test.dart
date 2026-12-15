@@ -20,4 +20,8 @@ void main() {
     expect(got!.playerId, '701000000');
     expect(got.languageCode, 'zh-Hant');
   });
+
+  test('RustGachaCapture reports unsupported without starting Rust', () {
+    expect(RustGachaCapture().start().result, throwsA(isA<UnsupportedError>()));
+  });
 }

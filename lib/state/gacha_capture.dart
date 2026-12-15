@@ -1,11 +1,6 @@
-import 'dart:async';
-
 import 'package:logging/logging.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/src/rust/api/capture.dart'
-    as rust_capture;
 
 /// 單次 MITM 捕獲會話，提供結果 future 與取消函式。
 class CaptureSession {
@@ -19,67 +14,26 @@ class CaptureSession {
   final Future<void> Function() cancel;
 }
 
-/// 抽象喚取捕獲介面，實作由 Rust MITM 提供。
+/// 抽象喚取捕獲介面。
 abstract class GachaCapture {
   /// 啟動一次捕獲會話並回傳 [CaptureSession]。
   CaptureSession start();
 }
 
-/// 以 Rust 端 WinDivert 重導向 + hudsucker MITM 實作的 [GachaCapture]。
+/// 電腦版擷取：改接系統代理＋MITM 之前暫時一律回報不支援，不啟動 Rust。
 class RustGachaCapture implements GachaCapture {
+  /// 本擷取的 logger。
   static final _log = Logger('gacha.capture');
 
   @override
   CaptureSession start() {
-    final completer = Completer<GachaCredential?>();
-    GachaCredential? captured;
-    _log.info('capture started');
-
-    rust_capture.startCapture().listen(
-      (event) {
-        // 已命中過就不覆寫；只取第一筆成功解析的 body。
-        if (captured != null) return;
-        try {
-          captured = GachaCredential.fromCapturedBody(event.body);
-          _log.fine(
-            'captured credential host=${event.host} '
-            'body=${sanitizeCredential(event.body)}',
-          );
-        } catch (e, st) {
-          // 命中目標 host 但 body 非預期 JSON → 視為未命中，繼續等下一筆。
-          _log.warning(
-            'failed to parse captured body host=${event.host}',
-            e,
-            st,
-          );
-        }
-        // 不在此 complete：等 stream onDone（MITM graceful shutdown + helper 停止、
-        // WinDivert 重導向已還原），此時呼叫 HTTP fetcher 才不會被重導向誤導。
-      },
-      onError: (Object e, StackTrace st) {
-        // 含 UAC 被拒等啟動失敗；呼叫端會改走 Client.log，故記 warning 而非 severe。
-        _log.warning('capture error', e, st);
-        if (!completer.isCompleted) completer.completeError(e);
-      },
-      onDone: () {
-        if (captured == null) {
-          _log.info('capture done with no match');
-        } else {
-          _log.info(
-            'capture done, playerId=${sanitizeUid(captured!.playerId)}',
-          );
-        }
-        if (!completer.isCompleted) completer.complete(captured);
-      },
-    );
-
+    // shortcut: 階段 4 改接系統代理＋MITM 前的暫時實作，屆時改回呼叫 Rust start_capture。
+    _log.warning('desktop capture is not available yet');
     return CaptureSession(
-      result: completer.future,
-      cancel: () async {
-        // 使用者取消與 Client.log 勝出後的收尾都走這裡，故不寫成「使用者取消」。
-        _log.info('capture stop requested');
-        await rust_capture.stopCapture();
-      },
+      result: Future.error(
+        UnsupportedError('desktop capture is not available yet'),
+      ),
+      cancel: () async {},
     );
   }
 }

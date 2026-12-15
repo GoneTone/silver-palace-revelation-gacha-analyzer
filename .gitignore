@@ -41,8 +41,6 @@ migrate_working_dir/
 
 # Rust build artifacts (cargokit builds rust/ during flutter build)
 /rust/target/
-/tool/windivert_poc/target/
-/rust_capture_helper/target/
 **/cargokit_build/
 
 # Symbolication related

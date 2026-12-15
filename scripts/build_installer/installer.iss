@@ -46,8 +46,6 @@ PrivilegesRequired=admin
 ; x64compatible：32 位元 Windows 一開始就被擋下，ARM64 仍可透過 x64 模擬安裝。
 SetupArchitecture=x64
 ; 升級覆蓋前透過 Restart Manager 偵測並關閉執行中的主程式（GUI exe / dll）。
-; 注意：這只能關 user-mode 行程，管不到 kernel 驅動服務；WinDivert 驅動的卸載另在
-; [Code] PrepareToInstall 處理（見該段註解）。
 CloseApplications=yes
 SetupIconFile=..\..\windows\runner\resources\app_icon.ico
 UninstallDisplayIcon={app}\{#MyAppExeName}
@@ -125,32 +123,6 @@ var
   // Inno Setup 啟動 uninstaller process 時 Pascal Boolean 預設為 False，符合「預設不刪」語意。
   ShouldRemoveUserData: Boolean;
 
-// 釋放 WinDivert64.sys 的核心驅動鎖：先結束殘留的提權 helper（capture_helper.exe，
-// 仍持有 WinDivert handle 時驅動不會卸載），再停止並移除 WinDivert 驅動服務。
-// 否則升級覆蓋時 .sys 仍被 kernel 載入而鎖住，DeleteFile 會以代碼 5（存取被拒）失敗。
-// sc/taskkill 的退出碼一律忽略：服務不存在、helper 未在跑都屬正常狀況。
-procedure ReleaseWinDivertLock;
-var
-  ResultCode: Integer;
-begin
-  Exec(ExpandConstant('{sys}\taskkill.exe'), '/F /IM capture_helper.exe', '',
-    SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Exec(ExpandConstant('{sys}\sc.exe'), 'stop WinDivert', '',
-    SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  Exec(ExpandConstant('{sys}\sc.exe'), 'delete WinDivert', '',
-    SW_HIDE, ewWaitUntilTerminated, ResultCode);
-  // 驅動卸載與檔案解鎖在 sc 回傳後可能略有延遲，短暫等待再放行檔案複製。
-  Sleep(500);
-end;
-
-// 檔案複製前的最後鉤子：覆蓋 {app} 前先卸載 WinDivert 驅動、結束 helper，
-// 避免 WinDivert64.sys 被鎖。回傳空字串＝成功放行安裝。
-function PrepareToInstall(var NeedsRestart: Boolean): String;
-begin
-  ReleaseWinDivertLock;
-  Result := '';
-end;
-
 // 移除 App 產生的根憑證與其私鑰資料夾。不論使用者是否選擇刪除資料都執行：
 // 私鑰留在磁碟上、憑證又仍被信任，等於留下一張可偽造任何網站身分的憑證。
 // 憑證名稱與資料夾路徑須與 rust/src/ca.rs 的 EXPECTED_CN、ca_dir() 一致。
@@ -185,8 +157,6 @@ begin
   case CurUninstallStep of
     usUninstall:
       begin
-        // 移除程式檔前先卸載 WinDivert 驅動，否則 WinDivert64.sys 被鎖會刪不掉。
-        ReleaseWinDivertLock;
         ShouldRemoveUserData :=
           MsgBox(
             FmtMessage(CustomMessage('UninstallRemoveDataBody'), ['silver_palace_revelation_gacha_analyzer',
