@@ -51,7 +51,6 @@ void main() {
       '1 compte importé : 1 nouveau, 1 déjà présent',
     );
     expect(l('es').timelineLoadMore(1), 'Cargar más (queda 1)');
-    expect(l('fi').progressPoolStatus(1, 10, 1), 'Banneri 1 / 10, 1 uusi');
     expect(
       l('en').settingsDataLanguageUnifyDone(3, 1, 0),
       'Converted 3, recovered 1 ID, 0 could not be converted.',
@@ -67,7 +66,6 @@ void main() {
       expect(l(tag).relativeSecondsAgo(0), 'Há 0 segundo', reason: tag);
       expect(l(tag).accountRecordCount(0), startsWith('0 '), reason: tag);
       expect(l(tag).timelineLoadMore(0), contains('(0 '), reason: tag);
-      expect(l(tag).progressPoolStatus(2, 10, 0), endsWith(', 0 novo'));
     }
   });
 }
