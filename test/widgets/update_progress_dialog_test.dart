@@ -241,6 +241,7 @@ void main() {
           poolIndex: 1,
           poolCount: 5,
           newRecordsSoFar: 0,
+          page: 1,
         ),
       );
 
@@ -257,6 +258,7 @@ void main() {
           poolIndex: 5,
           poolCount: 5,
           newRecordsSoFar: 0,
+          page: 1,
         ),
       );
 

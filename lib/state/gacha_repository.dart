@@ -254,7 +254,6 @@ class GachaRepository extends Notifier<GachaState> {
     state = state.copyWith(progress: const Preparing());
 
     try {
-      final storage = ref.read(gachaStorageProvider);
       final fetcher = ref.read(gachaFetcherProvider);
 
       final creds = await _runCapture();
@@ -265,13 +264,21 @@ class GachaRepository extends Notifier<GachaState> {
         return;
       }
 
+      final playerId = creds.values.first.playerId;
+      await _saveTokens(playerId, creds);
+      if (!ref.mounted) return;
+      final acc = _AccountFetch(
+        _existingFor(playerId, creds.values.first.languageCode),
+      );
       try {
-        await _fetchAllBanners(
-          creds: creds,
+        await _fetchInto(
+          acc,
+          creds,
           fetcher: fetcher,
-          storage: storage,
           client: cancellable.client,
         );
+        if (!ref.mounted) return;
+        await _completeAccount(acc, showResult: true);
       } on _NoRecordsException {
         if (!ref.mounted) return;
         state = state.copyWith(
@@ -425,125 +432,175 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 依側欄順序抓取 [creds] 有的卡池並合併存檔；沒擷取到的卡池沿用本機資料。
+  /// 把 [creds] 存成 [playerId] 的卡池 token；寫檔失敗只記 log，不影響這次抓取。
+  Future<void> _saveTokens(
+    String playerId,
+    Map<String, GachaCredential> creds,
+  ) async {
+    try {
+      await ref.read(gachaStorageProvider).putPoolCredentials(playerId, creds);
+    } catch (e, st) {
+      _log.warning(
+        'saving tokens failed playerId=${sanitizeUid(playerId)}',
+        e,
+        st,
+      );
+    }
+  }
+
+  /// [playerId] 目前的本機資料；沒有時回一份各卡池皆空的資料（語言用 [languageCode]）。
+  BannerStorage _existingFor(String playerId, String languageCode) =>
+      state.byUid[playerId] ??
+      BannerStorage(
+        playerId: playerId,
+        languageCode: languageCode,
+        lastUpdated: DateTime.utc(1970),
+        banners: {for (final t in gachaTypes) t.key: <GachaRecord>[]},
+      );
+
+  /// 依側欄順序抓 [creds] 的卡池，翻完的卡池合併進 [acc]；單池失敗只記進 [acc]。
   ///
-  /// 逐池容錯：單池 [GachaApiException] 保留舊資料、記入 `failed` 後繼續（最終以
-  /// `UpdateCompleted.failedBanners` 顯示部分失敗紅字）；要抓的卡池全部失敗 →
-  /// [UpdateErrorGachaFailed]；全部成功但每池皆空且無既有資料 → 丟 [_NoRecordsException]。
-  /// 網路層 [http.ClientException] 不在此攔截。
-  Future<void> _fetchAllBanners({
-    required Map<String, GachaCredential> creds,
+  /// 使用者取消（client 被關閉）造成的 [http.ClientException] 往上丟，其他錯誤只算該卡池失敗。
+  Future<void> _fetchInto(
+    _AccountFetch acc,
+    Map<String, GachaCredential> creds, {
     required GachaFetcher fetcher,
-    required GachaStorage storage,
     required http.Client client,
   }) async {
-    final first = creds.values.first;
-    final playerId = first.playerId;
-    final languageCode = first.languageCode;
-
-    final existing =
-        state.byUid[playerId] ??
-        BannerStorage(
-          playerId: playerId,
-          languageCode: languageCode,
-          lastUpdated: DateTime.utc(1970),
-          banners: {for (final t in gachaTypes) t.key: <GachaRecord>[]},
-        );
-
     final targets = [
       for (final t in gachaTypes)
         if (creds.containsKey(t.key)) t,
     ];
-    final mergedBanners = <String, List<GachaRecord>>{
-      for (final t in gachaTypes)
-        if (!creds.containsKey(t.key))
-          t.key: existing.banners[t.key] ?? const <GachaRecord>[],
-    };
-    final failed = <String>[];
-    final retentionGaps = <String>[];
     final fetchStartedAt = DateTime.now().toUtc();
-    GachaApiException? lastApiError;
-    var totalNew = 0;
-    var anyNonEmpty = false;
-
     for (var i = 0; i < targets.length; i++) {
       final t = targets[i];
+      final cred = creds[t.key]!;
       if (i > 0) {
         await Future<void>.delayed(fetcher.rateLimit);
         if (!ref.mounted) return;
       }
-      state = state.copyWith(
-        progress: FetchingBanner(
-          displayName: t.nameKey,
-          poolIndex: i + 1,
-          poolCount: targets.length,
-          newRecordsSoFar: totalNew,
-        ),
-      );
+      final latest = acc.latestCred;
+      if (latest == null || cred.capturedAt.isAfter(latest.capturedAt)) {
+        acc.latestCred = cred;
+      }
+      final base =
+          acc.merged[t.key] ??
+          acc.existing.banners[t.key] ??
+          const <GachaRecord>[];
+      acc.attempted.add(t.key);
+
+      /// 把目前頁碼反映到進度畫面。
+      void reportPage(int page) {
+        if (!ref.mounted) return;
+        state = state.copyWith(
+          progress: FetchingBanner(
+            displayName: t.nameKey,
+            poolIndex: i + 1,
+            poolCount: targets.length,
+            newRecordsSoFar: acc.newRecords,
+            page: page,
+          ),
+        );
+      }
 
       try {
         final result = await fetcher.fetchPool(
-          cred: creds[t.key]!,
+          cred: cred,
           client: client,
+          stopBefore: base.firstOrNull?.time,
+          onPage: reportPage,
         );
         if (!ref.mounted) return;
-
-        final existingForPool =
-            existing.banners[t.key] ?? const <GachaRecord>[];
-        final merged = mergeOrderedRecords(result.records, existingForPool);
+        final merged = mergeOrderedRecords(result.records, base);
         if (hasRetentionGap(
           fresh: result.records,
-          existing: existingForPool,
-          lastSynced: existing.lastUpdated,
+          existing: base,
+          lastSynced: acc.existing.lastUpdated,
           now: fetchStartedAt,
         )) {
           _log.warning(
-            'pool ${t.key} retention gap: last sync ${existing.lastUpdated} '
+            'pool ${t.key} retention gap: last sync ${acc.existing.lastUpdated} '
             'older than ${kOfficialRecordRetention.inDays}d and no overlap '
-            '(existingTop=${existingForPool.first.time} '
+            '(existingTop=${base.first.time} '
             'freshOldest=${result.records.last.time})',
           );
-          retentionGaps.add(t.nameKey);
+          acc.retentionGaps.add(t.key);
         }
-        mergedBanners[t.key] = merged;
-        if (merged.isNotEmpty) anyNonEmpty = true;
-        totalNew += merged.length - existingForPool.length;
+        acc.merged[t.key] = merged;
+        acc.newRecords += merged.length - base.length;
+        acc.rejected.remove(t.key);
       } on GachaApiException catch (e) {
-        // 單池失敗：保留舊資料、記入 failed，繼續抓其他池。
         _log.warning('pool ${t.key} failed code=${e.code} desc=${e.desc}');
-        lastApiError = e;
-        mergedBanners[t.key] = existing.banners[t.key] ?? const <GachaRecord>[];
-        failed.add(t.nameKey);
+        acc.lastError = e;
+        if (e.tokenRejected) acc.rejected.add(t.key);
+      } on GachaHttpStatusException catch (e) {
+        _log.warning('pool ${t.key} failed http status=${e.statusCode}');
+        acc.lastError = e;
+      } on http.ClientException catch (e, st) {
+        if (_cancelTriggered) rethrow;
+        _log.warning('pool ${t.key} failed: connection error', e, st);
+        acc.lastError = e;
+      } on TimeoutException catch (e, st) {
+        _log.warning('pool ${t.key} failed: timeout', e, st);
+        acc.lastError = e;
+      } on FormatException catch (e, st) {
+        _log.warning('pool ${t.key} failed: malformed response', e, st);
+        acc.lastError = e;
       }
     }
+  }
 
-    if (failed.length == targets.length) {
+  /// 把 [acc] 合併進帳號資料並存檔；[showResult] 為 true 時發出完成或失敗的進度。
+  ///
+  /// 送出請求的卡池全部失敗時不存檔，依最後一個錯誤顯示失敗；沒有失敗、合併後與既有資料
+  /// 全空時丟 [_NoRecordsException]。[showResult] 為 false（換帳號前先存原帳號）時只存檔。
+  Future<void> _completeAccount(
+    _AccountFetch acc, {
+    required bool showResult,
+  }) async {
+    final playerId = acc.existing.playerId;
+    final failed = [
+      for (final t in gachaTypes)
+        if (acc.failed.contains(t.key)) t,
+    ];
+    if (acc.merged.isEmpty && failed.isNotEmpty) {
       _log.warning(
-        'all ${targets.length} fetched pools failed, code=${lastApiError!.code}',
+        'all ${failed.length} fetched pools failed '
+        'playerId=${sanitizeUid(playerId)}',
       );
-      state = state.copyWith(
-        progress: UpdateFailed(
-          UpdateErrorGachaFailed(lastApiError.code, lastApiError.desc),
-        ),
-      );
+      if (showResult) {
+        state = state.copyWith(
+          progress: UpdateFailed(_friendlyError(acc.lastError ?? 'unknown')),
+        );
+      }
       return;
     }
-    // 僅在「無任何池失敗」時才能斷定帳號從未抽過；有池失敗時失敗池可能其實有紀錄，
-    // 不可誤判為 NoRecords，應走存檔＋部分失敗紅字。
+    // 僅在「無任何池失敗」時才能斷定帳號從未抽過；有池失敗時失敗池可能其實有紀錄。
     if (failed.isEmpty &&
-        !anyNonEmpty &&
-        existing.banners.values.every((l) => l.isEmpty)) {
-      throw const _NoRecordsException();
+        acc.merged.values.every((l) => l.isEmpty) &&
+        acc.existing.banners.values.every((l) => l.isEmpty)) {
+      if (showResult) throw const _NoRecordsException();
+      return;
     }
 
+    final storage = ref.read(gachaStorageProvider);
+    final cred = acc.latestCred;
+    final languageCode = cred?.languageCode ?? acc.existing.languageCode;
     final updatedAt = DateTime.now().toUtc();
     var newData = BannerStorage(
       playerId: playerId,
       languageCode: languageCode,
       lastUpdated: updatedAt,
-      banners: mergedBanners,
-      serverUtcOffset: existing.serverUtcOffset,
+      banners: {
+        for (final t in gachaTypes)
+          t.key:
+              acc.merged[t.key] ??
+              acc.existing.banners[t.key] ??
+              const <GachaRecord>[],
+      },
+      serverUtcOffset: cred?.timeOffset ?? acc.existing.serverUtcOffset,
     );
+    final totalNew = acc.newRecords;
     // 資料語言轉換（已設定時）：轉失敗回原樣，不中斷更新（D11）。
     newData = await _convertAccountToDataLanguage(newData);
     if (!ref.mounted) return;
@@ -563,12 +620,17 @@ class GachaRepository extends Notifier<GachaState> {
     await ref
         .read(settingsProvider.notifier)
         .seedDataLanguageIfUnset(languageCode);
-    if (!ref.mounted) return;
+    if (!ref.mounted || !showResult) return;
 
     // 圖片補抓階段（best-effort，不影響 UpdateCompleted）。
     var itemImagesDownloaded = 0;
+    final client = _activeCancellable?.client;
     try {
-      itemImagesDownloaded = (await _fetchItemImages(client)).imagesDownloaded;
+      if (client != null) {
+        itemImagesDownloaded = (await _fetchItemImages(
+          client,
+        )).imagesDownloaded;
+      }
     } catch (e, st) {
       _log.warning('image stage threw (ignored)', e, st);
     }
@@ -580,11 +642,14 @@ class GachaRepository extends Notifier<GachaState> {
     state = state.copyWith(
       progress: UpdateCompleted(
         totalNewRecords: totalNew,
-        failedBanners: failed,
+        failedBanners: [for (final t in failed) t.nameKey],
         updatedAt: updatedAt,
         itemImagesDownloaded: itemImagesDownloaded,
         fromRecordUpdate: true,
-        retentionGapBanners: retentionGaps,
+        retentionGapBanners: [
+          for (final t in gachaTypes)
+            if (acc.retentionGaps.contains(t.key)) t.nameKey,
+        ],
       ),
     );
   }
@@ -1642,7 +1707,9 @@ class GachaRepository extends Notifier<GachaState> {
       code,
       desc,
     ),
-    http.ClientException() => const UpdateErrorNetwork(),
+    http.ClientException() ||
+    TimeoutException() ||
+    GachaHttpStatusException() => const UpdateErrorNetwork(),
     _ => const UpdateErrorUnexpected(),
   };
 
@@ -1651,4 +1718,37 @@ class GachaRepository extends Notifier<GachaState> {
   void debugSetProgress(UpdateProgress p) {
     state = state.copyWith(progress: p);
   }
+}
+
+/// 一個帳號這次更新的累計結果。
+class _AccountFetch {
+  /// 建立 [_AccountFetch]，[existing] 為更新前的本機資料。
+  _AccountFetch(this.existing);
+
+  /// 更新前的本機資料。
+  final BannerStorage existing;
+
+  /// 已翻完並合併的卡池（key 為卡池 ID）。
+  final merged = <String, List<GachaRecord>>{};
+
+  /// 這次送出過請求的卡池。
+  final attempted = <String>{};
+
+  /// 最近一次結果是 token 被拒的卡池。
+  final rejected = <String>{};
+
+  /// 有缺口提示的卡池 ID。
+  final retentionGaps = <String>{};
+
+  /// 合併後新增的紀錄數。
+  int newRecords = 0;
+
+  /// 最後一個卡池失敗的錯誤。
+  Object? lastError;
+
+  /// 用到的憑證中 capturedAt 最新的一個（決定存檔的語言與伺服器時差）。
+  GachaCredential? latestCred;
+
+  /// 送出過請求、但沒合併成功的卡池。
+  Set<String> get failed => attempted.difference(merged.keys.toSet());
 }

@@ -40,19 +40,23 @@ class FetchingBanner extends UpdateProgress {
     required this.poolIndex,
     required this.poolCount,
     required this.newRecordsSoFar,
+    required this.page,
   });
 
   /// 顯示用的卡池名稱 i18n key。
   final String displayName;
 
-  /// 目前正在抓第幾個 cardPoolType（1-based，共 [poolCount] 個）。
+  /// 目前正在抓這一輪的第幾個卡池（1 起算，共 [poolCount] 個）。
   final int poolIndex;
 
-  /// 本次更新需迭代的 cardPoolType 總數（固定 10）。
+  /// 這一輪要抓的卡池數。
   final int poolCount;
 
   /// 到目前為止累積的新紀錄數。
   final int newRecordsSoFar;
+
+  /// 目前卡池抓到第幾頁（1 起算）。
+  final int page;
 }
 
 /// 帳號批次匯入的結果摘要。

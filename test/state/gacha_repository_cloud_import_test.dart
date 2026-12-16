@@ -163,6 +163,7 @@ void main() {
           poolIndex: 1,
           poolCount: 10,
           newRecordsSoFar: 0,
+          page: 1,
         ),
         FetchingItemImages(
           phase: ItemImagePhase.checking,
