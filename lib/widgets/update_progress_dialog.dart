@@ -100,9 +100,9 @@ class UpdateProgressDialog extends ConsumerWidget {
           label: Text(l.progressCaptureFinish),
         ),
       ],
-      FetchingBanner() => [
+      FetchingBanner(:final stopping) => [
         TextButton.icon(
-          onPressed: r.cancelPreparing,
+          onPressed: stopping ? null : r.cancelPreparing,
           icon: const Icon(Icons.close, size: 18),
           label: Text(l.actionCancel),
         ),

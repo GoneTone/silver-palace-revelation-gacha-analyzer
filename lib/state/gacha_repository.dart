@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io' show TlsException;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -307,10 +308,11 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 更新流程主體：先用目前帳號已存的 token 抓，需要的卡池沒抓齊才開擷取。
+  /// 更新流程主體：先用目前帳號已存的 token 抓，有卡池被拒或從沒存過 token 才開擷取。
   ///
-  /// [forceRecapture] 時不讀已存 token。擷取到別的帳號時，先存原帳號第一輪的結果，
-  /// 再改更新擷取到的帳號；取消擷取時，第一輪有結果就存檔並顯示，否則清掉進度。
+  /// [forceRecapture] 時不讀已存 token。第一輪只有連線類失敗時不擷取、直接顯示結果。
+  /// 擷取到別的帳號時，先存原帳號第一輪的結果，再改更新擷取到的帳號；取消擷取時，
+  /// 第一輪有結果就存檔並顯示，否則清掉進度；擷取失敗時先存第一輪的結果再顯示失敗。
   Future<void> _updateAccounts({
     required bool forceRecapture,
     required GachaFetcher fetcher,
@@ -329,20 +331,49 @@ class GachaRepository extends Notifier<GachaState> {
       'needed=${needed.join(',')}',
     );
 
-    var acc = uid == null ? null : _AccountFetch(_existingFor(uid, ''));
-    if (acc != null && reusable.isNotEmpty) {
-      await _fetchInto(acc, reusable, fetcher: fetcher, client: client);
+    final firstRound = uid == null
+        ? null
+        : _AccountFetch(_existingFor(uid, ''));
+    var acc = firstRound;
+    if (firstRound != null && reusable.isNotEmpty) {
+      await _fetchInto(firstRound, reusable, fetcher: fetcher, client: client);
       if (!ref.mounted) return;
     }
     final prefetched = {
-      if (acc != null) ...needed.where(acc.merged.containsKey),
+      if (firstRound != null) ...needed.where(firstRound.merged.containsKey),
     };
-    if (acc != null && prefetched.length == needed.length) {
-      await _completeAccount(acc, showResult: true);
+    if (firstRound != null) {
+      // 連線類失敗重新擷取也不會好；只有 token 被拒或從沒存過的卡池才需要回遊戲。
+      final needsCapture = needed.any(
+        (p) =>
+            !prefetched.contains(p) &&
+            (!reusable.containsKey(p) || firstRound.rejected.contains(p)),
+      );
+      final connectionDown =
+          firstRound.merged.isEmpty &&
+          firstRound.failed.isNotEmpty &&
+          firstRound.rejected.isEmpty;
+      if (!needsCapture || connectionDown) {
+        await _completeAccount(firstRound, showResult: true);
+        return;
+      }
+    }
+    if (_cancelTriggered) {
+      _log.info('update cancelled before capture');
+      state = state.copyWith(clearProgress: true);
       return;
     }
 
-    final creds = await _runCapture(uid: uid, prefetched: prefetched);
+    final Map<String, GachaCredential>? creds;
+    try {
+      creds = await _runCapture(uid: uid, prefetched: prefetched);
+    } on _CaptureFailedException {
+      if (firstRound != null && firstRound.merged.isNotEmpty && ref.mounted) {
+        _log.warning('capture failed, saving pools fetched with stored tokens');
+        await _completeAccount(firstRound, showResult: false);
+      }
+      rethrow;
+    }
     if (!ref.mounted) return;
     if (creds == null) {
       if (acc == null || acc.merged.isEmpty) {
@@ -582,6 +613,7 @@ class GachaRepository extends Notifier<GachaState> {
             poolCount: targets.length,
             newRecordsSoFar: acc.newRecords,
             page: page,
+            stopping: _cancelTriggered,
           ),
         );
       }
@@ -625,6 +657,9 @@ class GachaRepository extends Notifier<GachaState> {
         acc.lastError = e;
       } on TimeoutException catch (e, st) {
         _log.warning('pool ${t.key} failed: timeout', e, st);
+        acc.lastError = e;
+      } on TlsException catch (e, st) {
+        _log.warning('pool ${t.key} failed: tls error', e, st);
         acc.lastError = e;
       } on FormatException catch (e, st) {
         _log.warning('pool ${t.key} failed: malformed response', e, st);
@@ -687,6 +722,13 @@ class GachaRepository extends Notifier<GachaState> {
     // 資料語言轉換（已設定時）：轉失敗回原樣，不中斷更新（D11）。
     newData = await _convertAccountToDataLanguage(newData);
     if (!ref.mounted) return;
+    if (_cancelTriggered) {
+      _log.info(
+        'update cancelled before saving playerId=${sanitizeUid(playerId)}',
+      );
+      state = state.copyWith(clearProgress: true);
+      return;
+    }
     await storage.save(newData);
     if (!ref.mounted) return;
 
@@ -762,6 +804,19 @@ class GachaRepository extends Notifier<GachaState> {
   void cancelPreparing() {
     _cancelTriggered = true;
     _activeCancellable?.cancel();
+    final p = state.progress;
+    if (p is FetchingBanner && !p.stopping) {
+      state = state.copyWith(
+        progress: FetchingBanner(
+          displayName: p.displayName,
+          poolIndex: p.poolIndex,
+          poolCount: p.poolCount,
+          newRecordsSoFar: p.newRecordsSoFar,
+          page: p.page,
+          stopping: true,
+        ),
+      );
+    }
   }
 
   /// 使用者按「完成」：用目前取得的卡池開始抓取；一個都沒打勾時忽略。
@@ -1795,6 +1850,7 @@ class GachaRepository extends Notifier<GachaState> {
     ),
     http.ClientException() ||
     TimeoutException() ||
+    TlsException() ||
     GachaHttpStatusException() => const UpdateErrorNetwork(),
     _ => const UpdateErrorUnexpected(),
   };

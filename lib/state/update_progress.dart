@@ -41,6 +41,7 @@ class FetchingBanner extends UpdateProgress {
     required this.poolCount,
     required this.newRecordsSoFar,
     required this.page,
+    this.stopping = false,
   });
 
   /// 顯示用的卡池名稱 i18n key。
@@ -57,6 +58,9 @@ class FetchingBanner extends UpdateProgress {
 
   /// 目前卡池抓到第幾頁（1 起算）。
   final int page;
+
+  /// 已按取消、正在等進行中的請求或等待結束；期間取消按鈕停用。
+  final bool stopping;
 }
 
 /// 帳號批次匯入的結果摘要。

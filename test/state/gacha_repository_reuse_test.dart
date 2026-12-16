@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -12,6 +13,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_htt
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 
 import '../helpers/capture_fakes.dart';
@@ -326,5 +328,170 @@ void main() {
 
     await repo.cancelCapture();
     await run;
+  });
+  test(
+    'network errors on every stored pool show the network error without capture',
+    () async {
+      // 首演從沒存過 token 也一樣：斷網時開擷取沒有用。
+      await seedAccount(_a);
+      await seedTokens(_a, ['2001', '3001', '1001', '1002']);
+      fetcher = FakeGachaFetcher((_) async => throw http.ClientException('x'));
+      final (c, repo) = await setUpRepo();
+
+      await repo.update();
+
+      expect(capture.starts, 0);
+      expect((progressOf(c)! as UpdateFailed).error, isA<UpdateErrorNetwork>());
+    },
+  );
+
+  test('a timed-out stored pool fails without opening capture', () async {
+    await seedAccount(_a);
+    await seedTokens(_a, _allPools);
+    fetcher = FakeGachaFetcher((cred) async {
+      if (cred.poolId == '3001') throw TimeoutException('x');
+      return FetchedPoolResult([_fresh(cred)]);
+    });
+    final (c, repo) = await setUpRepo();
+
+    await repo.update();
+
+    expect(capture.starts, 0);
+    expect((progressOf(c)! as UpdateCompleted).failedBanners, [nameOf('3001')]);
+  });
+
+  test('a TLS error fails only that pool', () async {
+    await seedAccount(_a);
+    await seedTokens(_a, _allPools);
+    fetcher = FakeGachaFetcher((cred) async {
+      if (cred.poolId == '3001') throw const HandshakeException('x');
+      return FetchedPoolResult([_fresh(cred)]);
+    });
+    final (c, repo) = await setUpRepo();
+
+    await repo.update();
+
+    expect((progressOf(c)! as UpdateCompleted).failedBanners, [nameOf('3001')]);
+  });
+
+  test('TLS errors on every pool show the network error', () async {
+    await seedAccount(_a);
+    await seedTokens(_a, _allPools);
+    fetcher = FakeGachaFetcher(
+      (_) async => throw const HandshakeException('x'),
+    );
+    final (c, repo) = await setUpRepo();
+
+    await repo.update();
+
+    expect((progressOf(c)! as UpdateFailed).error, isA<UpdateErrorNetwork>());
+  });
+
+  test(
+    'a rejected pool still opens capture when others fail to connect',
+    () async {
+      await seedAccount(_a);
+      await seedTokens(_a, _allPools);
+      fetcher = FakeGachaFetcher((cred) async {
+        if (cred.poolId == '3001') {
+          throw const GachaApiException(-1, 'gacha_login_expired');
+        }
+        throw http.ClientException('x');
+      });
+      final (c, repo) = await setUpRepo();
+
+      final run = repo.update();
+      await waitUntil(() => progressOf(c) is WaitingForCapture);
+      expect(capture.starts, 1);
+      await repo.cancelCapture();
+      await run;
+    },
+  );
+
+  test('capture failure after round one keeps the fetched pools', () async {
+    await seedAccount(_a);
+    await seedTokens(_a, _allPools);
+    rejectedTokens = {'3001/tok'};
+    final (c, repo) = await setUpRepo();
+
+    final run = repo.update();
+    await waitUntil(() => progressOf(c) is WaitingForCapture);
+    await capture.controller.close();
+    await run;
+
+    expect(
+      (progressOf(c)! as UpdateFailed).error,
+      isA<UpdateErrorCapture>().having(
+        (e) => e.kind,
+        'kind',
+        CaptureFailureKind.interrupted,
+      ),
+    );
+    final saved = await storage.load(_a);
+    for (final p in ['2001', '1001', '1002', '4001']) {
+      expect(saved!.banners[p], hasLength(1), reason: p);
+    }
+  });
+
+  test(
+    'cancel while fetching with stored tokens saves nothing and keeps tokens',
+    () async {
+      await seedAccount(_a);
+      await seedTokens(_a, _allPools);
+      final gate = Completer<void>();
+      late GachaRepository repoRef;
+      fetcher = FakeGachaFetcher((cred) async {
+        if (cred.poolId == '1001') {
+          await gate.future;
+          throw http.ClientException('closed');
+        }
+        return FetchedPoolResult([_fresh(cred)]);
+      });
+      final (c, repo) = await setUpRepo();
+      repoRef = repo;
+
+      final run = repo.update();
+      await waitUntil(() => fetcher.fetchedPools.contains('1001'));
+      repoRef.cancelPreparing();
+      expect((progressOf(c)! as FetchingBanner).stopping, isTrue);
+      gate.complete();
+      await run;
+
+      expect(progressOf(c), isNull);
+      expect(capture.starts, 0);
+      final saved = await storage.load(_a);
+      expect(saved!.banners.values.every((l) => l.isEmpty), isTrue);
+      expect((await storage.loadPoolCredentials(_a)).keys, _allPools);
+    },
+  );
+
+  test('cancel right after the last pool saves nothing', () async {
+    await seedAccount(_a);
+    await seedTokens(_a, _allPools);
+    late GachaRepository repoRef;
+    fetcher = FakeGachaFetcher((cred) async {
+      if (cred.poolId == '4001') repoRef.cancelPreparing();
+      return FetchedPoolResult([_fresh(cred)]);
+    });
+    final (c, repo) = await setUpRepo();
+    repoRef = repo;
+
+    await repo.update();
+
+    expect(progressOf(c), isNull);
+    final saved = await storage.load(_a);
+    expect(saved!.banners.values.every((l) => l.isEmpty), isTrue);
+  });
+
+  test('cancel while preparing does not open capture', () async {
+    await seedAccount(_a);
+    final (c, repo) = await setUpRepo();
+
+    final run = repo.update();
+    repo.cancelPreparing();
+    await run;
+
+    expect(capture.starts, 0);
+    expect(progressOf(c), isNull);
   });
 }

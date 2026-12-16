@@ -235,6 +235,29 @@ void main() {
     expect(repo.cancelPreparingCalls, 1);
   });
 
+  testWidgets('fetching disables cancel while stopping', (tester) async {
+    await _pumpDialog(
+      tester,
+      progress: FetchingBanner(
+        displayName: gachaTypeFor('2001').nameKey,
+        poolIndex: 1,
+        poolCount: 5,
+        newRecordsSoFar: 3,
+        page: 12,
+        stopping: true,
+      ),
+    );
+    final l = l10nOf(tester);
+
+    expect(find.text(l.progressPoolStatus(1, 5, 12, 3)), findsOneWidget);
+    expect(
+      tester
+          .widget<TextButton>(find.widgetWithText(TextButton, l.actionCancel))
+          .onPressed,
+      isNull,
+    );
+  });
+
   for (final size in const [Size(360, 640), Size(1280, 800)]) {
     for (final scale in const [1.0, 2.0]) {
       testWidgets('fetching dialog does not overflow at $size x$scale', (
