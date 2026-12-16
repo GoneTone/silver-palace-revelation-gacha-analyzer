@@ -7,8 +7,8 @@ import 'package:http/io_client.dart';
 ///
 /// 用於需要在發出 HTTP request 後立刻取消的場景：
 /// production 實作建立 [io.HttpClient] 並用 [IOClient] 包裝，
-/// [cancel] 呼叫底層 `HttpClient.close(force: true)` 強制中斷所有
-/// in-flight request（會讓 await 中的 request 拋 [http.ClientException]）。
+/// [cancel] 關閉 [IOClient]（底層 `HttpClient.close(force: true)`）強制中斷所有
+/// in-flight request，之後的新請求也一律拋 [http.ClientException]。
 class CancellableHttpClient {
   /// 建立 [CancellableHttpClient]。
   CancellableHttpClient({required this.client, required this.cancel});
@@ -25,9 +25,7 @@ typedef CancellableHttpClientFactory = CancellableHttpClient Function();
 
 /// Production factory：建立可強制中斷的 [CancellableHttpClient]。
 CancellableHttpClient createIoCancellableHttpClient() {
-  final ioClient = io.HttpClient();
-  return CancellableHttpClient(
-    client: IOClient(ioClient),
-    cancel: () => ioClient.close(force: true),
-  );
+  // 只關底層 HttpClient 的話，IOClient 之後的請求會拋 StateError 而不是 ClientException。
+  final client = IOClient(io.HttpClient());
+  return CancellableHttpClient(client: client, cancel: client.close);
 }
