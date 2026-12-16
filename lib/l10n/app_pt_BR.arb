@@ -205,13 +205,16 @@
       }
     }
   },
-  "progressPoolStatus": "Banner {index}/{total}, {count, plural, =1{{count} novo} other{{count} novos}}",
+  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
         "type": "int"
       },
       "total": {
+        "type": "int"
+      },
+      "page": {
         "type": "int"
       },
       "count": {

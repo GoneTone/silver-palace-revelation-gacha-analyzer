@@ -196,11 +196,12 @@
   "@progressFetchingBanner": {
     "placeholders": { "name": { "type": "String" } }
   },
-  "progressPoolStatus": "第 {index} / {total} 個卡池，已新增 {count} 筆",
+  "progressPoolStatus": "第 {index} / {total} 個卡池，第 {page} 頁，已新增 {count} 筆",
   "@progressPoolStatus": {
     "placeholders": {
       "index": { "type": "int" },
       "total": { "type": "int" },
+      "page": { "type": "int" },
       "count": { "type": "int" }
     }
   },

@@ -758,7 +758,7 @@ class GachaRepository extends Notifier<GachaState> {
   /// 目前 HTTP 請求的可取消 client，取消後關閉所有連線。
   CancellableHttpClient? _activeCancellable;
 
-  /// 取消 Preparing 階段的 HTTP 請求。
+  /// 取消準備或抓取中的 HTTP 請求（關閉 client）；抓取中取消時這次抓到的都不存。
   void cancelPreparing() {
     _cancelTriggered = true;
     _activeCancellable?.cancel();

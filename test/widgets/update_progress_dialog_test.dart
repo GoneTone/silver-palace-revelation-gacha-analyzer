@@ -21,8 +21,11 @@ class _FakeGachaRepository extends GachaRepository {
   @override
   GachaState build() => GachaState(progress: _progress, isBootstrapping: false);
 
+  /// [cancelPreparing] 被呼叫的次數。
+  int cancelPreparingCalls = 0;
+
   @override
-  void cancelPreparing() {}
+  void cancelPreparing() => cancelPreparingCalls++;
 
   /// [finishCapture] 被呼叫的次數。
   int finishCalls = 0;
@@ -207,6 +210,45 @@ void main() {
       );
       expect(tester.takeException(), isNull);
     });
+  }
+
+  /// 抓取進度：限時劇目、第 1 / 5 個卡池、第 12 頁、已新增 3 筆。
+  final fetching = FetchingBanner(
+    displayName: gachaTypeFor('2001').nameKey,
+    poolIndex: 1,
+    poolCount: 5,
+    newRecordsSoFar: 3,
+    page: 12,
+  );
+
+  testWidgets('fetching shows the page and a cancel button', (tester) async {
+    await _pumpDialog(tester, progress: fetching);
+    final l = l10nOf(tester);
+
+    expect(find.text(l.progressPoolStatus(1, 5, 12, 3)), findsOneWidget);
+    await tester.tap(find.widgetWithText(TextButton, l.actionCancel));
+    final repo =
+        ProviderScope.containerOf(
+              tester.element(find.byType(UpdateProgressDialog)),
+            ).read(gachaRepositoryProvider.notifier)
+            as _FakeGachaRepository;
+    expect(repo.cancelPreparingCalls, 1);
+  });
+
+  for (final size in const [Size(360, 640), Size(1280, 800)]) {
+    for (final scale in const [1.0, 2.0]) {
+      testWidgets('fetching dialog does not overflow at $size x$scale', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        await _pumpDialog(tester, progress: fetching);
+        expect(tester.takeException(), isNull);
+      });
+    }
   }
 
   testWidgets('shows the specific capture error for each failure kind', (

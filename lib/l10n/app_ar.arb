@@ -205,13 +205,16 @@
       }
     }
   },
-  "progressPoolStatus": "البانر {index} / {total}، الجديد: {count}",
+  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
         "type": "int"
       },
       "total": {
+        "type": "int"
+      },
+      "page": {
         "type": "int"
       },
       "count": {

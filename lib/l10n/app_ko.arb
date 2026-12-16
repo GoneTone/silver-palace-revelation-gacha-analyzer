@@ -205,13 +205,16 @@
       }
     }
   },
-  "progressPoolStatus": "배너 {index} / {total}, 새 기록 {count}건",
+  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
         "type": "int"
       },
       "total": {
+        "type": "int"
+      },
+      "page": {
         "type": "int"
       },
       "count": {

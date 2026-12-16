@@ -100,7 +100,13 @@ class UpdateProgressDialog extends ConsumerWidget {
           label: Text(l.progressCaptureFinish),
         ),
       ],
-      FetchingBanner() => const <Widget>[],
+      FetchingBanner() => [
+        TextButton.icon(
+          onPressed: r.cancelPreparing,
+          icon: const Icon(Icons.close, size: 18),
+          label: Text(l.actionCancel),
+        ),
+      ],
       FetchingItemImages() => const <Widget>[],
       UpdateCompleted() || UpdateFailed() => [
         TextButton.icon(
@@ -290,6 +296,7 @@ class _Body extends StatelessWidget {
         :final poolIndex,
         :final poolCount,
         :final newRecordsSoFar,
+        :final page,
       ) =>
         Column(
           mainAxisSize: MainAxisSize.min,
@@ -299,7 +306,7 @@ class _Body extends StatelessWidget {
             Text(l.progressFetchingBanner(resolveBannerName(displayName))),
             const SizedBox(height: AppSpacing.xs),
             Text(
-              l.progressPoolStatus(poolIndex, poolCount, newRecordsSoFar),
+              l.progressPoolStatus(poolIndex, poolCount, page, newRecordsSoFar),
               style: theme.textTheme.bodySmall,
             ),
           ],

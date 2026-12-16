@@ -205,13 +205,16 @@
       }
     }
   },
-  "progressPoolStatus": "{total} 件中 {index} 件目のカードプール、{count} 件追加",
+  "progressPoolStatus": "{total} 件中 {index} 件目のカードプール、{page} ページ目、{count} 件追加",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
         "type": "int"
       },
       "total": {
+        "type": "int"
+      },
+      "page": {
         "type": "int"
       },
       "count": {

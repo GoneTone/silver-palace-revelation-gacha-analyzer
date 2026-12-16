@@ -201,13 +201,16 @@
       }
     }
   },
-  "progressPoolStatus": "第 {index} / {total} 个卡池，已新增 {count} 笔",
+  "progressPoolStatus": "第 {index} / {total} 个卡池，第 {page} 页，已新增 {count} 笔",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
         "type": "int"
       },
       "total": {
+        "type": "int"
+      },
+      "page": {
         "type": "int"
       },
       "count": {

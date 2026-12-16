@@ -205,13 +205,16 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, {count} new",
+  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
         "type": "int"
       },
       "total": {
+        "type": "int"
+      },
+      "page": {
         "type": "int"
       },
       "count": {
