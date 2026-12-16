@@ -494,4 +494,71 @@ void main() {
     expect(capture.starts, 0);
     expect(progressOf(c), isNull);
   });
+  test(
+    'cancel during the last failing pool clears instead of failing',
+    () async {
+      // 強制關閉 client 時，進行中的請求可能丟出不是 ClientException 的錯誤。
+      await seedAccount(_a);
+      await seedTokens(_a, _allPools);
+      late GachaRepository repoRef;
+      fetcher = FakeGachaFetcher((cred) async {
+        if (cred.poolId == '4001') repoRef.cancelPreparing();
+        throw TimeoutException('x');
+      });
+      final (c, repo) = await setUpRepo();
+      repoRef = repo;
+
+      await repo.update();
+
+      expect(progressOf(c), isNull);
+    },
+  );
+
+  test('pages reported after cancel keep the cancel button disabled', () async {
+    await seedAccount(_a);
+    await seedTokens(_a, _allPools);
+    late GachaRepository repoRef;
+    late ProviderContainer container;
+    bool? stoppingOnNextPool;
+    fetcher = FakeGachaFetcher((cred) async {
+      if (cred.poolId == '1001') repoRef.cancelPreparing();
+      if (cred.poolId == '1002') {
+        stoppingOnNextPool =
+            (progressOf(container)! as FetchingBanner).stopping;
+      }
+      return FetchedPoolResult([_fresh(cred)]);
+    });
+    final (c, repo) = await setUpRepo();
+    repoRef = repo;
+    container = c;
+
+    await repo.update();
+
+    expect(stoppingOnNextPool, isTrue);
+  });
+
+  test('a failed round-one save still shows the capture failure', () async {
+    await seedAccount(_a);
+    await seedTokens(_a, _allPools);
+    rejectedTokens = {'3001/tok'};
+    storage = _FailingSaveStorage(tempDir);
+    final (c, repo) = await setUpRepo();
+
+    final run = repo.update();
+    await waitUntil(() => progressOf(c) is WaitingForCapture);
+    await capture.controller.close();
+    await run;
+
+    expect((progressOf(c)! as UpdateFailed).error, isA<UpdateErrorCapture>());
+  });
+}
+
+/// 存檔一律失敗的儲存層。
+class _FailingSaveStorage extends GachaStorage {
+  /// 建立 [_FailingSaveStorage]。
+  _FailingSaveStorage(super.baseDir);
+
+  @override
+  Future<void> save(BannerStorage data) async =>
+      throw const FileSystemException('simulated save failure');
 }

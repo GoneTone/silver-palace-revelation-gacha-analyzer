@@ -121,10 +121,18 @@ class GachaStorage {
       final cred = value is Map<String, dynamic>
           ? GachaCredential.fromJson(value)
           : null;
-      if (cred == null || cred.poolId != entry.key || cred.roleId != playerId) {
+      if (cred == null || cred.poolId != entry.key) {
         _log.warning(
           'skipping invalid credential entry pool_id=${entry.key} '
           'playerId=${sanitizeUid(playerId)}',
+        );
+        continue;
+      }
+      if (cred.roleId != playerId) {
+        _log.warning(
+          'skipping credential entry of another account pool_id=${entry.key} '
+          'playerId=${sanitizeUid(playerId)} '
+          'role_id=${sanitizeUid(cred.roleId)}',
         );
         continue;
       }

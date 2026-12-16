@@ -369,8 +369,15 @@ class GachaRepository extends Notifier<GachaState> {
       creds = await _runCapture(uid: uid, prefetched: prefetched);
     } on _CaptureFailedException {
       if (firstRound != null && firstRound.merged.isNotEmpty && ref.mounted) {
-        _log.warning('capture failed, saving pools fetched with stored tokens');
-        await _completeAccount(firstRound, showResult: false);
+        _log.warning(
+          'capture failed, saving pools fetched with stored tokens '
+          'playerId=${sanitizeUid(uid!)}',
+        );
+        try {
+          await _completeAccount(firstRound, showResult: false);
+        } catch (e, st) {
+          _log.warning('saving round one after capture failure failed', e, st);
+        }
       }
       rethrow;
     }
@@ -677,6 +684,12 @@ class GachaRepository extends Notifier<GachaState> {
     required bool showResult,
   }) async {
     final playerId = acc.existing.playerId;
+    // 強制關閉 client 時進行中的請求不一定丟 ClientException，取消後的失敗一律當成取消。
+    if (_cancelTriggered) {
+      _log.info('update cancelled playerId=${sanitizeUid(playerId)}');
+      state = state.copyWith(clearProgress: true);
+      return;
+    }
     final failed = [
       for (final t in gachaTypes)
         if (acc.failed.contains(t.key)) t,
