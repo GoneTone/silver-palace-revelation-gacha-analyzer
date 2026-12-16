@@ -482,6 +482,7 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                     rows: sorted,
                     sort: filterState.sort,
                     mainRank: primary.rank,
+                    serverUtcOffset: activeData.serverUtcOffset,
                     onSortColumnTapped: cycleSort,
                     // 卡片模式的排序按鈕放在上方篩選列。
                     showSortButton: false,

@@ -12,6 +12,17 @@ GachaRecord _at(int level) => GachaRecord(
 );
 
 void main() {
+  test('serverWallTimeToUtc subtracts the server offset', () {
+    expect(
+      serverWallTimeToUtc(DateTime(2026, 12, 16, 7), const Duration(hours: -5)),
+      DateTime.utc(2026, 12, 16, 12),
+    );
+    expect(
+      serverWallTimeToUtc(DateTime(2026, 12, 16, 20), const Duration(hours: 8)),
+      DateTime.utc(2026, 12, 16, 12),
+    );
+  });
+
   group('parseGachaTime / formatGachaTime', () {
     test('parse "YYYY-MM-DD HH:mm:ss" → DateTime（本地時間語意）', () {
       final t = parseGachaTime('2026-05-21 11:03:18');

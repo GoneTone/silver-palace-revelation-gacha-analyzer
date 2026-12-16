@@ -9,6 +9,16 @@ final _log = Logger('gacha.record');
 DateTime parseGachaTime(String raw) =>
     DateTime.parse(raw.replaceFirst(' ', 'T'));
 
+/// 把伺服器牆上時間 [wall]（不帶時區）依伺服器相對 UTC 的 [offset] 換成真正的 UTC 時間點。
+DateTime serverWallTimeToUtc(DateTime wall, Duration offset) => DateTime.utc(
+  wall.year,
+  wall.month,
+  wall.day,
+  wall.hour,
+  wall.minute,
+  wall.second,
+).subtract(offset);
+
 /// 把 [DateTime] 格式化為 `YYYY-MM-DD HH:mm:ss`（各欄位補零），供 API/存檔對齊。
 String formatGachaTime(DateTime t) {
   String two(int n) => n.toString().padLeft(2, '0');

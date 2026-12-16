@@ -687,6 +687,58 @@ void main() {
     );
   });
 
+  group('relative time', () {
+    // 伺服器比本機慢 5 小時：沒有換算時，剛抽的紀錄會顯示成 5 小時前。
+    final offset = DateTime.now().timeZoneOffset - const Duration(hours: 5);
+
+    for (final width in [1280.0, 360.0]) {
+      testWidgets('relative time uses the server offset ($width)', (
+        tester,
+      ) async {
+        final serverNow = DateTime.now().toUtc().add(offset);
+        final record = GachaRecord(
+          level: 1,
+          resourceType: '角色',
+          cardPoolType: '2001',
+          name: '阿芙',
+          time: DateTime(
+            serverNow.year,
+            serverNow.month,
+            serverNow.day,
+            serverNow.hour,
+            serverNow.minute,
+            serverNow.second,
+          ),
+        );
+        tester.view.physicalSize = Size(width, 2000);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          _wrapWidth(
+            SortableTable(
+              rows: buildRecordRows([record], _idxFor([record])),
+              sort: null,
+              mainRank: 5,
+              onSortColumnTapped: (_) {},
+              serverUtcOffset: offset,
+            ),
+            width: width,
+            container: container,
+          ),
+        );
+        await tester.pumpAndSettle();
+
+        final l = AppLocalizations.of(
+          tester.element(find.byType(SortableTable)),
+        )!;
+        expect(
+          find.textContaining('(${l.relativeNow})', findRichText: true),
+          findsOneWidget,
+        );
+      });
+    }
+  });
+
   group('record list cards and page change', () {
     /// 回傳 [recordListUsesCards] 在目前視窗與 [width] 下的結果。
     Future<bool> usesCards(WidgetTester tester, Size view, double width) async {

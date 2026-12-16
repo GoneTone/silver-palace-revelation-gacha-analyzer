@@ -34,6 +34,7 @@ class SortableTable extends StatefulWidget {
     this.showSortButton = true,
     this.onPageChanged,
     this.midListAd,
+    this.serverUtcOffset,
   });
 
   /// 已 filter / sort 完的 rows;元件本身不做篩選排序。
@@ -41,6 +42,9 @@ class SortableTable extends StatefulWidget {
 
   /// 當前排序設定；`null` 表示未排序。
   final TableSort? sort;
+
+  /// 帳號的伺服器時區相對 UTC 的偏移，用來算「幾小時前」；null 時把紀錄時間當本機時間。
+  final Duration? serverUtcOffset;
 
   /// 該卡池的主稀有度 rank（依卡池而定，多為 5），用於「保底內」欄
   /// 標題與 tooltip 中的 N★。
@@ -138,6 +142,7 @@ class _SortableTableState extends State<SortableTable>
             row: slice[i],
             isStripe: i.isOdd,
             mainRank: widget.mainRank,
+            serverUtcOffset: widget.serverUtcOffset,
           ),
       ],
     );
@@ -204,6 +209,7 @@ class _SortableTableState extends State<SortableTable>
                       tokens: tokens,
                       l: l,
                       mainRank: widget.mainRank,
+                      serverUtcOffset: widget.serverUtcOffset,
                     ),
                 ],
               ),
@@ -331,12 +337,23 @@ class RecordSortButton extends StatelessWidget {
 }
 
 /// 窄寬度時的一筆紀錄：第一行圖示、名稱、星級；第二行時間、總抽序、保底內。整張可點開物品詳情。
+/// 紀錄的相對時間；有 [offset] 時先把伺服器牆上時間換成真正的時間點。
+String _relativeRecordTime(
+  GachaRecord record,
+  Duration? offset,
+  AppLocalizations l,
+) => relativeTime(
+  offset == null ? record.time : serverWallTimeToUtc(record.time, offset),
+  l,
+);
+
 class _RecordCard extends StatelessWidget {
   /// 建立 [_RecordCard]。
   const _RecordCard({
     required this.row,
     required this.isStripe,
     required this.mainRank,
+    required this.serverUtcOffset,
   });
 
   /// 喚取記錄資料。
@@ -347,6 +364,9 @@ class _RecordCard extends StatelessWidget {
 
   /// 該卡池主稀有度 rank。
   final int mainRank;
+
+  /// 伺服器時區相對 UTC 的偏移（見 [SortableTable.serverUtcOffset]）。
+  final Duration? serverUtcOffset;
 
   @override
   Widget build(BuildContext context) {
@@ -423,7 +443,7 @@ class _RecordCard extends StatelessWidget {
                           TextSpan(
                             text:
                                 '${formatAbsoluteDateTime(record.time)}'
-                                ' (${relativeTime(record.time, l)})'
+                                ' (${_relativeRecordTime(record, serverUtcOffset, l)})'
                                 ' · #${row.totalIndex}'
                                 ' · ${l.tableMainPity} ',
                           ),
@@ -662,6 +682,7 @@ class _Row extends StatelessWidget {
     required this.tokens,
     required this.l,
     required this.mainRank,
+    required this.serverUtcOffset,
   });
 
   /// 喚取記錄資料。
@@ -669,6 +690,9 @@ class _Row extends StatelessWidget {
 
   /// 是否為斑馬紋的深色列。
   final bool isStripe;
+
+  /// 伺服器時區相對 UTC 的偏移（見 [SortableTable.serverUtcOffset]）。
+  final Duration? serverUtcOffset;
 
   /// 主題資料。
   final ThemeData theme;
@@ -715,7 +739,7 @@ class _Row extends StatelessWidget {
             flex: 4,
             child: Text(
               '${formatAbsoluteDateTime(record.time)}'
-              ' (${relativeTime(record.time, l)})',
+              ' (${_relativeRecordTime(record, serverUtcOffset, l)})',
             ),
           ),
           Expanded(
