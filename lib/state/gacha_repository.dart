@@ -510,7 +510,7 @@ class GachaRepository extends Notifier<GachaState> {
         totalNew += merged.length - existingForPool.length;
       } on GachaApiException catch (e) {
         // 單池失敗：保留舊資料、記入 failed，繼續抓其他池。
-        _log.warning('pool ${t.key} failed code=${e.code} msg=${e.message}');
+        _log.warning('pool ${t.key} failed code=${e.code} desc=${e.desc}');
         lastApiError = e;
         mergedBanners[t.key] = existing.banners[t.key] ?? const <GachaRecord>[];
         failed.add(t.nameKey);
@@ -523,7 +523,7 @@ class GachaRepository extends Notifier<GachaState> {
       );
       state = state.copyWith(
         progress: UpdateFailed(
-          UpdateErrorGachaFailed(lastApiError.code, lastApiError.message),
+          UpdateErrorGachaFailed(lastApiError.code, lastApiError.desc),
         ),
       );
       return;
@@ -1638,9 +1638,9 @@ class GachaRepository extends Notifier<GachaState> {
   /// 將各種 exception 轉換成對應的 [UpdateError] 子類，供 UI 顯示。
   UpdateError _friendlyError(Object e) => switch (e) {
     _NoRecordsException() => const UpdateErrorNoRecords(),
-    GachaApiException(:final code, :final message) => UpdateErrorGachaFailed(
+    GachaApiException(:final code, :final desc) => UpdateErrorGachaFailed(
       code,
-      message,
+      desc,
     ),
     http.ClientException() => const UpdateErrorNetwork(),
     _ => const UpdateErrorUnexpected(),

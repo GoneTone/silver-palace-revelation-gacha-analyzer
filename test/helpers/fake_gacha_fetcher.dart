@@ -13,12 +13,19 @@ class FakeGachaFetcher extends GachaFetcher {
   /// 依呼叫順序記下被抓的卡池 ID。
   final List<String> fetchedPools = [];
 
+  /// 每個卡池最近一次收到的 `stopBefore`。
+  final Map<String, DateTime?> stopBeforeByPool = {};
+
   @override
   Future<FetchedPoolResult> fetchPool({
     required GachaCredential cred,
     required http.Client client,
+    DateTime? stopBefore,
+    void Function(int page)? onPage,
   }) {
     fetchedPools.add(cred.poolId);
+    stopBeforeByPool[cred.poolId] = stopBefore;
+    onPage?.call(1);
     return onFetch(cred);
   }
 }

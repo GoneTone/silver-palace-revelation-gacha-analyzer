@@ -5,16 +5,15 @@ sealed class UpdateError {
   const UpdateError();
 }
 
-/// 喚取記錄 API 回傳 `code != 0`（整併前身版本 AuthExpired/RateLimited/ApiError）。
-/// 由於無法區分 recordId 過期 vs 其他錯誤，UI 一律以通用措辭提示重開喚取記錄頁。
+/// 紀錄 API 回傳 `code != 0`（重新擷取後 token 仍被拒，或 `network_busy` 重試用完）。
 class UpdateErrorGachaFailed extends UpdateError {
-  /// 建立 [UpdateErrorGachaFailed]，[code] / [message] 來自 API 回應。
+  /// 建立 [UpdateErrorGachaFailed]，[code] 與 [message]（API 的 `desc`）來自 API 回應。
   const UpdateErrorGachaFailed(this.code, this.message);
 
   /// API 回傳的 `code`（0 以外）。
   final int code;
 
-  /// API 回傳的 `message`（簡體中文，僅供日誌；UI 不直接顯示）。
+  /// API 回傳的 `desc` 錯誤碼（僅供日誌；UI 不直接顯示）。
   final String message;
 }
 
