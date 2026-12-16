@@ -101,6 +101,26 @@ void main() {
     expect(sent, hasLength(1));
   });
 
+  // 2026-12-16 實測：第 2 頁起伺服器回 total_page=1，只有第 1 頁的值可信（官方前端也只讀第 1 頁）。
+  test('ignores total_page after the first page', () async {
+    final sent = <http.Request>[];
+    final client = pagedClient({
+      '': () => _page(logs: _logs(10, 20, 5), next: 'c2', current: 1, total: 3),
+      'c2': () =>
+          _page(logs: _logs(9, 20, 5), next: 'c3', current: 2, total: 1),
+      'c3': () =>
+          _page(logs: _logs(8, 20, 5), next: 'c4', current: 3, total: 1),
+    }, sent);
+
+    final result = await fetcher.fetchPool(
+      cred: testCredential(),
+      client: client,
+    );
+
+    expect(result.records, hasLength(15));
+    expect(sent, hasLength(3));
+  });
+
   test('stops after the page holding a record older than stopBefore', () async {
     final sent = <http.Request>[];
     final client = pagedClient({

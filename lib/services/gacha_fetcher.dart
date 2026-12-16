@@ -90,6 +90,9 @@ class GachaFetcher {
     final records = <GachaRecord>[];
     var cursor = '';
     var earlyStop = false;
+    var pages = 0;
+    // 第 2 頁起伺服器回的 total_page 固定是 1，只採信第 1 頁的值（官方前端同樣只讀第 1 頁）。
+    int? total;
     for (var page = 1; ; page++) {
       if (page > 1) await Future<void>.delayed(rateLimit);
       onPage?.call(page);
@@ -98,7 +101,6 @@ class GachaFetcher {
       final List<GachaRecord> pageRecords;
       final String next;
       final int? current;
-      final int? total;
       try {
         pageRecords = [
           for (final log in data['log_data'] as List<dynamic>)
@@ -110,11 +112,12 @@ class GachaFetcher {
         ];
         next = '${data['next_cursor'] ?? ''}';
         current = int.tryParse('${data['current_page']}');
-        total = int.tryParse('${data['total_page']}');
+        if (page == 1) total = int.tryParse('${data['total_page']}');
       } on TypeError catch (e) {
         throw FormatException('unexpected record list shape: $e');
       }
       records.addAll(pageRecords);
+      pages = page;
       _log.fine(
         'page fetched pool_id=${cred.poolId} page=$page '
         'records=${pageRecords.length}',
@@ -138,7 +141,8 @@ class GachaFetcher {
       cursor = next;
     }
     _log.info(
-      'pool fetched pool_id=${cred.poolId} records=${records.length} '
+      'pool fetched pool_id=${cred.poolId} pages=$pages '
+      'records=${records.length} '
       'early_stop=$earlyStop',
     );
     return FetchedPoolResult(records);
