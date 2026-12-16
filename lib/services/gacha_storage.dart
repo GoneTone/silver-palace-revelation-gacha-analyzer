@@ -6,9 +6,10 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:logging/logging.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 
-/// 負責喚取資料與已擷取憑證（credential body）的本地 JSON 讀寫。
+/// 負責破幕紀錄與各卡池 token 的本地 JSON 讀寫。
 ///
 /// 檔名規則改用顯式副檔名（spec D3）：記錄檔 `<playerId>.records.json`、憑證檔
 /// `<playerId>.cred.json`，playerId 一律當不透明字串（不靠數字 regex 篩選）。
@@ -94,18 +95,58 @@ class GachaStorage {
         .toList();
   }
 
-  /// 讀取 [playerId] 的已擷取憑證 body（整份 JSON 字串）；不存在回 null。
-  Future<String?> loadCapturedCredential(String playerId) async {
+  /// 讀取 [playerId] 已存的各卡池憑證（key 為卡池 ID）；沒有檔案或整份損毀時回空 map。
+  ///
+  /// 損毀的檔案不刪，下次擷取會整份覆寫；不合法的單筆略過。
+  Future<Map<String, GachaCredential>> loadPoolCredentials(
+    String playerId,
+  ) async {
     final f = _credFile(playerId);
-    if (!await f.exists()) return null;
-    return f.readAsString();
+    if (!await f.exists()) return {};
+    final Map<String, dynamic> raw;
+    try {
+      raw = jsonDecode(await f.readAsString()) as Map<String, dynamic>;
+    } catch (e, st) {
+      _log.warning(
+        'ignoring unreadable credential file for '
+        'playerId=${sanitizeUid(playerId)}',
+        e,
+        st,
+      );
+      return {};
+    }
+    final creds = <String, GachaCredential>{};
+    for (final entry in raw.entries) {
+      final value = entry.value;
+      final cred = value is Map<String, dynamic>
+          ? GachaCredential.fromJson(value)
+          : null;
+      if (cred == null || cred.poolId != entry.key) {
+        _log.warning(
+          'skipping invalid credential entry pool_id=${entry.key} '
+          'playerId=${sanitizeUid(playerId)}',
+        );
+        continue;
+      }
+      creds[entry.key] = cred;
+    }
+    return creds;
   }
 
-  /// 將攔到的憑證 [bodyJson]（整份 body）寫入 [playerId] 的憑證檔。
-  Future<void> saveCapturedCredential(String playerId, String bodyJson) async {
-    await _atomicWrite(_credFile(playerId), bodyJson, playerId);
+  /// 把 [creds] 依卡池覆寫進 [playerId] 的憑證檔，其他卡池保留。
+  Future<void> putPoolCredentials(
+    String playerId,
+    Map<String, GachaCredential> creds,
+  ) async {
+    final merged = {...await loadPoolCredentials(playerId), ...creds};
+    await _atomicWrite(
+      _credFile(playerId),
+      jsonEncode({for (final e in merged.entries) e.key: e.value.toJson()}),
+      playerId,
+    );
     _log.fine(
-      'saved captured credential for playerId=${sanitizeUid(playerId)}',
+      'saved pool credentials playerId=${sanitizeUid(playerId)} '
+      'pools=${creds.keys.join(',')}',
     );
   }
 

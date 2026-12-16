@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 
+import '../helpers/fake_gacha_fetcher.dart';
+
 const _url =
     'https://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect'
     '?inapp=1&lang=c_zhtw&packtype=release&pool_id=1001&region=asia'
@@ -119,5 +121,32 @@ void main() {
       _url.replaceFirst('silverpalacegame.com/', 'silverpalacegame.com:443/'),
     )!;
     expect(c.origin, 'https://pd-release-asia-gacha.silverpalacegame.com');
+  });
+
+  group('JSON', () {
+    test('toJson and fromJson round-trip every field', () {
+      final original = testCredential(poolId: '3001', lang: 'c_ja');
+      final c = GachaCredential.fromJson(original.toJson())!;
+      expect(c.poolId, '3001');
+      expect(c.roleId, original.roleId);
+      expect(c.region, original.region);
+      expect(c.worldId, original.worldId);
+      expect(c.lang, 'c_ja');
+      expect(c.timeOffset, const Duration(hours: 8));
+      expect(c.origin, original.origin);
+      expect(c.listPath, original.listPath);
+      expect(c.accessToken, original.accessToken);
+      expect(c.capturedAt, original.capturedAt);
+      expect(c.capturedAt.isUtc, isTrue);
+    });
+
+    test('fromJson returns null for an unknown pool or a missing token', () {
+      final json = testCredential().toJson();
+      expect(GachaCredential.fromJson({...json, 'pool_id': '9999'}), isNull);
+      expect(
+        GachaCredential.fromJson(Map.of(json)..remove('access_token')),
+        isNull,
+      );
+    });
   });
 }

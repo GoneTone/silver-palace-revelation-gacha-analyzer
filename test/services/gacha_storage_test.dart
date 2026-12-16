@@ -1,10 +1,14 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
+
+import '../helpers/fake_gacha_fetcher.dart';
 
 void main() {
   late Directory tempDir;
@@ -103,22 +107,56 @@ void main() {
     expect(uids.toSet(), {'701', 'abc'});
   });
 
-  test(
-    'saveCapturedCredential / loadCapturedCredential / deleteCapturedCredential',
-    () async {
-      const body =
-          '{"playerId":"701","cardPoolId":"x","serverId":"y",'
-          '"languageCode":"zh-Hant","recordId":"z"}';
-      await storage.saveCapturedCredential('701', body);
-      expect(await storage.loadCapturedCredential('701'), body);
+  group('pool credentials', () {
+    test('putPoolCredentials merges by pool', () async {
+      await storage.putPoolCredentials('123456789', {
+        '2001': testCredential(poolId: '2001'),
+        '1001': testCredential(poolId: '1001'),
+      });
+      final newer = GachaCredential.fromJson({
+        ...testCredential(poolId: '2001').toJson(),
+        'access_token': 'tok2',
+      })!;
+      await storage.putPoolCredentials('123456789', {'2001': newer});
 
-      await storage.deleteCapturedCredential('701');
-      expect(await storage.loadCapturedCredential('701'), isNull);
-    },
-  );
+      final loaded = await storage.loadPoolCredentials('123456789');
+      expect(loaded.keys.toSet(), {'2001', '1001'});
+      expect(loaded['2001']!.accessToken, 'tok2');
+      expect(loaded['1001']!.accessToken, 'tok');
+    });
+
+    test('corrupt cred file loads as no tokens', () async {
+      final f = File('${tempDir.path}/123456789.cred.json');
+      await f.writeAsString('{"2001": ');
+      expect(await storage.loadPoolCredentials('123456789'), isEmpty);
+      expect(await f.exists(), isTrue);
+    });
+
+    test('invalid entries are skipped', () async {
+      await File('${tempDir.path}/123456789.cred.json').writeAsString(
+        jsonEncode({
+          '2001': testCredential(poolId: '2001').toJson(),
+          '9999': {...testCredential().toJson(), 'pool_id': '9999'},
+          '1001': 'x',
+        }),
+      );
+      final loaded = await storage.loadPoolCredentials('123456789');
+      expect(loaded.keys, ['2001']);
+    });
+
+    test('missing cred file loads as no tokens', () async {
+      expect(await storage.loadPoolCredentials('123456789'), isEmpty);
+    });
+
+    test('deleteCapturedCredential removes the file', () async {
+      await storage.putPoolCredentials('123456789', {'2001': testCredential()});
+      await storage.deleteCapturedCredential('123456789');
+      expect(await storage.loadPoolCredentials('123456789'), isEmpty);
+    });
+  });
 
   test('cred 檔名為 <playerId>.cred.json', () async {
-    await storage.saveCapturedCredential('701', '{"playerId":"701"}');
+    await storage.putPoolCredentials('701', {'2001': testCredential()});
     expect(await File('${tempDir.path}/701.cred.json').exists(), isTrue);
   });
 
@@ -144,7 +182,7 @@ void main() {
 
   test('delete 移除 records 與 cred 檔', () async {
     await storage.save(makeStorage('701'));
-    await storage.saveCapturedCredential('701', '{"playerId":"701"}');
+    await storage.putPoolCredentials('701', {'2001': testCredential()});
     await storage.delete('701');
     expect(await File('${tempDir.path}/701.records.json').exists(), isFalse);
     expect(await File('${tempDir.path}/701.cred.json').exists(), isFalse);

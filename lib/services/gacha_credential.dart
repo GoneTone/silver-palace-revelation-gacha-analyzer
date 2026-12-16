@@ -91,6 +91,42 @@ class GachaCredential {
   /// 資料語言碼（如 `zh-Hant`）。
   String get languageCode => languageCodeForGachaLang(lang);
 
+  /// 轉成憑證檔的 JSON。
+  Map<String, Object> toJson() => {
+    'pool_id': poolId,
+    'role_id': roleId,
+    'region': region,
+    'world_id': worldId,
+    'lang': lang,
+    'time_offset_seconds': timeOffset.inSeconds,
+    'origin': origin,
+    'list_path': listPath,
+    'access_token': accessToken,
+    'captured_at': capturedAt.toUtc().toIso8601String(),
+  };
+
+  /// 從憑證檔的 JSON 還原；缺欄位、型別不對或卡池不在 [gachaTypes] 時回 null。
+  static GachaCredential? fromJson(Map<String, dynamic> json) {
+    try {
+      final poolId = json['pool_id'] as String;
+      if (!gachaTypes.any((t) => t.key == poolId)) return null;
+      return GachaCredential(
+        poolId: poolId,
+        roleId: json['role_id'] as String,
+        region: json['region'] as String,
+        worldId: json['world_id'] as String,
+        lang: json['lang'] as String,
+        timeOffset: Duration(seconds: json['time_offset_seconds'] as int),
+        origin: json['origin'] as String,
+        listPath: json['list_path'] as String,
+        accessToken: json['access_token'] as String,
+        capturedAt: DateTime.parse(json['captured_at'] as String).toUtc(),
+      );
+    } on Object {
+      return null;
+    }
+  }
+
   /// 從入口頁網址與 HTML 解析憑證；缺必要欄位、token 為空或 API 路徑離開原網域時回 null。
   static GachaCredential? fromRedirect({
     required String url,
