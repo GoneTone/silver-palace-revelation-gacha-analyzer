@@ -72,6 +72,9 @@ class GachaFetcher {
   /// 遇到 `network_busy` 最多重試的次數。
   static const maxBusyRetries = 3;
 
+  /// 單一卡池最多翻幾頁（每頁 5 筆，遠大於半年內可能的紀錄數）；超過視為回應異常，避免伺服器一直給新 cursor 時無限翻頁。
+  static const maxPages = 2000;
+
   /// Logger 實例（gacha 抓取）。
   static final _log = Logger('gacha.fetcher');
 
@@ -131,6 +134,10 @@ class GachaFetcher {
       if (next.isEmpty ||
           (current != null && total != null && current >= total)) {
         break;
+      }
+      if (page >= maxPages) {
+        _log.warning('too many pages pool_id=${cred.poolId} page=$page');
+        throw const FormatException('record list exceeded maxPages');
       }
       if (next == cursor) {
         _log.warning(

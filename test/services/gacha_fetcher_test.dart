@@ -275,6 +275,25 @@ void main() {
     );
   });
 
+  test('stops with FormatException after maxPages pages', () async {
+    var served = 0;
+    final client = MockClient((req) async {
+      served++;
+      return _page(
+        logs: _logs(10, 20, 5),
+        next: 'c$served',
+        current: served,
+        total: 99999,
+      );
+    });
+
+    await expectLater(
+      fetcher.fetchPool(cred: testCredential(), client: client),
+      throwsFormatException,
+    );
+    expect(served, GachaFetcher.maxPages);
+  });
+
   test('reports each page to onPage', () async {
     final pages = <int>[];
     final client = pagedClient({

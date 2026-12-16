@@ -336,7 +336,6 @@ class RecordSortButton extends StatelessWidget {
   }
 }
 
-/// 窄寬度時的一筆紀錄：第一行圖示、名稱、星級；第二行時間、總抽序、保底內。整張可點開物品詳情。
 /// 紀錄的相對時間；有 [offset] 時先把伺服器牆上時間換成真正的時間點。
 String _relativeRecordTime(
   GachaRecord record,
@@ -347,6 +346,7 @@ String _relativeRecordTime(
   l,
 );
 
+/// 窄寬度時的一筆紀錄：第一行圖示、名稱、星級；第二行時間、總抽序、保底內。整張可點開物品詳情。
 class _RecordCard extends StatelessWidget {
   /// 建立 [_RecordCard]。
   const _RecordCard({

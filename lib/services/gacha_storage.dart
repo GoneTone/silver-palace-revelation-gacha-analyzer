@@ -97,7 +97,7 @@ class GachaStorage {
 
   /// 讀取 [playerId] 已存的各卡池憑證（key 為卡池 ID）；沒有檔案或整份損毀時回空 map。
   ///
-  /// 損毀的檔案不刪，下次擷取會整份覆寫；不合法的單筆略過。
+  /// 損毀的檔案不刪，下次擷取會整份覆寫；不合法或 `role_id` 不是 [playerId] 的單筆略過。
   Future<Map<String, GachaCredential>> loadPoolCredentials(
     String playerId,
   ) async {
@@ -121,7 +121,7 @@ class GachaStorage {
       final cred = value is Map<String, dynamic>
           ? GachaCredential.fromJson(value)
           : null;
-      if (cred == null || cred.poolId != entry.key) {
+      if (cred == null || cred.poolId != entry.key || cred.roleId != playerId) {
         _log.warning(
           'skipping invalid credential entry pool_id=${entry.key} '
           'playerId=${sanitizeUid(playerId)}',

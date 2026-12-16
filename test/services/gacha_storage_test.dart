@@ -144,6 +144,17 @@ void main() {
       expect(loaded.keys, ['2001']);
     });
 
+    test('entries of another account are skipped', () async {
+      await File('${tempDir.path}/123456789.cred.json').writeAsString(
+        jsonEncode({
+          '2001': testCredential(poolId: '2001').toJson(),
+          '3001': testCredential(poolId: '3001', roleId: '987654321').toJson(),
+        }),
+      );
+      final loaded = await storage.loadPoolCredentials('123456789');
+      expect(loaded.keys, ['2001']);
+    });
+
     test('missing cred file loads as no tokens', () async {
       expect(await storage.loadPoolCredentials('123456789'), isEmpty);
     });
