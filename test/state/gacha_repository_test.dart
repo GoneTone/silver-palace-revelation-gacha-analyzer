@@ -20,6 +20,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../helpers/capture_fakes.dart';
+import '../helpers/wait_until.dart';
 import '../helpers/fake_gacha_fetcher.dart';
 import '../helpers/gacha_record_helpers.dart';
 
@@ -133,7 +134,7 @@ void main() {
     expect(state.activeUid, '100000002');
   });
 
-  test('update() 立刻進到等待擷取（在第一個 await 之前）', () async {
+  test('update() 立刻進到 Preparing，讀完已存 token 後進到等待擷取', () async {
     final storage = GachaStorage(tempDir);
     await storage.save(
       BannerStorage(
@@ -182,17 +183,22 @@ void main() {
     final notifier = container.read(gachaRepositoryProvider.notifier);
     final updateFut = notifier.update();
 
-    // update() 在第一個 await 之前同步經過 Preparing 進到等待擷取；此刻尚未跑任何
+    // update() 在第一個 await 之前同步進到 Preparing；此刻尚未跑任何
     // microtask，state.progress 已非 null（ref.listen 可立刻彈出 dialog）。
     expect(
       container.read(gachaRepositoryProvider).progress,
-      isA<WaitingForCapture>(),
-      reason: 'update() 應在第一個 await 之前同步進到等待擷取',
+      isA<Preparing>(),
+      reason: 'update() 應在第一個 await 之前同步進到 Preparing',
+    );
+
+    // 這個帳號沒有已存 token，讀完憑證檔就進到等待擷取。
+    await waitUntil(
+      () =>
+          container.read(gachaRepositoryProvider).progress is WaitingForCapture,
     );
 
     // 送出憑證並按完成，進到首池 fetchPool 並 await 永不 complete 的抓取；
     // 此刻 state 已推進到 FetchingBanner。
-    await pumpEventQueue();
     await captureAndFinish(
       notifier,
       container.read(gachaCaptureProvider) as ScriptedCapture,
@@ -257,7 +263,8 @@ void main() {
 
     final notifier = container.read(gachaRepositoryProvider.notifier);
     final updateFut = notifier.update();
-    await pumpEventQueue();
+    await (container.read(gachaCaptureProvider) as ScriptedCapture)
+        .waitForStarts(1);
     await captureAndFinish(
       notifier,
       container.read(gachaCaptureProvider) as ScriptedCapture,

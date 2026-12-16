@@ -99,7 +99,7 @@ void main() {
   test('first capture waits for all five pools in rail order', () async {
     final (c, repo) = await setUpRepo();
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
 
     expect((progressOf(c)! as WaitingForCapture).neededPools, _allPools);
 
@@ -111,8 +111,9 @@ void main() {
     for (final (count, included) in [(50, false), (49, true)]) {
       await seedDebut(count);
       final (c, repo) = await setUpRepo();
+      final startsBefore = capture.starts;
       final run = repo.update();
-      await pumpEventQueue();
+      await capture.waitForStarts(startsBefore + 1);
 
       final needed = (progressOf(c)! as WaitingForCapture).neededPools;
       expect(needed.contains('4001'), included, reason: '$count records');
@@ -126,7 +127,7 @@ void main() {
     await seedDebut(50);
     final (c, repo) = await setUpRepo();
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
     expect(
       (progressOf(c)! as WaitingForCapture).neededPools.contains('4001'),
       isFalse,
@@ -147,7 +148,7 @@ void main() {
     final (c, repo) = await setUpRepo();
     await repo.setActiveUid('111111111');
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
     expect((progressOf(c)! as WaitingForCapture).neededPools, _allPools);
 
     for (final pool in ['2001', '3001', '1001', '1002']) {
@@ -161,7 +162,7 @@ void main() {
   test('marks each arriving pool as obtained', () async {
     final (c, repo) = await setUpRepo();
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
 
     capture.controller.add(testCredential(poolId: '3001'));
     await pumpEventQueue();
@@ -176,7 +177,7 @@ void main() {
     () async {
       final (_, repo) = await setUpRepo();
       final run = repo.update();
-      await pumpEventQueue();
+      await capture.waitForStarts(1);
 
       for (final pool in _allPools.reversed) {
         capture.controller.add(testCredential(poolId: pool));
@@ -191,7 +192,7 @@ void main() {
   test('finish fetches only the pools obtained so far', () async {
     final (_, repo) = await setUpRepo();
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
 
     await captureAndFinish(repo, capture, [
       testCredential(poolId: '1001'),
@@ -205,7 +206,7 @@ void main() {
   test('finish with no pools does nothing', () async {
     final (c, repo) = await setUpRepo();
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
 
     repo.finishCapture();
     await pumpEventQueue();
@@ -219,7 +220,7 @@ void main() {
   test('cancel clears progress without fetching', () async {
     final (c, repo) = await setUpRepo();
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
     capture.controller.add(testCredential(poolId: '2001'));
     await pumpEventQueue();
 
@@ -234,7 +235,7 @@ void main() {
   test('start failure shows its specific error', () async {
     final (c, repo) = await setUpRepo();
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
 
     capture.controller.addError(
       const CaptureFailure(CaptureFailureKind.certInstall),
@@ -250,7 +251,7 @@ void main() {
 
     repo.clearProgress();
     final again = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(2);
     expect(capture.starts, 2);
     await repo.cancelCapture();
     await again;
@@ -261,7 +262,7 @@ void main() {
     () async {
       final (c, repo) = await setUpRepo();
       final run = repo.update();
-      await pumpEventQueue();
+      await capture.waitForStarts(1);
       capture.controller.add(testCredential(poolId: '2001'));
       await pumpEventQueue();
 
@@ -286,7 +287,7 @@ void main() {
       final (c, repo) = await setUpRepo();
       capture.stopGate = Completer<void>();
       final run = repo.update();
-      await pumpEventQueue();
+      await capture.waitForStarts(1);
       capture.controller.add(testCredential(poolId: '2001'));
       await pumpEventQueue();
       expect((progressOf(c)! as WaitingForCapture).stopping, isFalse);
@@ -305,7 +306,7 @@ void main() {
   test('cancel after auto-finish is ignored', () async {
     final (_, repo) = await setUpRepo();
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
     for (final pool in _allPools) {
       capture.controller.add(testCredential(poolId: pool));
     }

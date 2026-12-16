@@ -31,6 +31,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_it
 
 import '../helpers/capture_fakes.dart';
 import '../helpers/fake_gacha_fetcher.dart';
+import '../helpers/wait_until.dart';
 
 /// 記錄呼叫次數、不打網路的 fetcher。
 class _CountingFetcher extends ItemImageFetcher {
@@ -198,6 +199,12 @@ void main() {
       expect(container.read(gachaRepositoryProvider).progress, isNull);
       final next = repo.update();
       expect(container.read(gachaRepositoryProvider).progress, isNotNull);
+      // 第二次更新先用已存 token 抓，缺的卡池才進等待擷取。
+      await waitUntil(
+        () =>
+            container.read(gachaRepositoryProvider).progress
+                is WaitingForCapture,
+      );
       await repo.cancelCapture();
       await next;
     },

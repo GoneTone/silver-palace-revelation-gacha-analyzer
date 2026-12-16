@@ -483,7 +483,7 @@ void main() {
     await repo.waitForBootstrap();
 
     final run = repo.update();
-    await pumpEventQueue();
+    await capture.waitForStarts(1);
     await captureAndFinish(repo, capture, [_cred()]);
     await entered.future;
     repo.cancelPreparing();

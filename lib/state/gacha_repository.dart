@@ -240,7 +240,7 @@ class GachaRepository extends Notifier<GachaState> {
     await _runUpdate(forceRecapture: false);
   }
 
-  /// 實際執行更新流程；[forceRecapture] 目前只記 log，階段 5 重用 token 時才有差別。
+  /// 實際執行更新流程，錯誤轉成進度上的失敗；[forceRecapture] 時不讀已存 token。
   Future<void> _runUpdate({required bool forceRecapture}) async {
     if (_isUpdating) return; // 防止重入
     _isUpdating = true;
@@ -254,31 +254,12 @@ class GachaRepository extends Notifier<GachaState> {
     state = state.copyWith(progress: const Preparing());
 
     try {
-      final fetcher = ref.read(gachaFetcherProvider);
-
-      final creds = await _runCapture();
-      if (!ref.mounted) return;
-      if (creds == null) {
-        _log.info('update aborted (user cancelled capture)');
-        state = state.copyWith(clearProgress: true);
-        return;
-      }
-
-      final playerId = creds.values.first.playerId;
-      await _saveTokens(playerId, creds);
-      if (!ref.mounted) return;
-      final acc = _AccountFetch(
-        _existingFor(playerId, creds.values.first.languageCode),
-      );
       try {
-        await _fetchInto(
-          acc,
-          creds,
-          fetcher: fetcher,
+        await _updateAccounts(
+          forceRecapture: forceRecapture,
+          fetcher: ref.read(gachaFetcherProvider),
           client: cancellable.client,
         );
-        if (!ref.mounted) return;
-        await _completeAccount(acc, showResult: true);
       } on _NoRecordsException {
         if (!ref.mounted) return;
         state = state.copyWith(
@@ -296,6 +277,8 @@ class GachaRepository extends Notifier<GachaState> {
           );
           state = state.copyWith(progress: UpdateFailed(_friendlyError(e)));
         }
+      } on _CaptureFailedException {
+        rethrow;
       } catch (e, st) {
         if (!ref.mounted) return;
         _log.severe('update unexpected error', e, st);
@@ -324,6 +307,87 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
+  /// 更新流程主體：先用目前帳號已存的 token 抓，需要的卡池沒抓齊才開擷取。
+  ///
+  /// [forceRecapture] 時不讀已存 token。擷取到別的帳號時，先存原帳號第一輪的結果，
+  /// 再改更新擷取到的帳號；取消擷取時，第一輪有結果就存檔並顯示，否則清掉進度。
+  Future<void> _updateAccounts({
+    required bool forceRecapture,
+    required GachaFetcher fetcher,
+    required http.Client client,
+  }) async {
+    final uid = forceRecapture ? null : state.activeUid;
+    final needed = _neededPools(uid);
+    final stored = uid == null
+        ? const <String, GachaCredential>{}
+        : await ref.read(gachaStorageProvider).loadPoolCredentials(uid);
+    if (!ref.mounted) return;
+    final reusable = {for (final p in needed) p: ?stored[p]};
+    _log.info(
+      'token reuse playerId=${uid == null ? '-' : sanitizeUid(uid)} '
+      'stored=${stored.keys.join(',')} reused=${reusable.keys.join(',')} '
+      'needed=${needed.join(',')}',
+    );
+
+    var acc = uid == null ? null : _AccountFetch(_existingFor(uid, ''));
+    if (acc != null && reusable.isNotEmpty) {
+      await _fetchInto(acc, reusable, fetcher: fetcher, client: client);
+      if (!ref.mounted) return;
+    }
+    final prefetched = {
+      if (acc != null) ...needed.where(acc.merged.containsKey),
+    };
+    if (acc != null && prefetched.length == needed.length) {
+      await _completeAccount(acc, showResult: true);
+      return;
+    }
+
+    final creds = await _runCapture(uid: uid, prefetched: prefetched);
+    if (!ref.mounted) return;
+    if (creds == null) {
+      if (acc == null || acc.merged.isEmpty) {
+        _log.info('update aborted (user cancelled capture)');
+        state = state.copyWith(clearProgress: true);
+        return;
+      }
+      _log.info('capture cancelled, keeping pools fetched with stored tokens');
+      await _completeAccount(acc, showResult: true);
+      return;
+    }
+
+    // 只靠已抓好的卡池按完成時沒有新 token，此時 uid 一定有值。
+    final roleId = creds.isEmpty ? uid! : creds.values.first.roleId;
+    if (creds.isNotEmpty) {
+      await _saveTokens(roleId, creds);
+      if (!ref.mounted) return;
+    }
+    if (acc != null && roleId != uid) {
+      _log.info(
+        'captured another account, saving playerId=${sanitizeUid(uid!)} '
+        'first, failed=${acc.failed.join(',')}',
+      );
+      if (acc.merged.isNotEmpty) {
+        await _completeAccount(acc, showResult: false);
+        if (!ref.mounted) return;
+      }
+      acc = null;
+    }
+    final target =
+        acc ??
+        _AccountFetch(_existingFor(roleId, creds.values.first.languageCode));
+    await _fetchInto(
+      target,
+      {
+        for (final e in creds.entries)
+          if (!target.merged.containsKey(e.key)) e.key: e.value,
+      },
+      fetcher: fetcher,
+      client: client,
+    );
+    if (!ref.mounted) return;
+    await _completeAccount(target, showResult: true);
+  }
+
   /// 等待畫面要列出的卡池：側欄順序的 5 個，帳號 [uid] 的首演劇目已抽滿保底門檻時排除。
   List<String> _neededPools(String? uid) {
     final debut = gachaTypeFor('4001');
@@ -335,17 +399,34 @@ class GachaRepository extends Notifier<GachaState> {
     ];
   }
 
-  /// 啟動擷取，等需要的卡池到齊、使用者按完成或取消；回傳已取得的憑證（key 為卡池 ID），
-  /// 取消回 null，失敗丟 [_CaptureFailedException]。結束前一律先停止擷取（還原代理）。
+  /// 啟動擷取，等需要的卡池到齊、使用者按完成或取消；回傳已取得的憑證（key 為卡池 ID，
+  /// 只靠 [prefetched] 按完成時為空），取消回 null，失敗丟 [_CaptureFailedException]。
+  /// 結束前一律先停止擷取（還原代理）。
   ///
-  /// 需要的卡池先依 App 目前的帳號決定，第一個 token 帶來 role_id 後改依該帳號重新決定。
-  Future<Map<String, GachaCredential>?> _runCapture() async {
-    var needed = _neededPools(state.activeUid);
-    final collector = CaptureCollector(needed);
+  /// 需要的卡池依帳號 [uid] 決定，[prefetched]（已用舊 token 抓好的）先打勾、不必等；
+  /// 第一個 token 屬於別的帳號時改依該帳號重新決定，打勾清空。
+  Future<Map<String, GachaCredential>?> _runCapture({
+    required String? uid,
+    Set<String> prefetched = const {},
+  }) async {
+    var needed = _neededPools(uid);
+    _prefetched = prefetched;
+    final collector = CaptureCollector([
+      for (final p in needed)
+        if (!prefetched.contains(p)) p,
+    ]);
     // true＝完成、false＝取消、錯誤＝失敗；先結局者勝。
     final outcome = Completer<bool>();
-    state = state.copyWith(progress: WaitingForCapture(neededPools: needed));
-    _captureLog.info('capture started needed=${needed.join(',')}');
+    state = state.copyWith(
+      progress: WaitingForCapture(
+        neededPools: needed,
+        obtainedPools: prefetched,
+      ),
+    );
+    _captureLog.info(
+      'capture started needed=${needed.join(',')} '
+      'prefetched=${prefetched.join(',')}',
+    );
 
     final CaptureSession session;
     try {
@@ -363,15 +444,16 @@ class GachaRepository extends Notifier<GachaState> {
         if (outcome.isCompleted || !ref.mounted || !collector.add(cred)) {
           return;
         }
-        if (firstToken) {
+        if (firstToken && cred.roleId != uid) {
           final forRole = _neededPools(cred.roleId);
-          if (!listEquals(forRole, needed)) {
+          if (!listEquals(forRole, needed) || _prefetched.isNotEmpty) {
             _captureLog.info(
               'needed pools updated for the captured account '
               'needed=${forRole.join(',')}',
             );
           }
           needed = forRole;
+          _prefetched = const {};
           collector.neededPools = needed;
         }
         _captureLog.info(
@@ -381,7 +463,7 @@ class GachaRepository extends Notifier<GachaState> {
         state = state.copyWith(
           progress: WaitingForCapture(
             neededPools: needed,
-            obtainedPools: collector.obtained.keys.toSet(),
+            obtainedPools: {..._prefetched, ...collector.obtained.keys},
           ),
         );
         if (collector.isComplete) outcome.complete(true);
@@ -417,6 +499,7 @@ class GachaRepository extends Notifier<GachaState> {
     } finally {
       _collector = null;
       _captureOutcome = null;
+      _prefetched = const {};
       final waiting = state.progress;
       if (ref.mounted && waiting is WaitingForCapture) {
         state = state.copyWith(
@@ -666,6 +749,9 @@ class GachaRepository extends Notifier<GachaState> {
   /// 擷取中的收集器；擷取以外為 null。
   CaptureCollector? _collector;
 
+  /// 擷取中已用舊 token 抓好、等待畫面先打勾的卡池；擷取以外為空。
+  Set<String> _prefetched = const {};
+
   /// 擷取中的結局（true＝完成、false＝取消）；擷取以外為 null。
   Completer<bool>? _captureOutcome;
 
@@ -678,12 +764,12 @@ class GachaRepository extends Notifier<GachaState> {
     _activeCancellable?.cancel();
   }
 
-  /// 使用者按「完成」：用目前取得的卡池開始抓取；一個都還沒取得時忽略。
+  /// 使用者按「完成」：用目前取得的卡池開始抓取；一個都沒打勾時忽略。
   void finishCapture() {
     final outcome = _captureOutcome;
     if (outcome == null ||
         outcome.isCompleted ||
-        (_collector?.obtained.isEmpty ?? true)) {
+        ((_collector?.obtained.isEmpty ?? true) && _prefetched.isEmpty)) {
       return;
     }
     _captureLog.info('capture finished by user');
@@ -698,7 +784,7 @@ class GachaRepository extends Notifier<GachaState> {
     outcome.complete(false);
   }
 
-  /// 重新擷取並更新；階段 4 不保存憑證，行為與 [update] 相同。
+  /// 不讀已存 token，直接擷取並更新（新增帳號、重新擷取）。
   Future<void> forceRecaptureAndUpdate() async {
     await _runUpdate(forceRecapture: true);
   }

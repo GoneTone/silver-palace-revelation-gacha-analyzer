@@ -5,6 +5,8 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credentia
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 
+import 'wait_until.dart';
+
 /// 由測試推送憑證的擷取替身：每次 [start] 建新的 [controller]。
 class ScriptedCapture implements GachaCapture {
   /// 最近一次 [start] 的憑證來源。
@@ -18,6 +20,9 @@ class ScriptedCapture implements GachaCapture {
 
   /// 設定時，會話 `stop` 等它完成才返回，用來模擬停止需要時間。
   Completer<void>? stopGate;
+
+  /// 等到 [start] 累計被呼叫 [count] 次；更新流程開擷取前會先讀憑證檔（真正的檔案 I/O）。
+  Future<void> waitForStarts(int count) => waitUntil(() => starts >= count);
 
   @override
   CaptureSession start() {
@@ -36,7 +41,7 @@ class ScriptedCapture implements GachaCapture {
 
 /// 依序送出 [creds]，每送一個就讓事件跑完，最後按「完成」。
 ///
-/// 用法：`final run = repo.update(); await pumpEventQueue(); await captureAndFinish(repo, capture, [...]); await run;`
+/// 用法：`final run = repo.update(); await capture.waitForStarts(1); await captureAndFinish(repo, capture, [...]); await run;`
 Future<void> captureAndFinish(
   GachaRepository repo,
   ScriptedCapture capture,
@@ -55,8 +60,9 @@ Future<void> updateWithCapture(
   ScriptedCapture capture,
   List<GachaCredential> creds,
 ) async {
+  final startsBefore = capture.starts;
   final run = repo.update();
-  await pumpEventQueue();
+  await capture.waitForStarts(startsBefore + 1);
   await captureAndFinish(repo, capture, creds);
   await run;
 }
