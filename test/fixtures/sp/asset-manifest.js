@@ -1,0 +1,1 @@
+const a={i18n:{en:"/i18n/en.604b0047.json"},data:{items:{en:"/data/items-en.bf2730cf.json",zhtw:"/data/items-zhtw.274a24e6.json"},equipment:{en:"/data/equipment-en.122b3b51.json"}},search:{en:"/search/index-en.e5423cc4.json",zhtw:"/search/index-zhtw.430e3e42.json"}};export{a as A};

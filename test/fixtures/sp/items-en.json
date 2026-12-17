@@ -1,0 +1,93 @@
+{
+ "categories": [],
+ "items": [
+  {
+   "id": 11041001,
+   "name": "Detective",
+   "typeName": "Character",
+   "typeKey": "角色",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterBust/T_Character_Bust_1001.webp"
+  },
+  {
+   "id": 11041003,
+   "name": "Firtho",
+   "typeName": "Character",
+   "typeKey": "角色",
+   "rarity": 4,
+   "icon": "/icons/Character/CharacterBust/T_Character_Bust_1003.webp"
+  },
+  {
+   "id": 11051002,
+   "name": "Detective",
+   "typeName": "Character",
+   "typeKey": "角色",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterBust/T_Character_Bust_1002.webp"
+  },
+  {
+   "id": 11051501,
+   "name": "Ashley",
+   "typeName": "Character",
+   "typeKey": "角色",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterBust/T_Character_Bust_1501.webp"
+  },
+  {
+   "id": 12041002,
+   "name": "The Lucidity Mystery",
+   "typeName": "Motive",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Character/CharacterWeapon/T_Icon_CharacterWeapon_12041002.webp"
+  },
+  {
+   "id": 12041003,
+   "name": "The Lucidity Mystery",
+   "typeName": "Motive",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Character/CharacterWeapon/T_Icon_CharacterWeapon_12041003.webp"
+  },
+  {
+   "id": 12044008,
+   "name": "The Burned to Cinders Mystery",
+   "typeName": "Motive",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Character/CharacterWeapon/T_Icon_CharacterWeapon_12044008.webp"
+  },
+  {
+   "id": 12052002,
+   "name": "The Cinderella Mystery",
+   "typeName": "Motive",
+   "typeKey": "动机",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterWeapon/T_Icon_CharacterWeapon_12052002.webp"
+  },
+  {
+   "id": 12400001,
+   "name": "Unknown Motive",
+   "typeName": "Motive",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Item_L/T_ItemLarge_General_22300001.webp"
+  },
+  {
+   "id": 12400002,
+   "name": "Unknown Motive",
+   "typeName": "Motive",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Item_L/T_ItemLarge_General_22300001.webp"
+  },
+  {
+   "id": 72500017,
+   "name": "Cinderella",
+   "typeName": "Epiphanies",
+   "typeKey": "启示",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterEquipment/icon_equipment_72805175.webp"
+  }
+ ]
+}

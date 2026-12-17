@@ -1,0 +1,93 @@
+{
+ "categories": [],
+ "items": [
+  {
+   "id": 11041001,
+   "name": "偵探",
+   "typeName": "角色",
+   "typeKey": "角色",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterBust/T_Character_Bust_1001.webp"
+  },
+  {
+   "id": 11041003,
+   "name": "法索",
+   "typeName": "角色",
+   "typeKey": "角色",
+   "rarity": 4,
+   "icon": "/icons/Character/CharacterBust/T_Character_Bust_1003.webp"
+  },
+  {
+   "id": 11051002,
+   "name": "偵探",
+   "typeName": "角色",
+   "typeKey": "角色",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterBust/T_Character_Bust_1002.webp"
+  },
+  {
+   "id": 11051501,
+   "name": "厄什栗",
+   "typeName": "角色",
+   "typeKey": "角色",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterBust/T_Character_Bust_1501.webp"
+  },
+  {
+   "id": 12041002,
+   "name": "洞若觀火之謎",
+   "typeName": "動機",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Character/CharacterWeapon/T_Icon_CharacterWeapon_12041002.webp"
+  },
+  {
+   "id": 12041003,
+   "name": "洞若觀火之謎",
+   "typeName": "動機",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Character/CharacterWeapon/T_Icon_CharacterWeapon_12041003.webp"
+  },
+  {
+   "id": 12044008,
+   "name": "焚盡灰姑娘之謎",
+   "typeName": "動機",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Character/CharacterWeapon/T_Icon_CharacterWeapon_12044008.webp"
+  },
+  {
+   "id": 12052002,
+   "name": "灰姑娘之謎",
+   "typeName": "動機",
+   "typeKey": "动机",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterWeapon/T_Icon_CharacterWeapon_12052002.webp"
+  },
+  {
+   "id": 12400001,
+   "name": "未明的動機",
+   "typeName": "動機",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Item_L/T_ItemLarge_General_22300001.webp"
+  },
+  {
+   "id": 12400002,
+   "name": "未明的動機",
+   "typeName": "動機",
+   "typeKey": "动机",
+   "rarity": 4,
+   "icon": "/icons/Item_L/T_ItemLarge_General_22300001.webp"
+  },
+  {
+   "id": 72500017,
+   "name": "灰姑娘",
+   "typeName": "啟示",
+   "typeKey": "启示",
+   "rarity": 5,
+   "icon": "/icons/Character/CharacterEquipment/icon_equipment_72805175.webp"
+  }
+ ]
+}
