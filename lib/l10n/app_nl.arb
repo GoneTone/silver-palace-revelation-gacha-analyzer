@@ -27,17 +27,17 @@
   "navOverview": "Overzicht",
   "navSettings": "Instellingen",
   "navContributors": "Bijdragers",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Niet gesynchroniseerd",
   "footerLastUpdated": "Laatst bijgewerkt: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Geen records voor deze banner",
   "emptyNoFilterMatch": "Geen records die aan het filter voldoen",
-  "emptyNoGachaRecords": "Nog geen Convene-records",
+  "emptyNoGachaRecords": "Nog geen Revelation-records",
   "statsTotal": "Totaal aantal pulls",
   "statsRankCount": "Aantal {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Verdeling type",
   "statsNoData": "Geen gegevens",
   "kindUnknown": "Onbekend",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Tijd",
   "tableName": "Naam",
@@ -188,9 +188,9 @@
   "progressFetching": "Ophalen...",
   "progressDone": "Bijwerken voltooid",
   "progressFailed": "Mislukt",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Open in het spel Revelation Records en kies in de vervolgkeuzelijst ‘Revelation Type’ elke optie één keer.",
+  "progressCaptureFinish": "Klaar, ophalen starten",
+  "progressCapturePremiereNote": "{pool}: wordt na {count} pulls verborgen in het spel. Zie je het niet, druk dan op Klaar.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, pagina {page}, {count} nieuw",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Revelation-records al meer dan 6 maanden niet opgehaald: {names}. Het spel bewaart alleen de records van de laatste 6 maanden, dus records uit de tussenliggende periode kunnen ontbreken.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Ook na opnieuw onderscheppen konden de records niet worden opgehaald. De server is mogelijk tijdelijk onbereikbaar. Probeer het later opnieuw.",
-  "errorNoRecords": "Dit account heeft nog geen Convene-records",
+  "errorNoRecords": "Dit account heeft nog geen Revelation-records",
   "errorNetwork": "Netwerkverbinding mislukt. Controleer je verbinding en probeer het opnieuw.",
   "errorUnexpected": "Er is een onverwachte fout opgetreden. Probeer het later opnieuw.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Voor het onderscheppen is een rootcertificaat nodig. Probeer het opnieuw en kies ‘Ja’ in de Windows-melding.",
+  "errorCaptureProxy": "Kan de systeemproxy niet instellen. Exporteer de logs voor details.",
+  "errorCaptureStart": "Kan het onderscheppen niet starten. Exporteer de logs voor details.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Bijwerken\" to try again.",
   "pageOverviewTitle": "Overzicht (alle banners)",
-  "pageOverviewGachaSection": "Convene-overzicht",
+  "pageOverviewGachaSection": "Revelation-overzicht",
   "pageBannerRecordList": "Recordlijst",
   "rarityOverviewTitle": "Overzicht {star}",
   "@rarityOverviewTitle": {
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Omzetten mislukt; gegevens zijn niet gewijzigd. Controleer je verbinding en probeer het opnieuw.",
   "settingsDataManagement": "Gegevensbeheer",
   "settingsCloudSync": "Cloudsynchronisatie",
-  "cloudSyncIntro": "Koppel je Google-account om Convene-records automatisch naar je Google Drive te back-uppen en meerdere apparaten gesynchroniseerd te houden.",
+  "cloudSyncIntro": "Koppel je Google-account om Revelation-records automatisch naar je Google Drive te back-uppen en meerdere apparaten gesynchroniseerd te houden.",
   "cloudSyncUnconfigured": "In deze build zijn geen Google OAuth-gegevens ingesteld; cloudsynchronisatie is niet beschikbaar.",
   "cloudSyncLink": "Google-account koppelen",
   "cloudSyncAwaitingConsent": "Browser geopend. Rond de autorisatie af in je browser...",
@@ -401,7 +401,7 @@
   "settingsAbout": "Over",
   "gameNameWuwa": "Wuthering Waves Convene Gacha Analyzer",
   "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
   },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
   "@gameNameGenshin": {
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Bevestigen",
-  "confirmClearActiveBody": "Hiermee worden alle Convene-records van UID {uid} definitief verwijderd. Typ de UID ter bevestiging:",
+  "confirmClearActiveBody": "Hiermee worden alle Revelation-records van UID {uid} definitief verwijderd. Typ de UID ter bevestiging:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Hiermee worden de Convene-records van alle accounts definitief verwijderd. Typ DELETE ter bevestiging:",
+  "confirmClearAllBody": "Hiermee worden de Revelation-records van alle accounts definitief verwijderd. Typ DELETE ter bevestiging:",
   "confirmDelete": "Verwijderen",
   "confirmImport": "Importeren",
   "confirmExport": "Exporteren",

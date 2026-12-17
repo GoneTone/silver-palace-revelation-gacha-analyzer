@@ -27,17 +27,17 @@
   "navOverview": "Przegląd",
   "navSettings": "Ustawienia",
   "navContributors": "Współtwórcy",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Nie zsynchronizowano",
   "footerLastUpdated": "Ostatnia aktualizacja: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Brak rekordów dla tego banera",
   "emptyNoFilterMatch": "Brak rekordów pasujących do filtra",
-  "emptyNoGachaRecords": "Brak historii przywołań",
+  "emptyNoGachaRecords": "Brak historii Revelation",
   "statsTotal": "Łącznie losowań",
   "statsRankCount": "Liczba {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Rozkład typów",
   "statsNoData": "Brak danych",
   "kindUnknown": "Nieznany",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Czas",
   "tableName": "Nazwa",
@@ -188,9 +188,9 @@
   "progressFetching": "Pobieranie...",
   "progressDone": "Aktualizacja zakończona",
   "progressFailed": "Niepowodzenie",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "W grze otwórz Revelation Records i w rozwijanej liście „Revelation Type” wybierz raz każdą opcję.",
+  "progressCaptureFinish": "Gotowe, rozpocznij pobieranie",
+  "progressCapturePremiereNote": "{pool}: po {count} losowaniach przestaje być widoczny w grze. Jeśli go nie widzisz, naciśnij Gotowe.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Baner {index} / {total}, strona {page}, nowe: {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Historia Revelation nie była pobierana od ponad 6 miesięcy: {names}. Gra przechowuje tylko rekordy z ostatnich 6 miesięcy, więc może brakować rekordów z okresu pośredniego.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Mimo ponownego przechwycenia nadal nie udało się pobrać rekordów. Serwer może być chwilowo niedostępny – spróbuj ponownie później.",
-  "errorNoRecords": "To konto nie ma jeszcze historii przywołań",
+  "errorNoRecords": "To konto nie ma jeszcze historii Revelation",
   "errorNetwork": "Błąd połączenia sieciowego. Sprawdź połączenie i spróbuj ponownie.",
   "errorUnexpected": "Wystąpił nieoczekiwany błąd. Spróbuj ponownie później.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Do przechwytywania potrzebny jest certyfikat główny. Spróbuj ponownie i wybierz „Tak” w oknie systemu Windows.",
+  "errorCaptureProxy": "Nie udało się ustawić systemowego serwera proxy. Wyeksportuj logi, aby zobaczyć szczegóły.",
+  "errorCaptureStart": "Nie udało się rozpocząć przechwytywania. Wyeksportuj logi, aby zobaczyć szczegóły.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Aktualizuj\" to try again.",
   "pageOverviewTitle": "Przegląd (wszystkie banery)",
-  "pageOverviewGachaSection": "Przegląd przywołań",
+  "pageOverviewGachaSection": "Przegląd Revelation",
   "pageBannerRecordList": "Lista rekordów",
   "rarityOverviewTitle": "Przegląd {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Język",
   "settingsLocaleSystem": "Zgodnie z systemem",
   "settingsDataLanguage": "Język danych",
-  "settingsDataLanguageDesc": "Ujednolica język wyświetlania historii przywołań niezależnie od języka interfejsu aplikacji. Po ustawieniu dane będą konwertowane na ten język przy każdej aktualizacji lub imporcie.",
+  "settingsDataLanguageDesc": "Ujednolica język wyświetlania historii Revelation niezależnie od języka interfejsu aplikacji. Po ustawieniu dane będą konwertowane na ten język przy każdej aktualizacji lub imporcie.",
   "settingsDataLanguageUnset": "Nie ustawiono (bez konwersji)",
   "settingsDataLanguageUnify": "Konwertuj język danych teraz",
   "settingsDataLanguageUnifying": "Konwertowanie...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Konwersja nie powiodła się; dane nie zostały zmienione. Sprawdź połączenie i spróbuj ponownie.",
   "settingsDataManagement": "Zarządzanie danymi",
   "settingsCloudSync": "Synchronizacja w chmurze",
-  "cloudSyncIntro": "Połącz konto Google, aby automatycznie tworzyć kopię zapasową historii przywołań na Google Drive i synchronizować ją między urządzeniami.",
+  "cloudSyncIntro": "Połącz konto Google, aby automatycznie tworzyć kopię zapasową historii Revelation na Google Drive i synchronizować ją między urządzeniami.",
   "cloudSyncUnconfigured": "Ta kompilacja nie ma skonfigurowanych danych uwierzytelniających Google OAuth; synchronizacja w chmurze jest niedostępna.",
   "cloudSyncLink": "Połącz konto Google",
   "cloudSyncAwaitingConsent": "Otwarto przeglądarkę. Dokończ autoryzację w przeglądarce...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Brak historii przywołań – nie ma czego pobierać",
+  "settingsRefetchItemImagesEmpty": "Brak historii Revelation – nie ma czego pobierać",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Brak historii przywołań – nie ma czego aktualizować",
+  "settingsRefreshItemDataEmpty": "Brak historii Revelation – nie ma czego aktualizować",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Potwierdź",
-  "confirmClearActiveBody": "Spowoduje to trwałe usunięcie całej historii przywołań dla UID {uid}. Wpisz UID, aby potwierdzić:",
+  "confirmClearActiveBody": "Spowoduje to trwałe usunięcie całej historii Revelation dla UID {uid}. Wpisz UID, aby potwierdzić:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Spowoduje to trwałe usunięcie historii przywołań wszystkich kont. Wpisz DELETE, aby potwierdzić:",
+  "confirmClearAllBody": "Spowoduje to trwałe usunięcie historii Revelation wszystkich kont. Wpisz DELETE, aby potwierdzić:",
   "confirmDelete": "Usuń",
   "confirmImport": "Importuj",
   "confirmExport": "Eksportuj",

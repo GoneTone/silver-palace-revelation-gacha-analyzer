@@ -27,17 +27,17 @@
   "navOverview": "Tổng quan",
   "navSettings": "Cài đặt",
   "navContributors": "Người đóng góp",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Chưa đồng bộ",
   "footerLastUpdated": "Cập nhật lần cuối: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Banner này chưa có lịch sử",
   "emptyNoFilterMatch": "Không có lịch sử nào khớp với bộ lọc hiện tại",
-  "emptyNoGachaRecords": "Chưa có lịch sử triệu hồi",
+  "emptyNoGachaRecords": "Chưa có lịch sử Revelation",
   "statsTotal": "Tổng số lượt",
   "statsRankCount": "Số {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Phân bố loại",
   "statsNoData": "Không có dữ liệu",
   "kindUnknown": "Không rõ",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Thời gian",
   "tableName": "Tên",
@@ -188,9 +188,9 @@
   "progressFetching": "Đang tải...",
   "progressDone": "Cập nhật xong",
   "progressFailed": "Thất bại",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Trong game, mở Revelation Records và chọn lần lượt từng mục trong danh sách “Revelation Type” một lần.",
+  "progressCaptureFinish": "Xong, bắt đầu tải",
+  "progressCapturePremiereNote": "{pool}: bị ẩn trong game sau {count} lượt. Nếu không thấy, hãy nhấn Xong.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, trang {page}, mới {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Chưa tải lịch sử Revelation hơn 6 tháng: {names}. Game chỉ lưu lịch sử 6 tháng gần nhất nên có thể thiếu dữ liệu trong khoảng thời gian ở giữa.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Đã bắt lại dữ liệu nhưng vẫn không tải được lịch sử. Máy chủ có thể đang tạm thời không khả dụng. Vui lòng thử lại sau.",
-  "errorNoRecords": "Tài khoản này chưa có lịch sử triệu hồi",
+  "errorNoRecords": "Tài khoản này chưa có lịch sử Revelation",
   "errorNetwork": "Kết nối mạng thất bại. Vui lòng kiểm tra kết nối và thử lại.",
   "errorUnexpected": "Đã xảy ra lỗi không mong muốn. Vui lòng thử lại sau.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Cần chứng chỉ gốc để bắt dữ liệu. Hãy thử lại và chọn “Có” trong hộp thoại Windows.",
+  "errorCaptureProxy": "Không thể đặt proxy hệ thống. Xuất log để xem chi tiết.",
+  "errorCaptureStart": "Không thể bắt đầu bắt dữ liệu. Xuất log để xem chi tiết.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Cập nhật\" to try again.",
   "pageOverviewTitle": "Tổng quan (tất cả banner)",
-  "pageOverviewGachaSection": "Tổng quan triệu hồi",
+  "pageOverviewGachaSection": "Tổng quan Revelation",
   "pageBannerRecordList": "Danh sách lịch sử",
   "rarityOverviewTitle": "Tổng quan {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Ngôn ngữ",
   "settingsLocaleSystem": "Theo hệ thống",
   "settingsDataLanguage": "Ngôn ngữ dữ liệu",
-  "settingsDataLanguageDesc": "Thống nhất ngôn ngữ hiển thị của lịch sử triệu hồi, độc lập với ngôn ngữ giao diện ứng dụng. Sau khi đặt, dữ liệu khi cập nhật hoặc nhập sẽ được chuyển sang ngôn ngữ này.",
+  "settingsDataLanguageDesc": "Thống nhất ngôn ngữ hiển thị của lịch sử Revelation, độc lập với ngôn ngữ giao diện ứng dụng. Sau khi đặt, dữ liệu khi cập nhật hoặc nhập sẽ được chuyển sang ngôn ngữ này.",
   "settingsDataLanguageUnset": "Chưa đặt (không chuyển đổi)",
   "settingsDataLanguageUnify": "Chuyển ngôn ngữ dữ liệu ngay",
   "settingsDataLanguageUnifying": "Đang chuyển đổi...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Chuyển đổi thất bại, dữ liệu không thay đổi. Hãy kiểm tra kết nối và thử lại.",
   "settingsDataManagement": "Quản lý dữ liệu",
   "settingsCloudSync": "Đồng bộ đám mây",
-  "cloudSyncIntro": "Liên kết tài khoản Google để tự động sao lưu lịch sử triệu hồi lên Google Drive và đồng bộ giữa nhiều thiết bị.",
+  "cloudSyncIntro": "Liên kết tài khoản Google để tự động sao lưu lịch sử Revelation lên Google Drive và đồng bộ giữa nhiều thiết bị.",
   "cloudSyncUnconfigured": "Bản dựng này chưa cấu hình thông tin xác thực Google OAuth nên không thể dùng đồng bộ đám mây.",
   "cloudSyncLink": "Liên kết tài khoản Google",
   "cloudSyncAwaitingConsent": "Đã mở trình duyệt. Vui lòng hoàn tất ủy quyền trong trình duyệt...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Chưa có lịch sử triệu hồi, không có gì để tải lại",
+  "settingsRefetchItemImagesEmpty": "Chưa có lịch sử Revelation, không có gì để tải lại",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Chưa có lịch sử triệu hồi, không có gì để cập nhật",
+  "settingsRefreshItemDataEmpty": "Chưa có lịch sử Revelation, không có gì để cập nhật",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Xác nhận",
-  "confirmClearActiveBody": "Thao tác này sẽ xóa vĩnh viễn toàn bộ lịch sử triệu hồi của UID {uid}. Nhập UID để xác nhận:",
+  "confirmClearActiveBody": "Thao tác này sẽ xóa vĩnh viễn toàn bộ lịch sử Revelation của UID {uid}. Nhập UID để xác nhận:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Thao tác này sẽ xóa vĩnh viễn lịch sử triệu hồi của mọi tài khoản. Nhập DELETE để xác nhận:",
+  "confirmClearAllBody": "Thao tác này sẽ xóa vĩnh viễn lịch sử Revelation của mọi tài khoản. Nhập DELETE để xác nhận:",
   "confirmDelete": "Xóa",
   "confirmImport": "Nhập",
   "confirmExport": "Xuất",

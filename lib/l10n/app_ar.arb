@@ -27,17 +27,17 @@
   "navOverview": "نظرة عامة",
   "navSettings": "الإعدادات",
   "navContributors": "المساهمون",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "لم تتم المزامنة",
   "footerLastUpdated": "آخر تحديث: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "لا توجد سجلات لهذا البانر",
   "emptyNoFilterMatch": "لا توجد سجلات تطابق عامل التصفية الحالي",
-  "emptyNoGachaRecords": "لا توجد سجلات استدعاء بعد",
+  "emptyNoGachaRecords": "لا توجد سجلات Revelation بعد",
   "statsTotal": "إجمالي السحبات",
   "statsRankCount": "عدد {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "توزيع الأنواع",
   "statsNoData": "لا توجد بيانات",
   "kindUnknown": "غير معروف",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "الوقت",
   "tableName": "الاسم",
@@ -188,9 +188,9 @@
   "progressFetching": "جارٍ الجلب...",
   "progressDone": "اكتمل التحديث",
   "progressFailed": "فشل",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "في اللعبة، افتح Revelation Records واختر كل خيار في القائمة المنسدلة «Revelation Type» مرة واحدة.",
+  "progressCaptureFinish": "تم، ابدأ الجلب",
+  "progressCapturePremiereNote": "{pool}: يختفي من اللعبة بعد {count} سحبة. إذا لم تجده، فاضغط «تم».",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "البانر {index} / {total}، الصفحة {page}، الجديد: {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ لم تُجلب سجلات Revelation منذ أكثر من 6 أشهر: {names}. لا تحتفظ اللعبة إلا بسجلات آخر 6 أشهر، لذا قد تكون بعض سجلات الفترة الفاصلة مفقودة.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "تعذّر جلب السجلات حتى بعد إعادة الالتقاط. قد يكون الخادم غير متاح مؤقتًا، يُرجى المحاولة لاحقًا.",
-  "errorNoRecords": "لا توجد سجلات استدعاء لهذا الحساب بعد",
+  "errorNoRecords": "لا توجد سجلات Revelation لهذا الحساب بعد",
   "errorNetwork": "فشل الاتصال بالشبكة. يُرجى التحقق من اتصالك والمحاولة مجددًا.",
   "errorUnexpected": "حدث خطأ غير متوقع. يُرجى المحاولة لاحقًا.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "يلزم تثبيت شهادة جذر للالتقاط. أعد المحاولة واختر «نعم» في نافذة Windows.",
+  "errorCaptureProxy": "تعذّر ضبط وكيل النظام. صدّر السجلات للاطلاع على التفاصيل.",
+  "errorCaptureStart": "تعذّر بدء الالتقاط. صدّر السجلات للاطلاع على التفاصيل.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"تحديث\" to try again.",
   "pageOverviewTitle": "نظرة عامة (كل البانرات)",
-  "pageOverviewGachaSection": "نظرة عامة على الاستدعاء",
+  "pageOverviewGachaSection": "نظرة عامة على Revelation",
   "pageBannerRecordList": "قائمة السجلات",
   "rarityOverviewTitle": "نظرة عامة على {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "اللغة",
   "settingsLocaleSystem": "حسب النظام",
   "settingsDataLanguage": "لغة البيانات",
-  "settingsDataLanguageDesc": "توحيد لغة عرض سجل الاستدعاء بشكل مستقل عن لغة واجهة التطبيق. بعد التعيين، تُحوَّل البيانات إلى هذه اللغة عند تحديثها أو استيرادها.",
+  "settingsDataLanguageDesc": "توحيد لغة عرض سجل Revelation بشكل مستقل عن لغة واجهة التطبيق. بعد التعيين، تُحوَّل البيانات إلى هذه اللغة عند تحديثها أو استيرادها.",
   "settingsDataLanguageUnset": "غير معيّنة (بلا تحويل)",
   "settingsDataLanguageUnify": "تحويل لغة البيانات الآن",
   "settingsDataLanguageUnifying": "جارٍ التحويل...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "فشل التحويل ولم تتغير البيانات. تحقّق من اتصالك وحاول مجددًا.",
   "settingsDataManagement": "إدارة البيانات",
   "settingsCloudSync": "المزامنة السحابية",
-  "cloudSyncIntro": "اربط حسابك على Google لنسخ سجلات الاستدعاء احتياطيًا إلى Google Drive تلقائيًا ومزامنتها بين أجهزتك.",
+  "cloudSyncIntro": "اربط حسابك على Google لنسخ سجلات Revelation احتياطيًا إلى Google Drive تلقائيًا ومزامنتها بين أجهزتك.",
   "cloudSyncUnconfigured": "لم تُضبط بيانات اعتماد Google OAuth في هذا الإصدار، لذا فالمزامنة السحابية غير متاحة.",
   "cloudSyncLink": "ربط حساب Google",
   "cloudSyncAwaitingConsent": "تم فتح المتصفح. يُرجى إكمال التفويض في المتصفح...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "لا توجد سجلات استدعاء بعد، فلا شيء لإعادة جلبه",
+  "settingsRefetchItemImagesEmpty": "لا توجد سجلات Revelation بعد، فلا شيء لإعادة جلبه",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "لا توجد سجلات استدعاء بعد، فلا شيء لتحديثه",
+  "settingsRefreshItemDataEmpty": "لا توجد سجلات Revelation بعد، فلا شيء لتحديثه",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "تأكيد",
-  "confirmClearActiveBody": "سيؤدي هذا إلى حذف كل سجلات الاستدعاء الخاصة بـ UID {uid} نهائيًا. اكتب UID للتأكيد:",
+  "confirmClearActiveBody": "سيؤدي هذا إلى حذف كل سجلات Revelation الخاصة بـ UID {uid} نهائيًا. اكتب UID للتأكيد:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "سيؤدي هذا إلى حذف سجلات الاستدعاء لكل الحسابات نهائيًا. اكتب DELETE للتأكيد:",
+  "confirmClearAllBody": "سيؤدي هذا إلى حذف سجلات Revelation لكل الحسابات نهائيًا. اكتب DELETE للتأكيد:",
   "confirmDelete": "حذف",
   "confirmImport": "استيراد",
   "confirmExport": "تصدير",

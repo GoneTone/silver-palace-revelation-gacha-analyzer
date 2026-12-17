@@ -27,17 +27,17 @@
   "navOverview": "Oversikt",
   "navSettings": "Innstillinger",
   "navContributors": "Bidragsytere",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Ikke synkronisert",
   "footerLastUpdated": "Sist oppdatert: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Ingen historikk for dette banneret",
   "emptyNoFilterMatch": "Ingen oppføringer samsvarer med filteret",
-  "emptyNoGachaRecords": "Ingen Convene-historikk ennå",
+  "emptyNoGachaRecords": "Ingen Revelation-historikk ennå",
   "statsTotal": "Totalt antall trekk",
   "statsRankCount": "Antall {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Fordeling etter type",
   "statsNoData": "Ingen data",
   "kindUnknown": "Ukjent",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Tid",
   "tableName": "Navn",
@@ -188,9 +188,9 @@
   "progressFetching": "Henter...",
   "progressDone": "Oppdatering fullført",
   "progressFailed": "Mislyktes",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Åpne Revelation Records i spillet, og velg hvert alternativ i nedtrekksmenyen «Revelation Type» én gang.",
+  "progressCaptureFinish": "Ferdig, start henting",
+  "progressCapturePremiereNote": "{pool}: skjules i spillet etter {count} trekk. Trykk på Ferdig hvis du ikke ser det.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, side {page}, {count} nye",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Revelation-historikken er ikke hentet på over 6 måneder: {names}. Spillet tar bare vare på historikken fra de siste 6 månedene, så historikk fra perioden imellom kan mangle.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Kunne fortsatt ikke hente historikken etter ny henting. Serveren kan være midlertidig utilgjengelig – prøv igjen senere.",
-  "errorNoRecords": "Denne kontoen har ingen Convene-historikk ennå",
+  "errorNoRecords": "Denne kontoen har ingen Revelation-historikk ennå",
   "errorNetwork": "Nettverkstilkoblingen mislyktes. Sjekk tilkoblingen og prøv igjen.",
   "errorUnexpected": "Det oppstod en uventet feil. Prøv igjen senere.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Et rotsertifikat kreves for å fange opp. Prøv igjen, og velg «Ja» i Windows-dialogen.",
+  "errorCaptureProxy": "Kunne ikke angi systemproxyen. Eksporter loggene for detaljer.",
+  "errorCaptureStart": "Kunne ikke starte oppfangingen. Eksporter loggene for detaljer.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Oppdater\" to try again.",
   "pageOverviewTitle": "Oversikt (alle bannere)",
-  "pageOverviewGachaSection": "Convene-oversikt",
+  "pageOverviewGachaSection": "Revelation-oversikt",
   "pageBannerRecordList": "Historikk",
   "rarityOverviewTitle": "Oversikt over {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Språk",
   "settingsLocaleSystem": "Følg systemet",
   "settingsDataLanguage": "Dataspråk",
-  "settingsDataLanguageDesc": "Viser Convene-historikken på ett felles språk, uavhengig av appens grensesnittspråk. Når dette er valgt, konverteres data til dette språket ved oppdatering eller import.",
+  "settingsDataLanguageDesc": "Viser Revelation-historikken på ett felles språk, uavhengig av appens grensesnittspråk. Når dette er valgt, konverteres data til dette språket ved oppdatering eller import.",
   "settingsDataLanguageUnset": "Ikke valgt (ingen konvertering)",
   "settingsDataLanguageUnify": "Konverter dataspråket nå",
   "settingsDataLanguageUnifying": "Konverterer...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Konverteringen mislyktes. Dataene er uendret. Sjekk tilkoblingen og prøv igjen.",
   "settingsDataManagement": "Databehandling",
   "settingsCloudSync": "Skysynkronisering",
-  "cloudSyncIntro": "Koble til Google-kontoen din for å sikkerhetskopiere Convene-historikken automatisk til Google Drive og holde flere enheter synkronisert.",
+  "cloudSyncIntro": "Koble til Google-kontoen din for å sikkerhetskopiere Revelation-historikken automatisk til Google Drive og holde flere enheter synkronisert.",
   "cloudSyncUnconfigured": "Denne versjonen har ingen Google OAuth-legitimasjon. Skysynkronisering er ikke tilgjengelig.",
   "cloudSyncLink": "Koble til Google-konto",
   "cloudSyncAwaitingConsent": "Nettleseren er åpnet. Fullfør autoriseringen i nettleseren...",
@@ -401,7 +401,7 @@
   "settingsAbout": "Om",
   "gameNameWuwa": "Wuthering Waves Convene-analyse",
   "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
   },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
   "@gameNameGenshin": {
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Ingen Convene-historikk ennå, ingenting å hente på nytt",
+  "settingsRefetchItemImagesEmpty": "Ingen Revelation-historikk ennå, ingenting å hente på nytt",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Ingen Convene-historikk ennå, ingenting å oppdatere",
+  "settingsRefreshItemDataEmpty": "Ingen Revelation-historikk ennå, ingenting å oppdatere",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Bekreft",
-  "confirmClearActiveBody": "Dette sletter all Convene-historikk for UID {uid} permanent. Skriv inn UID-en for å bekrefte:",
+  "confirmClearActiveBody": "Dette sletter all Revelation-historikk for UID {uid} permanent. Skriv inn UID-en for å bekrefte:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Dette sletter Convene-historikken for alle kontoer permanent. Skriv DELETE for å bekrefte:",
+  "confirmClearAllBody": "Dette sletter Revelation-historikken for alle kontoer permanent. Skriv DELETE for å bekrefte:",
   "confirmDelete": "Slett",
   "confirmImport": "Importer",
   "confirmExport": "Eksporter",

@@ -27,17 +27,17 @@
   "navOverview": "Översikt",
   "navSettings": "Inställningar",
   "navContributors": "Bidragsgivare",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Inte synkroniserad",
   "footerLastUpdated": "Senast uppdaterad: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Inga poster för den här bannern",
   "emptyNoFilterMatch": "Inga poster matchar det aktuella filtret",
-  "emptyNoGachaRecords": "Inga Convene-poster än",
+  "emptyNoGachaRecords": "Inga Revelation-poster än",
   "statsTotal": "Totalt antal pulls",
   "statsRankCount": "Antal {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Fördelning efter typ",
   "statsNoData": "Inga data",
   "kindUnknown": "Okänd",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Tid",
   "tableName": "Namn",
@@ -188,9 +188,9 @@
   "progressFetching": "Hämtar...",
   "progressDone": "Uppdateringen är klar",
   "progressFailed": "Misslyckades",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Öppna Revelation Records i spelet och välj varje alternativ i rullgardinsmenyn ”Revelation Type” en gång.",
+  "progressCaptureFinish": "Klar, börja hämta",
+  "progressCapturePremiereNote": "{pool}: döljs i spelet efter {count} pulls. Tryck på Klar om du inte ser den.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, sida {page}, {count} nya",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Revelation-poster har inte hämtats på över 6 månader: {names}. Spelet sparar bara posterna från de senaste 6 månaderna, så poster från perioden däremellan kan saknas.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Posterna kunde fortfarande inte hämtas efter ny avlyssning. Servern kan vara tillfälligt otillgänglig. Försök igen senare.",
-  "errorNoRecords": "Det här kontot har inga Convene-poster än",
+  "errorNoRecords": "Det här kontot har inga Revelation-poster än",
   "errorNetwork": "Nätverksanslutningen misslyckades. Kontrollera anslutningen och försök igen.",
   "errorUnexpected": "Ett oväntat fel uppstod. Försök igen senare.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Ett rotcertifikat krävs för avlyssningen. Försök igen och välj ”Ja” i Windows-dialogen.",
+  "errorCaptureProxy": "Det gick inte att ställa in systemproxyn. Exportera loggarna för mer information.",
+  "errorCaptureStart": "Det gick inte att starta avlyssningen. Exportera loggarna för mer information.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Uppdatera\" to try again.",
   "pageOverviewTitle": "Översikt (alla banners)",
-  "pageOverviewGachaSection": "Convene-översikt",
+  "pageOverviewGachaSection": "Revelation-översikt",
   "pageBannerRecordList": "Postlista",
   "rarityOverviewTitle": "Översikt {star}",
   "@rarityOverviewTitle": {
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Konverteringen misslyckades; data har inte ändrats. Kontrollera anslutningen och försök igen.",
   "settingsDataManagement": "Datahantering",
   "settingsCloudSync": "Molnsynkronisering",
-  "cloudSyncIntro": "Länka ditt Google-konto för att automatiskt säkerhetskopiera Convene-poster till din Google Drive och hålla flera enheter synkroniserade.",
+  "cloudSyncIntro": "Länka ditt Google-konto för att automatiskt säkerhetskopiera Revelation-poster till din Google Drive och hålla flera enheter synkroniserade.",
   "cloudSyncUnconfigured": "Den här versionen saknar Google OAuth-uppgifter; molnsynkronisering är inte tillgänglig.",
   "cloudSyncLink": "Länka Google-konto",
   "cloudSyncAwaitingConsent": "Webbläsaren har öppnats. Slutför auktoriseringen i webbläsaren...",
@@ -401,7 +401,7 @@
   "settingsAbout": "Om",
   "gameNameWuwa": "Wuthering Waves Convene Gacha Analyzer",
   "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
   },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
   "@gameNameGenshin": {
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Bekräfta",
-  "confirmClearActiveBody": "Detta tar permanent bort alla Convene-poster för UID {uid}. Skriv UID för att bekräfta:",
+  "confirmClearActiveBody": "Detta tar permanent bort alla Revelation-poster för UID {uid}. Skriv UID för att bekräfta:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Detta tar permanent bort Convene-posterna för alla konton. Skriv DELETE för att bekräfta:",
+  "confirmClearAllBody": "Detta tar permanent bort Revelation-posterna för alla konton. Skriv DELETE för att bekräfta:",
   "confirmDelete": "Ta bort",
   "confirmImport": "Importera",
   "confirmExport": "Exportera",

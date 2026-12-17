@@ -27,17 +27,17 @@
   "navOverview": "Oorsig",
   "navSettings": "Instellings",
   "navContributors": "Bydraers",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Nie gesinkroniseer nie",
   "footerLastUpdated": "Laas bygewerk: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Geen rekords vir hierdie banier nie",
   "emptyNoFilterMatch": "Geen rekords pas by die huidige filter nie",
-  "emptyNoGachaRecords": "Nog geen Convene-rekords nie",
+  "emptyNoGachaRecords": "Nog geen Revelation-rekords nie",
   "statsTotal": "Totale trekke",
   "statsRankCount": "Aantal {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Tipeverspreiding",
   "statsNoData": "Geen data nie",
   "kindUnknown": "Onbekend",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Tyd",
   "tableName": "Naam",
@@ -188,9 +188,9 @@
   "progressFetching": "Haal op...",
   "progressDone": "Bywerking voltooi",
   "progressFailed": "Misluk",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Maak in die speletjie Revelation Records oop en kies elke opsie in die “Revelation Type”-aftreklys een keer.",
+  "progressCaptureFinish": "Klaar, begin ophaal",
+  "progressCapturePremiereNote": "{pool}: word ná {count} trekke in die speletjie versteek. As jy dit nie sien nie, druk Klaar.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banier {index} / {total}, bladsy {page}, {count} nuut",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Revelation-rekords is al meer as 6 maande nie opgehaal nie: {names}. Die speletjie hou net die rekords van die laaste 6 maande, so rekords uit die tussenliggende tydperk kan ontbreek.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Kon steeds nie rekords ophaal nie, selfs ná ’n nuwe vaslegging. Die bediener is dalk tydelik onbeskikbaar. Probeer asseblief later weer.",
-  "errorNoRecords": "Hierdie rekening het nog geen Convene-rekords nie",
+  "errorNoRecords": "Hierdie rekening het nog geen Revelation-rekords nie",
   "errorNetwork": "Netwerkverbinding het misluk. Gaan jou verbinding na en probeer weer.",
   "errorUnexpected": "’n Onverwagte fout het voorgekom. Probeer asseblief later weer.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "’n Wortelsertifikaat is nodig vir vaslegging. Probeer weer en kies “Ja” in die Windows-boodskap.",
+  "errorCaptureProxy": "Kon nie die stelsel-instaanbediener instel nie. Voer die logs uit vir besonderhede.",
+  "errorCaptureStart": "Kon nie die vaslegging begin nie. Voer die logs uit vir besonderhede.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Werk by\" to try again.",
   "pageOverviewTitle": "Oorsig (alle baniere)",
-  "pageOverviewGachaSection": "Convene-oorsig",
+  "pageOverviewGachaSection": "Revelation-oorsig",
   "pageBannerRecordList": "Rekordlys",
   "rarityOverviewTitle": "{star}-oorsig",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Taal",
   "settingsLocaleSystem": "Volg stelsel",
   "settingsDataLanguage": "Datataal",
-  "settingsDataLanguageDesc": "Maak die vertoontaal van jou Convene-geskiedenis eenvormig, onafhanklik van die app se koppelvlaktaal. Sodra dit gestel is, word data wat jy bywerk of invoer na hierdie taal omgeskakel.",
+  "settingsDataLanguageDesc": "Maak die vertoontaal van jou Revelation-geskiedenis eenvormig, onafhanklik van die app se koppelvlaktaal. Sodra dit gestel is, word data wat jy bywerk of invoer na hierdie taal omgeskakel.",
   "settingsDataLanguageUnset": "Nie gestel nie (geen omskakeling)",
   "settingsDataLanguageUnify": "Skakel datataal nou om",
   "settingsDataLanguageUnifying": "Skakel om...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Omskakeling het misluk; data is onveranderd. Gaan jou verbinding na en probeer weer.",
   "settingsDataManagement": "Databestuur",
   "settingsCloudSync": "Wolksinkronisering",
-  "cloudSyncIntro": "Koppel jou Google-rekening om Convene-rekords outomaties na jou Google Drive te rugsteun en verskeie toestelle gesinkroniseer te hou.",
+  "cloudSyncIntro": "Koppel jou Google-rekening om Revelation-rekords outomaties na jou Google Drive te rugsteun en verskeie toestelle gesinkroniseer te hou.",
   "cloudSyncUnconfigured": "Hierdie weergawe het geen Google OAuth-eiebewyse opgestel nie; wolksinkronisering is nie beskikbaar nie.",
   "cloudSyncLink": "Koppel Google-rekening",
   "cloudSyncAwaitingConsent": "Blaaier oopgemaak. Voltooi asseblief die magtiging in jou blaaier...",
@@ -401,7 +401,7 @@
   "settingsAbout": "Meer oor",
   "gameNameWuwa": "Wuthering Waves Convene-ontleder",
   "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
   },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
   "@gameNameGenshin": {
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Nog geen Convene-rekords nie, niks om te herlaai nie",
+  "settingsRefetchItemImagesEmpty": "Nog geen Revelation-rekords nie, niks om te herlaai nie",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Nog geen Convene-rekords nie, niks om by te werk nie",
+  "settingsRefreshItemDataEmpty": "Nog geen Revelation-rekords nie, niks om by te werk nie",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Bevestig",
-  "confirmClearActiveBody": "Dit skrap permanent alle Convene-rekords vir UID {uid}. Tik die UID om te bevestig:",
+  "confirmClearActiveBody": "Dit skrap permanent alle Revelation-rekords vir UID {uid}. Tik die UID om te bevestig:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Dit skrap permanent elke rekening se Convene-rekords. Tik DELETE om te bevestig:",
+  "confirmClearAllBody": "Dit skrap permanent elke rekening se Revelation-rekords. Tik DELETE om te bevestig:",
   "confirmDelete": "Skrap",
   "confirmImport": "Voer in",
   "confirmExport": "Voer uit",

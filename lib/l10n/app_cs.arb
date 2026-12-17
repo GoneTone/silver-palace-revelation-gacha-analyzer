@@ -27,17 +27,17 @@
   "navOverview": "Přehled",
   "navSettings": "Nastavení",
   "navContributors": "Přispěvatelé",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Nesynchronizováno",
   "footerLastUpdated": "Poslední aktualizace: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Pro tento banner nejsou žádné záznamy",
   "emptyNoFilterMatch": "Aktuálnímu filtru neodpovídají žádné záznamy",
-  "emptyNoGachaRecords": "Zatím žádné záznamy přivolání",
+  "emptyNoGachaRecords": "Zatím žádné záznamy Revelation",
   "statsTotal": "Celkem tahů",
   "statsRankCount": "Počet {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Rozložení typů",
   "statsNoData": "Žádná data",
   "kindUnknown": "Neznámé",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Čas",
   "tableName": "Název",
@@ -188,9 +188,9 @@
   "progressFetching": "Načítání...",
   "progressDone": "Aktualizace dokončena",
   "progressFailed": "Nezdařilo se",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Ve hře otevřete Revelation Records a v rozbalovací nabídce „Revelation Type“ jednou vyberte každou možnost.",
+  "progressCaptureFinish": "Hotovo, začít načítat",
+  "progressCapturePremiereNote": "{pool}: po {count} tazích se ve hře přestane zobrazovat. Pokud ho nevidíte, stiskněte Hotovo.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, strana {page}, nových: {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Záznamy Revelation nebyly načteny déle než 6 měsíců: {names}. Hra uchovává jen záznamy za posledních 6 měsíců, takže záznamy z mezidobí mohou chybět.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Ani po opětovném zachycení se záznamy nepodařilo načíst. Server může být dočasně nedostupný – zkuste to prosím později.",
-  "errorNoRecords": "Tento účet zatím nemá žádné záznamy přivolání",
+  "errorNoRecords": "Tento účet zatím nemá žádné záznamy Revelation",
   "errorNetwork": "Připojení k síti selhalo. Zkontrolujte připojení a zkuste to znovu.",
   "errorUnexpected": "Došlo k neočekávané chybě. Zkuste to prosím později.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "K zachycení je potřeba kořenový certifikát. Zkuste to znovu a v dotazu Windows zvolte „Ano“.",
+  "errorCaptureProxy": "Nepodařilo se nastavit systémový proxy server. Podrobnosti najdete v exportovaných logech.",
+  "errorCaptureStart": "Zachycení se nepodařilo spustit. Podrobnosti najdete v exportovaných logech.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Aktualizovat\" to try again.",
   "pageOverviewTitle": "Přehled (všechny bannery)",
-  "pageOverviewGachaSection": "Přehled přivolání",
+  "pageOverviewGachaSection": "Přehled Revelation",
   "pageBannerRecordList": "Seznam záznamů",
   "rarityOverviewTitle": "Přehled {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Jazyk",
   "settingsLocaleSystem": "Podle systému",
   "settingsDataLanguage": "Jazyk dat",
-  "settingsDataLanguageDesc": "Sjednotí jazyk zobrazení historie přivolání nezávisle na jazyce rozhraní aplikace. Po nastavení se data při aktualizaci nebo importu převedou do tohoto jazyka.",
+  "settingsDataLanguageDesc": "Sjednotí jazyk zobrazení historie Revelation nezávisle na jazyce rozhraní aplikace. Po nastavení se data při aktualizaci nebo importu převedou do tohoto jazyka.",
   "settingsDataLanguageUnset": "Nenastaveno (bez převodu)",
   "settingsDataLanguageUnify": "Převést jazyk dat nyní",
   "settingsDataLanguageUnifying": "Převádění...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Převod selhal; data zůstala beze změny. Zkontrolujte připojení a zkuste to znovu.",
   "settingsDataManagement": "Správa dat",
   "settingsCloudSync": "Synchronizace v cloudu",
-  "cloudSyncIntro": "Propojte svůj účet Google a záznamy přivolání se budou automaticky zálohovat na Google Drive a synchronizovat mezi zařízeními.",
+  "cloudSyncIntro": "Propojte svůj účet Google a záznamy Revelation se budou automaticky zálohovat na Google Drive a synchronizovat mezi zařízeními.",
   "cloudSyncUnconfigured": "Toto sestavení nemá nakonfigurované přihlašovací údaje Google OAuth; synchronizace v cloudu není k dispozici.",
   "cloudSyncLink": "Propojit účet Google",
   "cloudSyncAwaitingConsent": "Prohlížeč byl otevřen. Dokončete autorizaci v prohlížeči...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Zatím žádné záznamy přivolání, není co stahovat",
+  "settingsRefetchItemImagesEmpty": "Zatím žádné záznamy Revelation, není co stahovat",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Zatím žádné záznamy přivolání, není co aktualizovat",
+  "settingsRefreshItemDataEmpty": "Zatím žádné záznamy Revelation, není co aktualizovat",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Potvrzení",
-  "confirmClearActiveBody": "Tímto trvale smažete všechny záznamy přivolání pro UID {uid}. Pro potvrzení zadejte UID:",
+  "confirmClearActiveBody": "Tímto trvale smažete všechny záznamy Revelation pro UID {uid}. Pro potvrzení zadejte UID:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Tímto trvale smažete záznamy přivolání všech účtů. Pro potvrzení zadejte DELETE:",
+  "confirmClearAllBody": "Tímto trvale smažete záznamy Revelation všech účtů. Pro potvrzení zadejte DELETE:",
   "confirmDelete": "Smazat",
   "confirmImport": "Importovat",
   "confirmExport": "Exportovat",

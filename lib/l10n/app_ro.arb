@@ -27,17 +27,17 @@
   "navOverview": "Prezentare generală",
   "navSettings": "Setări",
   "navContributors": "Contribuitori",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Nesincronizat",
   "footerLastUpdated": "Ultima actualizare: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Nicio înregistrare pentru acest banner",
   "emptyNoFilterMatch": "Nicio înregistrare nu corespunde filtrului curent",
-  "emptyNoGachaRecords": "Încă nu există înregistrări de convocări",
+  "emptyNoGachaRecords": "Încă nu există înregistrări de Revelation",
   "statsTotal": "Total trageri",
   "statsRankCount": "Număr {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Distribuția tipurilor",
   "statsNoData": "Nu există date",
   "kindUnknown": "Necunoscut",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Ora",
   "tableName": "Nume",
@@ -188,9 +188,9 @@
   "progressFetching": "Se preiau datele...",
   "progressDone": "Actualizare finalizată",
   "progressFailed": "Eșuat",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "În joc, deschideți Revelation Records și selectați o dată fiecare opțiune din lista „Revelation Type”.",
+  "progressCaptureFinish": "Gata, începe preluarea",
+  "progressCapturePremiereNote": "{pool}: nu mai apare în joc după {count} trageri. Dacă nu îl vedeți, apăsați Gata.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, pagina {page}, noi: {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Înregistrări de Revelation nepreluate de peste 6 luni: {names}. Jocul păstrează doar înregistrările din ultimele 6 luni, așa că pot lipsi înregistrări din perioada intermediară.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Înregistrările tot nu au putut fi preluate după o nouă captură. Este posibil ca serverul să fie temporar indisponibil. Încercați din nou mai târziu.",
-  "errorNoRecords": "Acest cont nu are încă înregistrări de convocări",
+  "errorNoRecords": "Acest cont nu are încă înregistrări de Revelation",
   "errorNetwork": "Conexiunea la rețea a eșuat. Verificați conexiunea și încercați din nou.",
   "errorUnexpected": "A apărut o eroare neașteptată. Încercați din nou mai târziu.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Pentru captură este necesar un certificat rădăcină. Încercați din nou și alegeți „Da” în fereastra Windows.",
+  "errorCaptureProxy": "Proxy-ul de sistem nu a putut fi setat. Exportați jurnalele pentru detalii.",
+  "errorCaptureStart": "Captura nu a putut fi pornită. Exportați jurnalele pentru detalii.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Actualizează\" to try again.",
   "pageOverviewTitle": "Prezentare generală (toate bannerele)",
-  "pageOverviewGachaSection": "Prezentare generală convocări",
+  "pageOverviewGachaSection": "Prezentare generală Revelation",
   "pageBannerRecordList": "Lista înregistrărilor",
   "rarityOverviewTitle": "Prezentare generală {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Limbă",
   "settingsLocaleSystem": "Ca sistemul",
   "settingsDataLanguage": "Limba datelor",
-  "settingsDataLanguageDesc": "Unifică limba de afișare a istoricului de convocări, independent de limba interfeței aplicației. După setare, datele actualizate sau importate sunt convertite în această limbă.",
+  "settingsDataLanguageDesc": "Unifică limba de afișare a istoricului de Revelation, independent de limba interfeței aplicației. După setare, datele actualizate sau importate sunt convertite în această limbă.",
   "settingsDataLanguageUnset": "Nesetată (fără conversie)",
   "settingsDataLanguageUnify": "Convertește acum limba datelor",
   "settingsDataLanguageUnifying": "Se convertește...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Conversia a eșuat; datele nu au fost modificate. Verificați conexiunea și încercați din nou.",
   "settingsDataManagement": "Gestionarea datelor",
   "settingsCloudSync": "Sincronizare în cloud",
-  "cloudSyncIntro": "Conectați contul Google pentru a face automat backup înregistrărilor de convocări în Google Drive și a menține mai multe dispozitive sincronizate.",
+  "cloudSyncIntro": "Conectați contul Google pentru a face automat backup înregistrărilor de Revelation în Google Drive și a menține mai multe dispozitive sincronizate.",
   "cloudSyncUnconfigured": "Această versiune nu are configurate credențiale Google OAuth; sincronizarea în cloud nu este disponibilă.",
   "cloudSyncLink": "Conectează contul Google",
   "cloudSyncAwaitingConsent": "S-a deschis browserul. Finalizați autorizarea în browser...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Încă nu există înregistrări de convocări, nu este nimic de repreluat",
+  "settingsRefetchItemImagesEmpty": "Încă nu există înregistrări de Revelation, nu este nimic de repreluat",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Încă nu există înregistrări de convocări, nu este nimic de actualizat",
+  "settingsRefreshItemDataEmpty": "Încă nu există înregistrări de Revelation, nu este nimic de actualizat",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Confirmare",
-  "confirmClearActiveBody": "Toate înregistrările de convocări pentru UID-ul {uid} vor fi șterse definitiv. Introduceți UID-ul pentru confirmare:",
+  "confirmClearActiveBody": "Toate înregistrările de Revelation pentru UID-ul {uid} vor fi șterse definitiv. Introduceți UID-ul pentru confirmare:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Înregistrările de convocări ale tuturor conturilor vor fi șterse definitiv. Introduceți DELETE pentru confirmare:",
+  "confirmClearAllBody": "Înregistrările de Revelation ale tuturor conturilor vor fi șterse definitiv. Introduceți DELETE pentru confirmare:",
   "confirmDelete": "Șterge",
   "confirmImport": "Importă",
   "confirmExport": "Exportă",

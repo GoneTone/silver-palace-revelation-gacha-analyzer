@@ -27,17 +27,17 @@
   "navOverview": "Yleiskatsaus",
   "navSettings": "Asetukset",
   "navContributors": "Tekijät",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Ei synkronoitu",
   "footerLastUpdated": "Päivitetty viimeksi: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Tällä bannerilla ei ole tapahtumia",
   "emptyNoFilterMatch": "Suodatinta vastaavia tapahtumia ei ole",
-  "emptyNoGachaRecords": "Convene-historiaa ei vielä ole",
+  "emptyNoGachaRecords": "Revelation-historiaa ei vielä ole",
   "statsTotal": "Vetoja yhteensä",
   "statsRankCount": "{star}-määrä",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Tyyppijakauma",
   "statsNoData": "Ei tietoja",
   "kindUnknown": "Tuntematon",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Aika",
   "tableName": "Nimi",
@@ -188,9 +188,9 @@
   "progressFetching": "Haetaan...",
   "progressDone": "Päivitys valmis",
   "progressFailed": "Epäonnistui",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Avaa pelissä Revelation Records ja valitse kerran jokainen vaihtoehto ”Revelation Type” -pudotusvalikosta.",
+  "progressCaptureFinish": "Valmis, aloita haku",
+  "progressCapturePremiereNote": "{pool}: piilotetaan pelissä {count} vedon jälkeen. Jos et näe sitä, paina Valmis.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banneri {index} / {total}, sivu {page}, uusia {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Revelation-historiaa ei ole haettu yli 6 kuukauteen: {names}. Peli säilyttää vain viimeisten 6 kuukauden tapahtumat, joten väliltä voi puuttua tapahtumia.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Tapahtumia ei saatu haettua uudelleensieppauksenkaan jälkeen. Palvelin voi olla tilapäisesti poissa käytöstä – yritä myöhemmin uudelleen.",
-  "errorNoRecords": "Tällä tilillä ei ole vielä Convene-historiaa",
+  "errorNoRecords": "Tällä tilillä ei ole vielä Revelation-historiaa",
   "errorNetwork": "Verkkoyhteys epäonnistui. Tarkista yhteys ja yritä uudelleen.",
   "errorUnexpected": "Tapahtui odottamaton virhe. Yritä myöhemmin uudelleen.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Sieppaukseen tarvitaan juurivarmenne. Yritä uudelleen ja valitse Windowsin kehotteessa ”Kyllä”.",
+  "errorCaptureProxy": "Järjestelmän välityspalvelinta ei voitu asettaa. Vie lokit nähdäksesi lisätiedot.",
+  "errorCaptureStart": "Sieppausta ei voitu aloittaa. Vie lokit nähdäksesi lisätiedot.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Päivitä\" to try again.",
   "pageOverviewTitle": "Yleiskatsaus (kaikki bannerit)",
-  "pageOverviewGachaSection": "Convene-yleiskatsaus",
+  "pageOverviewGachaSection": "Revelation-yleiskatsaus",
   "pageBannerRecordList": "Tapahtumaluettelo",
   "rarityOverviewTitle": "{star} – yleiskatsaus",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Kieli",
   "settingsLocaleSystem": "Järjestelmän mukaan",
   "settingsDataLanguage": "Tietojen kieli",
-  "settingsDataLanguageDesc": "Näyttää Convene-historian yhdellä kielellä sovelluksen käyttöliittymän kielestä riippumatta. Kun kieli on valittu, päivitetyt ja tuodut tiedot muunnetaan tälle kielelle.",
+  "settingsDataLanguageDesc": "Näyttää Revelation-historian yhdellä kielellä sovelluksen käyttöliittymän kielestä riippumatta. Kun kieli on valittu, päivitetyt ja tuodut tiedot muunnetaan tälle kielelle.",
   "settingsDataLanguageUnset": "Ei valittu (ei muunnosta)",
   "settingsDataLanguageUnify": "Muunna tietojen kieli nyt",
   "settingsDataLanguageUnifying": "Muunnetaan...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Muunnos epäonnistui, tietoja ei muutettu. Tarkista yhteys ja yritä uudelleen.",
   "settingsDataManagement": "Tietojen hallinta",
   "settingsCloudSync": "Pilvisynkronointi",
-  "cloudSyncIntro": "Yhdistä Google-tilisi, niin Convene-historia varmuuskopioidaan automaattisesti Google Driveen ja pidetään synkronoituna useilla laitteilla.",
+  "cloudSyncIntro": "Yhdistä Google-tilisi, niin Revelation-historia varmuuskopioidaan automaattisesti Google Driveen ja pidetään synkronoituna useilla laitteilla.",
   "cloudSyncUnconfigured": "Tähän versioon ei ole määritetty Google OAuth -tunnuksia, joten pilvisynkronointi ei ole käytettävissä.",
   "cloudSyncLink": "Yhdistä Google-tili",
   "cloudSyncAwaitingConsent": "Selain avattiin. Viimeistele valtuutus selaimessa...",
@@ -401,7 +401,7 @@
   "settingsAbout": "Tietoja",
   "gameNameWuwa": "Wuthering Waves Convene -analysaattori",
   "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
   },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
   "@gameNameGenshin": {
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Convene-historiaa ei vielä ole, ei mitään haettavaa",
+  "settingsRefetchItemImagesEmpty": "Revelation-historiaa ei vielä ole, ei mitään haettavaa",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Convene-historiaa ei vielä ole, ei mitään päivitettävää",
+  "settingsRefreshItemDataEmpty": "Revelation-historiaa ei vielä ole, ei mitään päivitettävää",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Vahvista",
-  "confirmClearActiveBody": "Tämä poistaa pysyvästi kaiken Convene-historian UID:ltä {uid}. Vahvista kirjoittamalla UID:",
+  "confirmClearActiveBody": "Tämä poistaa pysyvästi kaiken Revelation-historian UID:ltä {uid}. Vahvista kirjoittamalla UID:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Tämä poistaa pysyvästi kaikkien tilien Convene-historian. Vahvista kirjoittamalla DELETE:",
+  "confirmClearAllBody": "Tämä poistaa pysyvästi kaikkien tilien Revelation-historian. Vahvista kirjoittamalla DELETE:",
   "confirmDelete": "Poista",
   "confirmImport": "Tuo",
   "confirmExport": "Vie",

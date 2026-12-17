@@ -27,17 +27,17 @@
   "navOverview": "Resum",
   "navSettings": "Configuració",
   "navContributors": "Col·laboradors",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Sense sincronitzar",
   "footerLastUpdated": "Última actualització: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "No hi ha registres en aquest bàner",
   "emptyNoFilterMatch": "Cap registre no coincideix amb el filtre actual",
-  "emptyNoGachaRecords": "Encara no hi ha registres de convocacions",
+  "emptyNoGachaRecords": "Encara no hi ha registres de Revelation",
   "statsTotal": "Total de tirades",
   "statsRankCount": "Nombre de {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Distribució per tipus",
   "statsNoData": "No hi ha dades",
   "kindUnknown": "Desconegut",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Hora",
   "tableName": "Nom",
@@ -188,9 +188,9 @@
   "progressFetching": "S'està obtenint...",
   "progressDone": "Actualització completada",
   "progressFailed": "Error",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Al joc, obre Revelation Records i selecciona una vegada cada opció del desplegable «Revelation Type».",
+  "progressCaptureFinish": "Fet, comença a obtenir",
+  "progressCapturePremiereNote": "{pool}: deixa de mostrar-se al joc després de {count} tirades. Si no el veus, prem «Fet».",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Bàner {index} / {total}, pàgina {page}, {count} nous",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Registres de Revelation sense obtenir des de fa més de 6 mesos: {names}. El joc només conserva els registres dels últims 6 mesos, així que poden faltar registres del període intermedi.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Tot i tornar a capturar, no s'han pogut obtenir els registres. És possible que el servidor no estigui disponible temporalment. Torna-ho a provar més tard.",
-  "errorNoRecords": "Aquest compte encara no té registres de convocacions",
+  "errorNoRecords": "Aquest compte encara no té registres de Revelation",
   "errorNetwork": "Ha fallat la connexió de xarxa. Comprova la connexió i torna-ho a provar.",
   "errorUnexpected": "S'ha produït un error inesperat. Torna-ho a provar més tard.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Cal un certificat arrel per capturar. Torna-ho a provar i tria «Sí» a l'avís de Windows.",
+  "errorCaptureProxy": "No s'ha pogut configurar el servidor intermediari del sistema. Exporta els registres per veure'n els detalls.",
+  "errorCaptureStart": "No s'ha pogut iniciar la captura. Exporta els registres per veure'n els detalls.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Actualitza\" to try again.",
   "pageOverviewTitle": "Resum (tots els bàners)",
-  "pageOverviewGachaSection": "Resum de convocacions",
+  "pageOverviewGachaSection": "Resum de Revelation",
   "pageBannerRecordList": "Llista de registres",
   "rarityOverviewTitle": "Resum de {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Idioma",
   "settingsLocaleSystem": "Segons el sistema",
   "settingsDataLanguage": "Idioma de les dades",
-  "settingsDataLanguageDesc": "Unifica l'idioma en què es mostra l'historial de convocacions, independentment de l'idioma de la interfície. Un cop definit, les dades que actualitzis o importis es convertiran a aquest idioma.",
+  "settingsDataLanguageDesc": "Unifica l'idioma en què es mostra l'historial de Revelation, independentment de l'idioma de la interfície. Un cop definit, les dades que actualitzis o importis es convertiran a aquest idioma.",
   "settingsDataLanguageUnset": "No definit (sense conversió)",
   "settingsDataLanguageUnify": "Converteix ara l'idioma de les dades",
   "settingsDataLanguageUnifying": "S'està convertint...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Ha fallat la conversió; les dades no han canviat. Comprova la connexió i torna-ho a provar.",
   "settingsDataManagement": "Gestió de dades",
   "settingsCloudSync": "Sincronització al núvol",
-  "cloudSyncIntro": "Vincula el teu compte de Google per fer còpies de seguretat automàtiques dels registres de convocacions a Google Drive i mantenir diversos dispositius sincronitzats.",
+  "cloudSyncIntro": "Vincula el teu compte de Google per fer còpies de seguretat automàtiques dels registres de Revelation a Google Drive i mantenir diversos dispositius sincronitzats.",
   "cloudSyncUnconfigured": "Aquesta compilació no té credencials de Google OAuth configurades; la sincronització al núvol no està disponible.",
   "cloudSyncLink": "Vincula el compte de Google",
   "cloudSyncAwaitingConsent": "S'ha obert el navegador. Completa l'autorització al navegador...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Encara no hi ha registres de convocacions; no hi ha res per tornar a baixar",
+  "settingsRefetchItemImagesEmpty": "Encara no hi ha registres de Revelation; no hi ha res per tornar a baixar",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Encara no hi ha registres de convocacions; no hi ha res per actualitzar",
+  "settingsRefreshItemDataEmpty": "Encara no hi ha registres de Revelation; no hi ha res per actualitzar",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Confirmació",
-  "confirmClearActiveBody": "S'eliminaran permanentment tots els registres de convocacions de l'UID {uid}. Escriu l'UID per confirmar-ho:",
+  "confirmClearActiveBody": "S'eliminaran permanentment tots els registres de Revelation de l'UID {uid}. Escriu l'UID per confirmar-ho:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "S'eliminaran permanentment els registres de convocacions de tots els comptes. Escriu DELETE per confirmar-ho:",
+  "confirmClearAllBody": "S'eliminaran permanentment els registres de Revelation de tots els comptes. Escriu DELETE per confirmar-ho:",
   "confirmDelete": "Suprimeix",
   "confirmImport": "Importa",
   "confirmExport": "Exporta",

@@ -27,17 +27,17 @@
   "navOverview": "Επισκόπηση",
   "navSettings": "Ρυθμίσεις",
   "navContributors": "Συντελεστές",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Δεν έχει συγχρονιστεί",
   "footerLastUpdated": "Τελευταία ενημέρωση: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Δεν υπάρχουν εγγραφές για αυτό το banner",
   "emptyNoFilterMatch": "Καμία εγγραφή δεν ταιριάζει με το φίλτρο",
-  "emptyNoGachaRecords": "Δεν υπάρχει ακόμα ιστορικό Convene",
+  "emptyNoGachaRecords": "Δεν υπάρχει ακόμα ιστορικό Revelation",
   "statsTotal": "Σύνολο τραβηγμάτων",
   "statsRankCount": "Πλήθος {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Κατανομή τύπων",
   "statsNoData": "Χωρίς δεδομένα",
   "kindUnknown": "Άγνωστο",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Ώρα",
   "tableName": "Όνομα",
@@ -188,9 +188,9 @@
   "progressFetching": "Λήψη...",
   "progressDone": "Η ενημέρωση ολοκληρώθηκε",
   "progressFailed": "Απέτυχε",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Στο παιχνίδι, ανοίξτε το Revelation Records και επιλέξτε μία φορά κάθε επιλογή στο αναπτυσσόμενο μενού «Revelation Type».",
+  "progressCaptureFinish": "Τέλος, έναρξη λήψης",
+  "progressCapturePremiereNote": "{pool}: δεν εμφανίζεται πια στο παιχνίδι μετά από {count} τραβήγματα. Αν δεν το βλέπετε, πατήστε «Τέλος».",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, σελίδα {page}, νέα: {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Το ιστορικό Revelation δεν έχει ληφθεί για πάνω από 6 μήνες: {names}. Το παιχνίδι κρατά μόνο τις εγγραφές των τελευταίων 6 μηνών, οπότε ίσως λείπουν εγγραφές από το ενδιάμεσο διάστημα.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Δεν ήταν δυνατή η λήψη των εγγραφών ούτε μετά από νέα καταγραφή. Ο διακομιστής ίσως δεν είναι προσωρινά διαθέσιμος. Δοκιμάστε ξανά αργότερα.",
-  "errorNoRecords": "Αυτός ο λογαριασμός δεν έχει ακόμα ιστορικό Convene",
+  "errorNoRecords": "Αυτός ο λογαριασμός δεν έχει ακόμα ιστορικό Revelation",
   "errorNetwork": "Η σύνδεση δικτύου απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "errorUnexpected": "Παρουσιάστηκε μη αναμενόμενο σφάλμα. Δοκιμάστε ξανά αργότερα.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Για την καταγραφή απαιτείται πιστοποιητικό ρίζας. Δοκιμάστε ξανά και επιλέξτε «Ναι» στο παράθυρο των Windows.",
+  "errorCaptureProxy": "Δεν ήταν δυνατή η ρύθμιση του διακομιστή μεσολάβησης του συστήματος. Εξαγάγετε τα αρχεία καταγραφής για λεπτομέρειες.",
+  "errorCaptureStart": "Δεν ήταν δυνατή η έναρξη της καταγραφής. Εξαγάγετε τα αρχεία καταγραφής για λεπτομέρειες.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Ενημέρωση\" to try again.",
   "pageOverviewTitle": "Επισκόπηση (όλα τα banner)",
-  "pageOverviewGachaSection": "Επισκόπηση Convene",
+  "pageOverviewGachaSection": "Επισκόπηση Revelation",
   "pageBannerRecordList": "Λίστα εγγραφών",
   "rarityOverviewTitle": "Επισκόπηση {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Γλώσσα",
   "settingsLocaleSystem": "Σύμφωνα με το σύστημα",
   "settingsDataLanguage": "Γλώσσα δεδομένων",
-  "settingsDataLanguageDesc": "Εμφανίζει το ιστορικό Convene σε μία ενιαία γλώσσα, ανεξάρτητα από τη γλώσσα της εφαρμογής. Μόλις οριστεί, τα δεδομένα μετατρέπονται σε αυτή τη γλώσσα κατά την ενημέρωση ή την εισαγωγή.",
+  "settingsDataLanguageDesc": "Εμφανίζει το ιστορικό Revelation σε μία ενιαία γλώσσα, ανεξάρτητα από τη γλώσσα της εφαρμογής. Μόλις οριστεί, τα δεδομένα μετατρέπονται σε αυτή τη γλώσσα κατά την ενημέρωση ή την εισαγωγή.",
   "settingsDataLanguageUnset": "Δεν έχει οριστεί (χωρίς μετατροπή)",
   "settingsDataLanguageUnify": "Μετατροπή γλώσσας δεδομένων τώρα",
   "settingsDataLanguageUnifying": "Μετατροπή...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Η μετατροπή απέτυχε. Τα δεδομένα δεν άλλαξαν. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "settingsDataManagement": "Διαχείριση δεδομένων",
   "settingsCloudSync": "Συγχρονισμός στο cloud",
-  "cloudSyncIntro": "Συνδέστε τον λογαριασμό σας Google για αυτόματη δημιουργία αντιγράφων ασφαλείας του ιστορικού Convene στο Google Drive και συγχρονισμό μεταξύ πολλών συσκευών.",
+  "cloudSyncIntro": "Συνδέστε τον λογαριασμό σας Google για αυτόματη δημιουργία αντιγράφων ασφαλείας του ιστορικού Revelation στο Google Drive και συγχρονισμό μεταξύ πολλών συσκευών.",
   "cloudSyncUnconfigured": "Σε αυτή την έκδοση δεν έχουν ρυθμιστεί διαπιστευτήρια Google OAuth. Ο συγχρονισμός στο cloud δεν είναι διαθέσιμος.",
   "cloudSyncLink": "Σύνδεση λογαριασμού Google",
   "cloudSyncAwaitingConsent": "Το πρόγραμμα περιήγησης άνοιξε. Ολοκληρώστε την εξουσιοδότηση στο πρόγραμμα περιήγησης...",
@@ -401,7 +401,7 @@
   "settingsAbout": "Σχετικά",
   "gameNameWuwa": "Αναλυτής Convene για Wuthering Waves",
   "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
   },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
   "@gameNameGenshin": {
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Δεν υπάρχει ακόμα ιστορικό Convene, δεν υπάρχει τίποτα για λήψη",
+  "settingsRefetchItemImagesEmpty": "Δεν υπάρχει ακόμα ιστορικό Revelation, δεν υπάρχει τίποτα για λήψη",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Δεν υπάρχει ακόμα ιστορικό Convene, δεν υπάρχει τίποτα για ενημέρωση",
+  "settingsRefreshItemDataEmpty": "Δεν υπάρχει ακόμα ιστορικό Revelation, δεν υπάρχει τίποτα για ενημέρωση",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Επιβεβαίωση",
-  "confirmClearActiveBody": "Θα διαγραφεί οριστικά όλο το ιστορικό Convene για το UID {uid}. Πληκτρολογήστε το UID για επιβεβαίωση:",
+  "confirmClearActiveBody": "Θα διαγραφεί οριστικά όλο το ιστορικό Revelation για το UID {uid}. Πληκτρολογήστε το UID για επιβεβαίωση:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Θα διαγραφεί οριστικά το ιστορικό Convene όλων των λογαριασμών. Πληκτρολογήστε DELETE για επιβεβαίωση:",
+  "confirmClearAllBody": "Θα διαγραφεί οριστικά το ιστορικό Revelation όλων των λογαριασμών. Πληκτρολογήστε DELETE για επιβεβαίωση:",
   "confirmDelete": "Διαγραφή",
   "confirmImport": "Εισαγωγή",
   "confirmExport": "Εξαγωγή",

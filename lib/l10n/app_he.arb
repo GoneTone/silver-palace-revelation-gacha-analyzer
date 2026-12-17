@@ -27,17 +27,17 @@
   "navOverview": "סקירה כללית",
   "navSettings": "הגדרות",
   "navContributors": "תורמים",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "לא סונכרן",
   "footerLastUpdated": "עדכון אחרון: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "אין רשומות בבאנר הזה",
   "emptyNoFilterMatch": "אין רשומות שתואמות לסינון הנוכחי",
-  "emptyNoGachaRecords": "עדיין אין רשומות זימון",
+  "emptyNoGachaRecords": "עדיין אין רשומות Revelation",
   "statsTotal": "סך המשיכות",
   "statsRankCount": "מספר {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "התפלגות סוגים",
   "statsNoData": "אין נתונים",
   "kindUnknown": "לא ידוע",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "זמן",
   "tableName": "שם",
@@ -188,9 +188,9 @@
   "progressFetching": "מאחזר...",
   "progressDone": "העדכון הושלם",
   "progressFailed": "נכשל",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "במשחק, פתחו את Revelation Records ובחרו פעם אחת כל אפשרות בתפריט הנפתח \"Revelation Type\".",
+  "progressCaptureFinish": "סיום, התחלת אחזור",
+  "progressCapturePremiereNote": "{pool}: מוסתר במשחק אחרי {count} משיכות. אם אינכם רואים אותו, לחצו על \"סיום\".",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "באנר {index} / {total}, עמוד {page}, חדשות: {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ רשומות Revelation לא אוחזרו יותר מ-6 חודשים: {names}. המשחק שומר רק את הרשומות של 6 החודשים האחרונים, ולכן ייתכן שחסרות רשומות מהתקופה שבאמצע.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "עדיין לא ניתן לאחזר רשומות גם אחרי לכידה מחדש. ייתכן שהשרת אינו זמין זמנית. נסו שוב מאוחר יותר.",
-  "errorNoRecords": "לחשבון הזה עדיין אין רשומות זימון",
+  "errorNoRecords": "לחשבון הזה עדיין אין רשומות Revelation",
   "errorNetwork": "החיבור לרשת נכשל. בדקו את החיבור ונסו שוב.",
   "errorUnexpected": "אירעה שגיאה לא צפויה. נסו שוב מאוחר יותר.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "נדרש אישור בסיס לצורך הלכידה. נסו שוב ובחרו \"כן\" בחלון של Windows.",
+  "errorCaptureProxy": "לא ניתן היה להגדיר את שרת ה-Proxy של המערכת. ייצאו את היומנים לפרטים.",
+  "errorCaptureStart": "לא ניתן היה להתחיל את הלכידה. ייצאו את היומנים לפרטים.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"עדכון\" to try again.",
   "pageOverviewTitle": "סקירה כללית (כל הבאנרים)",
-  "pageOverviewGachaSection": "סקירת זימונים",
+  "pageOverviewGachaSection": "סקירת Revelation",
   "pageBannerRecordList": "רשימת רשומות",
   "rarityOverviewTitle": "סקירת {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "שפה",
   "settingsLocaleSystem": "לפי המערכת",
   "settingsDataLanguage": "שפת הנתונים",
-  "settingsDataLanguageDesc": "אחידות שפת התצוגה של היסטוריית הזימונים, ללא תלות בשפת הממשק של האפליקציה. לאחר ההגדרה, עדכון או ייבוא של נתונים ימירו אותם לשפה זו.",
+  "settingsDataLanguageDesc": "אחידות שפת התצוגה של היסטוריית Revelation, ללא תלות בשפת הממשק של האפליקציה. לאחר ההגדרה, עדכון או ייבוא של נתונים ימירו אותם לשפה זו.",
   "settingsDataLanguageUnset": "לא הוגדרה (ללא המרה)",
   "settingsDataLanguageUnify": "המרת שפת הנתונים עכשיו",
   "settingsDataLanguageUnifying": "ממיר...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "ההמרה נכשלה והנתונים לא השתנו. בדקו את החיבור ונסו שוב.",
   "settingsDataManagement": "ניהול נתונים",
   "settingsCloudSync": "סנכרון בענן",
-  "cloudSyncIntro": "קשרו את חשבון Google שלכם כדי לגבות אוטומטית את רשומות הזימון ל-Google Drive ולשמור על סנכרון בין כמה מכשירים.",
+  "cloudSyncIntro": "קשרו את חשבון Google שלכם כדי לגבות אוטומטית את רשומות Revelation ל-Google Drive ולשמור על סנכרון בין כמה מכשירים.",
   "cloudSyncUnconfigured": "בגרסה זו לא הוגדרו פרטי OAuth של Google, ולכן סנכרון בענן אינו זמין.",
   "cloudSyncLink": "קישור חשבון Google",
   "cloudSyncAwaitingConsent": "הדפדפן נפתח. השלימו את ההרשאה בדפדפן...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "עדיין אין רשומות זימון, אין מה לאחזר מחדש",
+  "settingsRefetchItemImagesEmpty": "עדיין אין רשומות Revelation, אין מה לאחזר מחדש",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "עדיין אין רשומות זימון, אין מה לעדכן",
+  "settingsRefreshItemDataEmpty": "עדיין אין רשומות Revelation, אין מה לעדכן",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "אישור",
-  "confirmClearActiveBody": "פעולה זו תמחק לצמיתות את כל רשומות הזימון של UID {uid}. הקלידו את ה-UID לאישור:",
+  "confirmClearActiveBody": "פעולה זו תמחק לצמיתות את כל רשומות Revelation של UID {uid}. הקלידו את ה-UID לאישור:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "פעולה זו תמחק לצמיתות את רשומות הזימון של כל החשבונות. הקלידו DELETE לאישור:",
+  "confirmClearAllBody": "פעולה זו תמחק לצמיתות את רשומות Revelation של כל החשבונות. הקלידו DELETE לאישור:",
   "confirmDelete": "מחיקה",
   "confirmImport": "ייבוא",
   "confirmExport": "ייצוא",

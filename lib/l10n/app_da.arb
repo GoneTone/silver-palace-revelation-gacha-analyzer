@@ -27,17 +27,17 @@
   "navOverview": "Oversigt",
   "navSettings": "Indstillinger",
   "navContributors": "Bidragydere",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Ikke synkroniseret",
   "footerLastUpdated": "Senest opdateret: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Ingen poster for dette banner",
   "emptyNoFilterMatch": "Ingen poster matcher det aktuelle filter",
-  "emptyNoGachaRecords": "Ingen Convene-poster endnu",
+  "emptyNoGachaRecords": "Ingen Revelation-poster endnu",
   "statsTotal": "Pulls i alt",
   "statsRankCount": "Antal {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Fordeling efter type",
   "statsNoData": "Ingen data",
   "kindUnknown": "Ukendt",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Tid",
   "tableName": "Navn",
@@ -188,9 +188,9 @@
   "progressFetching": "Henter...",
   "progressDone": "Opdatering fuldført",
   "progressFailed": "Mislykkedes",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Åbn Revelation Records i spillet, og vælg hver mulighed i rullemenuen “Revelation Type” én gang.",
+  "progressCaptureFinish": "Færdig, start hentning",
+  "progressCapturePremiereNote": "{pool}: skjules i spillet efter {count} pulls. Tryk på Færdig, hvis du ikke kan se den.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, side {page}, {count} nye",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Revelation-poster er ikke hentet i over 6 måneder: {names}. Spillet gemmer kun posterne fra de seneste 6 måneder, så poster fra perioden imellem kan mangle.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Posterne kunne stadig ikke hentes efter ny opsnapning. Serveren er muligvis midlertidigt utilgængelig. Prøv igen senere.",
-  "errorNoRecords": "Denne konto har ingen Convene-poster endnu",
+  "errorNoRecords": "Denne konto har ingen Revelation-poster endnu",
   "errorNetwork": "Netværksforbindelsen mislykkedes. Tjek din forbindelse, og prøv igen.",
   "errorUnexpected": "Der opstod en uventet fejl. Prøv igen senere.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Der kræves et rodcertifikat for at opsnappe. Prøv igen, og vælg “Ja” i Windows-dialogen.",
+  "errorCaptureProxy": "Systemproxyen kunne ikke indstilles. Eksportér logs for at se detaljer.",
+  "errorCaptureStart": "Opsnapningen kunne ikke startes. Eksportér logs for at se detaljer.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Opdater\" to try again.",
   "pageOverviewTitle": "Oversigt (alle bannere)",
-  "pageOverviewGachaSection": "Convene-oversigt",
+  "pageOverviewGachaSection": "Revelation-oversigt",
   "pageBannerRecordList": "Postliste",
   "rarityOverviewTitle": "Oversigt over {star}",
   "@rarityOverviewTitle": {
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Konverteringen mislykkedes; data er uændrede. Tjek din forbindelse, og prøv igen.",
   "settingsDataManagement": "Datahåndtering",
   "settingsCloudSync": "Cloudsynkronisering",
-  "cloudSyncIntro": "Tilknyt din Google-konto for automatisk at sikkerhedskopiere Convene-poster til dit Google Drive og holde flere enheder synkroniseret.",
+  "cloudSyncIntro": "Tilknyt din Google-konto for automatisk at sikkerhedskopiere Revelation-poster til dit Google Drive og holde flere enheder synkroniseret.",
   "cloudSyncUnconfigured": "Denne build har ingen Google OAuth-loginoplysninger; cloudsynkronisering er ikke tilgængelig.",
   "cloudSyncLink": "Tilknyt Google-konto",
   "cloudSyncAwaitingConsent": "Browseren er åbnet. Fuldfør godkendelsen i din browser...",
@@ -401,7 +401,7 @@
   "settingsAbout": "Om",
   "gameNameWuwa": "Wuthering Waves Convene Gacha Analyzer",
   "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
+    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
   },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
   "@gameNameGenshin": {
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Bekræft",
-  "confirmClearActiveBody": "Dette sletter permanent alle Convene-poster for UID {uid}. Skriv UID'et for at bekræfte:",
+  "confirmClearActiveBody": "Dette sletter permanent alle Revelation-poster for UID {uid}. Skriv UID'et for at bekræfte:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Dette sletter permanent Convene-posterne for alle konti. Skriv DELETE for at bekræfte:",
+  "confirmClearAllBody": "Dette sletter permanent Revelation-posterne for alle konti. Skriv DELETE for at bekræfte:",
   "confirmDelete": "Slet",
   "confirmImport": "Importér",
   "confirmExport": "Eksportér",

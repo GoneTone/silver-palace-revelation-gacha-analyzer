@@ -27,17 +27,17 @@
   "navOverview": "Panoramica",
   "navSettings": "Impostazioni",
   "navContributors": "Collaboratori",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Non sincronizzato",
   "footerLastUpdated": "Ultimo aggiornamento: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Nessun record per questo banner",
   "emptyNoFilterMatch": "Nessun record corrisponde al filtro attuale",
-  "emptyNoGachaRecords": "Nessuna convocazione registrata",
+  "emptyNoGachaRecords": "Nessun record di Revelation",
   "statsTotal": "Tiri totali",
   "statsRankCount": "Numero di {star}",
   "@statsRankCount": {
@@ -132,8 +132,8 @@
   "statsItemTypeDistribution": "Distribuzione per tipo",
   "statsNoData": "Nessun dato",
   "kindUnknown": "Sconosciuto",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
   "tableTime": "Data",
   "tableName": "Nome",
@@ -188,9 +188,9 @@
   "progressFetching": "Recupero in corso...",
   "progressDone": "Aggiornamento completato",
   "progressFailed": "Non riuscito",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Nel gioco, apri Revelation Records e seleziona una volta ogni opzione del menu a tendina «Revelation Type».",
+  "progressCaptureFinish": "Fatto, avvia il recupero",
+  "progressCapturePremiereNote": "{pool}: non compare più nel gioco dopo {count} tiri. Se non lo vedi, premi «Fatto».",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, pagina {page}, {count} nuovi",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Record di Revelation non recuperati da oltre 6 mesi: {names}. Il gioco conserva solo i record degli ultimi 6 mesi, quindi potrebbero mancare record del periodo intermedio.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Impossibile recuperare i record anche dopo una nuova acquisizione. Il server potrebbe essere temporaneamente non disponibile, riprova più tardi.",
-  "errorNoRecords": "Questo account non ha ancora convocazioni registrate",
+  "errorNoRecords": "Questo account non ha ancora record di Revelation",
   "errorNetwork": "Connessione di rete non riuscita. Controlla la connessione e riprova.",
   "errorUnexpected": "Si è verificato un errore imprevisto. Riprova più tardi.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Per l'acquisizione serve un certificato radice. Riprova e scegli «Sì» nella richiesta di Windows.",
+  "errorCaptureProxy": "Impossibile impostare il proxy di sistema. Esporta i log per i dettagli.",
+  "errorCaptureStart": "Impossibile avviare l'acquisizione. Esporta i log per i dettagli.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Aggiorna\" to try again.",
   "pageOverviewTitle": "Panoramica (tutti i banner)",
-  "pageOverviewGachaSection": "Panoramica convocazioni",
+  "pageOverviewGachaSection": "Panoramica Revelation",
   "pageBannerRecordList": "Elenco record",
   "rarityOverviewTitle": "Panoramica {star}",
   "@rarityOverviewTitle": {
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Conversione non riuscita, dati invariati. Controlla la connessione e riprova.",
   "settingsDataManagement": "Gestione dati",
   "settingsCloudSync": "Sincronizzazione cloud",
-  "cloudSyncIntro": "Collega il tuo account Google per eseguire automaticamente il backup delle convocazioni su Google Drive e mantenere sincronizzati più dispositivi.",
+  "cloudSyncIntro": "Collega il tuo account Google per eseguire automaticamente il backup dei record di Revelation su Google Drive e mantenere sincronizzati più dispositivi.",
   "cloudSyncUnconfigured": "Questa build non ha credenziali Google OAuth configurate; la sincronizzazione cloud non è disponibile.",
   "cloudSyncLink": "Collega account Google",
   "cloudSyncAwaitingConsent": "Browser aperto. Completa l'autorizzazione nel browser...",
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Conferma",
-  "confirmClearActiveBody": "Verranno eliminate definitivamente tutte le convocazioni dell'UID {uid}. Digita l'UID per confermare:",
+  "confirmClearActiveBody": "Verranno eliminate definitivamente tutti i record di Revelation dell'UID {uid}. Digita l'UID per confermare:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Verranno eliminate definitivamente le convocazioni di tutti gli account. Digita DELETE per confermare:",
+  "confirmClearAllBody": "Verranno eliminate definitivamente i record di Revelation di tutti gli account. Digita DELETE per confermare:",
   "confirmDelete": "Elimina",
   "confirmImport": "Importa",
   "confirmExport": "Esporta",
