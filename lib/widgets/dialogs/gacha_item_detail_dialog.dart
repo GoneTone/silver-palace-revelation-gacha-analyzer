@@ -11,7 +11,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_cache_usage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
@@ -49,15 +48,15 @@ bool hasItemDetailContent(WidgetRef ref, GachaRecord record) {
   ).existsSync();
 }
 
-/// 物品詳情 dialog：title 為 icon + 名稱；content 為 chip 切換器（造型 / Icon）。
+/// 物品詳情 dialog：標題區為 icon、名稱、稱號、介紹與標籤；content 為圖庫 chip 切換器。
 ///
-/// chip 順序固定「造型（依序，每個 skin 一個）→ Icon（永遠最後）」。只有一個 chip（如武器只有 icon）時自動隱藏 chip 列、直接放大顯示
-/// 該圖。造型 chip 的圖下方顯示該造型的 Name／SubDecName／BgDescription。
+/// chip 順序固定「圖庫（網站詳情頁的圖片，依序）→ Icon（永遠最後）」。只有一個 chip
+/// （例如沒有詳情只有 icon）時自動隱藏 chip 列、直接放大顯示該圖。
 class GachaItemDetailDialog extends ConsumerStatefulWidget {
   /// 建立 [GachaItemDetailDialog]。
   const GachaItemDetailDialog({super.key, required this.record});
 
-  /// 要顯示的喚取 record。
+  /// 要顯示的破幕紀錄。
   final GachaRecord record;
 
   @override
@@ -155,7 +154,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
     _precachedPaths.remove(e.file.path);
     setState(() => _loadStates[e.file.path] = const _ImageLoading());
     switch (e.kind) {
-      case _ChipKind.skin:
+      case _ChipKind.gallery:
         unawaited(_fetchAndCache(url: e.url, file: e.file));
       case _ChipKind.icon:
         unawaited(_refetchIcon(url: e.url, file: e.file));
@@ -439,7 +438,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
     );
   }
 
-  /// 詳情 dialog 用的 HTML 樣式（簡介與造型說明共用）：body 字級 bodyMedium、弱色、
+  /// 詳情 dialog 簡介用的 HTML 樣式：body 字級 bodyMedium、弱色、
   /// margin/padding 歸零；`<p>` margin 歸零。
   Map<String, Style> _detailHtmlStyle(ThemeData theme) => {
     'body': Style(
@@ -451,7 +450,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
     'p': Style(margin: Margins.zero),
   };
 
-  /// 詳情 dialog 用的 HTML 區塊（簡介與造型說明共用）：套 [_detailHtmlStyle]，並以
+  /// 詳情 dialog 簡介用的 HTML 區塊：套 [_detailHtmlStyle]，並以
   /// [DefaultTextStyle] 把環境字級重置為 bodyMedium。
   ///
   /// flutter_html 會以 `DefaultTextStyle.of(context)` 當作 root 行高來源。簡介位於
@@ -459,7 +458,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
   /// 會讓單行說明文字在第一行上方多塞約 8px leading、換行時卻貼齊，造成「換行／不換
   /// 行」與標題的間距不一致。改用 bodyMedium 當 root 後，單行與多行皆貼齊（間距一致）。
   ///
-  /// 內容是 encore 的遊戲資料（中、英、日、韓等皆由左往右），固定由左往右排；否則在
+  /// 內容是網站的遊戲資料（中、英、日、韓等皆由左往右），固定由左往右排；否則在
   /// 由右往左的介面語言下，句末標點會跑到行首。
   Widget _detailHtml(ThemeData theme, String data) => Directionality(
     textDirection: TextDirection.ltr,
@@ -505,6 +504,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
         (entry?.detailByLang.isNotEmpty == true
             ? entry!.detailByLang.values.first
             : null);
+    final title = detail?.title ?? '';
     final intro = detail?.intro ?? '';
     final tags = detail?.tags ?? const <String>[];
     final galleryImages = detail?.gallery ?? const <ItemGalleryImage>[];
@@ -521,10 +521,11 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       if (f.existsSync()) iconFile = f;
     }
 
-    // chip 順序：造型（依序，每個 skin 一個）→ Icon（永遠最後）。
+    // chip 順序：圖庫（依序）→ Icon（永遠最後）。
     final chipEntries = <_ImageChipEntry>[];
     for (final image in galleryImages) {
       if (image.url.isEmpty) continue;
+      // 網站圖片沒有標題時用第幾張當 chip 文字。
       final f = itemIllustrationCacheFile(
         baseDir: cacheDir,
         resourceId: record.resourceId,
@@ -534,10 +535,10 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
         _ImageChipEntry(
           label: image.label.isNotEmpty
               ? image.label
-              : l.galleryIllustrationLabel,
+              : '${chipEntries.length + 1}',
           url: image.url,
           file: f,
-          kind: _ChipKind.skin,
+          kind: _ChipKind.gallery,
         ),
       );
     }
@@ -552,13 +553,13 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       );
     }
 
-    // 同步 _loadStates：icon 永遠 ready；造型圖本地有檔→ready，否則 loading + 背景取圖。
+    // 同步 _loadStates：icon 永遠 ready；圖庫圖本地有檔→ready，否則 loading + 背景取圖。
     for (final ce in chipEntries) {
       if (_loadStates.containsKey(ce.file.path)) continue;
       switch (ce.kind) {
         case _ChipKind.icon:
           _loadStates[ce.file.path] = _ImageReady(ce.file);
-        case _ChipKind.skin:
+        case _ChipKind.gallery:
           if (ce.file.existsSync()) {
             _loadStates[ce.file.path] = _ImageReady(ce.file);
           } else {
@@ -632,6 +633,15 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
+              if (title.isNotEmpty)
+                Text(
+                  title,
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: tokens.textSecondary,
+                  ),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
               if (intro.trim().isNotEmpty)
                 Padding(
                   // 名稱與簡介間留一點間距，避免兩者貼齊（2dp，無對應 token 故用字面值）。
@@ -713,14 +723,14 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       ],
     );
     final sourceId = entry?.sourceId;
+    final kind = entry?.kind;
     final actions = <Widget>[
       // 對不到網站物品時沒有頁面可開。
-      if (sourceId != null)
+      if (sourceId != null && kind != null)
         TextButton.icon(
           icon: const Icon(Icons.open_in_new, size: 18),
-          label: Text(l.actionViewOnEncore),
+          label: Text(l.actionViewOnSite),
           onPressed: () {
-            final kind = itemTypeKeyOf(record, index);
             _log.info('open site page kind=$kind sourceId=$sourceId');
             openExternalUrl(
               Uri.parse(spItemPageUrl(sourceId: sourceId, kind: kind)),
@@ -796,7 +806,7 @@ List<String> _tagsFor(
 
 /// 可直向捲動的詳情區塊，附捲動提示：常駐捲軸，下方還有內容時疊底部漸層與「往下捲」圓鈕。
 ///
-/// 兩欄的左欄與單欄限高的簡介／造型說明共用。高度跟著內容走（不撐滿上限），所以短內容
+/// 兩欄的左欄與單欄限高的簡介共用。高度跟著內容走（不撐滿上限），所以短內容
 /// 不會多出空白。
 class _ScrollHintBox extends StatefulWidget {
   /// 建立 [_ScrollHintBox]。
@@ -843,7 +853,7 @@ class _ScrollHintBoxState extends State<_ScrollHintBox> {
   @override
   Widget build(BuildContext context) {
     final tokens = Theme.of(context).gacha;
-    // 內容尺寸變動（切換造型、Html 排版完成）不會觸發 controller listener，改靠
+    // 內容尺寸變動（切換圖片、Html 排版完成）不會觸發 controller listener，改靠
     // metrics 通知重算。
     return NotificationListener<ScrollMetricsNotification>(
       onNotification: (_) {
@@ -955,10 +965,10 @@ class _PageDots extends StatelessWidget {
   }
 }
 
-/// chip 類別 — icon 永遠 ready（已快取），造型走 lazy。
+/// chip 類別 — icon 永遠 ready（已快取），圖庫圖走 lazy。
 enum _ChipKind {
-  /// 造型 formation 大圖（URL 取自 per-lang 詳情 [ItemDetailL10n.skins]，lazy 下載）。
-  skin,
+  /// 網站詳情頁的圖片（URL 取自 per-lang 詳情 [ItemDetailL10n.gallery]，lazy 下載）。
+  gallery,
 
   /// entry.iconUrl（已預下載，永遠 ready，永遠排最後）。
   icon,
@@ -980,7 +990,7 @@ class _ImageChipEntry {
   /// 該 chip 對應的遠端 URL。
   final String url;
 
-  /// 該 chip 對應的本地 cache 檔（造型圖可能尚未存在）。
+  /// 該 chip 對應的本地 cache 檔（圖庫圖可能尚未存在）。
   final File file;
 
   /// chip 類別。

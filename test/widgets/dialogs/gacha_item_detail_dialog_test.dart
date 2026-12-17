@@ -18,16 +18,21 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/file_access.dar
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_save.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/sp_page_parser.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gallery_chip_bar.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/zoomable_image_overlay.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/scroll/scroll_affordance.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
+import '../../helpers/fake_url_launcher.dart';
 import '../../helpers/gacha_record_helpers.dart';
+import '../../helpers/sp_fixtures.dart';
 
 GachaRecord _rec({
   required String name,
@@ -151,6 +156,7 @@ void main() {
               noImage: true,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
       });
       expect(await checkContent(tester, _rec(name: 'X')), isFalse);
@@ -166,6 +172,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
       });
       expect(await checkContent(tester, _rec(name: 'X')), isFalse);
@@ -182,6 +189,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -203,7 +211,7 @@ void main() {
       UncontrolledProviderScope(
         container: container,
         child: MaterialApp(
-          // 鎖繁中：立繪／圖示／encore 連結等斷言均比對 app_zh.arb 文案。
+          // 鎖繁中：圖示 chip、網站連結等斷言均比對 app_zh.arb 文案。
           locale: const Locale('zh'),
           theme: theme ?? buildDarkTheme(),
           localizationsDelegates: appLocalizationsDelegates,
@@ -237,6 +245,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -306,6 +315,7 @@ void main() {
           noImage: false,
           permanentNoImage: false,
           sourceId: 11051501,
+          kind: kItemKindCharacter,
         );
         await notifier.mergeItemDetail(
           resourceId: syntheticResourceIdForName('LongIntro'),
@@ -357,6 +367,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
         iconFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -390,6 +401,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
         await container
             .read(itemImageIndexProvider.notifier)
@@ -434,7 +446,7 @@ void main() {
     });
   });
 
-  group('GachaItemDetailDialog 詳情（intro + tags + encore link）', () {
+  group('GachaItemDetailDialog 詳情（稱號、標籤、圖庫、網站連結）', () {
     /// 在 index 寫入 [resourceId] 的 icon（並建立 icon cache 檔）＋ [lang] 的詳情。
     Future<void> seedWithDetail(
       WidgetTester tester, {
@@ -442,6 +454,7 @@ void main() {
       required String lang,
       required ItemDetailL10n detail,
       String iconUrl = 'https://cdn.example.com/x_icon.png',
+      String kind = kItemKindCharacter,
     }) async {
       await tester.runAsync(() async {
         await container
@@ -452,6 +465,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kind,
             );
         await container
             .read(itemImageIndexProvider.notifier)
@@ -469,121 +483,148 @@ void main() {
       });
     }
 
+    /// 用網站樣本 [page] 解析出的 [lang] 詳情。
+    ItemDetailL10n fixtureDetail(String page, String kind, String lang) =>
+        parseItemPage(spFixture(page), kind: kind)[lang]!;
+
+    /// 寫入 [name] 的 icon（類型 [kind]）與 [lang] 詳情，重建 container 後開啟詳情；
+    /// 圖庫圖片的下載永不完成，測試不連網。
+    Future<void> openWith(
+      WidgetTester tester, {
+      required String name,
+      required String lang,
+      required ItemDetailL10n detail,
+      String kind = kItemKindCharacter,
+    }) async {
+      await seedWithDetail(
+        tester,
+        resourceId: syntheticResourceIdForName(name),
+        lang: lang,
+        detail: detail,
+        kind: kind,
+      );
+      rebuildContainer(fetcher: _HangingFetcher());
+      await tester.runAsync(loadIndex);
+      await pumpDialog(tester, _rec(name: name, languageCode: lang));
+    }
+
+    testWidgets('shows title and tags for a character', (tester) async {
+      await openWith(
+        tester,
+        name: 'Ashley',
+        lang: 'en',
+        detail: fixtureDetail('character_1501.html', kItemKindCharacter, 'en'),
+      );
+      expect(find.text('Ashley'), findsOneWidget);
+      expect(find.text('Cinderella'), findsOneWidget);
+      expect(
+        tester.getRect(find.text('Cinderella')).top,
+        greaterThanOrEqualTo(tester.getRect(find.text('Ashley')).bottom),
+      );
+      for (final tag in ['5★', 'Ignis', 'Outlaw', 'Skill Striker']) {
+        expect(_chipWithText(tag), findsOneWidget, reason: tag);
+      }
+      expect(find.byType(Html), findsOneWidget);
+    });
+
+    testWidgets('shows stat tag and story for a motive', (tester) async {
+      await openWith(
+        tester,
+        name: '灰姑娘之謎',
+        lang: 'zh-Hant',
+        kind: kItemKindWeapon,
+        detail: fixtureDetail(
+          'motive_12052002.html',
+          kItemKindWeapon,
+          'zh-Hant',
+        ),
+      );
+      expect(_chipWithText('護衛'), findsOneWidget);
+      expect(_chipWithText('攻擊力百分比 · 14.00%'), findsOneWidget);
+      expect(
+        tester.widget<Html>(find.byType(Html)).data,
+        startsWith('「多實用的舊圍裙！'),
+      );
+    });
+
     testWidgets(
-      '角色（record lang 有詳情）→ Html + 5★/標籤 chips + 圖庫/圖示 chip + encore link',
+      'lists one gallery chip per image with the stripped label, then the icon',
       (tester) async {
-        const iconUrl = 'https://cdn.example.com/c_icon.png';
-        const illustUrl = 'https://cdn.example.com/c_illust.png';
-        await tester.runAsync(() async {
-          await container
-              .read(itemImageIndexProvider.notifier)
-              .mergeIcon(
-                resourceId: syntheticResourceIdForName('Char'),
-                iconUrl: iconUrl,
-                noImage: false,
-                permanentNoImage: false,
-                sourceId: 11051501,
-              );
-          await container
-              .read(itemImageIndexProvider.notifier)
-              .mergeItemDetail(
-                resourceId: syntheticResourceIdForName('Char'),
-                lang: 'zh-Hant',
-                detail: const ItemDetailL10n(
-                  title: '',
-                  tags: ['衍射', '音感儀'],
-                  intro: '<p>角色簡介內文</p>',
-                  gallery: [ItemGalleryImage(url: illustUrl, label: '新綠致意')],
-                ),
-              );
-          final iconCacheFile = itemIconCacheFile(
-            baseDir: tempDir,
-            resourceId: syntheticResourceIdForName('Char'),
-            url: iconUrl,
-          );
-          await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
-          final illustCacheFile = itemIllustrationCacheFile(
-            baseDir: tempDir,
-            resourceId: syntheticResourceIdForName('Char'),
-            url: illustUrl,
-          );
-          await _touchFile(tempDir, illustCacheFile.uri.pathSegments.last);
-        });
-        rebuildContainer();
-        // rebuildContainer 換了新 container；index 已 persist 至同 tempDir，
-        // 新 container 的 notifier load 後即可讀到。runAsync 確保 fake-async 區內
-        // 仍能完成真實磁碟載入。
-        await tester.runAsync(loadIndex);
-
-        await pumpDialog(
+        await openWith(
           tester,
-          _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
+          name: 'Ashley',
+          lang: 'en',
+          detail: fixtureDetail(
+            'character_1501.html',
+            kItemKindCharacter,
+            'en',
+          ),
         );
-
-        // 只有簡介一個 Html（圖庫圖片沒有說明文字）。
-        expect(find.byType(Html), findsOneWidget);
-        expect(_chipWithText('5★'), findsOneWidget);
-        expect(_chipWithText('衍射'), findsOneWidget);
-        expect(_chipWithText('音感儀'), findsOneWidget);
-        // 圖庫 chip 標籤為圖片標題。
-        expect(find.text('新綠致意'), findsOneWidget);
-        expect(find.text('圖示'), findsOneWidget);
-        expect(find.text('在 encore.moe 查看'), findsOneWidget);
+        final labels = tester
+            .widget<GalleryChipBar>(find.byType(GalleryChipBar))
+            .labels;
+        expect(labels, hasLength(16));
+        expect(labels.first, 'Cinderella · Illustration');
+        expect(labels.last, '圖示');
       },
     );
 
-    testWidgets(
-      '武器（elementName 空、weaponTypeName=長刃、無立繪）→ 無 ChoiceChip、有長刃 chip、無元素 chip',
-      (tester) async {
-        const iconUrl = 'https://cdn.example.com/w_icon.webp';
-        late File iconFile;
-        await tester.runAsync(() async {
-          await container
-              .read(itemImageIndexProvider.notifier)
-              .mergeIcon(
-                resourceId: syntheticResourceIdForName('WeaponX'),
-                iconUrl: iconUrl,
-                noImage: false,
-                permanentNoImage: false,
-                sourceId: 11051501,
-              );
-          await container
-              .read(itemImageIndexProvider.notifier)
-              .mergeItemDetail(
-                resourceId: syntheticResourceIdForName('WeaponX'),
-                lang: 'zh-Hant',
-                detail: const ItemDetailL10n(
-                  title: '',
-                  tags: ['長刃'],
-                  intro: '<p>武器簡介</p>',
-                  gallery: [],
-                ),
-              );
-          iconFile = itemIconCacheFile(
-            baseDir: tempDir,
-            resourceId: syntheticResourceIdForName('WeaponX'),
-            url: iconUrl,
-          );
-          await _touchFile(tempDir, iconFile.uri.pathSegments.last);
-        });
-        rebuildContainer();
-        await tester.runAsync(loadIndex);
+    testWidgets('opens the item page on sp.csxylic.com', (tester) async {
+      final launcher = installFakeUrlLauncher();
+      await openWith(
+        tester,
+        name: 'Ashley',
+        lang: 'en',
+        detail: const ItemDetailL10n(
+          title: '',
+          tags: [],
+          intro: '',
+          gallery: [],
+        ),
+      );
+      await tester.tap(find.text('在 sp.csxylic.com 查看'));
+      await tester.pump();
+      expect(launcher.launched, ['https://sp.csxylic.com/characters/1501/']);
+    });
 
-        await pumpDialog(
-          tester,
-          _rec(name: 'WeaponX', resourceType: '武器', languageCode: 'zh-Hant'),
-        );
-
-        // 只有 icon 一張圖 → chip 列隱藏。
-        expect(find.byType(ChoiceChip), findsNothing);
-        expect(_chipWithText('長刃'), findsOneWidget);
-        // elementName 空 → 不應出現任何「衍射」之類元素 chip；至少確認 5★ 與長刃存在、
-        // 詳情 tag 僅 2 個（★ + 武器類型）。
-        expect(_chipWithText('5★'), findsOneWidget);
-      },
-    );
+    testWidgets('no site link when the item kind is unknown', (tester) async {
+      await tester.runAsync(() async {
+        await container
+            .read(itemImageIndexProvider.notifier)
+            .mergeIcon(
+              resourceId: syntheticResourceIdForName('Char'),
+              iconUrl: 'https://cdn.example.com/c_icon.png',
+              noImage: false,
+              permanentNoImage: false,
+              sourceId: 11051501,
+            );
+      });
+      await pumpDialog(tester, _rec(name: 'Char'));
+      expect(find.byIcon(Icons.open_in_new), findsNothing);
+    });
 
     testWidgets('record lang 無詳情、他 lang 有 → fallback 到 values.first 仍渲染 Html', (
+      tester,
+    ) async {
+      await seedWithDetail(
+        tester,
+        resourceId: syntheticResourceIdForName('Char'),
+        lang: 'en',
+        detail: const ItemDetailL10n(
+          title: '',
+          tags: ['Ignis'],
+          intro: '<p>English intro</p>',
+          gallery: [],
+        ),
+      );
+      rebuildContainer();
+      await tester.runAsync(loadIndex);
+      await pumpDialog(tester, _rec(name: 'Char', languageCode: 'zh-Hant'));
+      expect(find.byType(Html), findsOneWidget);
+      expect(_chipWithText('Ignis'), findsOneWidget);
+    });
+
+    testWidgets('falls back to icon, name, stars and type without details', (
       tester,
     ) async {
       const iconUrl = 'https://cdn.example.com/c_icon.png';
@@ -596,18 +637,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
-            );
-        await container
-            .read(itemImageIndexProvider.notifier)
-            .mergeItemDetail(
-              resourceId: syntheticResourceIdForName('Char'),
-              lang: 'en',
-              detail: const ItemDetailL10n(
-                title: '',
-                tags: ['Spectro', 'Sword'],
-                intro: '<p>English intro</p>',
-                gallery: [],
-              ),
+              kind: kItemKindCharacter,
             );
         final iconCacheFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -616,74 +646,49 @@ void main() {
         );
         await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
       });
-      // record.languageCode = zh-Hant 但只 populate en → 走 detailByLang.values.first。
-      rebuildContainer();
-      await tester.runAsync(loadIndex);
 
-      await pumpDialog(
-        tester,
-        _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
-      );
+      await pumpDialog(tester, _rec(name: 'Char'));
 
-      expect(find.byType(Html), findsOneWidget);
-      expect(_chipWithText('Spectro'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      expect(find.text('Char'), findsOneWidget);
+      expect(find.text('在 sp.csxylic.com 查看'), findsOneWidget);
+      expect(find.byType(Html), findsNothing);
+      expect(_chipWithText('5★'), findsOneWidget);
     });
 
-    testWidgets(
-      '完全無詳情（detailByLang 空）→ icon + name + encore link + close、無 Html/元素 chip、不崩、5★ 仍在',
-      (tester) async {
-        const iconUrl = 'https://cdn.example.com/c_icon.png';
-        await tester.runAsync(() async {
-          await container
-              .read(itemImageIndexProvider.notifier)
-              .mergeIcon(
-                resourceId: syntheticResourceIdForName('Char'),
-                iconUrl: iconUrl,
-                noImage: false,
-                permanentNoImage: false,
-                sourceId: 11051501,
-              );
-          final iconCacheFile = itemIconCacheFile(
-            baseDir: tempDir,
-            resourceId: syntheticResourceIdForName('Char'),
-            url: iconUrl,
-          );
-          await _touchFile(tempDir, iconCacheFile.uri.pathSegments.last);
-        });
-
-        await pumpDialog(tester, _rec(name: 'Char', resourceType: '角色'));
-
+    for (final (name, size, platform) in [
+      ('phone portrait', const Size(360, 740), TargetPlatform.android),
+      ('phone landscape', const Size(740, 360), TargetPlatform.android),
+      ('desktop', const Size(1280, 800), TargetPlatform.windows),
+    ]) {
+      testWidgets('long German tags and title do not overflow ($name)', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        await openWith(
+          tester,
+          name: 'Aschenputtel',
+          lang: 'de',
+          detail: const ItemDetailL10n(
+            title: 'Eine sehr lange Ehrenbezeichnung für das Layout',
+            tags: [
+              'Unglaublich lange Identitätsbezeichnung',
+              'Fertigkeitsangreiferin mit Spezialisierung',
+              'Angriffsprozentsatz · 14.00% Hauptattribut',
+            ],
+            intro: '<p>Eine kurze Einleitung.</p>',
+            gallery: [],
+          ),
+        );
         expect(tester.takeException(), isNull);
-        expect(find.text('Char'), findsOneWidget);
-        expect(find.text('在 encore.moe 查看'), findsOneWidget);
-        expect(find.byType(Html), findsNothing);
-        // 詳情 tag 只剩 ★（無元素／武器類型詳情）。
-        expect(_chipWithText('5★'), findsOneWidget);
-      },
-    );
-
-    testWidgets('encore 外部連結 label 存在（findsOneWidget）', (tester) async {
-      await seedWithDetail(
-        tester,
-        resourceId: syntheticResourceIdForName('Char'),
-        lang: 'zh-Hant',
-        detail: const ItemDetailL10n(
-          title: '',
-          tags: ['衍射', '音感儀'],
-          intro: '<p>x</p>',
-          gallery: [],
-        ),
-      );
-      rebuildContainer();
-      await tester.runAsync(loadIndex);
-
-      await pumpDialog(
-        tester,
-        _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
-      );
-
-      expect(find.text('在 encore.moe 查看'), findsOneWidget);
-    });
+        expect(
+          find.text('Eine sehr lange Ehrenbezeichnung für das Layout'),
+          findsOneWidget,
+        );
+      }, variant: TargetPlatformVariant.only(platform));
+    }
 
     /// 量測 dialog 簡介說明文字「第一個 glyph 頂端」與「名稱底部」的視覺間距。
     ///
@@ -704,13 +709,14 @@ void main() {
           noImage: false,
           permanentNoImage: false,
           sourceId: 11051501,
+          kind: kItemKindCharacter,
         );
         await n.mergeItemDetail(
           resourceId: syntheticResourceIdForName('NameX'),
           lang: 'zh-Hant',
           detail: ItemDetailL10n(
             title: '',
-            tags: ['衍射', '音感儀'],
+            tags: ['Ignis', 'Outlaw'],
             intro: intro,
             gallery: const [],
           ),
@@ -766,6 +772,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -870,6 +877,7 @@ void main() {
                 noImage: false,
                 permanentNoImage: false,
                 sourceId: 11051501,
+                kind: kItemKindCharacter,
               );
           await container
               .read(itemImageIndexProvider.notifier)
@@ -929,6 +937,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
         await container
             .read(itemImageIndexProvider.notifier)
@@ -1015,7 +1024,6 @@ void main() {
       ItemImageFetcher? fetcher,
       bool android = false,
       String intro = '',
-      String bgDescription = '',
       String name = 'Char',
     }) async {
       const iconUrl = 'https://cdn.example.com/m_icon.png';
@@ -1029,6 +1037,7 @@ void main() {
           noImage: false,
           permanentNoImage: false,
           sourceId: 11051501,
+          kind: kItemKindCharacter,
         );
         await n.mergeItemDetail(
           resourceId: syntheticResourceIdForName(name),
@@ -1130,17 +1139,12 @@ void main() {
       WidgetTester tester,
       Size size, {
       String intro = '',
-      String bgDescription = '',
       ThemeData? theme,
     }) async {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
-      final illustFile = await seedCharacterWithSkin(
-        tester,
-        intro: intro,
-        bgDescription: bgDescription,
-      );
+      final illustFile = await seedCharacterWithSkin(tester, intro: intro);
       await pumpDialog(
         tester,
         _rec(name: 'Char', languageCode: 'zh-Hant'),
@@ -1259,6 +1263,7 @@ void main() {
                 noImage: false,
                 permanentNoImage: false,
                 sourceId: 11051501,
+                kind: kItemKindCharacter,
               );
           iconFile = itemIconCacheFile(
             baseDir: tempDir,
@@ -1311,12 +1316,7 @@ void main() {
       testWidgets('dragging on the intro scrolls the whole column', (
         tester,
       ) async {
-        await pumpAt(
-          tester,
-          const Size(1280, 800),
-          intro: longIntro,
-          bgDescription: '<p>造型說明</p>',
-        );
+        await pumpAt(tester, const Size(1280, 800), intro: longIntro);
         final scrollables = find.ancestor(
           of: intro(),
           matching: find.byType(Scrollable),
@@ -1330,7 +1330,7 @@ void main() {
           findsOneWidget,
         );
         final introTop = tester.getRect(intro()).top;
-        final encore = tester.getRect(find.text('在 encore.moe 查看'));
+        final siteLink = tester.getRect(find.text('在 sp.csxylic.com 查看'));
         final close = tester.getRect(find.text('關閉'));
 
         await tester.dragFrom(
@@ -1342,7 +1342,10 @@ void main() {
         final position = tester.state<ScrollableState>(scrollables).position;
         expect(position.pixels, greaterThan(0));
         expect(tester.getRect(intro()).top, lessThan(introTop));
-        expect(tester.getRect(find.text('在 encore.moe 查看')).top, encore.top);
+        expect(
+          tester.getRect(find.text('在 sp.csxylic.com 查看')).top,
+          siteLink.top,
+        );
         expect(tester.getRect(find.text('關閉')).top, close.top);
       }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
@@ -1732,6 +1735,7 @@ void main() {
                 noImage: false,
                 permanentNoImage: false,
                 sourceId: 11051501,
+                kind: kItemKindCharacter,
               );
           final f = itemIconCacheFile(
             baseDir: tempDir,
@@ -1994,6 +1998,7 @@ void main() {
               noImage: false,
               permanentNoImage: false,
               sourceId: 11051501,
+              kind: kItemKindCharacter,
             );
         iconFile = itemIconCacheFile(
           baseDir: tempDir,

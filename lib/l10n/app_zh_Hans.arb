@@ -1054,10 +1054,6 @@
     }
   },
   "settingsLogsClearConfirmBody": "这会永久删除 logs/ 内所有文件。若报告问题前需要日志，请先导出。输入 CLEAR 确认。",
-  "galleryIllustrationLabel": "造型",
-  "@galleryIllustrationLabel": {
-    "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
-  },
   "galleryIconLabel": "图标",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1127,9 +1123,9 @@
   "@actionZoomOut": {
     "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
   },
-  "actionViewOnEncore": "在 encore.moe 查看",
-  "@actionViewOnEncore": {
-    "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
+  "actionViewOnSite": "在 sp.csxylic.com 查看",
+  "@actionViewOnSite": {
+    "description": "Item detail dialog actions: external link button to open the item's page on sp.csxylic.com, an unofficial fan site. 'sp.csxylic.com' is a site name, do not translate."
   },
   "actionOpenWirelessDebugging": "前往无线调试",
   "@actionOpenWirelessDebugging": {

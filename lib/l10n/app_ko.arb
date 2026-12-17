@@ -1058,10 +1058,6 @@
     }
   },
   "settingsLogsClearConfirmBody": "logs/ 안의 모든 파일이 영구적으로 삭제됩니다. 문제 신고에 필요하다면 먼저 내보내세요. 확인하려면 CLEAR를 입력하세요.",
-  "galleryIllustrationLabel": "의상",
-  "@galleryIllustrationLabel": {
-    "description": "Item detail dialog: chip label for the character illustration (large art) page. Placed before the icon chip. Weapons have no illustration so this chip is absent for them."
-  },
   "galleryIconLabel": "아이콘",
   "@galleryIconLabel": {
     "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
@@ -1131,9 +1127,9 @@
   "@actionZoomOut": {
     "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
   },
-  "actionViewOnEncore": "encore.moe에서 보기",
-  "@actionViewOnEncore": {
-    "description": "Item detail dialog actions: external link button to open the item's encore.moe page. 'encore.moe' is a brand name, do not translate."
+  "actionViewOnSite": "View on sp.csxylic.com",
+  "@actionViewOnSite": {
+    "description": "Item detail dialog actions: external link button to open the item's page on sp.csxylic.com, an unofficial fan site. 'sp.csxylic.com' is a site name, do not translate."
   },
   "actionOpenWirelessDebugging": "무선 디버깅 열기",
   "@actionOpenWirelessDebugging": {
