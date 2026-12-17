@@ -80,3 +80,6 @@ app.*.map.json
 
 # Non-public Play listing material (setup steps, store text, data safety, review notes, store icon); the privacy policy must be public and lives in docs/privacy-policy.md
 /private/
+
+# Local impeccable design-hook settings and cache (per-machine tool, not tracked)
+/.impeccable/
