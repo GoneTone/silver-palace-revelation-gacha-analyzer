@@ -35,7 +35,7 @@ void main() {
       final c = makeContainer();
       final n = c.read(settingsProvider.notifier);
       await n.waitForLoad();
-      await n.seedDataLanguageIfUnset('id'); // not offered
+      await n.seedDataLanguageIfUnset('it'); // not offered
       expect(c.read(settingsProvider).dataLanguage, isNull);
       expect(c.read(settingsProvider).dataLanguageSeeded, isFalse);
       await n.seedDataLanguageIfUnset('ko'); // offered

@@ -117,7 +117,7 @@ void main() {
       itemImageCacheDirProvider.overrideWithValue(tempDir),
       gachaLanguageConverterProvider.overrideWithValue(
         GachaLanguageConverter(
-          ensureCatalog: (lang, {bool forceRefresh = false}) async {
+          ensureCatalog: (lang) async {
             catalogRequests++;
             return LangCatalog(
               lang: lang,

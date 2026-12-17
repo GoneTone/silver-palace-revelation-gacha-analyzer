@@ -11,12 +11,13 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
+
+import '../helpers/sp_fixtures.dart';
 
 /// 假的 [GachaCapture]，不啟動真實 MITM。
 class _FakeCapture implements GachaCapture {
@@ -207,26 +208,9 @@ void main() {
       SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
       final storage = GachaStorage(tempDir);
 
-      // Fake catalog：zh-Hant「達妮婭」回查 id 1211 → 英文名 'Danjin'。
-      final enCatalog = LangCatalog(
-        lang: 'en',
-        fetchedAt: DateTime.utc(2026),
-        byId: {
-          1211: (name: 'Danjin', kind: 'character', typeName: '', iconUrl: ''),
-        },
-      );
+      // 網站樣本目錄：zh-Hant「法索」→ 網站 id 11041003 → 英文名 'Firtho'。
       final fakeConverter = GachaLanguageConverter(
-        ensureCatalog: (lang, {bool forceRefresh = false}) async {
-          if (lang == 'en') return enCatalog;
-          // 來源語言：紀錄沒有真實 id，靠原名回查。
-          return LangCatalog(
-            lang: lang,
-            fetchedAt: DateTime.utc(2026),
-            byId: {
-              1211: (name: '達妮婭', kind: 'character', typeName: '', iconUrl: ''),
-            },
-          );
-        },
+        ensureCatalog: (lang) async => spFixtureCatalog(lang),
       );
 
       final container = _makeContainer(
@@ -240,7 +224,7 @@ void main() {
       container.read(gachaRepositoryProvider);
       await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
 
-      final record = _record(1211, '達妮婭', 'zh-Hant');
+      final record = _record(1211, '法索', 'zh-Hant');
       final bundle = AccountsBundle(
         exportedAt: DateTime.utc(2026, 6, 1),
         appVersion: 'x',
@@ -270,7 +254,7 @@ void main() {
           ?.banners['1'];
       expect(inMemory, isNotNull);
       expect(inMemory, hasLength(1));
-      expect(inMemory!.first.name, 'Danjin');
+      expect(inMemory!.first.name, 'Firtho');
       expect(inMemory.first.languageCode, 'en');
 
       // 驗證寫入磁碟的存檔也已轉換（重新 load 確認）。
@@ -278,7 +262,7 @@ void main() {
       expect(saved, isNotNull);
       final savedRecords = saved!.banners['1'];
       expect(savedRecords, hasLength(1));
-      expect(savedRecords!.first.name, 'Danjin');
+      expect(savedRecords!.first.name, 'Firtho');
     },
   );
 
@@ -296,28 +280,13 @@ void main() {
           languageCode: 'zh-Hant',
           lastUpdated: DateTime.utc(2026, 1, 1),
           banners: {
-            '1': [_record(1211, '達妮婭', 'zh-Hant')],
+            '1': [_record(1211, '法索', 'zh-Hant')],
           },
         ),
       );
 
-      final enCatalog = LangCatalog(
-        lang: 'en',
-        fetchedAt: DateTime.utc(2026),
-        byId: {
-          1211: (name: 'Danjin', kind: 'character', typeName: '', iconUrl: ''),
-          9999: (name: 'NewChar', kind: 'character', typeName: '', iconUrl: ''),
-        },
-      );
       final fakeConverter = GachaLanguageConverter(
-        ensureCatalog: (lang, {bool forceRefresh = false}) async {
-          if (lang == 'en') return enCatalog;
-          return LangCatalog(
-            lang: lang,
-            fetchedAt: DateTime.utc(2026),
-            byId: const {},
-          );
-        },
+        ensureCatalog: (lang) async => spFixtureCatalog(lang),
       );
 
       final container = _makeContainer(
@@ -344,7 +313,7 @@ void main() {
               lastUpdated: DateTime.utc(2026, 6, 1),
               banners: {
                 '1': [
-                  _record(1211, '達妮婭', 'zh-Hant'),
+                  _record(1211, '法索', 'zh-Hant'),
                   _record(9999, '新角色', 'zh-Hant'),
                 ],
               },

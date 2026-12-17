@@ -1,7 +1,7 @@
-/// 單一可選資料語言：encore 對齊的 [code] 與母語顯示 [label]。
+/// 單一可選資料語言：App 語言碼 [code] 與母語顯示 [label]。
 typedef DataLanguageOption = ({String code, String label});
 
-/// 可選的資料語言清單（顯示順序固定），代碼對齊 encore.moe，與 App UI 語言獨立。
+/// 可選的資料語言清單（顯示順序固定），即遊戲可擷取的 12 種語言，與 App UI 語言獨立。
 const List<DataLanguageOption> kDataLanguageOptions = [
   (code: 'zh-Hant', label: '繁體中文'),
   (code: 'zh-Hans', label: '简体中文'),
@@ -12,6 +12,9 @@ const List<DataLanguageOption> kDataLanguageOptions = [
   (code: 'de', label: 'Deutsch'),
   (code: 'es', label: 'Español'),
   (code: 'th', label: 'ภาษาไทย'),
+  (code: 'id', label: 'Bahasa Indonesia'),
+  (code: 'pt', label: 'Português'),
+  (code: 'ru', label: 'Русский'),
 ];
 
 /// 可選資料語言代碼集合（供 seeding 判定語言是否在選項內）。

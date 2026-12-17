@@ -1386,7 +1386,7 @@ class GachaRepository extends Notifier<GachaState> {
         }
         agg = agg + out.result;
       } catch (e, st) {
-        Logger('wish.langconvert').warning(
+        Logger('gacha.langconvert').warning(
           'unify skip playerId=${sanitizeUid(entry.key)} target=$target',
           e,
           st,
@@ -1405,7 +1405,7 @@ class GachaRepository extends Notifier<GachaState> {
     try {
       await _fetchItemImages(cancellable.client);
     } catch (e, st) {
-      Logger('wish.langconvert').warning('unify image fetch failed', e, st);
+      Logger('gacha.langconvert').warning('unify image fetch failed', e, st);
     } finally {
       cancellable.client.close();
     }
@@ -1438,7 +1438,7 @@ class GachaRepository extends Notifier<GachaState> {
       final out = await converter.convert(data, target);
       return out.data;
     } catch (e, st) {
-      Logger('wish.langconvert').warning(
+      Logger('gacha.langconvert').warning(
         'convert failed for playerId=${sanitizeUid(data.playerId)} '
         'target=$target, keeping original data',
         e,

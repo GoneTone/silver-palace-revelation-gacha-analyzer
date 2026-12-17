@@ -2,15 +2,17 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
 
+import '../helpers/sp_fixtures.dart';
+
+/// 建立一筆指定名稱、類型與語言的紀錄。
 GachaRecord rec({
   required String name,
   required String lang,
-  String type = '角色',
+  String type = 'Character',
 }) => GachaRecord(
-  level: 3,
+  level: 5,
   resourceType: type,
   cardPoolType: '1',
   name: name,
@@ -18,92 +20,122 @@ GachaRecord rec({
   languageCode: lang,
 );
 
+/// 把 [records] 包成單一卡池的存檔。
 BannerStorage store(List<GachaRecord> records) => BannerStorage(
-  playerId: 'p1',
-  languageCode: 'zh-Hant',
+  playerId: '123456789',
+  languageCode: 'en',
   lastUpdated: DateTime.utc(2026, 1, 1),
   banners: {'1': records},
 );
 
-LangCatalog cat(String lang, Map<int, CatalogEntry> byId) =>
-    LangCatalog(lang: lang, fetchedAt: DateTime.utc(2026), byId: byId);
+/// 用網站樣本建立的英文目錄（含稱號 Cinderella → 1501）。
+final enCat = spFixtureCatalog('en', titleNumbers: const {'Cinderella': 1501});
+
+/// 用網站樣本建立的繁中目錄（含稱號 灰姑娘 → 1501）。
+final zhHantCat = spFixtureCatalog(
+  'zh-Hant',
+  titleNumbers: const {'灰姑娘': 1501},
+);
+
+/// 只用固定目錄、沒有刷新的轉換器。
+GachaLanguageConverter converter() => GachaLanguageConverter(
+  ensureCatalog: (l) async => {'en': enCat, 'zh-Hant': zhHantCat}[l]!,
+);
 
 void main() {
-  test('synthetic id backfilled via source-name lookup', () async {
-    final catalogs = {
-      'ja': cat('ja', {
-        1304: (name: '今汐', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
-      }),
-      'en': cat('en', {
-        1304: (
-          name: 'Jinhsi',
-          kind: kItemKindCharacter,
-          typeName: '',
-          iconUrl: '',
-        ),
-      }),
-    };
-    final conv = GachaLanguageConverter(
-      ensureCatalog: (l, {bool forceRefresh = false}) async => catalogs[l]!,
-    );
-    final out = await conv.convert(
-      store([rec(name: 'Jinhsi', lang: 'en')]),
-      'ja',
+  test('converts names and types through the site id', () async {
+    final out = await converter().convert(
+      store([rec(name: 'Firtho', lang: 'en')]),
+      'zh-Hant',
     );
     final r = out.data.banners['1']!.single;
-    expect(r.resourceId, syntheticResourceIdForName('今汐')); // 跟著新名稱
-    expect(r.name, '今汐');
-    expect(r.languageCode, 'ja');
-    expect(out.result.backfilledId, 1);
+    expect(r.name, '法索');
+    expect(r.resourceType, '角色');
+    expect(r.languageCode, 'zh-Hant');
+    expect(r.resourceId, syntheticResourceIdForName('法索'));
     expect(out.result.converted, 1);
+    expect(out.result.backfilledId, 0);
   });
 
-  test('unresolved record left fully untouched', () async {
-    final catalogs = {'ja': cat('ja', const {}), 'en': cat('en', const {})};
-    final conv = GachaLanguageConverter(
-      ensureCatalog: (l, {bool forceRefresh = false}) async => catalogs[l]!,
+  test(
+    'rewrites a title-matched record to the real name even in the same language',
+    () async {
+      final same = await converter().convert(
+        store([rec(name: 'Cinderella', lang: 'en')]),
+        'en',
+      );
+      expect(same.data.banners['1']!.single.name, 'Ashley');
+      expect(same.result.converted, 1);
+      expect(same.result.backfilledId, 1);
+
+      final other = await converter().convert(
+        store([rec(name: 'Cinderella', lang: 'en')]),
+        'zh-Hant',
+      );
+      final r = other.data.banners['1']!.single;
+      expect(r.name, '厄什栗');
+      expect(r.resourceType, '角色');
+      expect(r.languageCode, 'zh-Hant');
+    },
+  );
+
+  test(
+    'leaves same-language name-matched records untouched and uncounted',
+    () async {
+      final original = rec(name: '法索', lang: 'zh-Hant', type: '角色');
+      final out = await converter().convert(store([original]), 'zh-Hant');
+      expect(out.data.banners['1']!.single, same(original));
+      expect(out.result.total, 1);
+      expect(out.result.converted, 0);
+      expect(out.result.unresolved, 0);
+    },
+  );
+
+  test('leaves unmatched and ambiguous records untouched', () async {
+    final ambiguous = rec(
+      name: 'The Lucidity Mystery',
+      lang: 'en',
+      type: 'Motive',
     );
-    final original = rec(name: 'Mystery', lang: 'en');
-    final out = await conv.convert(store([original]), 'ja');
-    final r = out.data.banners['1']!.single;
-    expect(r.resourceId, syntheticResourceIdForName('Mystery'));
-    expect(r.name, 'Mystery');
-    expect(r.languageCode, 'en');
-    expect(out.result.unresolved, 1);
+    final unknown = rec(name: 'Mystery', lang: 'en');
+    final out = await converter().convert(
+      store([ambiguous, unknown]),
+      'zh-Hant',
+    );
+    final records = out.data.banners['1']!;
+    expect(records[0], same(ambiguous));
+    expect(records[1], same(unknown));
+    expect(out.result.unresolved, 2);
     expect(out.result.converted, 0);
   });
 
-  test('records already in target language are not counted', () async {
-    final catalogs = {
-      'ja': cat('ja', {
-        1304: (name: '今汐', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
-      }),
-      'en': cat('en', {
-        1304: (
-          name: 'Jinhsi',
-          kind: kItemKindCharacter,
-          typeName: '',
-          iconUrl: '',
-        ),
-      }),
-    };
+  test('refreshes stale catalogs once when something is unresolved', () async {
+    final stale = LangCatalog(
+      lang: 'en',
+      fetchedAt: DateTime.utc(2025),
+      byId: const {},
+    );
+    final refreshed = <String>[];
     final conv = GachaLanguageConverter(
-      ensureCatalog: (l, {bool forceRefresh = false}) async => catalogs[l]!,
+      ensureCatalog: (l) async => l == 'en' ? stale : zhHantCat,
+      refreshCatalog: (l) async {
+        refreshed.add(l);
+        return l == 'en' ? enCat : zhHantCat;
+      },
     );
     final out = await conv.convert(
       store([
-        rec(name: '今汐', lang: 'ja'), // 已是目標語言 → 不計、不動
-        rec(name: 'Jinhsi', lang: 'en'), // 需轉換 → 計 1
+        rec(name: 'Firtho', lang: 'en'),
+        rec(name: 'Mystery', lang: 'en'),
       ]),
-      'ja',
+      'zh-Hant',
     );
-    expect(out.result.converted, 1); // 只算真正換語言的那筆
-    expect(out.result.unresolved, 0);
     final records = out.data.banners['1']!;
-    expect(records[0].name, '今汐'); // 同語言原樣保留
-    expect(records[0].languageCode, 'ja');
-    expect(records[1].name, '今汐'); // en → ja 已轉換
-    expect(records[1].languageCode, 'ja');
+    expect(records[0].name, '法索');
+    expect(records[1].name, 'Mystery');
+    expect(out.result.converted, 1);
+    expect(out.result.unresolved, 1);
+    expect(refreshed..sort(), ['en', 'zh-Hant']);
   });
 
   test('LangConvertResult sums', () {

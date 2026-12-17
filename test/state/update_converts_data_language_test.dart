@@ -18,6 +18,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 
 import '../helpers/capture_fakes.dart';
+import '../helpers/sp_fixtures.dart';
 import '../helpers/fake_gacha_fetcher.dart';
 
 /// 測試用限時劇目憑證（語言 `zh-Hant`，屬於 9 個可選語言之一）。
@@ -30,10 +31,10 @@ Future<void> _update(ProviderContainer c) => updateWithCapture(
   [_cred()],
 );
 
-/// 一筆限時劇目的破幕紀錄（達妮婭）。
+/// 一筆限時劇目的破幕紀錄（法索）。
 Map<String, dynamic> _row() => {
   'pool_type_name': '限時劇目',
-  'item_name': '達妮婭',
+  'item_name': '法索',
   'item_type_name': '角色',
   'level': 4,
   'date': '2026-05-21 10:39:03',
@@ -129,7 +130,7 @@ void main() {
         byId: const {},
       );
       final fakeConverter = GachaLanguageConverter(
-        ensureCatalog: (_, {bool forceRefresh = false}) async => fakeCatalog,
+        ensureCatalog: (_) async => fakeCatalog,
       );
 
       final container = _makeContainer(
@@ -164,26 +165,9 @@ void main() {
       SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
       final storage = GachaStorage(tempDir);
 
-      // Fake catalog：zh-Hant「達妮婭」回查 id 1211 → 英文名 'Danjin'。
-      final enCatalog = LangCatalog(
-        lang: 'en',
-        fetchedAt: DateTime.utc(2026),
-        byId: {
-          1211: (name: 'Danjin', kind: 'character', typeName: '', iconUrl: ''),
-        },
-      );
+      // 網站樣本目錄：zh-Hant「法索」→ 網站 id 11041003 → 英文名 'Firtho'。
       final fakeConverter = GachaLanguageConverter(
-        ensureCatalog: (lang, {bool forceRefresh = false}) async {
-          if (lang == 'en') return enCatalog;
-          // 來源語言 zh-Hant：紀錄沒有真實 id，靠原名回查。
-          return LangCatalog(
-            lang: lang,
-            fetchedAt: DateTime.utc(2026),
-            byId: {
-              1211: (name: '達妮婭', kind: 'character', typeName: '', iconUrl: ''),
-            },
-          );
-        },
+        ensureCatalog: (lang) async => spFixtureCatalog(lang),
       );
 
       final container = _makeContainer(
@@ -212,7 +196,7 @@ void main() {
           ?.banners['2001'];
       expect(records, isNotNull);
       expect(records, hasLength(1));
-      expect(records!.first.name, 'Danjin');
+      expect(records!.first.name, 'Firtho');
       expect(records.first.languageCode, 'en');
 
       // 驗證寫入磁碟的存檔也已轉換（重新 load 確認）。
@@ -220,7 +204,7 @@ void main() {
       expect(saved, isNotNull);
       final savedRecords = saved!.banners['2001'];
       expect(savedRecords, hasLength(1));
-      expect(savedRecords!.first.name, 'Danjin');
+      expect(savedRecords!.first.name, 'Firtho');
     },
   );
 }

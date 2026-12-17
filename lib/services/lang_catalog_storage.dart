@@ -30,8 +30,7 @@ class LangCatalog {
     required this.fetchedAt,
     required this.byId,
     this.titleIds = const {},
-  }) : _idsByName = _idsByNameFrom(byId),
-       idByName = _idByNameFrom(byId);
+  }) : _idsByName = _idsByNameFrom(byId);
 
   /// App 語言碼。
   final String lang;
@@ -48,21 +47,12 @@ class LangCatalog {
   /// 名稱 → 所有同名的網站 `id`。
   final Map<String, List<int>> _idsByName;
 
-  /// `name → id`；同名對到不同 id 者剔除（無法判定歸屬）。
-  final Map<String, int> idByName;
-
   /// 由 [byId] 建立名稱 → 同名 `id` 清單。
   static Map<String, List<int>> _idsByNameFrom(Map<int, CatalogEntry> byId) {
     final out = <String, List<int>>{};
     byId.forEach((id, v) => (out[v.name] ??= []).add(id));
     return out;
   }
-
-  /// 由 [byId] 推導 `name → id`，剔除對到多個 id 的同名。
-  static Map<String, int> _idByNameFrom(Map<int, CatalogEntry> byId) => {
-    for (final e in _idsByNameFrom(byId).entries)
-      if (e.value.length == 1) e.key: e.value.single,
-  };
 
   /// 把紀錄的 [name] 對到網站物品：先比名稱，同名多個時再用 [resourceType] 等於
   /// `typeName` 篩一次；名稱對不到才用角色稱號。仍有多個或都對不到時回 null，不猜。

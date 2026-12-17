@@ -9,20 +9,6 @@ void main() {
   setUp(() => dir = Directory.systemTemp.createTempSync('langcat'));
   tearDown(() => dir.deleteSync(recursive: true));
 
-  test('idByName excludes names that map to multiple ids', () {
-    final c = LangCatalog(
-      lang: 'en',
-      fetchedAt: DateTime.utc(2026),
-      byId: {
-        1: (name: 'Solo', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
-        2: (name: 'Dup', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
-        3: (name: 'Dup', kind: kItemKindWeapon, typeName: '', iconUrl: ''),
-      },
-    );
-    expect(c.idByName['Solo'], 1);
-    expect(c.idByName.containsKey('Dup'), isFalse);
-  });
-
   test('save/load round-trip', () async {
     final storage = LangCatalogStorage(dir);
     final c = LangCatalog(
@@ -37,7 +23,7 @@ void main() {
     expect(loaded, isNotNull);
     expect(loaded!.byId[1304]!.name, '今汐');
     expect(loaded.byId[1304]!.kind, kItemKindCharacter);
-    expect(loaded.idByName['今汐'], 1304);
+    expect(loaded.match('今汐', '')?.id, 1304);
   });
 
   test('load missing returns null', () async {
