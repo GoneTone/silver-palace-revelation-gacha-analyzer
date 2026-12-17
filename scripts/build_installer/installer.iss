@@ -113,7 +113,7 @@ Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#MyAppName}}
 ; 其後的行也會整段消失。因此路徑拆成 %1（資料夾名）與 %2（%APPDATA%\tw.reh\）兩行短字串；
 ; 資料夾名放前面，避免使用者誤以為整個 tw.reh（多個 App 共用）都會被刪。
 UninstallRemoveDataBody=Also remove user data?%n%nThis will permanently delete the contents of the folder:%n%1%n(in %2)%n%nincluding banner records, settings, caches and logs. This cannot be undone.
-tradchinese.UninstallRemoveDataBody=是否要同時移除使用者資料？%n%n將永久刪除以下資料夾的所有內容：%n%1%n（位於 %2 內）%n%n包含卡池記錄、設定、快取與 log。此操作無法復原。
+tradchinese.UninstallRemoveDataBody=是否要同時移除使用者資料？%n%n將永久刪除以下資料夾的所有內容：%n%1%n（位於 %2 內）%n%n包含卡池紀錄、設定、快取與 log。此操作無法復原。
 simpchinese.UninstallRemoveDataBody=是否要同时移除用户数据？%n%n将永久删除以下文件夹的所有内容：%n%1%n（位于 %2 内）%n%n包含卡池记录、设定、缓存与 log。此操作无法复原。
 
 [Code]
