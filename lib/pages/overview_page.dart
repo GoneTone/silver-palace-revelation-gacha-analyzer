@@ -95,7 +95,10 @@ class OverviewPage extends ConsumerWidget {
 
     final pagePadding = pagePaddingOf(context);
     final brightness = Theme.of(context).brightness;
-    final fiveStarItems = buildFiveStarCollectionAcrossBanners(sec.banners);
+    final fiveStarItems = buildFiveStarCollectionAcrossBanners(
+      sec.banners,
+      index: imageIndex,
+    );
     // 廣告在頁面層級監聽：放進按需建構的子項，捲出畫面就會被釋放、捲回來又重新載入；
     // 寬度要等版面才知道，LayoutBuilder 裡不能用此處的 ref.watch，改由 Consumer 監聽。
     return WidthLayoutBuilder(

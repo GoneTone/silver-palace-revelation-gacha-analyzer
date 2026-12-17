@@ -158,7 +158,7 @@ class ShareCard extends StatelessWidget {
               _StatAccent.rank4,
             ),
           ],
-          fiveStar: buildFiveStarCollection(records),
+          fiveStar: buildFiveStarCollection(records, index: index),
         ),
       ],
     );
@@ -206,7 +206,10 @@ class ShareCard extends StatelessWidget {
               _StatAccent.rank4,
             ),
           ],
-          fiveStar: buildFiveStarCollectionAcrossBanners(s.banners),
+          fiveStar: buildFiveStarCollectionAcrossBanners(
+            s.banners,
+            index: index,
+          ),
         ),
       ],
     );

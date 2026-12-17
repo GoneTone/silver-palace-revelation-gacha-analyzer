@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/five_star_collection.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import '../helpers/gacha_record_helpers.dart';
 
 GachaRecord _r({
@@ -104,6 +105,51 @@ void main() {
         ),
       ];
       expect(buildFiveStarCollection(records), hasLength(2));
+    });
+  });
+
+  group('merge by site id', () {
+    /// 英文稱號 Cinderella 與繁中本名厄什栗各一筆 5★。
+    final records = [
+      _r(
+        resourceId: 0,
+        rank: 5,
+        name: 'Cinderella',
+        time: DateTime(2025, 1, 1),
+      ),
+      _r(resourceId: 0, rank: 5, name: '厄什栗', time: DateTime(2025, 1, 2)),
+    ];
+
+    /// 兩個名稱的合成 id 都指向網站 id 11051501。
+    ItemImageIndex index() => ItemImageIndex(
+      items: {
+        for (final r in records)
+          r.resourceId: const ItemImageEntry(
+            iconUrl: null,
+            noImage: false,
+            permanentNoImage: false,
+            sourceId: 11051501,
+          ),
+      },
+    );
+
+    test('merges the same character recorded under different names', () {
+      final items = buildFiveStarCollection(records, index: index());
+      expect(items, hasLength(1));
+      expect(items.single.count, 2);
+      expect(items.single.representative.name, '厄什栗');
+    });
+
+    test('keeps the old resourceId key without an index', () {
+      expect(buildFiveStarCollection(records), hasLength(2));
+    });
+
+    test('merges across banners with an index', () {
+      final items = buildFiveStarCollectionAcrossBanners({
+        '1': [records[0]],
+        '2': [records[1]],
+      }, index: index());
+      expect(items.single.count, 2);
     });
   });
 

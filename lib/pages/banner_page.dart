@@ -194,7 +194,7 @@ class _BannerPageState extends ConsumerState<BannerPage> {
             .toSet()
             .toList()
           ..sort();
-    final fiveStarItems = buildFiveStarCollection(records);
+    final fiveStarItems = buildFiveStarCollection(records, index: imageIndex);
 
     /// 依 [col] 輪替排序（降冪 → 升冪 → 取消）。
     void cycleSort(SortColumn col) =>
