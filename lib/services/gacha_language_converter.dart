@@ -80,7 +80,16 @@ class GachaLanguageConverter {
         'misses=${out.misses} langs=${langs.join(',')}',
       );
       for (final lang in langs) {
-        cats[lang] = await refresh(lang);
+        try {
+          cats[lang] = await refresh(lang);
+        } catch (e, st) {
+          // 網站連不上時沿用快取目錄，不讓已能轉換的紀錄跟著放棄。
+          _log.warning(
+            'catalog refresh failed, keeping cached lang=$lang',
+            e,
+            st,
+          );
+        }
       }
       out = _convertWith(data, targetLang, cats);
     }

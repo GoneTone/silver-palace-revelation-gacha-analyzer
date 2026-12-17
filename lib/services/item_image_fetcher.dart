@@ -127,6 +127,13 @@ class ItemImageFetcher {
               : '$kSpBaseUrl$icon',
         ));
       }
+      if (items.isEmpty) {
+        _log.warning(
+          'sp items step=filter no character/motive entries lang=$spLang '
+          'raw=${raw.length}',
+        );
+        return null;
+      }
       _log.info('sp items lang=$spLang count=${items.length}');
       return items;
     } catch (e, st) {

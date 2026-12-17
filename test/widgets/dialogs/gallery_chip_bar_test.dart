@@ -252,6 +252,28 @@ void main() {
       }, variant: TargetPlatformVariant.only(platform));
     }
 
+    testWidgets('grows with a large system font so chips are not clipped', (
+      tester,
+    ) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(
+        _wrap(
+          GalleryChipBar(
+            labels: const ['A', 'B', 'C'],
+            selectedIndex: 1,
+            onSelected: (_) {},
+            secondary: true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final text = tester.getRect(find.text('A'));
+      final bar = tester.getRect(find.byType(GalleryChipBar));
+      expect(text.top, greaterThanOrEqualTo(bar.top));
+      expect(text.bottom, lessThanOrEqualTo(bar.bottom));
+    });
+
     testWidgets('arrows still switch tabs', (tester) async {
       int? picked;
       await tester.pumpWidget(

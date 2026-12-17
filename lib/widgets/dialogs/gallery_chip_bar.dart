@@ -14,7 +14,7 @@ const double _chipFadeWidth = 24;
 /// 箭頭欄與中間頁籤捲動區之間的水平間距，讓箭頭與標籤拉開一點呼吸空間。
 const double _arrowGap = 6;
 
-/// 子頁籤列的高度：比主頁籤列（48 觸控高度）矮，讓兩層頁籤貼近。
+/// 子頁籤列在一般字級下的高度：比主頁籤列（48 觸控高度）矮，讓兩層頁籤貼近。
 const double _secondaryBarHeight = 32;
 
 /// 單行可水平捲動的頁籤列：左箭頭、可捲動 ChoiceChip 列（含邊緣 fade）、右箭頭。
@@ -258,7 +258,13 @@ class _GalleryChipBarState extends State<GalleryChipBar> {
         ),
       ],
     );
-    // 子頁籤列限高；箭頭的 48 觸控區在這列會被壓成列高。
-    return secondary ? SizedBox(height: _secondaryBarHeight, child: bar) : bar;
+    // 子頁籤列限高；箭頭的 48 觸控區在這列會被壓成列高。高度跟著系統字級放大，
+    // 大字級時頁籤文字才不會被切掉。
+    return secondary
+        ? SizedBox(
+            height: MediaQuery.textScalerOf(context).scale(_secondaryBarHeight),
+            child: bar,
+          )
+        : bar;
   }
 }

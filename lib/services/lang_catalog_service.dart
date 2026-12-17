@@ -57,9 +57,13 @@ class LangCatalogService {
         lang: lang,
         client: client,
       );
+      if (titles == null) {
+        _log.warning('lang catalog without titles lang=$lang, marked stale');
+      }
       final lc = LangCatalog.fromSp(
         lang: lang,
-        fetchedAt: DateTime.now().toUtc(),
+        // 稱號沒抓到時記成很久以前抓的，下次有對不到的紀錄就會重抓。
+        fetchedAt: titles == null ? DateTime.utc(1970) : DateTime.now().toUtc(),
         items: items,
         titleNumbers: titles ?? const {},
       );

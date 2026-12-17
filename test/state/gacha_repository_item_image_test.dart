@@ -334,6 +334,41 @@ void main() {
     expect(fetcher.pageCalls, [11041003, 11041003]);
   });
 
+  test('forceDetailRefetch also refetches a fresh catalog', () async {
+    final fetcher = _FakeSpFetcher();
+    final c = await run(fetcher, [_rec('Firtho', 'Character', 'en')]);
+    expect(fetcher.itemCalls, ['en']);
+    await c
+        .read(gachaRepositoryProvider.notifier)
+        .debugRunItemImagesOnly(forceDetailRefetch: true);
+    expect(fetcher.itemCalls, ['en', 'en']);
+  });
+
+  test(
+    'forceDetailRefetch keeps the cached catalog when the site is down',
+    () async {
+      final fetcher = _FakeSpFetcher();
+      final c = await run(fetcher, [_rec('Firtho', 'Character', 'en')]);
+      fetcher.items.remove('en');
+      await c
+          .read(gachaRepositoryProvider.notifier)
+          .debugRunItemImagesOnly(forceDetailRefetch: true);
+      expect(entryOf(c, 'Firtho')!.sourceId, 11041003);
+      expect(entryOf(c, 'Firtho')!.hasIcon, isTrue);
+    },
+  );
+
+  test('forceRefetchAllItemImages refetches the catalog too', () async {
+    final fetcher = _FakeSpFetcher();
+    final c = await run(fetcher, [_rec('Firtho', 'Character', 'en')]);
+    final repo = c.read(gachaRepositoryProvider.notifier)
+      // 測試入口只跑補圖、不收尾進度；先清掉，否則強制重抓會當作有工作在跑而略過。
+      ..clearProgress();
+    await repo.forceRefetchAllItemImages();
+    expect(fetcher.itemCalls, ['en', 'en']);
+    expect(entryOf(c, 'Firtho')!.sourceId, 11041003);
+  });
+
   test('progress counts distinct sourceIds, then icons to download', () async {
     final fetcher = _FakeSpFetcher();
     final container = build(fetcher);

@@ -904,6 +904,7 @@ class GachaRepository extends Notifier<GachaState> {
       try {
         itemImagesDownloaded = (await _fetchItemImages(
           cancellable.client,
+          forceDetailRefetch: true,
         )).imagesDownloaded;
       } catch (e, st) {
         _refetchLog.warning('item image stage threw (ignored)', e, st);
@@ -1462,7 +1463,8 @@ class GachaRepository extends Notifier<GachaState> {
   /// 成功的 icon 張數）、`itemsRefreshed`（本次寫入詳情的相異物品數）、
   /// `staleItemsPruned`（清理殘留語言的物品數）。
   ///
-  /// [forceDetailRefetch]：true 時即使詳情已存在也強制重抓。
+  /// [forceDetailRefetch]：true 時即使詳情已存在也強制重抓，物品目錄也一併重抓
+  /// （網站剛收錄新物品時手動更新就能對到）；重抓失敗時退回已存的目錄。
   /// [pruneStaleLangs]：true 時在抓取前先清除不再被任何紀錄使用的殘留語言詳情。
   Future<({int imagesDownloaded, int itemsRefreshed, int staleItemsPruned})>
   _fetchItemImages(
@@ -1539,9 +1541,19 @@ class GachaRepository extends Notifier<GachaState> {
     for (final lang in allLangs) {
       if (isAborted()) return result();
       try {
-        catalogs[lang] = await catalogService.ensure(lang);
+        catalogs[lang] = await catalogService.ensure(
+          lang,
+          forceRefresh: forceDetailRefetch,
+        );
       } catch (e, st) {
         _log.warning('item catalog unavailable lang=$lang', e, st);
+        if (!forceDetailRefetch) continue;
+        // 手動更新時網站連不上：退回已存的目錄。
+        try {
+          catalogs[lang] = await catalogService.ensure(lang);
+        } catch (e, st) {
+          _log.warning('item catalog cache unavailable lang=$lang', e, st);
+        }
       }
     }
     CatalogMatch? matchIn(String lang, ({String name, String type}) rec) =>

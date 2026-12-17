@@ -138,6 +138,23 @@ void main() {
     expect(refreshed..sort(), ['en', 'zh-Hant']);
   });
 
+  test('keeps the cached catalogs when the refresh fails', () async {
+    final conv = GachaLanguageConverter(
+      ensureCatalog: (l) async => {'en': enCat, 'zh-Hant': zhHantCat}[l]!,
+      refreshCatalog: (l) async => throw StateError('site down'),
+    );
+    final out = await conv.convert(
+      store([
+        rec(name: 'Firtho', lang: 'en'),
+        rec(name: 'Mystery', lang: 'en'),
+      ]),
+      'zh-Hant',
+    );
+    expect(out.data.banners['1']![0].name, '法索');
+    expect(out.result.converted, 1);
+    expect(out.result.unresolved, 1);
+  });
+
   test('LangConvertResult sums', () {
     const a = LangConvertResult(total: 1, converted: 1);
     const b = LangConvertResult(total: 1, unresolved: 1);

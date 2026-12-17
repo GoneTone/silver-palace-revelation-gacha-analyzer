@@ -138,4 +138,13 @@ void main() {
     expect(c.byId.containsKey(11051501), isTrue);
     expect(c.titleIds, isEmpty);
   });
+
+  test('a catalog without titles counts as stale and refetches on the next '
+      'miss', () async {
+    final fetcher = _FakeFetcher(titles: null);
+    final svc = service(fetcher);
+    await svc.ensure('en');
+    await svc.refreshIfStale('en');
+    expect(fetcher.itemCalls, 2);
+  });
 }

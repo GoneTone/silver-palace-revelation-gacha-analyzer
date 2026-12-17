@@ -157,6 +157,23 @@ void main() {
       );
     });
 
+    test(
+      'fetchItems returns null when the list has no characters or motives',
+      () async {
+        final items = await ItemImageFetcher().fetchItems(
+          lang: 'en',
+          client: _spClient(
+            overrides: {
+              '/data/items-en.bf2730cf.json': () => _utf8Response(
+                '{"items":[{"id":1,"name":"A","typeKey":"character"}]}',
+              ),
+            },
+          ),
+        );
+        expect(items, isNull);
+      },
+    );
+
     test('fetchItems rediscovers once when a data file returns 404', () async {
       final seen = <String>[];
       var manifestCalls = 0;
