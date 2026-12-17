@@ -308,7 +308,7 @@ void main() {
     await repo.waitForBootstrap();
     await container.read(itemImageIndexProvider.notifier).waitForLoad();
 
-    // 不相容的舊版 v1 全帳號匯出格式（uid/gacha_type，無鳴潮 playerId/cardPoolType），
+    // 不相容的舊版 v1 全帳號匯出格式（uid/gacha_type，無 playerId/cardPoolType），
     // 由 plan 03/04 的匯入解析拒絕；拒絕路徑不得進入 _fetchItemImages。
     final legacyBundle = jsonEncode({
       'schema': 'legacy-export-v1',
@@ -607,8 +607,8 @@ void main() {
     expect(e.detailByLang['zh-Hant']!.skins, isEmpty);
   });
 
-  test('pruneStaleLangs：移除不在任何記錄的殘留語言', () async {
-    // 預植：1503 同時有 zh-Hant 與 en 詳情，但記錄只剩 zh-Hant（en 為轉換後殘留）。
+  test('pruneStaleLangs：移除不在任何紀錄的殘留語言', () async {
+    // 預植：1503 同時有 zh-Hant 與 en 詳情，但紀錄只剩 zh-Hant（en 為轉換後殘留）。
     await ItemImageIndexStorage(tempDir).save(
       ItemImageIndex(
         items: {

@@ -242,7 +242,7 @@ class _OverviewSection extends StatelessWidget {
   /// 此段落包含的 [GachaType] 清單。
   final List<GachaType> types;
 
-  /// 各卡池的喚取記錄 map。
+  /// 各卡池的破幕紀錄 map。
   final Map<String, List<GachaRecord>> banners;
 
   /// 此段落的聚合統計。
@@ -254,7 +254,7 @@ class _OverviewSection extends StatelessWidget {
   /// 三張 stat 卡 widget（總抽、主稀有度、次稀有度）。
   final List<Widget> statCards;
 
-  /// 無記錄時顯示的空狀態標題。
+  /// 無紀錄時顯示的空狀態標題。
   final String emptyTitle;
 
   /// 跨卡池合併後的 timeline 條目。

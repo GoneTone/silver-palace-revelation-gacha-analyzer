@@ -46,7 +46,7 @@ void main() {
   ReviewPrompt prompt({bool isAndroid = true}) =>
       ReviewPrompt(gateway: gateway, isAndroid: isAndroid, now: () => now);
 
-  /// 建立完成狀態，預設為成功的喚取紀錄更新。
+  /// 建立完成狀態，預設為成功的破幕紀錄更新。
   UpdateCompleted done({
     bool fromRecordUpdate = true,
     List<String> failedBanners = const [],

@@ -165,7 +165,7 @@ String _psQuote(String value) =>
 
 /// 產生靜默安裝 [installerPath]、等它結束後再啟動 [appExePath] 的 PowerShell 腳本。
 ///
-/// 安裝記錄寫到 [logPath]；`/LOG="..."` 的雙引號是給 Inno Setup 解析含空白路徑用的，其餘一律單引號。
+/// 安裝紀錄寫到 [logPath]；`/LOG="..."` 的雙引號是給 Inno Setup 解析含空白路徑用的，其餘一律單引號。
 /// 安裝與重開各自 try/catch：任一個 `Start-Process` 失敗（例如 UAC 按「否」）就把錯誤附加到
 /// [launcherLogPath]，安裝失敗仍照樣重開 App。
 String buildLauncherScript({

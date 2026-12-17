@@ -28,7 +28,7 @@ class OverviewSections {
   /// 包含的卡池類型清單（全部 5 池）。
   final List<GachaType> types;
 
-  /// 各卡池的抽卡記錄，key 為 cardPoolType 字串。
+  /// 各卡池的破幕紀錄，key 為 cardPoolType 字串。
   final Map<String, List<GachaRecord>> banners;
 
   /// 全部卡池合計統計。
@@ -43,10 +43,10 @@ class OverviewSections {
   /// 距上次 timelineRank 出貨的累積抽數（供 TimelineVertical「現在」row 顯示）。
   final int timelineNowPulls;
 
-  /// 5★ 平均間隔抽數；無出貨記錄時為 null。
+  /// 5★ 平均間隔抽數；無出貨紀錄時為 null。
   final double? fiveStarAvg;
 
-  /// 4★ 平均間隔抽數；無出貨記錄時為 null。
+  /// 4★ 平均間隔抽數；無出貨紀錄時為 null。
   final double? fourStarAvg;
 }
 

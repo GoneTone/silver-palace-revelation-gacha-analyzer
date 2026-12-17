@@ -56,7 +56,7 @@ class CloudSyncBusyException implements Exception {
   String toString() => 'CloudSyncBusyException';
 }
 
-/// 喚取資料整體狀態，包含帳號資料、更新進度與 bootstrap 旗標。
+/// 破幕資料整體狀態，包含帳號資料、更新進度與 bootstrap 旗標。
 @immutable
 class GachaState {
   /// 建立 [GachaState]。
@@ -113,7 +113,7 @@ final gachaCaptureProvider = Provider<GachaCapture>(
   (ref) => RustGachaCapture(),
 );
 
-/// [GachaFetcher] provider，負責從官方喚取 API 拉取喚取紀錄。
+/// [GachaFetcher] provider，負責從官方破幕 API 拉取破幕紀錄。
 final gachaFetcherProvider = Provider<GachaFetcher>((ref) => GachaFetcher());
 
 /// 每次 update 用一個獨立的 [CancellableHttpClient]（cancel 不會影響其他連線）。
@@ -129,7 +129,7 @@ final gachaRepositoryProvider = NotifierProvider<GachaRepository, GachaState>(
 
 // ─── Notifier ───
 
-/// 喚取資料狀態管理，統一處理 bootstrap、更新、匯入與刪除。
+/// 破幕資料狀態管理，統一處理 bootstrap、更新、匯入與刪除。
 class GachaRepository extends Notifier<GachaState> {
   static final _log = Logger('gacha.repo');
 
@@ -1445,7 +1445,7 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 補齊所有帳號喚取記錄聯集物品的 icon 與 dialog 詳情（catalog + prefetch）。
+  /// 補齊所有帳號破幕紀錄聯集物品的 icon 與 dialog 詳情（catalog + prefetch）。
   ///
   /// 流程：
   ///   1. 逐筆收集 `id → 出現過的擷取語言集合`（per-record lang）。
@@ -1471,7 +1471,7 @@ class GachaRepository extends Notifier<GachaState> {
   /// `staleItemsPruned`（清理殘留語言的物品數）。
   ///
   /// [forceDetailRefetch]：true 時即使詳情已存在也強制重抓，偵測新 skins 等變動。
-  /// [pruneStaleLangs]：true 時在抓取前先清除不再被任何記錄使用的殘留語言詳情。
+  /// [pruneStaleLangs]：true 時在抓取前先清除不再被任何紀錄使用的殘留語言詳情。
   Future<({int imagesDownloaded, int itemsRefreshed, int staleItemsPruned})>
   _fetchItemImages(
     http.Client client, {
@@ -1508,7 +1508,7 @@ class GachaRepository extends Notifier<GachaState> {
     }
     if (langsById.isEmpty) return result();
 
-    // 殘留語言清理：移除 index 中已不再被任何記錄使用的語言詳情（資料語言轉換後遺留）。
+    // 殘留語言清理：移除 index 中已不再被任何紀錄使用的語言詳情（資料語言轉換後遺留）。
     // 必須在讀 idx0 快照前做，使後續階段看到清理後的 index。recordLangs 空時不清（防呆）。
     if (pruneStaleLangs) {
       final recordLangs = {for (final s in langsById.values) ...s};

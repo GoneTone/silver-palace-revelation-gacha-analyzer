@@ -425,7 +425,7 @@ class _AppShellState extends ConsumerState<AppShell> {
 
   /// 依 [path] 計算當前選中的 rail 索引。
   ///
-  /// 設定頁、貢獻者頁與所有遊戲版本頁回傳 [_RailSelection.none]，其餘路徑對應喚取卡池索引。
+  /// 設定頁、貢獻者頁與所有遊戲版本頁回傳 [_RailSelection.none]，其餘路徑對應破幕卡池索引。
   _RailSelection _resolveRailSelection(
     String path, {
     required bool isSettings,
@@ -453,14 +453,14 @@ class _RailSelection {
   /// Overview 頁的索引（固定 0）。
   final int? topIndex;
 
-  /// 喚取卡池在 rail 清單中的索引。
+  /// 破幕卡池在 rail 清單中的索引。
   final int? gachaIndex;
 
   /// 無選中項（設定 / 貢獻者頁使用）。
   static const none = _RailSelection();
 }
 
-/// 左側導覽 rail，包含所有喚取卡池及底部設定、貢獻者入口；手機排版時放在抽屜裡。
+/// 左側導覽 rail，包含所有破幕卡池及底部設定、貢獻者入口；手機排版時放在抽屜裡。
 class _Rail extends StatelessWidget {
   /// 建立 rail；[width] 為固定寬度，[onNavigate] 在切換頁面前呼叫（抽屜用來關閉自己）。
   const _Rail({

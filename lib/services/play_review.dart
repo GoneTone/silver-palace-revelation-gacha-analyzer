@@ -2,7 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:in_app_review/in_app_review.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
-/// 請求評分前至少要成功更新喚取紀錄的次數。
+/// 請求評分前至少要成功更新破幕紀錄的次數。
 const kReviewMinSuccessCount = 2;
 
 /// 請求評分前至少要安裝的時間。

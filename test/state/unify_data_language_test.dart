@@ -258,7 +258,7 @@ void main() {
     expect(reloadedB!.banners['1']!.first.name, '角色C@en');
   });
 
-  test('unifyDataLanguage: 全部已是目標語言 → 不重寫記錄檔、不替換記憶體中的紀錄', () async {
+  test('unifyDataLanguage: 全部已是目標語言 → 不重寫紀錄檔、不替換記憶體中的紀錄', () async {
     SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
     final storage = GachaStorage(tempDir);
     await storage.save(

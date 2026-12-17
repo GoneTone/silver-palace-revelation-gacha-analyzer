@@ -16,18 +16,18 @@ class UnsupportedSchemaVersionException implements Exception {
   final int version;
 }
 
-/// 單一匯出帳號：包含喚取資料、選填別名與別名修改時間。
+/// 單一匯出帳號：包含破幕資料、選填別名與別名修改時間。
 class ExportedAccount {
   /// 建立 [ExportedAccount]。
   const ExportedAccount({required this.data, this.alias, this.aliasUpdatedAt});
 
-  /// 帳號的喚取存檔資料。
+  /// 帳號的破幕存檔資料。
   final BannerStorage data;
 
   /// 使用者自定義別名（選填）。
   final String? alias;
 
-  /// 別名最後修改（含清空）的時間（UTC）；null 代表沒有記錄（舊版留下的資料）。
+  /// 別名最後修改（含清空）的時間（UTC）；null 代表沒有紀錄（舊版留下的資料）。
   final DateTime? aliasUpdatedAt;
 
   /// 序列化為 JSON：alias 為空時省略；有修改時間就寫，沒有別名時代表已清空。

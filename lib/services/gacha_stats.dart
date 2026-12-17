@@ -4,7 +4,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 
-/// 單一卡池的喚取統計摘要。
+/// 單一卡池的破幕統計摘要。
 class GachaStats {
   /// 建立 [GachaStats]。
   const GachaStats({
@@ -51,7 +51,7 @@ class GachaStats {
   }
 }
 
-/// 喚取統計 logger。
+/// 破幕統計 logger。
 final _log = Logger('gacha.stats');
 
 /// 從 [records] 計算統計摘要；類型聚合以 [index] 的 encore catalog 歸屬 kind

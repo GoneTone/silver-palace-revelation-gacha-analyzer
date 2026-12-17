@@ -11,7 +11,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/utils/uid_display.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 
-/// 顯示喚取資料更新進度的 dialog，包含 [LinearProgressIndicator] 與各狀態文字。
+/// 顯示破幕資料更新進度的 dialog，包含 [LinearProgressIndicator] 與各狀態文字。
 class UpdateProgressDialog extends ConsumerWidget {
   /// 建立 [UpdateProgressDialog]。
   const UpdateProgressDialog({super.key});

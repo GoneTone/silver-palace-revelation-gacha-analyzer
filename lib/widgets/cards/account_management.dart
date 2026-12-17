@@ -184,7 +184,7 @@ class _Row extends StatelessWidget {
   /// 在 [ReorderableListView] 中的排序位置，用於拖拉 handle。
   final int index;
 
-  /// 最後一次更新喚取資料的時間。
+  /// 最後一次更新破幕資料的時間。
   final DateTime lastUpdated;
 
   /// 是否為當前啟用的帳號。

@@ -23,7 +23,7 @@ final _downloadLog = Logger('release.download');
 /// 安裝與清理流程的 logger。
 final _installLog = Logger('release.install');
 
-/// 安裝檔與安裝記錄所在的 `<應用程式快取>/update` 資料夾（不存在時建立）。
+/// 安裝檔與安裝紀錄所在的 `<應用程式快取>/update` 資料夾（不存在時建立）。
 ///
 /// 不自動重試：重試期間 `.future` 一直等待，啟動時的版本檢查會卡在檢查中幾十秒。
 final updateDirProvider = FutureProvider<Directory>((ref) async {
@@ -279,7 +279,7 @@ class WindowsUpdateNotifier extends Notifier<UpdateDownloadPhase> {
 
   /// 重驗已下載的安裝檔後啟動靜默安裝並結束 App，由啟動程式在安裝完重開安裝位置的新版。
   ///
-  /// 非 downloaded、喚取紀錄更新／擷取中或已在安裝時不動作；重驗失敗或沒有安裝位置時進入 failed。
+  /// 非 downloaded、破幕紀錄更新／擷取中或已在安裝時不動作；重驗失敗或沒有安裝位置時進入 failed。
   Future<void> install() async {
     final release = _release;
     if (_installing ||

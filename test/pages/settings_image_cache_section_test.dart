@@ -153,7 +153,7 @@ void main() {
     expect(
       tester.widget<FilledButton>(refetchBtn).onPressed,
       isNull,
-      reason: '無喚取紀錄時強制重抓按鈕應 disabled',
+      reason: '無破幕紀錄時強制重抓按鈕應 disabled',
     );
   });
 }

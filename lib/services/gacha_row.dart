@@ -5,7 +5,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 
-/// 附帶計算後序號的喚取紀錄行（表格顯示用）。
+/// 附帶計算後序號的破幕紀錄行（表格顯示用）。
 @immutable
 class RecordRow {
   /// 建立 [RecordRow]。
@@ -16,7 +16,7 @@ class RecordRow {
     required this.itemTypeKey,
   });
 
-  /// 原始喚取紀錄。
+  /// 原始破幕紀錄。
   final GachaRecord record;
 
   /// 該抽在該卡池所有抽中的累積序號（asc）；最舊 = 1，最新 = N。

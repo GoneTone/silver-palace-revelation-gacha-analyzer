@@ -43,7 +43,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_card
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_image_helper.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/width_layout_builder.dart';
 
-/// 單一 banner 的詳細統計頁，顯示保底進度、圖表、記錄列表。
+/// 單一 banner 的詳細統計頁，顯示保底進度、圖表、紀錄列表。
 class BannerPage extends ConsumerStatefulWidget {
   /// 建立 [BannerPage]，需指定目標卡池的 [cardPoolType] 字串。
   const BannerPage({super.key, required this.cardPoolType});

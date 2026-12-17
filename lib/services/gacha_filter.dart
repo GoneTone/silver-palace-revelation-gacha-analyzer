@@ -14,7 +14,7 @@ enum RarityFilter {
   fourStar,
 }
 
-/// 喚取紀錄篩選條件（稀有度、物品類型、關鍵字）。
+/// 破幕紀錄篩選條件（稀有度、物品類型、關鍵字）。
 @immutable
 class RecordFilter {
   /// 建立 [RecordFilter]，預設不限稀有度、不限物品類型、無關鍵字。

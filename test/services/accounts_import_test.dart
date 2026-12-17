@@ -111,11 +111,9 @@ void main() {
     expect(() => importAccounts(text), throwsA(isA<ForeignBundleException>()));
   });
 
-  test(
-    'legacy bundle without app (old Wuthering Waves) → ForeignBundleException',
-    () {
-      // 本軟體匯出的檔一定帶 app；沒有 app 的舊格式只會來自鳴潮舊版。
-      const text = '''
+  test('legacy bundle without app → ForeignBundleException', () {
+    // 本軟體匯出的檔一定帶 app；沒有 app 欄位或 app 不符的檔案都不是本軟體匯出的。
+    const text = '''
 {
   "schema_version": 2,
   "exported_at": "2026-05-12T08:30:00.000Z",
@@ -131,12 +129,8 @@ void main() {
   ]
 }
 ''';
-      expect(
-        () => importAccounts(text),
-        throwsA(isA<ForeignBundleException>()),
-      );
-    },
-  );
+    expect(() => importAccounts(text), throwsA(isA<ForeignBundleException>()));
+  });
 
   test('duplicate playerId 的 log 不含完整 playerId', () {
     final records = <LogRecord>[];

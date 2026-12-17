@@ -23,7 +23,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/windows_update.dar
 
 /// 不做 bootstrap 與 I/O、更新進度固定為 [initial] 的 repository 替身。
 class _Repo extends GachaRepository {
-  /// 建立替身；[initial] 非 null 代表有進行中的喚取紀錄更新。
+  /// 建立替身；[initial] 非 null 代表有進行中的破幕紀錄更新。
   _Repo([this.initial]);
 
   /// 初始的更新進度。
@@ -48,7 +48,7 @@ class _FlushLog extends Fake implements LogService {
 /// 測試用的安裝位置（與 Inno 寫入登錄檔相同，帶結尾 `\`）。
 const _location = r'C:\Program Files\Silver_Palace_Revelation_Gacha_Analyzer\';
 
-/// 收集 [Logger.root] 的記錄訊息，測試結束自動取消監聽。
+/// 收集 [Logger.root] 的紀錄訊息，測試結束自動取消監聽。
 List<String> _collectLogs() {
   final logs = <String>[];
   final sub = Logger.root.onRecord.listen(

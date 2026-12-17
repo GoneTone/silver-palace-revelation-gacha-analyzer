@@ -102,7 +102,7 @@ void main() {
     if (await tempDir.exists()) await tempDir.delete(recursive: true);
   });
 
-  testWidgets('無喚取紀錄：更新物品資料按鈕 disabled', (tester) async {
+  testWidgets('無破幕紀錄：更新物品資料按鈕 disabled', (tester) async {
     SharedPreferences.setMockInitialValues({});
     late ProviderContainer container;
     await tester.runAsync(() async {

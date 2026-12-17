@@ -11,7 +11,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.da
 
 /// 負責破幕紀錄與各卡池 token 的本地 JSON 讀寫。
 ///
-/// 檔名規則改用顯式副檔名（spec D3）：記錄檔 `<playerId>.records.json`、憑證檔
+/// 檔名規則改用顯式副檔名（spec D3）：紀錄檔 `<playerId>.records.json`、憑證檔
 /// `<playerId>.cred.json`，playerId 一律當不透明字串（不靠數字 regex 篩選）。
 class GachaStorage {
   /// 建立 [GachaStorage]，需指定資料根目錄 [baseDir]。
@@ -20,7 +20,7 @@ class GachaStorage {
   /// Logger 實例（gacha 儲存）。
   static final _log = Logger('gacha.storage');
 
-  /// 記錄檔副檔名。
+  /// 紀錄檔副檔名。
   static const _recordsSuffix = '.records.json';
 
   /// 憑證檔副檔名。
@@ -29,7 +29,7 @@ class GachaStorage {
   /// `<applicationSupportDirectory>/gacha_data/`，main.dart 創建後傳入。
   final Directory baseDir;
 
-  /// 回傳 [playerId] 對應的記錄檔路徑（雲端同步匯出會在背景 isolate 直接讀它）。
+  /// 回傳 [playerId] 對應的紀錄檔路徑（雲端同步匯出會在背景 isolate 直接讀它）。
   File recordsFile(String playerId) =>
       File('${baseDir.path}/$playerId$_recordsSuffix');
 
@@ -39,7 +39,7 @@ class GachaStorage {
 
   /// 讀取 [playerId] 的破幕紀錄；不存在回 null。
   ///
-  /// 不相容檔辨識：本 schema 每筆 record 必含 `level`（整數），鳴潮格式等不相容的
+  /// 不相容檔辨識：本 schema 每筆 record 必含 `level`（整數），舊格式等不相容的
   /// 殘留檔則無。因此本 `load` 以「`GachaRecord.fromStorageJson` 解析時缺 `level`
   /// 而拋例外」作為偵測依據——不另在 `BannerStorage.toJson` 加版本欄位。遇此情形
   /// 時跳過該檔並 log warning、回 null，**不可 rethrow**（否則殘留舊檔會讓整個 App
@@ -80,7 +80,7 @@ class GachaStorage {
     }
   }
 
-  /// 回傳 [baseDir] 中所有已有記錄檔的 playerId 列表。
+  /// 回傳 [baseDir] 中所有已有紀錄檔的 playerId 列表。
   ///
   /// 以 `.records.json` 副檔名辨識（spec D3），metadata（如 item_image 索引）與
   /// 憑證檔因副檔名不同而自然排除，不需數字 regex。
@@ -169,7 +169,7 @@ class GachaStorage {
     }
   }
 
-  /// 刪除 [playerId] 的所有本地資料（記錄檔 + 憑證檔）。
+  /// 刪除 [playerId] 的所有本地資料（紀錄檔 + 憑證檔）。
   Future<void> delete(String playerId) async {
     final f = recordsFile(playerId);
     if (await f.exists()) await retryWhileHeld(f.delete, playerId);
@@ -244,11 +244,11 @@ Future<void> retryWhileHeld(
 Future<String> _encodeInBackground(BannerStorage data) =>
     Isolate.run(() => jsonEncode(data.toJson()));
 
-/// 在背景 isolate 讀取並解析 [path] 的記錄檔；寫成 top-level 讓閉包只抓參數。
+/// 在背景 isolate 讀取並解析 [path] 的紀錄檔；寫成 top-level 讓閉包只抓參數。
 Future<BannerStorage> _readRecordsFileInBackground(String path) =>
     Isolate.run(() => readRecordsFileSync(path));
 
-/// 同步讀取並解析 [path] 的記錄檔；只在背景 isolate 呼叫（匯出與 [GachaStorage.load] 共用）。
+/// 同步讀取並解析 [path] 的紀錄檔；只在背景 isolate 呼叫（匯出與 [GachaStorage.load] 共用）。
 BannerStorage readRecordsFileSync(String path) => BannerStorage.fromJson(
   jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>,
 );

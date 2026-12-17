@@ -44,7 +44,7 @@ ProviderContainer _makeContainer({
   ],
 );
 
-/// 建立一筆測試喚取紀錄（resourceId [id]，name [name]，languageCode [lang]）。
+/// 建立一筆測試破幕紀錄（resourceId [id]，name [name]，languageCode [lang]）。
 GachaRecord _record(int id, String name, String lang) => GachaRecord(
   level: 3,
   resourceType: '角色',

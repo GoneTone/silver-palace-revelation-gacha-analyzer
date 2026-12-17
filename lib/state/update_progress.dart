@@ -124,7 +124,7 @@ class UpdateCompleted extends UpdateProgress {
   /// 「更新物品資料」流程本次清理殘留語言的物品數；其他入口為 0。
   final int staleItemsPruned;
 
-  /// 是否來自「更新喚取紀錄」流程；匯入、更新物品資料、重抓圖片等流程為 false。
+  /// 是否來自「更新破幕紀錄」流程；匯入、更新物品資料、重抓圖片等流程為 false。
   final bool fromRecordUpdate;
 
   /// 超過官方保留期未更新、中間可能缺少紀錄的 banner 名稱 key 列表（見 `hasRetentionGap`）。

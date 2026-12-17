@@ -22,7 +22,7 @@ bool recordListUsesCards(BuildContext context, double width) =>
 /// [SortableTable.midListAd] 插在當頁第幾筆之後。
 const kMidListAdAfter = 10;
 
-/// 可排序的喚取記錄表格，含分頁功能。
+/// 可排序的破幕紀錄表格，含分頁功能。
 class SortableTable extends StatefulWidget {
   /// 建立 [SortableTable]。
   const SortableTable({
@@ -73,7 +73,7 @@ class _SortableTableState extends State<SortableTable>
   @override
   bool get wantKeepAlive => true;
 
-  /// 每頁顯示的記錄筆數。
+  /// 每頁顯示的紀錄筆數。
   static const _pageSize = 20;
 
   /// 當前頁碼（0-based）。
@@ -356,7 +356,7 @@ class _RecordCard extends StatelessWidget {
     required this.serverUtcOffset,
   });
 
-  /// 喚取記錄資料。
+  /// 破幕紀錄資料。
   final RecordRow row;
 
   /// 是否為斑馬紋的深色列。
@@ -672,7 +672,7 @@ class _HeaderCell extends StatelessWidget {
   }
 }
 
-/// 單筆喚取記錄的資料列。
+/// 單筆破幕紀錄的資料列。
 class _Row extends StatelessWidget {
   /// 建立 [_Row]。
   const _Row({
@@ -685,7 +685,7 @@ class _Row extends StatelessWidget {
     required this.serverUtcOffset,
   });
 
-  /// 喚取記錄資料。
+  /// 破幕紀錄資料。
   final RecordRow row;
 
   /// 是否為斑馬紋的深色列。

@@ -26,7 +26,7 @@ class UpdateErrorCapture extends UpdateError {
   final CaptureFailureKind kind;
 }
 
-/// 帳號無任何喚取紀錄。
+/// 帳號無任何破幕紀錄。
 class UpdateErrorNoRecords extends UpdateError {
   /// 建立 [UpdateErrorNoRecords]。
   const UpdateErrorNoRecords();

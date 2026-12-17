@@ -54,14 +54,14 @@ final _homeDirPattern = RegExp(
   caseSensitive: false,
 );
 
-/// 記錄檔與憑證檔檔名（`<playerId>.records.json`、`<playerId>.cred.json`，含 `.tmp`）裡的 playerId：group(1) 是路徑分隔符號。
+/// 紀錄檔與憑證檔檔名（`<playerId>.records.json`、`<playerId>.cred.json`，含 `.tmp`）裡的 playerId：group(1) 是路徑分隔符號。
 final _uidFilePattern = RegExp(r'([\\/])(\d{6,})(?=\.(?:records|cred)\.json)');
 
 /// log 文字中的 Bearer token。
 final _bearerPattern = RegExp(r'Bearer\s+[A-Za-z0-9._~+/=-]+');
 
 /// 把要寫進 log 的整段文字脫敏：網址套 [sanitizeUrl]、Bearer token 換成 `***`、家目錄的使用者名稱換成 `***`、
-/// 記錄檔名裡的 playerId 套 [sanitizeUid]，其餘內容原樣保留。
+/// 紀錄檔名裡的 playerId 套 [sanitizeUid]，其餘內容原樣保留。
 ///
 /// `LogService` 寫入每一筆 log 前統一呼叫，涵蓋訊息、例外物件與 stack trace，
 /// 呼叫端照常把例外物件傳給 `Logger` 即可。

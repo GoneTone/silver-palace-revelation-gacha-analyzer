@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_filter.dart';
 
-/// 記錄列表的篩選條件與排序狀態。
+/// 紀錄列表的篩選條件與排序狀態。
 @immutable
 class RecordFilterState {
   /// 建立 [RecordFilterState]。
@@ -16,7 +16,7 @@ class RecordFilterState {
   final TableSort? sort;
 }
 
-/// 記錄列表篩選與排序的 Riverpod notifier。
+/// 紀錄列表篩選與排序的 Riverpod notifier。
 class RecordFilterNotifier extends Notifier<RecordFilterState> {
   @override
   RecordFilterState build() {

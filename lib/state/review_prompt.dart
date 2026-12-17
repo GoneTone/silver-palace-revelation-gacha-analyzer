@@ -6,7 +6,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/play_review.dar
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
-/// [done] 是否算一次成功的喚取紀錄更新或匯入（不含補圖、更新物品資料等流程，也不含部分卡池失敗）。
+/// [done] 是否算一次成功的破幕紀錄更新或匯入（不含補圖、更新物品資料等流程，也不含部分卡池失敗）。
 ///
 /// 匯入（含本軟體備份與第三方平台）只在帶進新紀錄且沒有帳號失敗時才算。
 bool countsAsSuccessfulUpdate(UpdateCompleted done) =>
@@ -26,7 +26,7 @@ class ReviewPrompt {
        _isAndroid = isAndroid,
        _now = now ?? (() => DateTime.now().toUtc());
 
-  /// SharedPreferences key：成功更新喚取紀錄的累計次數。
+  /// SharedPreferences key：成功更新破幕紀錄的累計次數。
   static const _kSuccessCount = 'pref.reviewSuccessCount';
 
   /// SharedPreferences key：上次請求評分的時間（UTC millisecondsSinceEpoch）。

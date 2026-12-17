@@ -25,10 +25,10 @@ class AccountPickerEntry {
   /// 使用者自訂別名；null 表示未設定。
   final String? alias;
 
-  /// 最後一次更新喚取資料的時間。
+  /// 最後一次更新破幕資料的時間。
   final DateTime lastUpdated;
 
-  /// 該帳號的喚取紀錄總筆數。
+  /// 該帳號的破幕紀錄總筆數。
   final int recordCount;
 
   /// 可選的徽章文字（如「合併」提示）。

@@ -20,7 +20,7 @@ class ForeignBundleException implements Exception {
 /// 在背景 isolate 跑 [importAccounts]：數 MB 的 JSON 解析在主 isolate 會卡住畫面。
 ///
 /// 例外（[FormatException]、[ForeignBundleException]、[UnsupportedSchemaVersionException]）
-/// 原樣傳回呼叫端；背景 isolate 內的 log 不會寫進 App 的記錄，由呼叫端依例外記錄。
+/// 原樣傳回呼叫端；背景 isolate 內的 log 不會寫進 App 的紀錄，由呼叫端依例外記錄。
 Future<AccountsBundle> importAccountsInBackground(String text) =>
     Isolate.run(() => importAccounts(text));
 
@@ -40,7 +40,7 @@ AccountsBundle importAccounts(String text) {
     _log.warning('import failed: top-level not an object');
     throw const FormatException('Top-level value must be an object');
   }
-  // 本軟體匯出的檔一定帶 app；沒有 app 的舊格式只會來自鳴潮舊版。
+  // 本軟體匯出的檔一定帶 app；沒有 app 欄位或 app 不符的檔案都不是本軟體匯出的。
   final app = raw['app'];
   if (app != accountsBundleAppId) {
     _log.warning('import failed: foreign bundle (app=$app)');

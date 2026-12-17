@@ -199,7 +199,7 @@ void main() {
     expect(await File('${tempDir.path}/701.cred.json').exists(), isFalse);
   });
 
-  group('背景讀檔占住記錄檔時（Windows 無 FILE_SHARE_DELETE）', () {
+  group('背景讀檔占住紀錄檔時（Windows 無 FILE_SHARE_DELETE）', () {
     /// 先存一份舊資料，回傳以唯讀開啟 `<playerId>.records.json` 的 handle。
     Future<RandomAccessFile> holdOpen(String playerId) async {
       await storage.save(makeStorage(playerId));

@@ -123,7 +123,7 @@ class SettingsPage extends ConsumerWidget {
                 child: const _DataManagement(),
               ),
               const SizedBox(height: AppSpacing.m),
-              // Android 讀取遊戲記錄的方式；Android 擷取做好前先藏起來。
+              // Android 讀取遊戲紀錄的方式；Android 擷取做好前先藏起來。
               if (ref.watch(isAndroidProvider) &&
                   ref.watch(androidLogAccessEnabledProvider)) ...[
                 SectionCard(

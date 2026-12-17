@@ -118,7 +118,7 @@ class AppSettings {
   /// 是否在介面中遮蔽 UID（前 3 碼搭配 `x`）；資料檔與刪除確認框不受影響。
   final bool maskUidInUi;
 
-  /// Android 上次成功讀取遊戲記錄的方式；null 代表尚未設定。僅存本機，不參與雲端同步。
+  /// Android 上次成功讀取遊戲紀錄的方式；null 代表尚未設定。僅存本機，不參與雲端同步。
   final LogAccessMethod? logAccessMethod;
 
   /// 資料語言代碼（如 `ja`）；null 代表未設定（停用轉換）。獨立於 App UI 語言。
@@ -230,7 +230,7 @@ abstract final class SettingsStorage {
   /// SharedPreferences key：是否在介面中遮蔽 UID。
   static const _kMaskUidInUi = 'pref.maskUidInUi';
 
-  /// SharedPreferences key：Android 讀取遊戲記錄的方式（[LogAccessMethod.name]）。
+  /// SharedPreferences key：Android 讀取遊戲紀錄的方式（[LogAccessMethod.name]）。
   static const _kLogAccessMethod = 'pref.logAccessMethod';
 
   /// SharedPreferences key：資料語言（語言碼／`"none"`／不存在三態）。

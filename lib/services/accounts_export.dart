@@ -47,7 +47,7 @@ String exportAccounts({
 
 /// 在背景 isolate 跑 [exportAccounts]，回傳 JSON 字串（雲端同步用）。
 ///
-/// 數 MB 的 jsonEncode 在主 isolate 會卡住畫面；有記錄檔的帳號只傳路徑、由背景
+/// 數 MB 的 jsonEncode 在主 isolate 會卡住畫面；有紀錄檔的帳號只傳路徑、由背景
 /// isolate 自己讀檔（把全部紀錄當訊息傳過去，複製本身在主 isolate 實機量到約 17ms）。
 /// 每條寫入路徑都是先存檔才更新 state，所以檔案內容與記憶體一致；
 /// 沒有檔案的帳號（例如測試直接塞的資料）才傳物件。

@@ -105,7 +105,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
     await SettingsStorage.save(state);
   }
 
-  /// 記錄 Android 上次成功讀取遊戲記錄的方式並持久化；[method] 為 null 時清除（解除配對）。
+  /// 記錄 Android 上次成功讀取遊戲紀錄的方式並持久化；[method] 為 null 時清除（解除配對）。
   Future<void> setLogAccessMethod(LogAccessMethod? method) async {
     if (state.logAccessMethod == method) return;
     state = state.copyWith(

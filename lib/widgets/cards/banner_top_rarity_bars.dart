@@ -24,7 +24,7 @@ class BannerTopRarityBars extends StatelessWidget {
   /// 要顯示的卡池類型列表，決定條目數量與各池的主稀有度。
   final List<GachaType> types;
 
-  /// 各 gachaType → 該池所有喚取紀錄的映射。
+  /// 各 gachaType → 該池所有破幕紀錄的映射。
   final Map<String, List<GachaRecord>> banners;
 
   /// 各卡池節點的顏色映射。

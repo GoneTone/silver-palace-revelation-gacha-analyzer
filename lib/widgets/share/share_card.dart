@@ -59,7 +59,7 @@ class _Section {
   /// 時間軸目標稀有度的保底是否只在 UP 歸零（限時池），決定「現在」row 的文案。
   final bool timelineUpOnly;
 
-  /// 段落標題文字（例如喚取段名稱或卡池名稱）。
+  /// 段落標題文字（例如破幕段名稱或卡池名稱）。
   final String title;
 
   /// 此段合計統計資料。
@@ -365,7 +365,7 @@ class _ShareHeader extends StatelessWidget {
   }
 }
 
-/// 一段喚取內容的版面：標題 + StatCard 橫排 + 左圓餅/右時間軸。
+/// 一段破幕內容的版面：標題 + StatCard 橫排 + 左圓餅/右時間軸。
 class _SectionView extends StatelessWidget {
   const _SectionView({
     required this.l,
@@ -504,7 +504,6 @@ class _SectionView extends StatelessWidget {
           ],
         ),
         // 五星一覽掛在該段尾端，清單為空時不顯示。
-        // （前身雙段版面殘留說明）鳴潮為單段喚取，五星直接落在該段底下。
         if (section.fiveStar.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.l),
           Text(

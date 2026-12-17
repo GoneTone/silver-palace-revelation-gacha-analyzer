@@ -58,10 +58,10 @@ class _FakeLogService implements LogService {
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
-/// 一次 saveBytes 呼叫的記錄。
+/// 一次 saveBytes 呼叫的紀錄。
 typedef _Saved = ({Uint8List bytes, String name, String ext, String mime});
 
-/// 一次 shareBytes 呼叫的記錄。
+/// 一次 shareBytes 呼叫的紀錄。
 typedef _Shared = ({Uint8List bytes, String name, String mime});
 
 void main() {

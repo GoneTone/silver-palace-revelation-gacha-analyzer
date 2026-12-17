@@ -77,7 +77,7 @@ ProviderContainer _container(_Gateway gateway) {
   return c;
 }
 
-/// 收集 [Logger.root] 的記錄訊息，測試結束自動取消監聽。
+/// 收集 [Logger.root] 的紀錄訊息，測試結束自動取消監聽。
 List<String> _collectLogs() {
   final logs = <String>[];
   final sub = Logger.root.onRecord.listen(

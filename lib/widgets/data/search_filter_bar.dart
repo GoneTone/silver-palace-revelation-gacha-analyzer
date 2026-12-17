@@ -8,7 +8,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.
 import 'package:silver_palace_revelation_gacha_analyzer/state/record_filter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 
-/// 喚取記錄的搜尋與篩選列，包含文字搜尋、稀有度與物品類型 dropdown。
+/// 破幕紀錄的搜尋與篩選列，包含文字搜尋、稀有度與物品類型 dropdown。
 class SearchFilterBar extends StatefulWidget {
   /// 建立 [SearchFilterBar]。
   const SearchFilterBar({
@@ -162,6 +162,6 @@ class _SearchFilterBarState extends State<SearchFilterBar>
     );
   }
 
-  /// 小於此可用寬度時搜尋欄佔滿整行（和記錄卡片列同一個門檻）。
+  /// 小於此可用寬度時搜尋欄佔滿整行（和紀錄卡片列同一個門檻）。
   static const double _narrowWidth = 600;
 }

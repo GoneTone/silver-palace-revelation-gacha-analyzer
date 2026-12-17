@@ -472,7 +472,7 @@ void main() {
     expect(messages.any((m) => m.contains('trigger=rerun')), isFalse);
   });
 
-  test('合併一份與本機相同的資料 → 不重寫記錄檔、不替換記憶體中的紀錄', () async {
+  test('合併一份與本機相同的資料 → 不重寫紀錄檔、不替換記憶體中的紀錄', () async {
     remote.content = _cloudBundleJsonWithRecord('100000001');
     final container = makeContainer();
     await container.read(settingsProvider.notifier).waitForLoad();
@@ -517,7 +517,7 @@ void main() {
     });
   });
 
-  test('雲端帳號有別名、本機沒有（記錄相同）→ 同步後別名進到設定', () async {
+  test('雲端帳號有別名、本機沒有（紀錄相同）→ 同步後別名進到設定', () async {
     final local = _localBannerStorage('100000001');
     await GachaStorage(tempDir).save(local);
     final cloud =
@@ -535,7 +535,7 @@ void main() {
     expect(container.read(settingsProvider).uidAliases['100000001'], '主帳');
   });
 
-  test('上傳內容同時含有記錄檔的帳號（背景讀檔）與只在記憶體的帳號', () async {
+  test('上傳內容同時含有紀錄檔的帳號（背景讀檔）與只在記憶體的帳號', () async {
     final onDisk = _localBannerStorage('100000001');
     await GachaStorage(tempDir).save(onDisk);
     final container = makeContainer();
@@ -1007,7 +1007,7 @@ void main() {
     final uploadsAfterLink = remote.uploads;
     final repo = container.read(gachaRepositoryProvider.notifier);
 
-    // 檔案在 existsSync 之後才壞掉的情境以損毀的記錄檔模擬：背景讀檔會丟錯。
+    // 檔案在 existsSync 之後才壞掉的情境以損毀的紀錄檔模擬：背景讀檔會丟錯。
     final file = storage.recordsFile('800000001');
     final good = file.readAsStringSync();
     file.writeAsStringSync('{ not json');

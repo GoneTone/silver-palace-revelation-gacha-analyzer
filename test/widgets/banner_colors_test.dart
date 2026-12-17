@@ -11,7 +11,7 @@ void main() {
       final c = BannerColors.of(b);
       final colors = keys.map(c.colorFor).toList();
       expect(colors.toSet(), hasLength(5), reason: '5 色不可重複');
-      expect(c.colorFor('1'), c.fallback, reason: '鳴潮舊代碼 → fallback');
+      expect(c.colorFor('1'), c.fallback, reason: '非本遊戲卡池代碼 → fallback');
       expect(c.colorFor('999'), c.fallback, reason: '未知 → fallback');
     });
 

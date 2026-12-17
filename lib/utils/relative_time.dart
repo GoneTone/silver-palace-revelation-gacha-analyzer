@@ -38,7 +38,7 @@ String relativeTime(DateTime t, AppLocalizations l, {DateTime? now}) {
 }
 
 /// `yyyy-MM-dd HH:mm` 轉 local。用於 footer / 帳號卡片 / 帳號匯入對話框 /
-/// 記錄列表 tooltip 與並列顯示。
+/// 紀錄列表 tooltip 與並列顯示。
 String formatAbsoluteDateTime(DateTime t) =>
     DateFormat('yyyy-MM-dd HH:mm').format(t.toLocal());
 
