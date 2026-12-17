@@ -1,35 +1,35 @@
 # 隱私權政策 Privacy Policy
 
-適用於「喚取卡池分析 for 鳴潮」（套件名稱 `tw.reh.wuwa.gacha`）的 Android 版與 Windows 版。
+適用於「白銀之城破幕卡池分析」（套件名稱 `tw.reh.silverpalace.gacha`）的 Android 版與 Windows 版。
 
-最後更新：2026-11-10
+最後更新：2026-12-17
 
 [繁體中文](#繁體中文) | [English](#english)
 
 ## 繁體中文
 
-本 App 是玩家自製的非官方工具，與庫洛遊戲（Kuro Games）無關。開發者沒有架設任何伺服器，也不會收到你的任何資料。
+本 App 是玩家自製的非官方工具，與《白銀之城》的開發商、營運商無關。開發者沒有架設任何伺服器，也不會收到你的任何資料。
 
 ### 存在你裝置上的資料
 
-- 喚取紀錄、帳號 UID 與你設定的別名。
-- 查詢喚取紀錄用的網址參數（從鳴潮的 log 檔或你手動輸入的網址取得）。
+- 破幕紀錄、帳號 UID 與你設定的別名。
+- 查詢破幕紀錄用的參數（Windows 版從遊戲開啟破幕紀錄時送出的請求取得；Android 版從遊戲的 log 檔或你手動輸入的網址取得）。
 - App 設定與執行紀錄（log）。
 - Android 版：你在 Google 廣告同意視窗的選擇。
 
 以上資料存在你的裝置上，在 App 內刪除帳號會一併刪除該帳號的資料。
 
-- **Android 版**：解除安裝 App 會刪除裝置上的資料。Android 的系統備份可能會把 App 資料（喚取紀錄、設定）備份到你自己的 Google 帳號，是否備份由你裝置上的備份設定決定；重新安裝或換新裝置時，系統可能會還原這份備份。加密保存的憑證（例如無線偵錯的配對金鑰）不會備份，還原後需要重新配對。
-- **Windows 版**：資料存在 `%APPDATA%\tw.reh\wuthering_waves_convene_gacha_analyzer`。解除安裝時會詢問是否一併刪除，預設保留；保留的話可以之後自行刪除這個資料夾。解除安裝時一定會嘗試移除本機產生的根憑證（Windows 會跳出一次確認視窗，按「是」才會刪除）並刪除它的私密金鑰資料夾 `%APPDATA%\wuthering_waves_convene_gacha_analyzer\ca`，不受上述「是否刪除資料」的選擇影響。
+- **Android 版**：解除安裝 App 會刪除裝置上的資料。Android 的系統備份可能會把 App 資料（破幕紀錄、設定）備份到你自己的 Google 帳號，是否備份由你裝置上的備份設定決定；重新安裝或換新裝置時，系統可能會還原這份備份。加密保存的憑證（例如無線偵錯的配對金鑰）不會備份，還原後需要重新配對。
+- **Windows 版**：資料存在 `%APPDATA%\tw.reh\silver_palace_revelation_gacha_analyzer`。解除安裝時會詢問是否一併刪除，預設保留；保留的話可以之後自行刪除這個資料夾。解除安裝時一定會嘗試移除本機產生的根憑證（Windows 會跳出一次確認視窗，按「是」才會刪除）並刪除它的私密金鑰資料夾 `%APPDATA%\silver_palace_revelation_gacha_analyzer\ca`，不受上述「是否刪除資料」的選擇影響。
 
 ### 會連線的對象
 
-- **鳴潮官方伺服器**：用上述查詢參數取得你的喚取紀錄。這和你在遊戲內開啟「喚取紀錄」頁面時送出的請求相同。
+- **白銀之城官方伺服器**：用上述查詢參數取得你的破幕紀錄。這和你在遊戲內開啟「破幕紀錄」時送出的請求相同。
 - **encore.moe**：下載物品名稱、圖示與角色、武器資料。只傳送物品 ID 與語言，不包含你的帳號資料。
 - **GitHub**：檢查有沒有新版本、取得更新說明。
 - **Google Play**（只限 Android 版）：檢查有沒有新版本、下載更新。
 - **Google AdMob**（只限 Android 版）：在部分頁面的內容之間顯示原生廣告，見下方「廣告」。
-- **Google 雲端硬碟**（只在你自己開啟雲端同步時）：把喚取紀錄寫入你自己的 Google 雲端硬碟中、只有本 App 能存取的隱藏資料夾（appDataFolder）。App 只會取得你的 Google 帳號 email 用來顯示「已連結哪個帳號」，以及存取這個資料夾的權限。你可以隨時在設定頁中斷連結，並到 Google 帳號的安全性設定移除授權。
+- **Google 雲端硬碟**（只在你自己開啟雲端同步時）：把破幕紀錄寫入你自己的 Google 雲端硬碟中、只有本 App 能存取的隱藏資料夾（appDataFolder）。App 只會取得你的 Google 帳號 email 用來顯示「已連結哪個帳號」，以及存取這個資料夾的權限。你可以隨時在設定頁中斷連結，並到 Google 帳號的安全性設定移除授權。
 
 ### Android 版讀取 log 檔的方式
 
@@ -50,10 +50,10 @@ Android 版會在部分有內容的頁面中，於內容之間穿插 Google AdMo
 
 ### Windows 版取得查詢參數的方式
 
-按下「更新資料」後，App 會在你的電腦上啟動一個本機攔截程式（需要系統管理員權限，會跳出一次 UAC 確認），並安裝一張在本機產生的根憑證，只把鳴潮喚取記錄頁面對官方喚取歷史 API 的那一條請求導到本機解析，取得查詢參數。App 也會讀取鳴潮在你電腦上的 log 檔作為備援。
+按下「更新資料」後，App 會在你的電腦上啟動一個本機擷取程式，並暫時把 Windows 的系統代理指向它。第一次使用時會產生一張根憑證，安裝到目前使用者的憑證存放區（Windows 會跳出一次確認視窗），不需要系統管理員權限。擷取程式只解密白銀之城抽卡網域（`*-gacha.silverpalacegame.com`）的連線，從遊戲開啟破幕紀錄時送出的請求中取出查詢參數。
 
-- 除了上述 log 檔之外不讀取其他遊戲檔案，不修改任何遊戲檔案，也不讀取遊戲記憶體；其餘網路流量原樣放行。
-- 攔截只在更新期間進行，完成後立即停止並還原網路設定。
+- 不讀取、不修改任何遊戲檔案，也不讀取遊戲記憶體；其他網路連線原樣轉送、不解密。
+- 擷取只在更新期間進行，你按下完成或取消後立即停止並還原系統代理。
 
 ### 不會做的事
 
@@ -62,7 +62,7 @@ Android 版會在部分有內容的頁面中，於內容之間穿插 Google AdMo
 
 ### 刪除你的資料
 
-「喚取卡池分析 for 鳴潮」（Convene Analyzer for WuWa）的開發者沒有伺服器，不保存你的任何資料；你的資料只在你的裝置與你自己的 Google 雲端硬碟裡，可以照以下步驟自行刪除：
+「白銀之城破幕卡池分析」（Silver Palace Revelation Gacha Analyzer）的開發者沒有伺服器，不保存你的任何資料；你的資料只在你的裝置與你自己的 Google 雲端硬碟裡，可以照以下步驟自行刪除：
 
 1. **刪除單一帳號的資料**：在 App 的「設定」→「帳號管理」，點該 UID 右邊的 ⋮ →「移除」，輸入 UID 確認後按「刪除」。有開雲端同步的話，勾選「同時從雲端同步資料移除此帳號」會在下次同步時一併刪除雲端硬碟中這個帳號的資料。
 2. **刪除裝置上的所有資料**：解除安裝 App（Windows 版解除安裝時選擇一併刪除資料）。
@@ -77,32 +77,32 @@ Android 版會在部分有內容的頁面中，於內容之間穿插 Google AdMo
 
 ### 聯絡方式
 
-https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/issues
+https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/issues
 
 ## English
 
-This app is an unofficial fan-made tool and is not affiliated with Kuro Games. The developer runs no server and receives none of your data.
+This app is an unofficial fan-made tool and is not affiliated with the developers or publishers of Silver Palace. The developer runs no server and receives none of your data.
 
 ### Data stored on your device
 
-- Convene history, account UIDs and the aliases you set.
-- The URL parameters used to query your convene history (taken from the game's log file or a URL you enter).
+- Revelation history, account UIDs and the aliases you set.
+- The parameters used to query your revelation history (on Windows, taken from the request the game sends when you open Revelation Records; on Android, taken from the game's log file or a URL you enter).
 - App settings and logs.
 - Android: your choices in Google's ad consent form.
 
 This data is stored on your device. Deleting an account in the app removes that account's data.
 
-- **Android**: uninstalling the app removes the data on the device. Android's system backup may back up the app data (convene history, settings) to your own Google account, depending on your device's backup setting, and may restore it when you reinstall or set up a new device. Encrypted credentials (such as the wireless debugging pairing key) are not backed up; after a restore you need to pair again.
-- **Windows**: the data is stored in `%APPDATA%\tw.reh\wuthering_waves_convene_gacha_analyzer`. The uninstaller asks whether to delete it and keeps it by default; you can delete that folder yourself later. Uninstalling always tries to remove the locally generated root certificate (Windows asks you to confirm once; it is deleted only if you choose Yes) and deletes its private key folder `%APPDATA%\wuthering_waves_convene_gacha_analyzer\ca`, whatever you choose about the data.
+- **Android**: uninstalling the app removes the data on the device. Android's system backup may back up the app data (revelation history, settings) to your own Google account, depending on your device's backup setting, and may restore it when you reinstall or set up a new device. Encrypted credentials (such as the wireless debugging pairing key) are not backed up; after a restore you need to pair again.
+- **Windows**: the data is stored in `%APPDATA%\tw.reh\silver_palace_revelation_gacha_analyzer`. The uninstaller asks whether to delete it and keeps it by default; you can delete that folder yourself later. Uninstalling always tries to remove the locally generated root certificate (Windows asks you to confirm once; it is deleted only if you choose Yes) and deletes its private key folder `%APPDATA%\silver_palace_revelation_gacha_analyzer\ca`, whatever you choose about the data.
 
 ### Services the app connects to
 
-- **Wuthering Waves official servers**: to fetch your convene history with the parameters above. This is the same request the game sends when you open the Convene History page.
+- **Silver Palace official servers**: to fetch your revelation history with the parameters above. This is the same request the game sends when you open Revelation Records.
 - **encore.moe**: to download item names, icons, and character and weapon data. Only item IDs and the language are sent, never your account data.
 - **GitHub**: to check for new versions and fetch release notes.
 - **Google Play** (Android only): to check for and download updates.
 - **Google AdMob** (Android only): to show native ads between the content of some pages; see "Ads" below.
-- **Google Drive** (only if you turn on cloud sync yourself): the app writes your convene history to a hidden folder in your own Google Drive that only this app can access (appDataFolder). The app only gets your Google account email, to show which account is linked, and access to that folder. You can unlink at any time in Settings and remove the access in your Google Account security settings.
+- **Google Drive** (only if you turn on cloud sync yourself): the app writes your revelation history to a hidden folder in your own Google Drive that only this app can access (appDataFolder). The app only gets your Google account email, to show which account is linked, and access to that folder. You can unlink at any time in Settings and remove the access in your Google Account security settings.
 
 ### How the Android version reads the game's log
 
@@ -123,10 +123,10 @@ The Android version shows Google AdMob native ads between the content of some pa
 
 ### How the Windows version gets the query parameters
 
-When you click "Update", the app starts a local interception helper on your computer (it needs administrator rights, so Windows shows a UAC prompt once) and installs a root certificate generated on your computer. Only the one request the game's Convene History page sends to the official convene history API is redirected to the app to read the query parameters. The app also reads the game's log file on your computer as a fallback.
+When you click "Update", the app starts a local capture helper on your computer and temporarily points the Windows system proxy at it. The first time, it generates a root certificate and installs it into the current user's certificate store (Windows asks you to confirm once); no administrator rights are needed. The helper decrypts only connections to the Silver Palace gacha domains (`*-gacha.silverpalacegame.com`) and reads the query parameters from the request the game sends when you open Revelation Records.
 
-- Apart from that log file it reads no game files, it never modifies game files or reads game memory, and all other network traffic passes through untouched.
-- Interception runs only during an update; it stops and restores the network settings right after.
+- It never reads or modifies game files or reads game memory; all other network connections are forwarded as-is without decryption.
+- Capturing runs only during an update; it stops and restores the system proxy as soon as you click Done or Cancel.
 
 ### What the app does not do
 
@@ -135,7 +135,7 @@ When you click "Update", the app starts a local interception helper on your comp
 
 ### Deleting your data
 
-The developer of Convene Analyzer for WuWa (喚取卡池分析 for 鳴潮) runs no server and keeps none of your data. Your data is only on your device and in your own Google Drive, and you can delete it yourself:
+The developer of Silver Palace Revelation Gacha Analyzer (白銀之城破幕卡池分析) runs no server and keeps none of your data. Your data is only on your device and in your own Google Drive, and you can delete it yourself:
 
 1. **Delete one account's data**: in the app, go to Settings → Account management, tap ⋮ next to the UID → Remove, type the UID to confirm and tap Delete. If cloud sync is on, checking "Also remove this account from cloud sync data" also deletes that account's data from your Google Drive at the next sync.
 2. **Delete all data on the device**: uninstall the app (on Windows, choose to delete the data when uninstalling).
@@ -150,4 +150,4 @@ This app is not directed at children.
 
 ### Contact
 
-https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/issues
+https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/issues
