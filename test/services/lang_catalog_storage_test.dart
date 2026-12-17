@@ -15,15 +15,20 @@ void main() {
       lang: 'ja',
       fetchedAt: DateTime.utc(2026, 6, 16),
       byId: {
-        1304: (name: '今汐', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
+        11051501: (
+          name: '厄什栗',
+          kind: kItemKindCharacter,
+          typeName: '',
+          iconUrl: '',
+        ),
       },
     );
     await storage.save(c);
     final loaded = await storage.load('ja');
     expect(loaded, isNotNull);
-    expect(loaded!.byId[1304]!.name, '今汐');
-    expect(loaded.byId[1304]!.kind, kItemKindCharacter);
-    expect(loaded.match('今汐', '')?.id, 1304);
+    expect(loaded!.byId[11051501]!.name, '厄什栗');
+    expect(loaded.byId[11051501]!.kind, kItemKindCharacter);
+    expect(loaded.match('厄什栗', '')?.id, 11051501);
   });
 
   test('load missing returns null', () async {

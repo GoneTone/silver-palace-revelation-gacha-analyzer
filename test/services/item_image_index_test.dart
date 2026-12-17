@@ -355,7 +355,7 @@ void main() {
       expect(loaded.lookupImage(1211)!.kind, isNull);
     });
 
-    test('sourceId round-trips; legacy has_luckdraw is ignored', () async {
+    test('sourceId round-trips', () async {
       final original = ItemImageIndex(
         items: const {
           -11: ItemImageEntry(
@@ -375,35 +375,42 @@ void main() {
       final loaded = await storage.load();
       expect(loaded.lookupImage(-11)!.sourceId, 11051501);
       expect(loaded.lookupImage(2)!.sourceId, isNull);
+    });
 
-      await File('${tempDir.path}/item_image_index.json').writeAsString(
-        jsonEncode({
-          'version': 2,
-          'items': {
-            '7': {
-              'icon_url': 'https://x/7.webp',
-              'no_image': false,
-              'permanent_no_image': false,
-              'has_luckdraw': true,
-              'detail_by_lang': {
-                'en': {
-                  'intro': 'Old',
-                  'element_name': 'Spectro',
-                  'skins': [
-                    {'formation_card': 'https://x/f.webp', 'name': 'Skin'},
-                  ],
+    test(
+      'an index saved before outfit groups loads with empty groups',
+      () async {
+        await File('${tempDir.path}/item_image_index.json').writeAsString(
+          jsonEncode({
+            'version': 2,
+            'items': {
+              '7': {
+                'icon_url': 'https://x/7.webp',
+                'no_image': false,
+                'permanent_no_image': false,
+                'detail_by_lang': {
+                  'zh-Hant': {
+                    'title': '',
+                    'tags': ['偵探'],
+                    'intro': '<p>簡介</p>',
+                    'gallery': [
+                      {'url': 'https://x/a.webp', 'label': '立繪'},
+                    ],
+                  },
                 },
               },
             },
-          },
-        }),
-      );
-      final legacy = (await storage.load()).lookupImage(7)!;
-      expect(legacy.iconUrl, 'https://x/7.webp');
-      expect(legacy.detailByLang['en']!.intro, 'Old');
-      expect(legacy.detailByLang['en']!.tags, isEmpty);
-      expect(legacy.detailByLang['en']!.gallery, isEmpty);
-    });
+          }),
+        );
+        final detail = (await storage.load())
+            .lookupImage(7)!
+            .detailByLang['zh-Hant']!;
+        expect(detail.intro, '<p>簡介</p>');
+        expect(detail.gallery.single.label, '立繪');
+        expect(detail.gallery.single.group, '');
+        expect(detail.groupDescriptions, isEmpty);
+      },
+    );
 
     test('detailByLang round-trips title, tags, intro and gallery', () async {
       final original = ItemImageIndex(

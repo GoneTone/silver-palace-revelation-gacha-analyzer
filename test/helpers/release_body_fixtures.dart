@@ -8,7 +8,7 @@ const String releaseBodyV1110 = r'''
 連線也更耐操了 🔌 有些裝置會擋住 App 從本機連到無線偵錯，現在會自動改用裝置的 Wi‑Fi 位址再試一次；真的連不上，也會顯示專屬的說明畫面，不再叫你去開不相干的開關。另外也修正了解除配對要等半分鐘才跳出結果的問題。
 
 除此之外，我們還做了：
-- Android：成功更新喚取記錄幾次後，會邀請你到 Google Play 評分；設定頁「關於」也多了「到 Google Play 評分」按鈕（用得順手的話，拜託給個五星）
+- Android：成功更新破幕紀錄幾次後，會邀請你到 Google Play 評分；設定頁「關於」也多了「到 Google Play 評分」按鈕（用得順手的話，拜託給個五星）
 - 修正了開啟「遮蔽介面中的 UID」後，匯入、匯出視窗仍顯示完整 UID 的問題
 - 匯出檔與雲端同步的資料瘦身約 42%（流量跟硬碟都鬆了一口氣）
 - 底層升級到 Flutter 3.50.1
@@ -22,7 +22,7 @@ Stuck setting up wireless debugging on Android? This update paves the road for y
 Connections are tougher too 🔌 Some devices block apps from reaching wireless debugging locally, so the app now retries through your device's Wi‑Fi address. If it still can't connect, you get a dedicated help screen instead of being sent to toggle an unrelated switch. We also fixed unpairing taking half a minute to show its result.
 
 On top of that, we also did:
-- Android: after a few successful convene history updates, you'll be invited to rate the app on Google Play, and Settings → About now has a "Rate on Google Play" button (five stars if it treats you well, please)
+- Android: after a few successful Revelation Records updates, you'll be invited to rate the app on Google Play, and Settings → About now has a "Rate on Google Play" button (five stars if it treats you well, please)
 - Fixed import and export dialogs showing full UIDs even with "Mask UID in interface" turned on
 - Export files and cloud sync data are about 42% smaller (your bandwidth and disk can breathe again)
 - Under the hood: upgraded to Flutter 3.50.1

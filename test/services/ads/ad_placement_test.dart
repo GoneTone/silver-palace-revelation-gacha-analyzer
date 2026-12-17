@@ -9,7 +9,7 @@ GachaRecord _r(String cpt) => GachaRecord(
   level: 3,
   resourceType: '角色',
   cardPoolType: cpt,
-  name: '卡卡羅',
+  name: '法索',
   time: DateTime.utc(2026, 1, 1),
 );
 

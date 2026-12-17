@@ -201,16 +201,16 @@ void main() {
 
   group('syntheticResourceIdForName', () {
     test('同名決定性且為負', () {
-      final a = syntheticResourceIdForName('Camellya');
-      final b = syntheticResourceIdForName('Camellya');
+      final a = syntheticResourceIdForName('Ashley');
+      final b = syntheticResourceIdForName('Ashley');
       expect(a, b);
       expect(a, isNegative);
     });
 
     test('不同名得不同 id', () {
       expect(
-        syntheticResourceIdForName('Camellya'),
-        isNot(syntheticResourceIdForName('Jinhsi')),
+        syntheticResourceIdForName('Ashley'),
+        isNot(syntheticResourceIdForName('Firtho')),
       );
     });
   });

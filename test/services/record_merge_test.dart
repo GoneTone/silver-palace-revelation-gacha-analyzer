@@ -173,22 +173,22 @@ void main() {
 
     test('換語言重抓：existing 語言保留、只前插新筆（新語言）', () {
       final existing = [
-        r(30, name: '維里奈', sec: 30, lang: 'zh-Hant'),
-        r(20, name: '安可', sec: 20, lang: 'zh-Hant'),
-        r(10, name: '今汐', sec: 10, lang: 'zh-Hant'),
+        r(30, name: '法索', sec: 30, lang: 'zh-Hant'),
+        r(20, name: '厄什栗', sec: 20, lang: 'zh-Hant'),
+        r(10, name: '偵探', sec: 10, lang: 'zh-Hant'),
       ];
       final fresh = [
-        r(40, name: 'Carlotta', sec: 40, lang: 'en'),
-        r(30, name: 'Verina', sec: 30, lang: 'en'),
-        r(20, name: 'Encore', sec: 20, lang: 'en'),
-        r(10, name: 'Jinhsi', sec: 10, lang: 'en'),
+        r(40, name: 'Cinderella', sec: 40, lang: 'en'),
+        r(30, name: 'Firtho', sec: 30, lang: 'en'),
+        r(20, name: 'Ashley', sec: 20, lang: 'en'),
+        r(10, name: 'Detective', sec: 10, lang: 'en'),
       ];
       final merged = mergeOrderedRecords(fresh, existing);
-      expect(merged.map((e) => e.name), ['Carlotta', '維里奈', '安可', '今汐']);
+      expect(merged.map((e) => e.name), ['Cinderella', '法索', '厄什栗', '偵探']);
       expect(merged[0].languageCode, 'en');
       expect(merged[1].languageCode, 'zh-Hant');
-      expect(merged[1].name, '維里奈');
-      expect(merged[3].name, '今汐');
+      expect(merged[1].name, '法索');
+      expect(merged[3].name, '偵探');
     });
   });
 

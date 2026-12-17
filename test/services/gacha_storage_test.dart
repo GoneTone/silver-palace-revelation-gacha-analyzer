@@ -66,7 +66,7 @@ void main() {
   });
 
   test('skips a records file whose records lack level', () async {
-    // 鳴潮格式的殘留檔：每筆有 resource_id、quality_level、count，沒有 level。
+    // 舊格式的紀錄檔：每筆有 resource_id、quality_level、count，沒有 level。
     await File('${tempDir.path}/legacy.records.json').writeAsString(
       '{"player_id":"legacy","language_code":"zh-Hant",'
       '"last_updated":"2026-01-01T00:00:00.000Z",'

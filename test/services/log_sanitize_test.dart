@@ -120,7 +120,10 @@ void main() {
         sanitizeLogMessage('GET https://h.example.com/home/page'),
         'GET https://h.example.com/home/page',
       );
-      expect(sanitizeLogMessage(r'D:\Games\Wuthering'), r'D:\Games\Wuthering');
+      expect(
+        sanitizeLogMessage(r'D:\Games\SilverPalace'),
+        r'D:\Games\SilverPalace',
+      );
       expect(sanitizeLogMessage('/data/user/0/x'), '/data/user/0/x');
     });
 

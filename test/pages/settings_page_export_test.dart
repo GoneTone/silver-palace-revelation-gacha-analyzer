@@ -251,14 +251,17 @@ void main() {
   testWidgets('Windows backup export success still offers open folder', (
     tester,
   ) async {
-    saveResult = r'C:\tmp\wuwa_backup.json';
+    saveResult = r'C:\tmp\silver_palace_backup.json';
     final l = await pump(tester, android: false);
     await openBackupPicker(tester, l);
     await tester.tap(find.widgetWithText(FilledButton, l.confirmExport));
     await pumpUntil(tester, () => saves.isNotEmpty);
     expect(saves.single.mime, 'application/json');
     expect(find.text(l.actionOpenFolder), findsOneWidget);
-    expect(find.textContaining(r'C:\tmp\wuwa_backup.json'), findsOneWidget);
+    expect(
+      find.textContaining(r'C:\tmp\silver_palace_backup.json'),
+      findsOneWidget,
+    );
   }, variant: windows);
 
   testWidgets('Android logs section shows share instead of open folder', (
@@ -409,7 +412,7 @@ void main() {
     testWidgets('Windows backup log includes the sanitized path', (
       tester,
     ) async {
-      saveResult = r'C:\tmp\wuwa_backup.json';
+      saveResult = r'C:\tmp\silver_palace_backup.json';
       final l = await pump(tester, android: false);
       await openBackupPicker(tester, l);
       await tester.tap(find.widgetWithText(FilledButton, l.confirmExport));

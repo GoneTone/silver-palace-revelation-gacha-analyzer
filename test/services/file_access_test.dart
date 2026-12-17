@@ -19,7 +19,7 @@ void main() {
 
   Future<SavedFile?> save() => saveBytes(
     bytes,
-    suggestedName: 'wuwa.json',
+    suggestedName: 'silver_palace.json',
     extension: 'json',
     mimeType: 'application/json',
   );
@@ -64,7 +64,7 @@ void main() {
       fileSaveDialog = (_, _, _, _, _) async => '/document/msf:1234';
       final saved = await save();
       expect(saved!.path, isNull);
-      expect(saved.displayName, 'wuwa.json');
+      expect(saved.displayName, 'silver_palace.json');
     },
   );
 
@@ -90,10 +90,10 @@ void main() {
       expect(
         displayNameForSavedPath(
           '/document/primary:Download/a.txt',
-          suggestedName: 'wuwa.json',
+          suggestedName: 'silver_palace.json',
           extension: 'json',
         ),
-        'wuwa.json',
+        'silver_palace.json',
       );
     },
   );
