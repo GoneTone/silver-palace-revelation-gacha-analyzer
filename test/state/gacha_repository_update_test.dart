@@ -515,4 +515,31 @@ void main() {
     expect(seen, isA<FetchingBanner>());
     expect((seen! as FetchingBanner).page, 1);
   });
+
+  test('FetchingBanner adds the records fetched so far in the pool', () async {
+    late ProviderContainer container;
+    final seen = <String, int>{};
+    final fetcher = FakeGachaFetcher((cred) async {
+      seen[cred.poolId] =
+          (container.read(gachaRepositoryProvider).progress! as FetchingBanner)
+              .newRecordsSoFar;
+      return FetchedPoolResult([
+        if (cred.poolId == '2001')
+          for (final date in ['2026-05-21 10:39:03', '2026-05-21 10:39:04'])
+            GachaRecord.fromApiJson(
+              {..._row(), 'date': date},
+              cardPoolType: cred.poolId,
+              languageCode: cred.languageCode,
+            ),
+      ]);
+    })..pageReport = (3, 7);
+    container = makeContainer(storage: GachaStorage(tempDir), fetcher: fetcher);
+    addTearDown(container.dispose);
+    await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
+
+    await _update(container, [_cred(), _cred('3001')]);
+
+    // 2001 抓完合併出 2 筆新紀錄，3001 翻頁時顯示 2 + 7。
+    expect(seen, {'2001': 7, '3001': 9});
+  });
 }

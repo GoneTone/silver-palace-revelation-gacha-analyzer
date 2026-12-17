@@ -16,16 +16,19 @@ class FakeGachaFetcher extends GachaFetcher {
   /// 每個卡池最近一次收到的 `stopBefore`。
   final Map<String, DateTime?> stopBeforeByPool = {};
 
+  /// 每個卡池開始時回報給 `onPage` 的（頁碼, 之前各頁的新紀錄數）。
+  (int, int) pageReport = (1, 0);
+
   @override
   Future<FetchedPoolResult> fetchPool({
     required GachaCredential cred,
     required http.Client client,
     DateTime? stopBefore,
-    void Function(int page)? onPage,
+    void Function(int page, int fetched)? onPage,
   }) {
     fetchedPools.add(cred.poolId);
     stopBeforeByPool[cred.poolId] = stopBefore;
-    onPage?.call(1);
+    onPage?.call(pageReport.$1, pageReport.$2);
     return onFetch(cred);
   }
 }

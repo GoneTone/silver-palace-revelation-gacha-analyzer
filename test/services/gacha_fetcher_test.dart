@@ -294,8 +294,8 @@ void main() {
     expect(served, GachaFetcher.maxPages);
   });
 
-  test('reports each page to onPage', () async {
-    final pages = <int>[];
+  test('reports each page and the records fetched before it', () async {
+    final pages = <(int, int)>[];
     final client = pagedClient({
       '': () => _page(logs: _logs(10, 20, 5), next: 'c2'),
       'c2': () => _page(logs: _logs(9, 20, 5), next: 'c3', current: 2),
@@ -305,10 +305,29 @@ void main() {
     await fetcher.fetchPool(
       cred: testCredential(),
       client: client,
-      onPage: pages.add,
+      onPage: (page, fetched) => pages.add((page, fetched)),
     );
 
-    expect(pages, [1, 2, 3]);
+    expect(pages, [(1, 0), (2, 5), (3, 10)]);
+  });
+
+  test('counts only records newer than stopBefore', () async {
+    final pages = <(int, int)>[];
+    final client = pagedClient({
+      '': () => _page(logs: _logs(10, 20, 5), next: 'c2'),
+      // 16:00 與 stopBefore 同一秒：不算新紀錄，也不觸發停止。
+      'c2': () => _page(logs: _logs(9, 20, 5), next: 'c3', current: 2),
+      'c3': () => _page(logs: _logs(8, 20, 5), next: 'c4', current: 3),
+    }, []);
+
+    await fetcher.fetchPool(
+      cred: testCredential(),
+      client: client,
+      stopBefore: DateTime(2026, 12, 9, 16),
+      onPage: (page, fetched) => pages.add((page, fetched)),
+    );
+
+    expect(pages, [(1, 0), (2, 5), (3, 9)]);
   });
 
   test('records carry the pool and language of the credential', () async {

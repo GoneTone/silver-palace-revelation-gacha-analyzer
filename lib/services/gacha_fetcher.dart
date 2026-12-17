@@ -81,16 +81,18 @@ class GachaFetcher {
   /// 翻頁抓 [cred] 所屬卡池的紀錄。
   ///
   /// [stopBefore] 為本機該卡池最新紀錄的時間：翻到某一頁有更早的紀錄就停（整頁保留）；
-  /// 否則翻到 `next_cursor` 為空或已是最後一頁。[onPage] 在送出每一頁請求前以頁碼（1 起算）呼叫。
+  /// 否則翻到 `next_cursor` 為空或已是最後一頁。[onPage] 在送出每一頁請求前，以頁碼（1 起算）
+  /// 與之前各頁中比 [stopBefore] 晚的紀錄數（沒有 [stopBefore] 時為全部）呼叫，供進度畫面顯示。
   /// token 被拒或 `network_busy` 重試用完丟 [GachaApiException]；HTTP 非 200 丟
   /// [GachaHttpStatusException]；回應格式不符丟 [FormatException]。
   Future<FetchedPoolResult> fetchPool({
     required GachaCredential cred,
     required http.Client client,
     DateTime? stopBefore,
-    void Function(int page)? onPage,
+    void Function(int page, int fetched)? onPage,
   }) async {
     final records = <GachaRecord>[];
+    var fetched = 0;
     var cursor = '';
     var earlyStop = false;
     var pages = 0;
@@ -98,7 +100,7 @@ class GachaFetcher {
     int? total;
     for (var page = 1; ; page++) {
       if (page > 1) await Future<void>.delayed(rateLimit);
-      onPage?.call(page);
+      onPage?.call(page, fetched);
       final data = await _getPage(cred, client, page, cursor);
 
       final List<GachaRecord> pageRecords;
@@ -120,6 +122,9 @@ class GachaFetcher {
         throw FormatException('unexpected record list shape: $e');
       }
       records.addAll(pageRecords);
+      fetched += stopBefore == null
+          ? pageRecords.length
+          : pageRecords.where((r) => r.time.isAfter(stopBefore)).length;
       pages = page;
       _log.fine(
         'page fetched pool_id=${cred.poolId} page=$page '

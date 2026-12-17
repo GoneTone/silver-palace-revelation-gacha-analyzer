@@ -610,15 +610,15 @@ class GachaRepository extends Notifier<GachaState> {
           const <GachaRecord>[];
       acc.attempted.add(t.key);
 
-      /// 把目前頁碼反映到進度畫面。
-      void reportPage(int page) {
+      /// 把目前頁碼與這個卡池已抓到的新紀錄數反映到進度畫面；卡池抓完後以合併結果為準。
+      void reportPage(int page, int fetched) {
         if (!ref.mounted) return;
         state = state.copyWith(
           progress: FetchingBanner(
             displayName: t.nameKey,
             poolIndex: i + 1,
             poolCount: targets.length,
-            newRecordsSoFar: acc.newRecords,
+            newRecordsSoFar: acc.newRecords + fetched,
             page: page,
             stopping: _cancelTriggered,
           ),
