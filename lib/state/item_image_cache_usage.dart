@@ -45,7 +45,7 @@ final itemImageCacheUsageProvider =
         if (entity is! File) continue;
         final path = entity.path;
         final size = await entity.length();
-        if (path.contains('_illustration') || path.contains('_luckdraw')) {
+        if (path.contains('_illustration')) {
           illustrationBytes += size;
         } else if (path.contains('_icon.')) {
           iconBytes += size;

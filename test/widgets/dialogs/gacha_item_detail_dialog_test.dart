@@ -18,7 +18,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/file_access.dar
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_save.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
@@ -307,10 +306,10 @@ void main() {
           resourceId: syntheticResourceIdForName('LongIntro'),
           lang: 'zh-Hant',
           detail: ItemDetailL10n(
+            title: '',
+            tags: [],
             intro: longIntro,
-            elementName: '',
-            weaponTypeName: '',
-            skins: [],
+            gallery: [],
           ),
         );
         final cacheFile = itemIconCacheFile(
@@ -390,17 +389,10 @@ void main() {
               resourceId: syntheticResourceIdForName('Char'),
               lang: 'zh-Hant',
               detail: const ItemDetailL10n(
+                title: '',
+                tags: [],
                 intro: '',
-                elementName: '',
-                weaponTypeName: '',
-                skins: [
-                  ItemSkin(
-                    formationCard: illustUrl,
-                    name: '新綠致意',
-                    subDecName: '初始服飾',
-                    bgDescription: '造型故事',
-                  ),
-                ],
+                gallery: [ItemGalleryImage(url: illustUrl, label: '新綠致意')],
               ),
             );
         iconFile = itemIconCacheFile(
@@ -469,7 +461,7 @@ void main() {
     }
 
     testWidgets(
-      '角色（record lang 有詳情）→ Html + 5★/元素/武器類型 chips + 造型/圖示 chip + caption + encore link',
+      '角色（record lang 有詳情）→ Html + 5★/標籤 chips + 圖庫/圖示 chip + encore link',
       (tester) async {
         const iconUrl = 'https://cdn.example.com/c_icon.png';
         const illustUrl = 'https://cdn.example.com/c_illust.png';
@@ -488,17 +480,10 @@ void main() {
                 resourceId: syntheticResourceIdForName('Char'),
                 lang: 'zh-Hant',
                 detail: const ItemDetailL10n(
+                  title: '',
+                  tags: ['衍射', '音感儀'],
                   intro: '<p>角色簡介內文</p>',
-                  elementName: '衍射',
-                  weaponTypeName: '音感儀',
-                  skins: [
-                    ItemSkin(
-                      formationCard: illustUrl,
-                      name: '新綠致意',
-                      subDecName: '初始服飾',
-                      bgDescription: '造型故事',
-                    ),
-                  ],
+                  gallery: [ItemGalleryImage(url: illustUrl, label: '新綠致意')],
                 ),
               );
           final iconCacheFile = itemIconCacheFile(
@@ -525,16 +510,13 @@ void main() {
           _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
         );
 
-        // 簡介＋造型 BgDescription 各一個 Html。
-        expect(find.byType(Html), findsNWidgets(2));
+        // 只有簡介一個 Html（圖庫圖片沒有說明文字）。
+        expect(find.byType(Html), findsOneWidget);
         expect(_chipWithText('5★'), findsOneWidget);
         expect(_chipWithText('衍射'), findsOneWidget);
         expect(_chipWithText('音感儀'), findsOneWidget);
-        // 造型 chip 標籤為造型名稱；圖下方 caption 顯示 Name/SubDecName/BgDescription。
-        expect(find.text('新綠致意'), findsWidgets); // chip 標籤＋caption Name
-        expect(find.text('初始服飾'), findsOneWidget); // SubDecName（純文字）
-        // BgDescription 經 flutter_html 渲染（RichText）。
-        expect(find.text('造型故事', findRichText: true), findsWidgets);
+        // 圖庫 chip 標籤為圖片標題。
+        expect(find.text('新綠致意'), findsOneWidget);
         expect(find.text('圖示'), findsOneWidget);
         expect(find.text('在 encore.moe 查看'), findsOneWidget);
       },
@@ -560,10 +542,10 @@ void main() {
                 resourceId: syntheticResourceIdForName('WeaponX'),
                 lang: 'zh-Hant',
                 detail: const ItemDetailL10n(
+                  title: '',
+                  tags: ['長刃'],
                   intro: '<p>武器簡介</p>',
-                  elementName: '',
-                  weaponTypeName: '長刃',
-                  skins: [],
+                  gallery: [],
                 ),
               );
           iconFile = itemIconCacheFile(
@@ -609,10 +591,10 @@ void main() {
               resourceId: syntheticResourceIdForName('Char'),
               lang: 'en',
               detail: const ItemDetailL10n(
+                title: '',
+                tags: ['Spectro', 'Sword'],
                 intro: '<p>English intro</p>',
-                elementName: 'Spectro',
-                weaponTypeName: 'Sword',
-                skins: [],
+                gallery: [],
               ),
             );
         final iconCacheFile = itemIconCacheFile(
@@ -673,10 +655,10 @@ void main() {
         resourceId: syntheticResourceIdForName('Char'),
         lang: 'zh-Hant',
         detail: const ItemDetailL10n(
+          title: '',
+          tags: ['衍射', '音感儀'],
           intro: '<p>x</p>',
-          elementName: '衍射',
-          weaponTypeName: '音感儀',
-          skins: [],
+          gallery: [],
         ),
       );
       rebuildContainer();
@@ -713,10 +695,10 @@ void main() {
           resourceId: syntheticResourceIdForName('NameX'),
           lang: 'zh-Hant',
           detail: ItemDetailL10n(
+            title: '',
+            tags: ['衍射', '音感儀'],
             intro: intro,
-            elementName: '衍射',
-            weaponTypeName: '音感儀',
-            skins: const [],
+            gallery: const [],
           ),
         );
         final f = itemIconCacheFile(
@@ -879,17 +861,10 @@ void main() {
                 resourceId: syntheticResourceIdForName('Char'),
                 lang: 'zh-Hant',
                 detail: const ItemDetailL10n(
+                  title: '',
+                  tags: [],
                   intro: '',
-                  elementName: '',
-                  weaponTypeName: '',
-                  skins: [
-                    ItemSkin(
-                      formationCard: illustUrl,
-                      name: '新綠致意',
-                      subDecName: '初始服飾',
-                      bgDescription: '造型故事',
-                    ),
-                  ],
+                  gallery: [ItemGalleryImage(url: illustUrl, label: '新綠致意')],
                 ),
               );
           // 建立 icon cache 檔
@@ -944,17 +919,10 @@ void main() {
               resourceId: syntheticResourceIdForName('Char'),
               lang: 'zh-Hant',
               detail: const ItemDetailL10n(
+                title: '',
+                tags: [],
                 intro: '',
-                elementName: '',
-                weaponTypeName: '',
-                skins: [
-                  ItemSkin(
-                    formationCard: illustUrl,
-                    name: '新綠致意',
-                    subDecName: '初始服飾',
-                    bgDescription: '造型故事',
-                  ),
-                ],
+                gallery: [ItemGalleryImage(url: illustUrl, label: '新綠致意')],
               ),
             );
         final iconCacheFile = itemIconCacheFile(
@@ -1048,17 +1016,10 @@ void main() {
           resourceId: syntheticResourceIdForName(name),
           lang: 'zh-Hant',
           detail: ItemDetailL10n(
+            title: '',
+            tags: [],
             intro: intro,
-            elementName: '',
-            weaponTypeName: '',
-            skins: [
-              ItemSkin(
-                formationCard: illustUrl,
-                name: '造型A',
-                subDecName: '',
-                bgDescription: bgDescription,
-              ),
-            ],
+            gallery: [ItemGalleryImage(url: illustUrl, label: '造型A')],
           ),
         );
         final iconCacheFile = itemIconCacheFile(
@@ -1181,18 +1142,6 @@ void main() {
       expect(name.right, lessThan(image.left));
       expect((name.top - image.top).abs(), lessThan(100));
       expect(tester.getSize(find.byKey(detailsColumnKey)).width, 240);
-    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
-
-    testWidgets('phone landscape keeps the skin caption in the left column', (
-      tester,
-    ) async {
-      // 造型說明放在右欄會把立繪擠扁（實機上只剩約 120dp 高）。
-      final (_, image) = await pumpAt(tester, const Size(800, 360));
-      final captions = find
-          .text('造型A')
-          .evaluate()
-          .map((e) => tester.getRect(find.byWidget(e.widget)));
-      expect(captions.any((r) => r.right < image.left), isTrue);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
     testWidgets('phone portrait stacks details above the image', (
@@ -1498,25 +1447,6 @@ void main() {
         }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
       }
 
-      testWidgets('divider separates tags from the skin caption only', (
-        tester,
-      ) async {
-        await pumpAt(tester, const Size(1280, 800));
-        final divider = find.descendant(
-          of: find.byKey(detailsColumnKey),
-          matching: find.byType(Divider),
-        );
-        expect(divider, findsOneWidget);
-        expect(
-          tester.getRect(divider).bottom,
-          lessThan(tester.getRect(find.text('造型A').first).top),
-        );
-        // 切到 Icon（無造型說明）→ 分隔線一併消失。
-        await tester.tap(find.byType(ChoiceChip).last);
-        await tester.pump();
-        expect(divider, findsNothing);
-      }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
-
       testWidgets('no bottom fade when the column fits', (tester) async {
         await pumpAt(tester, const Size(1280, 800), intro: '<p>短</p>');
         await tester.pump();
@@ -1565,29 +1495,6 @@ void main() {
         await tester.pump();
         expect(scrollDown(), findsNothing);
         expect(bottomFade(), findsNothing);
-      }, variant: TargetPlatformVariant.only(TargetPlatform.android));
-
-      testWidgets('phone portrait: long skin caption shows the scroll hint', (
-        tester,
-      ) async {
-        await pumpAt(
-          tester,
-          const Size(360, 800),
-          intro: '<p>短</p>',
-          bgDescription: longIntro,
-        );
-        await tester.pump();
-        expect(bottomFade(), findsOneWidget);
-        expect(scrollDown(), findsOneWidget);
-        final caption = find.byType(Html).last;
-        expect(
-          tester.getRect(scrollDown()).center.dy,
-          greaterThan(tester.getRect(find.text('造型A').first).bottom),
-        );
-        expect(
-          find.ancestor(of: caption, matching: find.byType(Scrollable)),
-          findsOneWidget,
-        );
       }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
       testWidgets('phone portrait: short intro keeps its own height, no hint', (
@@ -2091,52 +1998,5 @@ void main() {
 
       expect(find.byKey(ValueKey('${iconFile.path}#1')), findsOneWidget);
     });
-  });
-
-  testWidgets('character with hasLuckdraw shows no convene art chip', (
-    tester,
-  ) async {
-    const iconUrl = 'https://cdn.example.com/c_icon.png';
-    late File luckdrawFile;
-    await tester.runAsync(() async {
-      final n = container.read(itemImageIndexProvider.notifier);
-      await n.mergeIcon(
-        resourceId: syntheticResourceIdForName('Char'),
-        iconUrl: iconUrl,
-        noImage: false,
-        permanentNoImage: false,
-        kind: kItemKindCharacter,
-      );
-      await n.mergeItemDetail(
-        resourceId: syntheticResourceIdForName('Char'),
-        lang: 'zh-Hant',
-        detail: const ItemDetailL10n(
-          intro: '',
-          elementName: '',
-          weaponTypeName: '',
-          skins: [],
-        ),
-        hasLuckdraw: true,
-      );
-      final iconFile = itemIconCacheFile(
-        baseDir: tempDir,
-        resourceId: syntheticResourceIdForName('Char'),
-        url: iconUrl,
-      );
-      await _touchFile(tempDir, iconFile.uri.pathSegments.last);
-      luckdrawFile = itemLuckdrawCacheFile(
-        baseDir: tempDir,
-        resourceId: syntheticResourceIdForName('Char'),
-      );
-      await _touchFile(tempDir, luckdrawFile.uri.pathSegments.last);
-    });
-
-    await pumpDialog(
-      tester,
-      _rec(name: 'Char', resourceType: '角色', languageCode: 'zh-Hant'),
-    );
-
-    expect(find.text('喚取'), findsNothing);
-    expect(find.byKey(ValueKey(luckdrawFile.path)), findsNothing);
   });
 }

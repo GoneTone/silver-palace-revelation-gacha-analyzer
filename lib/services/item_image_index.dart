@@ -5,87 +5,68 @@ import 'package:logging/logging.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 
-/// 單一造型（skin）：formation 立繪圖＋名稱／副名／背景故事（皆 per-lang 文字，
-/// formation 圖 URL 為 lang-agnostic）。對應 encore `Skins[i]`。
-class ItemSkin {
-  /// 建立 [ItemSkin]。
-  const ItemSkin({
-    required this.formationCard,
-    required this.name,
-    required this.subDecName,
-    required this.bgDescription,
-  });
+/// 詳情視窗圖庫裡的一張圖：原尺寸圖片網址與標題（例如「灰姑娘 · 立繪」）。
+class ItemGalleryImage {
+  /// 建立 [ItemGalleryImage]。
+  const ItemGalleryImage({required this.url, required this.label});
 
-  /// formation 立繪圖 URL（`Skins[i].FormationRoleCard`）。
-  final String formationCard;
+  /// 圖片網址（網站的原尺寸檔，沒有時是一般尺寸）。
+  final String url;
 
-  /// 造型名稱（`Skins[i].Name`，如「新綠致意」）。
-  final String name;
-
-  /// 造型副名（`Skins[i].SubDecName`，如「維里奈-初始服飾」）。
-  final String subDecName;
-
-  /// 造型背景故事（`Skins[i].BgDescription`）。
-  final String bgDescription;
+  /// 圖片標題，已去掉物品名稱那一段。
+  final String label;
 
   /// 由 storage JSON 還原。
-  factory ItemSkin.fromJson(Map<String, dynamic> j) => ItemSkin(
-    formationCard: j['formation_card'] as String? ?? '',
-    name: j['name'] as String? ?? '',
-    subDecName: j['sub_dec_name'] as String? ?? '',
-    bgDescription: j['bg_description'] as String? ?? '',
+  factory ItemGalleryImage.fromJson(Map<String, dynamic> j) => ItemGalleryImage(
+    url: j['url'] as String? ?? '',
+    label: j['label'] as String? ?? '',
   );
 
   /// 寫入 storage JSON。
-  Map<String, dynamic> toJson() => {
-    'formation_card': formationCard,
-    'name': name,
-    'sub_dec_name': subDecName,
-    'bg_description': bgDescription,
-  };
+  Map<String, dynamic> toJson() => {'url': url, 'label': label};
 }
 
-/// 單一 lang 的 dialog 詳情（持久化於 index）。
+/// 單一語言的詳情視窗內容（持久化於 index）。
 class ItemDetailL10n {
   /// 建立 [ItemDetailL10n]。
   const ItemDetailL10n({
+    required this.title,
+    required this.tags,
     required this.intro,
-    required this.elementName,
-    required this.weaponTypeName,
-    required this.skins,
+    required this.gallery,
   });
 
-  /// 簡介（角色 Introduction／武器 BgDescription，可能含 HTML）。
+  /// 角色稱號（例如「灰姑娘」）；動機為空字串。
+  final String title;
+
+  /// 標籤：角色為屬性、身份、定位；動機為身份與「主屬性 · 數值」。
+  final List<String> tags;
+
+  /// 介紹（角色簡介；動機為兩段故事以 `<br><br>` 串起，可能含 HTML）。
   final String intro;
 
-  /// 元素名（角色；武器／道具空）。
-  final String elementName;
+  /// 圖庫圖片，依網站頁面上的順序。
+  final List<ItemGalleryImage> gallery;
 
-  /// 武器類型名（角色／武器；道具空）。
-  final String weaponTypeName;
-
-  /// 造型清單（角色；武器／道具空）。
-  final List<ItemSkin> skins;
-
-  /// 由 storage JSON 還原。
+  /// 由 storage JSON 還原；舊格式的欄位會被忽略。
   factory ItemDetailL10n.fromJson(Map<String, dynamic> j) => ItemDetailL10n(
+    title: j['title'] as String? ?? '',
+    tags: (j['tags'] as List?)?.whereType<String>().toList() ?? const [],
     intro: j['intro'] as String? ?? '',
-    elementName: j['element_name'] as String? ?? '',
-    weaponTypeName: j['weapon_type_name'] as String? ?? '',
-    skins:
-        (j['skins'] as List?)
+    gallery:
+        (j['gallery'] as List?)
             ?.whereType<Map<String, dynamic>>()
-            .map(ItemSkin.fromJson)
+            .map(ItemGalleryImage.fromJson)
             .toList() ??
         const [],
   );
 
   /// 寫入 storage JSON。
   Map<String, dynamic> toJson() => {
+    'title': title,
+    'tags': tags,
     'intro': intro,
-    'element_name': elementName,
-    'weapon_type_name': weaponTypeName,
-    'skins': skins.map((s) => s.toJson()).toList(),
+    'gallery': gallery.map((g) => g.toJson()).toList(),
   };
 }
 
@@ -101,8 +82,8 @@ class ItemImageEntry {
     required this.noImage,
     required this.permanentNoImage,
     this.detailByLang = const {},
-    this.hasLuckdraw,
     this.kind,
+    this.sourceId,
   });
 
   /// 角色 icon 小圖 CDN URL；負取時為 null。
@@ -117,9 +98,6 @@ class ItemImageEntry {
   /// 永久負取分支尚未啟用；schema 先就位，待樣本到位再補判定。
   final bool permanentNoImage;
 
-  /// 該角色是否有喚取（Luckdraw）Spine 立繪：null＝尚未評估（詳情未抓）、true／false＝已評估。武器／道具評估後恆 false。
-  final bool? hasLuckdraw;
-
   /// 各語言 dialog 詳情；key 為擷取 languageCode。某 lang 不在 map = 尚未抓。
   final Map<String, ItemDetailL10n> detailByLang;
 
@@ -127,6 +105,10 @@ class ItemImageEntry {
   /// `kItemKindItem`），由 encore catalog 清單歸屬判定；null 代表尚未分類，
   /// `itemTypeKeyOf` 此時 fallback 回該筆的原始 `resourceType` 字串。
   final String? kind;
+
+  /// 對到的 sp.csxylic.com 物品 `id`；null 代表尚未對到。同一物品的不同語言名稱
+  /// 有不同的合成 `resourceId`，但會記下相同的 [sourceId]。
+  final int? sourceId;
 
   /// 是否有可顯示的成功 icon（D7：是否有圖的權威判定基礎）。
   bool get hasIcon => !noImage && iconUrl != null && iconUrl!.isNotEmpty;
@@ -194,8 +176,8 @@ class ItemImageIndexStorage {
           noImage: (v['no_image'] as bool?) ?? false,
           permanentNoImage: (v['permanent_no_image'] as bool?) ?? false,
           detailByLang: _detailByLangFromJson(v['detail_by_lang']),
-          hasLuckdraw: v['has_luckdraw'] as bool?,
           kind: v['kind'] as String?,
+          sourceId: v['source_id'] as int?,
         );
       });
       return ItemImageIndex(items: items);
@@ -214,11 +196,11 @@ class ItemImageIndexStorage {
           'icon_url': v.iconUrl,
           'no_image': v.noImage,
           'permanent_no_image': v.permanentNoImage,
-          'has_luckdraw': v.hasLuckdraw,
           'detail_by_lang': v.detailByLang.map(
             (l, d) => MapEntry(l, d.toJson()),
           ),
           'kind': v.kind,
+          'source_id': v.sourceId,
         }),
       ),
     };
@@ -241,7 +223,7 @@ class ItemImageIndexStorage {
   /// 刪除 [baseDir] 內「內容不是圖片」的圖片快取檔（encore 改版期間存下的 HTML），回傳刪除數。
   /// 刪掉後 [needsItemImageFetch] 會因檔案不存在而重新下載。
   ///
-  /// 只檢查 icon／立繪／喚取立繪的檔名（`.tmp` 暫存檔、其他檔案與子目錄不碰），且只執行一次：
+  /// 只檢查 icon／立繪的檔名（`.tmp` 暫存檔、其他檔案與子目錄不碰），且只執行一次：
   /// 完成後留下標記檔，之後直接回 0（下載端已會擋掉非圖片，不會再產生壞檔）。
   Future<int> purgeNonImageFiles() async {
     final marker = File('${baseDir.path}/$_purgedMarker');
@@ -251,9 +233,7 @@ class ItemImageIndexStorage {
       if (entity is! File) continue;
       final path = entity.path;
       final isImageCache =
-          path.contains('_icon.') ||
-          path.contains('_illustration') ||
-          path.contains('_luckdraw');
+          path.contains('_icon.') || path.contains('_illustration');
       if (!isImageCache || path.endsWith('.tmp')) continue;
       try {
         final raf = await entity.open();
@@ -287,7 +267,7 @@ class ItemImageIndexStorage {
     );
   }
 
-  /// 刪除 [baseDir] 內所有造型大圖檔（檔名含 `_illustration` 或 `_luckdraw`），
+  /// 刪除 [baseDir] 內所有圖庫大圖檔（檔名含 `_illustration`），
   /// 保留 icon 小圖；回傳刪除的檔案數。index 不動 —— 下次打開角色詳情會 lazy
   /// 重新下載造型圖。
   Future<int> deleteIllustrationCacheFiles() async {
@@ -295,8 +275,7 @@ class ItemImageIndexStorage {
     var deleted = 0;
     await for (final entity in baseDir.list()) {
       if (entity is! File) continue;
-      if (entity.path.contains('_illustration') ||
-          entity.path.contains('_luckdraw')) {
+      if (entity.path.contains('_illustration')) {
         await entity.delete();
         deleted++;
       }
@@ -368,16 +347,6 @@ File itemIllustrationCacheFile({
     '${baseDir.path}/${resourceId}_illustration_'
     '${_urlToken(url)}.${_extFromUrl(url)}',
   );
-}
-
-/// 推導喚取（Luckdraw）立繪的 cache 路徑：`<resourceId>_luckdraw.png`。
-///
-/// 擷取立繪的功能已移除，目前沒有程式會寫入這個檔；清除快取與用量統計仍辨識 `_luckdraw` 檔名。
-File itemLuckdrawCacheFile({
-  required Directory baseDir,
-  required int resourceId,
-}) {
-  return File('${baseDir.path}/${resourceId}_luckdraw.png');
 }
 
 /// 由 [url] 末段檔名取安全 token（去 query／副檔名、非 `[A-Za-z0-9_]` 換成 `_`）。

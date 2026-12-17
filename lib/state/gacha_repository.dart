@@ -1449,8 +1449,8 @@ class GachaRepository extends Notifier<GachaState> {
   ///
   /// 流程：
   ///   1. 逐筆收集 `id → 出現過的擷取語言集合`（per-record lang）。
-  ///   2. 工作閘：icon 未就緒、kind 未分類（含既有快取 icon 的升級回填）、某 lang
-  ///      詳情未抓、或角色 hasLuckdraw 尚未評估（legacy backfill）→ 需處理。
+  ///   2. 工作閘：icon 未就緒、kind 未分類（含既有快取 icon 的升級回填）、或某 lang
+  ///      詳情未抓 → 需處理。
   ///      全無 → early return（不打 catalog）。
   ///   3. 對每個出現過的語言抓三清單（角色／武器／道具），union 成歸屬表（kind + icon）；
   ///      icon 語言無關，union 容忍個別語系缺漏。kind 由 catalog 歸屬決定，不依
@@ -1459,7 +1459,7 @@ class GachaRepository extends Notifier<GachaState> {
   ///      toDownload；既有 icon 但 kind==null → 只補 kind 不重下載；三清單皆無 →
   ///      負取（kind 維持 null）。
   ///   5. **取得物品資料階段**：並行逐 `(id, lang)` 預抓詳情（icon 正取、非道具、
-  ///      該 lang 未抓或 luckdraw 尚未評估）寫 [mergeItemDetail]；對所有
+  ///      該 lang 未抓）寫 [mergeItemDetail]；對所有
   ///      `id × lang` 計數 emit `phase: checking`（含負取／道具）。
   ///   6. 角色 icon 升級為詳情提供的 256px HD 版。
   ///   7. **下載階段**：只下載 toDownload 的 icon（立繪走 dialog lazy）；emit
@@ -1517,8 +1517,8 @@ class GachaRepository extends Notifier<GachaState> {
       }
     }
 
-    // (2) gate：icon 未就緒、kind 未分類（含既有快取 icon 的升級回填）、某 lang
-    //     詳情未抓、或角色 hasLuckdraw 尚未評估（legacy backfill）→ 需處理。
+    // (2) gate：icon 未就緒、kind 未分類（含既有快取 icon 的升級回填）、或某 lang
+    //     詳情未抓 → 需處理。
     //     全無 → early return（不打 catalog）。
     final idx0 = ref.read(itemImageIndexProvider);
     bool needsWork(int id) {
@@ -1534,13 +1534,7 @@ class GachaRepository extends Notifier<GachaState> {
         return true;
       }
       if (existing?.kind == null) return true;
-      // 既有使用者升級 backfill：角色 kind 已知但 luckdraw 尚未評估（hasLuckdraw==null）
-      // 時，即使詳情已抓也要重新處理一次以評估 hasLuckdraw（評估後為定值，之後不再重抓）。
-      if (existing!.kind == kItemKindCharacter &&
-          existing.hasLuckdraw == null) {
-        return true;
-      }
-      if (existing.kind != kItemKindItem) {
+      if (existing!.kind != kItemKindItem) {
         for (final lang in langsById[id]!) {
           if (!existing.detailByLang.containsKey(lang)) return true;
         }
@@ -1626,7 +1620,7 @@ class GachaRepository extends Notifier<GachaState> {
 
     // (5) 取得物品資料階段：對「每個 (id, lang)」計 checking 進度（保留既有語意：
     //     total = 待查 id×lang 數，含負取／道具）。正取角色／武器且該 lang 詳情未抓
-    //     （或 luckdraw 尚未評估）時抓詳情；其餘只計進度不抓。
+    //     時抓詳情；其餘只計進度不抓。
     final checkWorklist = <(int id, String lang)>[
       for (final id in workIds)
         for (final lang in langsById[id]!) (id, lang),
@@ -1646,9 +1640,7 @@ class GachaRepository extends Notifier<GachaState> {
             final existing = ref.read(itemImageIndexProvider).lookupImage(id);
             final detailAlready =
                 existing?.detailByLang.containsKey(lang) ?? false;
-            final luckdrawUnevaluated =
-                kind == kItemKindCharacter && existing?.hasLuckdraw == null;
-            if (forceDetailRefetch || !detailAlready || luckdrawUnevaluated) {
+            if (forceDetailRefetch || !detailAlready) {
               final detail = await fetcher.fetchItemDetail(
                 resourceId: id,
                 kind: kind,
@@ -1659,21 +1651,21 @@ class GachaRepository extends Notifier<GachaState> {
                 await indexNotifier.mergeItemDetail(
                   resourceId: id,
                   lang: lang,
+                  // shortcut: encore 詳情暫時對應到新欄位，Task 4 改接 sp.csxylic.com 時整段換掉。
                   detail: ItemDetailL10n(
+                    title: '',
+                    tags: [
+                      if (detail.elementName.isNotEmpty) detail.elementName,
+                      if (detail.weaponTypeName.isNotEmpty)
+                        detail.weaponTypeName,
+                    ],
                     intro: detail.intro,
-                    elementName: detail.elementName,
-                    weaponTypeName: detail.weaponTypeName,
-                    skins: [
+                    gallery: [
                       for (final s in detail.skins)
-                        ItemSkin(
-                          formationCard: s.formationCard,
-                          name: s.name,
-                          subDecName: s.subDecName,
-                          bgDescription: s.bgDescription,
-                        ),
+                        if (s.formationCard.isNotEmpty)
+                          ItemGalleryImage(url: s.formationCard, label: s.name),
                     ],
                   ),
-                  hasLuckdraw: detail.hasLuckdraw,
                 );
                 refreshedIds.add(id);
                 if (kind == kItemKindCharacter && detail.iconHd.isNotEmpty) {

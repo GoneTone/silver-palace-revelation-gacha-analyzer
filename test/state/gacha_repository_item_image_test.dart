@@ -398,57 +398,6 @@ void main() {
     expect(idx.lookupImage(resourceIdForItem(21040084))!.kind, isNull);
   });
 
-  test('既有角色詳情已抓但 hasLuckdraw 未評估 → 重抓評估（legacy backfill）', () async {
-    // 預植：角色 1211 icon 已快取、kind 已分類、該語言詳情已抓，但 hasLuckdraw 為 null。
-    await File(
-      '${tempDir.path}/${resourceIdForItem(1211)}_icon.png',
-    ).writeAsBytes([0x89, 0x50, 0x4E, 0x47, 9, 9, 9]);
-    await ItemImageIndexStorage(tempDir).save(
-      ItemImageIndex(
-        items: {
-          resourceIdForItem(1211): ItemImageEntry(
-            iconUrl: 'https://x/${resourceIdForItem(1211)}.png',
-            noImage: false,
-            permanentNoImage: false,
-            kind: kItemKindCharacter,
-            detailByLang: {
-              'zh-Hant': ItemDetailL10n(
-                intro: 'i',
-                elementName: '',
-                weaponTypeName: '',
-                skins: [],
-              ),
-            },
-          ),
-        },
-      ),
-    );
-    final container = build(
-      characters: {resourceIdForItem(1211)},
-      details: {resourceIdForItem(1211)},
-    );
-    addTearDown(container.dispose);
-    final repo = container.read(gachaRepositoryProvider.notifier);
-    await repo.waitForBootstrap();
-    await container.read(itemImageIndexProvider.notifier).waitForLoad();
-    repo.debugSeedAccount(
-      BannerStorage(
-        playerId: '701000000',
-        languageCode: 'zh-Hant',
-        lastUpdated: DateTime.utc(2026),
-        banners: {
-          '1': [_rec(1211, 5, '角色')],
-        },
-      ),
-    );
-    await repo.debugRunItemImagesOnly();
-    final e = container
-        .read(itemImageIndexProvider)
-        .lookupImage(resourceIdForItem(1211))!;
-    // hasLuckdraw 已由重抓詳情評估為定值（fake fetcher 回 false），不再是 null。
-    expect(e.hasLuckdraw, isNotNull);
-  });
-
   test('既有快取 icon 但 kind==null → 補 kind、不重下載', () async {
     await File(
       '${tempDir.path}/${resourceIdForItem(1211)}_icon.png',
@@ -494,7 +443,7 @@ void main() {
   });
 
   test('forceDetailRefetch：detail 已存在仍重抓，偵測新 skins；icon 不重下', () async {
-    // 預植：1211 角色 icon 已快取、kind 已分類、zh-Hant 詳情已抓但 skins 為空、hasLuckdraw 已評估。
+    // 預植：1211 角色 icon 已快取、kind 已分類、zh-Hant 詳情已抓但圖庫為空。
     await File(
       '${tempDir.path}/${resourceIdForItem(1211)}_icon.png',
     ).writeAsBytes([0x89, 0x50, 0x4E, 0x47, 9, 9, 9]);
@@ -506,13 +455,12 @@ void main() {
             noImage: false,
             permanentNoImage: false,
             kind: kItemKindCharacter,
-            hasLuckdraw: false,
             detailByLang: {
               'zh-Hant': ItemDetailL10n(
+                title: '',
+                tags: [],
                 intro: 'old',
-                elementName: '',
-                weaponTypeName: '',
-                skins: [],
+                gallery: [],
               ),
             },
           ),
@@ -544,7 +492,7 @@ void main() {
         .read(itemImageIndexProvider)
         .lookupImage(resourceIdForItem(1211))!;
     // detail 已存在仍重抓 → 偵測到 fake fetcher 回的新 skin。
-    expect(e.detailByLang['zh-Hant']!.skins, isNotEmpty);
+    expect(e.detailByLang['zh-Hant']!.gallery, isNotEmpty);
     // 非破壞：icon 檔未被重下載（仍是預寫 bytes；重下載會被 MockClient 覆成 [1,2,3]）。
     expect(
       await File(
@@ -566,13 +514,12 @@ void main() {
             noImage: false,
             permanentNoImage: false,
             kind: kItemKindCharacter,
-            hasLuckdraw: false,
             detailByLang: {
               'zh-Hant': ItemDetailL10n(
+                title: '',
+                tags: [],
                 intro: 'old',
-                elementName: '',
-                weaponTypeName: '',
-                skins: [],
+                gallery: [],
               ),
             },
           ),
@@ -604,7 +551,7 @@ void main() {
     final e = container
         .read(itemImageIndexProvider)
         .lookupImage(resourceIdForItem(1211))!;
-    expect(e.detailByLang['zh-Hant']!.skins, isEmpty);
+    expect(e.detailByLang['zh-Hant']!.gallery, isEmpty);
   });
 
   test('pruneStaleLangs：移除不在任何紀錄的殘留語言', () async {
@@ -617,19 +564,18 @@ void main() {
             noImage: false,
             permanentNoImage: false,
             kind: kItemKindCharacter,
-            hasLuckdraw: false,
             detailByLang: {
               'zh-Hant': ItemDetailL10n(
+                title: '',
+                tags: [],
                 intro: 'A',
-                elementName: '',
-                weaponTypeName: '',
-                skins: [],
+                gallery: [],
               ),
               'en': ItemDetailL10n(
+                title: '',
+                tags: [],
                 intro: 'B',
-                elementName: '',
-                weaponTypeName: '',
-                skins: [],
+                gallery: [],
               ),
             },
           ),
@@ -684,13 +630,12 @@ void main() {
             noImage: false,
             permanentNoImage: false,
             kind: kItemKindCharacter,
-            hasLuckdraw: false,
             detailByLang: {
               'zh-Hant': ItemDetailL10n(
+                title: '',
+                tags: [],
                 intro: 'old',
-                elementName: '',
-                weaponTypeName: '',
-                skins: [],
+                gallery: [],
               ),
             },
           ),
@@ -722,7 +667,7 @@ void main() {
         .read(itemImageIndexProvider)
         .lookupImage(resourceIdForItem(1211))!;
     // 強制重抓 → 偵測新 skins。
-    expect(e.detailByLang['zh-Hant']!.skins, isNotEmpty);
+    expect(e.detailByLang['zh-Hant']!.gallery, isNotEmpty);
     // 非破壞性：icon 檔保留（未被 resetAll 清掉）。
     expect(
       File('${tempDir.path}/${resourceIdForItem(1211)}_icon.png').existsSync(),

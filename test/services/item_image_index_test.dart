@@ -313,38 +313,6 @@ void main() {
       expect(File('${tempDir.path}/1211_icon.png').existsSync(), isTrue);
     });
 
-    test('deleteIllustrationCacheFiles 一併刪除 _luckdraw.png', () async {
-      await itemIllustrationCacheFile(
-        baseDir: tempDir,
-        resourceId: 1,
-        url: 'https://x/a.webp',
-      ).writeAsBytes([0]);
-      await itemLuckdrawCacheFile(
-        baseDir: tempDir,
-        resourceId: 1,
-      ).writeAsBytes([0]);
-      await itemIconCacheFile(
-        baseDir: tempDir,
-        resourceId: 1,
-        url: 'https://x/i.webp',
-      ).writeAsBytes([0]);
-
-      final removed = await storage.deleteIllustrationCacheFiles();
-      expect(removed, 2); // illustration + luckdraw，icon 保留
-      expect(
-        itemLuckdrawCacheFile(baseDir: tempDir, resourceId: 1).existsSync(),
-        isFalse,
-      );
-      expect(
-        itemIconCacheFile(
-          baseDir: tempDir,
-          resourceId: 1,
-          url: 'https://x/i.webp',
-        ).existsSync(),
-        isTrue,
-      );
-    });
-
     test('deleteIllustrationCacheFiles 目錄不存在回 0、不丟例外', () async {
       final parent = await Directory.systemTemp.createTemp('item_image_del_');
       addTearDown(() async {
@@ -387,82 +355,95 @@ void main() {
       expect(loaded.lookupImage(1211)!.kind, isNull);
     });
 
-    test('hasLuckdraw round-trip：save/load 保留；舊檔缺欄位預設 null（尚未評估）', () async {
+    test('sourceId round-trips; legacy has_luckdraw is ignored', () async {
       final original = ItemImageIndex(
         items: const {
-          1211: ItemImageEntry(
-            iconUrl: 'https://x/role_1211.webp',
+          -11: ItemImageEntry(
+            iconUrl: 'https://sp.csxylic.com/icons/a.webp',
             noImage: false,
             permanentNoImage: false,
-            hasLuckdraw: true,
+            sourceId: 11051501,
           ),
           2: ItemImageEntry(
             iconUrl: 'https://x/w.webp',
             noImage: false,
             permanentNoImage: false,
           ),
-          3: ItemImageEntry(
-            iconUrl: 'https://x/w3.webp',
-            noImage: false,
-            permanentNoImage: false,
-            hasLuckdraw: false,
-          ),
         },
       );
       await storage.save(original);
       final loaded = await storage.load();
-      expect(loaded.lookupImage(1211)!.hasLuckdraw, isTrue);
-      // 未顯式設 hasLuckdraw（即舊快取缺此欄位）→ 保留 null，表示尚未評估。
-      expect(loaded.lookupImage(2)!.hasLuckdraw, isNull);
-      // 顯式設為 false 的條目仍 round-trip 為 false（已評估）。
-      expect(loaded.lookupImage(3)!.hasLuckdraw, isFalse);
+      expect(loaded.lookupImage(-11)!.sourceId, 11051501);
+      expect(loaded.lookupImage(2)!.sourceId, isNull);
+
+      await File('${tempDir.path}/item_image_index.json').writeAsString(
+        jsonEncode({
+          'version': 2,
+          'items': {
+            '7': {
+              'icon_url': 'https://x/7.webp',
+              'no_image': false,
+              'permanent_no_image': false,
+              'has_luckdraw': true,
+              'detail_by_lang': {
+                'en': {
+                  'intro': 'Old',
+                  'element_name': 'Spectro',
+                  'skins': [
+                    {'formation_card': 'https://x/f.webp', 'name': 'Skin'},
+                  ],
+                },
+              },
+            },
+          },
+        }),
+      );
+      final legacy = (await storage.load()).lookupImage(7)!;
+      expect(legacy.iconUrl, 'https://x/7.webp');
+      expect(legacy.detailByLang['en']!.intro, 'Old');
+      expect(legacy.detailByLang['en']!.tags, isEmpty);
+      expect(legacy.detailByLang['en']!.gallery, isEmpty);
     });
 
-    test('v2 round trip：detailByLang 多語言序列化', () async {
+    test('detailByLang round-trips title, tags, intro and gallery', () async {
       final original = ItemImageIndex(
         items: const {
-          1503: ItemImageEntry(
-            iconUrl: 'https://x/role_1503.webp',
+          -1501: ItemImageEntry(
+            iconUrl: 'https://sp.csxylic.com/icons/a.webp',
             noImage: false,
             permanentNoImage: false,
             detailByLang: {
               'zh-Hant': ItemDetailL10n(
+                title: '灰姑娘',
+                tags: ['燃燒', '兇手', '戰技輸出'],
                 intro: '簡介',
-                elementName: '衍射',
-                weaponTypeName: '音感儀',
-                skins: [
-                  ItemSkin(
-                    formationCard: 'https://x/f_a.webp',
-                    name: '新綠致意',
-                    subDecName: '維里奈-初始服飾',
-                    bgDescription: '造型故事',
+                gallery: [
+                  ItemGalleryImage(
+                    url: 'https://sp.csxylic.com/icons/a-full.webp',
+                    label: '灰姑娘 · 立繪',
                   ),
                 ],
               ),
               'en': ItemDetailL10n(
+                title: 'Cinderella',
+                tags: [],
                 intro: 'Intro',
-                elementName: 'Spectro',
-                weaponTypeName: 'Rectifier',
-                skins: [],
+                gallery: [],
               ),
             },
           ),
         },
       );
       await storage.save(original);
-      final loaded = await storage.load();
-      final e = loaded.lookupImage(1503)!;
-      expect(e.iconUrl, 'https://x/role_1503.webp');
-      expect(e.detailByLang['zh-Hant']!.intro, '簡介');
-      expect(e.detailByLang['zh-Hant']!.elementName, '衍射');
-      expect(e.detailByLang['en']!.weaponTypeName, 'Rectifier');
-      // 造型清單序列化往返。
-      final skin = e.detailByLang['zh-Hant']!.skins.single;
-      expect(skin.name, '新綠致意');
-      expect(skin.subDecName, '維里奈-初始服飾');
-      expect(skin.bgDescription, '造型故事');
-      expect(skin.formationCard, 'https://x/f_a.webp');
-      expect(e.detailByLang['en']!.skins, isEmpty);
+      final e = (await storage.load()).lookupImage(-1501)!;
+      final zh = e.detailByLang['zh-Hant']!;
+      expect(zh.title, '灰姑娘');
+      expect(zh.tags, ['燃燒', '兇手', '戰技輸出']);
+      expect(zh.intro, '簡介');
+      expect(zh.gallery.single.url, 'https://sp.csxylic.com/icons/a-full.webp');
+      expect(zh.gallery.single.label, '灰姑娘 · 立繪');
+      expect(e.detailByLang['en']!.title, 'Cinderella');
+      expect(e.detailByLang['en']!.gallery, isEmpty);
     });
 
     test('v1（無 detail_by_lang）載入 → detailByLang 空、其餘欄位保留', () async {
@@ -655,27 +636,6 @@ void main() {
       );
       expect(a.path, isNot(b.path));
       expect(a.path, contains('_illustration_')); // 快取用量／清除仍比對得到
-    });
-  });
-
-  group('itemLuckdrawCacheFile', () {
-    late Directory tempDir;
-
-    setUp(() async {
-      tempDir = await Directory.systemTemp.createTemp('luckdraw_cache_test_');
-    });
-
-    tearDown(() async {
-      if (await tempDir.exists()) {
-        try {
-          await tempDir.delete(recursive: true);
-        } catch (_) {}
-      }
-    });
-
-    test('itemLuckdrawCacheFile：<id>_luckdraw.png', () {
-      final f = itemLuckdrawCacheFile(baseDir: tempDir, resourceId: 1211);
-      expect(f.path, '${tempDir.path}/1211_luckdraw.png');
     });
   });
 

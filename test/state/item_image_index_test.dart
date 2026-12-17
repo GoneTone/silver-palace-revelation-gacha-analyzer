@@ -154,10 +154,10 @@ void main() {
       resourceId: 1503,
       lang: 'zh-Hant',
       detail: const ItemDetailL10n(
+        title: '',
+        tags: ['衍射', '音感儀'],
         intro: '簡介',
-        elementName: '衍射',
-        weaponTypeName: '音感儀',
-        skins: [],
+        gallery: [],
       ),
     );
     final e = container.read(itemImageIndexProvider).lookupImage(1503)!;
@@ -241,20 +241,20 @@ void main() {
       resourceId: 1503,
       lang: 'zh-Hant',
       detail: const ItemDetailL10n(
+        title: '',
+        tags: [],
         intro: 'A',
-        elementName: '',
-        weaponTypeName: '',
-        skins: [],
+        gallery: [],
       ),
     );
     await notifier.mergeItemDetail(
       resourceId: 1503,
       lang: 'en',
       detail: const ItemDetailL10n(
+        title: '',
+        tags: [],
         intro: 'B',
-        elementName: '',
-        weaponTypeName: '',
-        skins: [],
+        gallery: [],
       ),
     );
     final e = container.read(itemImageIndexProvider).lookupImage(1503)!;
@@ -279,10 +279,10 @@ void main() {
       resourceId: 1211,
       lang: 'zh-Hant',
       detail: const ItemDetailL10n(
+        title: '',
+        tags: [],
         intro: 'i',
-        elementName: '',
-        weaponTypeName: '',
-        skins: [],
+        gallery: [],
       ),
     );
     expect(
@@ -310,6 +310,52 @@ void main() {
       container.read(itemImageIndexProvider).lookupImage(1211)!.kind,
       'kind:character',
     );
+  });
+
+  test('mergeIcon keeps the previous sourceId when none is given', () async {
+    final notifier = container.read(itemImageIndexProvider.notifier);
+    await notifier.mergeIcon(
+      resourceId: -1501,
+      iconUrl: 'u1',
+      noImage: false,
+      permanentNoImage: false,
+      kind: 'kind:character',
+      sourceId: 11051501,
+    );
+    await notifier.mergeIcon(
+      resourceId: -1501,
+      iconUrl: 'u2',
+      noImage: false,
+      permanentNoImage: false,
+    );
+    await notifier.mergeItemDetail(
+      resourceId: -1501,
+      lang: 'en',
+      detail: const ItemDetailL10n(
+        title: 'Cinderella',
+        tags: [],
+        intro: '',
+        gallery: [],
+      ),
+    );
+    final e = container.read(itemImageIndexProvider).lookupImage(-1501)!;
+    expect(e.iconUrl, 'u2');
+    expect(e.sourceId, 11051501);
+    expect(e.kind, 'kind:character');
+  });
+
+  test('mergeItemDetail keeps other languages', () async {
+    final notifier = container.read(itemImageIndexProvider.notifier);
+    for (final (lang, title) in [('en', 'Cinderella'), ('zh-Hant', '灰姑娘')]) {
+      await notifier.mergeItemDetail(
+        resourceId: -1501,
+        lang: lang,
+        detail: ItemDetailL10n(title: title, tags: [], intro: '', gallery: []),
+      );
+    }
+    final e = container.read(itemImageIndexProvider).lookupImage(-1501)!;
+    expect(e.detailByLang['en']!.title, 'Cinderella');
+    expect(e.detailByLang['zh-Hant']!.title, '灰姑娘');
   });
 
   group('resetAll', () {
@@ -366,20 +412,20 @@ void main() {
         resourceId: 1503,
         lang: 'zh-Hant',
         detail: const ItemDetailL10n(
+          title: '',
+          tags: [],
           intro: 'A',
-          elementName: '',
-          weaponTypeName: '',
-          skins: [],
+          gallery: [],
         ),
       );
       await notifier.mergeItemDetail(
         resourceId: 1503,
         lang: 'en',
         detail: const ItemDetailL10n(
+          title: '',
+          tags: [],
           intro: 'B',
-          elementName: '',
-          weaponTypeName: '',
-          skins: [],
+          gallery: [],
         ),
       );
 
@@ -398,10 +444,10 @@ void main() {
         resourceId: 1503,
         lang: 'en',
         detail: const ItemDetailL10n(
+          title: '',
+          tags: [],
           intro: 'B',
-          elementName: '',
-          weaponTypeName: '',
-          skins: [],
+          gallery: [],
         ),
       );
       final pruned = await notifier.pruneLanguages(<String>{});
@@ -422,10 +468,10 @@ void main() {
         resourceId: 1503,
         lang: 'zh-Hant',
         detail: const ItemDetailL10n(
+          title: '',
+          tags: [],
           intro: 'A',
-          elementName: '',
-          weaponTypeName: '',
-          skins: [],
+          gallery: [],
         ),
       );
       final before = container.read(itemImageIndexProvider);

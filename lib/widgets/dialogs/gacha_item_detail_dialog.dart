@@ -485,56 +485,6 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
     );
   }
 
-  /// 造型圖下方 caption：Name（標題）＋SubDecName（次標、弱色）＋BgDescription
-  /// （內文、含 HTML；[constrainHeight] 為 true 時過長捲動）。三者皆空回 null。
-  Widget? _buildSkinCaption(
-    BuildContext context,
-    ItemSkin skin, {
-    required bool constrainHeight,
-  }) {
-    final theme = Theme.of(context);
-    final tokens = theme.gacha;
-    final hasName = skin.name.trim().isNotEmpty;
-    final hasSub = skin.subDecName.trim().isNotEmpty;
-    final hasBg = skin.bgDescription.trim().isNotEmpty;
-    if (!hasName && !hasSub && !hasBg) return null;
-    return Padding(
-      padding: const EdgeInsets.only(top: AppSpacing.m),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          if (hasName)
-            Text(
-              skin.name,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: tokens.textPrimary,
-                fontWeight: FontWeight.bold,
-              ),
-            ),
-          if (hasSub) ...[
-            const SizedBox(height: AppSpacing.xs),
-            Text(
-              skin.subDecName,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: tokens.textSecondary,
-              ),
-            ),
-          ],
-          if (hasBg) ...[
-            const SizedBox(height: AppSpacing.xs),
-            _detailHtmlBlock(
-              theme,
-              skin.bgDescription,
-              maxHeight: 96,
-              constrainHeight: constrainHeight,
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -556,9 +506,8 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
             ? entry!.detailByLang.values.first
             : null);
     final intro = detail?.intro ?? '';
-    final elementName = detail?.elementName ?? '';
-    final weaponTypeName = detail?.weaponTypeName ?? '';
-    final skins = detail?.skins ?? const <ItemSkin>[];
+    final tags = detail?.tags ?? const <String>[];
+    final galleryImages = detail?.gallery ?? const <ItemGalleryImage>[];
 
     // icon cache 檔（已於更新階段下載 → 永遠 ready）。
     File? iconFile;
@@ -574,20 +523,21 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
 
     // chip 順序：造型（依序，每個 skin 一個）→ Icon（永遠最後）。
     final chipEntries = <_ImageChipEntry>[];
-    for (final skin in skins) {
-      if (skin.formationCard.isEmpty) continue;
+    for (final image in galleryImages) {
+      if (image.url.isEmpty) continue;
       final f = itemIllustrationCacheFile(
         baseDir: cacheDir,
         resourceId: record.resourceId,
-        url: skin.formationCard,
+        url: image.url,
       );
       chipEntries.add(
         _ImageChipEntry(
-          label: skin.name.isNotEmpty ? skin.name : l.galleryIllustrationLabel,
-          url: skin.formationCard,
+          label: image.label.isNotEmpty
+              ? image.label
+              : l.galleryIllustrationLabel,
+          url: image.url,
           file: f,
           kind: _ChipKind.skin,
-          skin: skin,
         ),
       );
     }
@@ -693,23 +643,13 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
                     constrainHeight: !twoColumn,
                   ),
                 ),
-              if (_tagsFor(
-                l,
-                record,
-                elementName,
-                weaponTypeName,
-              ).isNotEmpty) ...[
+              if (_tagsFor(l, record, tags).isNotEmpty) ...[
                 const SizedBox(height: AppSpacing.s),
                 Wrap(
                   spacing: 6,
                   runSpacing: 6,
                   children: [
-                    for (final t in _tagsFor(
-                      l,
-                      record,
-                      elementName,
-                      weaponTypeName,
-                    ))
+                    for (final t in _tagsFor(l, record, tags))
                       Chip(
                         label: Text(t),
                         backgroundColor: tokens.textPrimary.withValues(
@@ -739,13 +679,6 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
         ),
       ],
     );
-    final caption = current?.skin == null
-        ? null
-        : _buildSkinCaption(
-            context,
-            current!.skin!,
-            constrainHeight: !twoColumn,
-          );
     final chipBar = chipEntries.length > 1
         ? GalleryChipBar(
             labels: [for (final e in chipEntries) e.label],
@@ -777,8 +710,6 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
               count: chipEntries.length,
             ),
           ),
-        // 兩欄時造型說明放左欄，否則會把右欄的立繪擠扁。
-        if (caption != null && !twoColumn) caption,
       ],
     );
     final actions = <Widget>[
@@ -825,20 +756,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
                     child: _ScrollHintBox(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          header,
-                          if (caption != null) ...[
-                            // 上方留白與 caption 自帶的 top padding 對稱。
-                            Padding(
-                              padding: const EdgeInsets.only(top: AppSpacing.m),
-                              child: Divider(
-                                height: 1,
-                                color: tokens.borderSubtle,
-                              ),
-                            ),
-                            caption,
-                          ],
-                        ],
+                        children: [header],
                       ),
                     ),
                   ),
@@ -869,16 +787,15 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
   }
 }
 
-/// 組詳情 tag：★（app UI 語系）＋元素＋武器類型（encore 在地化，空者略過）。
+/// 組詳情 tag：★（app UI 語系）＋網站的標籤（空者略過）。
 List<String> _tagsFor(
   AppLocalizations l,
   GachaRecord record,
-  String elementName,
-  String weaponTypeName,
+  List<String> tags,
 ) => [
   l.rarityStar(record.qualityLevel),
-  if (elementName.isNotEmpty) elementName,
-  if (weaponTypeName.isNotEmpty) weaponTypeName,
+  for (final t in tags)
+    if (t.isNotEmpty) t,
 ];
 
 /// 可直向捲動的詳情區塊，附捲動提示：常駐捲軸，下方還有內容時疊底部漸層與「往下捲」圓鈕。
@@ -1059,7 +976,6 @@ class _ImageChipEntry {
     required this.url,
     required this.file,
     required this.kind,
-    this.skin,
   });
 
   /// chip 顯示文字。
@@ -1073,9 +989,6 @@ class _ImageChipEntry {
 
   /// chip 類別。
   final _ChipKind kind;
-
-  /// 造型 chip 才有，供圖下方 caption（Name／SubDecName／BgDescription）。
-  final ItemSkin? skin;
 }
 
 /// 顯示 [GachaItemDetailDialog]。

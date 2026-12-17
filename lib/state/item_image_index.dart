@@ -97,16 +97,17 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
   /// 等待初始 load 結束。
   Future<void> waitForLoad() => _loadCompleter?.future ?? Future.value();
 
-  /// 寫入單一 resourceId 的 icon 抓取結果並 persist（保留既有 detailByLang 與 kind）。
+  /// 寫入單一 resourceId 的 icon 抓取結果並 persist（保留既有 detailByLang、kind 與 sourceId）。
   ///
   /// 正取：傳 `iconUrl` 非 null + `noImage:false`；負取：`noImage:true` + url 傳 null。
-  /// [kind] 為可選，不傳時保留既有 kind（避免二次 mergeIcon 清空已分類的 kind）。
+  /// [kind]、[sourceId] 為可選，不傳時保留既有值（避免二次 mergeIcon 清空已對到的資料）。
   Future<void> mergeIcon({
     required int resourceId,
     required String? iconUrl,
     required bool noImage,
     required bool permanentNoImage,
     String? kind,
+    int? sourceId,
   }) async {
     await waitForLoad();
     await _lock.synchronized(() async {
@@ -117,26 +118,23 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
           noImage: noImage,
           permanentNoImage: permanentNoImage,
           detailByLang: prev?.detailByLang ?? const {},
-          hasLuckdraw: prev?.hasLuckdraw,
           kind: kind ?? prev?.kind,
+          sourceId: sourceId ?? prev?.sourceId,
         );
       await _saveAndEmit(ItemImageIndex(items: newItems));
       _log.fine(
         'mergeIcon resourceId=$resourceId noImage=$noImage '
-        'hasIcon=${iconUrl?.isNotEmpty == true} kind=${kind ?? prev?.kind}',
+        'hasIcon=${iconUrl?.isNotEmpty == true} kind=${kind ?? prev?.kind} '
+        'sourceId=${sourceId ?? prev?.sourceId}',
       );
     });
   }
 
-  /// 寫入單一 (resourceId, lang) 的 dialog 詳情並 persist（保留既有 icon）。
-  ///
-  /// [hasLuckdraw] 遵循「一旦為 true，永遠為 true」語意，跨 lang 多次呼叫均適用。
-  /// 每次詳情抓取必然帶來確定值（非 null），可消除「尚未評估」狀態。
+  /// 寫入單一 (resourceId, lang) 的 dialog 詳情並 persist（保留既有 icon、kind、sourceId 與其他語言）。
   Future<void> mergeItemDetail({
     required int resourceId,
     required String lang,
     required ItemDetailL10n detail,
-    bool hasLuckdraw = false,
   }) async {
     await waitForLoad();
     await _lock.synchronized(() async {
@@ -151,8 +149,8 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
           noImage: prev?.noImage ?? false,
           permanentNoImage: prev?.permanentNoImage ?? false,
           detailByLang: mergedDetail,
-          hasLuckdraw: hasLuckdraw || (prev?.hasLuckdraw ?? false),
           kind: prev?.kind,
+          sourceId: prev?.sourceId,
         );
       await _saveAndEmit(ItemImageIndex(items: newItems));
       _log.fine(
@@ -181,7 +179,7 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
 
   /// 移除所有 entry 中 lang 不在 [keepLangs] 的 detailByLang 條目（資料語言轉換後殘留清理）。
   ///
-  /// 保留 iconUrl／noImage／permanentNoImage／kind／hasLuckdraw。空 [keepLangs] 直接回 0
+  /// 保留 iconUrl／noImage／permanentNoImage／kind／sourceId。空 [keepLangs] 直接回 0
   /// （防呆：空集合會清掉全部）。回傳 detailByLang 真的有縮減的相異物品數；無縮減回 0、
   /// 不重建 index（不觸發 UI churn）。
   Future<int> pruneLanguages(Set<String> keepLangs) async {
@@ -202,8 +200,8 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
             noImage: entry.noImage,
             permanentNoImage: entry.permanentNoImage,
             detailByLang: kept,
-            hasLuckdraw: entry.hasLuckdraw,
             kind: entry.kind,
+            sourceId: entry.sourceId,
           );
         } else {
           newItems[id] = entry;
