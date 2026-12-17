@@ -27,17 +27,17 @@
   "navOverview": "Visão geral",
   "navSettings": "Configurações",
   "navContributors": "Colaboradores",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
-  "gachaTypeStandardRepertoire": "Standard Repertoire",
-  "gachaTypeStandardMonologue": "Standard Monologue",
+  "gachaTypeLimitedRepertoire": "Repertório por Tempo Limitado",
+  "gachaTypeLimitedMonologue": "Monólogo por Tempo Limitado",
+  "gachaTypeStandardRepertoire": "Repertório Padrão",
+  "gachaTypeStandardMonologue": "Monólogo Padrão",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
-  "gachaTypeStandardRepertoireShort": "Standard Repertoire",
-  "gachaTypeStandardMonologueShort": "Standard Monologue",
+  "gachaTypeLimitedRepertoireShort": "Repertório por Tempo Limitado",
+  "gachaTypeLimitedMonologueShort": "Monólogo por Tempo Limitado",
+  "gachaTypeStandardRepertoireShort": "Repertório Padrão",
+  "gachaTypeStandardMonologueShort": "Monólogo Padrão",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Invocações",
+  "navSectionGacha": "Revelações",
   "footerNotSynced": "Não sincronizado",
   "footerLastUpdated": "Última atualização: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Nenhum registro neste banner",
   "emptyNoFilterMatch": "Nenhum registro corresponde ao filtro atual",
-  "emptyNoGachaRecords": "Nenhum registro de Invocação ainda",
+  "emptyNoGachaRecords": "Nenhum registro de Revelação ainda",
   "statsTotal": "Total de tiros",
   "statsRankCount": "Quantidade de {star}",
   "@statsRankCount": {
@@ -132,10 +132,10 @@
   "statsItemTypeDistribution": "Distribuição por tipo",
   "statsNoData": "Sem dados",
   "kindUnknown": "Desconhecido",
-  "kindCharacter": "Ressonante",
-  "kindWeapon": "Arma",
+  "kindCharacter": "Personagem",
+  "kindWeapon": "Motivo",
   "kindItem": "Item",
-  "tableTime": "Hora",
+  "tableTime": "Hora da Revelação",
   "tableName": "Nome",
   "tableKind": "Tipo",
   "tableRarity": "Raridade",
@@ -188,9 +188,9 @@
   "progressFetching": "Buscando...",
   "progressDone": "Atualização concluída",
   "progressFailed": "Falhou",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "No jogo, abra o Histórico de Revelações e selecione uma vez cada opção do menu \"Tipo da Revelação\".",
+  "progressCaptureFinish": "Concluir e começar a buscar",
+  "progressCapturePremiereNote": "{pool}: some do jogo depois de {count} tiros. Se você não o vir, clique em \"Concluir\".",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, página {page}, {count} novos",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Registros de Revelação não buscados há mais de 6 meses: {names}. O jogo só guarda os registros dos últimos 6 meses, então podem faltar registros do período intermediário.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Mesmo depois de capturar de novo, não foi possível buscar os registros. O servidor pode estar temporariamente indisponível. Tente de novo mais tarde.",
-  "errorNoRecords": "Esta conta ainda não tem registros de Invocação",
+  "errorNoRecords": "Esta conta ainda não tem registros de Revelação",
   "errorNetwork": "Falha na conexão. Verifique sua conexão e tente de novo.",
   "errorUnexpected": "Ocorreu um erro inesperado. Tente de novo mais tarde.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "É preciso um certificado raiz para capturar. Tente de novo e escolha \"Sim\" no aviso do Windows.",
+  "errorCaptureProxy": "Não foi possível configurar o proxy do sistema. Exporte os logs para ver os detalhes.",
+  "errorCaptureStart": "Não foi possível iniciar a captura. Exporte os logs para ver os detalhes.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Atualizar\" to try again.",
   "pageOverviewTitle": "Visão geral (todos os banners)",
-  "pageOverviewGachaSection": "Visão geral das Invocações",
+  "pageOverviewGachaSection": "Visão geral das Revelações",
   "pageBannerRecordList": "Lista de registros",
   "rarityOverviewTitle": "Visão geral de {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Idioma",
   "settingsLocaleSystem": "Padrão do sistema",
   "settingsDataLanguage": "Idioma dos dados",
-  "settingsDataLanguageDesc": "Padroniza o idioma em que seu histórico de invocações é exibido, independentemente do idioma da interface do app. Depois de definido, os dados atualizados ou importados são convertidos para esse idioma.",
+  "settingsDataLanguageDesc": "Padroniza o idioma em que seu histórico de revelações é exibido, independentemente do idioma da interface do app. Depois de definido, os dados atualizados ou importados são convertidos para esse idioma.",
   "settingsDataLanguageUnset": "Não definido (sem conversão)",
   "settingsDataLanguageUnify": "Converter idioma dos dados agora",
   "settingsDataLanguageUnifying": "Convertendo...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "A conversão falhou; os dados não foram alterados. Verifique sua conexão e tente de novo.",
   "settingsDataManagement": "Gerenciamento de dados",
   "settingsCloudSync": "Sincronização na nuvem",
-  "cloudSyncIntro": "Vincule sua Conta do Google para fazer backup automático dos registros de Invocação no seu Google Drive e manter vários dispositivos sincronizados.",
+  "cloudSyncIntro": "Vincule sua Conta do Google para fazer backup automático dos registros de Revelação no seu Google Drive e manter vários dispositivos sincronizados.",
   "cloudSyncUnconfigured": "Esta versão não tem credenciais OAuth do Google configuradas; a sincronização na nuvem não está disponível.",
   "cloudSyncLink": "Vincular Conta do Google",
   "cloudSyncAwaitingConsent": "O navegador foi aberto. Conclua a autorização no navegador...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Nenhum registro de Invocação ainda, nada para baixar",
+  "settingsRefetchItemImagesEmpty": "Nenhum registro de Revelação ainda, nada para baixar",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -642,7 +642,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Todo o cache local de imagens de itens será apagado e os ícones dos Ressonantes serão baixados de novo. As imagens de detalhes serão baixadas quando você abrir os detalhes do item. Dependendo da quantidade de itens, isso pode levar alguns minutos e consumir dados.",
+  "confirmRefetchItemImagesBody": "Todo o cache local de imagens de itens será apagado e os ícones dos Personagens serão baixados de novo. As imagens de detalhes serão baixadas quando você abrir os detalhes do item. Dependendo da quantidade de itens, isso pode levar alguns minutos e consumir dados.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Nenhum registro de Invocação ainda, nada para atualizar",
+  "settingsRefreshItemDataEmpty": "Nenhum registro de Revelação ainda, nada para atualizar",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Confirmar",
-  "confirmClearActiveBody": "Todos os registros de Invocação do UID {uid} serão excluídos permanentemente. Digite o UID para confirmar:",
+  "confirmClearActiveBody": "Todos os registros de Revelação do UID {uid} serão excluídos permanentemente. Digite o UID para confirmar:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Os registros de Invocação de todas as contas serão excluídos permanentemente. Digite DELETE para confirmar:",
+  "confirmClearAllBody": "Os registros de Revelação de todas as contas serão excluídos permanentemente. Digite DELETE para confirmar:",
   "confirmDelete": "Excluir",
   "confirmImport": "Importar",
   "confirmExport": "Exportar",

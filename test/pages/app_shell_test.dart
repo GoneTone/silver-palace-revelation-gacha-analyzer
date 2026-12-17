@@ -1543,4 +1543,19 @@ void main() {
       }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
     }
   });
+
+  // 官方卡池名稱較長的語言（德、泰、葡）在側欄與手機抽屜都不能溢出。
+  for (final locale in const [Locale('de'), Locale('th'), Locale('pt')]) {
+    testWidgets('pool names fit the rail ($locale)', (tester) async {
+      await pump(tester, const Size(1280, 800), locale: locale);
+      expect(tester.takeException(), isNull);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('pool names fit the drawer ($locale)', (tester) async {
+      await pump(tester, const Size(360, 740), locale: locale);
+      await tester.tap(drawerButton(tester));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+  }
 }

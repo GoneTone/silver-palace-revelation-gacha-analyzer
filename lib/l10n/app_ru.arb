@@ -27,17 +27,17 @@
   "navOverview": "Обзор",
   "navSettings": "Настройки",
   "navContributors": "Участники",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
-  "gachaTypeStandardRepertoire": "Standard Repertoire",
-  "gachaTypeStandardMonologue": "Standard Monologue",
+  "gachaTypeLimitedRepertoire": "Временный репертуар",
+  "gachaTypeLimitedMonologue": "Временный монолог",
+  "gachaTypeStandardRepertoire": "Стандартный репертуар",
+  "gachaTypeStandardMonologue": "Стандартный монолог",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
-  "gachaTypeStandardRepertoireShort": "Standard Repertoire",
-  "gachaTypeStandardMonologueShort": "Standard Monologue",
+  "gachaTypeLimitedRepertoireShort": "Временный репертуар",
+  "gachaTypeLimitedMonologueShort": "Временный монолог",
+  "gachaTypeStandardRepertoireShort": "Стандартный репертуар",
+  "gachaTypeStandardMonologueShort": "Стандартный монолог",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Откровения",
   "footerNotSynced": "Не синхронизировано",
   "footerLastUpdated": "Обновлено: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "В этом баннере нет записей",
   "emptyNoFilterMatch": "Нет записей, подходящих под фильтр",
-  "emptyNoGachaRecords": "Записей созыва пока нет",
+  "emptyNoGachaRecords": "Записей откровений пока нет",
   "statsTotal": "Всего круток",
   "statsRankCount": "Всего {star}",
   "@statsRankCount": {
@@ -132,10 +132,10 @@
   "statsItemTypeDistribution": "Распределение по типу",
   "statsNoData": "Нет данных",
   "kindUnknown": "Неизвестно",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Персонаж",
+  "kindWeapon": "Мотив",
   "kindItem": "Item",
-  "tableTime": "Время",
+  "tableTime": "Время откровения",
   "tableName": "Название",
   "tableKind": "Тип",
   "tableRarity": "Редкость",
@@ -188,9 +188,9 @@
   "progressFetching": "Загрузка...",
   "progressDone": "Обновление завершено",
   "progressFailed": "Ошибка",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Откройте в игре «Историю откровений» и по одному разу выберите каждый пункт в списке «Тип откровения».",
+  "progressCaptureFinish": "Готово, начать загрузку",
+  "progressCapturePremiereNote": "{pool}: после {count} круток больше не показывается в игре. Если его не видно, нажмите «Готово».",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Баннер {index} / {total}, страница {page}, новых: {count}",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Записи откровений не загружались больше 6 месяцев: {names}. Игра хранит записи только за последние 6 месяцев, поэтому записи за промежуточный период могут отсутствовать.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Не удалось получить записи даже после повторного перехвата. Возможно, сервер временно недоступен — попробуйте позже.",
-  "errorNoRecords": "У этого аккаунта пока нет записей созыва",
+  "errorNoRecords": "У этого аккаунта пока нет записей откровений",
   "errorNetwork": "Ошибка сетевого подключения. Проверьте соединение и попробуйте снова.",
   "errorUnexpected": "Произошла непредвиденная ошибка. Попробуйте позже.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Для перехвата нужен корневой сертификат. Повторите попытку и выберите «Да» в запросе Windows.",
+  "errorCaptureProxy": "Не удалось настроить системный прокси. Экспортируйте журналы, чтобы узнать подробности.",
+  "errorCaptureStart": "Не удалось начать перехват. Экспортируйте журналы, чтобы узнать подробности.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Обновить\" to try again.",
   "pageOverviewTitle": "Обзор (все баннеры)",
-  "pageOverviewGachaSection": "Обзор созывов",
+  "pageOverviewGachaSection": "Обзор откровений",
   "pageBannerRecordList": "Список записей",
   "rarityOverviewTitle": "Обзор {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Язык",
   "settingsLocaleSystem": "Как в системе",
   "settingsDataLanguage": "Язык данных",
-  "settingsDataLanguageDesc": "Единый язык отображения истории созывов, независимо от языка интерфейса. После настройки данные при обновлении или импорте будут переводиться на этот язык.",
+  "settingsDataLanguageDesc": "Единый язык отображения истории откровений, независимо от языка интерфейса. После настройки данные при обновлении или импорте будут переводиться на этот язык.",
   "settingsDataLanguageUnset": "Не задан (без преобразования)",
   "settingsDataLanguageUnify": "Преобразовать язык данных сейчас",
   "settingsDataLanguageUnifying": "Преобразование...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Не удалось преобразовать, данные не изменены. Проверьте подключение и попробуйте снова.",
   "settingsDataManagement": "Управление данными",
   "settingsCloudSync": "Облачная синхронизация",
-  "cloudSyncIntro": "Привяжите аккаунт Google, чтобы записи созывов автоматически сохранялись на Google Drive и синхронизировались между устройствами.",
+  "cloudSyncIntro": "Привяжите аккаунт Google, чтобы записи откровений автоматически сохранялись на Google Drive и синхронизировались между устройствами.",
   "cloudSyncUnconfigured": "В этой сборке не настроены учётные данные Google OAuth, облачная синхронизация недоступна.",
   "cloudSyncLink": "Привязать аккаунт Google",
   "cloudSyncAwaitingConsent": "Браузер открыт. Завершите авторизацию в браузере...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Записей созыва пока нет, перезагружать нечего",
+  "settingsRefetchItemImagesEmpty": "Записей откровений пока нет, перезагружать нечего",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -642,7 +642,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Весь локальный кэш изображений предметов будет удалён, а иконки персонажей загрузятся заново. Подробные изображения загрузятся при следующем открытии сведений о предмете. В зависимости от количества предметов это может занять несколько минут и потребовать трафика.",
+  "confirmRefetchItemImagesBody": "Весь локальный кэш изображений предметов будет очищен, а значки персонажей будут загружены заново. Подробные изображения загрузятся при следующем открытии сведений о предмете. В зависимости от количества предметов это может занять несколько минут и потребовать трафика.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Записей созыва пока нет, обновлять нечего",
+  "settingsRefreshItemDataEmpty": "Записей откровений пока нет, обновлять нечего",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Подтверждение",
-  "confirmClearActiveBody": "Все записи созыва для UID {uid} будут безвозвратно удалены. Для подтверждения введите UID:",
+  "confirmClearActiveBody": "Все записи откровений для UID {uid} будут безвозвратно удалены. Для подтверждения введите UID:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Записи созыва всех аккаунтов будут безвозвратно удалены. Для подтверждения введите DELETE:",
+  "confirmClearAllBody": "Записи откровений всех аккаунтов будут безвозвратно удалены. Для подтверждения введите DELETE:",
   "confirmDelete": "Удалить",
   "confirmImport": "Импортировать",
   "confirmExport": "Экспортировать",

@@ -27,17 +27,17 @@
   "navOverview": "Resumen",
   "navSettings": "Ajustes",
   "navContributors": "Colaboradores",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
-  "gachaTypeStandardRepertoire": "Standard Repertoire",
-  "gachaTypeStandardMonologue": "Standard Monologue",
+  "gachaTypeLimitedRepertoire": "Repertorio de tiempo limitado",
+  "gachaTypeLimitedMonologue": "Monólogo de tiempo limitado",
+  "gachaTypeStandardRepertoire": "Repertorio estándar",
+  "gachaTypeStandardMonologue": "Monólogo estándar",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
-  "gachaTypeStandardRepertoireShort": "Standard Repertoire",
-  "gachaTypeStandardMonologueShort": "Standard Monologue",
+  "gachaTypeLimitedRepertoireShort": "Repertorio de tiempo limitado",
+  "gachaTypeLimitedMonologueShort": "Monólogo de tiempo limitado",
+  "gachaTypeStandardRepertoireShort": "Repertorio estándar",
+  "gachaTypeStandardMonologueShort": "Monólogo estándar",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Invocaciones",
+  "navSectionGacha": "Revelaciones",
   "footerNotSynced": "Sin sincronizar",
   "footerLastUpdated": "Última actualización: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "No hay registros en este banner",
   "emptyNoFilterMatch": "Ningún registro coincide con el filtro actual",
-  "emptyNoGachaRecords": "Aún no hay registros de invocación",
+  "emptyNoGachaRecords": "Aún no hay registros de Revelaciones",
   "statsTotal": "Tiradas totales",
   "statsRankCount": "Cantidad de {star}",
   "@statsRankCount": {
@@ -132,10 +132,10 @@
   "statsItemTypeDistribution": "Distribución por tipo",
   "statsNoData": "Sin datos",
   "kindUnknown": "Desconocido",
-  "kindCharacter": "Resonador(a)",
-  "kindWeapon": "Arma",
+  "kindCharacter": "Personaje",
+  "kindWeapon": "Motivo",
   "kindItem": "Objeto",
-  "tableTime": "Hora de invocación",
+  "tableTime": "Hora de Revelación",
   "tableName": "Nombre",
   "tableKind": "Tipo",
   "tableRarity": "Rareza",
@@ -188,9 +188,9 @@
   "progressFetching": "Obteniendo...",
   "progressDone": "Actualización completada",
   "progressFailed": "Error",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "En el juego, abre Registros de Revelaciones y selecciona una vez cada opción del desplegable «Tipo de Revelación».",
+  "progressCaptureFinish": "Listo, empezar a obtener",
+  "progressCapturePremiereNote": "{pool}: deja de mostrarse en el juego tras {count} tiradas. Si no lo ves, pulsa «Listo».",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, página {page}, {count} nuevos",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Registros de Revelaciones sin obtener desde hace más de 6 meses: {names}. El juego solo conserva los registros de los últimos 6 meses, así que pueden faltar registros del periodo intermedio.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "No se pudieron obtener los registros ni siquiera tras volver a capturar. Puede que el servidor no esté disponible temporalmente; inténtalo de nuevo más tarde.",
-  "errorNoRecords": "Esta cuenta aún no tiene registros de invocación",
+  "errorNoRecords": "Esta cuenta aún no tiene registros de Revelaciones",
   "errorNetwork": "Error de conexión. Comprueba tu conexión e inténtalo de nuevo.",
   "errorUnexpected": "Se ha producido un error inesperado. Inténtalo de nuevo más tarde.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Se necesita un certificado raíz para capturar. Vuelve a intentarlo y elige «Sí» en el aviso de Windows.",
+  "errorCaptureProxy": "No se pudo configurar el proxy del sistema. Exporta los registros para ver los detalles.",
+  "errorCaptureStart": "No se pudo iniciar la captura. Exporta los registros para ver los detalles.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Actualizar\" to try again.",
   "pageOverviewTitle": "Resumen (todos los banners)",
-  "pageOverviewGachaSection": "Resumen de invocaciones",
+  "pageOverviewGachaSection": "Resumen de Revelaciones",
   "pageBannerRecordList": "Lista de registros",
   "rarityOverviewTitle": "Resumen de {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Idioma",
   "settingsLocaleSystem": "Según el sistema",
   "settingsDataLanguage": "Idioma de los datos",
-  "settingsDataLanguageDesc": "Unifica el idioma en que se muestra tu historial de invocaciones, independientemente del idioma de la interfaz. Una vez configurado, al actualizar o importar datos se convertirán a este idioma.",
+  "settingsDataLanguageDesc": "Unifica el idioma en que se muestran tus registros de Revelaciones, independientemente del idioma de la interfaz. Una vez configurado, al actualizar o importar datos se convertirán a este idioma.",
   "settingsDataLanguageUnset": "Sin configurar (sin conversión)",
   "settingsDataLanguageUnify": "Convertir idioma de los datos ahora",
   "settingsDataLanguageUnifying": "Convirtiendo...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Error en la conversión; los datos no han cambiado. Comprueba tu conexión e inténtalo de nuevo.",
   "settingsDataManagement": "Gestión de datos",
   "settingsCloudSync": "Sincronización en la nube",
-  "cloudSyncIntro": "Vincula tu cuenta de Google para hacer copias de seguridad automáticas de tus registros de invocación en Google Drive y mantener varios dispositivos sincronizados.",
+  "cloudSyncIntro": "Vincula tu cuenta de Google para hacer copias de seguridad automáticas de tus registros de Revelaciones en Google Drive y mantener varios dispositivos sincronizados.",
   "cloudSyncUnconfigured": "Esta compilación no tiene credenciales OAuth de Google configuradas; la sincronización en la nube no está disponible.",
   "cloudSyncLink": "Vincular cuenta de Google",
   "cloudSyncAwaitingConsent": "Se ha abierto el navegador. Completa la autorización en el navegador...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Aún no hay registros de invocación; no hay nada que descargar",
+  "settingsRefetchItemImagesEmpty": "Aún no hay registros de Revelaciones; no hay nada que descargar",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -642,7 +642,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Se borrará toda la caché local de imágenes de objetos y se volverán a descargar los iconos de Resonadores. Las imágenes de detalle se descargarán cuando abras los detalles del objeto. Según la cantidad de objetos, puede tardar unos minutos y consumir datos.",
+  "confirmRefetchItemImagesBody": "Se borrará toda la caché local de imágenes de objetos y se volverán a descargar los iconos de Personajes. Las imágenes de detalle se descargarán cuando abras los detalles del objeto. Según la cantidad de objetos, puede tardar unos minutos y consumir datos.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Aún no hay registros de invocación; no hay nada que actualizar",
+  "settingsRefreshItemDataEmpty": "Aún no hay registros de Revelaciones; no hay nada que actualizar",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Confirmar",
-  "confirmClearActiveBody": "Se eliminarán de forma permanente todos los registros de invocación del UID {uid}. Escribe el UID para confirmar:",
+  "confirmClearActiveBody": "Se eliminarán de forma permanente todos los registros de Revelaciones del UID {uid}. Escribe el UID para confirmar:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Se eliminarán de forma permanente los registros de invocación de todas las cuentas. Escribe DELETE para confirmar:",
+  "confirmClearAllBody": "Se eliminarán de forma permanente los registros de Revelaciones de todas las cuentas. Escribe DELETE para confirmar:",
   "confirmDelete": "Eliminar",
   "confirmImport": "Importar",
   "confirmExport": "Exportar",

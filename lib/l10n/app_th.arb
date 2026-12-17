@@ -27,17 +27,17 @@
   "navOverview": "ภาพรวม",
   "navSettings": "การตั้งค่า",
   "navContributors": "ผู้ร่วมพัฒนา",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
-  "gachaTypeStandardRepertoire": "Standard Repertoire",
-  "gachaTypeStandardMonologue": "Standard Monologue",
+  "gachaTypeLimitedRepertoire": "บทละครจำกัดเวลา",
+  "gachaTypeLimitedMonologue": "บทเดี่ยวจำกัดเวลา",
+  "gachaTypeStandardRepertoire": "บทละครถาวร",
+  "gachaTypeStandardMonologue": "บทเดี่ยวถาวร",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
-  "gachaTypeStandardRepertoireShort": "Standard Repertoire",
-  "gachaTypeStandardMonologueShort": "Standard Monologue",
+  "gachaTypeLimitedRepertoireShort": "บทละครจำกัดเวลา",
+  "gachaTypeLimitedMonologueShort": "บทเดี่ยวจำกัดเวลา",
+  "gachaTypeStandardRepertoireShort": "บทละครถาวร",
+  "gachaTypeStandardMonologueShort": "บทเดี่ยวถาวร",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "การอัญเชิญ",
+  "navSectionGacha": "เปิดม่านความจริง",
   "footerNotSynced": "ยังไม่ได้ซิงค์",
   "footerLastUpdated": "อัปเดตล่าสุด: {time}",
   "@footerLastUpdated": {
@@ -110,8 +110,8 @@
   },
   "emptyNoRecords": "แบนเนอร์นี้ยังไม่มีบันทึก",
   "emptyNoFilterMatch": "ไม่มีบันทึกที่ตรงกับตัวกรองปัจจุบัน",
-  "emptyNoGachaRecords": "ยังไม่มีบันทึกการอัญเชิญ",
-  "statsTotal": "อัญเชิญทั้งหมด",
+  "emptyNoGachaRecords": "ยังไม่มีบันทึกการเปิดม่านความจริง",
+  "statsTotal": "เปิดม่านความจริงทั้งหมด",
   "statsRankCount": "จำนวน {star}",
   "@statsRankCount": {
     "placeholders": {
@@ -132,10 +132,10 @@
   "statsItemTypeDistribution": "การกระจายตามประเภท",
   "statsNoData": "ไม่มีข้อมูล",
   "kindUnknown": "ไม่ทราบ",
-  "kindCharacter": "เรโซเนเตอร์",
-  "kindWeapon": "อาวุธ",
+  "kindCharacter": "ตัวละคร",
+  "kindWeapon": "แรงจูงใจ",
   "kindItem": "ไอเทม",
-  "tableTime": "เวลาอัญเชิญ",
+  "tableTime": "เวลาที่เปิดม่านความจริง",
   "tableName": "ชื่อ",
   "tableKind": "ประเภท",
   "tableRarity": "ความหายาก",
@@ -188,9 +188,9 @@
   "progressFetching": "กำลังดึงข้อมูล...",
   "progressDone": "อัปเดตเสร็จสิ้น",
   "progressFailed": "ล้มเหลว",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "ในเกม ให้เปิดประวัติเปิดม่านความจริง แล้วเลือกทุกตัวเลือกในเมนู \"ประเภทการเปิดม่านความจริง\" ครั้งละหนึ่งครั้ง",
+  "progressCaptureFinish": "เสร็จสิ้น เริ่มดึงข้อมูล",
+  "progressCapturePremiereNote": "{pool}: จะไม่แสดงในเกมอีกหลังจากสุ่มครบ {count} ครั้ง ถ้ามองไม่เห็น ให้กด \"เสร็จสิ้น\"",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "แบนเนอร์ {index} / {total} หน้า {page} ใหม่ {count} รายการ",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ ไม่ได้ดึงบันทึกการเปิดม่านความจริงมานานกว่า 6 เดือน: {names} เกมเก็บบันทึกไว้เพียง 6 เดือนล่าสุด บันทึกในช่วงระหว่างนั้นจึงอาจขาดหายไป",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -298,16 +298,16 @@
       }
     }
   },
-  "errorGachaFailed": "ดักจับใหม่แล้วแต่ยังดึงบันทึกการอัญเชิญไม่ได้ เซิร์ฟเวอร์อาจไม่พร้อมใช้งานชั่วคราว โปรดลองอีกครั้งในภายหลัง",
-  "errorNoRecords": "บัญชีนี้ยังไม่มีบันทึกการอัญเชิญ",
+  "errorGachaFailed": "ดักจับใหม่แล้วแต่ยังดึงบันทึกการเปิดม่านความจริงไม่ได้ เซิร์ฟเวอร์อาจไม่พร้อมใช้งานชั่วคราว โปรดลองอีกครั้งในภายหลัง",
+  "errorNoRecords": "บัญชีนี้ยังไม่มีบันทึกการเปิดม่านความจริง",
   "errorNetwork": "เชื่อมต่อเครือข่ายไม่สำเร็จ โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "errorUnexpected": "เกิดข้อผิดพลาดที่ไม่คาดคิด โปรดลองอีกครั้งในภายหลัง",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "ต้องใช้ใบรับรองรูทจึงจะดักจับได้ โปรดลองอีกครั้งแล้วเลือก \"ใช่\" ในหน้าต่างยืนยันของ Windows",
+  "errorCaptureProxy": "ตั้งค่าพร็อกซีของระบบไม่สำเร็จ ส่งออกล็อกเพื่อดูรายละเอียด",
+  "errorCaptureStart": "เริ่มการดักจับไม่สำเร็จ ส่งออกล็อกเพื่อดูรายละเอียด",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"อัปเดต\" to try again.",
   "pageOverviewTitle": "ภาพรวม (ทุกแบนเนอร์)",
-  "pageOverviewGachaSection": "ภาพรวมการอัญเชิญ",
+  "pageOverviewGachaSection": "ภาพรวมการเปิดม่านความจริง",
   "pageBannerRecordList": "รายการบันทึก",
   "rarityOverviewTitle": "ภาพรวม {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "ภาษา",
   "settingsLocaleSystem": "ตามระบบ",
   "settingsDataLanguage": "ภาษาของข้อมูล",
-  "settingsDataLanguageDesc": "กำหนดภาษาที่ใช้แสดงบันทึกการอัญเชิญให้เป็นภาษาเดียวกัน โดยไม่ขึ้นกับภาษาของแอป เมื่อตั้งค่าแล้ว ข้อมูลที่อัปเดตหรือนำเข้าจะถูกแปลงเป็นภาษานี้",
+  "settingsDataLanguageDesc": "กำหนดภาษาที่ใช้แสดงบันทึกการเปิดม่านความจริงให้เป็นภาษาเดียวกัน โดยไม่ขึ้นกับภาษาของแอป เมื่อตั้งค่าแล้ว ข้อมูลที่อัปเดตหรือนำเข้าจะถูกแปลงเป็นภาษานี้",
   "settingsDataLanguageUnset": "ไม่ได้ตั้งค่า (ไม่แปลง)",
   "settingsDataLanguageUnify": "แปลงภาษาของข้อมูลตอนนี้",
   "settingsDataLanguageUnifying": "กำลังแปลง...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "แปลงไม่สำเร็จ ข้อมูลไม่มีการเปลี่ยนแปลง โปรดตรวจสอบการเชื่อมต่อแล้วลองอีกครั้ง",
   "settingsDataManagement": "การจัดการข้อมูล",
   "settingsCloudSync": "ซิงค์คลาวด์",
-  "cloudSyncIntro": "เชื่อมต่อบัญชี Google เพื่อสำรองบันทึกการอัญเชิญไปยัง Google Drive โดยอัตโนมัติ และซิงค์ข้อมูลระหว่างหลายอุปกรณ์",
+  "cloudSyncIntro": "เชื่อมต่อบัญชี Google เพื่อสำรองบันทึกการเปิดม่านความจริงไปยัง Google Drive โดยอัตโนมัติ และซิงค์ข้อมูลระหว่างหลายอุปกรณ์",
   "cloudSyncUnconfigured": "บิลด์นี้ไม่ได้ตั้งค่าข้อมูลรับรอง Google OAuth จึงใช้การซิงค์คลาวด์ไม่ได้",
   "cloudSyncLink": "เชื่อมต่อบัญชี Google",
   "cloudSyncAwaitingConsent": "เปิดเบราว์เซอร์แล้ว โปรดให้สิทธิ์ให้เสร็จในเบราว์เซอร์...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "ยังไม่มีบันทึกการอัญเชิญ จึงไม่มีอะไรให้ดึงใหม่",
+  "settingsRefetchItemImagesEmpty": "ยังไม่มีบันทึกการเปิดม่านความจริง จึงไม่มีอะไรให้ดึงใหม่",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -642,7 +642,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "การดำเนินการนี้จะล้างแคชรูปไอเทมในเครื่องทั้งหมดและดาวน์โหลดไอคอนเรโซเนเตอร์ใหม่ รูปรายละเอียดจะดาวน์โหลดเมื่อจำเป็นในครั้งถัดไปที่เปิดรายละเอียดไอเทม อาจใช้เวลาและแบนด์วิดท์หลายนาทีขึ้นอยู่กับจำนวนไอเทม",
+  "confirmRefetchItemImagesBody": "การดำเนินการนี้จะล้างแคชรูปไอเทมในเครื่องทั้งหมดและดาวน์โหลดไอคอนตัวละครใหม่ รูปรายละเอียดจะดาวน์โหลดเมื่อจำเป็นในครั้งถัดไปที่เปิดรายละเอียดไอเทม อาจใช้เวลาและแบนด์วิดท์หลายนาทีขึ้นอยู่กับจำนวนไอเทม",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "ยังไม่มีบันทึกการอัญเชิญ จึงไม่มีอะไรให้อัปเดต",
+  "settingsRefreshItemDataEmpty": "ยังไม่มีบันทึกการเปิดม่านความจริง จึงไม่มีอะไรให้อัปเดต",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "ยืนยัน",
-  "confirmClearActiveBody": "การดำเนินการนี้จะลบบันทึกการอัญเชิญทั้งหมดของ UID {uid} อย่างถาวร พิมพ์ UID เพื่อยืนยัน:",
+  "confirmClearActiveBody": "การดำเนินการนี้จะลบบันทึกการเปิดม่านความจริงทั้งหมดของ UID {uid} อย่างถาวร พิมพ์ UID เพื่อยืนยัน:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "การดำเนินการนี้จะลบบันทึกการอัญเชิญของทุกบัญชีอย่างถาวร พิมพ์ DELETE เพื่อยืนยัน:",
+  "confirmClearAllBody": "การดำเนินการนี้จะลบบันทึกการเปิดม่านความจริงของทุกบัญชีอย่างถาวร พิมพ์ DELETE เพื่อยืนยัน:",
   "confirmDelete": "ลบ",
   "confirmImport": "นำเข้า",
   "confirmExport": "ส่งออก",

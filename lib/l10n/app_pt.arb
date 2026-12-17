@@ -27,17 +27,17 @@
   "navOverview": "Resumo",
   "navSettings": "Definições",
   "navContributors": "Colaboradores",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
-  "gachaTypeStandardRepertoire": "Standard Repertoire",
-  "gachaTypeStandardMonologue": "Standard Monologue",
+  "gachaTypeLimitedRepertoire": "Repertório por Tempo Limitado",
+  "gachaTypeLimitedMonologue": "Monólogo por Tempo Limitado",
+  "gachaTypeStandardRepertoire": "Repertório Padrão",
+  "gachaTypeStandardMonologue": "Monólogo Padrão",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
-  "gachaTypeStandardRepertoireShort": "Standard Repertoire",
-  "gachaTypeStandardMonologueShort": "Standard Monologue",
+  "gachaTypeLimitedRepertoireShort": "Repertório por Tempo Limitado",
+  "gachaTypeLimitedMonologueShort": "Monólogo por Tempo Limitado",
+  "gachaTypeStandardRepertoireShort": "Repertório Padrão",
+  "gachaTypeStandardMonologueShort": "Monólogo Padrão",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Invocações",
+  "navSectionGacha": "Revelações",
   "footerNotSynced": "Não sincronizado",
   "footerLastUpdated": "Última atualização: {time}",
   "@footerLastUpdated": {
@@ -110,8 +110,8 @@
   },
   "emptyNoRecords": "Não há registos neste banner",
   "emptyNoFilterMatch": "Nenhum registo corresponde ao filtro atual",
-  "emptyNoGachaRecords": "Ainda não há registos de Invocação",
-  "statsTotal": "Total de invocações",
+  "emptyNoGachaRecords": "Ainda não há registos de Revelação",
+  "statsTotal": "Total de revelações",
   "statsRankCount": "Quantidade de {star}",
   "@statsRankCount": {
     "placeholders": {
@@ -132,10 +132,10 @@
   "statsItemTypeDistribution": "Distribuição por tipo",
   "statsNoData": "Sem dados",
   "kindUnknown": "Desconhecido",
-  "kindCharacter": "Ressonante",
-  "kindWeapon": "Arma",
+  "kindCharacter": "Personagem",
+  "kindWeapon": "Motivo",
   "kindItem": "Item",
-  "tableTime": "Hora",
+  "tableTime": "Hora da Revelação",
   "tableName": "Nome",
   "tableKind": "Tipo",
   "tableRarity": "Raridade",
@@ -171,7 +171,7 @@
   "@tableSortSheetTitle": {
     "description": "Title of the bottom sheet that picks the sort column"
   },
-  "tableMainPityTooltip": "Invocações desde o último {star}",
+  "tableMainPityTooltip": "Revelações desde o último {star}",
   "@tableMainPityTooltip": {
     "placeholders": {
       "star": {
@@ -188,9 +188,9 @@
   "progressFetching": "A obter...",
   "progressDone": "Atualização concluída",
   "progressFailed": "Falhou",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "No jogo, abra o Histórico de Revelações e selecione uma vez cada opção do menu «Tipo da Revelação».",
+  "progressCaptureFinish": "Concluir e começar a obter",
+  "progressCapturePremiereNote": "{pool}: deixa de aparecer no jogo após {count} revelações. Se não o vir, prima «Concluir».",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Banner {index} / {total}, página {page}, {count} novos",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Registos de Revelação não obtidos há mais de 6 meses: {names}. O jogo só guarda os registos dos últimos 6 meses, por isso podem faltar registos do período intermédio.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Mesmo após nova captura, não foi possível obter os registos. O servidor pode estar temporariamente indisponível. Tente novamente mais tarde.",
-  "errorNoRecords": "Esta conta ainda não tem registos de Invocação",
+  "errorNoRecords": "Esta conta ainda não tem registos de Revelação",
   "errorNetwork": "Falha na ligação à rede. Verifique a sua ligação e tente novamente.",
   "errorUnexpected": "Ocorreu um erro inesperado. Tente novamente mais tarde.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "É necessário um certificado de raiz para a captura. Tente novamente e escolha «Sim» no aviso do Windows.",
+  "errorCaptureProxy": "Não foi possível configurar o proxy do sistema. Exporte os registos para ver os detalhes.",
+  "errorCaptureStart": "Não foi possível iniciar a captura. Exporte os registos para ver os detalhes.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Atualizar\" to try again.",
   "pageOverviewTitle": "Resumo (todos os banners)",
-  "pageOverviewGachaSection": "Resumo de Invocações",
+  "pageOverviewGachaSection": "Resumo de Revelações",
   "pageBannerRecordList": "Lista de registos",
   "rarityOverviewTitle": "Resumo de {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Idioma",
   "settingsLocaleSystem": "Predefinição do sistema",
   "settingsDataLanguage": "Idioma dos dados",
-  "settingsDataLanguageDesc": "Uniformiza o idioma em que o seu histórico de invocações é apresentado, independentemente do idioma da interface. Depois de definido, os dados atualizados ou importados são convertidos para este idioma.",
+  "settingsDataLanguageDesc": "Uniformiza o idioma em que o seu histórico de revelações é apresentado, independentemente do idioma da interface. Depois de definido, os dados atualizados ou importados são convertidos para este idioma.",
   "settingsDataLanguageUnset": "Não definido (sem conversão)",
   "settingsDataLanguageUnify": "Converter idioma dos dados agora",
   "settingsDataLanguageUnifying": "A converter...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "A conversão falhou; os dados não foram alterados. Verifique a sua ligação e tente novamente.",
   "settingsDataManagement": "Gestão de dados",
   "settingsCloudSync": "Sincronização na nuvem",
-  "cloudSyncIntro": "Associe a sua conta Google para criar automaticamente cópias de segurança dos registos de Invocação no Google Drive e manter vários dispositivos sincronizados.",
+  "cloudSyncIntro": "Associe a sua conta Google para criar automaticamente cópias de segurança dos registos de Revelação no Google Drive e manter vários dispositivos sincronizados.",
   "cloudSyncUnconfigured": "Esta compilação não tem credenciais OAuth da Google configuradas; a sincronização na nuvem não está disponível.",
   "cloudSyncLink": "Associar conta Google",
   "cloudSyncAwaitingConsent": "O navegador foi aberto. Conclua a autorização no navegador...",
@@ -475,7 +475,7 @@
       }
     }
   },
-  "pityDistance": "{n, plural, =1{Falta {n} invocação para a garantia} other{Faltam {n} invocações para a garantia}}",
+  "pityDistance": "{n, plural, =1{Falta {n} revelação para a garantia} other{Faltam {n} revelações para a garantia}}",
   "@pityDistance": {
     "placeholders": {
       "n": {
@@ -483,7 +483,7 @@
       }
     }
   },
-  "pityClose": "{n, plural, =1{Quase garantido! Falta {n} invocação} other{Quase garantido! Faltam {n} invocações}}",
+  "pityClose": "{n, plural, =1{Quase garantido! Falta {n} revelação} other{Quase garantido! Faltam {n} revelações}}",
   "@pityClose": {
     "placeholders": {
       "n": {
@@ -500,7 +500,7 @@
       }
     }
   },
-  "pityAverageInterval": "Média: {n} invocações",
+  "pityAverageInterval": "Média: {n} revelações",
   "@pityAverageInterval": {
     "placeholders": {
       "n": {
@@ -516,7 +516,7 @@
       }
     }
   },
-  "timelineSinceLast": "{n, plural, =1{{n} invocação} other{{n} invocações}}",
+  "timelineSinceLast": "{n, plural, =1{{n} revelação} other{{n} revelações}}",
   "@timelineSinceLast": {
     "placeholders": {
       "n": {
@@ -528,7 +528,7 @@
   "luckTierAverage": "Na média",
   "luckTierUnlucky": "Sem sorte",
   "timelineNowLabel": "Agora",
-  "timelineNowPulls": "{n, plural, =1{{n} invocação} other{{n} invocações}}",
+  "timelineNowPulls": "{n, plural, =1{{n} revelação} other{{n} revelações}}",
   "@timelineNowPulls": {
     "placeholders": {
       "n": {
@@ -536,7 +536,7 @@
       }
     }
   },
-  "timelineNowSinceLast": "{n, plural, =1{{n} invocação desde o último {star}} other{{n} invocações desde o último {star}}}",
+  "timelineNowSinceLast": "{n, plural, =1{{n} revelação desde o último {star}} other{{n} revelações desde o último {star}}}",
   "@timelineNowSinceLast": {
     "placeholders": {
       "star": {
@@ -547,7 +547,7 @@
       }
     }
   },
-  "timelineNowSinceCrossPool": "{n, plural, =1{{n} invocação desde o último {star} entre banners} other{{n} invocações desde o último {star} entre banners}}",
+  "timelineNowSinceCrossPool": "{n, plural, =1{{n} revelação desde o último {star} entre banners} other{{n} revelações desde o último {star} entre banners}}",
   "@timelineNowSinceCrossPool": {
     "placeholders": {
       "star": {
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Ainda não há registos de Invocação, nada para transferir",
+  "settingsRefetchItemImagesEmpty": "Ainda não há registos de Revelação, nada para transferir",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -642,7 +642,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Toda a cache local de imagens de itens será limpa e os ícones dos Ressonantes serão transferidos novamente. As imagens de detalhe serão transferidas quando abrir os detalhes do item. Consoante o número de itens, isto pode demorar alguns minutos e gastar dados.",
+  "confirmRefetchItemImagesBody": "Toda a cache local de imagens de itens será limpa e os ícones das Personagens serão transferidos novamente. As imagens de detalhe serão transferidas quando abrir os detalhes do item. Consoante o número de itens, isto pode demorar alguns minutos e gastar dados.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Ainda não há registos de Invocação, nada para atualizar",
+  "settingsRefreshItemDataEmpty": "Ainda não há registos de Revelação, nada para atualizar",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Confirmar",
-  "confirmClearActiveBody": "Todos os registos de Invocação do UID {uid} serão eliminados permanentemente. Escreva o UID para confirmar:",
+  "confirmClearActiveBody": "Todos os registos de Revelação do UID {uid} serão eliminados permanentemente. Escreva o UID para confirmar:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "Os registos de Invocação de todas as contas serão eliminados permanentemente. Escreva DELETE para confirmar:",
+  "confirmClearAllBody": "Os registos de Revelação de todas as contas serão eliminados permanentemente. Escreva DELETE para confirmar:",
   "confirmDelete": "Eliminar",
   "confirmImport": "Importar",
   "confirmExport": "Exportar",
@@ -895,7 +895,7 @@
     }
   },
   "bannerTopRarityCountTitle": "Quantidade da raridade mais alta por banner",
-  "bannerTopRarityPullsSinceLast": "{n, plural, =1{{n} invocação desde o último {star}} other{{n} invocações desde o último {star}}}",
+  "bannerTopRarityPullsSinceLast": "{n, plural, =1{{n} revelação desde o último {star}} other{{n} revelações desde o último {star}}}",
   "@bannerTopRarityPullsSinceLast": {
     "placeholders": {
       "star": {

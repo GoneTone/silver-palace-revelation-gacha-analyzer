@@ -27,17 +27,17 @@
   "navOverview": "Aperçu",
   "navSettings": "Paramètres",
   "navContributors": "Contributeurs",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
-  "gachaTypeStandardRepertoire": "Standard Repertoire",
-  "gachaTypeStandardMonologue": "Standard Monologue",
+  "gachaTypeLimitedRepertoire": "Répertoire à durée limitée",
+  "gachaTypeLimitedMonologue": "Monologue à durée limitée",
+  "gachaTypeStandardRepertoire": "Répertoire standard",
+  "gachaTypeStandardMonologue": "Monologue standard",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
-  "gachaTypeStandardRepertoireShort": "Standard Repertoire",
-  "gachaTypeStandardMonologueShort": "Standard Monologue",
+  "gachaTypeLimitedRepertoireShort": "Répertoire à durée limitée",
+  "gachaTypeLimitedMonologueShort": "Monologue à durée limitée",
+  "gachaTypeStandardRepertoireShort": "Répertoire standard",
+  "gachaTypeStandardMonologueShort": "Monologue standard",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convier",
+  "navSectionGacha": "Révélations",
   "footerNotSynced": "Non synchronisé",
   "footerLastUpdated": "Dernière mise à jour : {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "Aucun enregistrement pour cette bannière",
   "emptyNoFilterMatch": "Aucun enregistrement ne correspond au filtre actuel",
-  "emptyNoGachaRecords": "Aucun historique de Convier",
+  "emptyNoGachaRecords": "Aucune révélation trouvée",
   "statsTotal": "Total des tirages",
   "statsRankCount": "Nombre de {star}",
   "@statsRankCount": {
@@ -133,9 +133,9 @@
   "statsNoData": "Aucune donnée",
   "kindUnknown": "Inconnu",
   "kindCharacter": "Personnage",
-  "kindWeapon": "Arme",
+  "kindWeapon": "Mobiles",
   "kindItem": "Item",
-  "tableTime": "Temps",
+  "tableTime": "Heure de révélation",
   "tableName": "Nom",
   "tableKind": "Type",
   "tableRarity": "Rareté",
@@ -188,9 +188,9 @@
   "progressFetching": "Récupération...",
   "progressDone": "Mise à jour terminée",
   "progressFailed": "Échec",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "Dans le jeu, ouvrez l'Historique des révélations et sélectionnez une fois chaque option du menu « Type de révélation ».",
+  "progressCaptureFinish": "Terminé, lancer la récupération",
+  "progressCapturePremiereNote": "{pool} : n'apparaît plus dans le jeu après {count} tirages. Si vous ne le voyez pas, appuyez sur « Terminé ».",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "Bannière {index} / {total}, page {page}, {count} nouveaux",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ Historique des révélations non récupéré depuis plus de 6 mois : {names}. Le jeu ne conserve que les 6 derniers mois, des enregistrements de la période intermédiaire peuvent donc manquer.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "Impossible de récupérer l'historique même après une nouvelle capture. Le serveur est peut-être temporairement indisponible, veuillez réessayer plus tard.",
-  "errorNoRecords": "Ce compte n'a encore aucun historique de Convier",
+  "errorNoRecords": "Ce compte n'a encore aucun historique des révélations",
   "errorNetwork": "Échec de la connexion réseau. Vérifiez votre connexion et réessayez.",
   "errorUnexpected": "Une erreur inattendue s'est produite. Veuillez réessayer plus tard.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "Un certificat racine est nécessaire pour la capture. Réessayez et choisissez « Oui » dans la fenêtre de Windows.",
+  "errorCaptureProxy": "Impossible de configurer le proxy système. Exportez les journaux pour plus de détails.",
+  "errorCaptureStart": "Impossible de démarrer la capture. Exportez les journaux pour plus de détails.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Mettre à jour\" to try again.",
   "pageOverviewTitle": "Aperçu (toutes les bannières)",
-  "pageOverviewGachaSection": "Aperçu de Convier",
+  "pageOverviewGachaSection": "Aperçu des révélations",
   "pageBannerRecordList": "Liste des enregistrements",
   "rarityOverviewTitle": "Aperçu des {star}",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "Langue",
   "settingsLocaleSystem": "Selon le système",
   "settingsDataLanguage": "Langue des données",
-  "settingsDataLanguageDesc": "Unifie la langue d'affichage de votre historique de Convier, indépendamment de la langue de l'interface. Une fois définie, les données mises à jour ou importées sont converties dans cette langue.",
+  "settingsDataLanguageDesc": "Unifie la langue d'affichage de votre historique des révélations, indépendamment de la langue de l'interface. Une fois définie, les données mises à jour ou importées sont converties dans cette langue.",
   "settingsDataLanguageUnset": "Non définie (aucune conversion)",
   "settingsDataLanguageUnify": "Convertir la langue des données",
   "settingsDataLanguageUnifying": "Conversion...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Échec de la conversion, données inchangées. Vérifiez votre connexion et réessayez.",
   "settingsDataManagement": "Gestion des données",
   "settingsCloudSync": "Synchronisation cloud",
-  "cloudSyncIntro": "Associez votre compte Google pour sauvegarder automatiquement votre historique de Convier sur Google Drive et le synchroniser entre plusieurs appareils.",
+  "cloudSyncIntro": "Associez votre compte Google pour sauvegarder automatiquement votre historique des révélations sur Google Drive et le synchroniser entre plusieurs appareils.",
   "cloudSyncUnconfigured": "Cette version ne contient pas d'identifiants Google OAuth ; la synchronisation cloud est indisponible.",
   "cloudSyncLink": "Associer un compte Google",
   "cloudSyncAwaitingConsent": "Navigateur ouvert. Veuillez terminer l'autorisation dans votre navigateur...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Aucun historique de Convier, rien à retélécharger",
+  "settingsRefetchItemImagesEmpty": "Aucun historique des révélations, rien à retélécharger",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Aucun historique de Convier, rien à mettre à jour",
+  "settingsRefreshItemDataEmpty": "Aucun historique des révélations, rien à mettre à jour",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Confirmation",
-  "confirmClearActiveBody": "Tout l'historique de Convier de l'UID {uid} sera définitivement supprimé. Saisissez l'UID pour confirmer :",
+  "confirmClearActiveBody": "Tout l'historique des révélations de l'UID {uid} sera définitivement supprimé. Saisissez l'UID pour confirmer :",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "L'historique de Convier de tous les comptes sera définitivement supprimé. Saisissez DELETE pour confirmer :",
+  "confirmClearAllBody": "L'historique des révélations de tous les comptes sera définitivement supprimé. Saisissez DELETE pour confirmer :",
   "confirmDelete": "Supprimer",
   "confirmImport": "Importer",
   "confirmExport": "Exporter",

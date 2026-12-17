@@ -27,17 +27,17 @@
   "navOverview": "개요",
   "navSettings": "설정",
   "navContributors": "기여자",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
-  "gachaTypeStandardRepertoire": "Standard Repertoire",
-  "gachaTypeStandardMonologue": "Standard Monologue",
-  "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
-  "gachaTypeStandardRepertoireShort": "Standard Repertoire",
-  "gachaTypeStandardMonologueShort": "Standard Monologue",
-  "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "튜닝",
+  "gachaTypeLimitedRepertoire": "기간 한정 공연",
+  "gachaTypeLimitedMonologue": "기간 한정 독백",
+  "gachaTypeStandardRepertoire": "상설 공연",
+  "gachaTypeStandardMonologue": "상설 독백",
+  "gachaTypeDebutPerformance": "데뷔 공연",
+  "gachaTypeLimitedRepertoireShort": "기간 한정 공연",
+  "gachaTypeLimitedMonologueShort": "기간 한정 독백",
+  "gachaTypeStandardRepertoireShort": "상설 공연",
+  "gachaTypeStandardMonologueShort": "상설 독백",
+  "gachaTypeDebutPerformanceShort": "데뷔 공연",
+  "navSectionGacha": "개막",
   "footerNotSynced": "동기화 안 됨",
   "footerLastUpdated": "마지막 업데이트: {time}",
   "@footerLastUpdated": {
@@ -110,8 +110,8 @@
   },
   "emptyNoRecords": "이 배너에는 기록이 없습니다",
   "emptyNoFilterMatch": "현재 필터와 일치하는 기록이 없습니다",
-  "emptyNoGachaRecords": "아직 튜닝 기록이 없습니다",
-  "statsTotal": "총 튜닝 횟수",
+  "emptyNoGachaRecords": "아직 개막 기록이 없습니다",
+  "statsTotal": "총 개막 횟수",
   "statsRankCount": "{star} 획득 수",
   "@statsRankCount": {
     "placeholders": {
@@ -132,10 +132,10 @@
   "statsItemTypeDistribution": "유형 분포",
   "statsNoData": "데이터 없음",
   "kindUnknown": "알 수 없음",
-  "kindCharacter": "공명자",
-  "kindWeapon": "무기",
+  "kindCharacter": "캐릭터",
+  "kindWeapon": "동기",
   "kindItem": "아이템",
-  "tableTime": "튜닝 날짜",
+  "tableTime": "개막 시간",
   "tableName": "이름",
   "tableKind": "유형",
   "tableRarity": "등급",
@@ -171,7 +171,7 @@
   "@tableSortSheetTitle": {
     "description": "Title of the bottom sheet that picks the sort column"
   },
-  "tableMainPityTooltip": "마지막 {star} 이후 튜닝 횟수",
+  "tableMainPityTooltip": "마지막 {star} 이후 개막 횟수",
   "@tableMainPityTooltip": {
     "placeholders": {
       "star": {
@@ -188,9 +188,9 @@
   "progressFetching": "가져오는 중...",
   "progressDone": "업데이트 완료",
   "progressFailed": "실패",
-  "progressOpenGameHint": "In the game, open Revelation Records and switch through every option in the \"Revelation Type\" dropdown once.",
-  "progressCaptureFinish": "Done, start fetching",
-  "progressCapturePremiereNote": "{pool}: hidden in the game after {count} pulls. If you can't see it, press Done.",
+  "progressOpenGameHint": "게임에서 개막 기록을 열고 \"개막 유형\" 드롭다운의 모든 항목을 한 번씩 선택하세요.",
+  "progressCaptureFinish": "완료하고 가져오기 시작",
+  "progressCapturePremiereNote": "{pool}: {count}회를 채우면 게임에 더 이상 표시되지 않습니다. 보이지 않으면 \"완료\"를 누르세요.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -205,7 +205,7 @@
       }
     }
   },
-  "progressPoolStatus": "Pool {index} / {total}, page {page}, {count} new",
+  "progressPoolStatus": "배너 {index} / {total}, {page}페이지, 새 기록 {count}개",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ Revelation records not fetched in over 6 months: {names}. The game only keeps the last 6 months of records, so some records from the period in between may be missing.",
+  "progressRetentionGapHint": "⚠ 6개월 넘게 개막 기록을 가져오지 않은 배너: {names}. 공식적으로 최근 6개월의 기록만 보관되므로 그 사이 기간의 기록이 누락되었을 수 있습니다.",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "다시 캡처했지만 기록을 가져오지 못했습니다. 서버가 일시적으로 응답하지 않을 수 있습니다. 잠시 후 다시 시도해 주세요.",
-  "errorNoRecords": "이 계정에는 아직 튜닝 기록이 없습니다",
+  "errorNoRecords": "이 계정에는 아직 개막 기록이 없습니다",
   "errorNetwork": "네트워크 연결에 실패했습니다. 연결 상태를 확인한 후 다시 시도해 주세요.",
   "errorUnexpected": "예기치 않은 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.",
-  "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
-  "errorCaptureProxy": "Could not set the system proxy. Export the log for details.",
-  "errorCaptureStart": "Could not start capturing. Export the log for details.",
+  "errorCaptureCertInstall": "캡처하려면 루트 인증서가 필요합니다. 다시 시도한 뒤 Windows 확인 창에서 \"예\"를 선택하세요.",
+  "errorCaptureProxy": "시스템 프록시를 설정하지 못했습니다. 자세한 내용은 로그를 내보내 확인하세요.",
+  "errorCaptureStart": "캡처를 시작하지 못했습니다. 자세한 내용은 로그를 내보내 확인하세요.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"업데이트\" to try again.",
   "pageOverviewTitle": "개요 (전체 배너)",
-  "pageOverviewGachaSection": "튜닝 개요",
+  "pageOverviewGachaSection": "개막 개요",
   "pageBannerRecordList": "기록 목록",
   "rarityOverviewTitle": "{star} 목록",
   "@rarityOverviewTitle": {
@@ -326,7 +326,7 @@
   "settingsLanguage": "언어",
   "settingsLocaleSystem": "시스템 설정 따르기",
   "settingsDataLanguage": "데이터 언어",
-  "settingsDataLanguageDesc": "앱 화면 언어와 별개로 튜닝 기록의 표시 언어를 통일합니다. 설정하면 데이터를 업데이트하거나 가져올 때 이 언어로 변환됩니다.",
+  "settingsDataLanguageDesc": "앱 화면 언어와 별개로 개막 기록의 표시 언어를 통일합니다. 설정하면 데이터를 업데이트하거나 가져올 때 이 언어로 변환됩니다.",
   "settingsDataLanguageUnset": "설정 안 함 (변환 안 함)",
   "settingsDataLanguageUnify": "지금 데이터 언어 변환",
   "settingsDataLanguageUnifying": "변환 중...",
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "변환에 실패했습니다. 데이터는 변경되지 않았습니다. 연결을 확인한 후 다시 시도해 주세요.",
   "settingsDataManagement": "데이터 관리",
   "settingsCloudSync": "클라우드 동기화",
-  "cloudSyncIntro": "Google 계정을 연결하면 튜닝 기록을 Google Drive에 자동으로 백업하고 여러 기기 간에 동기화합니다.",
+  "cloudSyncIntro": "Google 계정을 연결하면 개막 기록을 Google Drive에 자동으로 백업하고 여러 기기 간에 동기화합니다.",
   "cloudSyncUnconfigured": "이 빌드에는 Google OAuth 인증 정보가 설정되어 있지 않아 클라우드 동기화를 사용할 수 없습니다.",
   "cloudSyncLink": "Google 계정 연결",
   "cloudSyncAwaitingConsent": "브라우저를 열었습니다. 브라우저에서 인증을 완료해 주세요...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "아직 튜닝 기록이 없어 다시 받을 항목이 없습니다",
+  "settingsRefetchItemImagesEmpty": "아직 개막 기록이 없어 다시 받을 항목이 없습니다",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "아직 튜닝 기록이 없어 업데이트할 항목이 없습니다",
+  "settingsRefreshItemDataEmpty": "아직 개막 기록이 없어 업데이트할 항목이 없습니다",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "확인",
-  "confirmClearActiveBody": "UID {uid}의 모든 튜닝 기록이 영구적으로 삭제됩니다. 확인하려면 UID를 입력하세요:",
+  "confirmClearActiveBody": "UID {uid}의 모든 개막 기록이 영구적으로 삭제됩니다. 확인하려면 UID를 입력하세요:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "모든 계정의 튜닝 기록이 영구적으로 삭제됩니다. 확인하려면 DELETE를 입력하세요:",
+  "confirmClearAllBody": "모든 계정의 개막 기록이 영구적으로 삭제됩니다. 확인하려면 DELETE를 입력하세요:",
   "confirmDelete": "삭제",
   "confirmImport": "가져오기",
   "confirmExport": "내보내기",
