@@ -884,38 +884,45 @@ class _RailDestinationTile extends StatelessWidget {
       );
     }
 
-    // Collapsed：icon 置中，依需求顯示下方小字 label
+    // Collapsed：icon 置中，依需求顯示下方小字 label；label 會被截斷，所以用 Tooltip 補完整名稱
     return Padding(
       padding: const EdgeInsets.symmetric(
         horizontal: AppSpacing.xs,
         vertical: AppSpacing.xs / 2,
       ),
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          borderRadius: BorderRadius.circular(AppRadius.md),
-          onTap: onTap,
-          child: Container(
-            decoration: indicator,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.xs,
-              vertical: AppSpacing.s,
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                icon,
-                if (!hideLabel) ...[
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    label,
-                    style: theme.textTheme.labelSmall?.copyWith(color: fgColor),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    textAlign: TextAlign.center,
-                  ),
+      child: Tooltip(
+        message: label,
+        // 有可見 label 時已會被讀出，避免螢幕報讀重複
+        excludeFromSemantics: !hideLabel,
+        child: Material(
+          color: Colors.transparent,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(AppRadius.md),
+            onTap: onTap,
+            child: Container(
+              decoration: indicator,
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.xs,
+                vertical: AppSpacing.s,
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  icon,
+                  if (!hideLabel) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(
+                      label,
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: fgColor,
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),

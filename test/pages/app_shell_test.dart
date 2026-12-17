@@ -1558,4 +1558,27 @@ void main() {
       expect(tester.takeException(), isNull);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   }
+
+  // 收合側欄的標籤會被截斷（例如兩個 "Limited-Time …"），滑鼠移上去要看得到完整名稱。
+  for (final width in const [1000.0, 700.0]) {
+    testWidgets('collapsed rail shows full pool names on hover ($width)', (
+      tester,
+    ) async {
+      final l = await pump(tester, Size(width, 800));
+      Finder tooltip(String message) =>
+          find.byWidgetPredicate((w) => w is Tooltip && w.message == message);
+      expect(tooltip(l.gachaTypeLimitedRepertoireShort), findsOneWidget);
+      expect(tooltip(l.gachaTypeLimitedMonologueShort), findsOneWidget);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+  }
+
+  testWidgets('extended rail adds no pool-name tooltip', (tester) async {
+    final l = await pump(tester, const Size(1280, 800));
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is Tooltip && w.message == l.gachaTypeLimitedRepertoireShort,
+      ),
+      findsNothing,
+    );
+  }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 }
