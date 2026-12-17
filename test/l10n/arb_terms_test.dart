@@ -113,4 +113,20 @@ void main() {
       expect(missing, isEmpty);
     });
   }
+
+  test('English-fallback locales name the time column Revelation Time', () {
+    final wrong = <String>[];
+    for (final file in files) {
+      final arb = read(file);
+      if (arb['navSectionGacha'] == 'Revelation' &&
+          arb['tableTime'] != 'Revelation Time') {
+        wrong.add('${nameOf(file)}: ${arb['tableTime']}');
+      }
+    }
+    expect(wrong, isEmpty);
+  });
+
+  test('ja names the type column タイプ', () {
+    expect(read(File('lib/l10n/app_ja.arb'))['tableKind'], 'タイプ');
+  });
 }

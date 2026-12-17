@@ -137,7 +137,7 @@
   "kindItem": "アイテム",
   "tableTime": "撃幕時刻",
   "tableName": "名前",
-  "tableKind": "種類",
+  "tableKind": "タイプ",
   "tableRarity": "レアリティ",
   "rarityStar": "★{rank}",
   "@rarityStar": {
