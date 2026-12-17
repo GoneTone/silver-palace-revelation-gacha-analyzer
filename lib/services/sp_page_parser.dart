@@ -192,7 +192,7 @@ String _pillValue(Element pill) {
 }
 
 /// 圖庫圖片網址：優先用原尺寸 `data-lightbox-original`，依序退回
-/// `data-lightbox-src`、`src`、`data-src`；相對路徑補上網站根網址。
+/// `data-lightbox-src`、`src`、`data-src`；相對路徑以 [spAbsoluteUrl] 補成絕對網址。
 String? _imageUrl(Element img) {
   for (final attr in const [
     'data-lightbox-original',
@@ -202,7 +202,7 @@ String? _imageUrl(Element img) {
   ]) {
     final v = img.attributes[attr];
     if (v == null || v.isEmpty) continue;
-    return v.startsWith('http') ? v : '$kSpBaseUrl$v';
+    return spAbsoluteUrl(v);
   }
   return null;
 }

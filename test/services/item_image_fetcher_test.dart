@@ -9,6 +9,31 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetc
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 
 void main() {
+  group('spAbsoluteUrl', () {
+    test('keeps absolute and empty urls', () {
+      expect(
+        spAbsoluteUrl('https://cdn.example.com/a.webp'),
+        'https://cdn.example.com/a.webp',
+      );
+      expect(spAbsoluteUrl(''), '');
+    });
+
+    test('resolves root, relative and protocol-relative paths', () {
+      expect(
+        spAbsoluteUrl('/icons/a.webp'),
+        'https://sp.csxylic.com/icons/a.webp',
+      );
+      expect(
+        spAbsoluteUrl('icons/a.webp'),
+        'https://sp.csxylic.com/icons/a.webp',
+      );
+      expect(
+        spAbsoluteUrl('//cdn.example.com/a.webp'),
+        'https://cdn.example.com/a.webp',
+      );
+    });
+  });
+
   group('ItemImageFetcher.downloadImage', () {
     test('200 OK → 回 bytes', () async {
       final bytes = Uint8List.fromList([0x89, 0x50, 0x4E, 0x47, 1, 2, 3, 4]);

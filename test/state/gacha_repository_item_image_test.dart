@@ -233,9 +233,9 @@ void main() {
   test(
     'one name resolving to different sourceIds across languages is unmatched',
     () async {
-      SpItem echo(int id, String type) => (
+      SpItem twin(int id, String type) => (
         id: id,
-        name: 'Echo',
+        name: 'Twin',
         typeKey: '角色',
         typeName: type,
         rarity: 5,
@@ -243,20 +243,51 @@ void main() {
       );
       final fetcher = _FakeSpFetcher(
         items: {
-          'en': [echo(11050001, 'Character')],
-          'zh-Hant': [echo(11050002, '角色')],
+          'en': [twin(11050001, 'Character')],
+          'zh-Hant': [twin(11050002, '角色')],
         },
       );
       final c = await run(fetcher, [
-        _rec('Echo', 'Character', 'en'),
-        _rec('Echo', '角色', 'zh-Hant'),
+        _rec('Twin', 'Character', 'en'),
+        _rec('Twin', '角色', 'zh-Hant'),
       ]);
-      final e = entryOf(c, 'Echo')!;
+      final e = entryOf(c, 'Twin')!;
       expect(e.noImage, isTrue);
       expect(e.sourceId, isNull);
       expect(fetcher.pageCalls, isEmpty);
     },
   );
+
+  test('a later cross-language conflict clears the earlier match', () async {
+    SpItem twin(int id, String type) => (
+      id: id,
+      name: 'Twin',
+      typeKey: '角色',
+      typeName: type,
+      rarity: 5,
+      iconUrl: 'https://sp.csxylic.com/icons/$id.webp',
+    );
+    final fetcher = _FakeSpFetcher(
+      items: {
+        'en': [twin(11050001, 'Character')],
+        'zh-Hant': [twin(11050002, '角色')],
+      },
+      pages: {11050001: spFixture('character_1501.html')},
+    );
+    final first = await run(fetcher, [_rec('Twin', 'Character', 'en')]);
+    expect(entryOf(first, 'Twin')!.sourceId, 11050001);
+    expect(entryOf(first, 'Twin')!.detailByLang, isNotEmpty);
+
+    final c = await run(fetcher, [
+      _rec('Twin', 'Character', 'en'),
+      _rec('Twin', '角色', 'zh-Hant'),
+    ]);
+    final e = entryOf(c, 'Twin')!;
+    expect(e.sourceId, isNull);
+    expect(e.kind, isNull);
+    expect(e.noImage, isTrue);
+    expect(e.detailByLang, isEmpty);
+  });
 
   test(
     'missing item lists leave every record as noImage without throwing',

@@ -14,6 +14,11 @@ final _log = Logger('item_image.fetcher');
 /// sp.csxylic.com 網站根網址（物品清單、搜尋索引、詳情頁與圖片都在這個網域下）。
 const kSpBaseUrl = 'https://sp.csxylic.com';
 
+/// 把網站內容裡的圖片網址補成絕對網址：根路徑、相對路徑與 `//` 開頭都以網站首頁解析；
+/// 空字串原樣回傳。
+String spAbsoluteUrl(String url) =>
+    url.isEmpty ? url : Uri.parse('$kSpBaseUrl/').resolve(url).toString();
+
 /// App 語言碼 → 網站語言碼；只收網站有資料的 12 種語言。
 const _spLangByApp = {
   'zh-Hans': 'zh',
@@ -122,9 +127,7 @@ class ItemImageFetcher {
           typeKey: typeKey as String,
           typeName: e['typeName'] as String? ?? '',
           rarity: e['rarity'] as int? ?? 0,
-          iconUrl: icon.isEmpty || icon.startsWith('http')
-              ? icon
-              : '$kSpBaseUrl$icon',
+          iconUrl: spAbsoluteUrl(icon),
         ));
       }
       if (items.isEmpty) {

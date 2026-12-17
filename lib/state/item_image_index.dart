@@ -130,6 +130,18 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
     });
   }
 
+  /// 移除單一 resourceId 的整筆條目（icon、詳情、kind、sourceId）並 persist。
+  Future<void> removeEntry(int resourceId) async {
+    await waitForLoad();
+    await _lock.synchronized(() async {
+      if (!state.items.containsKey(resourceId)) return;
+      final newItems = Map<int, ItemImageEntry>.from(state.items)
+        ..remove(resourceId);
+      await _saveAndEmit(ItemImageIndex(items: newItems));
+      _log.fine('removeEntry resourceId=$resourceId');
+    });
+  }
+
   /// 寫入單一 (resourceId, lang) 的 dialog 詳情並 persist（保留既有 icon、kind、sourceId 與其他語言）。
   Future<void> mergeItemDetail({
     required int resourceId,

@@ -1412,7 +1412,7 @@ class GachaRepository extends Notifier<GachaState> {
 
     _log.info(
       'unifyDataLanguage target=$target total=${agg.total} '
-      'converted=${agg.converted} backfilledId=${agg.backfilledId} '
+      'converted=${agg.converted} fromTitle=${agg.fromTitle} '
       'unresolved=${agg.unresolved}',
     );
     return agg;
@@ -1450,7 +1450,8 @@ class GachaRepository extends Notifier<GachaState> {
   ///      全無 → early return（不抓目錄）。
   ///   3. 比對：各語言取 [LangCatalogService.ensure] 的目錄，用 [LangCatalog.match]
   ///      對到網站 `id`；有對不到的語言時呼叫一次 [LangCatalogService.refreshIfStale]
-  ///      再比一次。同一 `resourceId` 在不同語言對到不同 `id` 時視為對不到。
+  ///      再比一次。同一 `resourceId` 在不同語言對到不同 `id` 時視為對不到，
+  ///      並清掉先前對到的 icon 與詳情。
   ///   4. 寫索引：對到的寫 [mergeIcon]（icon、kind、sourceId）並排入下載；對不到且
   ///      需要 icon 的寫負取。
   ///   5. **取得物品資料階段**：以網站 `id` 去重並行抓詳情頁，解析後只寫入各
@@ -1574,6 +1575,7 @@ class GachaRepository extends Notifier<GachaState> {
     }
 
     final matchById = <int, ({CatalogMatch match, String iconUrl})>{};
+    final conflictIds = <int>{};
     for (final id in workIds) {
       ({CatalogMatch match, String iconUrl})? found;
       var conflict = false;
@@ -1595,6 +1597,7 @@ class GachaRepository extends Notifier<GachaState> {
         }
       }
       if (conflict) {
+        conflictIds.add(id);
         _log.warning(
           'item name maps to different site ids across languages, '
           'skipped id=$id langs=${recordsById[id]!.keys.join(',')}',
@@ -1612,7 +1615,16 @@ class GachaRepository extends Notifier<GachaState> {
     final toDownload = <(int id, String iconUrl)>[];
     for (final id in workIds) {
       if (isAborted()) return result();
-      final existing = ref.read(itemImageIndexProvider).lookupImage(id);
+      var existing = ref.read(itemImageIndexProvider).lookupImage(id);
+      // 衝突表示先前對到的網站物品不再可信：清掉舊的 icon 與詳情，下面改寫負取。
+      if (conflictIds.contains(id) && existing?.sourceId != null) {
+        _log.info(
+          'item conflict clears earlier match id=$id '
+          'sourceId=${existing!.sourceId}',
+        );
+        await indexNotifier.removeEntry(id);
+        existing = null;
+      }
       final iconNeeded = needsItemImageFetch(
         existing: existing,
         cacheDir: cacheDir,
