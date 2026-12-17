@@ -54,7 +54,7 @@ class GachaStats {
 /// 破幕統計 logger。
 final _log = Logger('gacha.stats');
 
-/// 從 [records] 計算統計摘要；類型聚合以 [index] 的 encore catalog 歸屬 kind
+/// 從 [records] 計算統計摘要；類型聚合以 [index] 的網站目錄歸屬 kind
 /// 判定（[itemTypeKeyOf]），跨語系天然一致；index 無此 id 或尚未分類時 fallback
 /// 原始 `resourceType` 字串。
 GachaStats computeGachaStats(List<GachaRecord> records, ItemImageIndex index) {

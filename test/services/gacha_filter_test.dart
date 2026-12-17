@@ -83,7 +83,7 @@ void main() {
   group('filterRecordRows', () {
     late List<RecordRow> rows;
     setUp(() {
-      // itemTypeKeyOf 以 index 的 encore 歸屬 kind 映射（kind:character 等）；
+      // itemTypeKeyOf 以 index 的網站目錄歸屬 kind 映射（kind:character 等）；
       // 以下 filter 測試以 canonical 鍵比對。
       rows = buildRecordRows(records, _recordIdx(records));
     });

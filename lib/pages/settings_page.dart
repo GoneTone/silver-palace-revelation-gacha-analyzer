@@ -956,7 +956,7 @@ class _DataManagement extends ConsumerWidget {
 
     final AccountsBundle bundle;
     try {
-      bundle = platform.parse(text, nameResolver: null);
+      bundle = platform.parse(text);
     } on ForeignBundleException {
       if (!ctx.mounted) return;
       _showSnack(

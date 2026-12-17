@@ -52,7 +52,7 @@ class OverviewSections {
 
 /// 從 [activeBanners]（key = cardPoolType 字串）建構 [OverviewSections]，供
 /// OverviewPage 與 ShareCard 共用，避免兩處複製分組邏輯。
-/// [index] 提供 encore catalog 歸屬的 kind，供統計語言無關分類。
+/// [index] 提供 網站目錄歸屬的 kind，供統計語言無關分類。
 OverviewSections buildOverviewSections(
   Map<String, List<GachaRecord>> activeBanners,
   ItemImageIndex index,

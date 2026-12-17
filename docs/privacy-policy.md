@@ -25,7 +25,7 @@
 ### 會連線的對象
 
 - **白銀之城官方伺服器**：用上述查詢參數取得你的破幕紀錄。這和你在遊戲內開啟「破幕紀錄」時送出的請求相同。
-- **encore.moe**：下載物品名稱、圖示與角色、武器資料。只傳送物品 ID 與語言，不包含你的帳號資料。
+- **sp.csxylic.com**（非官方粉絲站）：下載物品清單、詳情頁與圖片，不傳送任何使用者資料。
 - **GitHub**：檢查有沒有新版本、取得更新說明。
 - **Google Play**（只限 Android 版）：檢查有沒有新版本、下載更新。
 - **Google AdMob**（只限 Android 版）：在部分頁面的內容之間顯示原生廣告，見下方「廣告」。
@@ -98,7 +98,7 @@ This data is stored on your device. Deleting an account in the app removes that 
 ### Services the app connects to
 
 - **Silver Palace official servers**: to fetch your revelation history with the parameters above. This is the same request the game sends when you open Revelation Records.
-- **encore.moe**: to download item names, icons, and character and weapon data. Only item IDs and the language are sent, never your account data.
+- **sp.csxylic.com** (an unofficial fan site): to download the item lists, item pages, and images. No user data is sent.
 - **GitHub**: to check for new versions and fetch release notes.
 - **Google Play** (Android only): to check for and download updates.
 - **Google AdMob** (Android only): to show native ads between the content of some pages; see "Ads" below.

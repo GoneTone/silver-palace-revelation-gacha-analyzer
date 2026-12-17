@@ -69,8 +69,8 @@ The Windows version may trigger anti-virus software during installation and exec
 - Rarity distribution pie chart
 - Item type distribution pie chart
 - Revelation history table: multi-column sort, keyword search (by name), rarity and item-type filters, pagination
-- Auto-fetched item icons (from the encore.moe API): characters, weapons, and items all have icons, shown in the table, timelines, and the 5★ overview
-- Click any item for details: characters show the introduction, element, weapon type, and switchable Outfit and Convene artwork (the Convene art is captured live from encore's rendered canvas on your machine and cached — no artwork is redistributed); weapons show their description and weapon type
+- Auto-fetched item icons (from [sp.csxylic.com](https://sp.csxylic.com/), an unofficial fan site): characters and Motives all have icons, shown in the table, timelines, and the 5★ overview
+- Click any item for details: characters show their title, attribute, identity, role, introduction, and the art of each outfit; Motives show their identity, main stat, story, and the Initial and Enigma Resolution art
 - Generate a share image in one click (dark / light theme, full UID or first-3-digits mask), then copy it to the clipboard or save it as a PNG file; on Android you can also share it directly through the system share sheet
 - Export / Import accounts as JSON
 - Cloud sync: link your own Google account to automatically back up revelation records to your Google Drive and keep multiple devices in sync; deleting an account can optionally remove it from the cloud data too

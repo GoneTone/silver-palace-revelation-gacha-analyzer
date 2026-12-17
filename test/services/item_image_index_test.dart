@@ -236,7 +236,7 @@ void main() {
       await File('${tempDir.path}/desktop.ini').writeAsString('[x]');
       await Directory('${tempDir.path}/lang_catalog').create();
       await File(
-        '${tempDir.path}/3_luckdraw.png',
+        '${tempDir.path}/3_icon_y.png',
       ).writeAsBytes([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A]);
 
       final removed = await storage.purgeNonImageFiles();
@@ -249,7 +249,7 @@ void main() {
       expect(File('${tempDir.path}/2_icon.webp.tmp').existsSync(), isTrue);
       expect(File('${tempDir.path}/desktop.ini').existsSync(), isTrue);
       expect(Directory('${tempDir.path}/lang_catalog').existsSync(), isTrue);
-      expect(File('${tempDir.path}/3_luckdraw.png').existsSync(), isTrue);
+      expect(File('${tempDir.path}/3_icon_y.png').existsSync(), isTrue);
     });
 
     test('purgeNonImageFiles 只執行一次（之後不再掃描）', () async {

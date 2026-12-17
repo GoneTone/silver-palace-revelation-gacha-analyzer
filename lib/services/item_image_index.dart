@@ -220,7 +220,7 @@ class ItemImageIndexStorage {
   /// 已執行過 [purgeNonImageFiles] 的標記檔名（放在 [baseDir]）。
   static const _purgedMarker = '.non_image_purged_v1';
 
-  /// 刪除 [baseDir] 內「內容不是圖片」的圖片快取檔（encore 改版期間存下的 HTML），回傳刪除數。
+  /// 刪除 [baseDir] 內「內容不是圖片」的圖片快取檔（例如網站改版期間存下的 HTML 錯誤頁），回傳刪除數。
   /// 刪掉後 [needsItemImageFetch] 會因檔案不存在而重新下載。
   ///
   /// 只檢查 icon／立繪的檔名（`.tmp` 暫存檔、其他檔案與子目錄不碰），且只執行一次：

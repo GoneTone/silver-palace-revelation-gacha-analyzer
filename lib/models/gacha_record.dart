@@ -58,7 +58,7 @@ class GachaRecord {
   final DateTime time;
 
   /// 該筆紀錄的擷取語言碼（如 `zh-Hant`）。決定 `name`／`resourceType` 字串語言，
-  /// 並供 encore 詳情查詢挑 `detailByLang`。存檔缺此欄位時由
+  /// 並供物品詳情挑 `detailByLang`。存檔缺此欄位時由
   /// [GachaRecord.fromStorageJson] 的 fallback 回填（見 `BannerStorage.fromJson`）。
   final String languageCode;
 
