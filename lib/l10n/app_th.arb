@@ -222,7 +222,7 @@
       }
     }
   },
-  "progressDoneSummary": "เพิ่มบันทึกการอัญเชิญใหม่ {count} รายการ",
+  "progressDoneSummary": "เพิ่มบันทึกการเปิดม่านความจริงใหม่ {count} รายการ",
   "@progressDoneSummary": {
     "placeholders": {
       "count": {
