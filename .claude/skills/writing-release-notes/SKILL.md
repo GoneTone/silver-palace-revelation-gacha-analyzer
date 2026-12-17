@@ -1,13 +1,13 @@
 ---
 name: writing-release-notes
-description: Use when drafting GitHub release notes or changelog content for this project (Wuthering Waves Convene Gacha Analyzer, Windows + Android). Triggers when the user asks to write release content for a new version, summarize a tag-to-tag diff (e.g. "v1.0.0...v1.1.0"), or produce "更新內容 / 版本說明 / release note". Produces bilingual (en on top, zh-Hant on bottom) Discord-style prose for headline features with a short bullet list for minor items — NOT a corporate-style changelog with one section header per category. Also appends a separate short plain-text Google Play "What's new" (en-US + zh-TW, max 500 characters each).
+description: Use when drafting GitHub release notes or changelog content for this project (Silver Palace Revelation Gacha Analyzer, Windows + Android). Triggers when the user asks to write release content for a new version, summarize a tag-to-tag diff (e.g. "v1.0.0...v1.1.0"), or produce "更新內容 / 版本說明 / release note". Produces bilingual (en on top, zh-Hant on bottom) Discord-style prose for headline features with a short bullet list for minor items — NOT a corporate-style changelog with one section header per category. Also appends a separate short plain-text Google Play "What's new" (en-US + zh-TW, max 500 characters each).
 ---
 
 # Writing Release Notes (this project)
 
-本技能沿用自原神姐妹專案（Genshin Impact Wish Gacha Analyzer），下面的 Gold Standard 範例也是原神版的 v1.1.0，只拿來參考**風格**。寫這個專案時用鳴潮的用語（喚取、5★、共鳴者等，見 `docs/術語表.md`），不要照抄範例裡的原神名詞（祈願、HoYoWiki、刻晴、原神資訊站）。
+本技能沿用自原神姐妹專案（Genshin Impact Wish Gacha Analyzer），下面的 Gold Standard 範例也是原神版的 v1.1.0，只拿來參考**風格**。寫這個專案時用白銀之城的用語（破幕、5★、角色、動機等，見 `docs/術語表.md`），不要照抄範例裡的原神名詞（祈願、HoYoWiki、刻晴、原神資訊站）。
 
-**這個專案使用者校稿過的偏好（2026-11-14，v1.9.0）**：
+**使用者校稿過的偏好（2026-11-14，鳴潮 v1.9.0）**：
 - **篇幅要短**：hero 散文每段兩三句就好，不要鋪陳太長；bullet 也只留使用者會在意的。
 - **emoji 直接用 Unicode 字元**（📱、☁️），不要用 `:iphone:` 這類 GitHub shortcode。
 
@@ -168,10 +168,10 @@ GitHub 版寫完後，**另外附上** Google Play 的英文（en-US）與繁中
 - **純文字**：Play 不支援 Markdown，條列用 `•`，不要用 `-`、粗體、標題。
 - **只挑 Android 使用者在意的**：Windows 專屬的項目不放。大約 5 條，Android 相關的修正優先。
 - **最後一條放一句幽默的話**（例如抽卡運氣），emoji 只放在這一條；和 GitHub 版 bullet 區的最後一條用同一句。
-- **空一行後附 GitHub Release 網址**：英文寫 "Full release notes: <URL>"，繁中寫「完整更新內容：<網址>」。網址格式是 `https://github.com/GoneTone/wuthering-waves-convene-gacha-analyzer/releases/tag/vX.Y.Z`，版本號還沒定案時要提醒使用者跟著改。Play 上的網址點不了，所以重點條目不能省，只放網址玩家會看不出改了什麼。
+- **空一行後附 GitHub Release 網址**：英文寫 "Full release notes: <URL>"，繁中寫「完整更新內容：<網址>」。網址格式是 `https://github.com/GoneTone/silver-palace-revelation-gacha-analyzer/releases/tag/vX.Y.Z`，版本號還沒定案時要提醒使用者跟著改。Play 上的網址點不了，所以重點條目不能省，只放網址玩家會看不出改了什麼。
 - 中英條數、順序一一對應。
 
-範例（v1.10.0，使用者校稿後的版本；英文 495、繁中 272 字元）。
+範例（鳴潮姊妹專案 v1.10.0，使用者校稿後的版本；英文 495、繁中 272 字元）。只參考格式與語氣，用語照本專案。
 
 ```
 • Fixed wireless debugging sometimes staying on after fetching records
