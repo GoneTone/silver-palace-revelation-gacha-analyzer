@@ -134,7 +134,6 @@
   "kindUnknown": "不明",
   "kindCharacter": "キャラクター",
   "kindWeapon": "モーティヴ",
-  "kindItem": "アイテム",
   "tableTime": "撃幕時刻",
   "tableName": "名前",
   "tableKind": "タイプ",

@@ -17,7 +17,9 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_htt
 import 'package:silver_palace_revelation_gacha_analyzer/services/concurrent_pool.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_service.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/sp_page_parser.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/record_merge.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/uid_ordering.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
@@ -28,6 +30,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/lang_catalog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
@@ -1445,32 +1448,28 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
-  /// 補齊所有帳號破幕紀錄聯集物品的 icon 與 dialog 詳情（catalog + prefetch）。
+  /// 補齊所有帳號破幕紀錄聯集物品的 icon 與詳情（資料來自 sp.csxylic.com）。
   ///
   /// 流程：
-  ///   1. 逐筆收集 `id → 出現過的擷取語言集合`（per-record lang）。
-  ///   2. 工作閘：icon 未就緒、kind 未分類（含既有快取 icon 的升級回填）、或某 lang
-  ///      詳情未抓 → 需處理。
-  ///      全無 → early return（不打 catalog）。
-  ///   3. 對每個出現過的語言抓三清單（角色／武器／道具），union 成歸屬表（kind + icon）；
-  ///      icon 語言無關，union 容忍個別語系缺漏。kind 由 catalog 歸屬決定，不依
-  ///      `resourceType` 語言對應表。
-  ///   4. 分類 + icon 正負取：catalog 命中 → [mergeIcon] 正取（含 kind）加入
-  ///      toDownload；既有 icon 但 kind==null → 只補 kind 不重下載；三清單皆無 →
-  ///      負取（kind 維持 null）。
-  ///   5. **取得物品資料階段**：並行逐 `(id, lang)` 預抓詳情（icon 正取、非道具、
-  ///      該 lang 未抓）寫 [mergeItemDetail]；對所有
-  ///      `id × lang` 計數 emit `phase: checking`（含負取／道具）。
-  ///   6. 角色 icon 升級為詳情提供的 256px HD 版。
-  ///   7. **下載階段**：只下載 toDownload 的 icon（立繪走 dialog lazy）；emit
-  ///      `phase: downloading`。toDownload 為空則直接 return。
+  ///   1. 逐筆收集 `resourceId → 語言 → (名稱, 類型字串)`。
+  ///   2. 工作閘：icon 未就緒、kind 未分類、或某個用到的語言沒有詳情 → 需處理；
+  ///      全無 → early return（不抓目錄）。
+  ///   3. 比對：各語言取 [LangCatalogService.ensure] 的目錄，用 [LangCatalog.match]
+  ///      對到網站 `id`；有對不到的語言時呼叫一次 [LangCatalogService.refreshIfStale]
+  ///      再比一次。同一 `resourceId` 在不同語言對到不同 `id` 時視為對不到。
+  ///   4. 寫索引：對到的寫 [mergeIcon]（icon、kind、sourceId）並排入下載；對不到且
+  ///      需要 icon 的寫負取。
+  ///   5. **取得物品資料階段**：以網站 `id` 去重並行抓詳情頁，解析後只寫入各
+  ///      `resourceId` 用到的語言；emit `phase: checking`（total＝去重後的頁數）。
+  ///   6. **下載階段**：下載排入的 icon（圖庫大圖走 dialog lazy）；emit
+  ///      `phase: downloading`。
   ///
   /// 每筆獨立 try/catch，單筆失敗不終止整段。取消（`_cancelTriggered` 或
   /// `!ref.mounted`）早退。回傳包含三個欄位的 record：`imagesDownloaded`（本次新下載
-  /// 成功的 icon 張數）、`itemsRefreshed`（強制重抓詳情的相異物品數）、
+  /// 成功的 icon 張數）、`itemsRefreshed`（本次寫入詳情的相異物品數）、
   /// `staleItemsPruned`（清理殘留語言的物品數）。
   ///
-  /// [forceDetailRefetch]：true 時即使詳情已存在也強制重抓，偵測新 skins 等變動。
+  /// [forceDetailRefetch]：true 時即使詳情已存在也強制重抓。
   /// [pruneStaleLangs]：true 時在抓取前先清除不再被任何紀錄使用的殘留語言詳情。
   Future<({int imagesDownloaded, int itemsRefreshed, int staleItemsPruned})>
   _fetchItemImages(
@@ -1495,35 +1494,34 @@ class GachaRepository extends Notifier<GachaState> {
     final cacheDir = ref.read(itemImageCacheDirProvider);
     await indexNotifier.waitForLoad();
 
-    // (1) 逐筆收集 id → 出現過的擷取語言集合（per-record lang）。
-    final langsById = <int, Set<String>>{};
+    // (1) 逐筆收集 id → 語言 → (名稱, 類型字串)。名稱只由 id 算出，同 id 同名。
+    final recordsById = <int, Map<String, ({String name, String type})>>{};
     for (final data in state.byUid.values) {
       for (final list in data.banners.values) {
         for (final r in list) {
           final lang = r.languageCode;
           if (lang.isEmpty) continue;
-          langsById.putIfAbsent(r.resourceId, () => {}).add(lang);
+          recordsById.putIfAbsent(r.resourceId, () => {})[lang] = (
+            name: r.name,
+            type: r.resourceType,
+          );
         }
       }
     }
-    if (langsById.isEmpty) return result();
+    if (recordsById.isEmpty) return result();
 
     // 殘留語言清理：移除 index 中已不再被任何紀錄使用的語言詳情（資料語言轉換後遺留）。
     // 必須在讀 idx0 快照前做，使後續階段看到清理後的 index。recordLangs 空時不清（防呆）。
     if (pruneStaleLangs) {
-      final recordLangs = {for (final s in langsById.values) ...s};
+      final recordLangs = {for (final m in recordsById.values) ...m.keys};
       if (recordLangs.isNotEmpty) {
         staleItemsPruned = await indexNotifier.pruneLanguages(recordLangs);
       }
     }
 
-    // (2) gate：icon 未就緒、kind 未分類（含既有快取 icon 的升級回填）、或某 lang
-    //     詳情未抓 → 需處理。
-    //     全無 → early return（不打 catalog）。
+    // (2) gate：icon 未就緒、kind 未分類、或某個用到的語言沒有詳情 → 需處理。
     final idx0 = ref.read(itemImageIndexProvider);
     bool needsWork(int id) {
-      // 強制重抓：所有物品都重新處理（catalog 重跑→負取/新物品重試解析；正取→重抓
-      // detail 偵測新 skins）。permanentNoImage 在本專案從不為 true，故不另設例外。
       if (forceDetailRefetch) return true;
       final existing = idx0.lookupImage(id);
       if (needsItemImageFetch(
@@ -1534,47 +1532,82 @@ class GachaRepository extends Notifier<GachaState> {
         return true;
       }
       if (existing?.kind == null) return true;
-      if (existing!.kind != kItemKindItem) {
-        for (final lang in langsById[id]!) {
-          if (!existing.detailByLang.containsKey(lang)) return true;
-        }
-      }
-      return false;
+      return recordsById[id]!.keys.any(
+        (lang) => !existing!.detailByLang.containsKey(lang),
+      );
     }
 
-    final workIds = langsById.keys.where(needsWork).toSet();
+    final workIds = recordsById.keys.where(needsWork).toSet();
     if (workIds.isEmpty) return result();
 
     bool isAborted() => !ref.mounted || _cancelTriggered;
 
-    // (3) 抓 catalog：對每個出現過的語言抓三清單，union 成歸屬表（kind + icon）。
-    //     icon／歸屬語言無關，union 容忍個別語系缺漏；首個命中語言為準。
-    const allKinds = {kItemKindCharacter, kItemKindWeapon, kItemKindItem};
-    final iconById = <int, String>{};
-    final kindById = <int, String>{};
-    final allLangs = {for (final id in workIds) ...langsById[id]!};
+    // (3) 比對：各語言目錄 → 網站 id。目錄拿不到的語言，其紀錄一律當作對不到。
+    final catalogService = ref.read(langCatalogServiceProvider);
+    final catalogs = <String, LangCatalog>{};
+    final allLangs = {for (final id in workIds) ...recordsById[id]!.keys};
     for (final lang in allLangs) {
       if (isAborted()) return result();
-      final catalog = await fetcher.fetchCatalog(
-        lang: lang,
-        kinds: allKinds,
-        client: client,
-      );
-      for (final kind in allKinds) {
-        final m = catalog.iconByKindId[kind];
-        if (m == null) continue;
-        m.forEach((id, url) {
-          if (url.isEmpty) return;
-          iconById.putIfAbsent(id, () => url);
-          kindById.putIfAbsent(id, () => kind);
-        });
+      try {
+        catalogs[lang] = await catalogService.ensure(lang);
+      } catch (e, st) {
+        _log.warning('item catalog unavailable lang=$lang', e, st);
+      }
+    }
+    CatalogMatch? matchIn(String lang, ({String name, String type}) rec) =>
+        catalogs[lang]?.match(rec.name, rec.type);
+    final missLangs = {
+      for (final id in workIds)
+        for (final e in recordsById[id]!.entries)
+          if (catalogs.containsKey(e.key) && matchIn(e.key, e.value) == null)
+            e.key,
+    };
+    for (final lang in missLangs) {
+      if (isAborted()) return result();
+      try {
+        catalogs[lang] = await catalogService.refreshIfStale(lang);
+      } catch (e, st) {
+        _log.warning('item catalog refresh failed lang=$lang', e, st);
       }
     }
 
-    // (4) 分類 + icon 正負取。
+    final matchById = <int, ({CatalogMatch match, String iconUrl})>{};
+    for (final id in workIds) {
+      ({CatalogMatch match, String iconUrl})? found;
+      var conflict = false;
+      for (final e in recordsById[id]!.entries) {
+        final m = matchIn(e.key, e.value);
+        if (m == null) {
+          if (catalogs.containsKey(e.key)) {
+            _log.info(
+              'item unmatched lang=${e.key} name=${e.value.name} '
+              'type=${e.value.type} titles=${catalogs[e.key]!.titleIds.length}',
+            );
+          }
+          continue;
+        }
+        if (found == null) {
+          found = (match: m, iconUrl: catalogs[e.key]!.byId[m.id]!.iconUrl);
+        } else if (found.match.id != m.id) {
+          conflict = true;
+        }
+      }
+      if (conflict) {
+        _log.warning(
+          'item name maps to different site ids across languages, '
+          'skipped id=$id langs=${recordsById[id]!.keys.join(',')}',
+        );
+      } else if (found != null) {
+        matchById[id] = found;
+      }
+    }
+    _log.info(
+      'item match langs=${allLangs.join(',')} work=${workIds.length} '
+      'matched=${matchById.length} catalogs=${catalogs.length}',
+    );
+
+    // (4) 寫索引：對到的寫 icon、kind、sourceId；對不到且需要 icon 的寫負取。
     final toDownload = <(int id, String iconUrl)>[];
-    final positiveIds = <int>{};
-    final hdIconById = <int, String>{};
     for (final id in workIds) {
       if (isAborted()) return result();
       final existing = ref.read(itemImageIndexProvider).lookupImage(id);
@@ -1583,99 +1616,86 @@ class GachaRepository extends Notifier<GachaState> {
         cacheDir: cacheDir,
         resourceId: id,
       );
-      final catKind = kindById[id];
-      final catIcon = iconById[id];
-      if (catKind != null && catIcon != null) {
-        positiveIds.add(id);
+      final found = matchById[id];
+      if (found != null) {
         if (iconNeeded) {
           await indexNotifier.mergeIcon(
             resourceId: id,
-            iconUrl: catIcon,
-            kind: catKind,
+            iconUrl: found.iconUrl,
+            kind: found.match.kind,
+            sourceId: found.match.id,
             noImage: false,
             permanentNoImage: false,
           );
-          toDownload.add((id, catIcon));
-        } else if (existing?.kind == null) {
-          // 升級回填：icon 已快取但 kind 未分類 → 只補 kind、不重下載。
+          if (found.iconUrl.isNotEmpty) toDownload.add((id, found.iconUrl));
+        } else if (existing!.kind != found.match.kind ||
+            existing.sourceId != found.match.id) {
           await indexNotifier.mergeIcon(
             resourceId: id,
-            iconUrl: existing!.iconUrl,
-            kind: catKind,
+            iconUrl: existing.iconUrl,
+            kind: found.match.kind,
+            sourceId: found.match.id,
             noImage: existing.noImage,
             permanentNoImage: existing.permanentNoImage,
           );
         }
       } else if (iconNeeded) {
-        // 三清單皆無 → 負取（保留既有 kind=null；itemTypeKeyOf 退原始字串）。
         await indexNotifier.mergeIcon(
           resourceId: id,
           iconUrl: null,
-          kind: null,
           noImage: true,
           permanentNoImage: false,
         );
       }
     }
 
-    // (5) 取得物品資料階段：對「每個 (id, lang)」計 checking 進度（保留既有語意：
-    //     total = 待查 id×lang 數，含負取／道具）。正取角色／武器且該 lang 詳情未抓
-    //     時抓詳情；其餘只計進度不抓。
-    final checkWorklist = <(int id, String lang)>[
-      for (final id in workIds)
-        for (final lang in langsById[id]!) (id, lang),
-    ];
+    // (5) 取得物品資料階段：以網站 id 去重，每頁只抓一次，寫入各 resourceId 用到的語言。
+    final idsBySource = <int, List<int>>{};
+    final kindBySource = <int, String>{};
+    for (final MapEntry(key: id, value: found) in matchById.entries) {
+      final existing = ref.read(itemImageIndexProvider).lookupImage(id);
+      final missingDetail = recordsById[id]!.keys.any(
+        (lang) => !(existing?.detailByLang.containsKey(lang) ?? false),
+      );
+      if (!forceDetailRefetch && !missingDetail) continue;
+      idsBySource.putIfAbsent(found.match.id, () => []).add(id);
+      kindBySource[found.match.id] = found.match.kind;
+    }
     var checkedDone = 0;
-    await runConcurrent<(int, String)>(
-      items: checkWorklist,
+    await runConcurrent<int>(
+      items: idsBySource.keys.toList(),
       concurrency: fetcher.downloadConcurrency,
       shouldAbort: isAborted,
-      worker: (item) async {
-        final (id, lang) = item;
-        final kind = kindById[id];
+      worker: (sourceId) async {
+        final kind = kindBySource[sourceId]!;
         try {
-          if (kind != null &&
-              kind != kItemKindItem &&
-              positiveIds.contains(id)) {
-            final existing = ref.read(itemImageIndexProvider).lookupImage(id);
-            final detailAlready =
-                existing?.detailByLang.containsKey(lang) ?? false;
-            if (forceDetailRefetch || !detailAlready) {
-              final detail = await fetcher.fetchItemDetail(
-                resourceId: id,
-                kind: kind,
-                lang: lang,
-                client: client,
+          final html = await fetcher.fetchItemPage(
+            sourceId: sourceId,
+            kind: kind,
+            client: client,
+          );
+          if (html != null) {
+            final details = parseItemPage(html, kind: kind);
+            if (details.isEmpty) {
+              _log.warning(
+                'item page parsed empty sourceId=$sourceId kind=$kind',
               );
-              if (detail != null) {
+            }
+            for (final id in idsBySource[sourceId]!) {
+              for (final lang in recordsById[id]!.keys) {
+                final detail = details[lang];
+                if (detail == null) continue;
                 await indexNotifier.mergeItemDetail(
                   resourceId: id,
                   lang: lang,
-                  // shortcut: encore 詳情暫時對應到新欄位，Task 4 改接 sp.csxylic.com 時整段換掉。
-                  detail: ItemDetailL10n(
-                    title: '',
-                    tags: [
-                      if (detail.elementName.isNotEmpty) detail.elementName,
-                      if (detail.weaponTypeName.isNotEmpty)
-                        detail.weaponTypeName,
-                    ],
-                    intro: detail.intro,
-                    gallery: [
-                      for (final s in detail.skins)
-                        if (s.formationCard.isNotEmpty)
-                          ItemGalleryImage(url: s.formationCard, label: s.name),
-                    ],
-                  ),
+                  detail: detail,
                 );
                 refreshedIds.add(id);
-                if (kind == kItemKindCharacter && detail.iconHd.isNotEmpty) {
-                  hdIconById[id] = detail.iconHd;
-                }
               }
             }
           }
         } catch (e, st) {
-          _log.warning('item detail fetch failed id=$id lang=$lang', e, st);
+          _log.warning('item page fetch failed sourceId=$sourceId', e, st);
         }
         if (!ref.mounted) return;
         checkedDone++;
@@ -1683,27 +1703,13 @@ class GachaRepository extends Notifier<GachaState> {
           progress: FetchingItemImages(
             phase: ItemImagePhase.checking,
             doneCount: checkedDone,
-            totalCount: checkWorklist.length,
+            totalCount: idsBySource.length,
           ),
         );
       },
     );
 
-    // (6) 角色 icon 升級為詳情提供的 256px HD 版。序列、在並行 5 之後 → 無 race。
-    for (var i = 0; i < toDownload.length; i++) {
-      final hd = hdIconById[toDownload[i].$1];
-      if (hd == null) continue;
-      await indexNotifier.mergeIcon(
-        resourceId: toDownload[i].$1,
-        iconUrl: hd,
-        kind: kItemKindCharacter,
-        noImage: false,
-        permanentNoImage: false,
-      );
-      toDownload[i] = (toDownload[i].$1, hd);
-    }
-
-    // (7) 下載階段：只下載 icon（立繪走 dialog lazy）。
+    // (6) 下載階段：只下載 icon（圖庫大圖走 dialog lazy）。
     if (toDownload.isEmpty || isAborted()) return result();
     var downloadedDone = 0;
     await runConcurrent<(int, String)>(

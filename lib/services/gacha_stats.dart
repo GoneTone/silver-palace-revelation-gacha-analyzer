@@ -71,9 +71,7 @@ GachaStats computeGachaStats(List<GachaRecord> records, ItemImageIndex index) {
         three++;
     }
     final key = itemTypeKeyOf(r, index);
-    if (key == kItemKindCharacter ||
-        key == kItemKindWeapon ||
-        key == kItemKindItem) {
+    if (key == kItemKindCharacter || key == kItemKindWeapon) {
       canonical++;
     } else {
       fallback++;

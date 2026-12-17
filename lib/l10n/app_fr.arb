@@ -134,7 +134,6 @@
   "kindUnknown": "Inconnu",
   "kindCharacter": "Personnage",
   "kindWeapon": "Mobiles",
-  "kindItem": "Item",
   "tableTime": "Heure de révélation",
   "tableName": "Nom",
   "tableKind": "Type",

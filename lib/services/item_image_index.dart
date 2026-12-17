@@ -101,8 +101,8 @@ class ItemImageEntry {
   /// 各語言 dialog 詳情；key 為擷取 languageCode。某 lang 不在 map = 尚未抓。
   final Map<String, ItemDetailL10n> detailByLang;
 
-  /// 該物品的語言無關類型聚合鍵（`kItemKindCharacter`／`kItemKindWeapon`／
-  /// `kItemKindItem`），由 encore catalog 清單歸屬判定；null 代表尚未分類，
+  /// 該物品的語言無關類型聚合鍵（`kItemKindCharacter`／`kItemKindWeapon`），
+  /// 由網站物品清單的歸屬判定；null 代表尚未分類，
   /// `itemTypeKeyOf` 此時 fallback 回該筆的原始 `resourceType` 字串。
   final String? kind;
 

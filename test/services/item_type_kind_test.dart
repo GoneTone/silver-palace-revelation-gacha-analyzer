@@ -32,7 +32,7 @@ ItemImageIndex _indexWith(Map<int, String> kinds) => ItemImageIndex(
 );
 
 void main() {
-  group('itemTypeKeyOf（依 index 的 encore 歸屬 kind）', () {
+  group('itemTypeKeyOf（依 index 的網站歸屬 kind）', () {
     test('index 命中 → 回 canonical kind', () {
       final index = _indexWith({1211: kItemKindCharacter});
       expect(itemTypeKeyOf(_r(resourceId: 1211), index), kItemKindCharacter);
@@ -70,7 +70,8 @@ void main() {
       final l = await AppLocalizations.delegate.load(const Locale('en'));
       expect(itemTypeKeyLabel(kItemKindCharacter, l), 'Character');
       expect(itemTypeKeyLabel(kItemKindWeapon, l), 'Motive');
-      expect(itemTypeKeyLabel(kItemKindItem, l), l.kindItem);
+      // 破幕沒有道具類，舊的 kind:item 不再有專屬標籤。
+      expect(itemTypeKeyLabel('kind:item', l), 'kind:item');
       expect(itemTypeKeyLabel('', l), l.kindUnknown);
       expect(itemTypeKeyLabel('Mystery', l), 'Mystery');
     });

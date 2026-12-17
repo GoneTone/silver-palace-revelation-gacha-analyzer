@@ -29,7 +29,7 @@ ItemImageIndex _idx(Map<int, String> kinds) => ItemImageIndex(
   },
 );
 
-/// id 固定對應表：角色=1211，武器=21010024，道具=21040084。
+/// id 固定對應表：角色=1211，武器=21010024，未分類的道具=21040084（不在索引裡）。
 const _charId = 1211;
 const _weaponId = 21010024;
 const _itemId = 21040084;
@@ -37,7 +37,6 @@ const _itemId = 21040084;
 final _fullIdx = _idx({
   _charId: kItemKindCharacter,
   _weaponId: kItemKindWeapon,
-  _itemId: kItemKindItem,
 });
 
 void main() {
@@ -66,7 +65,7 @@ void main() {
       expect(s.fiveStarRate, closeTo(0.2, 1e-9));
     });
 
-    test('byItemType 以 canonical kind 聚合（含道具）', () {
+    test('byItemType 以 canonical kind 聚合，未分類者用原字串', () {
       final records = [
         _r(rank: 5, resourceType: '角色', resourceId: _charId),
         _r(rank: 4, resourceType: '角色', resourceId: _charId),
@@ -77,7 +76,7 @@ void main() {
       expect(stats.byItemType, {
         'kind:character': 2,
         'kind:weapon': 1,
-        'kind:item': 1,
+        '道具': 1,
       });
     });
 
@@ -109,7 +108,7 @@ void main() {
       expect(stats.sortedItemTypes().map((e) => e.key).toList(), [
         'kind:weapon',
         'kind:character',
-        'kind:item',
+        '道具',
       ]);
     });
   });

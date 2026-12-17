@@ -92,25 +92,21 @@ void main() {
       expect(dark.first.color, isNot(equals(light.first.color)));
     });
 
-    test('三類型（角色/武器/道具）→ 3 個 entry，第三個 name == l.kindItem，三色互異', () async {
+    test('三類型（角色/動機/未分類）→ 3 個 entry，未分類用原字串，三色互異', () async {
       final l = await _loadL10n();
       const stats = GachaStats(
         total: 6,
         fiveStarCount: 0,
         fourStarCount: 0,
         threeStarCount: 0,
-        byItemType: {
-          kItemKindCharacter: 3,
-          kItemKindWeapon: 2,
-          kItemKindItem: 1,
-        },
+        byItemType: {kItemKindCharacter: 3, kItemKindWeapon: 2, 'Mystery': 1},
       );
       final entries = itemTypeDistributionEntries(stats, Brightness.dark, l);
       expect(entries, hasLength(3));
-      // 排序 desc by count: 角色(3)、武器(2)、道具(1)
+      // 排序 desc by count: 角色(3)、動機(2)、未分類(1)
       expect(entries[0].name, l.kindCharacter);
       expect(entries[1].name, l.kindWeapon);
-      expect(entries[2].name, l.kindItem);
+      expect(entries[2].name, 'Mystery');
       // 三色互異
       final colors = entries.map((e) => e.color).toSet();
       expect(colors, hasLength(3));

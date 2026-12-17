@@ -6,18 +6,14 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_inde
 /// 區隔，永不碰撞。
 const kItemKindCharacter = 'kind:character';
 
-/// 武器類型聚合鍵；`kind:` 前綴的用意參見 [kItemKindCharacter]。
+/// 動機類型聚合鍵（沿用鳴潮時代的 `weapon` 名稱）；`kind:` 前綴的用意參見 [kItemKindCharacter]。
 const kItemKindWeapon = 'kind:weapon';
 
-/// 道具類型聚合鍵（鳴潮喚取的第三類；如保底墊的「塵雲旋臂」）。
-const kItemKindItem = 'kind:item';
-
-/// 解析單筆 [r] 的類型聚合鍵：以 [index] 的 encore 歸屬 kind（`resourceId → kind`）
-/// 判定（角色／武器／道具），跨語系天然一致；index 無此 id 或尚未分類（kind==null）
+/// 解析單筆 [r] 的類型聚合鍵：以 [index] 的網站歸屬 kind（`resourceId → kind`）
+/// 判定（角色／動機），跨語系天然一致；index 無此 id 或尚未分類（kind==null）
 /// 時 fallback 回原始 `resourceType` 字串（含空字串）。
 ///
-/// 取代前身版本的 `resourceType` 語言對應表（只涵蓋 4 語系、不可靠）；改用語言無關
-/// 的 encore 清單歸屬，等價於原神版 `itemTypeKeyOf(r, HoYoWikiIndex)`。
+/// 等價於原神版 `itemTypeKeyOf(r, HoYoWikiIndex)`。
 String itemTypeKeyOf(GachaRecord r, ItemImageIndex index) =>
     index.lookupImage(r.resourceId)?.kind ?? r.resourceType;
 
@@ -26,7 +22,6 @@ String itemTypeKeyOf(GachaRecord r, ItemImageIndex index) =>
 String itemTypeKeyLabel(String key, AppLocalizations l) => switch (key) {
   kItemKindCharacter => l.kindCharacter,
   kItemKindWeapon => l.kindWeapon,
-  kItemKindItem => l.kindItem,
   '' => l.kindUnknown,
   _ => key,
 };

@@ -712,25 +712,21 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
           ),
       ],
     );
+    final sourceId = entry?.sourceId;
     final actions = <Widget>[
-      TextButton.icon(
-        icon: const Icon(Icons.open_in_new, size: 18),
-        label: Text(l.actionViewOnEncore),
-        onPressed: () {
-          _log.info(
-            'open encore kind=${itemTypeKeyOf(record, index)} id=${record.resourceId}',
-          );
-          openExternalUrl(
-            Uri.parse(
-              encoreItemUrl(
-                kind: itemTypeKeyOf(record, index),
-                resourceId: record.resourceId,
-                lang: record.languageCode,
-              ),
-            ),
-          );
-        },
-      ),
+      // 對不到網站物品時沒有頁面可開。
+      if (sourceId != null)
+        TextButton.icon(
+          icon: const Icon(Icons.open_in_new, size: 18),
+          label: Text(l.actionViewOnEncore),
+          onPressed: () {
+            final kind = itemTypeKeyOf(record, index);
+            _log.info('open site page kind=$kind sourceId=$sourceId');
+            openExternalUrl(
+              Uri.parse(spItemPageUrl(sourceId: sourceId, kind: kind)),
+            );
+          },
+        ),
       FilledButton(
         onPressed: () => Navigator.of(context).pop(),
         child: Text(l.actionClose),

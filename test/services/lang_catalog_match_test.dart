@@ -1,41 +1,22 @@
 import 'dart:convert';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
 
-/// 從 `test/fixtures/sp/` 的物品清單樣本讀出角色與動機（與 `fetchItems` 的篩選相同）。
-List<SpItem> _spItems(String file) {
-  final json =
-      jsonDecode(File('test/fixtures/sp/$file').readAsStringSync())
-          as Map<String, dynamic>;
-  return [
-    for (final e in (json['items'] as List).cast<Map<String, dynamic>>())
-      if (e['typeKey'] == '角色' || e['typeKey'] == '动机')
-        (
-          id: e['id'] as int,
-          name: e['name'] as String,
-          typeKey: e['typeKey'] as String,
-          typeName: e['typeName'] as String,
-          rarity: e['rarity'] as int,
-          iconUrl: '$kSpBaseUrl${e['icon']}',
-        ),
-  ];
-}
+import '../helpers/sp_fixtures.dart';
 
 void main() {
   final en = LangCatalog.fromSp(
     lang: 'en',
     fetchedAt: DateTime.utc(2026, 12, 17),
-    items: _spItems('items-en.json'),
+    items: spFixtureItems('items-en.json'),
     titleNumbers: const {'Cinderella': 1501, 'Doctor': 1003, 'Nobody': 1999},
   );
   final zhHant = LangCatalog.fromSp(
     lang: 'zh-Hant',
     fetchedAt: DateTime.utc(2026, 12, 17),
-    items: _spItems('items-zhtw.json'),
+    items: spFixtureItems('items-zhtw.json'),
     titleNumbers: const {},
   );
 

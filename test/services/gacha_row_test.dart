@@ -30,7 +30,7 @@ ItemImageIndex _idx(Map<int, String> kinds) => ItemImageIndex(
   },
 );
 
-/// id 固定對應表：角色=1211，武器=21010024，道具=21040084。
+/// id 固定對應表：角色=1211，武器=21010024，未分類的道具=21040084（不在索引裡）。
 const _charId = 1211;
 const _weaponId = 21010024;
 const _itemId = 21040084;
@@ -38,7 +38,6 @@ const _itemId = 21040084;
 final _fullIdx = _idx({
   _charId: kItemKindCharacter,
   _weaponId: kItemKindWeapon,
-  _itemId: kItemKindItem,
 });
 
 void main() {
@@ -126,7 +125,7 @@ void main() {
       final rows = buildRecordRows(records, _fullIdx);
       expect(rows[0].itemTypeKey, 'kind:character');
       expect(rows[1].itemTypeKey, 'kind:weapon');
-      expect(rows[2].itemTypeKey, 'kind:item');
+      expect(rows[2].itemTypeKey, '道具');
     });
   });
 

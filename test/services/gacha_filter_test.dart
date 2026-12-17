@@ -31,13 +31,13 @@ ItemImageIndex _idx(Map<int, String> kinds) => ItemImageIndex(
   },
 );
 
-/// 依 name.hashCode & 0xffff 為各測試 record 建立 index（角色→character，武器→weapon，其他→item）。
+/// 為各測試 record 建立 index（角色→character，武器→weapon，其他不分類）。
 ItemImageIndex _recordIdx(List<GachaRecord> records) => _idx({
   for (final r in records)
-    r.resourceId: switch (r.resourceType) {
+    r.resourceId: ?switch (r.resourceType) {
       '角色' || 'Character' => kItemKindCharacter,
       '武器' || 'Weapon' => kItemKindWeapon,
-      _ => kItemKindItem,
+      _ => null,
     },
 });
 

@@ -134,7 +134,6 @@
   "kindUnknown": "알 수 없음",
   "kindCharacter": "캐릭터",
   "kindWeapon": "동기",
-  "kindItem": "아이템",
   "tableTime": "개막 시간",
   "tableName": "이름",
   "tableKind": "유형",

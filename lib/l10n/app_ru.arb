@@ -134,7 +134,6 @@
   "kindUnknown": "Неизвестно",
   "kindCharacter": "Персонаж",
   "kindWeapon": "Мотив",
-  "kindItem": "Item",
   "tableTime": "Время откровения",
   "tableName": "Название",
   "tableKind": "Тип",

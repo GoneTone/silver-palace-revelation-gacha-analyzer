@@ -150,6 +150,7 @@ void main() {
               iconUrl: '',
               noImage: true,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
       });
       expect(await checkContent(tester, _rec(name: 'X')), isFalse);
@@ -164,6 +165,7 @@ void main() {
               iconUrl: 'https://cdn.example.com/x_icon.png',
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
       });
       expect(await checkContent(tester, _rec(name: 'X')), isFalse);
@@ -179,6 +181,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -233,6 +236,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -301,6 +305,7 @@ void main() {
           iconUrl: iconUrl,
           noImage: false,
           permanentNoImage: false,
+          sourceId: 11051501,
         );
         await notifier.mergeItemDetail(
           resourceId: syntheticResourceIdForName('LongIntro'),
@@ -333,10 +338,11 @@ void main() {
       expect(tester.getSize(find.byType(Html)).width, lessThan(700));
     });
 
-    testWidgets('actions 區有 encore 外部連結按鈕（含 open_in_new icon）', (tester) async {
+    testWidgets('no site link when the item is not matched to the site', (
+      tester,
+    ) async {
       await pumpDialog(tester, _rec(name: 'X'));
-      expect(find.byIcon(Icons.open_in_new), findsOneWidget);
-      expect(find.text('在 encore.moe 查看'), findsOneWidget);
+      expect(find.byIcon(Icons.open_in_new), findsNothing);
     });
 
     testWidgets('武器（僅 icon、無立繪）→ 無 chip 列、無 spinner、放大顯示 icon', (tester) async {
@@ -350,6 +356,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         iconFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -382,6 +389,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         await container
             .read(itemImageIndexProvider.notifier)
@@ -443,6 +451,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         await container
             .read(itemImageIndexProvider.notifier)
@@ -473,6 +482,7 @@ void main() {
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
+                sourceId: 11051501,
               );
           await container
               .read(itemImageIndexProvider.notifier)
@@ -535,6 +545,7 @@ void main() {
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
+                sourceId: 11051501,
               );
           await container
               .read(itemImageIndexProvider.notifier)
@@ -584,6 +595,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         await container
             .read(itemImageIndexProvider.notifier)
@@ -629,6 +641,7 @@ void main() {
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
+                sourceId: 11051501,
               );
           final iconCacheFile = itemIconCacheFile(
             baseDir: tempDir,
@@ -690,6 +703,7 @@ void main() {
           iconUrl: 'https://x/i.png',
           noImage: false,
           permanentNoImage: false,
+          sourceId: 11051501,
         );
         await n.mergeItemDetail(
           resourceId: syntheticResourceIdForName('NameX'),
@@ -751,6 +765,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         final cacheFile = itemIconCacheFile(
           baseDir: tempDir,
@@ -854,6 +869,7 @@ void main() {
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
+                sourceId: 11051501,
               );
           await container
               .read(itemImageIndexProvider.notifier)
@@ -912,6 +928,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         await container
             .read(itemImageIndexProvider.notifier)
@@ -1011,6 +1028,7 @@ void main() {
           iconUrl: iconUrl,
           noImage: false,
           permanentNoImage: false,
+          sourceId: 11051501,
         );
         await n.mergeItemDetail(
           resourceId: syntheticResourceIdForName(name),
@@ -1240,6 +1258,7 @@ void main() {
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
+                sourceId: 11051501,
               );
           iconFile = itemIconCacheFile(
             baseDir: tempDir,
@@ -1712,6 +1731,7 @@ void main() {
                 iconUrl: iconUrl,
                 noImage: false,
                 permanentNoImage: false,
+                sourceId: 11051501,
               );
           final f = itemIconCacheFile(
             baseDir: tempDir,
@@ -1973,6 +1993,7 @@ void main() {
               iconUrl: iconUrl,
               noImage: false,
               permanentNoImage: false,
+              sourceId: 11051501,
             );
         iconFile = itemIconCacheFile(
           baseDir: tempDir,

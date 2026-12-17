@@ -39,20 +39,18 @@ class _CountingFetcher extends ItemImageFetcher {
   int calls = 0;
 
   @override
-  Future<EncoreCatalog> fetchCatalog({
+  Future<List<SpItem>?> fetchItems({
     required String lang,
-    required Set<String> kinds,
     required http.Client client,
   }) async {
     calls++;
-    return const EncoreCatalog(iconByKindId: {});
+    return null;
   }
 
   @override
-  Future<EncoreItemDetail?> fetchItemDetail({
-    required int resourceId,
+  Future<String?> fetchItemPage({
+    required int sourceId,
     required String kind,
-    required String lang,
     required http.Client client,
   }) async {
     calls++;

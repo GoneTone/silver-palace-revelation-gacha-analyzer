@@ -134,7 +134,6 @@
   "kindUnknown": "Desconocido",
   "kindCharacter": "Personaje",
   "kindWeapon": "Motivo",
-  "kindItem": "Objeto",
   "tableTime": "Hora de Revelación",
   "tableName": "Nombre",
   "tableKind": "Tipo",
