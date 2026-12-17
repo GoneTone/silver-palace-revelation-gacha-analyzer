@@ -537,7 +537,7 @@ void main() {
   for (final size in const [Size(914, 411), Size(640, 360)]) {
     testWidgets('long ja pool title fits the landscape header at 1.3x '
         '(${size.width.toInt()}x${size.height.toInt()})', (tester) async {
-      // 日文卡池名最長的是「限定モノローグ」；標題旁還有最後更新與分享按鈕。
+      // 日文卡池名最長的是「期間限定モノローグ」；標題旁還有最後更新與分享按鈕。
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await pump(
@@ -548,7 +548,7 @@ void main() {
         pool: '3001',
       );
       expectNoException(tester);
-      expect(find.text('限定モノローグ'), findsWidgets);
+      expect(find.text('期間限定モノローグ'), findsWidgets);
       expect(
         tester.getRect(find.byType(ShareActionButton)).right,
         size.width - 12,

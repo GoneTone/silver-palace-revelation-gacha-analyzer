@@ -27,17 +27,17 @@
   "navOverview": "総合",
   "navSettings": "設定",
   "navContributors": "貢献者",
-  "gachaTypeLimitedRepertoire": "限定演目",
-  "gachaTypeLimitedMonologue": "限定モノローグ",
+  "gachaTypeLimitedRepertoire": "期間限定演目",
+  "gachaTypeLimitedMonologue": "期間限定モノローグ",
   "gachaTypeStandardRepertoire": "常設演目",
   "gachaTypeStandardMonologue": "常設モノローグ",
-  "gachaTypeDebutPerformance": "初演演目",
-  "gachaTypeLimitedRepertoireShort": "限定演目",
-  "gachaTypeLimitedMonologueShort": "限定モノローグ",
+  "gachaTypeDebutPerformance": "Debut Performance",
+  "gachaTypeLimitedRepertoireShort": "期間限定演目",
+  "gachaTypeLimitedMonologueShort": "期間限定モノローグ",
   "gachaTypeStandardRepertoireShort": "常設演目",
   "gachaTypeStandardMonologueShort": "常設モノローグ",
-  "gachaTypeDebutPerformanceShort": "初演演目",
-  "navSectionGacha": "集音",
+  "gachaTypeDebutPerformanceShort": "Debut Performance",
+  "navSectionGacha": "撃幕",
   "footerNotSynced": "未同期",
   "footerLastUpdated": "最終更新：{time}",
   "@footerLastUpdated": {
@@ -108,9 +108,9 @@
       }
     }
   },
-  "emptyNoRecords": "この集音に記録がありません",
+  "emptyNoRecords": "この撃幕に記録がありません",
   "emptyNoFilterMatch": "条件に一致する記録がありません",
-  "emptyNoGachaRecords": "集音の記録がまだありません",
+  "emptyNoGachaRecords": "撃幕の記録がまだありません",
   "statsTotal": "累計回数",
   "statsRankCount": "{star} 件数",
   "@statsRankCount": {
@@ -132,10 +132,10 @@
   "statsItemTypeDistribution": "タイプ分布",
   "statsNoData": "データがありません",
   "kindUnknown": "不明",
-  "kindCharacter": "共鳴者",
-  "kindWeapon": "武器",
+  "kindCharacter": "キャラクター",
+  "kindWeapon": "モーティヴ",
   "kindItem": "アイテム",
-  "tableTime": "実行時間",
+  "tableTime": "撃幕時刻",
   "tableName": "名前",
   "tableKind": "種類",
   "tableRarity": "レアリティ",
@@ -188,7 +188,7 @@
   "progressFetching": "取得中...",
   "progressDone": "更新完了",
   "progressFailed": "失敗",
-  "progressOpenGameHint": "ゲーム内で撃幕記録を開き、「撃幕タイプ」のプルダウンの各項目を一度ずつ切り替えてください。",
+  "progressOpenGameHint": "ゲーム内で撃幕履歴を開き、「撃幕タイプ」のプルダウンの各項目を一度ずつ切り替えてください。",
   "progressCaptureFinish": "完了して取得開始",
   "progressCapturePremiereNote": "{pool}：{count} 回引くとゲームに表示されなくなります。見当たらない場合は「完了」を押してください。",
   "@progressCapturePremiereNote": {
@@ -247,7 +247,7 @@
       }
     }
   },
-  "progressRetentionGapHint": "⚠ {names}は 6 か月以上撃幕記録を取得していません。公式には直近 6 か月分の記録しか残らないため、その間の記録が欠けている可能性があります。",
+  "progressRetentionGapHint": "⚠ {names}は 6 か月以上撃幕履歴を取得していません。公式には直近 6 か月分の記録しか残らないため、その間の記録が欠けている可能性があります。",
   "@progressRetentionGapHint": {
     "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
     "placeholders": { "names": { "type": "String" } }
@@ -299,15 +299,15 @@
     }
   },
   "errorGachaFailed": "再取得しても記録を取得できませんでした。サーバーが一時的に不安定な可能性があります。しばらくしてから再試行してください。",
-  "errorNoRecords": "このアカウントには集音の記録がまだありません",
+  "errorNoRecords": "このアカウントには撃幕の記録がまだありません",
   "errorNetwork": "ネットの接続に失敗、設定を確認しもう一度お試しください",
   "errorUnexpected": "予期しないエラー、しばらくしてからもう一度お試しください",
   "errorCaptureCertInstall": "キャプチャにはルート証明書のインストールが必要です。もう一度試し、Windows の確認画面で「はい」を選んでください。",
   "errorCaptureProxy": "システムプロキシを設定できませんでした。詳細はログをエクスポートして確認してください。",
   "errorCaptureStart": "キャプチャを開始できませんでした。詳細はログをエクスポートして確認してください。",
   "errorCaptureInterrupted": "キャプチャが予期せず中断されました。「データ更新」をもう一度押してください。",
-  "pageOverviewTitle": "総合データ（全集音合計）",
-  "pageOverviewGachaSection": "集音総合",
+  "pageOverviewTitle": "総合データ（全撃幕合計）",
+  "pageOverviewGachaSection": "撃幕総合",
   "pageBannerRecordList": "記録一覧",
   "rarityOverviewTitle": "{star} 一覧",
   "@rarityOverviewTitle": {
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "変換に失敗しました。データは変更されていません。接続を確認して再試行してください。",
   "settingsDataManagement": "データ管理",
   "settingsCloudSync": "クラウド同期",
-  "cloudSyncIntro": "Google アカウントを連携すると、喚起履歴が自動的に Google ドライブへバックアップされ、複数のデバイス間で同期されます。",
+  "cloudSyncIntro": "Google アカウントを連携すると、撃幕履歴が自動的に Google ドライブへバックアップされ、複数のデバイス間で同期されます。",
   "cloudSyncUnconfigured": "このビルドには Google OAuth 認証情報が設定されていないため、クラウド同期は利用できません。",
   "cloudSyncLink": "Google アカウントを連携",
   "cloudSyncAwaitingConsent": "ブラウザを開きました。ブラウザで認可を完了してください...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "集音履歴がありません、再取得対象がありません",
+  "settingsRefetchItemImagesEmpty": "撃幕履歴がありません、再取得対象がありません",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -642,7 +642,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "ローカルのアイテム画像キャッシュをすべて削除し、共鳴者アイコンを再ダウンロードします。詳細画像は次回アイテム詳細を開いたときに必要に応じてダウンロードされます。アイテム数によっては数分の通信量と時間がかかる場合があります。",
+  "confirmRefetchItemImagesBody": "ローカルのアイテム画像キャッシュをすべて削除し、キャラクターアイコンを再ダウンロードします。詳細画像は次回アイテム詳細を開いたときに必要に応じてダウンロードされます。アイテム数によっては数分の通信量と時間がかかる場合があります。",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "集音履歴がないため、アイテムデータを更新できません",
+  "settingsRefreshItemDataEmpty": "撃幕履歴がないため、アイテムデータを更新できません",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "操作の確認",
-  "confirmClearActiveBody": "UID {uid} のすべての集音履歴を完全に削除します。確認のため UID を入力してください：",
+  "confirmClearActiveBody": "UID {uid} のすべての撃幕履歴を完全に削除します。確認のため UID を入力してください：",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "すべてのアカウントの集音履歴を完全に削除します。確認のため DELETE と入力してください：",
+  "confirmClearAllBody": "すべてのアカウントの撃幕履歴を完全に削除します。確認のため DELETE と入力してください：",
   "confirmDelete": "削除",
   "confirmImport": "インポート",
   "confirmExport": "エクスポート",
@@ -894,7 +894,7 @@
       }
     }
   },
-  "bannerTopRarityCountTitle": "集音別の最高レアリティ件数",
+  "bannerTopRarityCountTitle": "撃幕別の最高レアリティ件数",
   "bannerTopRarityPullsSinceLast": "前回の {star} から {n} 回",
   "@bannerTopRarityPullsSinceLast": {
     "placeholders": {
@@ -1405,5 +1405,5 @@
   "actionSave": "保存",
   "settingsLogsShare": "ログを共有",
   "androidUpdateUnavailableTitle": "スマートフォンでは記録を取得できません",
-  "androidUpdateUnavailableBody": "技術的な制約により、Android 版では現在、撃幕記録を自動で取得できません。ゲームがスマートフォンに記録ページのアドレスを残さず、記録ページのリンクも一度しか使えないためです。Windows 版で記録を取得し、クラウド同期でスマートフォンから確認してください。"
+  "androidUpdateUnavailableBody": "技術的な制約により、Android 版では現在、撃幕履歴を自動で取得できません。ゲームがスマートフォンに記録ページのアドレスを残さず、記録ページのリンクも一度しか使えないためです。Windows 版で記録を取得し、クラウド同期でスマートフォンから確認してください。"
 }

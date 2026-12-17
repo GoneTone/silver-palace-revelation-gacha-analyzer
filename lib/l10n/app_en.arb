@@ -27,17 +27,17 @@
   "navOverview": "Overview",
   "navSettings": "Settings",
   "navContributors": "Contributors",
-  "gachaTypeLimitedRepertoire": "Limited Repertoire",
-  "gachaTypeLimitedMonologue": "Limited Monologue",
+  "gachaTypeLimitedRepertoire": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologue": "Limited-Time Monologue",
   "gachaTypeStandardRepertoire": "Standard Repertoire",
   "gachaTypeStandardMonologue": "Standard Monologue",
   "gachaTypeDebutPerformance": "Debut Performance",
-  "gachaTypeLimitedRepertoireShort": "Limited Repertoire",
-  "gachaTypeLimitedMonologueShort": "Limited Monologue",
+  "gachaTypeLimitedRepertoireShort": "Limited-Time Repertoire",
+  "gachaTypeLimitedMonologueShort": "Limited-Time Monologue",
   "gachaTypeStandardRepertoireShort": "Standard Repertoire",
   "gachaTypeStandardMonologueShort": "Standard Monologue",
   "gachaTypeDebutPerformanceShort": "Debut Performance",
-  "navSectionGacha": "Convene",
+  "navSectionGacha": "Revelation",
   "footerNotSynced": "Not synced",
   "footerLastUpdated": "Last updated: {time}",
   "@footerLastUpdated": {
@@ -110,7 +110,7 @@
   },
   "emptyNoRecords": "No records for this banner",
   "emptyNoFilterMatch": "No records match the current filter",
-  "emptyNoGachaRecords": "No Convene records yet",
+  "emptyNoGachaRecords": "No Revelation records yet",
   "statsTotal": "Total pulls",
   "statsRankCount": "{star} Count",
   "@statsRankCount": {
@@ -132,10 +132,10 @@
   "statsItemTypeDistribution": "Type Distribution",
   "statsNoData": "No data",
   "kindUnknown": "Unknown",
-  "kindCharacter": "Resonator",
-  "kindWeapon": "Weapon",
+  "kindCharacter": "Character",
+  "kindWeapon": "Motive",
   "kindItem": "Item",
-  "tableTime": "Convene Time",
+  "tableTime": "Revelation Time",
   "tableName": "Name",
   "tableKind": "Type",
   "tableRarity": "Rarity",
@@ -299,7 +299,7 @@
     }
   },
   "errorGachaFailed": "Still couldn't fetch records after re-capturing. The server may be temporarily unavailable — please try again later.",
-  "errorNoRecords": "This account has no Convene records yet",
+  "errorNoRecords": "This account has no Revelation records yet",
   "errorNetwork": "Network connection failed. Please check your connection and try again.",
   "errorUnexpected": "An unexpected error occurred. Please try again later.",
   "errorCaptureCertInstall": "A root certificate is required to capture. Try again and choose \"Yes\" in the Windows prompt.",
@@ -307,7 +307,7 @@
   "errorCaptureStart": "Could not start capturing. Export the log for details.",
   "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Update\" to try again.",
   "pageOverviewTitle": "Overview (all banners)",
-  "pageOverviewGachaSection": "Convene Overview",
+  "pageOverviewGachaSection": "Revelation Overview",
   "pageBannerRecordList": "Record list",
   "rarityOverviewTitle": "{star} Overview",
   "@rarityOverviewTitle": {
@@ -347,7 +347,7 @@
   "settingsDataLanguageUnifyFailed": "Conversion failed; data unchanged. Check your connection and try again.",
   "settingsDataManagement": "Data management",
   "settingsCloudSync": "Cloud sync",
-  "cloudSyncIntro": "Link your Google account to automatically back up convene records to your Google Drive and keep multiple devices in sync.",
+  "cloudSyncIntro": "Link your Google account to automatically back up Revelation records to your Google Drive and keep multiple devices in sync.",
   "cloudSyncUnconfigured": "This build has no Google OAuth credentials configured; cloud sync is unavailable.",
   "cloudSyncLink": "Link Google account",
   "cloudSyncAwaitingConsent": "Browser opened. Please finish authorization in your browser...",
@@ -634,7 +634,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "No gacha records yet, nothing to re-fetch",
+  "settingsRefetchItemImagesEmpty": "No Revelation records yet, nothing to re-fetch",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -642,7 +642,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "This will clear all local item image cache and re-download Resonator icons. Detail images will be downloaded on demand next time you open the item detail. Depending on item count, this may take a few minutes of bandwidth and time.",
+  "confirmRefetchItemImagesBody": "This will clear all local item image cache and re-download Character icons. Detail images will be downloaded on demand next time you open the item detail. Depending on item count, this may take a few minutes of bandwidth and time.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -662,7 +662,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "No gacha records yet, nothing to update",
+  "settingsRefreshItemDataEmpty": "No Revelation records yet, nothing to update",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -850,7 +850,7 @@
     }
   },
   "confirmTitle": "Confirm",
-  "confirmClearActiveBody": "This will permanently delete all Convene records for UID {uid}. Type the UID to confirm:",
+  "confirmClearActiveBody": "This will permanently delete all Revelation records for UID {uid}. Type the UID to confirm:",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -858,7 +858,7 @@
       }
     }
   },
-  "confirmClearAllBody": "This will permanently delete every account's Convene records. Type DELETE to confirm:",
+  "confirmClearAllBody": "This will permanently delete every account's Revelation records. Type DELETE to confirm:",
   "confirmDelete": "Delete",
   "confirmImport": "Import",
   "confirmExport": "Export",

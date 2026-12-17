@@ -33,7 +33,7 @@
   "gachaTypeStandardRepertoireShort": "固定剧目",
   "gachaTypeStandardMonologueShort": "固定独白",
   "gachaTypeDebutPerformanceShort": "首演剧目",
-  "navSectionGacha": "唤取",
+  "navSectionGacha": "破幕",
   "footerNotSynced": "尚未同步",
   "footerLastUpdated": "最后更新：{time}",
   "@footerLastUpdated": {
@@ -106,7 +106,7 @@
   },
   "emptyNoRecords": "此卡池无记录",
   "emptyNoFilterMatch": "没有符合条件的记录",
-  "emptyNoGachaRecords": "暂无唤取记录",
+  "emptyNoGachaRecords": "暂无破幕记录",
   "statsTotal": "总抽数",
   "statsRankCount": "{star} 件数",
   "@statsRankCount": {
@@ -129,9 +129,9 @@
   "statsNoData": "无数据",
   "kindUnknown": "未知",
   "kindCharacter": "角色",
-  "kindWeapon": "武器",
+  "kindWeapon": "动机",
   "kindItem": "道具",
-  "tableTime": "唤取时间",
+  "tableTime": "破幕时间",
   "tableName": "名称",
   "tableKind": "类型",
   "tableRarity": "稀有度",
@@ -303,7 +303,7 @@
   "errorCaptureStart": "无法启动捕获，详细原因请导出 log 查看。",
   "errorCaptureInterrupted": "捕获意外中止，请重新点击「更新数据」再试一次。",
   "pageOverviewTitle": "综合数据（全卡池合计）",
-  "pageOverviewGachaSection": "唤取综合",
+  "pageOverviewGachaSection": "破幕综合",
   "pageBannerRecordList": "记录列表",
   "rarityOverviewTitle": "{star} 一览",
   "@rarityOverviewTitle": {
@@ -343,7 +343,7 @@
   "settingsDataLanguageUnifyFailed": "转换失败，数据未变更。请检查网络后重试。",
   "settingsDataManagement": "数据管理",
   "settingsCloudSync": "云端同步",
-  "cloudSyncIntro": "关联 Google 账号后，唤取记录会自动备份到你的 Google 云端硬盘，并在多台设备间同步。",
+  "cloudSyncIntro": "关联 Google 账号后，破幕记录会自动备份到你的 Google 云端硬盘，并在多台设备间同步。",
   "cloudSyncUnconfigured": "此构建未设置 Google OAuth 凭据，云端同步无法使用。",
   "cloudSyncLink": "关联 Google 账号",
   "cloudSyncAwaitingConsent": "已打开浏览器，请在浏览器完成授权...",
@@ -630,7 +630,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "尚无唤取记录，无物品可重抓",
+  "settingsRefetchItemImagesEmpty": "尚无破幕记录，无物品可重抓",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -658,7 +658,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "尚无唤取记录，无法更新物品资料",
+  "settingsRefreshItemDataEmpty": "尚无破幕记录，无法更新物品资料",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },
@@ -846,7 +846,7 @@
     }
   },
   "confirmTitle": "确认操作",
-  "confirmClearActiveBody": "这会永久删除 UID {uid} 的所有唤取记录。输入 UID 确认：",
+  "confirmClearActiveBody": "这会永久删除 UID {uid} 的所有破幕记录。输入 UID 确认：",
   "@confirmClearActiveBody": {
     "placeholders": {
       "uid": {
@@ -854,7 +854,7 @@
       }
     }
   },
-  "confirmClearAllBody": "这会永久删除所有账号的唤取记录。输入 DELETE 确认：",
+  "confirmClearAllBody": "这会永久删除所有账号的破幕记录。输入 DELETE 确认：",
   "confirmDelete": "删除",
   "confirmImport": "导入",
   "confirmExport": "导出",
