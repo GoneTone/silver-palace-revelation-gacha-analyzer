@@ -670,6 +670,48 @@ void main() {
         variant: TargetPlatformVariant.only(TargetPlatform.windows),
       );
 
+      testWidgets('page dots cover every image across outfits', (tester) async {
+        await openCinderella(tester);
+        expect(
+          find.byWidgetPredicate((w) {
+            final k = w.key;
+            return k is ValueKey<String> && k.value.startsWith('page-dot-');
+          }),
+          findsNWidgets(23),
+        );
+      });
+
+      testWidgets('page dots fit a phone in portrait', (tester) async {
+        tester.view.physicalSize = const Size(360, 800);
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        await openCinderella(tester);
+        final pill = tester.getRect(
+          find.byKey(const ValueKey('page-dots-scrim')),
+        );
+        final image = tester.getRect(
+          find
+              .ancestor(
+                of: find.byType(CircularProgressIndicator),
+                matching: find.byType(GestureDetector),
+              )
+              .first,
+        );
+        expect(pill.left, greaterThanOrEqualTo(image.left));
+        expect(pill.right, lessThanOrEqualTo(image.right));
+      }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
+      testWidgets('the two tab rows sit with no extra gap between them', (
+        tester,
+      ) async {
+        await openCinderella(tester);
+        expect(
+          tester.getRect(imageBarFinder).top -
+              tester.getRect(groupBarFinder).bottom,
+          closeTo(0, 0.5),
+        );
+      });
+
       testWidgets('the icon has no caption', (tester) async {
         await openCinderella(tester);
         groupBar(tester).onSelected(3);
@@ -1711,6 +1753,16 @@ void main() {
       /// 圖片區目前顯示 [file] 的那張。
       Finder shown(File file) => find.byKey(ValueKey(file.path));
 
+      /// 頁點（key 為 `page-dot-N`）。
+      Finder dots() => find.byWidgetPredicate((w) {
+        final k = w.key;
+        return k is ValueKey<String> && k.value.startsWith('page-dot-');
+      });
+
+      /// 第 [i] 個頁點的寬度。
+      double dotWidth(WidgetTester tester, int i) =>
+          tester.getSize(find.byKey(ValueKey('page-dot-$i'))).width;
+
       testWidgets('swipe left goes to the next image, right goes back', (
         tester,
       ) async {
@@ -1793,7 +1845,81 @@ void main() {
         expect(find.byType(ZoomableImageOverlay), findsOneWidget);
       });
 
-      testWidgets('single image: swipe does not throw', (tester) async {
+      testWidgets('page dots: one per image, selected one is wider', (
+        tester,
+      ) async {
+        final (skin, _) = await openTwoImages(tester);
+        expect(dots(), findsNWidgets(2));
+        expect(dotWidth(tester, 0), 18);
+        expect(dotWidth(tester, 1), 6);
+        await tester.drag(shown(skin), const Offset(-120, 0));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(dotWidth(tester, 0), 6);
+        expect(dotWidth(tester, 1), 18);
+      });
+
+      /// 第 [i] 個頁點的底色。
+      Color dotColor(WidgetTester tester, int i) =>
+          ((tester
+                      .widget<AnimatedContainer>(
+                        find.byKey(ValueKey('page-dot-$i')),
+                      )
+                      .decoration!
+                  as BoxDecoration)
+              .color)!;
+
+      for (final (name, theme) in [
+        ('light', buildLightTheme()),
+        ('dark', buildDarkTheme()),
+      ]) {
+        testWidgets('page dots sit on a dark pill readable over any image '
+            '($name)', (tester) async {
+          // 頁點直接畫在圖上，深色圖會吃掉 borderEmphasis 色的點；比照 ⋮ 鈕墊半透明黑底。
+          await openTwoImages(tester, theme: theme);
+          final pill = find.byKey(const ValueKey('page-dots-scrim'));
+          expect(pill, findsOneWidget);
+          for (final i in [0, 1]) {
+            expect(
+              find.descendant(
+                of: pill,
+                matching: find.byKey(ValueKey('page-dot-$i')),
+              ),
+              findsOneWidget,
+            );
+          }
+          final decoration =
+              tester.widget<DecoratedBox>(pill).decoration as ShapeDecoration;
+          expect(decoration.color, Colors.black.withValues(alpha: 0.4));
+          expect(dotColor(tester, 0), theme.colorScheme.primary);
+          expect(dotColor(tester, 1), Colors.white70);
+        });
+      }
+
+      /// 頁點的半透明底。
+      Finder pill() => find.byKey(const ValueKey('page-dots-scrim'));
+
+      testWidgets('tap on the page-dots pill still opens zoom', (tester) async {
+        // 頁點墊了底色但不接手勢，點在上面仍要放大圖片。
+        await openTwoImages(tester);
+        await tester.tapAt(tester.getCenter(pill()));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(find.byType(ZoomableImageOverlay), findsOneWidget);
+      });
+
+      testWidgets('swipe starting on the page-dots pill switches the image', (
+        tester,
+      ) async {
+        final (_, icon) = await openTwoImages(tester);
+        await tester.dragFrom(tester.getCenter(pill()), const Offset(-120, 0));
+        await tester.pump();
+        expect(shown(icon), findsOneWidget);
+      });
+
+      testWidgets('single image: no dots, swipe does not throw', (
+        tester,
+      ) async {
         await tester.runAsync(() async {
           await container
               .read(itemImageIndexProvider.notifier)
@@ -1820,6 +1946,7 @@ void main() {
           resourceId: syntheticResourceIdForName('Weapon'),
           url: iconUrl,
         );
+        expect(dots(), findsNothing);
         await tester.drag(shown(icon), const Offset(-120, 0));
         await tester.drag(shown(icon), const Offset(120, 0));
         await tester.pump();

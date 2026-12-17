@@ -314,7 +314,8 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
   }
 
   /// 圖片區：依當前 chip 狀態顯示內容（ready→可縮放圖／loading→spinner／failed→重試），
-  /// 外包左右滑換圖手勢（跨時裝連續滑）；[index]／[count] 為目前張數位置。
+  /// 外包左右滑換圖手勢（跨時裝連續滑），多於一張時底部疊頁點；[index]／[count] 為
+  /// 目前張數位置。
   Widget _buildCurrentImageArea(
     BuildContext context,
     _ImageChipEntry current, {
@@ -326,7 +327,25 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       onHorizontalDragStart: (_) => _swipeDx = 0,
       onHorizontalDragUpdate: (d) => _swipeDx += d.delta.dx,
       onHorizontalDragEnd: (d) => _onSwipeEnd(d, index, count),
-      child: _buildImageState(context, current),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          _buildImageState(context, current),
+          if (count > 1)
+            Positioned(
+              left: AppSpacing.s,
+              right: AppSpacing.s,
+              bottom: AppSpacing.s,
+              child: IgnorePointer(
+                // 圖多時（角色連時裝二十多張）手機直向放不下，整排等比縮小。
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: _PageDots(count: count, index: index),
+                ),
+              ),
+            ),
+        ],
+      ),
     );
   }
 
@@ -780,8 +799,8 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       mainAxisSize: current != null ? MainAxisSize.max : MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        // 兩列頁籤本身已有 48 觸控高度，列間不再另外留白。
         for (final (i, bar) in chipBars.indexed) ...[
-          if (i > 0) const SizedBox(height: AppSpacing.s),
           // 兩欄時沒有標題列，✕ 改放右欄頂列、接在第一列頁籤的 › 之後。
           if (twoColumn && i == 0)
             Row(
@@ -1020,6 +1039,57 @@ class _ScrollHintBoxState extends State<_ScrollHintBox> {
             ),
           ],
         ],
+      ),
+    );
+  }
+}
+
+/// 圖片區底部的頁點：選中者寬 18、主色，其餘 6x6、白色；墊在半透明黑底膠囊上。
+class _PageDots extends StatelessWidget {
+  /// 建立 [_PageDots]。
+  const _PageDots({required this.count, required this.index});
+
+  /// 頁點總數（圖片張數）。
+  final int count;
+
+  /// 選中的頁點索引。
+  final int index;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    // 頁點直接疊在圖上，深淺圖都要看得清楚：比照圖上 ⋮ 鈕用半透明黑底，不跟主題變。
+    return Center(
+      child: DecoratedBox(
+        key: const ValueKey('page-dots-scrim'),
+        decoration: ShapeDecoration(
+          color: Colors.black.withValues(alpha: 0.4),
+          shape: const StadiumBorder(),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(5),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var i = 0; i < count; i++)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: AnimatedContainer(
+                    key: ValueKey('page-dot-$i'),
+                    duration: const Duration(milliseconds: 150),
+                    width: i == index ? 18 : 6,
+                    height: 6,
+                    decoration: BoxDecoration(
+                      color: i == index
+                          ? theme.colorScheme.primary
+                          : Colors.white70,
+                      borderRadius: BorderRadius.circular(3),
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }
