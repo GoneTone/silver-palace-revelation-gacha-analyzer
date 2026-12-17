@@ -12,7 +12,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 WIDTH, HEIGHT = 800, 320
-LINES = (("Wuthering Waves", "roboto-medium.ttf", 68), ("Convene Gacha Analyzer", "roboto-regular.ttf", 54))
+LINES = (("Silver Palace", "roboto-medium.ttf", 68), ("Revelation Gacha Analyzer", "roboto-regular.ttf", 54))
 # (標題色, 副標色)：對應 lib/theme/tokens.dart 的 textSecondary／textMuted。
 THEMES = {
     "assets/splash/branding.png": ("#2C3245", "#6A7080"),

@@ -19,10 +19,10 @@ OUT = Path(__file__).resolve().parent.parent / 'docs' / 'images' / 'play-store'
 FONTS = Path('C:/Windows/Fonts')
 # 語言：(名稱, for 遊戲名, 標語, 名稱字型, 標語字型)
 VARIANTS = {
-    'en': ('Convene Analyzer', 'for WuWa', 'Convene stats · Pity tracking · 5★ timeline', 'segoeuib.ttf', 'msjhbd.ttc'),
-    'zh-TW': ('喚取卡池分析', 'for 鳴潮', '喚取記錄統計・保底進度・5★ 時間軸', 'msjhbd.ttc', 'msjhbd.ttc'),
-    'ja': ('集音分析', 'for 鳴潮', '集音履歴の統計・天井の進捗・★5 タイムライン', 'YuGothB.ttc', 'YuGothB.ttc'),
-    'zh-CN': ('唤取卡池分析', 'for 鸣潮', '唤取记录统计・保底进度・5★ 时间轴', 'msyhbd.ttc', 'msyhbd.ttc'),
+    'en': ('Revelation Analyzer', 'for Silver Palace', 'Revelation stats · Pity tracking · 5★ timeline', 'segoeuib.ttf', 'msjhbd.ttc'),
+    'zh-TW': ('破幕卡池分析', 'for 白銀之城', '破幕紀錄統計・保底進度・5★ 時間軸', 'msjhbd.ttc', 'msjhbd.ttc'),
+    'ja': ('撃幕分析', 'for 白銀の城', '撃幕履歴の統計・天井の進捗・★5 タイムライン', 'YuGothB.ttc', 'YuGothB.ttc'),
+    'zh-CN': ('破幕卡池分析', 'for 白银之城', '破幕记录统计・保底进度・5★ 时间轴', 'msyhbd.ttc', 'msyhbd.ttc'),
 }
 W, H = 1024, 500
 ICON_SIZE, ICON_X, ICON_Y = 400, 40, 50
