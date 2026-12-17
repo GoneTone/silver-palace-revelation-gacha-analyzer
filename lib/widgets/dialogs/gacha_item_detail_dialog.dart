@@ -768,6 +768,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
     final imageBar = groups.length < chipEntries.length
         ? GalleryChipBar(
             key: const ValueKey('gallery-image-bar'),
+            secondary: true,
             labels: [
               for (final e in chipEntries.sublist(groupStart, groupEnd))
                 e.label,
@@ -799,7 +800,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       mainAxisSize: current != null ? MainAxisSize.max : MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 兩列頁籤本身已有 48 觸控高度，列間不再另外留白。
+        // 第一列自帶 48 觸控高度、第二列是較矮的子頁籤列，列間不再另外留白。
         for (final (i, bar) in chipBars.indexed) ...[
           // 兩欄時沒有標題列，✕ 改放右欄頂列、接在第一列頁籤的 › 之後。
           if (twoColumn && i == 0)

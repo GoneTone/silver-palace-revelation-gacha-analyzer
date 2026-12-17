@@ -14,6 +14,9 @@ const double _chipFadeWidth = 24;
 /// 箭頭欄與中間頁籤捲動區之間的水平間距，讓箭頭與標籤拉開一點呼吸空間。
 const double _arrowGap = 6;
 
+/// 子頁籤列的高度：比主頁籤列（48 觸控高度）矮，讓兩層頁籤貼近。
+const double _secondaryBarHeight = 32;
+
 /// 單行可水平捲動的頁籤列：左箭頭、可捲動 ChoiceChip 列（含邊緣 fade）、右箭頭。
 ///
 /// 三欄固定排版，箭頭獨立欄位不會遮住邊緣頁籤。箭頭由「選中索引是否在頭／尾」
@@ -29,6 +32,7 @@ class GalleryChipBar extends StatefulWidget {
     required this.labels,
     required this.selectedIndex,
     required this.onSelected,
+    this.secondary = false,
   });
 
   /// 各頁籤的顯示文字，順序即顯示順序。
@@ -39,6 +43,9 @@ class GalleryChipBar extends StatefulWidget {
 
   /// 切換頁籤時的回呼，參數為新選中的索引。
   final ValueChanged<int> onSelected;
+
+  /// 為 true 時是兩層頁籤的第二層：選中改淡金底、未選中無框淡底、字小一號、整列較矮。
+  final bool secondary;
 
   @override
   State<GalleryChipBar> createState() => _GalleryChipBarState();
@@ -128,12 +135,14 @@ class _GalleryChipBarState extends State<GalleryChipBar> {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = Theme.of(context).gacha;
+    final theme = Theme.of(context);
+    final tokens = theme.gacha;
     final l = AppLocalizations.of(context)!;
     final selected = widget.selectedIndex;
     final lastIndex = widget.labels.length - 1;
+    final secondary = widget.secondary;
 
-    return Row(
+    final bar = Row(
       children: [
         SizedBox(
           width: _arrowSlotWidth,
@@ -176,12 +185,33 @@ class _GalleryChipBarState extends State<GalleryChipBar> {
                           Padding(
                             key: _keys[i],
                             padding: const EdgeInsetsDirectional.only(end: 8),
-                            child: ChoiceChip(
-                              label: Text(widget.labels[i]),
-                              selected: i == selected,
-                              showCheckmark: false,
-                              onSelected: (_) => widget.onSelected(i),
-                            ),
+                            child: secondary
+                                ? ChoiceChip(
+                                    label: Text(widget.labels[i]),
+                                    selected: i == selected,
+                                    showCheckmark: false,
+                                    onSelected: (_) => widget.onSelected(i),
+                                    selectedColor: theme.colorScheme.primary
+                                        .withValues(alpha: 0.18),
+                                    backgroundColor: tokens.textPrimary
+                                        .withValues(alpha: 0.05),
+                                    side: BorderSide.none,
+                                    labelStyle: TextStyle(
+                                      fontSize: 13,
+                                      color: i == selected
+                                          ? theme.colorScheme.primary
+                                          : tokens.textSecondary,
+                                    ),
+                                    visualDensity: VisualDensity.compact,
+                                    materialTapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                  )
+                                : ChoiceChip(
+                                    label: Text(widget.labels[i]),
+                                    selected: i == selected,
+                                    showCheckmark: false,
+                                    onSelected: (_) => widget.onSelected(i),
+                                  ),
                           ),
                       ],
                     ),
@@ -228,5 +258,7 @@ class _GalleryChipBarState extends State<GalleryChipBar> {
         ),
       ],
     );
+    // 子頁籤列限高；箭頭的 48 觸控區在這列會被壓成列高。
+    return secondary ? SizedBox(height: _secondaryBarHeight, child: bar) : bar;
   }
 }

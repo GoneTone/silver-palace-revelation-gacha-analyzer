@@ -198,4 +198,75 @@ void main() {
       expect(size.height, greaterThanOrEqualTo(44));
     }
   }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+  group('secondary bar', () {
+    /// 以子頁籤樣式渲染三個頁籤，選中第二個。
+    Future<void> pumpSecondary(WidgetTester tester) async {
+      await tester.pumpWidget(
+        _wrap(
+          GalleryChipBar(
+            labels: const ['A', 'B', 'C'],
+            selectedIndex: 1,
+            onSelected: (_) {},
+            secondary: true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    /// 文字為 [label] 的頁籤。
+    ChoiceChip chip(WidgetTester tester, String label) =>
+        tester.widget<ChoiceChip>(
+          find.ancestor(
+            of: find.text(label),
+            matching: find.byType(ChoiceChip),
+          ),
+        );
+
+    testWidgets('selected chip has a pale accent fill, others no border', (
+      tester,
+    ) async {
+      await pumpSecondary(tester);
+      final accent = buildDarkTheme().colorScheme.primary;
+      expect(chip(tester, 'B').selectedColor, accent.withValues(alpha: 0.18));
+      expect(chip(tester, 'A').side, BorderSide.none);
+      expect(chip(tester, 'A').labelStyle?.fontSize, 13);
+    });
+
+    for (final platform in [TargetPlatform.android, TargetPlatform.windows]) {
+      testWidgets('is shorter than the primary bar ($platform)', (
+        tester,
+      ) async {
+        tester.view.physicalSize = platform == TargetPlatform.android
+            ? const Size(360, 800)
+            : const Size(1280, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        await pumpSecondary(tester);
+        expect(tester.takeException(), isNull);
+        expect(
+          tester.getSize(find.byType(GalleryChipBar)).height,
+          lessThanOrEqualTo(32),
+        );
+      }, variant: TargetPlatformVariant.only(platform));
+    }
+
+    testWidgets('arrows still switch tabs', (tester) async {
+      int? picked;
+      await tester.pumpWidget(
+        _wrap(
+          GalleryChipBar(
+            labels: const ['A', 'B', 'C'],
+            selectedIndex: 1,
+            onSelected: (i) => picked = i,
+            secondary: true,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.byIcon(Icons.arrow_right));
+      expect(picked, 2);
+    });
+  });
 }

@@ -701,14 +701,26 @@ void main() {
         expect(pill.right, lessThanOrEqualTo(image.right));
       }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-      testWidgets('the two tab rows sit with no extra gap between them', (
-        tester,
-      ) async {
+      testWidgets('the second row uses the secondary style, close to the '
+          'first row', (tester) async {
         await openCinderella(tester);
+        expect(imageBar(tester).secondary, isTrue);
+        expect(groupBar(tester).secondary, isFalse);
+
+        /// 該列第一個頁籤看得到的外框（不含觸控區留白）。
+        Rect firstChip(Finder bar) => tester.getRect(
+          find
+              .descendant(
+                of: find
+                    .descendant(of: bar, matching: find.byType(ChoiceChip))
+                    .first,
+                matching: find.byType(Material),
+              )
+              .first,
+        );
         expect(
-          tester.getRect(imageBarFinder).top -
-              tester.getRect(groupBarFinder).bottom,
-          closeTo(0, 0.5),
+          firstChip(imageBarFinder).top - firstChip(groupBarFinder).bottom,
+          lessThanOrEqualTo(10),
         );
       });
 
