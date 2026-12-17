@@ -56,9 +56,23 @@ Map<String, ItemDetailL10n> parseItemPage(String html, {required String kind}) {
       : (doc.querySelectorAll('blockquote.quote[data-th]')..sort(
           (a, b) => _index(a, 'data-th').compareTo(_index(b, 'data-th')),
         ));
-  final images = doc.querySelectorAll(
-    isCharacter ? 'img.char-view-img' : 'img.motive-stage__img',
-  );
+  // 角色圖取「立繪與時裝」區：每套時裝一個 panel，內含服裝展示圖與補充畫廊。
+  final images = isCharacter
+      ? [
+          for (final panel in doc.querySelectorAll('.skin-panel'))
+            for (final img in panel.querySelectorAll(
+              '.skin-dossier__preview, .material-frame',
+            ))
+              (
+                img: img,
+                outfit: panel.querySelector('.skin-dossier__name[data-t]'),
+                desc: panel.querySelector('.skin-dossier__desc[data-th]'),
+              ),
+        ]
+      : [
+          for (final img in doc.querySelectorAll('img.motive-stage__img'))
+            (img: img, outfit: null, desc: null),
+        ];
 
   if (titleEl == null &&
       tagParts.isEmpty &&
@@ -75,6 +89,31 @@ Map<String, ItemDetailL10n> parseItemPage(String html, {required String kind}) {
     return _translate(i18n, lang, _index(el, html ? 'data-th' : 'data-t'), zh);
   }
 
+  /// 組網站語言 [lang]（null 為簡中）的一張圖庫圖片；角色的分組是時裝名稱，
+  /// 動機的分組是標題的第二段（「初始」「心謎揭示」）。
+  ItemGalleryImage? imageFor(
+    ({Element img, Element? outfit, Element? desc}) e,
+    String? lang,
+  ) {
+    final url = _imageUrl(e.img);
+    if (url == null) return null;
+    final rest = stripItemNamePrefix(_caption(e.img, i18n, lang));
+    final outfit = e.outfit;
+    if (outfit != null) {
+      return ItemGalleryImage(
+        url: url,
+        label: rest,
+        group: textOf(outfit, lang),
+      );
+    }
+    final i = rest.indexOf(' · ');
+    return ItemGalleryImage(
+      url: url,
+      label: i < 0 ? rest : stripItemNamePrefix(rest),
+      group: i < 0 ? '' : rest.substring(0, i),
+    );
+  }
+
   /// 組網站語言 [lang]（null 為簡中）的詳情。
   ItemDetailL10n detailFor(String? lang) => ItemDetailL10n(
     title: titleEl == null ? '' : textOf(titleEl, lang),
@@ -85,14 +124,12 @@ Map<String, ItemDetailL10n> parseItemPage(String html, {required String kind}) {
             : '${textOf(p.el, lang)} · ${p.value}',
     ],
     intro: introEls.map((e) => textOf(e, lang)).join('<br><br>'),
-    gallery: [
-      for (final img in images)
-        if (_imageUrl(img) case final url?)
-          ItemGalleryImage(
-            url: url,
-            label: stripItemNamePrefix(_caption(img, i18n, lang)),
-          ),
-    ],
+    gallery: [for (final e in images) ?imageFor(e, lang)],
+    groupDescriptions: {
+      for (final e in images)
+        if ((e.outfit, e.desc) case (final outfit?, final desc?))
+          textOf(outfit, lang): textOf(desc, lang),
+    },
   );
 
   final out = {

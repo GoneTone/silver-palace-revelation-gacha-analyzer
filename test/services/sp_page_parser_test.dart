@@ -37,13 +37,42 @@ void main() {
     expect(d['zh-Hant']!.title, '灰姑娘'); // page-i18n 為 0 → 退回簡中
     expect(d['zh-Hant']!.tags, ['燃燒', '兇手', '戰技輸出']);
     expect(d['zh-Hans']!.tags, ['燃烧', '凶手', '战技输出']);
-    expect(d['en']!.gallery, hasLength(15));
-    expect(
-      d['en']!.gallery.first.url,
-      'https://sp.csxylic.com/icons/Character/GachaResultCharacter/T_GachaResultCharacter_1501-full.webp',
+  });
+
+  test('groups character images by outfit with the outfit description', () {
+    final d = parseItemPage(
+      _fixture('character_1501.html'),
+      kind: kItemKindCharacter,
     );
-    expect(d['en']!.gallery.first.label, 'Cinderella · Illustration');
-    expect(d['zh-Hant']!.gallery.first.label, '灰姑娘 · 立繪');
+    final en = d['en']!;
+    expect(en.gallery, hasLength(22));
+    expect(en.gallery.map((g) => g.group).toSet().toList(), [
+      'Cinderella',
+      'Night of Enchantment',
+      'The New Assistant',
+    ]);
+    expect(en.gallery.where((g) => g.group == 'Cinderella'), hasLength(8));
+    expect(en.gallery.first.label, 'Apparel Preview');
+    expect(
+      en.gallery.first.url,
+      'https://sp.csxylic.com/icons/Character/SkinDisplayIcon/T_SkinDisplayIcon_1501.webp',
+    );
+    expect(
+      en.gallery.firstWhere((g) => g.url.contains('GachaResultCharacter')).url,
+      endsWith('T_GachaResultCharacter_1501-full.webp'),
+    );
+    expect(
+      en.groupDescriptions['Cinderella'],
+      startsWith("This character&#39;s usual attire"),
+    );
+    expect(
+      en.groupDescriptions['Night of Enchantment'],
+      startsWith('This is a night of magic.'),
+    );
+    final zhHant = d['zh-Hant']!;
+    expect(zhHant.gallery.first.group, '灰姑娘'); // page-i18n 為 0 → 退回簡中
+    expect(zhHant.gallery.first.label, '服裝展示');
+    expect(zhHant.groupDescriptions['灰姑娘'], startsWith('該角色最常用的穿著'));
   });
 
   test('parses a motive page with stat value and both stories', () {
@@ -56,7 +85,10 @@ void main() {
     expect(d['zh-Hant']!.intro, startsWith('「多實用的舊圍裙！')); // 索引 1 在前
     expect(d['zh-Hant']!.intro, contains('<br><br>「十二點的鐘聲')); // 索引 5 在後
     expect(d['zh-Hant']!.gallery, hasLength(7));
-    expect(d['zh-Hant']!.gallery.first.label, '初始 · 大圖');
+    expect(d['zh-Hant']!.gallery.first.group, '初始');
+    expect(d['zh-Hant']!.gallery.first.label, '大圖');
+    expect(d['zh-Hant']!.gallery.last.group, '心謎揭示');
+    expect(d['zh-Hant']!.groupDescriptions, isEmpty);
     expect(
       d['zh-Hant']!.gallery.first.url,
       'https://sp.csxylic.com/icons/Character/Bg/T_Icon_CharacterWeapon_BG_12052002-full.webp',
@@ -69,7 +101,9 @@ void main() {
     ).replaceAll(RegExp(r' data-lightbox-original="[^"]*"'), '');
     final d = parseItemPage(html, kind: kItemKindCharacter);
     expect(
-      d['en']!.gallery.first.url,
+      d['en']!.gallery
+          .firstWhere((g) => g.url.contains('GachaResultCharacter'))
+          .url,
       'https://sp.csxylic.com/icons/Character/GachaResultCharacter/T_GachaResultCharacter_1501.webp',
     );
   });
@@ -92,7 +126,8 @@ void main() {
     final d = parseItemPage(html, kind: kItemKindCharacter);
     expect(d['zh-Hans']!.title, '灰姑娘');
     expect(d['en']!.title, '灰姑娘');
-    expect(d['en']!.gallery.first.label, '灰姑娘 · 立绘');
+    expect(d['en']!.gallery.first.group, '灰姑娘');
+    expect(d['en']!.gallery.first.label, '服装展示');
   });
 
   test('stripItemNamePrefix drops the first segment only', () {

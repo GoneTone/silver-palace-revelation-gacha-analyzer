@@ -132,7 +132,9 @@ void main() {
   testWidgets('item data section credits the source site', (tester) async {
     final l = await pumpSettings(tester, const Size(1280, 800));
     expect(
-      find.text('物品圖示與詳情來自 sp.csxylic.com（非官方粉絲站）。遊戲素材版權歸 HappyElements 所有。'),
+      find.text(
+        '物品圖示與詳情來自白銀之城 Wiki（sp.csxylic.com，非官方粉絲站）。遊戲素材版權歸 HappyElements 所有。',
+      ),
       findsOneWidget,
     );
     expect(l.itemDataSourceNote, isNotEmpty);

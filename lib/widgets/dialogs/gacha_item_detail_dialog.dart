@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_html/flutter_html.dart';
@@ -78,6 +79,12 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
 
   /// 水平滑動換圖的放手門檻：速度（dp/s）。
   static const double _swipeVelocity = 300;
+
+  /// 單欄時裝說明的高度上限（名稱＋約四行介紹）；超過時說明自帶捲動。
+  static const double _captionMaxHeight = 120;
+
+  /// 單欄時裝說明最多佔圖片區的比例，矮視窗下仍留大部分高度給圖片。
+  static const double _captionMaxFraction = 0.4;
 
   /// 當前選中 chip 的 index；超出範圍由 `clampedIndex` 收斂。
   int _selectedIndex = 0;
@@ -307,7 +314,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
   }
 
   /// 圖片區：依當前 chip 狀態顯示內容（ready→可縮放圖／loading→spinner／failed→重試），
-  /// 外包左右滑換圖手勢，多於一張時底部疊頁點；[index]／[count] 為目前張數位置。
+  /// 外包左右滑換圖手勢（跨時裝連續滑）；[index]／[count] 為目前張數位置。
   Widget _buildCurrentImageArea(
     BuildContext context,
     _ImageChipEntry current, {
@@ -319,21 +326,37 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       onHorizontalDragStart: (_) => _swipeDx = 0,
       onHorizontalDragUpdate: (d) => _swipeDx += d.delta.dx,
       onHorizontalDragEnd: (d) => _onSwipeEnd(d, index, count),
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          _buildImageState(context, current),
-          if (count > 1)
-            Positioned(
-              left: 0,
-              right: 0,
-              bottom: AppSpacing.s,
-              child: IgnorePointer(
-                child: _PageDots(count: count, index: index),
-              ),
-            ),
-        ],
-      ),
+      child: _buildImageState(context, current),
+    );
+  }
+
+  /// 時裝說明：時裝名稱（粗體）＋服裝介紹 HTML；[scrollable] 為 true（單欄、外層限高）
+  /// 時整段自帶捲動提示，false（兩欄）時完整展開、交給左欄整欄捲動。
+  Widget _buildGroupCaption(
+    ThemeData theme,
+    String name,
+    String description, {
+    required bool scrollable,
+  }) {
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          name,
+          style: theme.textTheme.titleSmall?.copyWith(
+            color: theme.gacha.textPrimary,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        _detailHtml(theme, description),
+      ],
+    );
+    return Padding(
+      key: const ValueKey('gallery-caption'),
+      padding: const EdgeInsets.only(top: AppSpacing.m),
+      child: scrollable ? _ScrollHintBox(child: body) : body,
     );
   }
 
@@ -519,11 +542,25 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       if (f.existsSync()) iconFile = f;
     }
 
-    // chip 順序：圖庫（依序）→ Icon（永遠最後）。
+    // chip 順序：圖庫（依序）→ Icon（永遠最後）。所有圖攤平成一串供連續滑動；
+    // 相鄰同時裝的圖歸成一組當第一列頁籤，沒有時裝的圖與 Icon 各自一組。
     final chipEntries = <_ImageChipEntry>[];
+    final groups = <_ChipGroup>[];
     for (final image in galleryImages) {
       if (image.url.isEmpty) continue;
       // 網站圖片沒有標題時用第幾張當 chip 文字。
+      final label = image.label.isNotEmpty
+          ? image.label
+          : '${chipEntries.length + 1}';
+      if (image.group.isEmpty || groups.lastOrNull?.name != image.group) {
+        groups.add(
+          _ChipGroup(
+            name: image.group,
+            label: image.group.isEmpty ? label : image.group,
+            start: chipEntries.length,
+          ),
+        );
+      }
       final f = itemIllustrationCacheFile(
         baseDir: cacheDir,
         resourceId: record.resourceId,
@@ -531,22 +568,29 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
       );
       chipEntries.add(
         _ImageChipEntry(
-          label: image.label.isNotEmpty
-              ? image.label
-              : '${chipEntries.length + 1}',
+          label: label,
           url: image.url,
           file: f,
           kind: _ChipKind.gallery,
+          group: groups.length - 1,
         ),
       );
     }
     if (iconFile != null) {
+      groups.add(
+        _ChipGroup(
+          name: '',
+          label: l.galleryIconLabel,
+          start: chipEntries.length,
+        ),
+      );
       chipEntries.add(
         _ImageChipEntry(
           label: l.galleryIconLabel,
           url: iconUrl ?? '',
           file: iconFile,
           kind: _ChipKind.icon,
+          group: groups.length - 1,
         ),
       );
     }
@@ -687,36 +731,92 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
         ),
       ],
     );
-    final chipBar = chipEntries.length > 1
+    // 兩層頁籤：第一列是時裝（含 Icon），第二列是目前這套的各張圖。
+    final groupIndex = current?.group ?? 0;
+    final groupStart = groups.isEmpty ? 0 : groups[groupIndex].start;
+    final groupEnd = groupIndex + 1 < groups.length
+        ? groups[groupIndex + 1].start
+        : chipEntries.length;
+    final groupBar = groups.length > 1
         ? GalleryChipBar(
-            labels: [for (final e in chipEntries) e.label],
-            selectedIndex: clampedIndex,
-            onSelected: (i) => setState(() => _selectedIndex = i),
+            key: const ValueKey('gallery-group-bar'),
+            labels: [for (final g in groups) g.label],
+            selectedIndex: groupIndex,
+            onSelected: (i) => setState(() => _selectedIndex = groups[i].start),
           )
         : null;
+    // 只要有一組多於一張（組數少於張數）就固定顯示第二列，切換時裝時圖片區高度不跳動。
+    final imageBar = groups.length < chipEntries.length
+        ? GalleryChipBar(
+            key: const ValueKey('gallery-image-bar'),
+            labels: [
+              for (final e in chipEntries.sublist(groupStart, groupEnd))
+                e.label,
+            ],
+            selectedIndex: clampedIndex - groupStart,
+            onSelected: (i) => setState(() => _selectedIndex = groupStart + i),
+          )
+        : null;
+    final chipBars = [?groupBar, ?imageBar];
+    final groupName = groups.isEmpty ? '' : groups[groupIndex].name;
+    final groupDescription = detail?.groupDescriptions[groupName] ?? '';
+    final caption = groupName.isNotEmpty && groupDescription.trim().isNotEmpty
+        ? _buildGroupCaption(
+            theme,
+            groupName,
+            groupDescription,
+            scrollable: !twoColumn,
+          )
+        : null;
+    final imageArea = current == null
+        ? null
+        : _buildCurrentImageArea(
+            context,
+            current,
+            index: clampedIndex,
+            count: chipEntries.length,
+          );
     final gallery = Column(
       mainAxisSize: current != null ? MainAxisSize.max : MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // 兩欄時沒有標題列，✕ 改放右欄頂列、接在頁籤列的 › 之後。
-        if (twoColumn)
-          Row(
-            children: [
-              Expanded(child: chipBar ?? const SizedBox.shrink()),
-              const AppDialogCloseButton(),
-            ],
-          )
-        else
-          ?chipBar,
-        if (chipBar != null) const SizedBox(height: AppSpacing.m),
+        for (final (i, bar) in chipBars.indexed) ...[
+          if (i > 0) const SizedBox(height: AppSpacing.s),
+          // 兩欄時沒有標題列，✕ 改放右欄頂列、接在第一列頁籤的 › 之後。
+          if (twoColumn && i == 0)
+            Row(
+              children: [
+                Expanded(child: bar),
+                const AppDialogCloseButton(),
+              ],
+            )
+          else
+            bar,
+        ],
+        if (twoColumn && chipBars.isEmpty)
+          const Row(children: [Spacer(), AppDialogCloseButton()]),
+        if (chipBars.isNotEmpty) const SizedBox(height: AppSpacing.m),
         if (current != null)
           Expanded(
-            child: _buildCurrentImageArea(
-              context,
-              current,
-              index: clampedIndex,
-              count: chipEntries.length,
-            ),
+            child: caption == null || twoColumn
+                ? imageArea!
+                : LayoutBuilder(
+                    builder: (context, constraints) => Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Expanded(child: imageArea!),
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: math.min(
+                              _captionMaxHeight,
+                              constraints.maxHeight * _captionMaxFraction,
+                            ),
+                          ),
+                          child: caption,
+                        ),
+                      ],
+                    ),
+                  ),
           ),
       ],
     );
@@ -760,7 +860,20 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
                     child: _ScrollHintBox(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [header],
+                        children: [
+                          header,
+                          if (caption != null) ...[
+                            // 上方留白與 caption 自帶的 top padding 對稱。
+                            Padding(
+                              padding: const EdgeInsets.only(top: AppSpacing.m),
+                              child: Divider(
+                                height: 1,
+                                color: tokens.borderSubtle,
+                              ),
+                            ),
+                            caption,
+                          ],
+                        ],
                       ),
                     ),
                   ),
@@ -912,57 +1025,6 @@ class _ScrollHintBoxState extends State<_ScrollHintBox> {
   }
 }
 
-/// 圖片區底部的頁點：選中者寬 18、主色，其餘 6x6、白色；墊在半透明黑底膠囊上。
-class _PageDots extends StatelessWidget {
-  /// 建立 [_PageDots]。
-  const _PageDots({required this.count, required this.index});
-
-  /// 頁點總數（圖片張數）。
-  final int count;
-
-  /// 選中的頁點索引。
-  final int index;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    // 頁點直接疊在圖上，深淺圖都要看得清楚：比照圖上 ⋮ 鈕用半透明黑底，不跟主題變。
-    return Center(
-      child: DecoratedBox(
-        key: const ValueKey('page-dots-scrim'),
-        decoration: ShapeDecoration(
-          color: Colors.black.withValues(alpha: 0.4),
-          shape: const StadiumBorder(),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(5),
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (var i = 0; i < count; i++)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: AnimatedContainer(
-                    key: ValueKey('page-dot-$i'),
-                    duration: const Duration(milliseconds: 150),
-                    width: i == index ? 18 : 6,
-                    height: 6,
-                    decoration: BoxDecoration(
-                      color: i == index
-                          ? theme.colorScheme.primary
-                          : Colors.white70,
-                      borderRadius: BorderRadius.circular(3),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 /// chip 類別 — icon 永遠 ready（已快取），圖庫圖走 lazy。
 enum _ChipKind {
   /// 網站詳情頁的圖片（URL 取自 per-lang 詳情 [ItemDetailL10n.gallery]，lazy 下載）。
@@ -980,6 +1042,7 @@ class _ImageChipEntry {
     required this.url,
     required this.file,
     required this.kind,
+    required this.group,
   });
 
   /// chip 顯示文字。
@@ -993,6 +1056,28 @@ class _ImageChipEntry {
 
   /// chip 類別。
   final _ChipKind kind;
+
+  /// 所屬第一列頁籤（[_ChipGroup]）的索引。
+  final int group;
+}
+
+/// 內部：第一列頁籤的一組圖（同一套時裝、動機的初始／心謎揭示，或單張圖、Icon）。
+class _ChipGroup {
+  /// 建立 [_ChipGroup]。
+  const _ChipGroup({
+    required this.name,
+    required this.label,
+    required this.start,
+  });
+
+  /// 網站的分組名稱（時裝名稱等）；沒有分組的單張圖與 Icon 為空字串。
+  final String name;
+
+  /// 第一列頁籤文字：分組名稱，沒有分組時用該張圖的標籤。
+  final String label;
+
+  /// 這組第一張圖在攤平 chip 清單中的索引。
+  final int start;
 }
 
 /// 顯示 [GachaItemDetailDialog]。

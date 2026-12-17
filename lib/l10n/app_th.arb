@@ -657,9 +657,9 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from sp.csxylic.com, an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
   "@itemDataSourceNote": {
-    "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
+    "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
   "settingsRefreshItemDataTitle": "อัปเดตข้อมูลไอเทม",
   "@settingsRefreshItemDataTitle": {
@@ -1131,9 +1131,9 @@
   "@actionZoomOut": {
     "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
   },
-  "actionViewOnSite": "View on sp.csxylic.com",
+  "actionViewOnSite": "ดูบน Silver Palace Wiki",
   "@actionViewOnSite": {
-    "description": "Item detail dialog actions: external link button to open the item's page on sp.csxylic.com, an unofficial fan site. 'sp.csxylic.com' is a site name, do not translate."
+    "description": "Item detail dialog actions: external link button to open the item's page on the site, an unofficial fan site. Uses the site's own name in that language (zh-Hant 白銀之城 Wiki, zh-Hans 白银之城 Wiki, en/de/fr/th Silver Palace Wiki, ja シルバーパレス Wiki, ko 실버 팰리스 Wiki, es Palacio Argenta Wiki, pt Palácio de Prata Wiki, ru Серебряный дворец Wiki); other languages use Silver Palace Wiki."
   },
   "actionOpenWirelessDebugging": "เปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi",
   "@actionOpenWirelessDebugging": {

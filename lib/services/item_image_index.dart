@@ -8,22 +8,30 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.da
 /// 詳情視窗圖庫裡的一張圖：原尺寸圖片網址與標題（例如「灰姑娘 · 立繪」）。
 class ItemGalleryImage {
   /// 建立 [ItemGalleryImage]。
-  const ItemGalleryImage({required this.url, required this.label});
+  const ItemGalleryImage({
+    required this.url,
+    required this.label,
+    this.group = '',
+  });
 
   /// 圖片網址（網站的原尺寸檔，沒有時是一般尺寸）。
   final String url;
 
-  /// 圖片標題，已去掉物品名稱那一段。
+  /// 圖片名稱（例如「胸像」），已去掉物品名稱與分組那幾段。
   final String label;
+
+  /// 所屬分組：角色為時裝名稱，動機為「初始」「心謎揭示」；空字串表示未分組。
+  final String group;
 
   /// 由 storage JSON 還原。
   factory ItemGalleryImage.fromJson(Map<String, dynamic> j) => ItemGalleryImage(
     url: j['url'] as String? ?? '',
     label: j['label'] as String? ?? '',
+    group: j['group'] as String? ?? '',
   );
 
   /// 寫入 storage JSON。
-  Map<String, dynamic> toJson() => {'url': url, 'label': label};
+  Map<String, dynamic> toJson() => {'url': url, 'label': label, 'group': group};
 }
 
 /// 單一語言的詳情視窗內容（持久化於 index）。
@@ -34,6 +42,7 @@ class ItemDetailL10n {
     required this.tags,
     required this.intro,
     required this.gallery,
+    this.groupDescriptions = const {},
   });
 
   /// 角色稱號（例如「灰姑娘」）；動機為空字串。
@@ -45,8 +54,11 @@ class ItemDetailL10n {
   /// 介紹（角色簡介；動機為兩段故事以 `<br><br>` 串起，可能含 HTML）。
   final String intro;
 
-  /// 圖庫圖片，依網站頁面上的順序。
+  /// 圖庫圖片，依網站頁面上的順序；同一分組的圖片相鄰。
   final List<ItemGalleryImage> gallery;
+
+  /// 分組名稱 → 說明（角色為服裝介紹，可能含 HTML）；沒有說明的分組不在裡面。
+  final Map<String, String> groupDescriptions;
 
   /// 由 storage JSON 還原；舊格式的欄位會被忽略。
   factory ItemDetailL10n.fromJson(Map<String, dynamic> j) => ItemDetailL10n(
@@ -59,6 +71,11 @@ class ItemDetailL10n {
             .map(ItemGalleryImage.fromJson)
             .toList() ??
         const [],
+    groupDescriptions:
+        (j['group_descriptions'] as Map<String, dynamic>?)?.map(
+          (k, v) => MapEntry(k, v as String? ?? ''),
+        ) ??
+        const {},
   );
 
   /// 寫入 storage JSON。
@@ -67,6 +84,7 @@ class ItemDetailL10n {
     'tags': tags,
     'intro': intro,
     'gallery': gallery.map((g) => g.toJson()).toList(),
+    'group_descriptions': groupDescriptions,
   };
 }
 

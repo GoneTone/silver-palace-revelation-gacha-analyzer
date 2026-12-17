@@ -514,15 +514,19 @@ void main() {
         detail: fixtureDetail('character_1501.html', kItemKindCharacter, 'en'),
       );
       expect(find.text('Ashley'), findsOneWidget);
-      expect(find.text('Cinderella'), findsOneWidget);
+      // 稱號在標題區、排在最前；後面還有時裝頁籤與服裝說明的同名文字。
+      expect(find.text('Cinderella'), findsWidgets);
       expect(
-        tester.getRect(find.text('Cinderella')).top,
+        tester.getRect(find.text('Cinderella').first).top,
         greaterThanOrEqualTo(tester.getRect(find.text('Ashley')).bottom),
       );
       for (final tag in ['5★', 'Ignis', 'Outlaw', 'Skill Striker']) {
         expect(_chipWithText(tag), findsOneWidget, reason: tag);
       }
-      expect(find.byType(Html), findsOneWidget);
+      expect(
+        tester.widget<Html>(find.byType(Html).first).data,
+        startsWith('A Gravelkin woman'),
+      );
     });
 
     testWidgets('shows stat tag and story for a motive', (tester) async {
@@ -545,27 +549,180 @@ void main() {
       );
     });
 
-    testWidgets(
-      'lists one gallery chip per image with the stripped label, then the icon',
-      (tester) async {
+    group('two-tier gallery tabs', () {
+      final groupBarFinder = find.byKey(const ValueKey('gallery-group-bar'));
+      final imageBarFinder = find.byKey(const ValueKey('gallery-image-bar'));
+      final captionFinder = find.byKey(const ValueKey('gallery-caption'));
+
+      /// 第一列（時裝＋圖示）頁籤。
+      GalleryChipBar groupBar(WidgetTester tester) =>
+          tester.widget<GalleryChipBar>(groupBarFinder);
+
+      /// 第二列（目前這套的各張圖）頁籤。
+      GalleryChipBar imageBar(WidgetTester tester) =>
+          tester.widget<GalleryChipBar>(imageBarFinder);
+
+      /// 以網站樣本開啟灰姑娘（英文）的詳情。
+      Future<void> openCinderella(WidgetTester tester) => openWith(
+        tester,
+        name: 'Ashley',
+        lang: 'en',
+        detail: fixtureDetail('character_1501.html', kItemKindCharacter, 'en'),
+      );
+
+      /// 在圖片區往左滑一張。
+      Future<void> swipeToNext(WidgetTester tester) async {
+        await tester.drag(
+          find.byType(CircularProgressIndicator),
+          const Offset(-120, 0),
+        );
+        await tester.pump();
+      }
+
+      testWidgets('first row lists the outfits then the icon, second row the '
+          'images of the current outfit', (tester) async {
+        await openCinderella(tester);
+        expect(groupBar(tester).labels, [
+          'Cinderella',
+          'Night of Enchantment',
+          'The New Assistant',
+          '圖示',
+        ]);
+        expect(groupBar(tester).selectedIndex, 0);
+        expect(imageBar(tester).labels, hasLength(8));
+        expect(imageBar(tester).labels.first, 'Apparel Preview');
+        expect(imageBar(tester).selectedIndex, 0);
+      });
+
+      testWidgets('choosing an outfit jumps to its first image', (
+        tester,
+      ) async {
+        await openCinderella(tester);
+        imageBar(tester).onSelected(3);
+        await tester.pump();
+        groupBar(tester).onSelected(1);
+        await tester.pump();
+        expect(groupBar(tester).selectedIndex, 1);
+        expect(imageBar(tester).labels, hasLength(7));
+        expect(imageBar(tester).selectedIndex, 0);
+      });
+
+      testWidgets('swiping past the last image of an outfit moves both rows', (
+        tester,
+      ) async {
+        await openCinderella(tester);
+        imageBar(tester).onSelected(7);
+        await tester.pump();
+        await swipeToNext(tester);
+        expect(groupBar(tester).selectedIndex, 1);
+        expect(imageBar(tester).selectedIndex, 0);
+      });
+
+      testWidgets('one column: outfit name and description under the image', (
+        tester,
+      ) async {
+        await openCinderella(tester);
+        expect(captionFinder, findsOneWidget);
+        expect(
+          find.descendant(of: captionFinder, matching: find.text('Cinderella')),
+          findsOneWidget,
+        );
+        expect(
+          tester
+              .widget<Html>(
+                find.descendant(of: captionFinder, matching: find.byType(Html)),
+              )
+              .data,
+          startsWith("This character's usual attire"),
+        );
+        expect(
+          tester.getRect(captionFinder).top,
+          greaterThanOrEqualTo(
+            tester.getRect(find.byType(CircularProgressIndicator)).bottom,
+          ),
+        );
+        groupBar(tester).onSelected(1);
+        await tester.pump();
+        expect(
+          find.descendant(
+            of: captionFinder,
+            matching: find.text('Night of Enchantment'),
+          ),
+          findsOneWidget,
+        );
+      });
+
+      testWidgets(
+        'two columns: the outfit caption sits in the details column',
+        (tester) async {
+          tester.view.physicalSize = const Size(1280, 800);
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(tester.view.reset);
+          await openCinderella(tester);
+          expect(
+            find.descendant(
+              of: find.byKey(const ValueKey('detail-info-column')),
+              matching: captionFinder,
+            ),
+            findsOneWidget,
+          );
+        },
+        variant: TargetPlatformVariant.only(TargetPlatform.windows),
+      );
+
+      testWidgets('the icon has no caption', (tester) async {
+        await openCinderella(tester);
+        groupBar(tester).onSelected(3);
+        await tester.pump();
+        expect(captionFinder, findsNothing);
+      });
+
+      testWidgets('motive images are grouped as initial and resolved', (
+        tester,
+      ) async {
+        await openWith(
+          tester,
+          name: '灰姑娘之謎',
+          lang: 'zh-Hant',
+          kind: kItemKindWeapon,
+          detail: fixtureDetail(
+            'motive_12052002.html',
+            kItemKindWeapon,
+            'zh-Hant',
+          ),
+        );
+        expect(groupBar(tester).labels, ['初始', '心謎揭示', '圖示']);
+        expect(imageBar(tester).labels.first, '大圖');
+        expect(captionFinder, findsNothing);
+      });
+
+      testWidgets('images without a group each get their own first-row tab', (
+        tester,
+      ) async {
         await openWith(
           tester,
           name: 'Ashley',
           lang: 'en',
-          detail: fixtureDetail(
-            'character_1501.html',
-            kItemKindCharacter,
-            'en',
+          detail: const ItemDetailL10n(
+            title: '',
+            tags: [],
+            intro: '',
+            gallery: [
+              ItemGalleryImage(
+                url: 'https://cdn.example.com/a.webp',
+                label: 'A',
+              ),
+              ItemGalleryImage(
+                url: 'https://cdn.example.com/b.webp',
+                label: '',
+              ),
+            ],
           ),
         );
-        final labels = tester
-            .widget<GalleryChipBar>(find.byType(GalleryChipBar))
-            .labels;
-        expect(labels, hasLength(16));
-        expect(labels.first, 'Cinderella · Illustration');
-        expect(labels.last, '圖示');
-      },
-    );
+        expect(groupBar(tester).labels, ['A', '2', '圖示']);
+        expect(imageBarFinder, findsNothing);
+      });
+    });
 
     testWidgets('opens the item page on sp.csxylic.com', (tester) async {
       final launcher = installFakeUrlLauncher();
@@ -580,7 +737,7 @@ void main() {
           gallery: [],
         ),
       );
-      await tester.tap(find.text('在 sp.csxylic.com 查看'));
+      await tester.tap(find.text('在白銀之城 Wiki 查看'));
       await tester.pump();
       expect(launcher.launched, ['https://sp.csxylic.com/characters/1501/']);
     });
@@ -649,7 +806,7 @@ void main() {
 
       expect(tester.takeException(), isNull);
       expect(find.text('Char'), findsOneWidget);
-      expect(find.text('在 sp.csxylic.com 查看'), findsOneWidget);
+      expect(find.text('在白銀之城 Wiki 查看'), findsOneWidget);
       expect(find.byType(Html), findsNothing);
       expect(_chipWithText('5★'), findsOneWidget);
     });
@@ -1328,7 +1485,7 @@ void main() {
           findsOneWidget,
         );
         final introTop = tester.getRect(intro()).top;
-        final siteLink = tester.getRect(find.text('在 sp.csxylic.com 查看'));
+        final siteLink = tester.getRect(find.text('在白銀之城 Wiki 查看'));
         final close = tester.getRect(find.text('關閉'));
 
         await tester.dragFrom(
@@ -1340,10 +1497,7 @@ void main() {
         final position = tester.state<ScrollableState>(scrollables).position;
         expect(position.pixels, greaterThan(0));
         expect(tester.getRect(intro()).top, lessThan(introTop));
-        expect(
-          tester.getRect(find.text('在 sp.csxylic.com 查看')).top,
-          siteLink.top,
-        );
+        expect(tester.getRect(find.text('在白銀之城 Wiki 查看')).top, siteLink.top);
         expect(tester.getRect(find.text('關閉')).top, close.top);
       }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
@@ -1557,16 +1711,6 @@ void main() {
       /// 圖片區目前顯示 [file] 的那張。
       Finder shown(File file) => find.byKey(ValueKey(file.path));
 
-      /// 頁點（key 為 `page-dot-N`）。
-      Finder dots() => find.byWidgetPredicate((w) {
-        final k = w.key;
-        return k is ValueKey<String> && k.value.startsWith('page-dot-');
-      });
-
-      /// 第 [i] 個頁點的寬度。
-      double dotWidth(WidgetTester tester, int i) =>
-          tester.getSize(find.byKey(ValueKey('page-dot-$i'))).width;
-
       testWidgets('swipe left goes to the next image, right goes back', (
         tester,
       ) async {
@@ -1649,81 +1793,7 @@ void main() {
         expect(find.byType(ZoomableImageOverlay), findsOneWidget);
       });
 
-      testWidgets('page dots: one per image, selected one is wider', (
-        tester,
-      ) async {
-        final (skin, _) = await openTwoImages(tester);
-        expect(dots(), findsNWidgets(2));
-        expect(dotWidth(tester, 0), 18);
-        expect(dotWidth(tester, 1), 6);
-        await tester.drag(shown(skin), const Offset(-120, 0));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 300));
-        expect(dotWidth(tester, 0), 6);
-        expect(dotWidth(tester, 1), 18);
-      });
-
-      /// 第 [i] 個頁點的底色。
-      Color dotColor(WidgetTester tester, int i) =>
-          ((tester
-                      .widget<AnimatedContainer>(
-                        find.byKey(ValueKey('page-dot-$i')),
-                      )
-                      .decoration!
-                  as BoxDecoration)
-              .color)!;
-
-      for (final (name, theme) in [
-        ('light', buildLightTheme()),
-        ('dark', buildDarkTheme()),
-      ]) {
-        testWidgets('page dots sit on a dark pill readable over any image '
-            '($name)', (tester) async {
-          // 頁點直接畫在圖上，深色圖會吃掉 borderEmphasis 色的點；比照 ⋮ 鈕墊半透明黑底。
-          await openTwoImages(tester, theme: theme);
-          final pill = find.byKey(const ValueKey('page-dots-scrim'));
-          expect(pill, findsOneWidget);
-          for (final i in [0, 1]) {
-            expect(
-              find.descendant(
-                of: pill,
-                matching: find.byKey(ValueKey('page-dot-$i')),
-              ),
-              findsOneWidget,
-            );
-          }
-          final decoration =
-              tester.widget<DecoratedBox>(pill).decoration as ShapeDecoration;
-          expect(decoration.color, Colors.black.withValues(alpha: 0.4));
-          expect(dotColor(tester, 0), theme.colorScheme.primary);
-          expect(dotColor(tester, 1), Colors.white70);
-        });
-      }
-
-      /// 頁點的半透明底。
-      Finder pill() => find.byKey(const ValueKey('page-dots-scrim'));
-
-      testWidgets('tap on the page-dots pill still opens zoom', (tester) async {
-        // 頁點墊了底色但不接手勢，點在上面仍要放大圖片。
-        await openTwoImages(tester);
-        await tester.tapAt(tester.getCenter(pill()));
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 100));
-        expect(find.byType(ZoomableImageOverlay), findsOneWidget);
-      });
-
-      testWidgets('swipe starting on the page-dots pill switches the image', (
-        tester,
-      ) async {
-        final (_, icon) = await openTwoImages(tester);
-        await tester.dragFrom(tester.getCenter(pill()), const Offset(-120, 0));
-        await tester.pump();
-        expect(shown(icon), findsOneWidget);
-      });
-
-      testWidgets('single image: no dots, swipe does not throw', (
-        tester,
-      ) async {
+      testWidgets('single image: swipe does not throw', (tester) async {
         await tester.runAsync(() async {
           await container
               .read(itemImageIndexProvider.notifier)
@@ -1750,7 +1820,6 @@ void main() {
           resourceId: syntheticResourceIdForName('Weapon'),
           url: iconUrl,
         );
-        expect(dots(), findsNothing);
         await tester.drag(shown(icon), const Offset(-120, 0));
         await tester.drag(shown(icon), const Offset(120, 0));
         await tester.pump();

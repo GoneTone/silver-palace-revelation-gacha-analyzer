@@ -420,9 +420,11 @@ void main() {
                 gallery: [
                   ItemGalleryImage(
                     url: 'https://sp.csxylic.com/icons/a-full.webp',
-                    label: '灰姑娘 · 立繪',
+                    label: '立繪',
+                    group: '魔法一夜',
                   ),
                 ],
+                groupDescriptions: {'魔法一夜': '接受命運之人的邀約'},
               ),
               'en': ItemDetailL10n(
                 title: 'Cinderella',
@@ -441,7 +443,9 @@ void main() {
       expect(zh.tags, ['燃燒', '兇手', '戰技輸出']);
       expect(zh.intro, '簡介');
       expect(zh.gallery.single.url, 'https://sp.csxylic.com/icons/a-full.webp');
-      expect(zh.gallery.single.label, '灰姑娘 · 立繪');
+      expect(zh.gallery.single.label, '立繪');
+      expect(zh.gallery.single.group, '魔法一夜');
+      expect(zh.groupDescriptions, {'魔法一夜': '接受命運之人的邀約'});
       expect(e.detailByLang['en']!.title, 'Cinderella');
       expect(e.detailByLang['en']!.gallery, isEmpty);
     });
