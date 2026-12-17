@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "ไม่ได้ตั้งค่า (ไม่แปลง)",
   "settingsDataLanguageUnify": "แปลงภาษาของข้อมูลตอนนี้",
   "settingsDataLanguageUnifying": "กำลังแปลง...",
-  "settingsDataLanguageUnifyDone": "แปลงแล้ว {converted} รายการ กู้คืน ID {backfilled} รายการ แปลงไม่ได้ {unresolved} รายการ",
+  "settingsDataLanguageUnifyDone": "แปลงแล้ว {converted} รายการ{fromTitle, plural, =0{} other{ (ในจำนวนนี้ {fromTitle} รายการเปลี่ยนจากฉายาเป็นชื่อจริง)}} แปลงไม่ได้ {unresolved} รายการ",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

@@ -325,13 +325,13 @@
   "settingsDataLanguageUnset": "未设定（不转换）",
   "settingsDataLanguageUnify": "立即转换数据语言",
   "settingsDataLanguageUnifying": "转换中...",
-  "settingsDataLanguageUnifyDone": "已转换 {converted} 笔，回查补 ID {backfilled} 笔，{unresolved} 笔无法转换。",
+  "settingsDataLanguageUnifyDone": "已转换 {converted} 笔{fromTitle, plural, =0{} other{（其中 {fromTitle} 笔由称号改回本名）}}，{unresolved} 笔无法转换。",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

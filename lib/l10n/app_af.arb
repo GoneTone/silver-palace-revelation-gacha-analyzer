@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Nie gestel nie (geen omskakeling)",
   "settingsDataLanguageUnify": "Skakel datataal nou om",
   "settingsDataLanguageUnifying": "Skakel om...",
-  "settingsDataLanguageUnifyDone": "Omgeskakel: {converted}, ID's herwin: {backfilled}, kon nie omskakel nie: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Omgeskakel: {converted}{fromTitle, plural, =0{} other{ (waarvan {fromTitle} van titel na regte naam)}}, kon nie omskakel nie: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

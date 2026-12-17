@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Nenastaveno (bez převodu)",
   "settingsDataLanguageUnify": "Převést jazyk dat nyní",
   "settingsDataLanguageUnifying": "Převádění...",
-  "settingsDataLanguageUnifyDone": "Převedeno: {converted}, obnovená ID: {backfilled}, nelze převést: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Převedeno: {converted}{fromTitle, plural, =0{} other{ (z toho {fromTitle} z titulu na skutečné jméno)}}, nelze převést: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

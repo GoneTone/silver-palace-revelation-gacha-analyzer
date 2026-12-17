@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "غير معيّنة (بلا تحويل)",
   "settingsDataLanguageUnify": "تحويل لغة البيانات الآن",
   "settingsDataLanguageUnifying": "جارٍ التحويل...",
-  "settingsDataLanguageUnifyDone": "تم التحويل: {converted}، المعرّفات المستعادة: {backfilled}، تعذّر تحويلها: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "تم التحويل: {converted}{fromTitle, plural, =0{} other{ (منها {fromTitle} من اللقب إلى الاسم الحقيقي)}}، تعذّر تحويلها: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

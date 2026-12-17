@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "לא הוגדרה (ללא המרה)",
   "settingsDataLanguageUnify": "המרת שפת הנתונים עכשיו",
   "settingsDataLanguageUnifying": "ממיר...",
-  "settingsDataLanguageUnifyDone": "הומרו: {converted}, מזהים ששוחזרו: {backfilled}, לא ניתן היה להמיר: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "הומרו: {converted}{fromTitle, plural, =0{} other{ (מתוכם {fromTitle} מכינוי לשם האמיתי)}}, לא ניתן היה להמיר: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

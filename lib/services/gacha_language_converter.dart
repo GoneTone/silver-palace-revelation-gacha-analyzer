@@ -10,7 +10,7 @@ class LangConvertResult {
   const LangConvertResult({
     this.total = 0,
     this.converted = 0,
-    this.backfilledId = 0,
+    this.fromTitle = 0,
     this.unresolved = 0,
   });
 
@@ -21,7 +21,7 @@ class LangConvertResult {
   final int converted;
 
   /// 其中用角色稱號對到、改回本名的筆數。
-  final int backfilledId;
+  final int fromTitle;
 
   /// 無法轉換、保持原狀的筆數。
   final int unresolved;
@@ -30,7 +30,7 @@ class LangConvertResult {
   LangConvertResult operator +(LangConvertResult o) => LangConvertResult(
     total: total + o.total,
     converted: converted + o.converted,
-    backfilledId: backfilledId + o.backfilledId,
+    fromTitle: fromTitle + o.fromTitle,
     unresolved: unresolved + o.unresolved,
   );
 }
@@ -98,7 +98,7 @@ class GachaLanguageConverter {
     _log.info(
       'converted playerId=${sanitizeUid(data.playerId)} target=$targetLang '
       'total=${result.total} converted=${result.converted} '
-      'backfilledId=${result.backfilledId} unresolved=${result.unresolved}',
+      'fromTitle=${result.fromTitle} unresolved=${result.unresolved}',
     );
     return (data: out.data, result: result);
   }
@@ -147,10 +147,7 @@ class GachaLanguageConverter {
         );
         result =
             result +
-            LangConvertResult(
-              converted: 1,
-              backfilledId: match.viaTitle ? 1 : 0,
-            );
+            LangConvertResult(converted: 1, fromTitle: match.viaTitle ? 1 : 0);
       }
       newBanners[key] = out;
     });

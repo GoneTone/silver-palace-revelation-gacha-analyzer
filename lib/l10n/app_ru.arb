@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Не задан (без преобразования)",
   "settingsDataLanguageUnify": "Преобразовать язык данных сейчас",
   "settingsDataLanguageUnifying": "Преобразование...",
-  "settingsDataLanguageUnifyDone": "Преобразовано: {converted}, восстановлено ID: {backfilled}, не удалось преобразовать: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Преобразовано: {converted}{fromTitle, plural, =0{} other{ (из них {fromTitle} — с титула на настоящее имя)}}, не удалось преобразовать: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

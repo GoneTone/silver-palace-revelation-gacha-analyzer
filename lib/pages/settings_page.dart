@@ -326,7 +326,7 @@ class _DataLanguageSectionState extends ConsumerState<_DataLanguageSection> {
         title: l.settingsDataLanguageUnify,
         body: l.settingsDataLanguageUnifyDone(
           result.converted,
-          result.backfilledId,
+          result.fromTitle,
           result.unresolved,
         ),
       );

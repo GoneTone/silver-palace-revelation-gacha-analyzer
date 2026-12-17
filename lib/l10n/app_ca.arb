@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "No definit (sense conversió)",
   "settingsDataLanguageUnify": "Converteix ara l'idioma de les dades",
   "settingsDataLanguageUnifying": "S'està convertint...",
-  "settingsDataLanguageUnifyDone": "Convertits: {converted}, ID recuperats: {backfilled}, no convertibles: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Convertits: {converted}{fromTitle, plural, =0{} other{ (dels quals {fromTitle} del títol al nom real)}}, no convertibles: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

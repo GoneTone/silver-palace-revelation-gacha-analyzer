@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Nesetată (fără conversie)",
   "settingsDataLanguageUnify": "Convertește acum limba datelor",
   "settingsDataLanguageUnifying": "Se convertește...",
-  "settingsDataLanguageUnifyDone": "Convertite: {converted}, ID-uri recuperate: {backfilled}, neconvertibile: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Convertite: {converted}{fromTitle, plural, =0{} other{ (dintre care {fromTitle} din titlu în numele real)}}, neconvertibile: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

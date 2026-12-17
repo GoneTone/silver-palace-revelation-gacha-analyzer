@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Ayarlanmadı (dönüştürme yok)",
   "settingsDataLanguageUnify": "Veri dilini şimdi dönüştür",
   "settingsDataLanguageUnifying": "Dönüştürülüyor...",
-  "settingsDataLanguageUnifyDone": "Dönüştürülen: {converted}, kurtarılan kimlik: {backfilled}, dönüştürülemeyen: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Dönüştürülen: {converted}{fromTitle, plural, =0{} other{ (bunların {fromTitle} tanesi unvandan gerçek ada)}}, dönüştürülemeyen: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

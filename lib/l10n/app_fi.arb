@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Ei valittu (ei muunnosta)",
   "settingsDataLanguageUnify": "Muunna tietojen kieli nyt",
   "settingsDataLanguageUnifying": "Muunnetaan...",
-  "settingsDataLanguageUnifyDone": "Muunnettiin {converted}, palautettiin {backfilled, plural, =1{1 tunnus} other{{backfilled} tunnusta}}, {unresolved} ei voitu muuntaa.",
+  "settingsDataLanguageUnifyDone": "Muunnettiin {converted}{fromTitle, plural, =0{} other{ (joista {fromTitle} tittelistä oikeaan nimeen)}}, {unresolved} ei voitu muuntaa.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

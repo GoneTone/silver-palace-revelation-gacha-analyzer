@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Nincs beállítva (nincs átalakítás)",
   "settingsDataLanguageUnify": "Adatok nyelvének átalakítása most",
   "settingsDataLanguageUnifying": "Átalakítás...",
-  "settingsDataLanguageUnifyDone": "Átalakítva: {converted}, helyreállított azonosító: {backfilled}, nem alakítható át: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Átalakítva: {converted}{fromTitle, plural, =0{} other{ (ebből {fromTitle} címről valódi névre)}}, nem alakítható át: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

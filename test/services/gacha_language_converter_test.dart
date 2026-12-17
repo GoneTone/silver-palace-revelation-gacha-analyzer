@@ -54,7 +54,7 @@ void main() {
     expect(r.languageCode, 'zh-Hant');
     expect(r.resourceId, syntheticResourceIdForName('法索'));
     expect(out.result.converted, 1);
-    expect(out.result.backfilledId, 0);
+    expect(out.result.fromTitle, 0);
   });
 
   test(
@@ -66,7 +66,7 @@ void main() {
       );
       expect(same.data.banners['1']!.single.name, 'Ashley');
       expect(same.result.converted, 1);
-      expect(same.result.backfilledId, 1);
+      expect(same.result.fromTitle, 1);
 
       final other = await converter().convert(
         store([rec(name: 'Cinderella', lang: 'en')]),

@@ -53,8 +53,24 @@ void main() {
     expect(l('es').timelineLoadMore(1), 'Cargar más (queda 1)');
     expect(
       l('en').settingsDataLanguageUnifyDone(3, 1, 0),
-      'Converted 3, recovered 1 ID, 0 could not be converted.',
+      'Converted 3 (1 from a title to the real name), 0 could not be converted.',
     );
+  });
+
+  test('the unify result notes title renames only when there are some', () {
+    expect(
+      l('en').settingsDataLanguageUnifyDone(3, 2, 1),
+      'Converted 3 (2 from titles to real names), 1 could not be converted.',
+    );
+    expect(
+      l('en').settingsDataLanguageUnifyDone(3, 0, 1),
+      'Converted 3, 1 could not be converted.',
+    );
+    expect(
+      l('zh').settingsDataLanguageUnifyDone(3, 1, 0),
+      '已轉換 3 筆（其中 1 筆由稱號改回本名），0 筆無法轉換。',
+    );
+    expect(l('zh').settingsDataLanguageUnifyDone(3, 0, 0), '已轉換 3 筆，0 筆無法轉換。');
   });
 
   test('pt_BR still resolves', () {

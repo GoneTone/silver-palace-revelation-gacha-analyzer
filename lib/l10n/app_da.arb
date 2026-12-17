@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Ikke angivet (ingen konvertering)",
   "settingsDataLanguageUnify": "Konvertér datasprog nu",
   "settingsDataLanguageUnifying": "Konverterer...",
-  "settingsDataLanguageUnifyDone": "{converted} konverteret, {backfilled, plural, =1{1 id} other{{backfilled} id'er}} gendannet, {unresolved} kunne ikke konverteres.",
+  "settingsDataLanguageUnifyDone": "{converted} konverteret{fromTitle, plural, =0{} other{ (heraf {fromTitle} fra titel til rigtigt navn)}}, {unresolved} kunne ikke konverteres.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

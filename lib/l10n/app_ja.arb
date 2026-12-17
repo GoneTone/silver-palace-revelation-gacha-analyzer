@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "未設定（変換しない）",
   "settingsDataLanguageUnify": "データ言語を今すぐ変換",
   "settingsDataLanguageUnifying": "変換中...",
-  "settingsDataLanguageUnifyDone": "{converted} 件を変換、{backfilled} 件の ID を補完、{unresolved} 件は変換できませんでした。",
+  "settingsDataLanguageUnifyDone": "{converted} 件を変換{fromTitle, plural, =0{} other{（うち {fromTitle} 件は称号から本名に変更）}}、{unresolved} 件は変換できませんでした。",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

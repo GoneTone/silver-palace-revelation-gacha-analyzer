@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Δεν έχει οριστεί (χωρίς μετατροπή)",
   "settingsDataLanguageUnify": "Μετατροπή γλώσσας δεδομένων τώρα",
   "settingsDataLanguageUnifying": "Μετατροπή...",
-  "settingsDataLanguageUnifyDone": "{converted, plural, =1{Μετατράπηκε 1} other{Μετατράπηκαν {converted}}}, {backfilled, plural, =1{ανακτήθηκε 1 ID} other{ανακτήθηκαν {backfilled} ID}}, {unresolved, plural, =1{1 δεν ήταν δυνατό να μετατραπεί} other{{unresolved} δεν ήταν δυνατό να μετατραπούν}}.",
+  "settingsDataLanguageUnifyDone": "{converted, plural, =1{Μετατράπηκε 1} other{Μετατράπηκαν {converted}}}{fromTitle, plural, =0{} other{ (από αυτά {fromTitle} από τίτλο σε πραγματικό όνομα)}}, {unresolved, plural, =1{1 δεν ήταν δυνατό να μετατραπεί} other{{unresolved} δεν ήταν δυνατό να μετατραπούν}}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

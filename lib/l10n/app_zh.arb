@@ -283,11 +283,11 @@
   "settingsDataLanguageUnset": "未設定（不轉換）",
   "settingsDataLanguageUnify": "立即轉換資料語言",
   "settingsDataLanguageUnifying": "轉換中...",
-  "settingsDataLanguageUnifyDone": "已轉換 {converted} 筆，回查補 ID {backfilled} 筆，{unresolved} 筆無法轉換。",
+  "settingsDataLanguageUnifyDone": "已轉換 {converted} 筆{fromTitle, plural, =0{} other{（其中 {fromTitle} 筆由稱號改回本名）}}，{unresolved} 筆無法轉換。",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": { "type": "int" },
-      "backfilled": { "type": "int" },
+      "fromTitle": { "type": "int" },
       "unresolved": { "type": "int" }
     }
   },

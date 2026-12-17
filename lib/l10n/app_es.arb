@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Sin configurar (sin conversión)",
   "settingsDataLanguageUnify": "Convertir idioma de los datos ahora",
   "settingsDataLanguageUnifying": "Convirtiendo...",
-  "settingsDataLanguageUnifyDone": "Convertidos: {converted}; ID recuperados: {backfilled}; sin convertir: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Convertidos: {converted}{fromTitle, plural, =0{} other{ (de ellos, {fromTitle} del título al nombre real)}}; sin convertir: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

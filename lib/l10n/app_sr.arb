@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Није подешено (без претварања)",
   "settingsDataLanguageUnify": "Претвори језик података сада",
   "settingsDataLanguageUnifying": "Претварање...",
-  "settingsDataLanguageUnifyDone": "Претворено: {converted}, враћено ID-ова: {backfilled}, није могло да се претвори: {unresolved}.",
+  "settingsDataLanguageUnifyDone": "Претворено: {converted}{fromTitle, plural, =0{} other{ (од тога {fromTitle} са титуле на право име)}}, није могло да се претвори: {unresolved}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

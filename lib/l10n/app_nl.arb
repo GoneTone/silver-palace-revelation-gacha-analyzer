@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Niet ingesteld (geen omzetting)",
   "settingsDataLanguageUnify": "Taal van gegevens nu omzetten",
   "settingsDataLanguageUnifying": "Omzetten...",
-  "settingsDataLanguageUnifyDone": "{converted} omgezet, {backfilled, plural, =1{1 ID} other{{backfilled} ID's}} hersteld, {unresolved, plural, =1{1 kon niet worden omgezet} other{{unresolved} konden niet worden omgezet}}.",
+  "settingsDataLanguageUnifyDone": "{converted} omgezet{fromTitle, plural, =0{} other{ (waarvan {fromTitle} van titel naar echte naam)}}, {unresolved, plural, =1{1 kon niet worden omgezet} other{{unresolved} konden niet worden omgezet}}.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

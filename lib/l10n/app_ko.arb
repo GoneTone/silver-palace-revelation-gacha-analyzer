@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "설정 안 함 (변환 안 함)",
   "settingsDataLanguageUnify": "지금 데이터 언어 변환",
   "settingsDataLanguageUnifying": "변환 중...",
-  "settingsDataLanguageUnifyDone": "{converted}건 변환, ID {backfilled}건 복구, {unresolved}건은 변환하지 못했습니다.",
+  "settingsDataLanguageUnifyDone": "{converted}건 변환{fromTitle, plural, =0{} other{(그중 {fromTitle}건은 칭호에서 본명으로 변경)}}, {unresolved}건은 변환하지 못했습니다.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {

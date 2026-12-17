@@ -329,13 +329,13 @@
   "settingsDataLanguageUnset": "Chưa đặt (không chuyển đổi)",
   "settingsDataLanguageUnify": "Chuyển ngôn ngữ dữ liệu ngay",
   "settingsDataLanguageUnifying": "Đang chuyển đổi...",
-  "settingsDataLanguageUnifyDone": "Đã chuyển đổi {converted}, khôi phục {backfilled} ID, {unresolved} không thể chuyển đổi.",
+  "settingsDataLanguageUnifyDone": "Đã chuyển đổi {converted}{fromTitle, plural, =0{} other{ (trong đó {fromTitle} từ danh hiệu sang tên thật)}}, {unresolved} không thể chuyển đổi.",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
         "type": "int"
       },
-      "backfilled": {
+      "fromTitle": {
         "type": "int"
       },
       "unresolved": {
