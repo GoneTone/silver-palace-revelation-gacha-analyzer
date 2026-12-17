@@ -27,7 +27,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/review_prompt.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 
 import '../helpers/cloud_sync_fakes.dart';
 import '../helpers/wait_until.dart';
@@ -241,7 +240,6 @@ void main() {
   ProviderContainer makeContainer({List<Override> extra = const []}) {
     final container = ProviderContainer(
       overrides: [
-        itemDataEnabledProvider.overrideWithValue(true),
         ...extra,
         reviewPromptProvider.overrideWithValue(prompt),
         appVersionProvider.overrideWithValue('1.5.0'),
@@ -267,7 +265,6 @@ void main() {
   ProviderContainer makeNonPersistentContainer(CloudAuth auth) {
     final container = ProviderContainer(
       overrides: [
-        itemDataEnabledProvider.overrideWithValue(true),
         appVersionProvider.overrideWithValue('1.5.0'),
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
         gachaCaptureProvider.overrideWithValue(FakeCapture()),
@@ -623,7 +620,6 @@ void main() {
     );
     final container = ProviderContainer(
       overrides: [
-        itemDataEnabledProvider.overrideWithValue(true),
         appVersionProvider.overrideWithValue('1.5.0'),
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
         gachaCaptureProvider.overrideWithValue(FakeCapture()),
@@ -815,7 +811,6 @@ void main() {
     ProviderContainer make(bool android) {
       final c = ProviderContainer(
         overrides: [
-          itemDataEnabledProvider.overrideWithValue(true),
           isAndroidProvider.overrideWithValue(android),
           googleAuthServiceProvider.overrideWithValue(authService),
           googleAuthorizationGatewayProvider.overrideWithValue(

@@ -26,7 +26,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.d
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/capture_collector.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
@@ -863,17 +862,13 @@ class GachaRepository extends Notifier<GachaState> {
   /// 強制重抓所有帳號物品的角色圖片。
   ///
   /// 流程：
-  ///   1. 閘門與互斥檢查：物品資料閘門關閉或 `state.progress != null` 時直接 no-op（UI 應已 disable 按鈕）。
+  ///   1. 互斥檢查：`state.progress != null` 時直接 no-op（UI 應已 disable 按鈕）。
   ///   2. emit `Preparing`、建 cancellable client。
   ///   3. `itemImageIndexProvider.notifier.resetAll()` 清 index + 刪 cache 目錄。
   ///   4. 呼叫 [_fetchItemImages] 跑單階段補圖管線。
   ///   5. 結束依取消狀態 emit `UpdateCompleted` 或清 progress。
   ///   6. 清檔失敗時 emit `UpdateFailed(UpdateErrorWipeItemImageCache)`。
   Future<void> forceRefetchAllItemImages() async {
-    if (!ref.read(itemDataEnabledProvider)) {
-      _refetchLog.info('skip: item data disabled');
-      return;
-    }
     if (state.progress != null) {
       _refetchLog.info('skip: another progress in-flight');
       return;
@@ -1359,11 +1354,10 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 將所有已知帳號的資料統一成目前設定的資料語言，存檔並刷新 state 與圖片。
   ///
-  /// 未設定資料語言或物品資料閘門關閉時直接回零結果（呼叫端按鈕應已禁用）。逐帳號轉換，單一帳號
+  /// 未設定資料語言時直接回零結果（呼叫端按鈕應已禁用）。逐帳號轉換，單一帳號
   /// 轉換失敗（吞例外）回原樣、不中斷其他帳號；最後 best-effort 補抓目標語言的
-  /// icon／詳情（含 backfill 到的真實 id）。
+  /// icon／詳情。
   Future<LangConvertResult> unifyDataLanguage() async {
-    if (!ref.read(itemDataEnabledProvider)) return const LangConvertResult();
     final target = ref.read(dataLanguageProvider);
     if (target == null) return const LangConvertResult();
 
@@ -1430,7 +1424,6 @@ class GachaRepository extends Notifier<GachaState> {
   Future<BannerStorage> _convertAccountToDataLanguage(
     BannerStorage data,
   ) async {
-    if (!ref.read(itemDataEnabledProvider)) return data;
     final target = ref.read(dataLanguageProvider);
     if (target == null) return data;
     try {
@@ -1477,9 +1470,6 @@ class GachaRepository extends Notifier<GachaState> {
     bool forceDetailRefetch = false,
     bool pruneStaleLangs = false,
   }) async {
-    if (!ref.read(itemDataEnabledProvider)) {
-      return (imagesDownloaded: 0, itemsRefreshed: 0, staleItemsPruned: 0);
-    }
     var downloaded = 0;
     var staleItemsPruned = 0;
     final refreshedIds = <int>{};
@@ -1759,10 +1749,6 @@ class GachaRepository extends Notifier<GachaState> {
   /// best-effort：補圖失敗僅記 log，仍照常收尾；更新／匯入進行中或
   /// bootstrap 未完成時直接略過，缺圖留待下次「更新」自然補齊。
   Future<void> fetchItemImagesForCloudSync() async {
-    if (!ref.read(itemDataEnabledProvider)) {
-      _cloudSyncLog.fine('image fetch skipped: item data disabled');
-      return;
-    }
     final progress = state.progress;
     if (progress != null) {
       // 只是結果視窗還開著（合併可在此時進行）：等視窗關閉（[clearProgress]）再補。

@@ -21,7 +21,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 
 class _NullCapture implements GachaCapture {
   @override
@@ -35,7 +34,6 @@ Future<ProviderContainer> _setupContainer({
 }) async {
   final container = ProviderContainer(
     overrides: [
-      itemDataEnabledProvider.overrideWithValue(true),
       gachaStorageProvider.overrideWithValue(storage),
       gachaCaptureProvider.overrideWithValue(_NullCapture()),
       cancellableHttpClientFactoryProvider.overrideWithValue(
@@ -101,6 +99,51 @@ void main() {
   tearDown(() async {
     if (await tempDir.exists()) await tempDir.delete(recursive: true);
   });
+
+  /// 以 [size] 的畫面開啟設定頁（空存檔），回傳該語系的字串。
+  Future<AppLocalizations> pumpSettings(WidgetTester tester, Size size) async {
+    tester.view.physicalSize = size;
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({});
+    late ProviderContainer container;
+    await tester.runAsync(() async {
+      container = await _setupContainer(
+        storage: GachaStorage(tempDir),
+        tempDir: tempDir,
+      );
+    });
+    addTearDown(container.dispose);
+    await tester.pumpWidget(_wrap(container));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    return AppLocalizations.of(tester.element(find.byType(SettingsPage)))!;
+  }
+
+  testWidgets('shows data language, item data and image cache sections', (
+    tester,
+  ) async {
+    final l = await pumpSettings(tester, const Size(1280, 800));
+    expect(find.text(l.settingsDataLanguage), findsOneWidget);
+    expect(find.text(l.settingsItemData), findsOneWidget);
+    expect(find.text(l.settingsImageCache), findsOneWidget);
+  });
+
+  testWidgets('item data section credits the source site', (tester) async {
+    final l = await pumpSettings(tester, const Size(1280, 800));
+    expect(
+      find.text('物品圖示與詳情來自 sp.csxylic.com（非官方粉絲站）。遊戲素材版權歸 HappyElements 所有。'),
+      findsOneWidget,
+    );
+    expect(l.itemDataSourceNote, isNotEmpty);
+  });
+
+  testWidgets('item data sections do not overflow on a 360 wide phone', (
+    tester,
+  ) async {
+    await pumpSettings(tester, const Size(360, 740));
+    expect(tester.takeException(), isNull);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets('無破幕紀錄：更新物品資料按鈕 disabled', (tester) async {
     SharedPreferences.setMockInitialValues({});

@@ -29,7 +29,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_it
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gallery_chip_bar.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/zoomable_image_overlay.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/scroll/scroll_affordance.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import '../../helpers/fake_url_launcher.dart';
 import '../../helpers/gacha_record_helpers.dart';
 import '../../helpers/sp_fixtures.dart';
@@ -84,7 +83,6 @@ void main() {
   void rebuildContainer({ItemImageFetcher? fetcher, bool android = false}) {
     container = ProviderContainer(
       overrides: [
-        itemDataEnabledProvider.overrideWithValue(true),
         isAndroidProvider.overrideWithValue(android),
         itemImageIndexStorageProvider.overrideWithValue(
           ItemImageIndexStorage(tempDir),

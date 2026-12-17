@@ -15,7 +15,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_st
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 
 import '../helpers/capture_fakes.dart';
 import '../helpers/sp_fixtures.dart';
@@ -47,7 +46,6 @@ ProviderContainer _makeContainer({
   List<dynamic> extraOverrides = const [],
 }) => ProviderContainer(
   overrides: [
-    itemDataEnabledProvider.overrideWithValue(true),
     gachaStorageProvider.overrideWithValue(storage),
     gachaCaptureProvider.overrideWithValue(ScriptedCapture()),
     gachaFetcherProvider.overrideWithValue(

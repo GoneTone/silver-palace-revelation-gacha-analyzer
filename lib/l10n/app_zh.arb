@@ -541,6 +541,10 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
+  "itemDataSourceNote": "物品圖示與詳情來自 sp.csxylic.com（非官方粉絲站）。遊戲素材版權歸 HappyElements 所有。",
+  "@itemDataSourceNote": {
+    "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
+  },
   "settingsRefreshItemDataTitle": "更新物品資料",
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."

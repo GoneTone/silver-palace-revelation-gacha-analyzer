@@ -12,7 +12,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_htt
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import '../helpers/wait_until.dart';
 
 /// 不會被觸發的 fake capture。
@@ -70,7 +69,6 @@ void main() {
   ProviderContainer makeContainer() {
     final container = ProviderContainer(
       overrides: [
-        itemDataEnabledProvider.overrideWithValue(true),
         gachaStorageProvider.overrideWithValue(GachaStorage(tempDir)),
         gachaCaptureProvider.overrideWithValue(_FakeCapture()),
         cancellableHttpClientFactoryProvider.overrideWithValue(
