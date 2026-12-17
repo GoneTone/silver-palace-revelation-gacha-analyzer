@@ -289,7 +289,7 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
 
   /// 把 record 名稱與 chip 標籤組成存檔建議檔名，並去掉檔名非法字元。
   String _suggestedFileName(_ImageChipEntry e) {
-    final raw = '${widget.record.name}_${e.label}';
+    final raw = '${widget.record.name}_${e.fileLabel}';
     // Windows 檔名非法字元（< > : " / \ | ? *）一律換 _，避免存檔對話框拒絕。
     final safe = raw.replaceAll(RegExp(r'[<>:"/\\|?*]'), '_');
     return '$safe.png';
@@ -544,7 +544,9 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
         (entry?.detailByLang.isNotEmpty == true
             ? entry!.detailByLang.values.first
             : null);
-    final title = detail?.title ?? '';
+    // 紀錄存的是稱號（尚未統一資料語言）時，稱號就是名稱，不再重複顯示。
+    final rawTitle = detail?.title ?? '';
+    final title = rawTitle == record.name ? '' : rawTitle;
     final intro = detail?.intro ?? '';
     final tags = detail?.tags ?? const <String>[];
     final galleryImages = detail?.gallery ?? const <ItemGalleryImage>[];
@@ -592,6 +594,9 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
           file: f,
           kind: _ChipKind.gallery,
           group: groups.length - 1,
+          fileLabel: image.group.isEmpty || image.group == label
+              ? label
+              : '${image.group}_$label',
         ),
       );
     }
@@ -1114,10 +1119,14 @@ class _ImageChipEntry {
     required this.file,
     required this.kind,
     required this.group,
-  });
+    String? fileLabel,
+  }) : fileLabel = fileLabel ?? label;
 
   /// chip 顯示文字。
   final String label;
+
+  /// 存檔檔名用的文字：有時裝名時是「時裝名_標題」，避免不同時裝的同名圖片撞名。
+  final String fileLabel;
 
   /// 該 chip 對應的遠端 URL。
   final String url;

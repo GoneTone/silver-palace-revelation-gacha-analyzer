@@ -899,6 +899,56 @@ void main() {
       }, variant: TargetPlatformVariant.only(platform));
     }
 
+    for (final (name, size, platform) in [
+      ('phone portrait', const Size(360, 740), TargetPlatform.android),
+      ('desktop', const Size(1280, 800), TargetPlatform.windows),
+    ]) {
+      testWidgets('long Thai tags and title do not overflow ($name)', (
+        tester,
+      ) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1.0;
+        addTearDown(tester.view.reset);
+        await openWith(
+          tester,
+          name: 'ซินเดอเรลล่า',
+          lang: 'th',
+          detail: const ItemDetailL10n(
+            title: 'ฉายาที่ยาวมากเป็นพิเศษสำหรับทดสอบการจัดวางหน้าจอ',
+            tags: [
+              'ตำแหน่งที่ยาวมากเป็นพิเศษสำหรับทดสอบ',
+              'ผู้โจมตีด้วยทักษะที่มีความเชี่ยวชาญเฉพาะทาง',
+              'เปอร์เซ็นต์พลังโจมตี · 14.00% คุณสมบัติหลัก',
+            ],
+            intro: '<p>บทนำสั้น ๆ</p>',
+            gallery: [],
+          ),
+        );
+        expect(tester.takeException(), isNull);
+        expect(
+          find.text('ฉายาที่ยาวมากเป็นพิเศษสำหรับทดสอบการจัดวางหน้าจอ'),
+          findsOneWidget,
+        );
+      }, variant: TargetPlatformVariant.only(platform));
+    }
+
+    testWidgets('a record saved under its title shows the title only once', (
+      tester,
+    ) async {
+      await openWith(
+        tester,
+        name: '偵探',
+        lang: 'zh-Hant',
+        detail: const ItemDetailL10n(
+          title: '偵探',
+          tags: [],
+          intro: '',
+          gallery: [],
+        ),
+      );
+      expect(find.text('偵探'), findsOneWidget);
+    });
+
     /// 量測 dialog 簡介說明文字「第一個 glyph 頂端」與「名稱底部」的視覺間距。
     ///
     /// flutter_html 會以環境 [DefaultTextStyle] 當作 root 行高來源；簡介位在
@@ -1157,7 +1207,9 @@ void main() {
                 title: '',
                 tags: [],
                 intro: '',
-                gallery: [ItemGalleryImage(url: illustUrl, label: '新綠致意')],
+                gallery: [
+                  ItemGalleryImage(url: illustUrl, label: '立繪', group: '新綠致意'),
+                ],
               ),
             );
         final iconCacheFile = itemIconCacheFile(
@@ -1219,9 +1271,8 @@ void main() {
       final overlay = tester.widget<ZoomableImageOverlay>(
         find.byType(ZoomableImageOverlay),
       );
-      expect(overlay.suggestedFileName, isNotNull);
-      expect(overlay.suggestedFileName, startsWith('Char'));
-      expect(overlay.suggestedFileName, endsWith('.png'));
+      // 帶時裝名，不同時裝的同名圖片存檔時不會撞名。
+      expect(overlay.suggestedFileName, 'Char_新綠致意_立繪.png');
     });
   });
 
