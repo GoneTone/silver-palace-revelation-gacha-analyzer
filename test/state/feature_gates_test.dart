@@ -125,7 +125,14 @@ void main() {
               lang: lang,
               fetchedAt: DateTime.utc(2026),
               byId: lang == 'en'
-                  ? {1211: (name: 'Danjin', kind: 'character')}
+                  ? {
+                      1211: (
+                        name: 'Danjin',
+                        kind: 'character',
+                        typeName: '',
+                        iconUrl: '',
+                      ),
+                    }
                   : const {},
             );
           },

@@ -25,14 +25,23 @@ BannerStorage store(List<GachaRecord> records) => BannerStorage(
   banners: {'1': records},
 );
 
-LangCatalog cat(String lang, Map<int, ({String name, String kind})> byId) =>
+LangCatalog cat(String lang, Map<int, CatalogEntry> byId) =>
     LangCatalog(lang: lang, fetchedAt: DateTime.utc(2026), byId: byId);
 
 void main() {
   test('synthetic id backfilled via source-name lookup', () async {
     final catalogs = {
-      'ja': cat('ja', {1304: (name: '今汐', kind: kItemKindCharacter)}),
-      'en': cat('en', {1304: (name: 'Jinhsi', kind: kItemKindCharacter)}),
+      'ja': cat('ja', {
+        1304: (name: '今汐', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
+      }),
+      'en': cat('en', {
+        1304: (
+          name: 'Jinhsi',
+          kind: kItemKindCharacter,
+          typeName: '',
+          iconUrl: '',
+        ),
+      }),
     };
     final conv = GachaLanguageConverter(
       ensureCatalog: (l, {bool forceRefresh = false}) async => catalogs[l]!,
@@ -66,8 +75,17 @@ void main() {
 
   test('records already in target language are not counted', () async {
     final catalogs = {
-      'ja': cat('ja', {1304: (name: '今汐', kind: kItemKindCharacter)}),
-      'en': cat('en', {1304: (name: 'Jinhsi', kind: kItemKindCharacter)}),
+      'ja': cat('ja', {
+        1304: (name: '今汐', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
+      }),
+      'en': cat('en', {
+        1304: (
+          name: 'Jinhsi',
+          kind: kItemKindCharacter,
+          typeName: '',
+          iconUrl: '',
+        ),
+      }),
     };
     final conv = GachaLanguageConverter(
       ensureCatalog: (l, {bool forceRefresh = false}) async => catalogs[l]!,

@@ -1,7 +1,6 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/lang_catalog_storage.dart';
 
@@ -15,31 +14,13 @@ void main() {
       lang: 'en',
       fetchedAt: DateTime.utc(2026),
       byId: {
-        1: (name: 'Solo', kind: kItemKindCharacter),
-        2: (name: 'Dup', kind: kItemKindCharacter),
-        3: (name: 'Dup', kind: kItemKindWeapon),
+        1: (name: 'Solo', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
+        2: (name: 'Dup', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
+        3: (name: 'Dup', kind: kItemKindWeapon, typeName: '', iconUrl: ''),
       },
     );
     expect(c.idByName['Solo'], 1);
     expect(c.idByName.containsKey('Dup'), isFalse);
-  });
-
-  test('fromEncore flattens nameByKindId', () {
-    const enc = EncoreCatalog(
-      iconByKindId: {},
-      nameByKindId: {
-        kItemKindCharacter: {1304: 'Jinhsi'},
-        kItemKindWeapon: {21010011: 'Sword'},
-      },
-    );
-    final c = LangCatalog.fromEncore(
-      lang: 'en',
-      fetchedAt: DateTime.utc(2026),
-      catalog: enc,
-    );
-    expect(c.byId[1304]!.name, 'Jinhsi');
-    expect(c.byId[1304]!.kind, kItemKindCharacter);
-    expect(c.byId[21010011]!.kind, kItemKindWeapon);
   });
 
   test('save/load round-trip', () async {
@@ -47,7 +28,9 @@ void main() {
     final c = LangCatalog(
       lang: 'ja',
       fetchedAt: DateTime.utc(2026, 6, 16),
-      byId: {1304: (name: '今汐', kind: kItemKindCharacter)},
+      byId: {
+        1304: (name: '今汐', kind: kItemKindCharacter, typeName: '', iconUrl: ''),
+      },
     );
     await storage.save(c);
     final loaded = await storage.load('ja');

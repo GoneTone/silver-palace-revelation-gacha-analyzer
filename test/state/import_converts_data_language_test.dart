@@ -211,7 +211,9 @@ void main() {
       final enCatalog = LangCatalog(
         lang: 'en',
         fetchedAt: DateTime.utc(2026),
-        byId: {1211: (name: 'Danjin', kind: 'character')},
+        byId: {
+          1211: (name: 'Danjin', kind: 'character', typeName: '', iconUrl: ''),
+        },
       );
       final fakeConverter = GachaLanguageConverter(
         ensureCatalog: (lang, {bool forceRefresh = false}) async {
@@ -220,7 +222,9 @@ void main() {
           return LangCatalog(
             lang: lang,
             fetchedAt: DateTime.utc(2026),
-            byId: {1211: (name: '達妮婭', kind: 'character')},
+            byId: {
+              1211: (name: '達妮婭', kind: 'character', typeName: '', iconUrl: ''),
+            },
           );
         },
       );
@@ -301,8 +305,8 @@ void main() {
         lang: 'en',
         fetchedAt: DateTime.utc(2026),
         byId: {
-          1211: (name: 'Danjin', kind: 'character'),
-          9999: (name: 'NewChar', kind: 'character'),
+          1211: (name: 'Danjin', kind: 'character', typeName: '', iconUrl: ''),
+          9999: (name: 'NewChar', kind: 'character', typeName: '', iconUrl: ''),
         },
       );
       final fakeConverter = GachaLanguageConverter(
