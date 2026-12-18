@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/redirect_redeemer.dart';
 
 /// 假的 redirect 網址，`&reg`、`&times` 保持原樣不當成實體。
@@ -126,5 +127,31 @@ void main() {
       timeout: const Duration(milliseconds: 20),
     );
     expect((result as RedeemFailed).error, isA<TimeoutException>());
+  });
+
+  test('format exception never leaks the ticket into logs', () async {
+    const ticket = 'fake-ticket-abcdef0123456789abcdef01';
+    const badUrl =
+        'ttps://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect?ticket=$ticket&x=1:99x';
+    final records = <LogRecord>[];
+    final oldLevel = Logger.root.level;
+    Logger.root.level = Level.ALL;
+    final sub = Logger.root.onRecord.listen(records.add);
+    addTearDown(() {
+      sub.cancel();
+      Logger.root.level = oldLevel;
+    });
+    final client = MockClient(
+      (_) async => throw FormatException('bad', badUrl, badUrl.length),
+    );
+    final result = await redeemRedirect(client, badUrl, capturedAt: _now);
+    expect(result, isA<RedeemFailed>());
+    final mine = records.where((r) => r.loggerName == 'capture.redeem');
+    expect(mine, isNotEmpty);
+    for (final r in mine) {
+      expect(r.message, isNot(contains(ticket)));
+      expect(r.error?.toString() ?? '', isNot(contains(ticket)));
+      expect(r.stackTrace?.toString() ?? '', isNot(contains(ticket)));
+    }
   });
 }

@@ -81,7 +81,14 @@ Future<RedeemResult> redeemRedirect(
     _log.warning('redeem rejected status=$status result=${resultCode ?? '-'}');
     return RedeemRejected(status: status, resultCode: resultCode);
   } on Exception catch (e, st) {
-    _log.warning('redeem failed', e, st);
+    // FormatException 的 toString 會帶截斷的原始網址，脫敏抓不到，所以只記型別。
+    if (e is FormatException) {
+      _log.warning(
+        'redeem failed type=${e.runtimeType} url=${sanitizeUrl(url)}',
+      );
+    } else {
+      _log.warning('redeem failed url=${sanitizeUrl(url)}', e, st);
+    }
     return RedeemFailed(e);
   }
 }
