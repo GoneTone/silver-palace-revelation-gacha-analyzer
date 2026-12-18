@@ -1,0 +1,75 @@
+import 'package:flutter/services.dart';
+import 'package:logging/logging.dart';
+
+/// Kotlin 擷取前景服務（`CaptureService`）的 Dart 包裝，擷取期間讓 App 在背景也能維持網路。
+///
+/// 方法遇到平台錯誤或沒有 plugin 時記 warning，不往外丟；`start` 失敗回 false。
+class CaptureServicePlatform {
+  /// 建立包裝並接上 Kotlin 端的回呼。
+  CaptureServicePlatform() {
+    _channel.setMethodCallHandler(_onCall);
+  }
+
+  /// 與 Kotlin 端約定的 channel 名稱。
+  static const channelName = 'tw.reh.silverpalace.gacha/capture';
+
+  /// 平台 channel。
+  static const _channel = MethodChannel(channelName);
+
+  /// 本包裝的 logger。
+  static final _log = Logger('capture.android');
+
+  /// 玩家按下通知上的「取消」時呼叫。
+  void Function()? onCancelRequested;
+
+  /// 服務被系統或玩家停止時呼叫（Dart 自己呼叫 [stop] 不算）。
+  void Function()? onServiceStopped;
+
+  /// 處理 Kotlin 端呼叫 Dart 的事件。
+  Future<Object?> _onCall(MethodCall call) async {
+    switch (call.method) {
+      case 'cancelRequested':
+        onCancelRequested?.call();
+      case 'serviceStopped':
+        onServiceStopped?.call();
+    }
+    return null;
+  }
+
+  /// 呼叫 [method]，失敗時記 warning 並回 false。
+  Future<bool> _call(String method, [Object? args]) async {
+    try {
+      await _channel.invokeMethod<Object?>(method, args);
+      return true;
+    } on PlatformException catch (e) {
+      _log.warning('$method failed code=${e.code} message=${e.message}');
+    } on MissingPluginException {
+      _log.warning('$method unavailable: no platform implementation');
+    }
+    return false;
+  }
+
+  /// 啟動前景服務；[originalProxy] 是擷取前系統的代理設定（null 表示原本沒有），服務被殺時用來保底還原。
+  Future<bool> start({
+    required String notificationChannelName,
+    required String title,
+    required String text,
+    required String cancelLabel,
+    required int proxyPort,
+    required String? originalProxy,
+  }) => _call('start', {
+    'notificationChannelName': notificationChannelName,
+    'title': title,
+    'text': text,
+    'cancelLabel': cancelLabel,
+    'proxyPort': proxyPort,
+    'originalProxy': originalProxy,
+  });
+
+  /// 更新通知的標題與內容。
+  Future<void> update({required String title, required String text}) =>
+      _call('update', {'title': title, 'text': text});
+
+  /// 停止前景服務（不會觸發 [onServiceStopped]）。
+  Future<void> stop() => _call('stop');
+}

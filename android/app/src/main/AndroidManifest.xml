@@ -9,6 +9,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
     <!-- Android 10 以下直接讀其他 App 的 Android/data。 -->
     <uses-permission
         android:name="android.permission.READ_EXTERNAL_STORAGE"
@@ -51,6 +52,15 @@
             android:name=".AdbPairingService"
             android:exported="false"
             android:foregroundServiceType="shortService"/>
+        <!-- 擷取期間的前景服務（子專案 C）：讓 App 在背景也能維持本機代理的網路。 -->
+        <service
+            android:name=".CaptureService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Runs only after the user taps Update: forwards this device's connections through a local proxy without decrypting them, so the app can read the user's own in-game gacha history page address, then stops and restores the proxy."/>
+        </service>
         <!-- super_clipboard 在 Android 上交換剪貼簿資料所需的 provider。 -->
         <provider
             android:name="com.superlist.super_native_extensions.DataProvider"

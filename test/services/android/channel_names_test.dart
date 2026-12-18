@@ -25,6 +25,7 @@ void main() {
     final dart = _channelsIn([
       File('lib/services/android/app_prefs_platform.dart'),
       File('lib/services/android/log_access_platform.dart'),
+      File('lib/services/android/capture/capture_service_platform.dart'),
       File('lib/services/play_update.dart'),
       File('lib/services/sister_apps.dart'),
     ]);
@@ -34,6 +35,6 @@ void main() {
       kotlin.every((c) => c.startsWith('tw.reh.silverpalace.gacha/')),
       isTrue,
     );
-    expect(kotlin, hasLength(4));
+    expect(kotlin, hasLength(5));
   });
 }

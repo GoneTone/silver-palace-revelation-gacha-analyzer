@@ -1,0 +1,93 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel(CaptureServicePlatform.channelName);
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+
+  tearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+  /// 模擬 Kotlin 端呼叫 Dart 的 [method]。
+  Future<void> callFromKotlin(String method) => messenger.handlePlatformMessage(
+    channel.name,
+    channel.codec.encodeMethodCall(MethodCall(method)),
+    (_) {},
+  );
+
+  test('start sends arguments and returns true', () async {
+    MethodCall? received;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      received = call;
+      return null;
+    });
+
+    final ok = await CaptureServicePlatform().start(
+      notificationChannelName: 'Capture',
+      title: 'Updating',
+      text: 'Switch to the game',
+      cancelLabel: 'Cancel',
+      proxyPort: 8123,
+      originalProxy: null,
+    );
+
+    expect(ok, isTrue);
+    expect(received!.method, 'start');
+    expect(received!.arguments, {
+      'notificationChannelName': 'Capture',
+      'title': 'Updating',
+      'text': 'Switch to the game',
+      'cancelLabel': 'Cancel',
+      'proxyPort': 8123,
+      'originalProxy': null,
+    });
+  });
+
+  test('start returns false on platform exception', () async {
+    messenger.setMockMethodCallHandler(
+      channel,
+      (_) async => throw PlatformException(code: 'boom'),
+    );
+
+    final ok = await CaptureServicePlatform().start(
+      notificationChannelName: 'Capture',
+      title: 't',
+      text: 'x',
+      cancelLabel: 'c',
+      proxyPort: 1,
+      originalProxy: '10.0.0.1:8080',
+    );
+
+    expect(ok, isFalse);
+  });
+
+  test('update and stop send their calls and swallow errors', () async {
+    final methods = <String>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      methods.add(call.method);
+      throw PlatformException(code: 'boom');
+    });
+    final platform = CaptureServicePlatform();
+
+    await platform.update(title: 't', text: 'x');
+    await platform.stop();
+
+    expect(methods, ['update', 'stop']);
+  });
+
+  test('cancelRequested and serviceStopped invoke callbacks', () async {
+    final platform = CaptureServicePlatform();
+    var cancels = 0;
+    var stops = 0;
+    platform.onCancelRequested = () => cancels++;
+    platform.onServiceStopped = () => stops++;
+
+    await callFromKotlin('cancelRequested');
+    await callFromKotlin('serviceStopped');
+
+    expect((cancels, stops), (1, 1));
+  });
+}

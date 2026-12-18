@@ -8,6 +8,7 @@ class MainActivity : FlutterActivity() {
     private var appPrefs: AppPrefsChannel? = null
     private var playUpdateProgress: PlayUpdateProgressChannel? = null
     private var sisterApps: SisterAppsChannel? = null
+    private var capture: CaptureChannel? = null
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
@@ -16,6 +17,7 @@ class MainActivity : FlutterActivity() {
         playUpdateProgress =
             PlayUpdateProgressChannel(this, flutterEngine.dartExecutor.binaryMessenger)
         sisterApps = SisterAppsChannel(this, flutterEngine.dartExecutor.binaryMessenger)
+        capture = CaptureChannel(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
@@ -27,6 +29,8 @@ class MainActivity : FlutterActivity() {
         playUpdateProgress = null
         sisterApps?.detach()
         sisterApps = null
+        capture?.detach()
+        capture = null
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
