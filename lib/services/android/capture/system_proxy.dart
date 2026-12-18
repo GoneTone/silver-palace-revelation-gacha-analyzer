@@ -28,16 +28,26 @@ bool isSafeProxyValue(String value) => _safeProxyValue.hasMatch(value);
 String setProxyCommand(int port) =>
     'settings put global http_proxy 127.0.0.1:$port';
 
+/// [original] 是否為可原樣寫回的代理值（非 null 且通過 [isSafeProxyValue]）。
+bool _restorable(String? original) =>
+    original != null && isSafeProxyValue(original);
+
 /// 還原代理的指令；[original] 為 null 或不安全時一律還原成無代理。
-String restoreProxyCommand(String? original) =>
-    original != null && isSafeProxyValue(original)
-    ? 'settings put global http_proxy $original'
+///
+/// 值包在雙引號裡，避免 IPv6 的 `[`、`]` 被 shell 當成萬用字元；
+/// 安全值不含引號，嵌進看門狗的單引號腳本也不會斷開。
+String restoreProxyCommand(String? original) => _restorable(original)
+    ? 'settings put global http_proxy "$original"'
     : _clearProxyCommand;
 
 /// 產生脫離本 App 存活的看門狗指令：App 行程消失時代理仍指向 [port] 就還原。
 ///
 /// 開頭的 `trap '' HUP` 不可省：App 走 ADB 舊版 `shell:` 服務，指令結束時
 /// adbd 會對背景行程送 SIGHUP，光靠 `setsid` 擋不住（2026-12-18 實機驗證）。
+/// root 路徑下這個 `trap` 也會留在常駐的 `su` shell 裡，無害。
+///
+/// 不安全的原值在這裡（與其他 shell 路徑）一律改成清除代理；Kotlin 端則透過
+/// Settings API 原樣寫回，不經 shell，兩者都安全。
 String watchdogCommand({
   required int port,
   required String appPackage,
@@ -89,15 +99,33 @@ class SystemProxyController {
 
   /// 還原成 [original]（null 表示無代理）。
   Future<void> restore(String? original) async {
-    final safe = original == null || isSafeProxyValue(original);
-    if (!safe) {
+    if (original != null && !_restorable(original)) {
       _log.warning('original proxy value is unsafe, restoring to cleared');
     }
     await _exec(restoreProxyCommand(original));
-    _log.info('proxy restored hasCustomValue=${original != null && safe}');
+    _log.info('proxy restored hasCustomValue=${_restorable(original)}');
   }
 
-  /// 啟動看門狗，App 意外消失時代理仍會被還原。
+  /// 代理仍指向本機 [port] 時還原成 [original] 並讀回確認；回傳代理是否已不再指向本機代理。
+  ///
+  /// 已不是本機代理（玩家自己改過或早已還原）就不寫入，直接當成已還原；shell 失敗照常丟出。
+  Future<bool> restoreIfOurs(int port, String? original) async {
+    final ours = '127.0.0.1:$port';
+    if (parseProxyValue(shellText(await _exec(getProxyCommand))) != ours) {
+      _log.info(
+        'proxy no longer points at the local proxy, skip restore port=$port',
+      );
+      return true;
+    }
+    await restore(original);
+    if (parseProxyValue(shellText(await _exec(getProxyCommand))) == ours) {
+      _log.warning('restore not effective port=$port');
+      return false;
+    }
+    return true;
+  }
+
+  /// 啟動看門狗，App 意外消失時代理仍會被還原；只能在 [apply] 成功後呼叫。
   Future<void> startWatchdog({
     required int port,
     required String appPackage,
@@ -106,6 +134,8 @@ class SystemProxyController {
     await _exec(
       watchdogCommand(port: port, appPackage: appPackage, original: original),
     );
-    _log.info('watchdog started port=$port hasCustomValue=${original != null}');
+    _log.info(
+      'watchdog started port=$port hasCustomValue=${_restorable(original)}',
+    );
   }
 }

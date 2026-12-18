@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/system_proxy.dart';
 
 /// 假 shell：記錄指令，`settings get` 依 [getOutput] 回傳。
@@ -11,6 +12,7 @@ class _FakeShell {
   /// 依序收到的指令。
   final commands = <String>[];
 
+  /// 以 `settings get` 要回傳的 [getOutput] 建立假 shell。
   _FakeShell(this.getOutput);
 
   /// 符合 ShellExec 簽名的執行函式。
@@ -40,14 +42,43 @@ void main() {
   test('restore of custom proxy puts it back', () {
     expect(
       restoreProxyCommand('10.0.0.2:8080'),
-      'settings put global http_proxy 10.0.0.2:8080',
+      'settings put global http_proxy "10.0.0.2:8080"',
+    );
+    expect(
+      restoreProxyCommand('[::1]:8080'),
+      'settings put global http_proxy "[::1]:8080"',
     );
   });
 
   test('unsafe original value restores to cleared', () {
     expect(restoreProxyCommand('1.2.3.4:80; rm -rf /'), clearCmd);
-    expect(isSafeProxyValue("a'b"), isFalse);
     expect(isSafeProxyValue('[::1]:8080'), isTrue);
+    expect(isSafeProxyValue('a' * 255), isTrue);
+    for (final bad in [
+      "a'b",
+      'a;b',
+      r'a$b',
+      'a`b',
+      'a b',
+      'a\nb',
+      '1.2.3.4:80\n',
+      '',
+      'a' * 256,
+    ]) {
+      expect(isSafeProxyValue(bad), isFalse, reason: bad);
+    }
+  });
+
+  test('watchdog with unsafe original clears instead of embedding it', () {
+    const unsafe = "1.2.3.4:80'; reboot; '";
+    final cmd = watchdogCommand(
+      port: 41234,
+      appPackage: 'tw.reh.silverpalace.gacha',
+      original: unsafe,
+    );
+    expect(cmd, contains('{ $clearCmd; exit 0; }'));
+    expect(cmd, isNot(contains(unsafe)));
+    expect(cmd, isNot(contains('reboot')));
   });
 
   test('watchdog command embeds port, package and restore', () {
@@ -75,5 +106,44 @@ void main() {
       SystemProxyController(bad.exec).apply(41234),
       throwsA(isA<SystemProxyException>()),
     );
+  });
+
+  test('controller methods send the expected commands', () async {
+    final shell = _FakeShell('10.0.0.2:8080\n');
+    final c = SystemProxyController(shell.exec);
+    expect(await c.readCurrent(), '10.0.0.2:8080');
+    await c.restore('10.0.0.2:8080');
+    await c.restore(null);
+    await c.startWatchdog(
+      port: 41234,
+      appPackage: 'tw.reh.silverpalace.gacha',
+      original: null,
+    );
+    expect(shell.commands, [
+      getProxyCommand,
+      'settings put global http_proxy "10.0.0.2:8080"',
+      clearCmd,
+      watchdogCommand(
+        port: 41234,
+        appPackage: 'tw.reh.silverpalace.gacha',
+        original: null,
+      ),
+    ]);
+  });
+
+  test('watchdog log reports a custom value only when it is safe', () async {
+    final records = <LogRecord>[];
+    final level = Logger.root.level;
+    Logger.root.level = Level.ALL;
+    addTearDown(() => Logger.root.level = level);
+    final sub = Logger('capture.system_proxy').onRecord.listen(records.add);
+    addTearDown(sub.cancel);
+    final c = SystemProxyController(_FakeShell('').exec);
+    await c.startWatchdog(port: 1, appPackage: 'p', original: 'a b');
+    await c.startWatchdog(port: 1, appPackage: 'p', original: '1.2.3.4:80');
+    expect(records.map((r) => r.message), [
+      'watchdog started port=1 hasCustomValue=false',
+      'watchdog started port=1 hasCustomValue=true',
+    ]);
   });
 }

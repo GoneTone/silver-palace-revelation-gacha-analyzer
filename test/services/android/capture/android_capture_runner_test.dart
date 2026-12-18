@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/android_capture_runner.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/error_page_reader.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/system_proxy.dart';
@@ -81,6 +82,34 @@ class _FakeService extends CaptureServicePlatform {
   }
 }
 
+/// 假本機代理：不開 socket，只把 close 記進時間軸。
+class _FakeProxy implements CaptureProxy {
+  /// 以共用的 [events] 與 [port] 建立。
+  _FakeProxy(this.events, this.port);
+
+  /// 事件記錄（與指令共用時間軸）。
+  final List<String> events;
+
+  @override
+  final int port;
+
+  /// 是否已呼叫過 close。
+  bool closed = false;
+
+  /// 為 true 時 close 丟例外。
+  bool closeThrows = false;
+
+  @override
+  int get blockedCount => 0;
+
+  @override
+  Future<void> close() async {
+    events.add('proxy.close');
+    closed = true;
+    if (closeThrows) throw StateError('close failed');
+  }
+}
+
 /// 假手機：依指令前綴回應並記錄。
 class _Phone {
   /// 指令與服務事件的時間軸。
@@ -114,8 +143,29 @@ class _Phone {
   Future<void> monitorReached(int n) =>
       monitorCalls >= n ? Future.value() : (_waiters[n] ??= Completer()).future;
 
+  /// 為 true 時指令依序執行，模擬 `AdbShellClient` 的鎖：前一條卡住，後面的都得等。
+  bool serialise = false;
+
+  /// 每次 monitor 佔用 shell 的時間；null 表示立即回應。
+  Duration? monitorHold;
+
+  /// 先於預設行為處理指令；回傳非 null 就當成輸出，也可以丟例外模擬失敗。
+  Uint8List? Function(String command)? intercept;
+
+  /// 序列化模式下最後一條指令完成的 future。
+  Future<void> _tail = Future.value();
+
   /// 假 ShellExec。
-  Future<Uint8List> exec(String command) async {
+  Future<Uint8List> exec(String command) {
+    if (!serialise) return _run(command);
+    final prev = _tail;
+    final done = Completer<void>();
+    _tail = done.future;
+    return prev.then((_) => _run(command)).whenComplete(done.complete);
+  }
+
+  /// 實際回應一條指令。
+  Future<Uint8List> _run(String command) async {
     if (command == monitorCommand) {
       if (inMonitor) overlapped = true;
       inMonitor = true;
@@ -132,18 +182,23 @@ class _Phone {
       for (final k in _waiters.keys.toList()) {
         if (monitorCalls >= k) _waiters.remove(k)!.complete();
       }
+      final hold = monitorHold;
+      if (hold != null) await Future<void>.delayed(hold);
       if (i >= rounds.length) return Uint8List(0);
       final r = rounds[i];
       if (r == null) throw StateError('shell down');
       return r;
     }
     events.add(command);
-    if (command == 'settings get global http_proxy') {
-      return utf8.encode(proxy);
-    }
-    if (command.startsWith('settings put global http_proxy 127.0.0.1:') &&
-        !ignorePut) {
-      proxy = command.substring(command.lastIndexOf(' ') + 1);
+    final intercepted = intercept?.call(command);
+    if (intercepted != null) return intercepted;
+    if (command == getProxyCommand) return utf8.encode(proxy);
+    const put = 'settings put global http_proxy ';
+    if (ignorePut) return Uint8List(0);
+    if (command == restoreProxyCommand(null)) {
+      proxy = 'null';
+    } else if (command.startsWith(put)) {
+      proxy = command.substring(put.length).replaceAll('"', '');
     }
     return Uint8List(0);
   }
@@ -159,6 +214,8 @@ class _Rig {
     int maxShellFailures = 3,
     this.startOk = true,
     Duration shellTimeout = const Duration(seconds: 15),
+    Duration restoreTimeout = const Duration(seconds: 45),
+    void Function()? onCancelRequested,
   }) {
     phone
       ..rounds = [...rounds]
@@ -171,11 +228,21 @@ class _Rig {
       pollInterval: const Duration(milliseconds: 1),
       maxShellFailures: maxShellFailures,
       shellTimeout: shellTimeout,
+      restoreTimeout: restoreTimeout,
+      onCancelRequested: onCancelRequested,
+      startProxy: () async {
+        final p = _FakeProxy(phone.events, 40000 + proxies.length);
+        proxies.add(p);
+        return p;
+      },
     );
   }
 
   /// 假手機。
   final phone = _Phone();
+
+  /// 依序啟動過的假本機代理。
+  final proxies = <_FakeProxy>[];
 
   /// 服務是否啟動成功。
   final bool startOk;
@@ -298,7 +365,31 @@ void main() {
     expect(events.single, isNot(isA<CaptureFailure>()));
   });
 
-  test('start failure after proxy set restores it', () async {
+  test('start failure after proxy took effect restores it', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      proxy: '1.2.3.4:8080',
+    );
+    var stale = false;
+    // apply 的確認讀到舊值：設定其實已生效，但 apply 判定失敗。
+    t.phone.intercept = (c) {
+      if (c != getProxyCommand || stale) return null;
+      if (!t.phone.proxy.startsWith('127.0.0.1:')) return null;
+      stale = true;
+      return utf8.encode('1.2.3.4:8080');
+    };
+    await expectLater(
+      t.start(),
+      throwsA(_failure(CaptureFailureKind.proxyApply)),
+    );
+    expect(t.phone.events, contains(restoreProxyCommand('1.2.3.4:8080')));
+    expect(t.phone.proxy, '1.2.3.4:8080');
+    expect(t.service.stopCalls, 1);
+    expect(t.proxies.single.closed, isTrue);
+    expect(t.runner.restorePending, isFalse);
+  });
+
+  test('start failure with an ineffective apply writes no restore', () async {
     final t = _Rig(
       client: MockClient((_) async => _ok()),
       proxy: '1.2.3.4:8080',
@@ -308,17 +399,191 @@ void main() {
       t.start(),
       throwsA(_failure(CaptureFailureKind.proxyApply)),
     );
-    expect(t.phone.events, contains(restoreProxyCommand('1.2.3.4:8080')));
+    expect(
+      t.phone.events,
+      isNot(contains(restoreProxyCommand('1.2.3.4:8080'))),
+    );
+    expect(t.service.stopCalls, 1);
+    expect(t.proxies.single.closed, isTrue);
+  });
+
+  test(
+    'service start failure undoes proxy and closes the local proxy',
+    () async {
+      final t = _Rig(client: MockClient((_) async => _ok()), startOk: false);
+      await expectLater(
+        t.start(),
+        throwsA(_failure(CaptureFailureKind.startFailed)),
+      );
+      expect(
+        t.phone.events.where((e) => e.startsWith('settings put')),
+        isEmpty,
+      );
+      expect(t.proxies.single.closed, isTrue);
+    },
+  );
+
+  test('watchdog start failure does not abort start', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    t.phone.intercept = (c) =>
+        c.startsWith("trap '' HUP;") ? throw StateError('shell down') : null;
+    final session = await t.start();
+    expect(t.phone.proxy, '127.0.0.1:${t.proxies.single.port}');
+    await session.stop();
+    expect(t.phone.proxy, 'null');
+  });
+
+  test('cancel from the notification is forwarded', () async {
+    var cancels = 0;
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      onCancelRequested: () => cancels++,
+    );
+    final session = await t.start();
+    t.service.onCancelRequested!();
+    expect(cancels, 1);
+    await session.stop();
+  });
+
+  test(
+    'stop restores, then closes the local proxy, then stops the service',
+    () async {
+      final t = _Rig(client: MockClient((_) async => _ok()));
+      final session = await t.start();
+      await session.stop();
+      final ev = t.phone.events;
+      final restore = ev.indexOf(restoreProxyCommand(null));
+      expect(restore, greaterThan(0));
+      expect(ev.indexOf('proxy.close'), greaterThan(restore));
+      expect(
+        ev.indexOf('service.stop'),
+        greaterThan(ev.indexOf('proxy.close')),
+      );
+    },
+  );
+
+  test('local proxy close failure still stops the service', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    t.proxies.single.closeThrows = true;
+    await session.stop();
     expect(t.service.stopCalls, 1);
   });
 
-  test('service start failure undoes proxy', () async {
-    final t = _Rig(client: MockClient((_) async => _ok()), startOk: false);
-    await expectLater(
-      t.start(),
-      throwsA(_failure(CaptureFailureKind.startFailed)),
+  test(
+    'restore failure keeps the local proxy and service until retried',
+    () async {
+      final t = _Rig(client: MockClient((_) async => _ok()));
+      final session = await t.start();
+      var failRestore = true;
+      t.phone.intercept = (c) => c == restoreProxyCommand(null) && failRestore
+          ? throw StateError('shell down')
+          : null;
+      await session.stop();
+      expect(t.runner.restorePending, isTrue);
+      expect(t.proxies.single.closed, isFalse);
+      expect(t.service.stopCalls, 0);
+      await expectLater(session.credentials, emitsDone);
+
+      failRestore = false;
+      expect(await t.runner.retryRestore(), isTrue);
+      expect(t.runner.restorePending, isFalse);
+      expect(t.phone.proxy, 'null');
+      expect(t.proxies.single.closed, isTrue);
+      expect(t.service.stopCalls, 1);
+    },
+  );
+
+  test('restore that does not take effect stays pending', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    t.phone.ignorePut = true;
+    await session.stop();
+    expect(t.runner.restorePending, isTrue);
+    expect(t.proxies.single.closed, isFalse);
+    expect(t.service.stopCalls, 0);
+    expect(await t.runner.retryRestore(), isFalse);
+    expect(t.service.stopCalls, 0);
+
+    t.phone.ignorePut = false;
+    expect(await t.runner.retryRestore(), isTrue);
+    expect(t.phone.proxy, 'null');
+    expect(t.proxies.single.closed, isTrue);
+    expect(t.service.stopCalls, 1);
+  });
+
+  test('proxy changed by the player mid-capture is left alone', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    final before = t.phone.events.length;
+    t.phone.proxy = '9.9.9.9:3128';
+    await session.stop();
+    final after = t.phone.events.sublist(before);
+    expect(after.where((e) => e.startsWith('settings put')), isEmpty);
+    expect(t.phone.proxy, '9.9.9.9:3128');
+    expect(t.runner.restorePending, isFalse);
+    expect(t.proxies.single.closed, isTrue);
+    expect(t.service.stopCalls, 1);
+  });
+
+  test(
+    'stop restores within restoreTimeout behind a slow serialised shell',
+    () async {
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        shellTimeout: const Duration(milliseconds: 20),
+        restoreTimeout: const Duration(seconds: 5),
+      );
+      t.phone
+        ..serialise = true
+        ..monitorHold = const Duration(milliseconds: 300);
+      final session = await t.start();
+      await t.phone.monitorReached(1);
+      await session.stop();
+      expect(t.runner.restorePending, isFalse);
+      expect(t.phone.proxy, 'null');
+      expect(t.service.stopCalls, 1);
+    },
+  );
+
+  test('stop restores without waiting for an in-flight redeem', () async {
+    final requested = Completer<void>();
+    final release = Completer<http.Response>();
+    final t = _Rig(
+      client: MockClient((_) {
+        requested.complete();
+        return release.future;
+      }),
+      rounds: [
+        _dump([_url('t1')]),
+      ],
     );
-    expect(t.phone.events.where((e) => e.startsWith('settings put')), isEmpty);
+    final session = await t.start();
+    final got = <Object>[];
+    session.credentials.listen(got.add, onError: got.add);
+    await requested.future;
+    final stopping = session.stop();
+    await pumpEventQueue();
+    expect(t.phone.proxy, 'null');
+    expect(t.service.stopCalls, 1);
+    release.complete(_ok());
+    await stopping;
+    await pumpEventQueue();
+    expect(got, isEmpty);
+  });
+
+  test('stop leaves service callbacks set by a newer session', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final first = await t.start();
+    final second = await t.start();
+    final stopped = t.service.onServiceStopped;
+    final cancel = t.service.onCancelRequested;
+    await first.stop();
+    expect(t.service.onServiceStopped, same(stopped));
+    expect(t.service.onCancelRequested, same(cancel));
+    await second.stop();
+    expect(t.service.onServiceStopped, isNull);
+    expect(t.service.onCancelRequested, isNull);
   });
 
   test('service stopped emits interrupted', () async {
@@ -327,7 +592,7 @@ void main() {
     final errors = <Object>[];
     session.credentials.listen((_) {}, onError: errors.add);
     t.service.onServiceStopped!();
-    await Future<void>.delayed(const Duration(milliseconds: 20));
+    await pumpEventQueue();
     expect(errors, hasLength(1));
     expect(errors.single, _failure(CaptureFailureKind.interrupted));
     await session.stop();

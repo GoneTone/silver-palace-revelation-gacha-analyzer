@@ -58,6 +58,7 @@ class AndroidCaptureRunner {
     DateTime Function()? now,
     this.maxShellFailures = 3,
     this.shellTimeout = const Duration(seconds: 15),
+    this.restoreTimeout = const Duration(seconds: 45),
     this.onCancelRequested,
   }) : _exec = ((command) => exec(command).timeout(shellTimeout)),
        _startProxy = startProxy ?? CaptureProxy.start,
@@ -87,6 +88,9 @@ class AndroidCaptureRunner {
   /// 單次 shell 指令的逾時；逾時視為一次 shell 失敗。
   final Duration shellTimeout;
 
+  /// 停止時還原代理與讀回確認的 shell 逾時；比 [shellTimeout] 長，因為要排在卡住的監看指令後面。
+  final Duration restoreTimeout;
+
   /// 玩家按下通知上的取消時呼叫。
   final void Function()? onCancelRequested;
 
@@ -96,13 +100,22 @@ class AndroidCaptureRunner {
   /// 取得目前 UTC 時間的函式。
   final DateTime Function() _now;
 
+  /// 最近一次 [start] 的擷取（含啟動失敗的）。
+  _RunningCapture? _current;
+
+  /// 最近一次擷取停止時代理是否還原失敗；為 true 時本機代理與前景服務仍在運作，等 [retryRestore]。
+  bool get restorePending => _current?._restorePending ?? false;
+
+  /// 重試還原最近一次擷取的代理；成功（或本來就不需要）時關本機代理、停服務並回 true。
+  Future<bool> retryRestore() async => await _current?.retryRestore() ?? true;
+
   /// 更新前景服務通知。
   Future<void> notify({required String title, required String text}) =>
       service.update(title: title, text: text);
 
   /// 依序設好代理與服務並開始監看；任何一步失敗都撤銷已完成的步驟後丟出 [CaptureFailure]。
   Future<CaptureSession> start(CaptureNotice notice) async {
-    final session = _RunningCapture(this);
+    final session = _current = _RunningCapture(this);
     try {
       await session.begin(notice);
     } on CaptureFailure {
@@ -116,13 +129,29 @@ class AndroidCaptureRunner {
 /// 一次進行中的擷取：持有要撤銷的資源與監看迴圈狀態。
 class _RunningCapture {
   /// 建立並綁定 [_r] 的設定。
-  _RunningCapture(this._r) : _systemProxy = SystemProxyController(_r._exec);
+  _RunningCapture(this._r)
+    : _systemProxy = SystemProxyController(_r._exec),
+      _restoreProxy = SystemProxyController(
+        (command) => _r.exec(command).timeout(_r.restoreTimeout),
+      );
 
   /// 所屬執行器。
   final AndroidCaptureRunner _r;
 
   /// 系統代理控制器。
   final SystemProxyController _systemProxy;
+
+  /// 還原用的系統代理控制器，逾時用 [AndroidCaptureRunner.restoreTimeout]。
+  final SystemProxyController _restoreProxy;
+
+  /// 本會話設給前景服務的停止回呼，[stop] 時只清掉自己設的。
+  void Function()? _onServiceStopped;
+
+  /// 本會話設給前景服務的取消回呼，[stop] 時只清掉自己設的。
+  void Function()? _onCancelRequested;
+
+  /// 停止時代理是否還原失敗（本機代理與服務因此保留）。
+  bool _restorePending = false;
 
   /// 憑證與錯誤的輸出。
   final out = StreamController<GachaCredential>();
@@ -192,8 +221,10 @@ class _RunningCapture {
       throw const CaptureFailure(CaptureFailureKind.startFailed);
     }
     _serviceStarted = true;
-    _r.service.onServiceStopped = () => _fail(CaptureFailureKind.interrupted);
-    _r.service.onCancelRequested = () => _r.onCancelRequested?.call();
+    _r.service.onServiceStopped = _onServiceStopped = () =>
+        _fail(CaptureFailureKind.interrupted);
+    _r.service.onCancelRequested = _onCancelRequested = () =>
+        _r.onCancelRequested?.call();
     _applyAttempted = true;
     try {
       await _systemProxy.apply(port);
@@ -215,25 +246,66 @@ class _RunningCapture {
   }
 
   /// 停止監看並依序還原代理、關代理、停服務、關 stream；可重複呼叫。
+  ///
+  /// 還原失敗時保留本機代理與前景服務（手機仍可上網，只擋抽卡網域），標記 [_restorePending]
+  /// 等 [retryRestore]；App 結束後由看門狗還原。
   Future<void> stop() => _stopped ??= _stop();
 
   /// [stop] 的實際內容，每步各自 try／catch。
   Future<void> _stop() async {
     _halt();
-    _r.service.onServiceStopped = null;
-    _r.service.onCancelRequested = null;
+    final service = _r.service;
+    if (identical(service.onServiceStopped, _onServiceStopped)) {
+      service.onServiceStopped = null;
+    }
+    if (identical(service.onCancelRequested, _onCancelRequested)) {
+      service.onCancelRequested = null;
+    }
+    // 不等進行中的兌換：它可能卡在網路上，代理要先還原。
+    if (await _restore()) {
+      await _release();
+    } else {
+      _restorePending = true;
+      _log.severe(
+        'proxy restore failed, keeping local proxy and service running port=${_proxy?.port}',
+      );
+    }
     try {
       await _loop;
     } catch (e) {
       _log.warning('monitor loop ended with error type=${e.runtimeType}');
     }
-    if (_applyAttempted) {
-      try {
-        await _systemProxy.restore(_original);
-      } catch (e, st) {
-        _log.warning('restore proxy failed', e, st);
-      }
+    // 沒人監聽時 close() 的 future 不會完成，所以不等它。
+    if (!out.isClosed) unawaited(out.close());
+    _log.info('capture stopped restorePending=$_restorePending');
+  }
+
+  /// 重試還原代理；成功（或不需要）時關本機代理、停服務並回 true。
+  Future<bool> retryRestore() async {
+    if (!_restorePending) return true;
+    if (!await _restore()) {
+      _log.severe('proxy restore retry failed port=${_proxy?.port}');
+      return false;
     }
+    _restorePending = false;
+    _log.info('proxy restore retry succeeded port=${_proxy?.port}');
+    await _release();
+    return true;
+  }
+
+  /// 代理仍指向本機代理就還原並確認；沒改過代理或已不是本機代理都算成功，失敗回 false。
+  Future<bool> _restore() async {
+    if (!_applyAttempted) return true;
+    try {
+      return await _restoreProxy.restoreIfOurs(_proxy!.port, _original);
+    } catch (e, st) {
+      _log.warning('restore proxy failed port=${_proxy?.port}', e, st);
+      return false;
+    }
+  }
+
+  /// 關閉本機代理並停止前景服務；一步失敗不影響下一步。
+  Future<void> _release() async {
     try {
       await _proxy?.close();
     } catch (e, st) {
@@ -246,9 +318,6 @@ class _RunningCapture {
         _log.warning('stop service failed', e, st);
       }
     }
-    // 沒人監聽時 close() 的 future 不會完成，所以不等它。
-    if (!out.isClosed) unawaited(out.close());
-    _log.info('capture stopped');
   }
 
   /// 停止監看迴圈並喚醒睡眠中的迴圈。
