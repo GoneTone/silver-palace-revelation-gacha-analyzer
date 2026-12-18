@@ -43,7 +43,18 @@ void main() {
   });
 
   test('url stops before trailing full-width punctuation and parenthesis', () {
-    for (final tail in ['）。', '，', '」', '、', '；', '：', '！', '？', ')']) {
+    for (final tail in [
+      '）。',
+      '，',
+      '」',
+      '、',
+      '；',
+      '：',
+      '！',
+      '？',
+      ')',
+      '\u3000',
+    ]) {
       final node = _textNode('網址：$_url$tail 之後');
       expect(redirectUrlsFromDump(_dump(node)), [_original], reason: tail);
     }

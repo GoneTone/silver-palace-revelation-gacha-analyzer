@@ -259,6 +259,37 @@ void main() {
     expect(got, isNot(contains('Connection: close')));
   });
 
+  test(
+    'upgrade without a Connection header still closes after one request',
+    () async {
+      final c = await openClient();
+      c.write(
+        'GET http://example.com/ws HTTP/1.1\r\nHost: example.com\r\n'
+        'Upgrade: websocket\r\n\r\n',
+      );
+      final up = await upstream.connection;
+      final got = await up.waitFor((t) => t.contains('\r\n\r\n'));
+      expect(got, contains('Connection: close\r\n'));
+    },
+  );
+
+  test('a header split across writes within the timeout is served', () async {
+    await proxy.close();
+    proxy = await CaptureProxy.start(
+      connect: connectToUpstream,
+      headerTimeout: const Duration(milliseconds: 300),
+    );
+    final c = await openClient();
+    c.write('CONNECT login.example.com:443 HTTP/1.1\r\n');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    c.write('Host: x\r\n\r\n');
+    await c.waitFor((t) => t.contains('\r\n\r\n'));
+    await Future<void>.delayed(const Duration(milliseconds: 400));
+    c.write('ping');
+    final up = await upstream.connection;
+    expect(await up.waitFor((t) => t == 'ping'), 'ping');
+  });
+
   test('client that never finishes the header is closed', () async {
     await proxy.close();
     proxy = await CaptureProxy.start(

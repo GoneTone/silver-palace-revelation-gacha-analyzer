@@ -22,7 +22,7 @@ const monitorCommand =
     'cat $dumpPath 2>/dev/null || echo dump-failed; $removeDumpCommand; }';
 
 /// 在文字中找網址的樣式；到空白、引號、`<>`、`)` 與全形標點為止，空白只算 ASCII（`&nbsp` 還原前是 U+00A0，要留在網址內）。
-final _urlPattern = RegExp('https://[^ \\t\\r\\n"\'<>)）】》〉」』。，、；：！？]+');
+final _urlPattern = RegExp('https://[^ \\t\\r\\n\u3000"\'<>)）】》〉」』。，、；：！？]+');
 
 /// HTML legacy 實體名稱（可省略分號者），依序對應 U+00A0 到 U+00FF。
 const _legacyEntityNames = [
@@ -44,6 +44,8 @@ const _legacyEntityNames = [
 final _latin1Symbol = RegExp('[\u00A0-\u00FF]');
 
 /// 把錯誤頁依 legacy 實體解出的字元還原成 `&name`；真正的網址只含 ASCII，所以這些字元必然來自實體。
+///
+/// 還原不了的：`&amp`、`&lt`、`&gt`、`&quot` 解出的是 ASCII，分不出來；`&COPY`、`&REG` 等大寫寫法會還原成小寫。目前網址的參數名都撞不到。
 String _restoreLegacyEntities(String url) => url.replaceAllMapped(
   _latin1Symbol,
   (m) => '&${_legacyEntityNames[m[0]!.codeUnitAt(0) - 0xA0]}',

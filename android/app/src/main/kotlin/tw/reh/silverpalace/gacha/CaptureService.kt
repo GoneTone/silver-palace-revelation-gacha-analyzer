@@ -33,19 +33,33 @@ import io.flutter.plugin.common.MethodChannel
  */
 class CaptureService : Service() {
     companion object {
+        /** logcat 標籤。 */
         private const val TAG = "capture.service"
+        /** 擷取通知頻道 ID。 */
         private const val CHANNEL_ID = "capture"
+        /** 前景服務通知 ID。 */
         private const val NOTIFICATION_ID = 4203
+        /** Dart 要求開始擷取的 action。 */
         private const val ACTION_START = "start"
+        /** Dart 要求更新通知文字的 action。 */
         private const val ACTION_UPDATE = "update"
+        /** Dart 要求停止服務的 action。 */
         private const val ACTION_STOP = "stop"
+        /** 通知上「取消」按鈕的 action。 */
         private const val ACTION_CANCEL = "cancel"
+        /** 通知頻道名稱的 extra。 */
         private const val EXTRA_CHANNEL_NAME = "channelName"
+        /** 通知標題的 extra。 */
         private const val EXTRA_TITLE = "title"
+        /** 通知內文的 extra。 */
         private const val EXTRA_TEXT = "text"
+        /** 取消按鈕文字的 extra。 */
         private const val EXTRA_CANCEL_LABEL = "cancelLabel"
+        /** 本機代理連接埠的 extra。 */
         private const val EXTRA_PROXY_PORT = "proxyPort"
+        /** 擷取前原本代理值的 extra。 */
         private const val EXTRA_ORIGINAL_PROXY = "originalProxy"
+        /** `Settings.Global` 的全域代理鍵名。 */
         private const val HTTP_PROXY = "http_proxy"
 
         /** 目前的 Flutter channel；engine 被回收時為 null。由 [CaptureChannel] 設定。 */

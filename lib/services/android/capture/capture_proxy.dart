@@ -207,8 +207,14 @@ class CaptureProxy {
         ? '/${afterScheme.substring(pathStart)}'
         : afterScheme.substring(pathStart);
     // 拿掉 Proxy-Connection；一般請求的 Connection 也改成 close，讓原站回完就關線，後續請求不會被灌進同一個上游。
-    // 帶 Upgrade（如 ws://）的請求保留用戶端的 Connection，否則升級會失敗。
-    final isUpgrade = lines.any((l) => _upgradeHeader.hasMatch(l));
+    // 真正的升級（如 ws://）要同時帶 Upgrade 與含 upgrade 的 Connection，保留用戶端的 Connection，否則升級會失敗。
+    final isUpgrade =
+        lines.any((l) => _upgradeHeader.hasMatch(l)) &&
+        lines.any(
+          (l) =>
+              _connectionHeader.hasMatch(l) &&
+              l.toLowerCase().contains('upgrade'),
+        );
     final headers = lines
         .skip(1)
         .where(
