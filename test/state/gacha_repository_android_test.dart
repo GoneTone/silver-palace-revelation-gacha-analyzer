@@ -398,6 +398,20 @@ void main() {
     await run;
   });
 
+  test('desktop does not wait for the app to return', () async {
+    // 電腦版玩家在遊戲裡時視窗可能失焦，不能因此卡住。
+    foreground.foreground = false;
+    final (c, repo) = await setUpRepo(android: false);
+    final run = repo.update();
+    await capture.waitForStarts(1);
+    for (final pool in _allPools) {
+      capture.controller.add(_cred(pool));
+    }
+    await run.timeout(const Duration(seconds: 2));
+    expect(fetcher.fetchedPools, _allPools);
+    expect(progressOf(c), isA<UpdateCompleted>());
+  });
+
   test(
     'ready starts capture with the ready exec and persists the method',
     () async {
