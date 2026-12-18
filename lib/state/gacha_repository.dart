@@ -617,7 +617,7 @@ class GachaRepository extends Notifier<GachaState> {
       ),
     );
     final cancelled = Completer<bool>();
-    _captureOutcome = cancelled;
+    _appReturnCancel = cancelled;
     try {
       final resumed = await Future.any([
         foreground.untilForeground().then((_) => true),
@@ -625,7 +625,7 @@ class GachaRepository extends Notifier<GachaState> {
       ]);
       return resumed && ref.mounted;
     } finally {
-      _captureOutcome = null;
+      _appReturnCancel = null;
     }
   }
 
@@ -1129,8 +1129,11 @@ class GachaRepository extends Notifier<GachaState> {
   /// 擷取中已用舊 token 抓好、等待畫面先打勾的卡池；擷取以外為空。
   Set<String> _prefetched = const {};
 
-  /// 擷取中的結局（true＝完成、false＝取消）；Android 擷取完成後等 App 回到前景時也用它接收取消（false）。其他時候為 null。
+  /// 擷取中的結局（true＝完成、false＝取消）；擷取以外為 null。
   Completer<bool>? _captureOutcome;
+
+  /// Android 擷取完成後等 App 回到前景時，[cancelCapture] 以 false 完成它；其他時候為 null。
+  Completer<bool>? _appReturnCancel;
 
   /// 本次擷取使用者按過取消；Android 據此把 release 改在背景做。
   bool _captureCancelRequested = false;
@@ -1188,7 +1191,7 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 使用者按「取消」：停止擷取、不抓取；擷取已結束時忽略。
   Future<void> cancelCapture() async {
-    final outcome = _captureOutcome;
+    final outcome = _captureOutcome ?? _appReturnCancel;
     if (outcome == null || outcome.isCompleted) return;
     _captureLog.info('capture cancelled by user');
     _captureCancelRequested = true;
