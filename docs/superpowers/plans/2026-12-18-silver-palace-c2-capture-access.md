@@ -374,3 +374,8 @@
    - `startGachaUpdate` 在 Android 改走擷取。
    - 配對引導頁完成後依 `wirelessWasOnAtStart` 呼叫 `update(afterPairing: …)`，設定頁解除配對前呼叫 `waitAndroidTeardown()`（照原神版）。
    - `installedGames`、`launchGame` 與 `<queries>` 的實機確認。
+9. **C2 審查留下的事項**：
+   - 真正的 `AndroidCapture` 的 `stop` 必須在 `credentials` 從沒被訂閱時也能完成；否則被放棄的 start 會讓收尾鏈卡住，之後每次判斷都停在等上一次收尾。
+   - 擷取中斷（shell 斷線）時 release 是 inline 執行，若重連卡住，畫面會停在 `stopping` 且沒有取消可按；C3 實機測斷線時確認。
+   - 判斷被擋住時取消，`stopping` 狀態會短暫清掉 `logAccessUnavailable`／`rootDenied`；等待畫面不要因此閃一下。
+10. **C4**：`docs/Android移植筆記.md` 第 25 行還寫著直接讀檔與 `READ_EXTERNAL_STORAGE`，C2 已移除。
