@@ -95,6 +95,9 @@ class _Phone {
   /// 每次 monitor 的回應；null 表示丟例外，用完回空輸出。
   List<Uint8List?> rounds = [];
 
+  /// 為 true 時 monitor 永不回應。
+  bool hangMonitor = false;
+
   /// monitor 已被呼叫的次數。
   int monitorCalls = 0;
 
@@ -117,6 +120,13 @@ class _Phone {
       if (inMonitor) overlapped = true;
       inMonitor = true;
       final i = monitorCalls++;
+      if (hangMonitor) {
+        inMonitor = false;
+        for (final k in _waiters.keys.toList()) {
+          if (monitorCalls >= k) _waiters.remove(k)!.complete();
+        }
+        return Completer<Uint8List>().future;
+      }
       await Future<void>.delayed(Duration.zero);
       inMonitor = false;
       for (final k in _waiters.keys.toList()) {
@@ -148,6 +158,7 @@ class _Rig {
     String proxy = 'null',
     int maxShellFailures = 3,
     this.startOk = true,
+    Duration shellTimeout = const Duration(seconds: 15),
   }) {
     phone
       ..rounds = [...rounds]
@@ -159,6 +170,7 @@ class _Rig {
       httpClient: client,
       pollInterval: const Duration(milliseconds: 1),
       maxShellFailures: maxShellFailures,
+      shellTimeout: shellTimeout,
     );
   }
 
@@ -357,5 +369,69 @@ void main() {
       hasLength(1),
     );
     expect(t.service.stopCalls, 1);
+  });
+
+  test('failed redeem is retried on the next round', () async {
+    var calls = 0;
+    final u = _dump([_url('t1')]);
+    final t = _Rig(
+      client: MockClient((_) async {
+        if (calls++ == 0) throw http.ClientException('network down');
+        return _ok();
+      }),
+      rounds: [u, u],
+    );
+    final session = await t.start();
+    final cred = await session.credentials.first;
+    expect(cred.poolId, '2001');
+    expect(calls, 2);
+    await session.stop();
+  });
+
+  test('failed redeem gives up after 3 attempts', () async {
+    var calls = 0;
+    final u = _dump([_url('t1')]);
+    final t = _Rig(
+      client: MockClient((_) async {
+        calls++;
+        throw http.ClientException('network down');
+      }),
+      rounds: [u, u, u, u, u],
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(6);
+    await session.stop();
+    expect(calls, 3);
+  });
+
+  test('error in monitor loop emits interrupted and stop restores', () async {
+    final u = _dump([_url('t1')]);
+    final t = _Rig(
+      client: MockClient((_) async => throw StateError('boom')),
+      rounds: [u],
+    );
+    final session = await t.start();
+    await expectLater(
+      session.credentials,
+      emitsError(_failure(CaptureFailureKind.interrupted)),
+    );
+    await session.stop();
+    expect(t.phone.events, contains(restoreProxyCommand(null)));
+  });
+
+  test('hung shell times out, interrupts and stop still restores', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      shellTimeout: const Duration(milliseconds: 5),
+    );
+    t.phone.hangMonitor = true;
+    final session = await t.start();
+    await expectLater(
+      session.credentials,
+      emitsError(_failure(CaptureFailureKind.interrupted)),
+    );
+    expect(t.phone.monitorCalls, 3);
+    await session.stop().timeout(const Duration(seconds: 5));
+    expect(t.phone.events, contains(restoreProxyCommand(null)));
   });
 }

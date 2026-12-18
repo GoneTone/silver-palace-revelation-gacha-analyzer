@@ -19,6 +19,9 @@ final _log = Logger('capture.android');
 /// 監看迴圈的記錄器。
 final _monitorLog = Logger('capture.monitor');
 
+/// 同一 ticket 兌換失敗（網路層）時最多嘗試的次數，含第一次。
+const _maxRedeemAttempts = 3;
+
 /// 前景服務通知的文字（由呼叫端提供在地化字串）。
 class CaptureNotice {
   /// 建立通知文字。
@@ -54,12 +57,17 @@ class AndroidCaptureRunner {
     Future<CaptureProxy> Function()? startProxy,
     DateTime Function()? now,
     this.maxShellFailures = 3,
+    this.shellTimeout = const Duration(seconds: 15),
     this.onCancelRequested,
-  }) : _startProxy = startProxy ?? CaptureProxy.start,
+  }) : _exec = ((command) => exec(command).timeout(shellTimeout)),
+       _startProxy = startProxy ?? CaptureProxy.start,
        _now = now ?? (() => DateTime.now().toUtc());
 
-  /// 在手機上執行 shell 指令。
+  /// 在手機上執行 shell 指令（未加逾時的原始函式）。
   final ShellExec exec;
+
+  /// 套上 [shellTimeout] 的 [exec]，內部一律用它。
+  final ShellExec _exec;
 
   /// 前景服務。
   final CaptureServicePlatform service;
@@ -75,6 +83,9 @@ class AndroidCaptureRunner {
 
   /// shell 連續失敗幾次就中止擷取。
   final int maxShellFailures;
+
+  /// 單次 shell 指令的逾時；逾時視為一次 shell 失敗。
+  final Duration shellTimeout;
 
   /// 玩家按下通知上的取消時呼叫。
   final void Function()? onCancelRequested;
@@ -105,7 +116,7 @@ class AndroidCaptureRunner {
 /// 一次進行中的擷取：持有要撤銷的資源與監看迴圈狀態。
 class _RunningCapture {
   /// 建立並綁定 [_r] 的設定。
-  _RunningCapture(this._r) : _systemProxy = SystemProxyController(_r.exec);
+  _RunningCapture(this._r) : _systemProxy = SystemProxyController(_r._exec);
 
   /// 所屬執行器。
   final AndroidCaptureRunner _r;
@@ -136,6 +147,9 @@ class _RunningCapture {
 
   /// 已兌換過的 ticket。
   final _redeemed = <String>{};
+
+  /// 各 ticket 已嘗試兌換的次數。
+  final _attempts = <String, int>{};
 
   /// 已警告過的無 ticket 網址。
   final _warnedEmpty = <String>{};
@@ -210,8 +224,8 @@ class _RunningCapture {
     _r.service.onCancelRequested = null;
     try {
       await _loop;
-    } catch (e, st) {
-      _log.warning('monitor loop ended with error', e, st);
+    } catch (e) {
+      _log.warning('monitor loop ended with error type=${e.runtimeType}');
     }
     if (_applyAttempted) {
       try {
@@ -265,10 +279,16 @@ class _RunningCapture {
 
   /// 監看迴圈：一輪結束後才睡下一輪，因此不會重疊。
   Future<void> _monitor() async {
-    while (!_halted) {
-      await _round();
-      if (_halted) break;
-      await _sleep();
+    try {
+      while (!_halted) {
+        await _round();
+        if (_halted) break;
+        await _sleep();
+      }
+    } catch (e) {
+      // 例外文字可能含帶 ticket 的網址，只記型別。
+      _monitorLog.warning('monitor loop crashed type=${e.runtimeType}');
+      _fail(CaptureFailureKind.interrupted);
     }
   }
 
@@ -276,7 +296,7 @@ class _RunningCapture {
   Future<void> _round() async {
     final String dump;
     try {
-      dump = shellText(await _r.exec(monitorCommand));
+      dump = shellText(await _r._exec(monitorCommand));
       _shellFailures = 0;
     } catch (e, st) {
       _shellFailures++;
@@ -300,7 +320,9 @@ class _RunningCapture {
         }
         continue;
       }
-      if (!_redeemed.add(ticket)) continue;
+      if (_redeemed.contains(ticket)) continue;
+      final attempt = _attempts[ticket] = (_attempts[ticket] ?? 0) + 1;
+      if (attempt >= _maxRedeemAttempts) _redeemed.add(ticket);
       final result = await redeemRedirect(
         _r.httpClient,
         url,
@@ -308,17 +330,24 @@ class _RunningCapture {
       );
       switch (result) {
         case Redeemed(:final credential):
+          _redeemed.add(ticket);
           _monitorLog.info('credential captured pool_id=$poolId');
           if (!out.isClosed && !_halted) out.add(credential);
         case RedeemRejected(:final status, :final resultCode):
+          _redeemed.add(ticket);
           _monitorLog.warning(
             'redeem rejected pool_id=$poolId status=$status result=${resultCode ?? '-'}',
           );
         case RedeemFailed(:final error):
           // 錯誤文字可能含帶 ticket 的網址，只記型別。
           _monitorLog.warning(
-            'redeem failed pool_id=$poolId type=${error.runtimeType}',
+            'redeem failed pool_id=$poolId type=${error.runtimeType} attempt=$attempt/$_maxRedeemAttempts',
           );
+          if (attempt >= _maxRedeemAttempts) {
+            _monitorLog.warning(
+              'redeem gave up pool_id=$poolId attempts=$attempt',
+            );
+          }
       }
     }
   }
