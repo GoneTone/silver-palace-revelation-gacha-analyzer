@@ -1,0 +1,72 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/redirect_redeemer.dart';
+
+/// 假的 redirect 網址，`&reg`、`&times` 保持原樣不當成實體。
+const _url =
+    'https://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect?inapp=1&lang=c_zhtw&packtype=release&pool_id=2001&region=asia&role_id=123456789&ticket=faketicket0001&timeoffset=28800&timestamp=1700000000&udid=0000000000000000&user_id=1&world_id=976&sign=0123456789abcdef0123456789abcdef';
+
+/// 假 token。
+const _token = 'fake-token-0123456789012345678901234567890';
+
+/// 含 [token] 的入口頁 HTML。
+String _html(String token) =>
+    '<script>window.GACHA_ACCESS_TOKEN = "$token";window.GACHA_LIST_URL = "/server/index.php/gacha/get_list";</script>';
+
+/// 兌換時間。
+final _now = DateTime.utc(2026, 12, 18);
+
+void main() {
+  test('200 with token yields credential', () async {
+    final client = MockClient((_) async => http.Response(_html(_token), 200));
+    final result = await redeemRedirect(client, _url, capturedAt: _now);
+    final cred = (result as Redeemed).credential;
+    expect(cred.poolId, '2001');
+    expect(cred.accessToken, _token);
+    expect(cred.roleId, '123456789');
+  });
+
+  test(
+    'request url is sent unchanged and redirects are not followed',
+    () async {
+      late http.BaseRequest seen;
+      final client = MockClient((request) async {
+        seen = request;
+        return http.Response(_html(_token), 200);
+      });
+      await redeemRedirect(client, _url, capturedAt: _now);
+      expect(seen.url.toString(), _url);
+      expect(seen.followRedirects, isFalse);
+    },
+  );
+
+  test('200 with empty token is rejected', () async {
+    final client = MockClient((_) async => http.Response(_html(''), 200));
+    final result = await redeemRedirect(client, _url, capturedAt: _now);
+    expect(result, isA<RedeemRejected>());
+    expect((result as RedeemRejected).status, 200);
+    expect(result.resultCode, isNull);
+  });
+
+  test('302 exposes result code', () async {
+    final client = MockClient(
+      (_) async => http.Response(
+        '',
+        302,
+        headers: {
+          'location': '/c_zhtw/gacha?lang=c_zhtw&result=invalid_ticket&t=1',
+        },
+      ),
+    );
+    final result = await redeemRedirect(client, _url, capturedAt: _now);
+    expect((result as RedeemRejected).status, 302);
+    expect(result.resultCode, 'invalid_ticket');
+  });
+
+  test('network error is failed', () async {
+    final client = MockClient((_) async => throw http.ClientException('x'));
+    final result = await redeemRedirect(client, _url, capturedAt: _now);
+    expect(result, isA<RedeemFailed>());
+  });
+}
