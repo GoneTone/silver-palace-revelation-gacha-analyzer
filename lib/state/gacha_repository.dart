@@ -504,7 +504,7 @@ class GachaRepository extends Notifier<GachaState> {
     );
     _collector = collector;
     _captureOutcome = outcome;
-    _captureCancelRequested = false;
+    _releaseInBackground = false;
 
     CaptureSession? session;
     String? game;
@@ -585,6 +585,8 @@ class GachaRepository extends Notifier<GachaState> {
         'obtained=${collector.obtained.length}',
       );
     } on _CaptureFailedException catch (e) {
+      // 中斷時與取消一樣，release 可能卡在中斷連線，不能讓失敗畫面等它。
+      _releaseInBackground = true;
       _captureLog.warning(
         'capture failed kind=${e.kind.name} '
         'obtained=${collector.obtained.length}',
@@ -652,7 +654,7 @@ class GachaRepository extends Notifier<GachaState> {
   /// Android 的等待流程：決定讀取方式，拿到 shell 後啟動擷取；判斷或啟動途中 [outcome] 已有結局（完成或取消）時回 null。
   ///
   /// 上一次還沒做完的背景收尾先等它做完。沒有自動讀取方式時改顯示原因，[retryLogAccess] 可以重新判斷。
-  /// 回傳的會話 `stop` 會先停擷取再 release（中斷連線、依規則關閉無線偵錯）；使用者取消時停擷取照樣等它做完，
+  /// 回傳的會話 `stop` 會先停擷取再 release（中斷連線、依規則關閉無線偵錯）；使用者取消或擷取中斷時停擷取照樣等它做完，
   /// release 改在背景做、接到 [_androidTeardown]。沒啟動擷取就結束時整段收尾都在背景做，
   /// 取消才不會卡在 root 授權視窗或第一輪啟動。
   Future<({CaptureSession session, String? game})?> _runAndroidWait({
@@ -788,13 +790,13 @@ class GachaRepository extends Notifier<GachaState> {
           credentials: session.credentials,
           stop: () async {
             await healthSub?.cancel();
-            if (!_captureCancelRequested) {
+            if (!_releaseInBackground) {
               if (await _stopWatchThenRelease(starting, r)) {
                 _wirelessLeftOn = true;
               }
               return;
             }
-            // 取消時仍先停擷取（還原代理）才結束；release 可能卡在中斷連線，改在背景做。
+            // 取消或中斷時仍先停擷取（還原代理）才結束；release 可能卡在中斷連線，改在背景做。
             await _stopWatch(starting);
             _queueStopWatchThenRelease(null, r);
           },
@@ -856,7 +858,9 @@ class GachaRepository extends Notifier<GachaState> {
     _queueAndroidTeardown(
       _stopWatchThenRelease(starting, ready).then((leftOn) {
         if (leftOn) {
-          _androidLog.info('wireless debugging left on after a cancelled wait');
+          _androidLog.info(
+            'wireless debugging left on after a cancelled or interrupted wait',
+          );
         }
       }),
       'android teardown',
@@ -1149,8 +1153,8 @@ class GachaRepository extends Notifier<GachaState> {
   /// Android 擷取完成後等 App 回到前景時，[cancelCapture] 以 false 完成它；其他時候為 null。
   Completer<bool>? _appReturnCancel;
 
-  /// 本次擷取使用者按過取消；Android 據此把 release 改在背景做。
-  bool _captureCancelRequested = false;
+  /// 本次擷取被使用者取消或中斷；Android 據此把 release 改在背景做。
+  bool _releaseInBackground = false;
 
   /// 本次更新是否剛完成配對、且設定前無線偵錯沒開（用完一律關閉無線偵錯）。
   bool _afterPairing = false;
@@ -1208,7 +1212,7 @@ class GachaRepository extends Notifier<GachaState> {
     final outcome = _captureOutcome ?? _appReturnCancel;
     if (outcome == null || outcome.isCompleted) return;
     _captureLog.info('capture cancelled by user');
-    _captureCancelRequested = true;
+    _releaseInBackground = true;
     outcome.complete(false);
   }
 

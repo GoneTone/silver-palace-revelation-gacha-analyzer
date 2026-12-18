@@ -864,127 +864,164 @@ void main() {
     });
   });
 
-  group('a cancelled wait finishes its teardown before the next one', () {
-    // root shell 與無線偵錯是共用的；上一次晚到的 release 不能關掉下一次剛拿到的連線。
+  group(
+    'a cancelled or interrupted wait finishes its teardown before the next one',
+    () {
+      // root shell 與無線偵錯是共用的；上一次晚到的 release 不能關掉下一次剛拿到的連線。
 
-    /// 等下一次更新進入判斷前的等待（避開前面讀檔的 I/O），再讓出一段時間。
-    Future<void> settleInWait(ProviderContainer c) async {
-      await waitUntil(() => waitingOf(c)?.checkingLogAccess ?? false);
-      await Future<void>.delayed(const Duration(milliseconds: 20));
-    }
+      /// 等下一次更新進入判斷前的等待（避開前面讀檔的 I/O），再讓出一段時間。
+      Future<void> settleInWait(ProviderContainer c) async {
+        await waitUntil(() => waitingOf(c)?.checkingLogAccess ?? false);
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+      }
 
-    test('late release of an abandoned resolve', () async {
-      final gate = Completer<LogAccessOutcome>();
-      final first = _Ready(events: events);
-      final second = _Ready();
-      resolver.results
-        ..add(() => gate.future)
-        ..add(second.outcome);
-      final (c, repo) = await setUpRepo();
-      var run = repo.update();
-      await waitUntil(() => resolver.calls.isNotEmpty);
-      await repo.cancelCapture();
-      await run;
-
-      run = repo.update();
-      await settleInWait(c);
-      expect(resolver.calls, hasLength(1));
-      gate.complete(first.outcome());
-      await waitUntil(() => androidCapture.starts == 1);
-      expect(first.released, 1);
-      expect(resolver.calls, hasLength(2));
-      sendAllPools();
-      await run;
-      expect(progressOf(c), isA<UpdateCompleted>());
-    });
-
-    test('late teardown of a capture that was still starting', () async {
-      final first = _Ready(events: events);
-      final second = _Ready();
-      resolver.results
-        ..add(first.outcome)
-        ..add(second.outcome);
-      final gate = androidCapture.startGate = Completer<void>();
-      final (c, repo) = await setUpRepo();
-      var run = repo.update();
-      await waitUntil(() => androidCapture.starts == 1);
-      await repo.cancelCapture();
-      await run;
-
-      run = repo.update();
-      await settleInWait(c);
-      expect(resolver.calls, hasLength(1));
-      androidCapture.startGate = null;
-      gate.complete();
-      await waitUntil(() => androidCapture.starts == 2);
-      expect(events, ['stop', 'release']);
-      expect(resolver.calls, hasLength(2));
-      sendAllPools();
-      await run;
-      expect(progressOf(c), isA<UpdateCompleted>());
-    });
-
-    test('a second cancel keeps the earlier pending teardown', () async {
-      final gate = Completer<LogAccessOutcome>();
-      final first = _Ready();
-      resolver.results
-        ..add(() => gate.future)
-        ..add(_Ready().outcome);
-      final (c, repo) = await setUpRepo();
-      var run = repo.update();
-      await waitUntil(() => resolver.calls.isNotEmpty);
-      await repo.cancelCapture();
-      await run;
-
-      run = repo.update();
-      await settleInWait(c);
-      await repo.cancelCapture();
-      await run;
-      expect(progressOf(c), isNull);
-
-      run = repo.update();
-      await settleInWait(c);
-      expect(resolver.calls, hasLength(1));
-      gate.complete(first.outcome());
-      await waitUntil(() => androidCapture.starts == 1);
-      expect(first.released, 1);
-      sendAllPools();
-      await run;
-      expect(progressOf(c), isA<UpdateCompleted>());
-    });
-
-    test(
-      'cancel after the capture started stops it, then releases in the background',
-      () async {
-        // 取消時先停擷取（還原代理）才結束；release 可能卡在中斷連線，改在背景做，下一次判斷要等它。
+      test('late release of an abandoned resolve', () async {
+        final gate = Completer<LogAccessOutcome>();
         final first = _Ready(events: events);
-        final releaseGate = first.releaseGate = Completer<void>();
+        final second = _Ready();
         resolver.results
-          ..add(first.outcome)
-          ..add(_Ready().outcome);
+          ..add(() => gate.future)
+          ..add(second.outcome);
         final (c, repo) = await setUpRepo();
         var run = repo.update();
-        await waitUntil(() => androidCapture.starts == 1);
+        await waitUntil(() => resolver.calls.isNotEmpty);
         await repo.cancelCapture();
-        await run.timeout(const Duration(seconds: 1));
-        expect(progressOf(c), isNull);
-        expect(events, ['stop'], reason: 'the proxy is restored before done');
-        var waited = false;
-        unawaited(repo.waitAndroidTeardown().then((_) => waited = true));
-        await Future<void>.delayed(const Duration(milliseconds: 20));
-        expect(waited, isFalse, reason: 'the settings page waits for it');
+        await run;
 
         run = repo.update();
         await settleInWait(c);
         expect(resolver.calls, hasLength(1));
-        releaseGate.complete();
-        await waitUntil(() => androidCapture.starts == 2);
-        expect(waited, isTrue);
-        expect(events, ['stop', 'release']);
+        gate.complete(first.outcome());
+        await waitUntil(() => androidCapture.starts == 1);
+        expect(first.released, 1);
+        expect(resolver.calls, hasLength(2));
         sendAllPools();
         await run;
         expect(progressOf(c), isA<UpdateCompleted>());
-      },
-    );
-  });
+      });
+
+      test('late teardown of a capture that was still starting', () async {
+        final first = _Ready(events: events);
+        final second = _Ready();
+        resolver.results
+          ..add(first.outcome)
+          ..add(second.outcome);
+        final gate = androidCapture.startGate = Completer<void>();
+        final (c, repo) = await setUpRepo();
+        var run = repo.update();
+        await waitUntil(() => androidCapture.starts == 1);
+        await repo.cancelCapture();
+        await run;
+
+        run = repo.update();
+        await settleInWait(c);
+        expect(resolver.calls, hasLength(1));
+        androidCapture.startGate = null;
+        gate.complete();
+        await waitUntil(() => androidCapture.starts == 2);
+        expect(events, ['stop', 'release']);
+        expect(resolver.calls, hasLength(2));
+        sendAllPools();
+        await run;
+        expect(progressOf(c), isA<UpdateCompleted>());
+      });
+
+      test('a second cancel keeps the earlier pending teardown', () async {
+        final gate = Completer<LogAccessOutcome>();
+        final first = _Ready();
+        resolver.results
+          ..add(() => gate.future)
+          ..add(_Ready().outcome);
+        final (c, repo) = await setUpRepo();
+        var run = repo.update();
+        await waitUntil(() => resolver.calls.isNotEmpty);
+        await repo.cancelCapture();
+        await run;
+
+        run = repo.update();
+        await settleInWait(c);
+        await repo.cancelCapture();
+        await run;
+        expect(progressOf(c), isNull);
+
+        run = repo.update();
+        await settleInWait(c);
+        expect(resolver.calls, hasLength(1));
+        gate.complete(first.outcome());
+        await waitUntil(() => androidCapture.starts == 1);
+        expect(first.released, 1);
+        sendAllPools();
+        await run;
+        expect(progressOf(c), isA<UpdateCompleted>());
+      });
+
+      test(
+        'cancel after the capture started stops it, then releases in the background',
+        () async {
+          // 取消時先停擷取（還原代理）才結束；release 可能卡在中斷連線，改在背景做，下一次判斷要等它。
+          final first = _Ready(events: events);
+          final releaseGate = first.releaseGate = Completer<void>();
+          resolver.results
+            ..add(first.outcome)
+            ..add(_Ready().outcome);
+          final (c, repo) = await setUpRepo();
+          var run = repo.update();
+          await waitUntil(() => androidCapture.starts == 1);
+          await repo.cancelCapture();
+          await run.timeout(const Duration(seconds: 1));
+          expect(progressOf(c), isNull);
+          expect(events, ['stop'], reason: 'the proxy is restored before done');
+          var waited = false;
+          unawaited(repo.waitAndroidTeardown().then((_) => waited = true));
+          await Future<void>.delayed(const Duration(milliseconds: 20));
+          expect(waited, isFalse, reason: 'the settings page waits for it');
+
+          run = repo.update();
+          await settleInWait(c);
+          expect(resolver.calls, hasLength(1));
+          releaseGate.complete();
+          await waitUntil(() => androidCapture.starts == 2);
+          expect(waited, isTrue);
+          expect(events, ['stop', 'release']);
+          sendAllPools();
+          await run;
+          expect(progressOf(c), isA<UpdateCompleted>());
+        },
+      );
+
+      test(
+        'interrupted capture stops it, then releases in the background',
+        () async {
+          // 中斷時同樣先停擷取（還原代理）才顯示失敗；release 卡住時畫面不能停在停止中、沒有取消可按。
+          final first = _Ready(events: events);
+          final releaseGate = first.releaseGate = Completer<void>();
+          resolver.results
+            ..add(first.outcome)
+            ..add(_Ready().outcome);
+          final (c, repo) = await setUpRepo();
+          var run = repo.update();
+          await waitUntil(() => androidCapture.starts == 1);
+          androidCapture.controller.addError(
+            const CaptureFailure(CaptureFailureKind.interrupted),
+          );
+          await run.timeout(const Duration(seconds: 1));
+          expect(
+            ((progressOf(c)! as UpdateFailed).error as UpdateErrorCapture).kind,
+            CaptureFailureKind.interrupted,
+          );
+          expect(events, ['stop'], reason: 'the proxy is restored before done');
+
+          run = repo.update();
+          await settleInWait(c);
+          expect(resolver.calls, hasLength(1));
+          releaseGate.complete();
+          await waitUntil(() => androidCapture.starts == 2);
+          expect(events, ['stop', 'release']);
+          sendAllPools();
+          await run;
+          expect(progressOf(c), isA<UpdateCompleted>());
+        },
+      );
+    },
+  );
 }
