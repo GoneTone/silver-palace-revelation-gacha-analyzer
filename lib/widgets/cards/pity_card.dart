@@ -35,7 +35,8 @@ class PityCard extends StatelessWidget {
   final bool upOnly;
 
   /// 限時池同一稀有度「含歪」的保底資料；有值時平均改標「UP 平均」，並在下方
-  /// 多一行「距上一個 N★（含歪）· 全部平均」。抽到第一個 N★ 前不顯示該行。
+  /// 多一行全部平均。上次 UP 之後歪過時，該行前面再加「距上一個 N★（含歪）」；
+  /// 沒歪過時這個距離跟 UP 的相同，不重複列。
   final Pity? anyPity;
 
   @override
@@ -45,6 +46,14 @@ class PityCard extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     final phase = pityPhaseOf(pity);
     final any = anyPity;
+    final anyLine = any == null
+        ? const <String>[]
+        : [
+            if (any.current < pity.current)
+              l.pitySinceLastAny(l.rarityStar(rank), any.current),
+            if (any.averageInterval case final avg?)
+              l.pityAverageIntervalAll(formatAverage(avg)),
+          ];
 
     return _PityCardFrame(
       accent: phase == PityPhase.guaranteed ? tokens.stateWarning : accent,
@@ -66,14 +75,10 @@ class PityCard extends StatelessWidget {
           upOnly: upOnly,
           upAverage: any != null,
         ),
-        if (any != null && any.lastRecordAt != null) ...[
+        if (anyLine.isNotEmpty) ...[
           const SizedBox(height: AppSpacing.xs),
           Text(
-            [
-              l.pitySinceLastAny(l.rarityStar(rank), any.current),
-              if (any.averageInterval case final avg?)
-                l.pityAverageIntervalAll(formatAverage(avg)),
-            ].join(' · '),
+            anyLine.join(' · '),
             style: theme.textTheme.bodyMedium?.copyWith(
               color: tokens.textMuted,
             ),
@@ -170,22 +175,29 @@ class _CompactGauge extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         // 窄卡片（手機橫向、放大字體）放不下同一行時，抽數換到下一行。
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: AppSpacing.s,
-          children: [
-            Text(gauge.label.toUpperCase(), style: theme.textTheme.labelSmall),
-            Text(
-              l.pityCurrent(p.current, p.threshold),
-              textDirection: TextDirection.ltr,
-              style: theme.textTheme.titleMedium?.copyWith(
-                fontWeight: FontWeight.w700,
-                color: tokens.textPrimary,
-                fontFeatures: kTabularFigures,
+        // Wrap 預設只有內容寬，要撐滿整列 spaceBetween 才能把抽數推到右側。
+        SizedBox(
+          width: double.infinity,
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            spacing: AppSpacing.s,
+            children: [
+              Text(
+                gauge.label.toUpperCase(),
+                style: theme.textTheme.labelSmall,
               ),
-            ),
-          ],
+              Text(
+                l.pityCurrent(p.current, p.threshold),
+                textDirection: TextDirection.ltr,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.w700,
+                  color: tokens.textPrimary,
+                  fontFeatures: kTabularFigures,
+                ),
+              ),
+            ],
+          ),
         ),
         const SizedBox(height: AppSpacing.xs),
         _BreathingBar(pity: p, accent: accent),

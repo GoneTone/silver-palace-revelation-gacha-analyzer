@@ -87,10 +87,9 @@ void main() {
     expect(find.text('UP 5★ 保底'), findsOneWidget);
     expect(find.text('4 / 100'), findsOneWidget);
     expect(find.textContaining('UP 平均 4.00 抽出'), findsOneWidget);
-    expect(
-      find.textContaining('距上一個 5★（含歪）4 抽 · 全部平均 2.00 抽出'),
-      findsOneWidget,
-    );
+    // 最近一隻 5★ 就是 UP：不重複列含歪距離，只留全部平均。
+    expect(find.textContaining('含歪'), findsNothing);
+    expect(find.text('全部平均 2.00 抽出'), findsOneWidget);
 
     expect(find.byType(PityPairCard), findsOneWidget);
     final upFour = find.text('UP 4★ 保底');
@@ -102,6 +101,20 @@ void main() {
     expect(find.text('1 / 20'), findsOneWidget);
     expect(find.text('1 / 10'), findsOneWidget);
   });
+
+  testWidgets(
+    'an off-banner five-star after the UP shows the since-last line',
+    (tester) async {
+      // 由新到舊：一般、歪 5★、一般、UP 5★、一般。
+      final records = recordsFromLevels([0, 3, 0, 4, 0]);
+      await _pumpBanner(tester, '2001', records);
+      expect(find.text('3 / 100'), findsOneWidget);
+      expect(
+        find.textContaining('距上一個 5★（含歪）1 抽 · 全部平均 2.00 抽出'),
+        findsOneWidget,
+      );
+    },
+  );
 
   testWidgets('standard pool keeps the single-pity cards', (tester) async {
     final records = recordsFromLevels([0, 1, 3, 0], pool: '1001');

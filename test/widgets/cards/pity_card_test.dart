@@ -185,7 +185,40 @@ void main() {
       completedInterval: 52,
     );
 
-    testWidgets('shows the UP average and the any-five-star line below it', (
+    testWidgets('after an off-banner five-star shows the since-last line', (
+      tester,
+    ) async {
+      final anyPity = Pity(
+        current: 2,
+        threshold: 100,
+        lastRecordAt: DateTime(2026),
+        averageInterval: 26,
+        hitCount: 2,
+        completedInterval: 52,
+      );
+      await tester.pumpWidget(
+        wrap(
+          PityCard(
+            label: 'UP 5★ 保底',
+            rank: 5,
+            upOnly: true,
+            pity: upPity,
+            anyPity: anyPity,
+            accent: GachaTokens.dark.fiveStar,
+          ),
+        ),
+      );
+      final upLine = find.textContaining('UP 平均 52.00 抽出');
+      final anyLine = find.textContaining('距上一個 5★（含歪）2 抽 · 全部平均 26.00 抽出');
+      expect(upLine, findsOneWidget);
+      expect(anyLine, findsOneWidget);
+      expect(
+        tester.getTopLeft(upLine).dy,
+        lessThan(tester.getTopLeft(anyLine).dy),
+      );
+    });
+
+    testWidgets('last five-star was the UP: only the overall average shows', (
       tester,
     ) async {
       final anyPity = Pity(
@@ -208,14 +241,8 @@ void main() {
           ),
         ),
       );
-      final upLine = find.textContaining('UP 平均 52.00 抽出');
-      final anyLine = find.textContaining('距上一個 5★（含歪）5 抽 · 全部平均 26.00 抽出');
-      expect(upLine, findsOneWidget);
-      expect(anyLine, findsOneWidget);
-      expect(
-        tester.getTopLeft(upLine).dy,
-        lessThan(tester.getTopLeft(anyLine).dy),
-      );
+      expect(find.textContaining('含歪'), findsNothing);
+      expect(find.text('全部平均 26.00 抽出'), findsOneWidget);
     });
 
     testWidgets('hides the any-five-star line before any five-star', (
@@ -276,6 +303,10 @@ void main() {
       expect(tester.getTopLeft(top).dy, lessThan(tester.getTopLeft(bottom).dy));
       expect(find.text('11 / 20'), findsOneWidget);
       expect(find.text('0 / 10'), findsOneWidget);
+      // 抽數靠卡片右側，與分隔線右端對齊。
+      final right = tester.getTopRight(find.byType(Divider)).dx;
+      expect(tester.getTopRight(find.text('11 / 20')).dx, right);
+      expect(tester.getTopRight(find.text('0 / 10')).dx, right);
       expect(find.textContaining('平均 11.50 抽出'), findsOneWidget);
       expect(find.textContaining('平均 5.33 抽出'), findsOneWidget);
       expect(tester.takeException(), isNull);
