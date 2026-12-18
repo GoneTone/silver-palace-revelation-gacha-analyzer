@@ -375,10 +375,8 @@
    - 配對引導頁完成後依 `wirelessWasOnAtStart` 呼叫 `update(afterPairing: …)`，設定頁解除配對前呼叫 `waitAndroidTeardown()`（照原神版）。
    - `installedGames`、`launchGame` 與 `<queries>` 的實機確認。
 9. **C2 審查留下的事項**：
-   - 真正的 `AndroidCapture` 的 `stop` 必須在 `credentials` 從沒被訂閱時也能完成；否則被放棄的 start 會讓收尾鏈卡住，之後每次判斷都停在等上一次收尾。
-   - 擷取中斷（shell 斷線）時 release 是 inline 執行，若重連卡住，畫面會停在 `stopping` 且沒有取消可按；C3 實機測斷線時確認。
+   - 真正的 `AndroidCapture` 的 `stop` 必須在 `credentials` 從沒被訂閱時也能完成；否則被放棄的 start 會讓收尾鏈卡住，之後每次判斷都停在等上一次收尾。這條約定也寫在 `AndroidCapture.start` 的 dartdoc。
    - 判斷讀取方式時（resolver 或 `setLogAccessMethod`）丟出一般例外，第一輪用已存 token 抓到的卡池不會存檔；修法要用 `isAndroidProvider` 限定在 Android，不能放寬電腦版的 catch。
    - 取消（或判斷中按完成）且有第一輪結果時會顯示完成畫面，但 release 在背景執行，結果只記 log，`wirelessDebuggingLeftOn` 永遠是 false；C3 決定是否在背景收尾回報 `leftOn` 時設 `_wirelessLeftOn`。
-   - App 在背景等玩家回來時，兌換到的 token 只在記憶體；若被系統殺掉，只能用一次的網址就浪費了。可考慮把等前景移到 `_saveTokens` 之後、`_fetchInto` 之前，但這會改變取消語意，**要先問使用者**。
    - `AndroidCaptureRunner` 的 `exec` 在建構時固定，和「全 App 共用一個 runner」及每次 `start(ShellExec)` 帶新 exec 互相衝突；待還原時 `retryRestore` 也需要還沒 release 的 shell。C3 要一起設計（每次 start 換 exec，或每次更新建新 runner 並另存待還原狀態）。
 10. **C4**：`docs/Android移植筆記.md` 第 25 行還寫著直接讀檔與 `READ_EXTERNAL_STORAGE`，C2 已移除。
