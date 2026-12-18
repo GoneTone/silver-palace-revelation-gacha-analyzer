@@ -1,6 +1,6 @@
 import 'package:logging/logging.dart';
 
-import 'shell_exec.dart';
+import '../shell_exec.dart';
 
 /// 系統代理控制的記錄器。
 final _log = Logger('capture.system_proxy');

@@ -7,15 +7,15 @@ import 'package:logging/logging.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/pages/log_access_setup_page.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_connection.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/android_capture_runner.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/shell_exec.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/system_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
@@ -153,7 +153,7 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
   Future<void> _connectWireless() => _run('connect wireless', () async {
     await _closeShell();
     final platform = _platform;
-    final connection = ref.read(adbConnectionProvider);
+    final resolver = ref.read(logAccessResolverProvider);
     final ops = ref.read(adbPairingOpsProvider);
     _wifiWasOn = await platform.isAdbWifiEnabled();
     if (!_wifiWasOn && !await platform.setAdbWifiEnabled(true)) {
@@ -162,7 +162,7 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
     final client = AdbShellClient(connect: ops.connect);
     var ok = false;
     try {
-      if (!await connection.connectWithRetry(client)) {
+      if (!await resolver.connectWithRetry(client)) {
         throw StateError('adb connect failed');
       }
       if (!await platform.hasWriteSecureSettings()) {

@@ -5,12 +5,12 @@ import 'package:logging/logging.dart';
 
 import '../../../state/gacha_capture.dart';
 import '../../gacha_credential.dart';
-import '../adb_connection.dart';
+import '../log_access_resolver.dart';
 import 'capture_proxy.dart';
 import 'capture_service_platform.dart';
 import 'error_page_reader.dart';
 import 'redirect_redeemer.dart';
-import 'shell_exec.dart';
+import '../shell_exec.dart';
 import 'system_proxy.dart';
 
 /// 擷取執行器的記錄器。
