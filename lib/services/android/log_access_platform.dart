@@ -97,17 +97,6 @@ class LogAccessPlatform {
   Future<bool> requestNotificationPermission() =>
       _call('requestNotificationPermission', false);
 
-  /// 是否已有讀取外部儲存空間的權限（Android 10 以下用）。
-  Future<bool> hasStoragePermission() => _call('hasStoragePermission', false);
-
-  /// 請求讀取外部儲存空間的權限，回傳最終是否允許。
-  ///
-  /// [openSettingsIfBlocked] 為 true 時（玩家按「重新授權」），系統已不再詢問就改開本 App 的系統設定頁。
-  Future<bool> requestStoragePermission({bool openSettingsIfBlocked = false}) =>
-      _call('requestStoragePermission', false, {
-        'openSettingsIfBlocked': openSettingsIfBlocked,
-      });
-
   /// 啟動配對前景服務（找配對連接埠、顯示可輸入配對碼的通知）。
   Future<void> startPairingService() =>
       _call<Object?>('startPairingService', null);

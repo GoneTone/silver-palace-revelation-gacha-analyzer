@@ -1127,10 +1127,6 @@
   "@logAccessMethodRoot": {
     "description": "Log access method name: root. 'root' is a technical term, keep it."
   },
-  "logAccessMethodLegacy": "直接讀取",
-  "@logAccessMethodLegacy": {
-    "description": "Log access method name: direct file access on Android 10 or older"
-  },
   "logAccessMethodWireless": "無線偵錯",
   "@logAccessMethodWireless": {
     "description": "Log access method name: wireless debugging"

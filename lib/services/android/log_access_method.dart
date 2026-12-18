@@ -1,10 +1,7 @@
-/// Android 讀取遊戲記錄檔的方式。
+/// Android 擷取破幕紀錄時取得 shell 的方式。
 enum LogAccessMethod {
   /// 以 root 讀取：整次更新只開一個常駐 `su`，指令從 stdin 送入（見 `RootShell`）。
   root,
-
-  /// Android 10 以下取得儲存權限後直接讀檔。
-  legacyDirect,
 
   /// 透過自我配對的無線偵錯 shell 讀取。
   wirelessDebugging;

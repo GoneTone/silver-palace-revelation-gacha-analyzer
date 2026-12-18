@@ -245,4 +245,12 @@ void main() {
       expect(s.maskUidInUi, false);
     });
   });
+
+  test('persisted legacyDirect loads as null', () async {
+    SharedPreferences.setMockInitialValues({
+      'pref.logAccessMethod': 'legacyDirect',
+    });
+    final s = await SettingsStorage.load();
+    expect(s.logAccessMethod, isNull);
+  });
 }

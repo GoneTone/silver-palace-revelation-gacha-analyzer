@@ -10,7 +10,6 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import android.net.Uri
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
 import android.os.Build
@@ -37,7 +36,6 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
         private const val TAG = "capture.android"
         private const val ADB_WIFI_ENABLED = "adb_wifi_enabled"
         private const val REQ_NOTIFICATIONS = 4101
-        private const val REQ_STORAGE = 4102
         private const val NSD_COLLECT_MS = 2000L
     }
 
@@ -47,9 +45,6 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
     }
     private val main = Handler(Looper.getMainLooper())
     private val pendingPermissions = mutableMapOf<Int, MethodChannel.Result>()
-
-    /** 這次儲存權限要求被拒時是否改開系統設定頁（只有玩家按「重新授權」時）。 */
-    private var openSettingsIfStorageBlocked = false
 
     override fun onMethodCall(call: MethodCall, result: MethodChannel.Result) {
         val resolver = activity.contentResolver
@@ -98,15 +93,6 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
                     requestPermission(Manifest.permission.POST_NOTIFICATIONS, REQ_NOTIFICATIONS, result)
                 }
             }
-            "hasStoragePermission" -> result.success(hasStoragePermission())
-            "requestStoragePermission" -> {
-                if (hasStoragePermission()) {
-                    result.success(true)
-                } else {
-                    openSettingsIfStorageBlocked = call.argument<Boolean>("openSettingsIfBlocked") == true
-                    requestPermission(Manifest.permission.READ_EXTERNAL_STORAGE, REQ_STORAGE, result)
-                }
-            }
             "startPairingService" -> { AdbPairingService.start(activity); result.success(null) }
             "stopPairingService" -> { AdbPairingService.stop(activity); result.success(null) }
             "isPairingServiceRunning" -> result.success(AdbPairingService.running)
@@ -123,15 +109,6 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
     fun onRequestPermissionsResult(requestCode: Int, grantResults: IntArray): Boolean {
         val pending = pendingPermissions.remove(requestCode) ?: return false
         val granted = grantResults.isNotEmpty() && grantResults[0] == PackageManager.PERMISSION_GRANTED
-        // 玩家勾過「不要再詢問」後系統不再跳視窗，只能請他到 App 設定頁自己開。
-        if (!granted && requestCode == REQ_STORAGE && openSettingsIfStorageBlocked &&
-            !activity.shouldShowRequestPermissionRationale(Manifest.permission.READ_EXTERNAL_STORAGE)
-        ) {
-            Log.i(TAG, "storage permission permanently denied, opening app settings")
-            startOrLog(
-                Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", activity.packageName, null))
-            )
-        }
         pending.success(granted)
         return true
     }
@@ -141,10 +118,6 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
         pendingPermissions[code] = result
         activity.requestPermissions(arrayOf(permission), code)
     }
-
-    private fun hasStoragePermission(): Boolean =
-        activity.checkSelfPermission(Manifest.permission.READ_EXTERNAL_STORAGE) ==
-            PackageManager.PERMISSION_GRANTED
 
     private fun areNotificationsEnabled(): Boolean =
         activity.getSystemService(NotificationManager::class.java).areNotificationsEnabled()

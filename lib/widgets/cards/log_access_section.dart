@@ -50,7 +50,6 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
           label: l.settingsLogAccessMethod,
           value: switch (effective) {
             LogAccessMethod.root => l.logAccessMethodRoot,
-            LogAccessMethod.legacyDirect => l.logAccessMethodLegacy,
             LogAccessMethod.wirelessDebugging => l.logAccessMethodWireless,
             null when paired => l.logAccessMethodWireless,
             null => l.logAccessMethodNone,
