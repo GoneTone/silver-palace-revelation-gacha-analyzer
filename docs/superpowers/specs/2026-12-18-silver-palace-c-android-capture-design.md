@@ -52,7 +52,26 @@ ASUS AI2501（Android 16）、國際服（`pd-release-asia-gacha.silverpalacegam
 - 錯誤頁出現後約 4 秒兌換，token 有效。
 - 兌換失敗時伺服器回 302 跳轉到 `/c_zhtw/gacha?lang=…&result=<錯誤碼>`，成功時回 200 HTML（`window.GACHA_ACCESS_TOKEN`）。
 - 遊戲本身在代理設定期間沒有斷線。
-- 只測了限時劇目（2001），其他卡池待正式實作時驗收。
+- 只測了限時劇目（2001），其他卡池見下方 C1 驗證。
+
+### C1 實機驗證（2026-12-18）
+
+以 C1 的程式（`AndroidCaptureRunner` 加上暫時的檢查頁）驗證。手機同上；root 路徑用模擬器 `wuwa_api33`（Android 13、Magisk）。
+
+| 項目 | 結果 |
+| --- | --- |
+| 背景網路 | 擷取開始後在遊戲裡停留約 4 分鐘再開破幕紀錄，代理持續轉送、遊戲沒有斷線；`CaptureService` 維持前景（`specialUse`） |
+| 各卡池 | 1001、1002、2001、3001 都兌換成功（200），每個卡池從擋下到兌換約 2–4 秒；4001（新手池）在這個帳號已經消失、切不到 |
+| 看門狗（無線偵錯） | 第一版只用 `setsid`，看門狗一啟動就被 adbd 收掉；改成外層先 `trap '' HUP` 後，強制停止 App 1 秒內還原。拔掉 USB、關閉無線偵錯、再從系統設定強制停止 App，同樣還原 |
+| 看門狗（root） | 模擬器上強制停止 App 後 1 秒內還原；`su` 的 shell 被系統收掉，看門狗仍先完成還原 |
+| Android 13 前景服務 | 不帶類型的 `startForeground` 正常進入前景 |
+| 正常停止 | 代理立刻回到原值，看門狗自行結束 |
+
+發現：
+
+- App 走 ADB 舊版 `shell:` 服務（沒有 shell protocol），指令結束時 adbd 會對背景行程送 SIGHUP。`setsid`、`nohup`、雙層 fork、`setsid -f`、只在迴圈內 `trap` 都活不下來，外層先 `trap '' HUP` 才行。電腦端 `adb shell` 預設走 shell protocol，重現不出這個問題。
+- 剛進遊戲就快速連切卡池時，只取得最後停住的那一個；每個卡池停留到取得再切下一個就都拿得到。等待畫面與通知要引導玩家這樣做（見〈十二〉）。
+- 配對成功後，App 以 mDNS 找不到 `_adb-tls-connect` 的連接埠，電腦端 `adb mdns services` 也是空的；玩家把無線偵錯關掉再打開後立刻正常。連不上時要提示這一步（見〈十四〉）。
 
 ## 四、做法比較
 
@@ -139,11 +158,11 @@ Kotlin `Service`，`foregroundServiceType="specialUse"`，manifest 加 `FOREGROU
 
 - 擷取期間一定有 shell（root 或無線偵錯），所以**設定與正常還原都用 shell 下 `settings`**，不依賴 `WRITE_SECURE_SETTINGS`。拿不到這個權限的手機（手動開關模式、ROM 擋 `pm grant`）也能擷取。
 - 設定前先讀出原本的值（可能是 `null`、`:0` 或玩家自己的代理）存進 App 設定，連同「代理指向我們的連接埠」一起記成殘留標記。
-- **看門狗**（使用者決定）：設好代理後，透過同一個 shell 在背景啟動一個脫離 session 的小迴圈（`setsid`／`nohup`，root 路徑在 `su` 內），每約 2 秒檢查：
+- **看門狗**（使用者決定）：設好代理後，透過同一個 shell 在背景啟動一個脫離 session 的小迴圈（`trap '' HUP; setsid sh -c '…' &`，root 路徑在 `su` 內），每約 2 秒檢查：
   - `http_proxy` 已經不是 `127.0.0.1:<我們的連接埠>`：代表正常結束或玩家自己改掉了，迴圈結束。
   - App 的程序不在了（`pidof <套件名>`）：把代理還原成原值（原值以參數帶入），迴圈結束。
   - 這讓 App 被強制停止或被系統殺掉時也能立刻還原，不必等玩家重開 App。
-  - **要先實測**（計畫第一步）：無線偵錯路徑下，App 關閉 ADB 連線、甚至關掉無線偵錯後，背景程序是否仍存活；root 路徑下 `su` 關閉後是否存活。若無線偵錯路徑存活不了，該路徑退回「清殘留保底」，並在等待畫面提醒「若本 App 被強制停止，請重新打開本 App」；root 路徑同理各自判斷。
+  - 實測結果（〈三〉C1 實機驗證）：兩條路徑都能存活並還原，都不需要退回「清殘留保底＋提醒」。指令外層的 `trap '' HUP` 不可省：ADB 舊版 `shell:` 服務會對背景行程送 SIGHUP。
 - 還原：寫回原值；原值是空的就先寫 `:0`（讓系統真正取消代理）再刪除，與實測做法相同。還原後清掉殘留標記。
 - 保底一：服務的 `onDestroy` 與工作被移除時，Kotlin 端若有 `WRITE_SECURE_SETTINGS` 就直接寫 `Settings.Global` 還原（不依賴 Dart 還活著）。
 - 保底二，啟動時清殘留：`main.dart` 在 Android 啟動時檢查殘留標記，若 `http_proxy` 仍指向 `127.0.0.1:<記錄的連接埠>` 就還原；玩家已經自己改掉就只清標記。對應 Windows 的 `cleanup_stale_proxy`。主要情境是擷取中途手機重開機（看門狗跟著消失）。
@@ -153,7 +172,7 @@ Kotlin `Service`，`foregroundServiceType="specialUse"`，manifest 加 `FOREGROU
 
 ## 十、監看迴圈
 
-- 每約 1 秒（扣掉指令本身的時間）執行一次 `uiautomator dump /dev/tty`（或寫到 `/data/local/tmp` 再 `cat`，實作時擇一並在不同 ROM 驗證），用 `xml` 套件解析 `text`、`content-desc`。
+- 每約 1 秒（扣掉指令本身的時間）執行一次 `uiautomator dump`，寫到 `/data/local/tmp/sp_capture.xml` 再 `cat`（C1 採用；其他 ROM 待驗證），用 `xml` 套件解析 `text`、`content-desc`。
 - 前景不是白銀之城時跳過 dump（`dumpsys activity activities` 的 `topResumedActivity`），省電也避免讀到其他 App 的畫面內容。
 - 在文字中找 `https://*-gacha.silverpalacegame.com/gacha/redirect?…` 且 host 通過〈七〉的判斷，還原錯誤頁的 HTML 實體顯示（`®`→`&reg`、`×`→`&times`）。
 - 以 `ticket` 去重：同一個網址只兌換一次（錯誤頁會停留，連續 dump 會重複讀到）。`ticket` 為空的網址不兌換，記 log（表示遊戲沒拿到 ticket，通常是代理沒照設計運作）。
@@ -165,12 +184,12 @@ Kotlin `Service`，`foregroundServiceType="specialUse"`，manifest 加 `FOREGROU
 - 對讀到的網址原樣 `GET`（不改參數、不重簽），**不跟隨跳轉**。
 - 200：把 body 當 HTML，呼叫既有的 `GachaCredential.fromRedirect(url:, html:, capturedAt:)`；token 為空視同失敗。
 - 302：從 `Location` 取 `result` 錯誤碼，記 log（`invalid_ticket`、`invalid_params` 等），不中止擷取，等玩家下一次切換卡池。
-- 網路錯誤：記 log，同上。
+- 網路錯誤：記 log，下一輪同一網址再試，同一 ticket 最多試 3 次（C1 的決定）。
 - log 一律經 `sanitizeUrl`／`sanitizeUid`，不記 ticket、sign、token、role_id 原文。
 
 ## 十二、畫面與文案
 
-- 等待畫面（`lib/widgets/update_progress_dialog.dart`，Android 內容用救回的 `android_log_wait_body.dart` 改寫）：讀取方式的狀況與「前往設定」照〈五〉；擷取中的說明改成「到遊戲開破幕紀錄，依序切換卡池」並註明「遊戲裡會顯示『網頁無法使用』，這是正常的，擷取完成前請不要關閉本 App 的通知」。卡池打勾、完成、取消沿用。版面要過手機直向、橫向與電腦版的既有版面測試。
+- 等待畫面（`lib/widgets/update_progress_dialog.dart`，Android 內容用救回的 `android_log_wait_body.dart` 改寫）：讀取方式的狀況與「前往設定」照〈五〉；擷取中的說明改成「到遊戲開破幕紀錄，依序切換卡池」並註明「遊戲裡會顯示『網頁無法使用』，這是正常的，擷取完成前請不要關閉本 App 的通知」，並提醒「每個卡池停留到通知顯示已取得，再切下一個」（〈三〉C1：快速連切會漏掉卡池）。卡池打勾、完成、取消沿用。版面要過手機直向、橫向與電腦版的既有版面測試。
 - 配對引導頁（`lib/pages/log_access_setup_page.dart`）：流程不變，把鳴潮的文案（讀 log 檔、喚取等）改成白銀之城：為什麼需要（讀遊戲內紀錄頁的網址）、會做什麼（擷取時暫時設定代理、結束還原）、需要什麼（Wi‑Fi、開發人員選項、通知）。
 - 設定頁：移除 `androidLogAccessEnabledProvider` 這個 feature gate，打開讀取方式區塊；區塊標題與項目改成白銀之城用語（不再是「讀取遊戲 log 檔」）。
 - 不支援時的對話框：見〈六〉。
@@ -196,6 +215,9 @@ Logger 沿用既有樹：`capture.android`（流程、讀取方式、服務啟�
 | 讀到的帳號跟目前選的不同 | 沿用 `_runCapture` 的處理 |
 | 同一卡池重複讀到 | `CaptureCollector` 取最新，監看以 ticket 去重 |
 | 兌換失敗 | 記 log、繼續等，玩家可再切一次該卡池 |
+| 配對後找不到無線偵錯連接埠（mDNS 沒有結果） | 提示玩家到開發人員選項把無線偵錯關掉再打開，再重試（〈三〉C1 實測） |
+| 卡池已不存在（例如新手池結束） | 玩家按「完成」結束擷取，不會一直等該卡池 |
+| shell 指令卡住 | 每個指令 15 秒逾時，監看逾時計入連續失敗；收尾仍會還原代理（C1 的決定） |
 
 ## 十五、測試
 
@@ -225,6 +247,8 @@ Logger 沿用既有樹：`capture.android`（流程、讀取方式、服務啟�
 1. `specialUse` 前景服務開著、App 在背景時，Dart 轉送代理能正常轉送遊戲連線、兌換請求不被背景網路限制擋下。
 2. 看門狗在無線偵錯與 root 兩種路徑下，App 斷開連線、關閉無線偵錯、被強制停止後是否仍存活並正確還原。
 3. 其他 4 個卡池同樣能讀到網址並兌換。
+
+結果見〈三〉C1 實機驗證：三項都通過。看門狗的指令外層需要 `trap '' HUP`。
 
 ## 十八、留給實作者決定
 
