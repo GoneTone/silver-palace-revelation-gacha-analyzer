@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
@@ -536,6 +537,26 @@ void main() {
       CaptureFailureKind.startFailed,
     );
     await waitUntil(() => ready.released == 1);
+  });
+
+  test('start failure is logged once', () async {
+    // 背景收尾不能再等一次已經失敗的啟動，把同一個錯誤又記成停止失敗。
+    final messages = <String>[];
+    final sub = Logger.root.onRecord.listen((r) => messages.add(r.message));
+    addTearDown(sub.cancel);
+    final ready = _Ready();
+    resolver.results.add(ready.outcome);
+    androidCapture.startError = StateError('vpn refused');
+    final (_, repo) = await setUpRepo();
+    await repo.update();
+    await waitUntil(() => ready.released == 1);
+    await repo.waitAndroidTeardown();
+
+    expect(
+      messages.where((m) => m == 'android capture start failed'),
+      hasLength(1),
+    );
+    expect(messages, isNot(contains('android capture stop failed')));
   });
 
   test('start failure keeps the capture failure kind', () async {

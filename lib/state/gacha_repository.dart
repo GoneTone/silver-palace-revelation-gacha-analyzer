@@ -770,6 +770,8 @@ class GachaRepository extends Notifier<GachaState> {
         session = await Future.any<Object?>([start, stop]);
       } catch (e, st) {
         _androidLog.warning('android capture start failed', e, st);
+        // 啟動已失敗、沒有擷取可停；背景收尾不要再等它而把同一個錯誤記成停止失敗。
+        starting = null;
         throw _CaptureFailedException(
           e is CaptureFailure ? e.kind : CaptureFailureKind.startFailed,
         );
