@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "Medie UP: {n} trageri",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Medie totală: {n} trageri",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "De la ultimul {star} (incl. non-UP): {n}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Pity {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Nicio înregistrare {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "متوسط UP {n} سحبة",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "المتوسط العام {n} سحبة",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "منذ آخر {star} (بما فيه غير UP): {n}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "ضمان {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "لا توجد سجلات {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

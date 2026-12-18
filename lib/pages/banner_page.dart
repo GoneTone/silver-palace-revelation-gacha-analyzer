@@ -9,6 +9,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/timeline_entrie
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_filter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/stat_format.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_row.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/five_star_collection.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/ads/ad_placement.dart';
@@ -164,20 +165,19 @@ class _BannerPageState extends ConsumerState<BannerPage> {
     final stats = computeGachaStats(records, imageIndex);
     final primary = type.primaryPity;
     final secondary = type.secondaryPity;
-    final primaryPityData = computePity(
+    final secondaryUp = type.secondaryUpPity;
+    Pity pityFor(PityRule rule, {bool upOnly = true}) => computePity(
       records,
-      threshold: primary.threshold,
-      rank: primary.rank,
-      upOnly: primary.upOnly,
+      threshold: rule.threshold,
+      rank: rule.rank,
+      upOnly: upOnly && rule.upOnly,
     );
-    final secondaryPityData = secondary == null
-        ? null
-        : computePity(
-            records,
-            threshold: secondary.threshold,
-            rank: secondary.rank,
-            upOnly: secondary.upOnly,
-          );
+    final primaryPityData = pityFor(primary);
+    // 限時池另列含歪的 5★：距上一個 5★ 與全部平均。
+    final primaryAnyPityData = primary.upOnly
+        ? pityFor(primary, upOnly: false)
+        : null;
+    final secondaryPityData = secondary == null ? null : pityFor(secondary);
     final filterState = ref.watch(recordFilterProvider(cardPoolType));
     final allRows = buildRecordRows(
       records,
@@ -249,21 +249,50 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                       final mid = c.maxWidth < 1024;
 
                       final primaryCard = PityCard(
-                        label: l.pityRank(l.rarityStar(primary.rank)),
+                        label: l.pityRank(
+                          formatPityStar(
+                            l,
+                            primary.rank,
+                            upOnly: primary.upOnly,
+                          ),
+                        ),
                         rank: primary.rank,
                         upOnly: primary.upOnly,
                         pity: primaryPityData,
+                        anyPity: primaryAnyPityData,
                         accent: accentForRank(primary.rank, tokens),
                       );
-                      final secondaryCard =
-                          (secondary == null || secondaryPityData == null)
-                          ? null
-                          : PityCard(
-                              label: l.pityRank(l.rarityStar(secondary.rank)),
-                              rank: secondary.rank,
-                              pity: secondaryPityData,
-                              accent: accentForRank(secondary.rank, tokens),
-                            );
+                      final Widget? secondaryCard;
+                      if (secondary == null || secondaryPityData == null) {
+                        secondaryCard = null;
+                      } else if (secondaryUp == null) {
+                        secondaryCard = PityCard(
+                          label: l.pityRank(l.rarityStar(secondary.rank)),
+                          rank: secondary.rank,
+                          pity: secondaryPityData,
+                          accent: accentForRank(secondary.rank, tokens),
+                        );
+                      } else {
+                        // 限時池：UP 4★ 在上、4★ 以上在下，同一張卡片。
+                        secondaryCard = PityPairCard(
+                          top: PityGauge(
+                            label: l.pityRank(
+                              formatPityStar(l, secondaryUp.rank, upOnly: true),
+                            ),
+                            rank: secondaryUp.rank,
+                            upOnly: true,
+                            pity: pityFor(secondaryUp),
+                          ),
+                          bottom: PityGauge(
+                            label: l.pityRankOrAbove(
+                              l.rarityStar(secondary.rank),
+                            ),
+                            rank: secondary.rank,
+                            pity: secondaryPityData,
+                          ),
+                          accent: accentForRank(secondary.rank, tokens),
+                        );
+                      }
                       final totalCard = StatCard(
                         label: l.statsTotal,
                         value: '${stats.total}',

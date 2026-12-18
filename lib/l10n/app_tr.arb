@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP ort. {n} çekiliş",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Genel ort. {n} çekiliş",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "Son {star} sonrası (UP olmayan dahil): {n} çekiliş",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}+ garantisi",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "{star} kaydı yok",
   "@timelineNoRecordsForRank": {
     "placeholders": {

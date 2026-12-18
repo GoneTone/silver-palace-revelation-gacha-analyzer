@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "ממוצע UP {n} משיכות",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "ממוצע כולל {n} משיכות",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, one{{n} משיכה מאז ה-{star} האחרון (כולל לא UP)} other{{n} משיכות מאז ה-{star} האחרון (כולל לא UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "פיטי {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "אין רשומות {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

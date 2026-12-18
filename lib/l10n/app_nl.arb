@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP gem. {n} pulls",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Totaal gem. {n} pulls",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, =1{{n} pull sinds laatste {star} (incl. niet-UP)} other{{n} pulls sinds laatste {star} (incl. niet-UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}+-pity",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Geen {star}-records",
   "@timelineNoRecordsForRank": {
     "placeholders": {

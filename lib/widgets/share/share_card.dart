@@ -119,6 +119,15 @@ class ShareCard extends StatelessWidget {
     // （與 gacha_pity.dart 的 averageIntervalAcrossBanners 同一慣例）。
     final fiveAvg = computePity(records, threshold: 0, rank: 5).averageInterval;
     final fourAvg = computePity(records, threshold: 0, rank: 4).averageInterval;
+    // 限時池另列 UP 的平均（UP 5★、UP 4★ 各自從上一個 UP 起算）。
+    double? upAvg(int rank) => upOnly
+        ? computePity(
+            records,
+            threshold: 0,
+            rank: rank,
+            upOnly: true,
+          ).averageInterval
+        : null;
     return ShareCard._(
       l: l,
       appVersion: appVersion,
@@ -148,13 +157,23 @@ class ShareCard extends StatelessWidget {
             (
               l.statsRankCount(l.rarityStar(5)),
               '${stats.fiveStarCount}',
-              formatRateWithAvg(l, stats.fiveStarRate, fiveAvg),
+              formatRateWithAvg(
+                l,
+                stats.fiveStarRate,
+                fiveAvg,
+                upAvg: upAvg(5),
+              ),
               _StatAccent.rank5,
             ),
             (
               l.statsRankCount(l.rarityStar(4)),
               '${stats.fourStarCount}',
-              formatRateWithAvg(l, stats.fourStarRate, fourAvg),
+              formatRateWithAvg(
+                l,
+                stats.fourStarRate,
+                fourAvg,
+                upAvg: upAvg(4),
+              ),
               _StatAccent.rank4,
             ),
           ],
@@ -196,13 +215,23 @@ class ShareCard extends StatelessWidget {
             (
               l.statsRankCount(l.rarityStar(5)),
               '${s.stats.fiveStarCount}',
-              formatRateWithAvg(l, s.stats.fiveStarRate, s.fiveStarAvg),
+              formatRateWithAvg(
+                l,
+                s.stats.fiveStarRate,
+                s.fiveStarAvg,
+                upAvg: s.fiveStarUpAvg,
+              ),
               _StatAccent.rank5,
             ),
             (
               l.statsRankCount(l.rarityStar(4)),
               '${s.stats.fourStarCount}',
-              formatRateWithAvg(l, s.stats.fourStarRate, s.fourStarAvg),
+              formatRateWithAvg(
+                l,
+                s.stats.fourStarRate,
+                s.fourStarAvg,
+                upAvg: s.fourStarUpAvg,
+              ),
               _StatAccent.rank4,
             ),
           ],

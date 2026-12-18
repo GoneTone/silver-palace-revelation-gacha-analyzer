@@ -503,6 +503,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP 平均 {n} 抽出",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "全部平均 {n} 抽出",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "距上一个 {star}（含歪）{n} 抽",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star} 以上保底",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "暂无 {star} 记录",
   "@timelineNoRecordsForRank": {
     "placeholders": {

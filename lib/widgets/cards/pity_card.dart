@@ -6,7 +6,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/utils/stat_format.dart';
 
 /// 顯示單一稀有度的保底進度卡片，包含抽數、進度條與副標題。
-class PityCard extends StatefulWidget {
+class PityCard extends StatelessWidget {
   /// 建立 [PityCard]。
   const PityCard({
     super.key,
@@ -15,6 +15,7 @@ class PityCard extends StatefulWidget {
     required this.pity,
     required this.accent,
     this.upOnly = false,
+    this.anyPity,
   });
 
   /// 卡片標籤（顯示於最上方，轉 uppercase）。
@@ -33,12 +34,236 @@ class PityCard extends StatefulWidget {
   /// 保底是否只在 UP 歸零（限時池五星）；為 true 時「暫無 N★」改寫成「暫無 UP N★」。
   final bool upOnly;
 
+  /// 限時池同一稀有度「含歪」的保底資料；有值時平均改標「UP 平均」，並在下方
+  /// 多一行「距上一個 N★（含歪）· 全部平均」。抽到第一個 N★ 前不顯示該行。
+  final Pity? anyPity;
+
   @override
-  State<PityCard> createState() => _PityCardState();
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.gacha;
+    final l = AppLocalizations.of(context)!;
+    final phase = pityPhaseOf(pity);
+    final any = anyPity;
+
+    return _PityCardFrame(
+      accent: phase == PityPhase.guaranteed ? tokens.stateWarning : accent,
+      children: [
+        Text(label.toUpperCase(), style: theme.textTheme.labelSmall),
+        const SizedBox(height: AppSpacing.xs),
+        Text(
+          l.pityCurrent(pity.current, pity.threshold),
+          // 由右往左的語言會把「5 / 80」排成「80 / 5」。
+          textDirection: TextDirection.ltr,
+          style: displayNumberStyle(tokens),
+        ),
+        const SizedBox(height: AppSpacing.s),
+        _BreathingBar(pity: pity, accent: accent),
+        const SizedBox(height: AppSpacing.xs),
+        _Subtitle(
+          pity: pity,
+          rank: rank,
+          upOnly: upOnly,
+          upAverage: any != null,
+        ),
+        if (any != null && any.lastRecordAt != null) ...[
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            [
+              l.pitySinceLastAny(l.rarityStar(rank), any.current),
+              if (any.averageInterval case final avg?)
+                l.pityAverageIntervalAll(formatAverage(avg)),
+            ].join(' · '),
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: tokens.textMuted,
+            ),
+          ),
+        ],
+      ],
+    );
+  }
 }
 
-/// State for [PityCard]; 管理「快保底」閃爍動畫的 [AnimationController]。
-class _PityCardState extends State<PityCard>
+/// [PityPairCard] 裡一條保底的資料。
+@immutable
+class PityGauge {
+  /// 建立 [PityGauge]。
+  const PityGauge({
+    required this.label,
+    required this.rank,
+    required this.pity,
+    this.upOnly = false,
+  });
+
+  /// 這條保底的標籤。
+  final String label;
+
+  /// 稀有度，用於「暫無 N★」文案。
+  final int rank;
+
+  /// 保底狀態資料。
+  final Pity pity;
+
+  /// 保底是否只在 UP 歸零，決定「暫無」文案是否寫「UP N★」。
+  final bool upOnly;
+}
+
+/// 同一張卡片上下疊兩條保底（限時池的 UP 4★ 與 4★ 以上），每條為標籤＋抽數一行、
+/// 進度條、副標題。
+class PityPairCard extends StatelessWidget {
+  /// 建立 [PityPairCard]。
+  const PityPairCard({
+    super.key,
+    required this.top,
+    required this.bottom,
+    required this.accent,
+  });
+
+  /// 上方的保底。
+  final PityGauge top;
+
+  /// 下方的保底。
+  final PityGauge bottom;
+
+  /// 左側邊條與進度條的主色。
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).gacha;
+    final guaranteed = [
+      top,
+      bottom,
+    ].any((g) => pityPhaseOf(g.pity) == PityPhase.guaranteed);
+    return _PityCardFrame(
+      accent: guaranteed ? tokens.stateWarning : accent,
+      children: [
+        _CompactGauge(gauge: top, accent: accent),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.m),
+          child: Divider(height: 1, thickness: 1, color: tokens.borderSubtle),
+        ),
+        _CompactGauge(gauge: bottom, accent: accent),
+      ],
+    );
+  }
+}
+
+/// [PityPairCard] 的一條保底：標籤與抽數同一行，下接進度條與副標題。
+class _CompactGauge extends StatelessWidget {
+  const _CompactGauge({required this.gauge, required this.accent});
+
+  /// 保底資料。
+  final PityGauge gauge;
+
+  /// 進度條主色。
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = theme.gacha;
+    final l = AppLocalizations.of(context)!;
+    final p = gauge.pity;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // 窄卡片（手機橫向、放大字體）放不下同一行時，抽數換到下一行。
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: AppSpacing.s,
+          children: [
+            Text(gauge.label.toUpperCase(), style: theme.textTheme.labelSmall),
+            Text(
+              l.pityCurrent(p.current, p.threshold),
+              textDirection: TextDirection.ltr,
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.w700,
+                color: tokens.textPrimary,
+                fontFeatures: kTabularFigures,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: AppSpacing.xs),
+        _BreathingBar(pity: p, accent: accent),
+        const SizedBox(height: AppSpacing.xs),
+        _Subtitle(pity: p, rank: gauge.rank, upOnly: gauge.upOnly),
+      ],
+    );
+  }
+}
+
+/// 保底卡片的外框：左側色條＋卡片底色，內容由上而下排列。
+class _PityCardFrame extends StatelessWidget {
+  const _PityCardFrame({required this.accent, required this.children});
+
+  /// 左側色條顏色。
+  final Color accent;
+
+  /// 卡片內容。
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens = Theme.of(context).gacha;
+    return Container(
+      constraints: const BoxConstraints(minHeight: 80),
+      padding: const EdgeInsets.all(AppSpacing.m),
+      decoration: BoxDecoration(
+        color: tokens.surfaceCard,
+        border: BorderDirectional(start: BorderSide(color: accent, width: 3)),
+        borderRadius: BorderRadius.circular(AppRadius.md),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
+        children: children,
+      ),
+    );
+  }
+}
+
+/// 保底卡片的顯示階段，決定顏色與副標題文案。
+enum PityPhase {
+  /// 一般。
+  normal,
+
+  /// 快保底。
+  close,
+
+  /// 已達保底。
+  guaranteed,
+}
+
+/// 依 [Pity] 狀態判斷目前顯示階段。
+PityPhase pityPhaseOf(Pity p) {
+  if (p.progress >= 1.0 || p.distance == 0) return PityPhase.guaranteed;
+  // 5★ 池（threshold 80 以上）：剩餘 20 抽以內顯示「快保底」。
+  // 4★ 等較小的保底用 30% 作為比例門檻。
+  final closeAt = p.threshold > 20 ? 20 : (p.threshold * 0.3).ceil();
+  if (p.distance <= closeAt) return PityPhase.close;
+  return PityPhase.normal;
+}
+
+/// 保底進度條；「快保底」且未要求減少動態時加入呼吸閃爍動畫。
+class _BreathingBar extends StatefulWidget {
+  const _BreathingBar({required this.pity, required this.accent});
+
+  /// 保底狀態資料，決定進度與階段。
+  final Pity pity;
+
+  /// 一般階段的主色。
+  final Color accent;
+
+  @override
+  State<_BreathingBar> createState() => _BreathingBarState();
+}
+
+/// State for [_BreathingBar]；管理「快保底」閃爍動畫的 [AnimationController]。
+class _BreathingBarState extends State<_BreathingBar>
     with SingleTickerProviderStateMixin {
   /// 用於進度條閃爍效果的動畫控制器（`close` phase 時啟動）。
   late final AnimationController _breath;
@@ -59,7 +284,7 @@ class _PityCardState extends State<PityCard>
   }
 
   @override
-  void didUpdateWidget(PityCard oldWidget) {
+  void didUpdateWidget(_BreathingBar oldWidget) {
     super.didUpdateWidget(oldWidget);
     _syncBreath();
   }
@@ -67,7 +292,7 @@ class _PityCardState extends State<PityCard>
   /// 只在「快保底」且未要求減少動態時跑呼吸動畫；計時器一跑就會每個 vsync 都排一幀。
   void _syncBreath() {
     final animate =
-        _phase(widget.pity) == _Phase.close &&
+        pityPhaseOf(widget.pity) == PityPhase.close &&
         !MediaQuery.disableAnimationsOf(context);
     if (animate) {
       if (!_breath.isAnimating) _breath.repeat(reverse: true);
@@ -86,100 +311,12 @@ class _PityCardState extends State<PityCard>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final tokens = theme.gacha;
-    final l = AppLocalizations.of(context)!;
-    final p = widget.pity;
-    final reduceMotion = MediaQuery.of(context).disableAnimations;
-    final phase = _phase(p);
-
-    final accent = phase == _Phase.guaranteed
+    final tokens = Theme.of(context).gacha;
+    final phase = pityPhaseOf(widget.pity);
+    final accent = phase == PityPhase.guaranteed
         ? tokens.stateWarning
         : widget.accent;
 
-    return Container(
-      constraints: const BoxConstraints(minHeight: 80),
-      padding: const EdgeInsets.all(AppSpacing.m),
-      decoration: BoxDecoration(
-        color: tokens.surfaceCard,
-        border: BorderDirectional(start: BorderSide(color: accent, width: 3)),
-        borderRadius: BorderRadius.circular(AppRadius.md),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(widget.label.toUpperCase(), style: theme.textTheme.labelSmall),
-          const SizedBox(height: AppSpacing.xs),
-          Text(
-            l.pityCurrent(p.current, p.threshold),
-            // 由右往左的語言會把「5 / 80」排成「80 / 5」。
-            textDirection: TextDirection.ltr,
-            style: displayNumberStyle(tokens),
-          ),
-          const SizedBox(height: AppSpacing.s),
-          _ProgressBar(
-            progress: p.progress,
-            phase: phase,
-            accent: accent,
-            tokens: tokens,
-            breath: reduceMotion ? null : _breath,
-          ),
-          const SizedBox(height: AppSpacing.xs),
-          _Subtitle(
-            phase: phase,
-            pity: p,
-            rank: widget.rank,
-            upOnly: widget.upOnly,
-            tokens: tokens,
-            l: l,
-          ),
-        ],
-      ),
-    );
-  }
-
-  /// 依 [Pity] 狀態判斷目前顯示階段。
-  _Phase _phase(Pity p) {
-    if (p.progress >= 1.0 || p.distance == 0) return _Phase.guaranteed;
-    // 5★ 池（threshold 90）：剩餘 20 抽以內顯示「快保底」。
-    // 4★ 池（threshold 10）等較小的池子用 30% 作為比例門檻。
-    final closeAt = p.threshold > 20 ? 20 : (p.threshold * 0.3).ceil();
-    if (p.distance <= closeAt) return _Phase.close;
-    return _Phase.normal;
-  }
-}
-
-/// 保底卡片的顯示階段，決定顏色與副標題文案。
-enum _Phase { normal, close, guaranteed }
-
-/// 保底進度條；`close` phase 時加入呼吸閃爍動畫。
-class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({
-    required this.progress,
-    required this.phase,
-    required this.accent,
-    required this.tokens,
-    required this.breath,
-  });
-
-  /// 目前保底進度（0.0–1.0）。
-  final double progress;
-
-  /// 決定漸層顏色與是否啟動閃爍動畫的階段。
-  final _Phase phase;
-
-  /// 進度條右端顏色。
-  final Color accent;
-
-  /// 主題 token。
-  final GachaTokens tokens;
-
-  /// 閃爍動畫控制器；null 表示使用者開啟了 reduce motion 或非 close phase。
-  final AnimationController? breath;
-
-  @override
-  Widget build(BuildContext context) {
     Widget bar = Container(
       width: double.infinity,
       height: 8,
@@ -191,14 +328,14 @@ class _ProgressBar extends StatelessWidget {
         borderRadius: BorderRadius.circular(4),
         child: FractionallySizedBox(
           alignment: AlignmentDirectional.centerStart,
-          widthFactor: progress.clamp(0.0, 1.0),
+          widthFactor: widget.pity.progress.clamp(0.0, 1.0),
           heightFactor: 1.0,
           child: Container(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: AlignmentDirectional.centerStart,
                 end: AlignmentDirectional.centerEnd,
-                colors: phase == _Phase.normal
+                colors: phase == PityPhase.normal
                     ? [accent.withValues(alpha: 0.7), accent]
                     : [tokens.fourStar, accent],
               ),
@@ -208,12 +345,12 @@ class _ProgressBar extends StatelessWidget {
       ),
     );
 
-    if (breath != null && phase == _Phase.close) {
+    if (_breath.isAnimating) {
       bar = RepaintBoundary(
         child: AnimatedBuilder(
-          animation: breath!,
+          animation: _breath,
           builder: (_, child) =>
-              Opacity(opacity: 0.7 + 0.3 * breath!.value, child: child),
+              Opacity(opacity: 0.7 + 0.3 * _breath.value, child: child),
           child: bar,
         ),
       );
@@ -222,19 +359,14 @@ class _ProgressBar extends StatelessWidget {
   }
 }
 
-/// 保底卡片底部副標題，依 [_Phase] 顯示對應文案與可選平均間隔。
+/// 保底副標題：依 [PityPhase] 顯示對應文案，接可選的平均間隔。
 class _Subtitle extends StatelessWidget {
   const _Subtitle({
-    required this.phase,
     required this.pity,
     required this.rank,
     required this.upOnly,
-    required this.tokens,
-    required this.l,
+    this.upAverage = false,
   });
-
-  /// 決定顯示文案與顏色的階段。
-  final _Phase phase;
 
   /// 保底狀態資料，用於距離與平均間隔文案。
   final Pity pity;
@@ -245,20 +377,19 @@ class _Subtitle extends StatelessWidget {
   /// 保底是否只在 UP 歸零，決定文案是否寫「UP N★」。
   final bool upOnly;
 
-  /// 主題 token。
-  final GachaTokens tokens;
-
-  /// 在地化資源。
-  final AppLocalizations l;
+  /// 平均是否標成「UP 平均」（同卡另有「全部平均」時用來區分）。
+  final bool upAverage;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final tokens = theme.gacha;
+    final l = AppLocalizations.of(context)!;
 
-    final (text, color) = switch (phase) {
-      _Phase.guaranteed => (l.pityGuaranteed, tokens.stateWarning),
-      _Phase.close => (l.pityClose(pity.distance), tokens.stateWarning),
-      _Phase.normal =>
+    final (text, color) = switch (pityPhaseOf(pity)) {
+      PityPhase.guaranteed => (l.pityGuaranteed, tokens.stateWarning),
+      PityPhase.close => (l.pityClose(pity.distance), tokens.stateWarning),
+      PityPhase.normal =>
         pity.lastRecordAt == null
             ? (
                 l.pityNoMainRarity(formatPityStar(l, rank, upOnly: upOnly)),
@@ -269,7 +400,6 @@ class _Subtitle extends StatelessWidget {
 
     final baseStyle = theme.textTheme.bodyMedium;
     final avg = pity.averageInterval;
-    final showAverage = pity.hitCount >= 1 && avg != null;
 
     return Text.rich(
       TextSpan(
@@ -278,9 +408,10 @@ class _Subtitle extends StatelessWidget {
             text: text,
             style: baseStyle?.copyWith(color: color),
           ),
-          if (showAverage)
+          if (pity.hitCount >= 1 && avg != null)
             TextSpan(
-              text: ' · ${l.pityAverageInterval(avg.toStringAsFixed(2))}',
+              text:
+                  ' · ${upAverage ? l.pityAverageIntervalUp(formatAverage(avg)) : l.pityAverageInterval(formatAverage(avg))}',
               style: baseStyle?.copyWith(color: tokens.textMuted),
             ),
         ],

@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "Trung bình UP {n} lượt",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Trung bình chung {n} lượt",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n} lượt từ {star} gần nhất (gồm cả không UP)",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Bảo hiểm {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Không có lịch sử {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

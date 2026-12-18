@@ -23,6 +23,8 @@ class OverviewSections {
     required this.timelineNowPulls,
     required this.fiveStarAvg,
     required this.fourStarAvg,
+    required this.fiveStarUpAvg,
+    required this.fourStarUpAvg,
   });
 
   /// 包含的卡池類型清單（全部 5 池）。
@@ -43,11 +45,17 @@ class OverviewSections {
   /// 距上次 timelineRank 出貨的累積抽數（供 TimelineVertical「現在」row 顯示）。
   final int timelineNowPulls;
 
-  /// 5★ 平均間隔抽數；無出貨紀錄時為 null。
+  /// 5★ 平均間隔抽數（含歪）；無出貨紀錄時為 null。
   final double? fiveStarAvg;
 
-  /// 4★ 平均間隔抽數；無出貨紀錄時為 null。
+  /// 4★ 以上平均間隔抽數（5★ 也算出貨，與 4★ 保底一致）；無出貨紀錄時為 null。
   final double? fourStarAvg;
+
+  /// 限時池 UP 5★ 平均間隔抽數；沒有 UP 5★ 時為 null。
+  final double? fiveStarUpAvg;
+
+  /// 限時池 UP 4★ 平均間隔抽數；沒有 UP 4★ 時為 null。
+  final double? fourStarUpAvg;
 }
 
 /// 從 [activeBanners]（key = cardPoolType 字串）建構 [OverviewSections]，供
@@ -88,7 +96,18 @@ OverviewSections buildOverviewSections(
     timeline: timeline,
     timelineRank: timelineRank,
     timelineNowPulls: timelineNowPulls,
-    fiveStarAvg: averageIntervalAcrossBanners(gachaBanners, rankFor: (_) => 5),
-    fourStarAvg: averageIntervalAcrossBanners(gachaBanners, rankFor: (_) => 4),
+    fiveStarAvg: averageIntervalAcrossBanners(gachaBanners, rank: 5),
+    fourStarAvg: averageIntervalAcrossBanners(gachaBanners, rank: 4),
+    // 沒有 UP 的卡池命中與分子都是 0，不影響 UP 平均，不必先篩卡池。
+    fiveStarUpAvg: averageIntervalAcrossBanners(
+      gachaBanners,
+      rank: 5,
+      upOnly: true,
+    ),
+    fourStarUpAvg: averageIntervalAcrossBanners(
+      gachaBanners,
+      rank: 4,
+      upOnly: true,
+    ),
   );
 }

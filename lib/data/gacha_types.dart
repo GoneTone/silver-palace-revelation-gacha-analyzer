@@ -26,6 +26,7 @@ class GachaType {
     required this.cardPoolType,
     required this.nameKey,
     required this.pities,
+    this.secondaryUpPity,
   });
 
   /// 白銀之城紀錄頁的 `pool_id`（2001、3001、1001、1002、4001）。
@@ -46,6 +47,9 @@ class GachaType {
 
   /// 副保底（若 [pities] 長度 > 1），否則 null。
   PityRule? get secondaryPity => pities.length > 1 ? pities[1] : null;
+
+  /// 限時池的「UP 4★」保底，跟 [secondaryPity] 顯示在同一張卡片；沒有 UP 的卡池為 null。
+  final PityRule? secondaryUpPity;
 
   /// 將 [nameKey] 對應到目前語言的顯示字串。
   String resolveName(AppLocalizations l) => switch (nameKey) {
@@ -73,17 +77,22 @@ const _pityFive50 = PityRule(rank: 5, threshold: 50);
 /// 四星保底 10 抽（所有卡池統一，不分 UP）。
 const _pityFour10 = PityRule(rank: 4, threshold: 10);
 
+/// 限時池四星 UP 保底：20 抽，從上一個 UP 四星起算。
+const _pityFourUp20 = PityRule(rank: 4, threshold: 20, upOnly: true);
+
 /// 全部支援的卡池類型定義，順序對應側欄顯示順序。
 const gachaTypes = <GachaType>[
   GachaType(
     cardPoolType: 2001,
     nameKey: 'gachaTypeLimitedRepertoire',
     pities: [_pityFive100Up, _pityFour10],
+    secondaryUpPity: _pityFourUp20,
   ),
   GachaType(
     cardPoolType: 3001,
     nameKey: 'gachaTypeLimitedMonologue',
     pities: [_pityFive80Up, _pityFour10],
+    secondaryUpPity: _pityFourUp20,
   ),
   GachaType(
     cardPoolType: 1001,

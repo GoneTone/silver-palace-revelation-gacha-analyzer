@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "Śr. losowań UP: {n}",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Śr. losowań ogółem: {n}",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "Od ostatniego {star} (wliczając nie-UP): {n}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Pity {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Brak rekordów {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP gns. {n} pulls",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Samlet gns. {n} pulls",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, =1{{n} pull siden sidste {star} (inkl. ikke-UP)} other{{n} pulls siden sidste {star} (inkl. ikke-UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}+-pity",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Ingen {star}-poster",
   "@timelineNoRecordsForRank": {
     "placeholders": {

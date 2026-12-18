@@ -167,6 +167,31 @@ void main() {
     },
   );
 
+  testWidgets('limited-pool share image splits the UP and overall averages', (
+    t,
+  ) async {
+    final l = await AppLocalizations.delegate.load(const Locale('zh'));
+    final card = ShareCard.banner(
+      l: l,
+      appVersion: '1.0.0',
+      appIcon: await _img(),
+      options: const ShareImageOptions(),
+      uid: '800123456',
+      updatedAt: DateTime(2026, 5, 18, 14, 30),
+      title: '限時劇目',
+      records: wailThenUp(),
+      targetRank: 5,
+      upOnly: true,
+      index: const ItemImageIndex.empty(),
+    );
+    await _pump(t, card, container);
+    expect(t.takeException(), isNull);
+    expect(
+      find.textContaining('UP 平均 52.00 抽出\n全部平均 26.00 抽出'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('頂部 stat 為水平橫排（三張同一橫列）', (t) async {
     final l = await AppLocalizations.delegate.load(const Locale('zh'));
     final card = ShareCard.banner(

@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP keskim. {n} vetoa",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Kokonaiskeskim. {n} vetoa",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, =1{{n} veto edellisestä {star}-osumasta (myös ei-UP)} other{{n} vetoa edellisestä {star}-osumasta (myös ei-UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}+-pity",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Ei {star}-tapahtumia",
   "@timelineNoRecordsForRank": {
     "placeholders": {

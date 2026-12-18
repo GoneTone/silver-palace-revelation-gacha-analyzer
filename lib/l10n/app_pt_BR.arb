@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "Média UP: {n} tiros",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Média geral: {n} tiros",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, =1{{n} tiro desde o último {star} (incl. não UP)} other{{n} tiros desde o último {star} (incl. não UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Garantia de {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Nenhum registro de {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

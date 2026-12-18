@@ -57,8 +57,27 @@ void main() {
     expect(sections.stats.total, 0);
     expect(sections.fiveStarAvg, isNull);
     expect(sections.fourStarAvg, isNull);
+    expect(sections.fiveStarUpAvg, isNull);
+    expect(sections.fourStarUpAvg, isNull);
     expect(sections.timeline, isEmpty);
     expect(sections.timelineNowPulls, 0);
+  });
+
+  test('UP averages only count rate-ups in limited pools', () {
+    final sections = buildOverviewSections({
+      // 由新到舊：一般、UP 4★、一般、非 UP 4★、UP 5★、一般、歪 5★、一般。
+      '2001': recordsFromLevels([0, 2, 0, 1, 4, 0, 3, 0]),
+      // 固定池的 4★、5★ 不算進 UP 平均，只算進全部平均。
+      '1001': recordsFromLevels([0, 1, 3], pool: '1001'),
+    }, const ItemImageIndex.empty());
+    // 全部 5★：2001 分子 4／2 次、1001 分子 1／1 次 → 5 / 3。
+    expect(sections.fiveStarAvg, closeTo(5 / 3, 1e-9));
+    // UP 5★：只有 2001 的 UP，分子 4／1 次。
+    expect(sections.fiveStarUpAvg, 4.0);
+    // 4★ 以上：2001 分子 7／4 次、1001 分子 2／2 次 → 9 / 6。
+    expect(sections.fourStarAvg, 1.5);
+    // UP 4★：只有 2001 的 level 2，分子 7／1 次。
+    expect(sections.fourStarUpAvg, 7.0);
   });
 
   test('types 含全部 5 個卡池', () {

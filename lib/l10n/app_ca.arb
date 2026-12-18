@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "Mitjana UP: {n} tirades",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Mitjana global: {n} tirades",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, one{{n} tirada des de l'últim {star} (incl. no UP)} other{{n} tirades des de l'últim {star} (incl. no UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Pity de {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "No hi ha registres de {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

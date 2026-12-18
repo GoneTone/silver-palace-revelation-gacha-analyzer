@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "У середньому до UP {n} крутки",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "У середньому загалом {n} крутки",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "З останнього {star} (вкл. не UP): {n}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Гарант {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Немає записів {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

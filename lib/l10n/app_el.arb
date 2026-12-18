@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "Μ.ό. UP {n} τραβήγματα",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Συνολικός μ.ό. {n} τραβήγματα",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, =1{{n} τράβηγμα από το τελευταίο {star} (μαζί με μη UP)} other{{n} τραβήγματα από το τελευταίο {star} (μαζί με μη UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Pity {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Καμία εγγραφή {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP 평균 {n}회",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "전체 평균 {n}회",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "마지막 {star}(픽뚫 포함) 이후 {n}회",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star} 이상 천장",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "{star} 기록 없음",
   "@timelineNoRecordsForRank": {
     "placeholders": {

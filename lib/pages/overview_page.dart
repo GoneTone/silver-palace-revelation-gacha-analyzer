@@ -83,13 +83,23 @@ class OverviewPage extends ConsumerWidget {
         label: l.statsRankCount(l.rarityStar(5)),
         value: '${sec.stats.fiveStarCount}',
         accent: tokens.fiveStar,
-        subtitle: formatRateWithAvg(l, sec.stats.fiveStarRate, sec.fiveStarAvg),
+        subtitle: formatRateWithAvg(
+          l,
+          sec.stats.fiveStarRate,
+          sec.fiveStarAvg,
+          upAvg: sec.fiveStarUpAvg,
+        ),
       ),
       StatCard(
         label: l.statsRankCount(l.rarityStar(4)),
         value: '${sec.stats.fourStarCount}',
         accent: tokens.fourStar,
-        subtitle: formatRateWithAvg(l, sec.stats.fourStarRate, sec.fourStarAvg),
+        subtitle: formatRateWithAvg(
+          l,
+          sec.stats.fourStarRate,
+          sec.fourStarAvg,
+          upAvg: sec.fourStarUpAvg,
+        ),
       ),
     ];
 

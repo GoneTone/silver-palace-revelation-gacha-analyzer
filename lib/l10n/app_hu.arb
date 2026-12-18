@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP átlag {n} húzás",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Összesített átlag {n} húzás",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n} húzás az utolsó {star} óta (nem UP is)",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}+ pity",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Nincs {star} rekord",
   "@timelineNoRecordsForRank": {
     "placeholders": {

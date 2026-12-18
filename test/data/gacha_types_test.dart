@@ -54,6 +54,16 @@ void main() {
         expect(t.secondaryPity!.upOnly, isFalse);
       }
     });
+
+    test('only limited pools have the 20-pull rate-up four-star pity', () {
+      for (final key in ['2001', '3001']) {
+        final up = gachaTypeFor(key).secondaryUpPity!;
+        expect([up.rank, up.threshold, up.upOnly], [4, 20, true], reason: key);
+      }
+      for (final key in ['1001', '1002', '4001', '999']) {
+        expect(gachaTypeFor(key).secondaryUpPity, isNull, reason: key);
+      }
+    });
   });
 
   group('gachaTypeFor', () {

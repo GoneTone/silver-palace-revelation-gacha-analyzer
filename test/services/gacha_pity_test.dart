@@ -83,7 +83,7 @@ void main() {
       expect(p.distance, 0);
     });
 
-    test('rank=4 → 中途 5★ 重置距離（但平均仍只算 4★）', () {
+    test('rank=4 → 中途 5★ 重置距離，也算一次出貨', () {
       // records (新→舊): 3★(1/5), 5★(1/4), 3★(1/3), 4★(1/2), 3★(1/1)
       final records = [
         GachaRecord(
@@ -126,17 +126,16 @@ void main() {
       // 距離：最近重置事件是 1/4 的 5★，其後只有 1/5 的 3★ → current=1。
       expect(p.current, 1);
       expect(p.lastRecordAt, DateTime(2025, 1, 4));
-      // 平均仍只算 4★：上次 4★ 是 1/2，分子 = 5 − 3 = 2，命中 1 → avg=2.0。
-      expect(p.hitCount, 1);
-      expect(p.completedInterval, 2);
+      // 平均與距離同一套規則：5★、4★ 各算一次出貨，分子 = 5 − 1 = 4 → avg=2.0。
+      expect(p.hitCount, 2);
+      expect(p.completedInterval, 4);
       expect(p.averageInterval, 2.0);
     });
 
-    test('rank=4 距離吃 5★ 重置，但平均間隔不被 5★ 影響', () {
+    test('rank=4 的平均把 5★ 算成出貨，與距離一致', () {
       // records (新→舊): 5★, 3★, 3★, 4★, 未中×6
       // 距離：最近重置事件即首筆 5★ → current=0。
-      // 平均：唯一 4★ 在 time 第 7 筆，純 4★ 分子 = 10 − 3 = 7，命中 1 → avg=7.0
-      //       （中途的 5★ 被算進間隔、不視為 4★ 命中）。
+      // 平均：5★ 與 4★ 都是出貨，分子 = 10 − 0 = 10，命中 2 → avg=5.0。
       final records = [
         _r(rank: 5, time: DateTime(2025, 3, 10)),
         _r(rank: 3, time: DateTime(2025, 3, 9)),
@@ -148,8 +147,8 @@ void main() {
       expect(p.current, 0);
       expect(p.distance, 10);
       expect(p.lastRecordAt, DateTime(2025, 3, 10));
-      expect(p.hitCount, 1);
-      expect(p.averageInterval, 7.0);
+      expect(p.hitCount, 2);
+      expect(p.averageInterval, 5.0);
     });
 
     test('rank=5 不受 >= 重置影響（5★ 為最高星，等同 == 5）', () {
@@ -226,9 +225,9 @@ void main() {
       expect(p.averageInterval, 6.0);
     });
 
-    test('rank=4 查詢 → 只算 4★ 命中', () {
+    test('rank=4 查詢 → 4★ 以上都算命中', () {
       // records (新→舊): 未中×3, 4★, 未中×2, 5★
-      // 對 rank=4: current=3, hitCount=1, completed=4, avg=4.0
+      // 對 rank=4: current=3, hitCount=2, completed=4, avg=2.0
       final records = [
         for (var i = 0; i < 3; i++) _r(rank: 3, time: DateTime(2025, 2, 7 - i)),
         _r(rank: 4, time: DateTime(2025, 2, 4)),
@@ -237,8 +236,8 @@ void main() {
       ];
       final p = computePity(records, threshold: 10, rank: 4);
       expect(p.current, 3);
-      expect(p.hitCount, 1);
-      expect(p.averageInterval, 4.0);
+      expect(p.hitCount, 2);
+      expect(p.averageInterval, 2.0);
     });
 
     test('帶小數 → averageInterval≈3.333…', () {
@@ -283,11 +282,24 @@ void main() {
   });
 
   group('averageIntervalAcrossBanners', () {
+    test('upOnly 只算 UP 命中，歪的不算', () {
+      final result = averageIntervalAcrossBanners(
+        {
+          '2001': wailThenUp(),
+          '3001': recordsFromLevels([0, 0, 4, 0], pool: '3001'),
+        },
+        rank: 5,
+        upOnly: true,
+      );
+      // 2001：分子 52、UP 1；3001：分子 2、UP 1 → 54 / 2。
+      expect(result, 27.0);
+    });
+
     test('全空 banners → null', () {
       final result = averageIntervalAcrossBanners(const {
         '1': <GachaRecord>[],
         '2': <GachaRecord>[],
-      }, rankFor: (_) => 5);
+      }, rank: 5);
       expect(result, isNull);
     });
 
@@ -300,9 +312,7 @@ void main() {
         for (var i = 0; i < 7; i++) _r(rank: 4, time: DateTime(2025, 2, 8 - i)),
         _r(rank: 5, time: DateTime(2025, 2, 1)),
       ];
-      final result = averageIntervalAcrossBanners({
-        '1': records,
-      }, rankFor: (_) => 5);
+      final result = averageIntervalAcrossBanners({'1': records}, rank: 5);
       expect(result, 4.5);
     });
 
@@ -320,10 +330,7 @@ void main() {
         for (var i = 0; i < 7; i++) _r(rank: 4, time: DateTime(2025, 2, 8 - i)),
         _r(rank: 5, time: DateTime(2025, 2, 1)),
       ];
-      final result = averageIntervalAcrossBanners({
-        '1': r1,
-        '2': r2,
-      }, rankFor: (_) => 5);
+      final result = averageIntervalAcrossBanners({'1': r1, '2': r2}, rank: 5);
       expect(result, closeTo(10 / 3, 1e-9));
     });
 
@@ -335,17 +342,16 @@ void main() {
       final result = averageIntervalAcrossBanners({
         '1': const <GachaRecord>[],
         '2': r2,
-      }, rankFor: (_) => 5);
+      }, rank: 5);
       expect(result, 1.0);
     });
 
-    test('rankFor 切換 rank → 無命中時回傳 null', () {
+    test('指定 rank 無命中時回傳 null', () {
       final r1 = [
         for (var i = 0; i < 4; i++) _r(rank: 4, time: DateTime(2025, 1, 5 - i)),
-        _r(rank: 5, time: DateTime(2025, 1, 1)),
       ];
-      // 該 records 沒有 rank=3 命中
-      final result = averageIntervalAcrossBanners({'1': r1}, rankFor: (_) => 3);
+      // 該 records 沒有 rank=5 命中
+      final result = averageIntervalAcrossBanners({'1': r1}, rank: 5);
       expect(result, isNull);
     });
   });
@@ -363,9 +369,33 @@ void main() {
         expect(p.current, 31);
         expect(p.lastRecordAt, isNull);
         expect(computePity(records, threshold: 80).current, 10);
-        expect(p.hitCount, 1); // 平均出貨仍算剛好 5★，含歪
+        expect(p.hitCount, 0); // 只有歪，還沒有 UP
+        expect(p.averageInterval, isNull);
       },
     );
+
+    test('limited pool splits the UP average from the overall average', () {
+      // 由舊到新：20 抽一般 → 歪 → 30 抽一般 → UP → 5 抽一般，共 57 抽。
+      final records = wailThenUp();
+      final up = computePity(records, threshold: 100, upOnly: true);
+      expect(up.current, 5);
+      expect(up.hitCount, 1);
+      expect(up.averageInterval, 52.0);
+      final all = computePity(records, threshold: 100);
+      expect(all.current, 5);
+      expect(all.hitCount, 2);
+      expect(all.averageInterval, 26.0);
+    });
+
+    test('rate-up four-star pity resets only on a rate-up four-star', () {
+      // 由新到舊：一般、UP 5★、非 UP 4★、一般、UP 4★、一般。
+      final records = recordsFromLevels([0, 4, 1, 0, 2, 0]);
+      final p = computePity(records, threshold: 20, rank: 4, upOnly: true);
+      expect(p.current, 4);
+      expect(p.lastRecordAt, records[4].time);
+      expect(p.hitCount, 1);
+      expect(p.averageInterval, 2.0);
+    });
 
     test('resetsPityCount needs a rate-up only when upOnly is set', () {
       final wail = recordsFromLevels([3]).single;
@@ -373,6 +403,16 @@ void main() {
       expect(resetsPityCount(wail, rank: 5), isTrue);
       expect(resetsPityCount(wail, rank: 5, upOnly: true), isFalse);
       expect(resetsPityCount(up, rank: 5, upOnly: true), isTrue);
+    });
+
+    test('a rate-up five-star does not reset the rate-up four-star pity', () {
+      final upFive = recordsFromLevels([4]).single;
+      final upFour = recordsFromLevels([2]).single;
+      final four = recordsFromLevels([1]).single;
+      expect(resetsPityCount(upFive, rank: 4, upOnly: true), isFalse);
+      expect(resetsPityCount(upFour, rank: 4, upOnly: true), isTrue);
+      expect(resetsPityCount(four, rank: 4, upOnly: true), isFalse);
+      expect(resetsPityCount(upFive, rank: 4), isTrue);
     });
   });
 }

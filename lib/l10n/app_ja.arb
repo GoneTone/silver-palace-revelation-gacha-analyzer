@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP 平均 {n} 回で出現",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "全体平均 {n} 回で出現",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "前回の {star}（すり抜け含む）から {n} 回",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}以上の天井",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "{star} の記録はまだありません",
   "@timelineNoRecordsForRank": {
     "placeholders": {

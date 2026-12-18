@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "เฉลี่ย UP {n} ครั้ง",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "เฉลี่ยรวม {n} ครั้ง",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n} ครั้งตั้งแต่ {star} ล่าสุด (รวมที่ไม่ใช่ UP)",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "การันตี {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "ไม่มีบันทึก {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

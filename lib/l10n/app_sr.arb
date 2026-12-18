@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "Просечно UP {n} извлачења",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Укупно просечно {n} извлачења",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "Од последњег {star} (укљ. не-UP): {n}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Гаранција {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Нема записа за {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

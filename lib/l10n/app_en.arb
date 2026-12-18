@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP avg {n} pulls",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Overall avg {n} pulls",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, =1{{n} pull since last {star} (incl. non-UP)} other{{n} pulls since last {star} (incl. non-UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}+ pity",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "No {star} records",
   "@timelineNoRecordsForRank": {
     "placeholders": {

@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "В среднем до UP {n} крутки",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "В среднем всего {n} крутки",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "С последнего {star} (вкл. не UP): {n}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Гарант {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Нет записей {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

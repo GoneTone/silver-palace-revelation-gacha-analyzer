@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "Prům. UP tahů: {n}",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Celk. prům. tahů: {n}",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "Od posledního {star} (vč. ne-UP): {n}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "Pity {star}+",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Žádné záznamy {star}",
   "@timelineNoRecordsForRank": {
     "placeholders": {

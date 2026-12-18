@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP gem. {n} trekke",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Algeheel gem. {n} trekke",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n, plural, one{{n} trek sedert laaste {star} (insl. nie-UP)} other{{n} trekke sedert laaste {star} (insl. nie-UP)}}",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}+-pity",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Geen {star}-rekords nie",
   "@timelineNoRecordsForRank": {
     "placeholders": {

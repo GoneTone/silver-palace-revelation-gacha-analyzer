@@ -175,6 +175,127 @@ void main() {
     expect(find.textContaining('保底中'), findsOneWidget);
     expect(find.textContaining('平均 70.50 抽出'), findsOneWidget);
   });
+  group('limited five-star card', () {
+    const upPity = Pity(
+      current: 5,
+      threshold: 100,
+      lastRecordAt: null,
+      averageInterval: 52,
+      hitCount: 1,
+      completedInterval: 52,
+    );
+
+    testWidgets('shows the UP average and the any-five-star line below it', (
+      tester,
+    ) async {
+      final anyPity = Pity(
+        current: 5,
+        threshold: 100,
+        lastRecordAt: DateTime(2026),
+        averageInterval: 26,
+        hitCount: 2,
+        completedInterval: 52,
+      );
+      await tester.pumpWidget(
+        wrap(
+          PityCard(
+            label: 'UP 5★ 保底',
+            rank: 5,
+            upOnly: true,
+            pity: upPity,
+            anyPity: anyPity,
+            accent: GachaTokens.dark.fiveStar,
+          ),
+        ),
+      );
+      final upLine = find.textContaining('UP 平均 52.00 抽出');
+      final anyLine = find.textContaining('距上一個 5★（含歪）5 抽 · 全部平均 26.00 抽出');
+      expect(upLine, findsOneWidget);
+      expect(anyLine, findsOneWidget);
+      expect(
+        tester.getTopLeft(upLine).dy,
+        lessThan(tester.getTopLeft(anyLine).dy),
+      );
+    });
+
+    testWidgets('hides the any-five-star line before any five-star', (
+      tester,
+    ) async {
+      const anyPity = Pity(
+        current: 5,
+        threshold: 100,
+        lastRecordAt: null,
+        averageInterval: null,
+        hitCount: 0,
+        completedInterval: 0,
+      );
+      await tester.pumpWidget(
+        wrap(
+          PityCard(
+            label: 'UP 5★ 保底',
+            rank: 5,
+            upOnly: true,
+            pity: upPity,
+            anyPity: anyPity,
+            accent: GachaTokens.dark.fiveStar,
+          ),
+        ),
+      );
+      expect(find.textContaining('含歪'), findsNothing);
+    });
+  });
+
+  group('PityPairCard', () {
+    Pity pityOf(int current, int threshold, {double? avg}) => Pity(
+      current: current,
+      threshold: threshold,
+      lastRecordAt: DateTime(2026),
+      averageInterval: avg,
+      hitCount: avg == null ? 0 : 1,
+      completedInterval: 0,
+    );
+
+    Widget pair({required Pity top, required Pity bottom}) => wrap(
+      PityPairCard(
+        top: PityGauge(label: 'UP 4★ 保底', rank: 4, upOnly: true, pity: top),
+        bottom: PityGauge(label: '4★ 以上保底', rank: 4, pity: bottom),
+        accent: GachaTokens.dark.fourStar,
+      ),
+    );
+
+    testWidgets('stacks the UP gauge above the four-star-or-above gauge', (
+      tester,
+    ) async {
+      await tester.pumpWidget(
+        pair(top: pityOf(11, 20, avg: 11.5), bottom: pityOf(0, 10, avg: 5.33)),
+      );
+      final top = find.text('UP 4★ 保底');
+      final bottom = find.text('4★ 以上保底');
+      expect(top, findsOneWidget);
+      expect(bottom, findsOneWidget);
+      expect(tester.getTopLeft(top).dy, lessThan(tester.getTopLeft(bottom).dy));
+      expect(find.text('11 / 20'), findsOneWidget);
+      expect(find.text('0 / 10'), findsOneWidget);
+      expect(find.textContaining('平均 11.50 抽出'), findsOneWidget);
+      expect(find.textContaining('平均 5.33 抽出'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a close gauge in either half keeps its bar breathing', (
+      tester,
+    ) async {
+      await tester.pumpWidget(pair(top: pityOf(16, 20), bottom: pityOf(1, 10)));
+      await tester.pump();
+      expect(tester.binding.hasScheduledFrame, isTrue);
+    });
+
+    testWidgets('no close gauge schedules no frames', (tester) async {
+      await tester.pumpWidget(pair(top: pityOf(2, 20), bottom: pityOf(1, 10)));
+      await tester.pump();
+      expect(tester.binding.hasScheduledFrame, isFalse);
+    });
+  });
+
   group('breath animation', () {
     Pity pityAt(int current) => Pity(
       current: current,

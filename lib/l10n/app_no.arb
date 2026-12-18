@@ -507,6 +507,22 @@
       }
     }
   },
+  "pityAverageIntervalUp": "UP snitt {n} trekk",
+  "@pityAverageIntervalUp": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pityAverageIntervalAll": "Total snitt {n} trekk",
+  "@pityAverageIntervalAll": {
+    "placeholders": { "n": { "type": "String" } }
+  },
+  "pitySinceLastAny": "{n} trekk siden siste {star} (inkl. ikke-UP)",
+  "@pitySinceLastAny": {
+    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
+  },
+  "pityRankOrAbove": "{star}+-pity",
+  "@pityRankOrAbove": {
+    "placeholders": { "star": { "type": "String" } }
+  },
   "timelineNoRecordsForRank": "Ingen {star} i historikken",
   "@timelineNoRecordsForRank": {
     "placeholders": {
