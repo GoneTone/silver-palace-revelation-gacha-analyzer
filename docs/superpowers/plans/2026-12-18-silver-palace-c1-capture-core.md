@@ -379,7 +379,7 @@ test('redirect uri requires https, gacha host and exact path', () {
 - [ ] **Step 1: 背景網路**：使用者配對（若尚未）→ `Connect wireless` → `Start capture` → 切到遊戲開破幕紀錄、停在遊戲裡至少 3 分鐘再切換卡池。Expected: 遊戲沒有轉圈卡住、狀態頁顯示取得該卡池、通知持續存在。
 - [ ] **Step 2: 其他卡池**：同一次擷取把 5 個卡池切一輪。Expected: 5 個 pool_id 都取得（1001、1002、2001、3001、4001）。
 - [ ] **Step 3: 看門狗（無線偵錯）**：`Start capture` → `Disconnect shell`（連同關閉無線偵錯）→ 電腦端 `adb shell am force-stop tw.reh.silverpalace.gacha`（先問）→ 約 3 秒後讀 `http_proxy`。Expected: 已回到原值。另測只 force-stop 不斷線的情況。
-- [ ] **Step 4: 看門狗（root）**：在 Magisk root 的模擬器（rootAVD）上 `Connect root` → `Start capture`（遊戲不必開）→ `Disconnect shell` → force-stop。Expected: `http_proxy` 回到原值。沒有可用的 root 環境時記錄「未驗證」並問使用者是否接受。
+- [ ] **Step 4: 看門狗（root）**：在模擬器 `wuwa_api33`（Android 13，系統映像已用 rootAVD 修補 Magisk，`ramdisk.img.backup` 為原檔）上 `Connect root`（Magisk 授權提示約 10 秒倒數，請使用者按允許）→ `Start capture`（遊戲不必開；也順便驗證 Android 14 以下不帶類型的 `startForeground`）→ `Disconnect shell` → force-stop。Expected: `http_proxy` 回到原值。
 - [ ] **Step 5: 正常停止**：`Stop capture`。Expected: 代理立刻回到原值、看門狗自行結束（`adb shell ps -A | grep -c "sh -c while"` 為 0，或用 `ps -ef` 確認沒有殘留迴圈）。
 - [ ] **Step 6: 記錄結果**：把 Step 1–5 的結果寫進規格與調查文件。看門狗任一路徑失效時，依規格〈九〉該路徑改用「清殘留保底＋等待畫面提醒」，在規格裡寫明，並告知使用者。
 - [ ] **Step 7:** commit `docs(capture): record Android capture core verification results`。
