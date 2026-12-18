@@ -45,7 +45,7 @@ void main() {
   test('monitor command guards on the game and never leaves the dump behind', () {
     expect(
       monitorCommand,
-      "dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q com.elementagames.silverpalace && "
+      "dumpsys activity activities 2>/dev/null | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q com.elementagames.silverpalace && "
       '{ rm -f /data/local/tmp/sp_capture.xml; '
       'uiautomator dump /data/local/tmp/sp_capture.xml >/dev/null 2>&1; '
       'cat /data/local/tmp/sp_capture.xml 2>/dev/null || echo dump-failed; '

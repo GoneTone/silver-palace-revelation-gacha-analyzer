@@ -15,8 +15,9 @@ const removeDumpCommand = 'rm -f $dumpPath';
 ///
 /// 暫存檔含完整網址（ticket、sign 等），dump 前後都刪掉，失敗時也不會讀到上次留下的檔；
 /// dump 失敗印出 `dump-failed`，與「遊戲不在前景」的空輸出區分（root shell 會丟掉 stderr）。
+/// `grep -m1` 提早結束會讓 dumpsys 在 stderr 印 Broken pipe，adb shell 會把它混進輸出，所以要丟掉。
 const monitorCommand =
-    "dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q $gamePackagePrefix && "
+    "dumpsys activity activities 2>/dev/null | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q $gamePackagePrefix && "
     '{ $removeDumpCommand; uiautomator dump $dumpPath >/dev/null 2>&1; '
     'cat $dumpPath 2>/dev/null || echo dump-failed; $removeDumpCommand; }';
 
