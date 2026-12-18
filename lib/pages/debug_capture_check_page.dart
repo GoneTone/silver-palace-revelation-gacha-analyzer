@@ -65,6 +65,7 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
     service: CaptureServicePlatform(),
     httpClient: _httpClient,
     startProxy: () async => _proxy = await CaptureProxy.start(),
+    onCancelRequested: () => _run('cancel from notification', _stopCapture),
   );
 
   /// 本機代理（由 runner 的 startProxy 啟動後留在這裡讀狀態）。
