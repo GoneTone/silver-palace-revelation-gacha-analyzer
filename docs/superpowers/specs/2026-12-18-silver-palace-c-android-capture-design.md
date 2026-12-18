@@ -1,0 +1,233 @@
+# 子專案 C：Android 擷取破幕紀錄
+
+> 母規格：[`2026-12-14-silver-palace-windows-port-design.md`](2026-12-14-silver-palace-windows-port-design.md)。整體順序 **A 電腦版能用 → B 文件與用詞清理 → D 圖示與詳情改接 sp.csxylic.com → C Android 擷取**。A、B、D 已合併（master `d025090`）。本文件只涵蓋 C。
+>
+> 手機版調查：[`docs/白銀之城抽卡紀錄調查.md`](../../白銀之城抽卡紀錄調查.md)〈手機版（Android）〉。本文件〈三〉補上 2026-12-18 的實機結果，與調查文件不同處以本文件為準。
+
+## 一、目的
+
+A 期間 Android 只能瀏覽，按「更新資料」只會跳說明（`showAndroidUpdateUnavailableDialog`），玩家得到電腦版擷取再用雲端同步。C 讓 Android 自己擷取破幕紀錄，而且拿到的是跟電腦版**同一份 API 資料**（稀有度、UP 都有），不是逐頁讀畫面。
+
+## 二、範圍
+
+**要做**
+
+1. Android 按「更新資料」時，先用已存的 token 抓，被拒或沒存過的卡池才進入擷取，流程與等待畫面沿用電腦版（`GachaRepository._runCapture`）。
+2. 擷取：App 在手機上跑只擋抽卡網域的本機代理，透過 root 或自我 ADB（無線偵錯）讀遊戲內錯誤頁上的 redirect 網址，原樣兌換成 token（〈五〉）。
+3. 讀取方式依 root → 無線偵錯的順序自動判斷；第一次使用無線偵錯要走配對引導。
+4. 擷取期間的 `specialUse` 前景服務與進度通知。
+5. 系統代理的備份、還原與啟動時清殘留。
+6. 打開設定頁的讀取方式區塊，改寫配對引導頁與相關字串（鳴潮殘留文案）。
+7. 不支援的裝置（Android 10 以下且沒有 root）維持說明對話框，改寫內容。
+8. 文件：調查文件〈手機版〉、`docs/Android移植筆記.md`、README ×4 的 Android 說明、隱私權政策（若提到 Android 只能瀏覽）。
+
+**不做**
+
+- iOS（沒有自我 ADB，任何做法都不適用）。
+- 無障礙服務、VpnService、MITM、PAC（見〈四〉）。
+- 不用 ADB 的手動流程（例如手動設 Wi‑Fi 代理再複製錯誤頁網址）：一樣需要 Wi‑Fi，對沒 Wi‑Fi 的人沒有幫助。
+- Android 10 以下的「直接讀檔」（`LogAccessMethod.legacyDirect`，鳴潮專屬）：移除。
+- 自動點擊遊戲的卡池下拉選單（UE 原生介面，座標隨解析度、語言而變）。卡池由玩家自己切。
+
+**反目標**（做到了也算失敗）
+
+- 解密任何連線，或改動、重簽 redirect 網址（調查文件明載這等於繞過存取控制）。
+- 擷取結束（完成、取消、失敗、App 被殺）後系統代理沒還原，造成玩家手機斷網。
+- 改變 Windows 版的擷取流程或行為。
+
+## 三、2026-12-18 實機結果
+
+ASUS AI2501（Android 16）、國際服（`pd-release-asia-gacha.silverpalacegame.com`），以拋棄式腳本在電腦上透過 ADB 測試：
+
+| 輪 | 做法 | 結果 |
+| --- | --- | --- |
+| 1、2 | `settings put global http_proxy 127.0.0.1:1`（全部連線都連不上） | 錯誤頁出現且無障礙樹讀得到網址，但兌換後 token 是空字串 |
+| 3 | 同上，兌換時不跟隨跳轉 | 跳轉到 `/c_zhtw/gacha?result=invalid_params`：網址裡的 `ticket` 是空的 |
+| 4 | 代理照常轉送所有連線、只拒絕連到抽卡網域的 `CONNECT` | 兌換到 43 字元 token，`get_list` 回 `code=0` |
+
+結論：
+
+- 遊戲向 `login.elementagames.com`（okhttp，會照系統代理走）申請 ticket。這個請求失敗時遊戲轉圈約一分鐘，最後拿空 ticket 組網址，所以**不能把整台手機的連線都擋掉**。
+- 只有遊戲內嵌的 Android WebView 會連抽卡網域。擋掉它時 WebView 顯示預設錯誤頁「網頁無法使用」，帶完整 redirect 網址與 `net::ERR_TUNNEL_CONNECTION_FAILED`。`uiautomator dump` 讀得到，網址沒有被改動（`sign` 32 碼、沒有 `%`、`+`、空白或非 ASCII）。
+- 錯誤頁出現後約 4 秒兌換，token 有效。
+- 兌換失敗時伺服器回 302 跳轉到 `/c_zhtw/gacha?lang=…&result=<錯誤碼>`，成功時回 200 HTML（`window.GACHA_ACCESS_TOKEN`）。
+- 遊戲本身在代理設定期間沒有斷線。
+- 只測了限時劇目（2001），其他卡池待正式實作時驗收。
+
+## 四、做法比較
+
+| 決策 | 選項 | 取捨 | 決定 |
+| --- | --- | --- | --- |
+| 資料從哪來 | 逐頁讀紀錄頁的無障礙樹 | 1000 抽約 200 頁、稀有度要靠查表或顏色、讀不到 UP | 不採用 |
+| | **讀錯誤頁上的 redirect 網址，自己兌換 token** | 拿到完整 API 資料；需要讓抽卡網域連不上 | **採用** |
+| 讀網址的權限 | **root（常駐 `su`）／自我 ADB（無線偵錯）** | 既有骨架；無線偵錯第一次要配對且需要 Wi‑Fi | **採用，兩者都支援（使用者決定）** |
+| | 無障礙服務 | 不用配對，但 Google Play 審查嚴、有被拒風險 | 不採用（使用者決定） |
+| 擷取期間的前景服務 | `shortService` | 不用申報，但上限約 3 分鐘；遊戲開啟時若要更新，很容易超過 | 不採用 |
+| | 使用者發起的資料傳輸工作（UIDT） | 文件沒寫要申報，但系統可能判定等待太久而停止，未驗證 | 不採用 |
+| | **`specialUse`** | 沒有時間上限；上架要在 Play Console 申報並附示範影片 | **採用（使用者決定）** |
+| 擋抽卡網域的方法 | **App 內 Dart 寫的轉送代理** | 實測可行；App 被殺時要另外還原代理 | **採用** |
+| | PAC 自動設定 | App 不用轉送流量；但 Android 要從網址下載 PAC 檔，WebView 是否採用未驗證 | 不採用 |
+| | 沿用 Rust（hudsucker） | Rust 目前在 Android 編不過（`windows` crate、`APPDATA`），也沒接進 Gradle 建置；不解密的轉送不需要它 | 不採用 |
+| App 被殺時還原代理 | 只靠下次開 App 清殘留 | 簡單；但到重開 App 前其他 App 都連不上網 | 只當保底 |
+| | **shell 端的看門狗**（〈九〉） | App 被強制停止也能立刻還原；拿不到 `WRITE_SECURE_SETTINGS` 也能用；要實測背景程序能否在斷線後存活 | **採用（使用者決定）** |
+| 讀取方式的各種狀況怎麼呈現 | 按更新前跳對話框 | 要另外做接續流程 | 不採用 |
+| | **等待畫面裡顯示說明與「前往設定」，回到 App 自動接續**（鳴潮版做法） | 救回 `7d86b27` 刪掉的畫面與狀態；要動共用的 `WaitingForCapture` | **採用（我的決定）** |
+
+## 五、擷取流程
+
+```
+玩家按「更新資料」
+  → 用已存 token 抓各卡池（既有）
+  → 有卡池需要擷取：
+      1. 決定讀取方式（〈六〉），取得 shell
+      2. 啟動擷取前景服務（〈八〉），在服務裡開本機轉送代理（〈七〉）
+      3. 備份目前的 http_proxy，設成 127.0.0.1:<代理連接埠>，啟動看門狗（〈九〉）
+      4. 顯示等待畫面：「到遊戲開破幕紀錄，依序切換卡池；遊戲裡會顯示『網頁無法使用』，這是正常的」
+      5. 監看迴圈（〈十〉）：讀到新的 redirect 網址 → 兌換（〈十一〉）→ 送出 GachaCredential
+      6. 進度同步到等待畫面與通知
+  → 需要的卡池到齊、玩家按完成或取消、或發生錯誤：
+      還原 http_proxy（看門狗看到後自行結束）→ 停代理 → 停服務 → 釋放 shell（〈六〉的收尾規則）
+  → 用新 token 抓剩下的卡池、合併、存檔（既有）
+```
+
+接點：新增 `GachaCapture` 的 Android 實作（`lib/state/gacha_capture.dart` 的 `abstract class GachaCapture { CaptureSession start(); }`），依平台覆寫 `gachaCaptureProvider`。`CaptureSession` 的 `credentials` stream 送出 `GachaCredential`，`stop()` 負責整個收尾。`CaptureCollector`、token 重用、`_fetchInto`、合併與存檔都不改。
+
+讀取方式的判斷與各種「擋住」狀況（〈六〉）沿用鳴潮版的呈現：在等待畫面裡顯示，玩家處理完回到 App 自動重試。這些在 `7d86b27` 刪除，從 git 歷史救回並改寫，**不要重寫**：
+
+- `WaitingForCapture` 上的 `checkingLogAccess`、`logAccessUnavailable`、`rootDenied`、`logConnectionLost` 等欄位（名稱可改成不帶 log 的用語）。
+- `GachaRepository.retryLogAccess` 與 Android 分支。
+- `android_log_wait_body.dart`（等待畫面的 Android 內容）。
+- 完成畫面的 `UpdateCompleted.wirelessDebuggingLeftOn`（手動開關模式提醒玩家自己關無線偵錯）。
+
+`GachaCapture.start()` 目前是同步的、`CaptureFailureKind` 也沒有這些原因；實作者可依救回的結構調整介面（例如先在 repository 判斷讀取方式、拿到 shell 再呼叫 `start()`），但電腦版的行為與測試不得改變。
+
+## 六、讀取方式
+
+從 git 歷史救回刪除前的 `lib/services/android/log_access_resolver.dart`（`7d86b27^`），改寫成 C 用的版本，**不要重寫**：
+
+- 順序 root → 無線偵錯。拿掉 `legacyDirect`（連同 `LogAccessMethod.legacyDirect`、相關字串與測試），也拿掉鳴潮的「找遊戲、選版本」邏輯。
+- 白銀之城套件名：`com.elementagames.silverpalace.google`（目前只知道 Google Play 版）。沒裝就直接告知，不跳 root 授權、不開無線偵錯。
+- root：`RootShell.isSuPresent` → `verify`；被拒時沿用 `rootDenied` 的說明。
+- 無線偵錯：沿用舊版的完整規則（Android 11 以上、有金鑰、有 Wi‑Fi、原本開著就不關、未允許的網路提示、`WRITE_SECURE_SETTINGS` 補授權、連不上的處理）。
+- 都不能用（Android 10 以下且沒有 root，或玩家取消設定）：維持說明對話框，改寫成「這台裝置無法擷取，請用電腦版擷取後以雲端同步」並附前往配對引導的按鈕（Android 11 以上時）。
+- 收尾規則沿用舊版：等監看結束再釋放，已關閉的 shell 與 `su` 不得重連。
+
+## 七、本機轉送代理
+
+Dart `ServerSocket` 綁 `127.0.0.1`，連接埠由系統配發。
+
+- 讀到第一行與標頭（`\r\n\r\n`）為止。
+- `CONNECT host:port`：host 符合抽卡網域就回 `502` 並關閉；其他連到上游、回 `200 Connection Established`、雙向轉送。
+- 一般 HTTP（絕對網址的請求行）：改成相對路徑後轉送到 host:80，再雙向轉送。
+- 抽卡網域判斷搬 Rust `mitm.rs` 的 `is_gacha_host` 規則與防偽造測試：`*-gacha.silverpalacegame.com` 精確後綴比對，`evil-gacha.silverpalacegame.com.attacker.com` 之類不算。
+- 不解密、不讀內容；log 只記「擋下了一次抽卡網域連線」與錯誤，不記其他 App 連了哪些網域（隱私）。
+- 上游連線逾時 10 秒；單一連線出錯只關那條，不影響其他連線。
+
+## 八、擷取前景服務
+
+Kotlin `Service`，`foregroundServiceType="specialUse"`，manifest 加 `FOREGROUND_SERVICE_SPECIAL_USE` 與 `android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE`（英文說明：本機轉送連線以讀取使用者自己的抽卡紀錄、僅在使用者按下更新後執行、完成即停止）。
+
+- 由 App 在前景時啟動（按「更新資料」當下），擷取結束就停止。沒有時間上限。
+- 代理與監看迴圈跑在 Dart（主 isolate），服務只負責讓行程維持前景狀態（不被凍結、背景網路不被擋）與顯示通知。服務與 Dart 之間用 MethodChannel（啟動、更新進度、停止，以及服務被系統或使用者停止時通知 Dart 收尾）。
+- 通知：
+  - 擷取中：「擷取中…已取得 X／Y 個卡池，請在遊戲中切換卡池」，附「取消」動作。
+  - 全部取得：「已取得全部卡池，請回到 App」，點擊回到 App。
+- 通知權限：配對引導已經要求過；root 路徑沒有的話，在開始擷取前要求一次，被拒仍可擷取（只是看不到通知）。
+- 上架時要在 Play Console 的「應用程式內容 → 前景服務權限」申報 `specialUse`，附說明與示範影片。這是使用者發布時的手動步驟，README 的發布說明或 release checklist 要記上。
+
+## 九、系統代理控制
+
+- 擷取期間一定有 shell（root 或無線偵錯），所以**設定與正常還原都用 shell 下 `settings`**，不依賴 `WRITE_SECURE_SETTINGS`。拿不到這個權限的手機（手動開關模式、ROM 擋 `pm grant`）也能擷取。
+- 設定前先讀出原本的值（可能是 `null`、`:0` 或玩家自己的代理）存進 App 設定，連同「代理指向我們的連接埠」一起記成殘留標記。
+- **看門狗**（使用者決定）：設好代理後，透過同一個 shell 在背景啟動一個脫離 session 的小迴圈（`setsid`／`nohup`，root 路徑在 `su` 內），每約 2 秒檢查：
+  - `http_proxy` 已經不是 `127.0.0.1:<我們的連接埠>`：代表正常結束或玩家自己改掉了，迴圈結束。
+  - App 的程序不在了（`pidof <套件名>`）：把代理還原成原值（原值以參數帶入），迴圈結束。
+  - 這讓 App 被強制停止或被系統殺掉時也能立刻還原，不必等玩家重開 App。
+  - **要先實測**（計畫第一步）：無線偵錯路徑下，App 關閉 ADB 連線、甚至關掉無線偵錯後，背景程序是否仍存活；root 路徑下 `su` 關閉後是否存活。若無線偵錯路徑存活不了，該路徑退回「清殘留保底」，並在等待畫面提醒「若本 App 被強制停止，請重新打開本 App」；root 路徑同理各自判斷。
+- 還原：寫回原值；原值是空的就先寫 `:0`（讓系統真正取消代理）再刪除，與實測做法相同。還原後清掉殘留標記。
+- 保底一：服務的 `onDestroy` 與工作被移除時，Kotlin 端若有 `WRITE_SECURE_SETTINGS` 就直接寫 `Settings.Global` 還原（不依賴 Dart 還活著）。
+- 保底二，啟動時清殘留：`main.dart` 在 Android 啟動時檢查殘留標記，若 `http_proxy` 仍指向 `127.0.0.1:<記錄的連接埠>` 就還原；玩家已經自己改掉就只清標記。對應 Windows 的 `cleanup_stale_proxy`。主要情境是擷取中途手機重開機（看門狗跟著消失）。
+  - 有 `WRITE_SECURE_SETTINGS`：直接寫 `Settings.Global`。
+  - 沒有（我的決定）：用 `AppDialog` 說明「上次擷取沒有正常結束，手機的代理設定還沒還原，其他 App 可能連不上網」，按「還原」時依〈六〉取得 shell 還原。
+- 玩家原本設了自己的全域代理：擷取期間會被我們暫時取代（轉送代理直連上游），結束後還原。等待畫面不另外說明。
+
+## 十、監看迴圈
+
+- 每約 1 秒（扣掉指令本身的時間）執行一次 `uiautomator dump /dev/tty`（或寫到 `/data/local/tmp` 再 `cat`，實作時擇一並在不同 ROM 驗證），用 `xml` 套件解析 `text`、`content-desc`。
+- 前景不是白銀之城時跳過 dump（`dumpsys activity activities` 的 `topResumedActivity`），省電也避免讀到其他 App 的畫面內容。
+- 在文字中找 `https://*-gacha.silverpalacegame.com/gacha/redirect?…` 且 host 通過〈七〉的判斷，還原錯誤頁的 HTML 實體顯示（`®`→`&reg`、`×`→`&times`）。
+- 以 `ticket` 去重：同一個網址只兌換一次（錯誤頁會停留，連續 dump 會重複讀到）。`ticket` 為空的網址不兌換，記 log（表示遊戲沒拿到 ticket，通常是代理沒照設計運作）。
+- dump 失敗（例如 `could not get idle state`）：跳過這一輪，連續失敗超過一定次數記 warning，但不中止擷取。
+- 讀到的畫面文字只用來找網址，不寫進 log。
+
+## 十一、兌換
+
+- 對讀到的網址原樣 `GET`（不改參數、不重簽），**不跟隨跳轉**。
+- 200：把 body 當 HTML，呼叫既有的 `GachaCredential.fromRedirect(url:, html:, capturedAt:)`；token 為空視同失敗。
+- 302：從 `Location` 取 `result` 錯誤碼，記 log（`invalid_ticket`、`invalid_params` 等），不中止擷取，等玩家下一次切換卡池。
+- 網路錯誤：記 log，同上。
+- log 一律經 `sanitizeUrl`／`sanitizeUid`，不記 ticket、sign、token、role_id 原文。
+
+## 十二、畫面與文案
+
+- 等待畫面（`lib/widgets/update_progress_dialog.dart`，Android 內容用救回的 `android_log_wait_body.dart` 改寫）：讀取方式的狀況與「前往設定」照〈五〉；擷取中的說明改成「到遊戲開破幕紀錄，依序切換卡池」並註明「遊戲裡會顯示『網頁無法使用』，這是正常的，擷取完成前請不要關閉本 App 的通知」。卡池打勾、完成、取消沿用。版面要過手機直向、橫向與電腦版的既有版面測試。
+- 配對引導頁（`lib/pages/log_access_setup_page.dart`）：流程不變，把鳴潮的文案（讀 log 檔、喚取等）改成白銀之城：為什麼需要（讀遊戲內紀錄頁的網址）、會做什麼（擷取時暫時設定代理、結束還原）、需要什麼（Wi‑Fi、開發人員選項、通知）。
+- 設定頁：移除 `androidLogAccessEnabledProvider` 這個 feature gate，打開讀取方式區塊；區塊標題與項目改成白銀之城用語（不再是「讀取遊戲 log 檔」）。
+- 不支援時的對話框：見〈六〉。
+- 31 個 ARB 都要補，CJK 用全形標點。
+
+## 十三、log
+
+Logger 沿用既有樹：`capture.android`（流程、讀取方式、服務啟停）、`capture.proxy`（代理啟停、擋下次數、上游錯誤）、`capture.monitor`（dump 失敗、讀到網址、去重、空 ticket）、`capture.redeem`（HTTP 狀態、`result` 錯誤碼）、`capture.system_proxy`（備份、設定、還原、清殘留）。訊息用英文、帶足夠 context（pool_id、方式、錯誤碼、連接埠），例外用 `warning('...', e, st)`。
+
+## 十四、錯誤與邊界
+
+| 情況 | 行為 |
+| --- | --- |
+| 遊戲沒裝 | 不跳授權、不開無線偵錯，說明對話框 |
+| root 被拒 | 沿用 `rootDenied` 說明，改試無線偵錯 |
+| 沒配對、沒 Wi‑Fi、網路未允許無線偵錯 | 沿用舊版各自的說明與「前往設定」 |
+| 擷取中 shell 斷線 | 沿用 `AdbShellClient` 的重連；重連失敗視為擷取失敗並收尾 |
+| 擷取中玩家從通知按取消 | 等同在等待畫面按取消 |
+| 服務被系統或玩家停止 | 通知 Dart 收尾；Kotlin 端有權限時先還原代理 |
+| App 被強制停止或被系統殺掉 | 看門狗立刻還原；看門狗不可用時下次啟動清殘留 |
+| 擷取中手機重開機 | 下次啟動清殘留（有權限直接還原，沒有則對話框按「還原」） |
+| 拿不到 `WRITE_SECURE_SETTINGS` | 照常擷取（設定與還原走 shell） |
+| 讀到的帳號跟目前選的不同 | 沿用 `_runCapture` 的處理 |
+| 同一卡池重複讀到 | `CaptureCollector` 取最新，監看以 ticket 去重 |
+| 兌換失敗 | 記 log、繼續等，玩家可再切一次該卡池 |
+
+## 十五、測試
+
+- 轉送代理：CONNECT 抽卡網域被拒、其他網域轉送、一般 HTTP 轉送、偽造網域不被當成抽卡網域（用本機假上游）。
+- 監看解析：從 dump XML 取網址（含實體還原、多節點、沒有網址、非抽卡網域、空 ticket、ticket 去重）。測試資料用假 UID（如 `123456789`）與假 ticket。
+- 兌換：200 成功、200 但 token 為空、302 帶 `result`、網路錯誤（假 HTTP client）。
+- 系統代理控制：備份與還原各種原值（`null`、`:0`、玩家自己的代理）、清殘留的情況（仍指向我們、玩家已改、沒有標記、沒有權限時走對話框）。
+- 看門狗：產生的 shell 指令內容（連接埠、套件名、原值的跳脫）用單元測試鎖住；存活行為靠實機驗收。
+- 讀取方式：救回的 resolver 測試一併救回並改寫（root、無線偵錯各狀態、不支援）。
+- Android `GachaCapture`：收尾順序（還原代理 → 停代理 → 停服務 → 釋放 shell），取消、錯誤、完成三種結局都會收尾。
+- 等待畫面：Android 文案與既有版面測試（手機直向、橫向、電腦版）。
+- Windows 的擷取測試全部維持原樣通過（共用的 `GachaRepository` 不改行為）。
+
+## 十六、驗收（實機）
+
+1. 無線偵錯路徑：從未配對開始走配對引導 → 更新資料 → 在遊戲把 5 個卡池切一輪 → 5 個卡池都取得、紀錄與電腦版擷取的一致（稀有度、UP）。
+2. 遊戲開啟時需要更新的情況（或刻意在遊戲大廳停留超過 3 分鐘）：擷取不中斷。
+3. 擷取中完成、取消、強制停止 App 三種情況後，`settings get global http_proxy` 都**立刻**回到原值（強制停止靠看門狗），其他 App 能正常上網；擷取中重開機後，打開 App 會還原。
+4. 有 root 的裝置或模擬器（Magisk）：只跳一次授權，流程同 1。
+5. Windows 版擷取照常（回歸）。
+6. release 版實跑一次（改到 manifest 與 Kotlin）。
+
+## 十七、計畫第一步的實測
+
+正式實作前先用最小程式在實機驗證，結果寫回本文件與調查文件：
+
+1. `specialUse` 前景服務開著、App 在背景時，Dart 轉送代理能正常轉送遊戲連線、兌換請求不被背景網路限制擋下。
+2. 看門狗在無線偵錯與 root 兩種路徑下，App 斷開連線、關閉無線偵錯、被強制停止後是否仍存活並正確還原。
+3. 其他 4 個卡池同樣能讀到網址並兌換。
+
+## 十八、留給實作者決定
+
+- 監看間隔、連續失敗的門檻、上游逾時的精確數值。
+- `uiautomator dump` 輸出到 `/dev/tty` 還是暫存檔。
+- 計畫的階段切分與每個階段的測試細節。
