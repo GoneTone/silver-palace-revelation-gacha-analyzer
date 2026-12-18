@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:http/http.dart' as http;
@@ -55,11 +56,16 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
   /// 監聽憑證串流的訂閱。
   StreamSubscription<Object>? _sub;
 
-  /// 擷取用的 HTTP 用戶端。
-  http.Client? _httpClient;
+  /// 擷取用的 HTTP 用戶端，整個頁面共用。
+  final _httpClient = http.Client();
 
-  /// 擷取用的前景服務包裝。
-  CaptureServicePlatform? _service;
+  /// 整個頁面共用的擷取執行器，保留還原待處理的狀態；shell 透過 [_shellExec] 取目前連線。
+  late final _runner = AndroidCaptureRunner(
+    exec: _shellExec,
+    service: CaptureServicePlatform(),
+    httpClient: _httpClient,
+    startProxy: () async => _proxy = await CaptureProxy.start(),
+  );
 
   /// 本機代理（由 runner 的 startProxy 啟動後留在這裡讀狀態）。
   CaptureProxy? _proxy;
@@ -108,7 +114,15 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
       } catch (e, st) {
         _log.warning('debug teardown: close shell failed', e, st);
       }
+      _httpClient.close();
     }
+  }
+
+  /// 轉給目前的 shell 執行；沒連線時丟例外。
+  Future<Uint8List> _shellExec(String command) async {
+    final exec = _exec;
+    if (exec == null) throw StateError('no shell connected');
+    return exec(command);
   }
 
   /// 若頁面還在就更新畫面。
@@ -200,20 +214,11 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
 
   /// 啟動擷取。
   Future<void> _startCapture() => _run('start capture', () async {
-    final exec = _exec;
-    if (exec == null || _session != null) return;
-    final client = _httpClient = http.Client();
-    final service = _service ??= CaptureServicePlatform();
-    final runner = AndroidCaptureRunner(
-      exec: exec,
-      service: service,
-      httpClient: client,
-      startProxy: () async => _proxy = await CaptureProxy.start(),
-    );
+    if (_exec == null || _session != null) return;
     _credentials.clear();
     _lastError = '-';
     try {
-      final session = await runner.start(
+      final session = await _runner.start(
         const CaptureNotice(
           notificationChannelName: 'Capture check',
           title: 'C1 capture check',
@@ -241,8 +246,6 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
       _log.info('debug capture started');
     } catch (e) {
       _lastError = e is CaptureFailure ? e.kind.name : '${e.runtimeType}';
-      client.close();
-      _httpClient = null;
       _proxy = null;
       if (e is! CaptureFailure) rethrow;
     }
@@ -258,12 +261,21 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
     await _sub?.cancel();
     _sub = null;
     await session.stop();
-    _httpClient?.close();
-    _httpClient = null;
-    _proxy = null;
+    // 還原待處理時本機代理仍在運作，留著顯示它的狀態。
+    if (!_runner.restorePending) _proxy = null;
     _log.info('debug capture stopped');
     _refresh(() {});
   }
+
+  /// 重試還原代理（還原待處理時）。
+  Future<void> _retryRestore() => _run('retry restore', () async {
+    final ok = await _runner.retryRestore();
+    _log.info('debug retry restore ok=$ok');
+    _refresh(() {
+      _lastError = ok ? '-' : 'restore still pending';
+      if (ok) _proxy = null;
+    });
+  });
 
   /// 讀取 `settings get global http_proxy`。
   Future<void> _readProxySetting() => _run('refresh', () async {
@@ -338,6 +350,12 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
                       onPressed: idle && hasShell ? _readProxySetting : null,
                       child: const Text('Refresh'),
                     ),
+                    OutlinedButton(
+                      onPressed: idle && hasShell && _runner.restorePending
+                          ? _retryRestore
+                          : null,
+                      child: const Text('Retry restore'),
+                    ),
                   ],
                 ),
                 const SizedBox(height: AppSpacing.m),
@@ -349,6 +367,7 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
                   _proxy == null ? '-' : '${_proxy!.blockedCount}',
                 ),
                 _row('http_proxy', _proxySetting),
+                _row('Restore pending', '${_runner.restorePending}'),
                 _row('Last error', _lastError),
                 _row(
                   'Credentials',
