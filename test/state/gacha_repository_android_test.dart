@@ -687,6 +687,11 @@ void main() {
     );
     expect(waitingOf(c)!.obtainedPools, _allPools.toSet());
     expect(waitingOf(c)!.gamePackage, silverPalaceGooglePlayPackage);
+    // 等待期間 App 可能被系統收掉，一次性的 token 要先存起來。
+    expect(
+      (await storage.loadPoolCredentials(_uid)).keys.toSet(),
+      _allPools.toSet(),
+    );
     foreground.resumed.complete();
     await run;
     expect(fetcher.fetchedPools, _allPools);
@@ -705,6 +710,41 @@ void main() {
     await run;
     expect(fetcher.fetchedPools, isEmpty);
     expect(progressOf(c), isNull);
+  });
+
+  test('cancel while waiting for the app keeps the saved tokens', () async {
+    await storeTokens();
+    rejectedPools = {'4001'};
+    final fresh = GachaCredential(
+      poolId: '4001',
+      roleId: _uid,
+      region: 'asia',
+      worldId: '976',
+      lang: 'c_zhtw',
+      timeOffset: const Duration(hours: 8),
+      origin: 'https://pd-release-asia-gacha.silverpalacegame.com',
+      listPath: '/server/index.php/gacha/get_list',
+      accessToken: 'fresh',
+      capturedAt: DateTime.utc(2026, 12, 16),
+    );
+    resolver.results.add(_Ready().outcome);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+    foreground.foreground = false;
+    androidCapture.controller.add(fresh);
+    await waitUntil(() => waitingOf(c)?.credentialReady ?? false);
+    await repo.cancelCapture();
+    await run;
+
+    expect(
+      fetcher.fetchedPools,
+      _allPools,
+      reason: 'only round one ran; the captured token is not fetched',
+    );
+    expect(progressOf(c), isA<UpdateCompleted>());
+    final saved = await storage.loadPoolCredentials(_uid);
+    expect(saved['4001']!.accessToken, 'fresh');
   });
 
   group('connect failure that left wireless debugging on', () {
