@@ -13,6 +13,7 @@ import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.os.IBinder
+import android.os.Process
 import android.provider.Settings
 import android.util.Log
 import io.flutter.plugin.common.MethodChannel
@@ -23,6 +24,12 @@ import io.flutter.plugin.common.MethodChannel
  *
  * 服務與 App 同行程（看門狗用 `pidof` 偵測 App 是否存活）。服務結束時若系統的 `http_proxy`
  * 仍指向本機代理，且有 `WRITE_SECURE_SETTINGS`，就寫回原值作為最後一道還原。
+ *
+ * 前景服務會讓行程在 Flutter engine 被回收（玩家滑掉 App、系統回收 Activity）後繼續存活，
+ * 但 Dart 的本機代理已隨 engine 停止，系統代理卻還指著它，玩家會斷網，看門狗也看不到行程死亡。
+ * 所以 engine 脫離（[CaptureChannel.detach]）、任務被移除、通知取消時 channel 已空，都要結束服務；
+ * [onDestroy] 若仍無法還原且 Dart 不在，就殺掉行程交給 shell 看門狗還原。
+ * channel 還在時（例如玩家在系統設定停止服務）不殺行程，交給 Dart 的 `serviceStopped` 流程。
  */
 class CaptureService : Service() {
     companion object {
@@ -43,6 +50,10 @@ class CaptureService : Service() {
 
         /** 目前的 Flutter channel；engine 被回收時為 null。由 [CaptureChannel] 設定。 */
         @Volatile var channel: MethodChannel? = null
+
+        /** 服務是否在擷取中；[CaptureChannel.detach] 用來決定要不要停止服務。 */
+        @Volatile var running = false
+            private set
 
         /** 啟動前景服務並顯示通知。 */
         fun start(
@@ -110,7 +121,12 @@ class CaptureService : Service() {
             ACTION_CANCEL -> {
                 Log.i(TAG, "cancel requested from notification")
                 val ch = channel
-                if (ch == null) Log.w(TAG, "cancel requested but flutter engine is gone") else ch.invokeMethod("cancelRequested", null)
+                if (ch == null) {
+                    Log.w(TAG, "cancel requested but flutter engine is gone, stopping service")
+                    stopSelf()
+                } else {
+                    ch.invokeMethod("cancelRequested", null)
+                }
             }
             else -> {
                 stoppedByDart = true
@@ -128,6 +144,7 @@ class CaptureService : Service() {
         originalProxy = intent.getStringExtra(EXTRA_ORIGINAL_PROXY)
         stoppedByDart = false
         started = true
+        running = true
         getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(
                 CHANNEL_ID,
@@ -170,11 +187,14 @@ class CaptureService : Service() {
         ),
     ).build()
 
+    /** 系統的 `http_proxy` 目前是否仍指向本機代理。 */
+    private fun proxyStillOurs(): Boolean = proxyPort > 0 &&
+        Settings.Global.getString(contentResolver, HTTP_PROXY) == "127.0.0.1:$proxyPort"
+
     /** 系統的代理仍指向本機代理時寫回原值；沒有 `WRITE_SECURE_SETTINGS` 或寫入被拒絕就略過。 */
     private fun restoreProxyIfStillOurs() {
-        if (proxyPort <= 0) return
         try {
-            if (Settings.Global.getString(contentResolver, HTTP_PROXY) != "127.0.0.1:$proxyPort") return
+            if (!proxyStillOurs()) return
             if (checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED) {
                 Log.w(TAG, "proxy still points at the local proxy but WRITE_SECURE_SETTINGS is not granted")
                 return
@@ -194,11 +214,27 @@ class CaptureService : Service() {
         }
     }
 
+    /** 玩家從最近使用畫面滑掉 App：擷取中就結束服務，由 [onDestroy] 處理代理還原。 */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        if (started) {
+            Log.i(TAG, "task removed during capture, stopping service")
+            stopSelf()
+        }
+        super.onTaskRemoved(rootIntent)
+    }
+
     override fun onDestroy() {
+        running = false
         restoreProxyIfStillOurs()
+        val dartAlive = channel != null
         if (!stoppedByDart) {
             Log.i(TAG, "capture service destroyed without a stop request")
             channel?.invokeMethod("serviceStopped", null)
+        }
+        // 還原不了、Dart 又不在：殺掉行程，讓 shell 看門狗偵測到死亡後還原代理。
+        if (!dartAlive && started && try { proxyStillOurs() } catch (e: Exception) { false }) {
+            Log.i(TAG, "proxy still points at the local proxy and flutter engine is gone, killing process for the watchdog")
+            Process.killProcess(Process.myPid())
         }
         super.onDestroy()
     }

@@ -41,10 +41,10 @@ class CaptureServicePlatform {
     try {
       await _channel.invokeMethod<Object?>(method, args);
       return true;
-    } on PlatformException catch (e) {
-      _log.warning('$method failed code=${e.code} message=${e.message}');
-    } on MissingPluginException {
-      _log.warning('$method unavailable: no platform implementation');
+    } on PlatformException catch (e, st) {
+      _log.warning('$method failed code=${e.code}', e, st);
+    } on MissingPluginException catch (e, st) {
+      _log.warning('$method unavailable: no platform implementation', e, st);
     }
     return false;
   }

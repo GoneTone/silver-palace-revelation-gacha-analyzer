@@ -78,6 +78,23 @@ void main() {
     expect(methods, ['update', 'stop']);
   });
 
+  test('missing plugin makes start false and swallows the rest', () async {
+    final platform = CaptureServicePlatform();
+
+    final ok = await platform.start(
+      notificationChannelName: 'Capture',
+      title: 't',
+      text: 'x',
+      cancelLabel: 'c',
+      proxyPort: 1,
+      originalProxy: null,
+    );
+    await platform.update(title: 't', text: 'x');
+    await platform.stop();
+
+    expect(ok, isFalse);
+  });
+
   test('cancelRequested and serviceStopped invoke callbacks', () async {
     final platform = CaptureServicePlatform();
     var cancels = 0;

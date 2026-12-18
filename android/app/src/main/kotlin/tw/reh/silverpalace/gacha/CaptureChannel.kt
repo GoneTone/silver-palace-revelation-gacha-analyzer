@@ -52,9 +52,10 @@ class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
         }
     }
 
-    /** 解除 channel handler，並讓服務不再呼叫已失效的 channel。 */
+    /** 解除 channel handler；Dart 端（代理）隨 engine 消失，擷取中的服務也要停止，否則系統代理會卡住。 */
     fun detach() {
         channel.setMethodCallHandler(null)
         if (CaptureService.channel === channel) CaptureService.channel = null
+        if (CaptureService.running) CaptureService.stop(context)
     }
 }
