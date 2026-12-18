@@ -465,13 +465,10 @@ class _RunningCapture {
         case RedeemFailed(:final error):
           // 錯誤文字可能含帶 ticket 的網址，只記型別。
           _monitorLog.warning(
-            'redeem failed pool_id=$poolId type=${error.runtimeType} attempt=$attempt/$_maxRedeemAttempts',
+            attempt >= _maxRedeemAttempts
+                ? 'redeem gave up pool_id=$poolId type=${error.runtimeType} attempts=$attempt'
+                : 'redeem failed pool_id=$poolId type=${error.runtimeType} attempt=$attempt/$_maxRedeemAttempts',
           );
-          if (attempt >= _maxRedeemAttempts) {
-            _monitorLog.warning(
-              'redeem gave up pool_id=$poolId attempts=$attempt',
-            );
-          }
       }
     }
   }

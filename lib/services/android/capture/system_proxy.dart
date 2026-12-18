@@ -13,7 +13,10 @@ const _clearProxyCommand =
     'settings put global http_proxy :0 && settings delete global http_proxy';
 
 /// 可安全嵌入 shell 指令的代理值格式。
-final _safeProxyValue = RegExp(r'^[A-Za-z0-9.\-\[\]:]{1,255}$');
+final _safeProxyValue = RegExp(r'^[A-Za-z0-9._\-\[\]:]{1,255}$');
+
+/// 可安全嵌入 shell 指令的套件名格式。
+final _safePackageName = RegExp(r'^[A-Za-z0-9._]+$');
 
 /// 解析 `settings get` 的輸出；空字串、`null`、`:0` 視為無代理而回傳 null。
 String? parseProxyValue(String output) {
@@ -46,18 +49,24 @@ String restoreProxyCommand(String? original) => _restorable(original)
 /// adbd 會對背景行程送 SIGHUP，光靠 `setsid` 擋不住（2026-12-18 實機驗證）。
 /// root 路徑下這個 `trap` 也會留在常駐的 `su` shell 裡，無害。
 ///
+/// [appPackage] 會直接嵌進指令，含 `[A-Za-z0-9._]` 以外的字元時丟 [ArgumentError]。
+///
 /// 不安全的原值在這裡（與其他 shell 路徑）一律改成清除代理；Kotlin 端則透過
 /// Settings API 原樣寫回，不經 shell，兩者都安全。
 String watchdogCommand({
   required int port,
   required String appPackage,
   required String? original,
-}) =>
-    'trap \'\' HUP; setsid sh -c \'while :; do p=\$(settings get global http_proxy); '
-    '[ "\$p" = "127.0.0.1:$port" ] || exit 0; '
-    'pidof $appPackage >/dev/null || '
-    '{ ${restoreProxyCommand(original)}; exit 0; }; '
-    'sleep 2; done\' </dev/null >/dev/null 2>&1 &';
+}) {
+  if (!_safePackageName.hasMatch(appPackage)) {
+    throw ArgumentError.value(appPackage, 'appPackage', 'unsafe package name');
+  }
+  return 'trap \'\' HUP; setsid sh -c \'while :; do p=\$(settings get global http_proxy); '
+      '[ "\$p" = "127.0.0.1:$port" ] || exit 0; '
+      'pidof $appPackage >/dev/null || '
+      '{ ${restoreProxyCommand(original)}; exit 0; }; '
+      'sleep 2; done\' </dev/null >/dev/null 2>&1 &';
+}
 
 /// 系統代理操作失敗時丟出的例外。
 class SystemProxyException implements Exception {

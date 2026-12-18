@@ -96,6 +96,24 @@ void main() {
     );
   });
 
+  test('watchdog rejects a package name that is not safe to embed', () {
+    for (final bad in ['', 'a b', "a'b", 'a;b', r'a$b', 'a\nb', 'a/b']) {
+      expect(
+        () => watchdogCommand(port: 1, appPackage: bad, original: null),
+        throwsArgumentError,
+        reason: bad,
+      );
+    }
+  });
+
+  test('host names with underscores are safe proxy values', () {
+    expect(isSafeProxyValue('my_proxy.lan:8080'), isTrue);
+    expect(
+      restoreProxyCommand('my_proxy.lan:8080'),
+      'settings put global http_proxy "my_proxy.lan:8080"',
+    );
+  });
+
   test('watchdog quotes a safe custom original inside its script', () {
     expect(
       watchdogCommand(

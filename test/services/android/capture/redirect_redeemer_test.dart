@@ -53,6 +53,23 @@ void main() {
     expect(result.resultCode, isNull);
   });
 
+  test('200 with empty token logs the pool id', () async {
+    final records = <LogRecord>[];
+    final oldLevel = Logger.root.level;
+    Logger.root.level = Level.ALL;
+    final sub = Logger('capture.redeem').onRecord.listen(records.add);
+    addTearDown(() {
+      sub.cancel();
+      Logger.root.level = oldLevel;
+    });
+    final client = MockClient((_) async => http.Response(_html(''), 200));
+    await redeemRedirect(client, _url, capturedAt: _now);
+    expect(
+      records.where((r) => r.level == Level.WARNING).map((r) => r.message),
+      contains(startsWith('redeem rejected status=200 pool_id=2001 ')),
+    );
+  });
+
   test('302 exposes result code', () async {
     final client = MockClient(
       (_) async => http.Response(
@@ -73,6 +90,7 @@ void main() {
     final result = await redeemRedirect(client, _url, capturedAt: _now);
     expect(result, isA<RedeemFailed>());
   });
+
   test('malformed url is failed', () async {
     final client = MockClient((_) async => http.Response('', 200));
     final result = await redeemRedirect(

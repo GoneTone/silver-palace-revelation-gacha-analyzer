@@ -128,6 +128,9 @@ class _Phone {
   /// 為 true 時 monitor 永不回應。
   bool hangMonitor = false;
 
+  /// 為 true 時看門狗指令永不回應。
+  bool hangWatchdog = false;
+
   /// monitor 已被呼叫的次數。
   int monitorCalls = 0;
 
@@ -191,6 +194,9 @@ class _Phone {
       return r;
     }
     events.add(command);
+    if (hangWatchdog && command.startsWith("trap '' HUP;")) {
+      return Completer<Uint8List>().future;
+    }
     final intercepted = intercept?.call(command);
     if (intercepted != null) return intercepted;
     if (command == getProxyCommand) return utf8.encode(proxy);
@@ -877,6 +883,52 @@ void main() {
     await session.stop();
     expect(calls, 3);
   });
+
+  test('the final failed redeem attempt logs one line, not two', () async {
+    final records = _records('capture.monitor');
+    final u = _dump([_url('t1')]);
+    final t = _Rig(
+      client: MockClient((_) async => throw http.ClientException('down')),
+      rounds: [u, u, u, u],
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(5);
+    await session.stop();
+    final redeemLines = records
+        .where((r) => r.loggerName == 'capture.monitor')
+        .where((r) => r.level == Level.WARNING)
+        .map((r) => r.message)
+        .where((m) => m.startsWith('redeem'))
+        .toList();
+    expect(redeemLines, [
+      startsWith('redeem failed pool_id=2001 type=ClientException attempt=1/3'),
+      startsWith('redeem failed pool_id=2001 type=ClientException attempt=2/3'),
+      startsWith('redeem gave up pool_id=2001 type=ClientException attempts=3'),
+    ]);
+  });
+
+  test(
+    'a hung watchdog command cannot hang stop on the apply failure path',
+    () async {
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        shellTimeout: const Duration(milliseconds: 20),
+      );
+      var stale = false;
+      t.phone.intercept = (c) {
+        if (c == restoreProxyCommand(null)) throw StateError('shell down');
+        if (c != getProxyCommand || stale) return null;
+        if (!t.phone.proxy.startsWith('127.0.0.1:')) return null;
+        stale = true;
+        return utf8.encode('null');
+      };
+      await expectLater(
+        t.start().timeout(const Duration(seconds: 5)),
+        throwsA(_failure(CaptureFailureKind.proxyApply)),
+      );
+      expect(t.runner.restorePending, isTrue);
+    },
+  );
 
   test('error in monitor loop emits interrupted and stop restores', () async {
     final u = _dump([_url('t1')]);

@@ -58,9 +58,7 @@ Future<RedeemResult> redeemRedirect(
   try {
     final request = http.Request('GET', Uri.parse(url))
       ..followRedirects = false;
-    final response = await (() async => http.Response.fromStream(
-      await client.send(request),
-    ))().timeout(timeout);
+    final response = await _send(client, request).timeout(timeout);
     final status = response.statusCode;
     if (status == 200) {
       final cred = GachaCredential.fromRedirect(
@@ -72,7 +70,9 @@ Future<RedeemResult> redeemRedirect(
         _log.info('redeemed status=200 pool_id=${cred.poolId}');
         return Redeemed(cred);
       }
-      _log.warning('redeem rejected status=200 url=${sanitizeUrl(url)}');
+      _log.warning(
+        'redeem rejected status=200 pool_id=${request.url.queryParameters['pool_id'] ?? '-'} url=${sanitizeUrl(url)}',
+      );
       return const RedeemRejected(status: 200);
     }
     final resultCode = status >= 300 && status < 400
@@ -92,6 +92,12 @@ Future<RedeemResult> redeemRedirect(
     return RedeemFailed(e);
   }
 }
+
+/// 送出 [request] 並讀完整個回應 body。
+Future<http.Response> _send(
+  http.Client client,
+  http.BaseRequest request,
+) async => http.Response.fromStream(await client.send(request));
 
 /// 從 3xx 的 [location]（相對 [base] 解析）取 `result` 參數；沒有或格式壞掉回 null。
 String? _resultCodeOf(Uri base, String? location) {
