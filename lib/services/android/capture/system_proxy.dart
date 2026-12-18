@@ -35,12 +35,15 @@ String restoreProxyCommand(String? original) =>
     : _clearProxyCommand;
 
 /// 產生脫離本 App 存活的看門狗指令：App 行程消失時代理仍指向 [port] 就還原。
+///
+/// 開頭的 `trap '' HUP` 不可省：App 走 ADB 舊版 `shell:` 服務，指令結束時
+/// adbd 會對背景行程送 SIGHUP，光靠 `setsid` 擋不住（2026-12-18 實機驗證）。
 String watchdogCommand({
   required int port,
   required String appPackage,
   required String? original,
 }) =>
-    'setsid sh -c \'while :; do p=\$(settings get global http_proxy); '
+    'trap \'\' HUP; setsid sh -c \'while :; do p=\$(settings get global http_proxy); '
     '[ "\$p" = "127.0.0.1:$port" ] || exit 0; '
     'pidof $appPackage >/dev/null || '
     '{ ${restoreProxyCommand(original)}; exit 0; }; '

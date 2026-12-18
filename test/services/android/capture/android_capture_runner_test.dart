@@ -217,7 +217,7 @@ void main() {
     expect(ev[1], 'service.start');
     expect(ev[2], 'settings put global http_proxy 127.0.0.1:$port');
     expect(ev[3], 'settings get global http_proxy');
-    expect(ev[4], startsWith("setsid sh -c '"));
+    expect(ev[4], startsWith("trap '' HUP; setsid sh -c '"));
     expect(t.service.startArgs, {
       'proxyPort': port,
       'originalProxy': '1.2.3.4:8080',

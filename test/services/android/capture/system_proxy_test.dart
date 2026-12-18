@@ -57,7 +57,7 @@ void main() {
         appPackage: 'tw.reh.silverpalace.gacha',
         original: null,
       ),
-      r"setsid sh -c 'while :; do p=$(settings get global http_proxy); "
+      r"trap '' HUP; setsid sh -c 'while :; do p=$(settings get global http_proxy); "
       r'[ "$p" = "127.0.0.1:41234" ] || exit 0; '
       r'pidof tw.reh.silverpalace.gacha >/dev/null || '
       '{ $clearCmd; exit 0; }; '
