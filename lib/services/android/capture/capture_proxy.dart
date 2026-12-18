@@ -16,6 +16,12 @@ const _maxHeaderBytes = 64 * 1024;
 /// 標頭結尾標記 `\r\n\r\n`。
 final _headerEnd = Uint8List.fromList(const [13, 10, 13, 10]);
 
+/// 要被改寫掉的 Connection／Proxy-Connection 標頭行。
+final _connectionHeader = RegExp(
+  r'^(proxy-)?connection\s*:',
+  caseSensitive: false,
+);
+
 /// 回給被擋下連線與上游失敗的 502 回應。
 final _badGateway = latin1.encode(
   'HTTP/1.1 502 Bad Gateway\r\nContent-Length: 0\r\nConnection: close\r\n\r\n',
@@ -45,8 +51,11 @@ class CaptureProxy {
   /// 進行中的連線（含上游），[close] 時一併關閉。
   final _live = <Socket>{};
 
+  /// 擋下抽卡網域 CONNECT 的內部計數。
+  int _blockedCount = 0;
+
   /// 擋下抽卡網域 CONNECT 的次數。
-  int blockedCount = 0;
+  int get blockedCount => _blockedCount;
 
   /// 在 loopback 隨機連接埠啟動代理；[connect] 預設為帶 [upstreamTimeout] 的 [Socket.connect]。
   static Future<CaptureProxy> start({
@@ -61,8 +70,7 @@ class CaptureProxy {
     );
     server.listen(
       proxy._handle,
-      onError: (Object e, StackTrace st) =>
-          _log.warning('proxy server error', e, st),
+      onError: (Object e) => _log.warning('proxy server error ${_errInfo(e)}'),
     );
     _log.info('proxy listening on port=${server.port}');
     return proxy;
@@ -111,14 +119,13 @@ class CaptureProxy {
         sub.pause();
         _dispatch(client, sub, bytes, end + _headerEnd.length).catchError((
           Object e,
-          StackTrace st,
         ) {
-          _log.warning('connection failed', e, st);
+          _log.warning('connection failed ${_errInfo(e)}');
           client.destroy();
         });
       },
-      onError: (Object e, StackTrace st) {
-        _log.warning('client socket error', e, st);
+      onError: (Object e) {
+        _log.warning('client socket error ${_errInfo(e)}');
         client.destroy();
       },
       onDone: client.destroy,
@@ -144,8 +151,8 @@ class CaptureProxy {
       final hp = _splitHostPort(target, 443);
       if (hp == null) return _reject(client, _badRequest);
       if (isGachaHost(hp.$1)) {
-        blockedCount++;
-        _log.info('blocked gacha CONNECT count=$blockedCount');
+        _blockedCount++;
+        _log.info('blocked gacha CONNECT count=$_blockedCount');
         return _reject(client, _badGateway);
       }
       final upstream = await _openUpstream(client, hp.$1, hp.$2);
@@ -171,14 +178,24 @@ class CaptureProxy {
         (uri.host, uri.hasPort ? uri.port : 80);
     final upstream = await _openUpstream(client, hp.$1, hp.$2);
     if (upstream == null) return;
-    final originForm =
-        '${uri.path.isEmpty ? '/' : uri.path}'
-        '${uri.hasQuery ? '?${uri.query}' : ''}';
-    final newHead = head.replaceFirst(
-      lines.first,
+    final afterScheme = target.substring('http://'.length);
+    final pathStart = afterScheme.indexOf(RegExp(r'[/?]'));
+    final originForm = pathStart < 0
+        ? '/'
+        : afterScheme[pathStart] == '?'
+        ? '/${afterScheme.substring(pathStart)}'
+        : afterScheme.substring(pathStart);
+    // 拿掉 Connection／Proxy-Connection 並改 close，讓原站回完就關線，後續請求不會被灌進同一個上游。
+    final headers = lines
+        .skip(1)
+        .where((l) => l.isNotEmpty && !_connectionHeader.hasMatch(l));
+    final newHead = [
       '$method $originForm $version',
-    );
-    // shortcut: 同一條連線後續請求不再改寫，現代瀏覽器對代理都用 CONNECT，需要時再補。
+      ...headers,
+      'Connection: close',
+      '',
+      '',
+    ].join('\r\n');
     upstream.add([...latin1.encode(newHead), ...rest]);
     _pipe(client, sub, upstream);
   }
@@ -189,8 +206,8 @@ class CaptureProxy {
       final upstream = await _connect(host, port);
       _track(upstream);
       return upstream;
-    } catch (e, st) {
-      _log.warning('upstream connect failed', e, st);
+    } catch (e) {
+      _log.warning('upstream connect failed ${_errInfo(e)}');
       await _reject(client, _badGateway);
       return null;
     }
@@ -213,8 +230,8 @@ class CaptureProxy {
     StreamSubscription<Uint8List> sub,
     Socket upstream,
   ) {
-    void fail(Object e, StackTrace st) {
-      _log.warning('tunnel error', e, st);
+    void fail(Object e) {
+      _log.warning('tunnel error ${_errInfo(e)}');
       client.destroy();
       upstream.destroy();
     }
@@ -232,6 +249,10 @@ class CaptureProxy {
     sub.resume();
   }
 }
+
+/// 錯誤的安全描述：只含型別與 errno；例外訊息會帶其他 App 的連線目標，所以刻意不傳 `e` 與 stack trace。
+String _errInfo(Object e) =>
+    'type=${e.runtimeType} errno=${e is SocketException ? e.osError?.errorCode : null}';
 
 /// 把 `host:port`（或 `[v6]:port`、只有 host）拆成 (host, port)；無效回傳 null。
 (String, int)? _splitHostPort(String value, int defaultPort) {

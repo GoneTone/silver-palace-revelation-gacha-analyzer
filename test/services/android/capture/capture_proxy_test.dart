@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_proxy.dart';
 
 /// 測試用的 socket 包裝：累積收到的位元組，並可等到內容符合條件或連線關閉。
@@ -166,6 +167,61 @@ void main() {
     expect(connectCalls, [('example.com', 80)]);
     up.write('HTTP/1.1 204 No Content\r\n\r\n');
     expect(await c.waitFor((t) => t.contains('204')), contains('204'));
+  });
+
+  test('plain http rewrite keeps path and query verbatim', () async {
+    final c = await openClient();
+    c.write(
+      'GET http://example.com/a/../b/%7e?q=%7E&x=1 HTTP/1.1\r\nHost: example.com\r\n\r\n',
+    );
+    final up = await upstream.connection;
+    final got = await up.waitFor((t) => t.contains('\r\n\r\n'));
+    expect(got.split('\r\n').first, 'GET /a/../b/%7e?q=%7E&x=1 HTTP/1.1');
+  });
+
+  test('plain http without path or with bare query gets a slash', () async {
+    final c = await openClient();
+    c.write('GET http://example.com?x=1 HTTP/1.1\r\nHost: example.com\r\n\r\n');
+    final up = await upstream.connection;
+    final got = await up.waitFor((t) => t.contains('\r\n\r\n'));
+    expect(got.split('\r\n').first, 'GET /?x=1 HTTP/1.1');
+  });
+
+  test('plain http forces connection close', () async {
+    final c = await openClient();
+    c.write(
+      'GET http://example.com/a HTTP/1.1\r\nHost: example.com\r\n'
+      'Proxy-Connection: keep-alive\r\nConnection: keep-alive\r\n\r\n',
+    );
+    final up = await upstream.connection;
+    final got = await up.waitFor((t) => t.contains('\r\n\r\n'));
+    expect(got, contains('Connection: close\r\n'));
+    expect(got.toLowerCase(), isNot(contains('proxy-connection')));
+    expect(got.toLowerCase(), isNot(contains('keep-alive')));
+  });
+
+  test('connect failures never log the target', () async {
+    final records = <LogRecord>[];
+    Logger.root.level = Level.ALL;
+    final sub = Logger('capture.proxy').onRecord.listen(records.add);
+    addTearDown(sub.cancel);
+    await proxy.close();
+    proxy = await CaptureProxy.start(
+      connect: (_, _) => throw SocketException(
+        'Failed host lookup: example.com, host: 1.2.3.4',
+        address: InternetAddress('1.2.3.4'),
+      ),
+    );
+    final c = await openClient();
+    c.write('CONNECT example.com:443 HTTP/1.1\r\n\r\n');
+    await c.closed;
+    final warnings = records.where((r) => r.level >= Level.WARNING);
+    expect(warnings, isNotEmpty);
+    for (final r in warnings) {
+      final all = '${r.message} ${r.error} ${r.stackTrace}';
+      expect(all, isNot(contains('example.com')));
+      expect(all, isNot(contains('1.2.3.4')));
+    }
   });
 
   test('oversized header closes only that connection', () async {
