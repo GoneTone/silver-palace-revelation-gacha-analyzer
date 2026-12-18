@@ -96,12 +96,8 @@ class CaptureProxy {
   /// 登記 [socket] 以便 [close] 時關閉，連線結束後自動移除。
   void _track(Socket socket) {
     _live.add(socket);
-    socket.done.then(
-      (_) => _live.remove(socket),
-      onError: (_) {
-        _live.remove(socket);
-      },
-    );
+    // done／close() 實際是 Future<Socket>，錯誤處理回 null 會變成未捕捉錯誤，所以用 ignore()。
+    socket.done.whenComplete(() => _live.remove(socket)).ignore();
   }
 
   /// 處理一條新連線：先讀完請求標頭，再依內容分派；任何錯誤都只影響這條連線。
@@ -248,11 +244,11 @@ class CaptureProxy {
     sub
       ..onData(upstream.add)
       ..onError(fail)
-      ..onDone(() => upstream.close().catchError((_) {}));
+      ..onDone(() => upstream.close().ignore());
     upstream.listen(
       client.add,
       onError: fail,
-      onDone: () => client.close().catchError((_) {}),
+      onDone: () => client.close().ignore(),
       cancelOnError: true,
     );
     sub.resume();

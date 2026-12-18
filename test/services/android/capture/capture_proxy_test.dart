@@ -91,6 +91,52 @@ class _Upstream {
   Future<_TestSocket> get connection => _first.future;
 }
 
+/// 模擬被對方重設的上游：`done` 與 `close()` 都以錯誤結束，型別與真實 socket 一樣是 `Future<Socket>`。
+class _ResetSocket extends Stream<Uint8List> implements Socket {
+  /// 上游送往 client 的資料流。
+  final _incoming = StreamController<Uint8List>();
+
+  /// `done` 的完成器。
+  final _done = Completer<Socket>();
+
+  /// 讓連線以重設錯誤結束。
+  void reset() {
+    if (!_done.isCompleted) _done.completeError(const SocketException('reset'));
+  }
+
+  @override
+  StreamSubscription<Uint8List> listen(
+    void Function(Uint8List event)? onData, {
+    Function? onError,
+    void Function()? onDone,
+    bool? cancelOnError,
+  }) => _incoming.stream.listen(
+    onData,
+    onError: onError,
+    onDone: onDone,
+    cancelOnError: cancelOnError,
+  );
+
+  @override
+  void add(List<int> data) {}
+
+  @override
+  Future<Socket> close() =>
+      Future<Socket>.error(const SocketException('reset'));
+
+  @override
+  void destroy() {
+    reset();
+    _incoming.close();
+  }
+
+  @override
+  Future<Socket> get done => _done.future;
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   late _Upstream upstream;
   late CaptureProxy proxy;
@@ -285,6 +331,18 @@ void main() {
     await up.closed.timeout(const Duration(seconds: 2));
     expect(up.text, isEmpty);
     await c.closed;
+  });
+
+  test('a reset upstream leaves no uncaught error', () async {
+    final reset = _ResetSocket();
+    await proxy.close();
+    proxy = await CaptureProxy.start(connect: (_, _) async => reset);
+    final c = await openClient();
+    c.write('CONNECT login.example.com:443 HTTP/1.1\r\n\r\n');
+    await c.waitFor((t) => t.contains('\r\n\r\n'));
+    reset.reset();
+    await c.socket.close();
+    await Future<void>.delayed(const Duration(milliseconds: 100));
   });
 
   test('upstream failure returns 502', () async {
