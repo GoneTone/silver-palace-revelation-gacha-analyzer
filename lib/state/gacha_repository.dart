@@ -334,7 +334,8 @@ class GachaRepository extends Notifier<GachaState> {
   /// [forceRecapture] 時不讀已存 token。第一輪只有連線類失敗時不擷取、直接顯示結果。
   /// 擷取到別的帳號時，先存原帳號第一輪的結果，再改更新擷取到的帳號；取消擷取時，
   /// 第一輪有結果就存檔並顯示，否則清掉進度；擷取失敗時先存第一輪的結果再顯示失敗。
-  /// Android 擷取到的 token 先存檔，再由 [_waitForAppAfterCapture] 等 App 回到前景才抓；等待中取消與取消擷取相同，已存的 token 保留。
+  /// Android 擷取到的 token 先存檔，再由 [_waitForAppAfterCapture] 等 App 回到
+  /// 前景才抓；等待中取消與取消擷取相同，已存的 token 保留。
   Future<void> _updateAccounts({
     required bool forceRecapture,
     required GachaFetcher fetcher,
@@ -406,18 +407,21 @@ class GachaRepository extends Notifier<GachaState> {
     if (!ref.mounted) return;
 
     /// 取消擷取：第一輪有結果就存檔並顯示，否則清掉進度。
-    Future<void> keepRoundOne() async {
+    Future<void> keepRoundOneOrClear({required String stage}) async {
       if (acc == null || acc.merged.isEmpty) {
-        _log.info('update aborted (user cancelled capture)');
+        _log.info('update aborted (user cancelled capture) stage=$stage');
         state = state.copyWith(clearProgress: true);
         return;
       }
-      _log.info('capture cancelled, keeping pools fetched with stored tokens');
+      _log.info(
+        'capture cancelled, keeping pools fetched with stored tokens '
+        'stage=$stage',
+      );
       await _completeAccount(acc, showResult: true);
     }
 
     if (creds == null) {
-      await keepRoundOne();
+      await keepRoundOneOrClear(stage: 'capture');
       return;
     }
 
@@ -430,7 +434,7 @@ class GachaRepository extends Notifier<GachaState> {
     // token 先存好再等玩家切回 App：等待期間 App 可能被系統收掉，一次性的網址不能白費。
     if (ref.read(isAndroidProvider) && !await _waitForAppAfterCapture()) {
       if (!ref.mounted) return;
-      await keepRoundOne();
+      await keepRoundOneOrClear(stage: 'app_return');
       return;
     }
     if (acc != null && roleId != uid) {

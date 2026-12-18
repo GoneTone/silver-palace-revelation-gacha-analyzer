@@ -766,6 +766,18 @@ void main() {
     expect(progressOf(c), isA<UpdateCompleted>());
     final saved = await storage.loadPoolCredentials(_uid);
     expect(saved['4001']!.accessToken, 'fresh');
+
+    rejectedPools = {};
+    foreground.foreground = true;
+    fetcher.fetchedPools.clear();
+    await repo.update();
+    expect(
+      androidCapture.starts,
+      1,
+      reason: 'the next update reuses the saved token without capturing',
+    );
+    expect(fetcher.fetchedPools, _allPools);
+    expect(progressOf(c), isA<UpdateCompleted>());
   });
 
   group('connect failure that left wireless debugging on', () {
