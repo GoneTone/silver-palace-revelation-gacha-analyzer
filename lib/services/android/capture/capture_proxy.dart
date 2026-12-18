@@ -37,6 +37,7 @@ final _badRequest = latin1.encode(
 
 /// 擷取期間手機全域代理指向的本機轉送代理：一律原樣轉送、不解密，只拒絕連往抽卡網域的 CONNECT。
 class CaptureProxy {
+  /// 以已綁定的 [_server] 與連上游的 [_connect] 建立；外部請用 [start]。
   CaptureProxy._(this._server, this._connect);
 
   /// 日誌記錄器。
@@ -50,6 +51,9 @@ class CaptureProxy {
 
   /// 進行中的連線（含上游），[close] 時一併關閉。
   final _live = <Socket>{};
+
+  /// 是否已呼叫 [close]；之後才連上的上游要立刻關掉。
+  bool _closed = false;
 
   /// 擋下抽卡網域 CONNECT 的內部計數。
   int _blockedCount = 0;
@@ -81,6 +85,7 @@ class CaptureProxy {
 
   /// 停止接受新連線並關閉所有進行中的連線。
   Future<void> close() async {
+    _closed = true;
     await _server.close();
     for (final s in _live.toList()) {
       s.destroy();
@@ -109,13 +114,12 @@ class CaptureProxy {
         buf.add(data);
         final bytes = buf.toBytes();
         final end = _indexOf(bytes, _headerEnd);
-        if (end < 0) {
-          if (bytes.length > _maxHeaderBytes) {
-            _log.warning('request header too large, closing connection');
-            client.destroy();
-          }
+        if (end < 0 ? bytes.length > _maxHeaderBytes : end > _maxHeaderBytes) {
+          _log.warning('request header too large, closing connection');
+          client.destroy();
           return;
         }
+        if (end < 0) return;
         sub.pause();
         _dispatch(client, sub, bytes, end + _headerEnd.length).catchError((
           Object e,
@@ -204,6 +208,11 @@ class CaptureProxy {
   Future<Socket?> _openUpstream(Socket client, String host, int port) async {
     try {
       final upstream = await _connect(host, port);
+      if (_closed) {
+        upstream.destroy();
+        client.destroy();
+        return null;
+      }
       _track(upstream);
       return upstream;
     } catch (e) {

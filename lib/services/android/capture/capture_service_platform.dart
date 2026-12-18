@@ -4,6 +4,8 @@ import 'package:logging/logging.dart';
 /// Kotlin 擷取前景服務（`CaptureService`）的 Dart 包裝，擷取期間讓 App 在背景也能維持網路。
 ///
 /// 方法遇到平台錯誤或沒有 plugin 時記 warning，不往外丟；`start` 失敗回 false。
+///
+/// 同時只能有一個實例：建構子會接管全域 channel 的回呼，後建的實例會蓋掉先前的。
 class CaptureServicePlatform {
   /// 建立包裝並接上 Kotlin 端的回呼。
   CaptureServicePlatform() {

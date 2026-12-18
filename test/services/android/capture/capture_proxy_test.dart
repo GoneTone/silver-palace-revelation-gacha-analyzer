@@ -202,7 +202,9 @@ void main() {
 
   test('connect failures never log the target', () async {
     final records = <LogRecord>[];
+    final level = Logger.root.level;
     Logger.root.level = Level.ALL;
+    addTearDown(() => Logger.root.level = level);
     final sub = Logger('capture.proxy').onRecord.listen(records.add);
     addTearDown(sub.cancel);
     await proxy.close();
@@ -236,6 +238,53 @@ void main() {
     expect(good.text, startsWith('HTTP/1.1 200'));
   });
 
+  test(
+    'header ending beyond the cap in a later chunk is still refused',
+    () async {
+      final c = await openClient();
+      c.write(
+        'CONNECT login.example.com:443 HTTP/1.1\r\nX-Pad: ${'a' * (60 * 1024)}',
+      );
+      await c.socket.flush();
+      await Future<void>.delayed(const Duration(milliseconds: 100));
+      c.write('${'a' * (10 * 1024)}\r\n\r\n');
+      await c.waitFor((t) => t.contains('\r\n\r\n'));
+      expect(c.text, isNot(startsWith('HTTP/1.1 200')));
+      expect(connectCalls, isEmpty);
+    },
+  );
+
+  test('malformed request line gets 400', () async {
+    final c = await openClient();
+    c.write('GARBAGE\r\n\r\n');
+    await c.closed;
+    expect(c.text, startsWith('HTTP/1.1 400'));
+    expect(connectCalls, isEmpty);
+  });
+
+  test('upstream connect finishing after close is dropped', () async {
+    final pending = Completer<Socket>();
+    final called = Completer<void>();
+    await proxy.close();
+    proxy = await CaptureProxy.start(
+      connect: (_, _) {
+        called.complete();
+        return pending.future;
+      },
+    );
+    final c = await openClient();
+    c.write('CONNECT login.example.com:443 HTTP/1.1\r\n\r\n');
+    await called.future;
+    await proxy.close();
+    pending.complete(
+      await Socket.connect(InternetAddress.loopbackIPv4, upstream.server.port),
+    );
+    final up = await upstream.connection;
+    await up.closed.timeout(const Duration(seconds: 2));
+    await c.closed;
+    expect(c.text, isNot(startsWith('HTTP/1.1 200')));
+  });
+
   test('upstream failure returns 502', () async {
     await proxy.close();
     proxy = await CaptureProxy.start(
@@ -251,9 +300,11 @@ void main() {
     final c = await openClient();
     c.write('CONNECT login.example.com:443 HTTP/1.1\r\n\r\n');
     await c.waitFor((t) => t.contains('\r\n\r\n'));
+    final up = await upstream.connection;
     final port = proxy.port;
     await proxy.close();
     await c.closed;
+    await up.closed;
     await expectLater(
       Socket.connect(InternetAddress.loopbackIPv4, port),
       throwsA(isA<SocketException>()),
