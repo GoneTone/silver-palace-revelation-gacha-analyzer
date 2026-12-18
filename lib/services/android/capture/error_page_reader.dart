@@ -1,9 +1,7 @@
 import 'package:xml/xml.dart';
 
 import '../../gacha_host.dart';
-
-/// 遊戲套件名前綴（已知 `com.elementagames.silverpalace.google`）。
-const gamePackagePrefix = 'com.elementagames.silverpalace';
+import '../silver_palace_game_package.dart';
 
 /// 錯誤頁 dump 在手機上的暫存路徑。
 const dumpPath = '/data/local/tmp/sp_capture.xml';
@@ -17,7 +15,7 @@ const removeDumpCommand = 'rm -f $dumpPath';
 /// dump 失敗印出 `dump-failed`，與「遊戲不在前景」的空輸出區分（root shell 會丟掉 stderr）。
 /// `grep -m1` 提早結束會讓 dumpsys 在 stderr 印 Broken pipe，adb shell 會把它混進輸出，所以要丟掉。
 const monitorCommand =
-    "dumpsys activity activities 2>/dev/null | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q $gamePackagePrefix && "
+    "dumpsys activity activities 2>/dev/null | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q $silverPalacePackagePrefix && "
     '{ $removeDumpCommand; uiautomator dump $dumpPath >/dev/null 2>&1; '
     'cat $dumpPath 2>/dev/null || echo dump-failed; $removeDumpCommand; }';
 

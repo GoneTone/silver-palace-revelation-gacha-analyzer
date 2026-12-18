@@ -43,6 +43,44 @@ void main() {
     expect(await LogAccessPlatform().setAdbWifiEnabled(true), isFalse);
   });
 
+  test('installedGamePackages filters, sorts and sends the prefix', () async {
+    respond(
+      (_) => [
+        'com.elementagames.silverpalace.zz',
+        'com.elementagames.other',
+        'com.elementagames.silverpalace.google',
+      ],
+    );
+    expect(await LogAccessPlatform().installedGamePackages(), [
+      'com.elementagames.silverpalace.google',
+      'com.elementagames.silverpalace.zz',
+    ]);
+    expect(calls.single.method, 'installedGames');
+    expect(calls.single.arguments, {
+      'prefix': 'com.elementagames.silverpalace',
+      'known': ['com.elementagames.silverpalace.google'],
+    });
+  });
+
+  test('installedGamePackages is null on error, not empty', () async {
+    // 空清單代表「沒裝」，查詢失敗不能被當成沒裝。
+    respond((_) => throw PlatformException(code: 'pm'));
+    expect(await LogAccessPlatform().installedGamePackages(), isNull);
+  });
+
+  test('launchGame passes the package', () async {
+    respond((_) => true);
+    expect(
+      await LogAccessPlatform().launchGame(
+        'com.elementagames.silverpalace.google',
+      ),
+      isTrue,
+    );
+    expect(calls.single.arguments, {
+      'package': 'com.elementagames.silverpalace.google',
+    });
+  });
+
   test('manufacturer maps the platform value', () async {
     respond((_) => 'samsung');
     expect(await LogAccessPlatform().manufacturer(), 'samsung');

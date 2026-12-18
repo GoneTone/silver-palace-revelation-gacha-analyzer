@@ -25,7 +25,7 @@ import java.net.NetworkInterface
 import java.util.ArrayDeque
 
 /**
- * Android 讀取遊戲記錄所需的系統功能：Settings.Global、NSD、跳轉系統設定、權限。
+ * Android 讀取遊戲記錄所需的系統功能：Settings.Global、NSD、跳轉系統設定、權限、開遊戲。
  * 對應 Dart 端 `LogAccessPlatform`。
  */
 class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenger) :
@@ -33,6 +33,8 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
 
     companion object {
         const val CHANNEL = "tw.reh.silverpalace.gacha/log_access"
+        /** 白銀之城各版本的套件名稱開頭；只開啟這類套件。 */
+        const val GAME_PACKAGE_PREFIX = "com.elementagames.silverpalace"
         private const val TAG = "capture.android"
         private const val ADB_WIFI_ENABLED = "adb_wifi_enabled"
         private const val REQ_NOTIFICATIONS = 4101
@@ -93,6 +95,24 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
                     requestPermission(Manifest.permission.POST_NOTIFICATIONS, REQ_NOTIFICATIONS, result)
                 }
             }
+            "installedGames" -> result.success(
+                installedGames(
+                    call.argument<String>("prefix") ?: GAME_PACKAGE_PREFIX,
+                    call.argument<List<String>>("known") ?: emptyList(),
+                )
+            )
+            "launchGame" -> {
+                val pkg = call.argument<String>("package")
+                val intent = pkg
+                    ?.takeIf { it == GAME_PACKAGE_PREFIX || it.startsWith("$GAME_PACKAGE_PREFIX.") }
+                    ?.let { activity.packageManager.getLaunchIntentForPackage(it) }
+                if (intent == null) {
+                    result.success(false)
+                } else {
+                    activity.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                    result.success(true)
+                }
+            }
             "startPairingService" -> { AdbPairingService.start(activity); result.success(null) }
             "stopPairingService" -> { AdbPairingService.stop(activity); result.success(null) }
             "isPairingServiceRunning" -> result.success(AdbPairingService.running)
@@ -121,6 +141,20 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
 
     private fun areNotificationsEnabled(): Boolean =
         activity.getSystemService(NotificationManager::class.java).areNotificationsEnabled()
+
+    /**
+     * 有桌面圖示且套件名稱是 [prefix] 或以 `[prefix].` 開頭的 App，加上 [known] 裡裝了的。
+     * 只回傳比對到的套件，其他已安裝的 App 不離開這裡。
+     */
+    private fun installedGames(prefix: String, known: List<String>): List<String> {
+        val pm = activity.packageManager
+        val launcher = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_LAUNCHER)
+        @Suppress("DEPRECATION")
+        val found = pm.queryIntentActivities(launcher, 0)
+            .map { it.activityInfo.packageName }
+            .filter { it == prefix || it.startsWith("$prefix.") }
+        return (found + known.filter { pm.getLaunchIntentForPackage(it) != null }).distinct()
+    }
 
     private fun isWifiConnected(): Boolean {
         val cm = activity.getSystemService(ConnectivityManager::class.java) ?: return false
