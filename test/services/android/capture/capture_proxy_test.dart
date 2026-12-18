@@ -246,6 +246,31 @@ void main() {
     expect(got.toLowerCase(), isNot(contains('keep-alive')));
   });
 
+  test('websocket upgrade keeps the client Connection header', () async {
+    final c = await openClient();
+    c.write(
+      'GET http://example.com/ws HTTP/1.1\r\nHost: example.com\r\n'
+      'Upgrade: websocket\r\nConnection: Upgrade\r\n\r\n',
+    );
+    final up = await upstream.connection;
+    final got = await up.waitFor((t) => t.contains('\r\n\r\n'));
+    expect(got, contains('Connection: Upgrade\r\n'));
+    expect(got, contains('Upgrade: websocket\r\n'));
+    expect(got, isNot(contains('Connection: close')));
+  });
+
+  test('client that never finishes the header is closed', () async {
+    await proxy.close();
+    proxy = await CaptureProxy.start(
+      connect: connectToUpstream,
+      headerTimeout: const Duration(milliseconds: 100),
+    );
+    final c = await openClient();
+    c.write('CONNECT login.example.com:443 HTTP/1.1\r\nHost: x\r\n');
+    await c.closed.timeout(const Duration(seconds: 2));
+    expect(connectCalls, isEmpty);
+  });
+
   test('connect failures never log the target', () async {
     final records = <LogRecord>[];
     final level = Logger.root.level;

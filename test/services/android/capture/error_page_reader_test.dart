@@ -42,6 +42,25 @@ void main() {
     expect(redirectUrlsFromDump(_dump(node)), [_original]);
   });
 
+  test('url stops before trailing full-width punctuation and parenthesis', () {
+    for (final tail in ['）。', '，', '」', '、', '；', '：', '！', '？', ')']) {
+      final node = _textNode('網址：$_url$tail 之後');
+      expect(redirectUrlsFromDump(_dump(node)), [_original], reason: tail);
+    }
+  });
+
+  test('restores every legacy entity character in the url', () {
+    final original = _original.replaceFirst(
+      'inapp=1',
+      'inapp=1&para=1&sect=2&copy=3&not=4&deg=5&yuml=6&nbsp=7&Agrave=8&divide=9',
+    );
+    final shown = original.replaceFirst(
+      'inapp=1&para=1&sect=2&copy=3&not=4&deg=5&yuml=6&nbsp=7&Agrave=8&divide=9',
+      'inapp=1¶=1§=2©=3¬=4°=5ÿ=6\u00A0=7À=8÷=9',
+    );
+    expect(redirectUrlsFromDump(_dump(_textNode(shown))), [original]);
+  });
+
   test('monitor command guards on the game and never leaves the dump behind', () {
     expect(
       monitorCommand,

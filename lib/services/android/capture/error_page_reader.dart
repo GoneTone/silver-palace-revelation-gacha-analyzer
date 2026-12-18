@@ -21,8 +21,33 @@ const monitorCommand =
     '{ $removeDumpCommand; uiautomator dump $dumpPath >/dev/null 2>&1; '
     'cat $dumpPath 2>/dev/null || echo dump-failed; $removeDumpCommand; }';
 
-/// 在文字中找網址的樣式。
-final _urlPattern = RegExp('https://[^\\s"\'<>]+');
+/// 在文字中找網址的樣式；到空白、引號、`<>`、`)` 與全形標點為止，空白只算 ASCII（`&nbsp` 還原前是 U+00A0，要留在網址內）。
+final _urlPattern = RegExp('https://[^ \\t\\r\\n"\'<>)）】》〉」』。，、；：！？]+');
+
+/// HTML legacy 實體名稱（可省略分號者），依序對應 U+00A0 到 U+00FF。
+const _legacyEntityNames = [
+  'nbsp', 'iexcl', 'cent', 'pound', 'curren', 'yen', 'brvbar', 'sect', //
+  'uml', 'copy', 'ordf', 'laquo', 'not', 'shy', 'reg', 'macr',
+  'deg', 'plusmn', 'sup2', 'sup3', 'acute', 'micro', 'para', 'middot',
+  'cedil', 'sup1', 'ordm', 'raquo', 'frac14', 'frac12', 'frac34', 'iquest',
+  'Agrave', 'Aacute', 'Acirc', 'Atilde', 'Auml', 'Aring', 'AElig', 'Ccedil',
+  'Egrave', 'Eacute', 'Ecirc', 'Euml', 'Igrave', 'Iacute', 'Icirc', 'Iuml',
+  'ETH', 'Ntilde', 'Ograve', 'Oacute', 'Ocirc', 'Otilde', 'Ouml', 'times',
+  'Oslash', 'Ugrave', 'Uacute', 'Ucirc', 'Uuml', 'Yacute', 'THORN', 'szlig',
+  'agrave', 'aacute', 'acirc', 'atilde', 'auml', 'aring', 'aelig', 'ccedil',
+  'egrave', 'eacute', 'ecirc', 'euml', 'igrave', 'iacute', 'icirc', 'iuml',
+  'eth', 'ntilde', 'ograve', 'oacute', 'ocirc', 'otilde', 'ouml', 'divide',
+  'oslash', 'ugrave', 'uacute', 'ucirc', 'uuml', 'yacute', 'thorn', 'yuml',
+];
+
+/// 比對 U+00A0 到 U+00FF 的單一字元。
+final _latin1Symbol = RegExp('[\u00A0-\u00FF]');
+
+/// 把錯誤頁依 legacy 實體解出的字元還原成 `&name`；真正的網址只含 ASCII，所以這些字元必然來自實體。
+String _restoreLegacyEntities(String url) => url.replaceAllMapped(
+  _latin1Symbol,
+  (m) => '&${_legacyEntityNames[m[0]!.codeUnitAt(0) - 0xA0]}',
+);
 
 /// 從 uiautomator dump 取出依出現順序去重的抽卡 redirect 網址。
 ///
@@ -41,9 +66,8 @@ List<String>? redirectUrlsFromDump(String xml) {
       final value = node.getAttribute(attr);
       if (value == null) continue;
       for (final m in _urlPattern.allMatches(value)) {
-        // 錯誤頁把網址裡的 `&reg`、`&times` 顯示成實體字元，還原回原樣。
-        // shortcut: 只還原 ®／×，因為目前參數名只會撞到 `&reg`、`&times`；網址出現新參數時要補。
-        final url = m[0]!.replaceAll('®', '&reg').replaceAll('×', '&times');
+        // 錯誤頁把網址裡的 `&reg`、`&times` 等顯示成實體字元，還原回原樣。
+        final url = _restoreLegacyEntities(m[0]!);
         final uri = Uri.tryParse(url);
         if (uri != null && isGachaRedirectUri(uri)) urls.add(url);
       }

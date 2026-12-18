@@ -16,11 +16,17 @@ const _maxHeaderBytes = 64 * 1024;
 /// 標頭結尾標記 `\r\n\r\n`。
 final _headerEnd = Uint8List.fromList(const [13, 10, 13, 10]);
 
-/// 要被改寫掉的 Connection／Proxy-Connection 標頭行。
-final _connectionHeader = RegExp(
-  r'^(proxy-)?connection\s*:',
+/// 要被改寫掉的 Connection 標頭行。
+final _connectionHeader = RegExp(r'^connection\s*:', caseSensitive: false);
+
+/// 一律要拿掉的 Proxy-Connection 標頭行。
+final _proxyConnectionHeader = RegExp(
+  r'^proxy-connection\s*:',
   caseSensitive: false,
 );
+
+/// 協定升級（如 WebSocket）請求的 Upgrade 標頭行。
+final _upgradeHeader = RegExp(r'^upgrade\s*:', caseSensitive: false);
 
 /// 回給被擋下連線與上游失敗的 502 回應。
 final _badGateway = latin1.encode(
@@ -38,7 +44,7 @@ final _badRequest = latin1.encode(
 /// 擷取期間手機全域代理指向的本機轉送代理：一律原樣轉送、不解密，只拒絕連往抽卡網域的 CONNECT。
 class CaptureProxy {
   /// 以已綁定的 [_server] 與連上游的 [_connect] 建立；外部請用 [start]。
-  CaptureProxy._(this._server, this._connect);
+  CaptureProxy._(this._server, this._connect, this._headerTimeout);
 
   /// 日誌記錄器。
   static final _log = Logger('capture.proxy');
@@ -48,6 +54,9 @@ class CaptureProxy {
 
   /// 連上游的函式。
   final UpstreamConnector _connect;
+
+  /// 連線後必須在這段時間內送完請求標頭，否則關閉。
+  final Duration _headerTimeout;
 
   /// 進行中的連線（含上游），[close] 時一併關閉。
   final _live = <Socket>{};
@@ -61,16 +70,18 @@ class CaptureProxy {
   /// 擋下抽卡網域 CONNECT 的次數。
   int get blockedCount => _blockedCount;
 
-  /// 在 loopback 隨機連接埠啟動代理；[connect] 預設為帶 [upstreamTimeout] 的 [Socket.connect]。
+  /// 在 loopback 隨機連接埠啟動代理；[connect] 預設為帶 [upstreamTimeout] 的 [Socket.connect]，[headerTimeout] 內沒送完請求標頭的連線會被關閉。
   static Future<CaptureProxy> start({
     UpstreamConnector? connect,
     Duration upstreamTimeout = const Duration(seconds: 10),
+    Duration headerTimeout = const Duration(seconds: 30),
   }) async {
     final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
     final proxy = CaptureProxy._(
       server,
       connect ??
           (host, port) => Socket.connect(host, port, timeout: upstreamTimeout),
+      headerTimeout,
     );
     server.listen(
       proxy._handle,
@@ -104,6 +115,10 @@ class CaptureProxy {
   void _handle(Socket client) {
     _track(client);
     final buf = BytesBuilder(copy: false);
+    final headerTimer = Timer(_headerTimeout, () {
+      _log.warning('request header timed out, closing connection');
+      client.destroy();
+    });
     late final StreamSubscription<Uint8List> sub;
     sub = client.listen(
       (data) {
@@ -112,10 +127,12 @@ class CaptureProxy {
         final end = _indexOf(bytes, _headerEnd);
         if (end < 0 ? bytes.length > _maxHeaderBytes : end > _maxHeaderBytes) {
           _log.warning('request header too large, closing connection');
+          headerTimer.cancel();
           client.destroy();
           return;
         }
         if (end < 0) return;
+        headerTimer.cancel();
         sub.pause();
         _dispatch(client, sub, bytes, end + _headerEnd.length).catchError((
           Object e,
@@ -126,9 +143,13 @@ class CaptureProxy {
       },
       onError: (Object e) {
         _log.warning('client socket error ${_errInfo(e)}');
+        headerTimer.cancel();
         client.destroy();
       },
-      onDone: client.destroy,
+      onDone: () {
+        headerTimer.cancel();
+        client.destroy();
+      },
       cancelOnError: true,
     );
   }
@@ -185,14 +206,21 @@ class CaptureProxy {
         : afterScheme[pathStart] == '?'
         ? '/${afterScheme.substring(pathStart)}'
         : afterScheme.substring(pathStart);
-    // 拿掉 Connection／Proxy-Connection 並改 close，讓原站回完就關線，後續請求不會被灌進同一個上游。
+    // 拿掉 Proxy-Connection；一般請求的 Connection 也改成 close，讓原站回完就關線，後續請求不會被灌進同一個上游。
+    // 帶 Upgrade（如 ws://）的請求保留用戶端的 Connection，否則升級會失敗。
+    final isUpgrade = lines.any((l) => _upgradeHeader.hasMatch(l));
     final headers = lines
         .skip(1)
-        .where((l) => l.isNotEmpty && !_connectionHeader.hasMatch(l));
+        .where(
+          (l) =>
+              l.isNotEmpty &&
+              !_proxyConnectionHeader.hasMatch(l) &&
+              (isUpgrade || !_connectionHeader.hasMatch(l)),
+        );
     final newHead = [
       '$method $originForm $version',
       ...headers,
-      'Connection: close',
+      if (!isUpgrade) 'Connection: close',
       '',
       '',
     ].join('\r\n');
