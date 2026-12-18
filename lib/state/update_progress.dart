@@ -122,6 +122,7 @@ class UpdateCompleted extends UpdateProgress {
     this.importSummary,
     this.itemDetailsRefreshed,
     this.staleItemsPruned = 0,
+    this.wirelessDebuggingLeftOn = false,
     this.fromRecordUpdate = false,
     this.retentionGapBanners = const [],
   });
@@ -148,6 +149,9 @@ class UpdateCompleted extends UpdateProgress {
 
   /// 「更新物品資料」流程本次清理殘留語言的物品數；其他入口為 0。
   final int staleItemsPruned;
+
+  /// Android 手動開關模式：照規則該關掉無線偵錯但沒有權限關，完成畫面提示玩家自行關閉。
+  final bool wirelessDebuggingLeftOn;
 
   /// 是否來自「更新破幕紀錄」流程；匯入、更新物品資料、重抓圖片等流程為 false。
   final bool fromRecordUpdate;

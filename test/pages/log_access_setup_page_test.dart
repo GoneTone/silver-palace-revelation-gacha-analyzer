@@ -46,7 +46,7 @@ class _Repo extends GachaRepository {
   @override
   GachaState build() => const GachaState(isBootstrapping: false);
   @override
-  Future<void> update() async => updates++;
+  Future<void> update({bool afterPairing = false}) async => updates++;
 }
 
 /// 記錄跳轉的平台替身。

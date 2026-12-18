@@ -14,6 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/silver_palace_game_package.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/cancellable_http_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
@@ -21,6 +22,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.d
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/android_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/app_foreground.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
@@ -69,16 +71,25 @@ class _FakeResolver extends LogAccessResolver {
   }
 }
 
-/// 記錄 release 次數的 ready 結果。
+/// 記錄 release 次數、可控制 health stream 的 ready 結果。
 class _Ready {
   /// 建立替身；[events] 與擷取替身共用。
-  _Ready({this.events});
+  _Ready({this.leftOn = false, this.events});
+
+  /// release 回傳值（無線偵錯是否因沒有權限關而留著開）。
+  final bool leftOn;
 
   /// 與擷取共用的事件順序紀錄（驗證先停擷取再 release）。
   final List<String>? events;
 
   /// release 被呼叫的次數。
   int released = 0;
+
+  /// 設定時 release 等它完成才返回，模擬還在中斷連線。
+  Completer<void>? releaseGate;
+
+  /// 健康狀態事件來源。
+  final health = StreamController<bool>.broadcast();
 
   /// shell 執行函式（不會被真正呼叫，擷取是替身）。
   Future<Uint8List> exec(String command) async => Uint8List(0);
@@ -88,12 +99,53 @@ class _Ready {
     exec: exec,
     method: LogAccessMethod.wirelessDebugging,
     game: silverPalaceGooglePlayPackage,
+    healthChanges: health.stream,
     release: () async {
       released++;
+      await releaseGate?.future;
       events?.add('release');
-      return false;
+      return leftOn;
     },
   );
+}
+
+/// 記錄無線偵錯開關寫入的系統功能替身。
+class _FakePlatform extends LogAccessPlatform {
+  /// 每次 setAdbWifiEnabled 收到的值。
+  final writes = <bool>[];
+
+  /// 是否有權限開關無線偵錯。
+  bool canWrite = true;
+
+  @override
+  Future<bool> setAdbWifiEnabled(bool enabled) async {
+    writes.add(enabled);
+    return canWrite;
+  }
+}
+
+/// 前景狀態可控制的替身。
+class _Foreground extends AppForeground {
+  /// 目前是否在前景。
+  bool foreground = true;
+
+  /// 回到前景時完成。
+  Completer<void> resumed = Completer<void>();
+
+  @override
+  bool get isForeground => foreground;
+
+  @override
+  Future<void> untilForeground() => resumed.future;
+}
+
+/// [start] 同步丟出例外的擷取替身（還沒回傳 Future 就失敗）。
+class _SyncThrowCapture extends ScriptedAndroidCapture {
+  @override
+  Future<CaptureSession> start(ShellExec exec) {
+    execs.add(exec);
+    throw StateError('vpn service missing');
+  }
 }
 
 /// 帳號 [_uid] 在卡池 [poolId] 的憑證。
@@ -117,6 +169,8 @@ void main() {
   late ScriptedCapture capture;
   late FakeGachaFetcher fetcher;
   late List<String> events;
+  late _FakePlatform platform;
+  late _Foreground foreground;
 
   /// 這些卡池的已存 token 會被伺服器拒絕。
   late Set<String> rejectedPools;
@@ -136,6 +190,8 @@ void main() {
     androidCapture = ScriptedAndroidCapture(events);
     capture = ScriptedCapture();
     rejectedPools = {};
+    platform = _FakePlatform();
+    foreground = _Foreground();
     pairingReads = [];
     current = null;
     fetcher = FakeGachaFetcher((cred) async {
@@ -157,6 +213,8 @@ void main() {
       overrides: [
         isAndroidProvider.overrideWithValue(android),
         logAccessResolverProvider.overrideWithValue(resolver),
+        logAccessPlatformProvider.overrideWithValue(platform),
+        appForegroundProvider.overrideWithValue(foreground),
         androidCaptureProvider.overrideWithValue(androidCapture),
         gachaCaptureProvider.overrideWithValue(capture),
         gachaStorageProvider.overrideWithValue(storage),
@@ -483,5 +541,341 @@ void main() {
     await run;
     await waitUntil(() => pairingReads.length == 2);
     expect(pairingReads, [0, 1]);
+  });
+
+  /// 讓帳號 [_uid] 有本機資料與 5 個卡池的已存 token；[rejectedPools] 決定哪些會被拒。
+  Future<void> storeTokens() async {
+    await storage.save(
+      BannerStorage(
+        playerId: _uid,
+        languageCode: 'zh-Hant',
+        lastUpdated: DateTime.utc(2026, 12, 1),
+        banners: {for (final t in gachaTypes) t.key: <GachaRecord>[]},
+      ),
+    );
+    await storage.putPoolCredentials(_uid, {
+      for (final p in _allPools) p: _cred(p),
+    });
+  }
+
+  test(
+    'start that throws synchronously releases the access and fails',
+    () async {
+      final ready = _Ready();
+      resolver.results.add(ready.outcome);
+      androidCapture = _SyncThrowCapture();
+      final (c, repo) = await setUpRepo();
+      await repo.update();
+
+      final progress = progressOf(c)! as UpdateFailed;
+      expect(
+        (progress.error as UpdateErrorCapture).kind,
+        CaptureFailureKind.startFailed,
+      );
+      await waitUntil(() => ready.released == 1);
+    },
+  );
+
+  test('afterPairing passes forceDisableAfterUse', () async {
+    resolver.results.add(_Ready().outcome);
+    final (_, repo) = await setUpRepo();
+    final run = repo.update(afterPairing: true);
+    await waitUntil(() => androidCapture.starts == 1);
+    sendAllPools();
+    await run;
+    expect(resolver.calls.single.force, isTrue);
+  });
+
+  test('release left wireless debugging on is reported', () async {
+    resolver.results.add(_Ready(leftOn: true).outcome);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+    sendAllPools();
+    await run;
+    expect((progressOf(c)! as UpdateCompleted).wirelessDebuggingLeftOn, isTrue);
+  });
+
+  test('health false shows connection lost, true clears it', () async {
+    final ready = _Ready();
+    resolver.results.add(ready.outcome);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+
+    ready.health.add(false);
+    await waitUntil(() => waitingOf(c)!.logConnectionLost);
+    expect(waitingOf(c)!.neededPools, _allPools);
+    expect(waitingOf(c)!.gamePackage, silverPalaceGooglePlayPackage);
+    // 斷線期間收到的卡池不能把提示蓋掉。
+    androidCapture.controller.add(_cred('3001'));
+    await pumpEventQueue();
+    expect(waitingOf(c)!.obtainedPools, {'3001'});
+    expect(waitingOf(c)!.logConnectionLost, isTrue);
+    ready.health.add(true);
+    await waitUntil(() => !waitingOf(c)!.logConnectionLost);
+    expect(waitingOf(c)!.obtainedPools, {'3001'});
+
+    sendAllPools();
+    await run;
+    expect(progressOf(c), isA<UpdateCompleted>());
+  });
+
+  test('hit while in background waits for the app before fetching', () async {
+    final ready = _Ready(events: events);
+    resolver.results.add(ready.outcome);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+    foreground.foreground = false;
+    sendAllPools();
+    await waitUntil(() => waitingOf(c)?.credentialReady ?? false);
+    // 代理要盡快還原：先停擷取、release，再等玩家回來。
+    expect(events, ['stop', 'release']);
+    expect(
+      fetcher.fetchedPools,
+      isEmpty,
+      reason: 'background network is blocked',
+    );
+    expect(waitingOf(c)!.obtainedPools, _allPools.toSet());
+    expect(waitingOf(c)!.gamePackage, silverPalaceGooglePlayPackage);
+    foreground.resumed.complete();
+    await run;
+    expect(fetcher.fetchedPools, _allPools);
+    expect(progressOf(c), isA<UpdateCompleted>());
+  });
+
+  test('cancel while waiting for the app clears progress', () async {
+    resolver.results.add(_Ready().outcome);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+    foreground.foreground = false;
+    sendAllPools();
+    await waitUntil(() => waitingOf(c)?.credentialReady ?? false);
+    await repo.cancelCapture();
+    await run;
+    expect(fetcher.fetchedPools, isEmpty);
+    expect(progressOf(c), isNull);
+  });
+
+  group('connect failure that left wireless debugging on', () {
+    /// 連不上又沒權限關掉無線偵錯的判斷結果。
+    LogAccessBlocked leftOn() => const LogAccessBlocked(
+      LogAccessUnavailable.adbConnectFailed,
+      enabledWireless: true,
+      wirelessLeftOn: true,
+    );
+
+    test(
+      'shows the hint when finishing with stored tokens completes the update',
+      () async {
+        await storeTokens();
+        rejectedPools = {'4001'};
+        resolver.results.add(leftOn);
+        final (c, repo) = await setUpRepo();
+        final run = repo.update();
+        await waitUntil(() => waitingOf(c)?.logAccessUnavailable != null);
+        repo.finishCapture();
+        await run;
+        expect(
+          (progressOf(c)! as UpdateCompleted).wirelessDebuggingLeftOn,
+          isTrue,
+        );
+      },
+    );
+
+    test('leaves it to the release once a retry connects', () async {
+      final ready = _Ready();
+      resolver.results
+        ..add(leftOn)
+        ..add(ready.outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => waitingOf(c)?.logAccessUnavailable != null);
+      await repo.retryLogAccess();
+      await waitUntil(() => androidCapture.starts == 1);
+      expect(resolver.calls.last.force, isTrue);
+      sendAllPools();
+      await run;
+      expect(
+        (progressOf(c)! as UpdateCompleted).wirelessDebuggingLeftOn,
+        isFalse,
+      );
+    });
+  });
+
+  group('after pairing without an android wait', () {
+    test('usable stored tokens turn wireless debugging off', () async {
+      // 設定前沒開、為了配對才打開的無線偵錯，沒跑等待也要關回去。
+      await storeTokens();
+      final (c, repo) = await setUpRepo();
+      await repo.update(afterPairing: true);
+      expect(resolver.calls, isEmpty, reason: 'the stored tokens are used');
+      expect(platform.writes, [false]);
+      expect(
+        (progressOf(c)! as UpdateCompleted).wirelessDebuggingLeftOn,
+        isFalse,
+      );
+    });
+
+    test('no permission to turn it off shows the completion hint', () async {
+      await storeTokens();
+      platform.canWrite = false;
+      final (c, repo) = await setUpRepo();
+      await repo.update(afterPairing: true);
+      expect(platform.writes, [false]);
+      expect(
+        (progressOf(c)! as UpdateCompleted).wirelessDebuggingLeftOn,
+        isTrue,
+      );
+    });
+
+    test('rejected stored tokens leave it to the android wait', () async {
+      // token 被拒時改跑等待，由它依 forceDisableAfterUse 處理，這裡不能重複開關。
+      await storeTokens();
+      rejectedPools = {'4001'};
+      resolver.results.add(_Ready().outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update(afterPairing: true);
+      await waitUntil(() => androidCapture.starts == 1);
+      androidCapture.controller.add(_cred('4001'));
+      await run;
+      expect(resolver.calls.single.force, isTrue);
+      expect(platform.writes, isEmpty);
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test('desktop ignores afterPairing', () async {
+      await storeTokens();
+      final (c, repo) = await setUpRepo(android: false);
+      await repo.update(afterPairing: true);
+      expect(platform.writes, isEmpty);
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+  });
+
+  group('a cancelled wait finishes its teardown before the next one', () {
+    // root shell 與無線偵錯是共用的；上一次晚到的 release 不能關掉下一次剛拿到的連線。
+
+    /// 等下一次更新進入判斷前的等待（避開前面讀檔的 I/O），再讓出一段時間。
+    Future<void> settleInWait(ProviderContainer c) async {
+      await waitUntil(() => waitingOf(c)?.checkingLogAccess ?? false);
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+    }
+
+    test('late release of an abandoned resolve', () async {
+      final gate = Completer<LogAccessOutcome>();
+      final first = _Ready(events: events);
+      final second = _Ready();
+      resolver.results
+        ..add(() => gate.future)
+        ..add(second.outcome);
+      final (c, repo) = await setUpRepo();
+      var run = repo.update();
+      await waitUntil(() => resolver.calls.isNotEmpty);
+      await repo.cancelCapture();
+      await run;
+
+      run = repo.update();
+      await settleInWait(c);
+      expect(resolver.calls, hasLength(1));
+      gate.complete(first.outcome());
+      await waitUntil(() => androidCapture.starts == 1);
+      expect(first.released, 1);
+      expect(resolver.calls, hasLength(2));
+      sendAllPools();
+      await run;
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test('late teardown of a capture that was still starting', () async {
+      final first = _Ready(events: events);
+      final second = _Ready();
+      resolver.results
+        ..add(first.outcome)
+        ..add(second.outcome);
+      final gate = androidCapture.startGate = Completer<void>();
+      final (c, repo) = await setUpRepo();
+      var run = repo.update();
+      await waitUntil(() => androidCapture.starts == 1);
+      await repo.cancelCapture();
+      await run;
+
+      run = repo.update();
+      await settleInWait(c);
+      expect(resolver.calls, hasLength(1));
+      androidCapture.startGate = null;
+      gate.complete();
+      await waitUntil(() => androidCapture.starts == 2);
+      expect(events, ['stop', 'release']);
+      expect(resolver.calls, hasLength(2));
+      sendAllPools();
+      await run;
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test('a second cancel keeps the earlier pending teardown', () async {
+      final gate = Completer<LogAccessOutcome>();
+      final first = _Ready();
+      resolver.results
+        ..add(() => gate.future)
+        ..add(_Ready().outcome);
+      final (c, repo) = await setUpRepo();
+      var run = repo.update();
+      await waitUntil(() => resolver.calls.isNotEmpty);
+      await repo.cancelCapture();
+      await run;
+
+      run = repo.update();
+      await settleInWait(c);
+      await repo.cancelCapture();
+      await run;
+      expect(progressOf(c), isNull);
+
+      run = repo.update();
+      await settleInWait(c);
+      expect(resolver.calls, hasLength(1));
+      gate.complete(first.outcome());
+      await waitUntil(() => androidCapture.starts == 1);
+      expect(first.released, 1);
+      sendAllPools();
+      await run;
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test(
+      'cancel after the capture started stops it, then releases in the background',
+      () async {
+        // 取消時先停擷取（還原代理）才結束；release 可能卡在中斷連線，改在背景做，下一次判斷要等它。
+        final first = _Ready(events: events);
+        final releaseGate = first.releaseGate = Completer<void>();
+        resolver.results
+          ..add(first.outcome)
+          ..add(_Ready().outcome);
+        final (c, repo) = await setUpRepo();
+        var run = repo.update();
+        await waitUntil(() => androidCapture.starts == 1);
+        await repo.cancelCapture();
+        await run.timeout(const Duration(seconds: 1));
+        expect(progressOf(c), isNull);
+        expect(events, ['stop'], reason: 'the proxy is restored before done');
+        var waited = false;
+        unawaited(repo.waitAndroidTeardown().then((_) => waited = true));
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        expect(waited, isFalse, reason: 'the settings page waits for it');
+
+        run = repo.update();
+        await settleInWait(c);
+        expect(resolver.calls, hasLength(1));
+        releaseGate.complete();
+        await waitUntil(() => androidCapture.starts == 2);
+        expect(waited, isTrue);
+        expect(events, ['stop', 'release']);
+        sendAllPools();
+        await run;
+        expect(progressOf(c), isA<UpdateCompleted>());
+      },
+    );
   });
 }

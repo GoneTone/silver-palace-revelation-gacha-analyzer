@@ -36,7 +36,7 @@ class _Repo extends GachaRepository {
   );
 
   @override
-  Future<void> update() async => updates++;
+  Future<void> update({bool afterPairing = false}) async => updates++;
 
   @override
   Future<void> forceRecaptureAndUpdate() async => recaptures++;

@@ -57,7 +57,7 @@ class _Repo extends GachaRepository {
   );
 
   @override
-  Future<void> update() async => updates++;
+  Future<void> update({bool afterPairing = false}) async => updates++;
 
   /// 直接把更新進度設為 [p]。
   void setProgress(UpdateProgress p) => state = state.copyWith(progress: p);

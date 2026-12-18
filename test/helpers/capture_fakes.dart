@@ -61,21 +61,27 @@ class ScriptedAndroidCapture implements AndroidCapture {
   /// 設定時 [start] 丟出它，模擬擷取啟動失敗。
   Object? startError;
 
+  /// 設定時 [start] 等它完成才回傳會話，模擬擷取還在啟動。
+  Completer<void>? startGate;
+
   /// [start] 被呼叫的次數。
   int get starts => execs.length;
 
   @override
   Future<CaptureSession> start(ShellExec exec) async {
     execs.add(exec);
+    final gate = startGate;
+    if (gate != null) await gate.future;
     final error = startError;
     if (error != null) throw error;
-    controller = StreamController<GachaCredential>();
+    final session = controller = StreamController<GachaCredential>();
     return CaptureSession(
-      credentials: controller.stream,
+      credentials: session.stream,
       stop: () async {
         stops++;
         events?.add('stop');
-        if (!controller.isClosed) await controller.close();
+        // 擷取還在啟動時就被取消的會話沒有人聽，等 close 會永遠等不到。
+        if (!session.isClosed) unawaited(session.close());
       },
     );
   }
