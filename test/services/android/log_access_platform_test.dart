@@ -62,6 +62,13 @@ void main() {
     });
   });
 
+  test('installedGamePackages drops entries that are not strings', () async {
+    respond((_) => ['com.elementagames.silverpalace.google', 42, null]);
+    expect(await LogAccessPlatform().installedGamePackages(), [
+      'com.elementagames.silverpalace.google',
+    ]);
+  });
+
   test('installedGamePackages is null on error, not empty', () async {
     // 空清單代表「沒裝」，查詢失敗不能被當成沒裝。
     respond((_) => throw PlatformException(code: 'pm'));

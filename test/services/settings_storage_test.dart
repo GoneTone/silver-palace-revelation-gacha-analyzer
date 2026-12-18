@@ -221,6 +221,14 @@ void main() {
       final s = await SettingsStorage.load();
       expect(s.skippedReleaseTag, isNull);
     });
+
+    test('persisted legacyDirect loads as null', () async {
+      SharedPreferences.setMockInitialValues({
+        'pref.logAccessMethod': 'legacyDirect',
+      });
+      final s = await SettingsStorage.load();
+      expect(s.logAccessMethod, isNull);
+    });
   });
 
   group('maskUidInUi', () {
@@ -244,13 +252,5 @@ void main() {
       final s = await SettingsStorage.load();
       expect(s.maskUidInUi, false);
     });
-  });
-
-  test('persisted legacyDirect loads as null', () async {
-    SharedPreferences.setMockInitialValues({
-      'pref.logAccessMethod': 'legacyDirect',
-    });
-    final s = await SettingsStorage.load();
-    expect(s.logAccessMethod, isNull);
   });
 }
