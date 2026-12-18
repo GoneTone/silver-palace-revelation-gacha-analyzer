@@ -6,11 +6,11 @@ import 'package:logging/logging.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/services/android/silver_palace_game_package.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/silver_palace_game_package.dart';
 
 export 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
 
