@@ -28,8 +28,8 @@ import io.flutter.plugin.common.MethodChannel
  * 前景服務會讓行程在 Flutter engine 被回收（玩家滑掉 App、系統回收 Activity）後繼續存活，
  * 但 Dart 的本機代理已隨 engine 停止，系統代理卻還指著它，玩家會斷網，看門狗也看不到行程死亡。
  * 所以 engine 脫離（[CaptureChannel.detach]）、任務被移除、通知取消時 channel 已空，都要結束服務；
- * [onDestroy] 若仍無法還原且 Dart 不在，就殺掉行程交給 shell 看門狗還原。
- * channel 還在時（例如玩家在系統設定停止服務）不殺行程，交給 Dart 的 `serviceStopped` 流程。
+ * [onDestroy] 若仍無法還原，且 Dart 不在或任務已被滑掉，就殺掉行程交給 shell 看門狗還原。
+ * channel 還在且任務沒被移除時（例如玩家在系統設定停止服務）不殺行程，交給 Dart 的 `serviceStopped` 流程。
  */
 class CaptureService : Service() {
     companion object {
@@ -102,6 +102,9 @@ class CaptureService : Service() {
 
     /** 本實例是否收過 [ACTION_START]；沒收過的實例（系統重建後收到更新或取消）直接結束。 */
     private var started = false
+
+    /** 玩家是否已從最近使用畫面滑掉 App；滑掉後即使 channel 還在，[onDestroy] 也要能殺行程。 */
+    private var taskRemoved = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -187,9 +190,13 @@ class CaptureService : Service() {
         ),
     ).build()
 
-    /** 系統的 `http_proxy` 目前是否仍指向本機代理。 */
-    private fun proxyStillOurs(): Boolean = proxyPort > 0 &&
-        Settings.Global.getString(contentResolver, HTTP_PROXY) == "127.0.0.1:$proxyPort"
+    /** 系統的 `http_proxy` 目前是否仍指向本機代理；讀取失敗記 warning 並視為否。 */
+    private fun proxyStillOurs(): Boolean = try {
+        proxyPort > 0 && Settings.Global.getString(contentResolver, HTTP_PROXY) == "127.0.0.1:$proxyPort"
+    } catch (e: Exception) {
+        Log.w(TAG, "reading system proxy failed port=$proxyPort", e)
+        false
+    }
 
     /** 系統的代理仍指向本機代理時寫回原值；沒有 `WRITE_SECURE_SETTINGS` 或寫入被拒絕就略過。 */
     private fun restoreProxyIfStillOurs() {
@@ -218,6 +225,7 @@ class CaptureService : Service() {
     override fun onTaskRemoved(rootIntent: Intent?) {
         if (started) {
             Log.i(TAG, "task removed during capture, stopping service")
+            taskRemoved = true
             stopSelf()
         }
         super.onTaskRemoved(rootIntent)
@@ -231,11 +239,11 @@ class CaptureService : Service() {
             Log.i(TAG, "capture service destroyed without a stop request")
             channel?.invokeMethod("serviceStopped", null)
         }
-        // 還原不了、Dart 又不在：殺掉行程，讓 shell 看門狗偵測到死亡後還原代理。
-        if (!dartAlive && started && try { proxyStillOurs() } catch (e: Exception) { false }) {
-            Log.i(TAG, "proxy still points at the local proxy and flutter engine is gone, killing process for the watchdog")
-            Process.killProcess(Process.myPid())
-        }
+        // 還原不了、Dart 不在或任務已被滑掉：殺掉行程，讓 shell 看門狗偵測到死亡後還原代理。
+        val stillOurs = started && proxyStillOurs()
+        val kill = stillOurs && (!dartAlive || taskRemoved)
+        Log.i(TAG, "service destroyed proxyStillOurs=$stillOurs dartAlive=$dartAlive taskRemoved=$taskRemoved killProcess=$kill")
+        if (kill) Process.killProcess(Process.myPid())
         super.onDestroy()
     }
 }
