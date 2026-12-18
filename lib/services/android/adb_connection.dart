@@ -8,12 +8,12 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_she
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 
-/// 本 App 的套件名稱（授權 `WRITE_SECURE_SETTINGS` 用）。
-const _appPackage = 'tw.reh.silverpalace.gacha';
+/// 本 App 的套件名稱（授權 `WRITE_SECURE_SETTINGS` 與擷取看門狗用）。
+const appPackageName = 'tw.reh.silverpalace.gacha';
 
 /// 授權自己開關無線偵錯的指令。
 const grantWriteSecureSettingsCommand =
-    'pm grant $_appPackage android.permission.WRITE_SECURE_SETTINGS';
+    'pm grant $appPackageName android.permission.WRITE_SECURE_SETTINGS';
 
 /// 把 `pm grant` 的輸出壓成一行並截短，寫進 log 用；被系統拒絕時通常是一段 `SecurityException`。
 String pmOutputForLog(List<int> out) {
@@ -26,7 +26,7 @@ String pmOutputForLog(List<int> out) {
 
 /// 收回 [grantWriteSecureSettingsCommand] 的指令。
 const revokeWriteSecureSettingsCommand =
-    'pm revoke $_appPackage android.permission.WRITE_SECURE_SETTINGS';
+    'pm revoke $appPackageName android.permission.WRITE_SECURE_SETTINGS';
 
 /// 透過 shell 關閉無線偵錯（解除配對收回權限後，App 自己已經不能關，交給 shell 做；會中斷目前連線）。
 const disableAdbWifiCommand = 'settings put global adb_wifi_enabled 0';
