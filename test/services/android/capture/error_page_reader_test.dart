@@ -5,6 +5,10 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture
 const _url =
     'https://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect?inapp=1&lang=c_zhtw&packtype=release&pool_id=2001®ion=asia&role_id=123456789&ticket=faketicket0001&timeoffset=28800×tamp=1700000000&udid=0000000000000000&user_id=1&world_id=976&sign=0123456789abcdef0123456789abcdef';
 
+/// [_url] 還原實體字元後應得到的原始網址。
+const _original =
+    'https://pd-release-asia-gacha.silverpalacegame.com/gacha/redirect?inapp=1&lang=c_zhtw&packtype=release&pool_id=2001&region=asia&role_id=123456789&ticket=faketicket0001&timeoffset=28800&timestamp=1700000000&udid=0000000000000000&user_id=1&world_id=976&sign=0123456789abcdef0123456789abcdef';
+
 /// 組出含 [urlNodes] 的 uiautomator dump，其餘節點仿實測的錯誤頁。
 String _dump(String urlNodes) =>
     '''<?xml version='1.0' encoding='UTF-8' standalone='yes' ?>
@@ -20,13 +24,34 @@ String _textNode(String url) =>
     '<node class="android.view.View" text="${url.replaceAll('&', '&amp;')}" content-desc="" />';
 
 void main() {
-  test('extracts redirect url and restores entities', () {
-    final urls = redirectUrlsFromDump(_dump(_textNode(_url)));
-    expect(urls, hasLength(1));
-    final q = Uri.parse(urls.single).queryParameters;
-    expect(q['region'], 'asia');
-    expect(q['timestamp'], '1700000000');
-    expect(q['pool_id'], '2001');
+  test('extracts redirect url and restores it byte for byte', () {
+    expect(redirectUrlsFromDump(_dump(_textNode(_url))), [_original]);
+  });
+
+  test('keeps multiple urls in order of appearance', () {
+    final second = _url.replaceFirst('faketicket0001', 'faketicket0002');
+    expect(redirectUrlsFromDump(_dump(_textNode(second) + _textNode(_url))), [
+      _original.replaceFirst('faketicket0001', 'faketicket0002'),
+      _original,
+    ]);
+  });
+
+  test('finds a url present only in content-desc', () {
+    final node =
+        '<node class="android.view.View" text="" content-desc="${_url.replaceAll('&', '&amp;')}" />';
+    expect(redirectUrlsFromDump(_dump(node)), [_original]);
+  });
+
+  test('monitor command guards on the game and never leaves the dump behind', () {
+    expect(
+      monitorCommand,
+      "dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q com.elementagames.silverpalace && "
+      '{ rm -f /data/local/tmp/sp_capture.xml; '
+      'uiautomator dump /data/local/tmp/sp_capture.xml >/dev/null 2>&1; '
+      'cat /data/local/tmp/sp_capture.xml 2>/dev/null || echo dump-failed; '
+      'rm -f /data/local/tmp/sp_capture.xml; }',
+    );
+    expect(removeDumpCommand, 'rm -f /data/local/tmp/sp_capture.xml');
   });
 
   test('ignores non gacha urls', () {
@@ -55,12 +80,14 @@ void main() {
     expect(redirectUrlsFromDump(_dump(node)), hasLength(1));
   });
 
-  test('malformed xml returns empty', () {
-    expect(redirectUrlsFromDump('<hierarchy><node'), isEmpty);
+  test('non-empty unparsable output returns null', () {
+    expect(redirectUrlsFromDump('<hierarchy><node'), isNull);
+    expect(redirectUrlsFromDump('dump-failed\n'), isNull);
   });
 
-  test('empty dump returns empty', () {
+  test('empty output returns empty', () {
     expect(redirectUrlsFromDump(''), isEmpty);
+    expect(redirectUrlsFromDump(' \n'), isEmpty);
   });
 
   test('ticketOf returns empty string for blank ticket', () {

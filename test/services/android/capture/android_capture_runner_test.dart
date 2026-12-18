@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/android_capture_runner.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
@@ -269,8 +270,78 @@ const _notice = CaptureNotice(
 Matcher _failure(CaptureFailureKind kind) =>
     isA<CaptureFailure>().having((f) => f.kind, 'kind', kind);
 
+/// 收集 [name] 記錄器的紀錄，測試結束時還原 root 等級並取消訂閱。
+List<LogRecord> _records(String name) {
+  final records = <LogRecord>[];
+  final level = Logger.root.level;
+  Logger.root.level = Level.ALL;
+  addTearDown(() => Logger.root.level = level);
+  final sub = Logger(name).onRecord.listen(records.add);
+  addTearDown(sub.cancel);
+  return records;
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('unparsable dumps are warned about every 5th round', () async {
+    final records = _records('capture.monitor');
+    final garbage = utf8.encode('dump-failed\n');
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      rounds: List.filled(11, garbage),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(12);
+    await session.stop();
+    final warnings = records
+        .where((r) => r.level == Level.WARNING)
+        .map((r) => r.message)
+        .toList();
+    expect(warnings, [
+      'monitor output unparsable count=5 length=12',
+      'monitor output unparsable count=10 length=12',
+    ]);
+  });
+
+  test('empty dumps are not warned about', () async {
+    final records = _records('capture.monitor');
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      rounds: List.filled(10, Uint8List(0)),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(11);
+    await session.stop();
+    expect(records.where((r) => r.level >= Level.WARNING), isEmpty);
+  });
+
+  test('a new redirect is logged once, not on repeats or retries', () async {
+    final records = _records('capture.monitor');
+    var calls = 0;
+    final u = _dump([_url('t1')]);
+    final t = _Rig(
+      client: MockClient((_) async {
+        if (calls++ == 0) throw http.ClientException('network down');
+        return _ok();
+      }),
+      rounds: [u, u, u, u],
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(5);
+    await session.stop();
+    expect(
+      records.where((r) => r.message == 'redirect found pool_id=2001'),
+      hasLength(1),
+    );
+  });
+
+  test('stop removes the dump file last', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    await session.stop();
+    expect(t.phone.events.last, removeDumpCommand);
+  });
 
   test('start sets proxy, starts watchdog and service in order', () async {
     final t = _Rig(

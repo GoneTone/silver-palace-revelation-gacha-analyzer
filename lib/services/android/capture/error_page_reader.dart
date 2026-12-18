@@ -8,20 +8,31 @@ const gamePackagePrefix = 'com.elementagames.silverpalace';
 /// 錯誤頁 dump 在手機上的暫存路徑。
 const dumpPath = '/data/local/tmp/sp_capture.xml';
 
+/// 刪除 dump 暫存檔的指令。
+const removeDumpCommand = 'rm -f $dumpPath';
+
 /// 監看指令：遊戲在前景時才 dump 並印出 XML，否則沒有輸出。
+///
+/// 暫存檔含完整網址（ticket、sign 等），dump 前後都刪掉，失敗時也不會讀到上次留下的檔；
+/// dump 失敗印出 `dump-failed`，與「遊戲不在前景」的空輸出區分（root shell 會丟掉 stderr）。
 const monitorCommand =
-    "dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q $gamePackagePrefix && uiautomator dump $dumpPath >/dev/null && cat $dumpPath";
+    "dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q $gamePackagePrefix && "
+    '{ $removeDumpCommand; uiautomator dump $dumpPath >/dev/null 2>&1; '
+    'cat $dumpPath 2>/dev/null || echo dump-failed; $removeDumpCommand; }';
 
 /// 在文字中找網址的樣式。
 final _urlPattern = RegExp('https://[^\\s"\'<>]+');
 
-/// 從 uiautomator dump 取出依出現順序去重的抽卡 redirect 網址；解析失敗回空清單。
-List<String> redirectUrlsFromDump(String xml) {
+/// 從 uiautomator dump 取出依出現順序去重的抽卡 redirect 網址。
+///
+/// 空輸出（遊戲不在前景）回空清單；有輸出卻不是 XML（dump 失敗）回 null。
+List<String>? redirectUrlsFromDump(String xml) {
+  if (xml.trim().isEmpty) return const [];
   final XmlDocument doc;
   try {
     doc = XmlDocument.parse(xml);
   } on XmlException {
-    return const [];
+    return null;
   }
   final urls = <String>{};
   for (final node in doc.findAllElements('node')) {
@@ -30,6 +41,7 @@ List<String> redirectUrlsFromDump(String xml) {
       if (value == null) continue;
       for (final m in _urlPattern.allMatches(value)) {
         // 錯誤頁把網址裡的 `&reg`、`&times` 顯示成實體字元，還原回原樣。
+        // shortcut: 只還原 ®／×，因為目前參數名只會撞到 `&reg`、`&times`；網址出現新參數時要補。
         final url = m[0]!.replaceAll('®', '&reg').replaceAll('×', '&times');
         final uri = Uri.tryParse(url);
         if (uri != null && isGachaRedirectUri(uri)) urls.add(url);

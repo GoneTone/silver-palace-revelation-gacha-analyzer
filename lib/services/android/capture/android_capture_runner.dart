@@ -22,6 +22,9 @@ final _monitorLog = Logger('capture.monitor');
 /// 同一 ticket 兌換失敗（網路層）時最多嘗試的次數，含第一次。
 const _maxRedeemAttempts = 3;
 
+/// 監看輸出連續無法解析幾輪記一次 warning。
+const _unparsableWarnEvery = 5;
+
 /// 前景服務通知的文字（由呼叫端提供在地化字串）。
 class CaptureNotice {
   /// 建立通知文字。
@@ -186,6 +189,9 @@ class _RunningCapture {
   /// 連續 shell 失敗次數。
   int _shellFailures = 0;
 
+  /// 連續無法解析的監看輸出輪數。
+  int _unparsableRounds = 0;
+
   /// 監看迴圈的完成 future。
   Future<void>? _loop;
 
@@ -274,6 +280,14 @@ class _RunningCapture {
       await _loop;
     } catch (e) {
       _log.warning('monitor loop ended with error type=${e.runtimeType}');
+    }
+    // 最後才刪：排在還原之後，迴圈也已結束不會再產生新檔。
+    if (_loop != null) {
+      try {
+        await _r._exec(removeDumpCommand);
+      } catch (e, st) {
+        _log.warning('remove dump file failed', e, st);
+      }
     }
     // 沒人監聽時 close() 的 future 不會完成，所以不等它。
     if (!out.isClosed) unawaited(out.close());
@@ -379,7 +393,19 @@ class _RunningCapture {
       }
       return;
     }
-    for (final url in redirectUrlsFromDump(dump)) {
+    final urls = redirectUrlsFromDump(dump);
+    if (urls == null) {
+      _unparsableRounds++;
+      if (_unparsableRounds % _unparsableWarnEvery == 0) {
+        // 只記長度：輸出可能含畫面文字或網址。
+        _monitorLog.warning(
+          'monitor output unparsable count=$_unparsableRounds length=${dump.length}',
+        );
+      }
+      return;
+    }
+    _unparsableRounds = 0;
+    for (final url in urls) {
       if (_halted) return;
       final ticket = ticketOf(url);
       final poolId = Uri.parse(url).queryParameters['pool_id'] ?? '-';
@@ -391,6 +417,7 @@ class _RunningCapture {
       }
       if (_redeemed.contains(ticket)) continue;
       final attempt = _attempts[ticket] = (_attempts[ticket] ?? 0) + 1;
+      if (attempt == 1) _monitorLog.info('redirect found pool_id=$poolId');
       if (attempt >= _maxRedeemAttempts) _redeemed.add(ticket);
       final result = await redeemRedirect(
         _r.httpClient,
