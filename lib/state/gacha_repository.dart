@@ -1207,7 +1207,7 @@ class GachaRepository extends Notifier<GachaState> {
     outcome.complete(true);
   }
 
-  /// 使用者按「取消」：停止擷取、不抓取；擷取已結束時忽略。
+  /// 使用者按「取消」：停止擷取或等 App 回到前景、不抓取；兩者都已結束時忽略。
   Future<void> cancelCapture() async {
     final outcome = _captureOutcome ?? _appReturnCancel;
     if (outcome == null || outcome.isCompleted) return;
