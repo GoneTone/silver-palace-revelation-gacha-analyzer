@@ -17,6 +17,7 @@ class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
         const val CHANNEL = "tw.reh.silverpalace.gacha/capture"
     }
 
+    /** 與 Dart 溝通的 MethodChannel，建立時同步登記到 [CaptureService.channel]。 */
     private val channel = MethodChannel(messenger, CHANNEL).also {
         it.setMethodCallHandler(this)
         CaptureService.channel = it

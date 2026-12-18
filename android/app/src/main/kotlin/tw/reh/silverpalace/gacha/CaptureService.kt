@@ -93,8 +93,13 @@ class CaptureService : Service() {
         }
     }
 
+    /** 通知上取消按鈕的文字，由 [ACTION_START] 帶入。 */
     private var cancelLabel = ""
+
+    /** 本機代理的連接埠，保底還原時用來判斷系統代理是否仍是本機代理。 */
     private var proxyPort = 0
+
+    /** 擷取前的系統代理值；null 表示當時無代理。 */
     private var originalProxy: String? = null
 
     /** 本次停止是否由 Dart 要求；不是的話（系統或玩家停止）`onDestroy` 要通知 Dart。 */
@@ -162,8 +167,17 @@ class CaptureService : Service() {
             startForeground(NOTIFICATION_ID, n)
         }
         Log.i(TAG, "capture service started port=$proxyPort originalProxySet=${originalProxy != null}")
+        // engine 在 ACTION_START 送出後、服務啟動前就脫離：Dart 端已不在，沒人會停服務。
+        // 必須先 startForeground 才能停，否則會違反 startForegroundService 的承諾。
+        if (channel == null) {
+            Log.w(TAG, "flutter engine is gone before the service began, stopping service")
+            stoppedByDart = true
+            stopForeground(STOP_FOREGROUND_REMOVE)
+            stopSelf()
+        }
     }
 
+    /** 組出前景服務通知（點擊開啟 App，附取消按鈕）。 */
     private fun notification(title: String, text: String): Notification =
         Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
@@ -174,12 +188,14 @@ class CaptureService : Service() {
             .addAction(cancelAction())
             .build()
 
+    /** 點通知本體時開啟主畫面的 PendingIntent。 */
     private fun openAppIntent(): PendingIntent = PendingIntent.getActivity(
         this, 0,
         Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP),
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
     )
 
+    /** 通知上的取消按鈕，送出 [ACTION_CANCEL] 給本服務。 */
     private fun cancelAction(): Notification.Action = Notification.Action.Builder(
         Icon.createWithResource(this, R.mipmap.ic_launcher),
         cancelLabel,
