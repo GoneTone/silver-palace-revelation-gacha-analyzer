@@ -1,3 +1,4 @@
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/update_error.dart';
 
 export 'package:silver_palace_revelation_gacha_analyzer/state/update_error.dart';
@@ -20,7 +21,31 @@ class WaitingForCapture extends UpdateProgress {
     required this.neededPools,
     this.obtainedPools = const {},
     this.stopping = false,
+    this.checkingLogAccess = false,
+    this.logAccessUnavailable,
+    this.logConnectionLost = false,
+    this.credentialReady = false,
+    this.rootDenied = false,
+    this.gamePackage,
   });
+
+  /// Android「開啟白銀之城」要開的套件名稱；還沒決定或查不到時為 null。
+  final String? gamePackage;
+
+  /// Android 正在判斷能不能自動擷取；判斷完成前不引導玩家開遊戲，免得進遊戲後才發現要回來設定。
+  final bool checkingLogAccess;
+
+  /// Android 沒有自動擷取方式時的原因（畫面改為說明原因與重試）；可以自動擷取時為 null。
+  final LogAccessUnavailable? logAccessUnavailable;
+
+  /// Android 等待中與無線偵錯的連線中斷、正在重試（不中斷等待，只顯示提示）。
+  final bool logConnectionLost;
+
+  /// Android 已取得卡池憑證，等玩家切回本 App 才開始抓資料（背景時網路會被系統擋）。
+  final bool credentialReady;
+
+  /// Android 沒有自動擷取方式時，裝置有 root 但本 App 沒拿到授權（提示到 root 工具允許）。
+  final bool rootDenied;
 
   /// 等待畫面要列出的卡池 ID（側欄順序）。
   final List<String> neededPools;

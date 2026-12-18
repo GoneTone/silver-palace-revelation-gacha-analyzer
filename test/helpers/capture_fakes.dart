@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 
@@ -33,6 +35,46 @@ class ScriptedCapture implements GachaCapture {
       stop: () async {
         stops++;
         await stopGate?.future;
+        if (!controller.isClosed) await controller.close();
+      },
+    );
+  }
+}
+
+/// Android 版的 [ScriptedCapture]：記下每次 [start] 拿到的 shell，stop 時在共用的 [events] 記 `'stop'`。
+class ScriptedAndroidCapture implements AndroidCapture {
+  /// 建立替身；[events] 與讀取方式替身共用，用來驗證先停擷取再 release。
+  ScriptedAndroidCapture([this.events]);
+
+  /// 與讀取方式替身共用的事件順序紀錄。
+  final List<String>? events;
+
+  /// 每次 [start] 收到的 shell 執行函式。
+  final execs = <ShellExec>[];
+
+  /// 最近一次 [start] 的憑證來源。
+  late StreamController<GachaCredential> controller;
+
+  /// 會話 `stop` 被呼叫的次數。
+  int stops = 0;
+
+  /// 設定時 [start] 丟出它，模擬擷取啟動失敗。
+  Object? startError;
+
+  /// [start] 被呼叫的次數。
+  int get starts => execs.length;
+
+  @override
+  Future<CaptureSession> start(ShellExec exec) async {
+    execs.add(exec);
+    final error = startError;
+    if (error != null) throw error;
+    controller = StreamController<GachaCredential>();
+    return CaptureSession(
+      credentials: controller.stream,
+      stop: () async {
+        stops++;
+        events?.add('stop');
         if (!controller.isClosed) await controller.close();
       },
     );

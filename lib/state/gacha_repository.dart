@@ -9,6 +9,7 @@ import 'package:logging/logging.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/models/alias_merge.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
@@ -24,12 +25,15 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/record_merge.da
 import 'package:silver_palace_revelation_gacha_analyzer/services/uid_ordering.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/capture_collector.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_language_converter.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/lang_catalog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/update_progress.dart';
 
@@ -137,6 +141,9 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 擷取流程的 logger。
   static final _captureLog = Logger('gacha.capture');
+
+  /// Android 讀取方式與等待流程的 logger。
+  static final _androidLog = Logger('capture.android');
 
   /// Logger 實例（force-refetch 流程，獨立子樹以利日誌過濾）。
   static final _refetchLog = Logger('gacha.itemimage.refetch');
@@ -445,6 +452,7 @@ class GachaRepository extends Notifier<GachaState> {
   ///
   /// 需要的卡池依帳號 [uid] 決定，[prefetched]（已用舊 token 抓好的）先打勾、不必等；
   /// 第一個 token 屬於別的帳號時改依該帳號重新決定，打勾清空。
+  /// Android 先由 [_runAndroidWait] 判斷讀取方式再啟動擷取，判斷期間的完成與取消一樣生效。
   Future<Map<String, GachaCredential>?> _runCapture({
     required String? uid,
     Set<String> prefetched = const {},
@@ -457,73 +465,90 @@ class GachaRepository extends Notifier<GachaState> {
     ]);
     // true＝完成、false＝取消、錯誤＝失敗；先結局者勝。
     final outcome = Completer<bool>();
+    final android = ref.read(isAndroidProvider);
     state = state.copyWith(
       progress: WaitingForCapture(
         neededPools: needed,
         obtainedPools: prefetched,
+        checkingLogAccess: android,
       ),
     );
     _captureLog.info(
       'capture started needed=${needed.join(',')} '
       'prefetched=${prefetched.join(',')}',
     );
-
-    final CaptureSession session;
-    try {
-      session = ref.read(gachaCaptureProvider).start();
-    } catch (e, st) {
-      _captureLog.warning('capture start threw', e, st);
-      throw const _CaptureFailedException(CaptureFailureKind.startFailed);
-    }
     _collector = collector;
     _captureOutcome = outcome;
 
-    final sub = session.credentials.listen(
-      (cred) {
-        final firstToken = collector.roleId == null;
-        if (outcome.isCompleted || !ref.mounted || !collector.add(cred)) {
-          return;
-        }
-        if (firstToken && cred.roleId != uid) {
-          final forRole = _neededPools(cred.roleId);
-          if (!listEquals(forRole, needed) || _prefetched.isNotEmpty) {
-            _captureLog.info(
-              'needed pools updated for the captured account '
-              'needed=${forRole.join(',')}',
-            );
-          }
-          needed = forRole;
-          _prefetched = const {};
-          collector.neededPools = needed;
-        }
-        _captureLog.info(
-          'pool arrived pool_id=${cred.poolId} '
-          'obtained=${collector.obtained.length}',
-        );
-        state = state.copyWith(
-          progress: WaitingForCapture(
-            neededPools: needed,
-            obtainedPools: {..._prefetched, ...collector.obtained.keys},
-          ),
-        );
-        if (collector.isComplete) outcome.complete(true);
-      },
-      onError: (Object e, StackTrace st) {
-        if (outcome.isCompleted) return;
-        final kind = e is CaptureFailure
-            ? e.kind
-            : CaptureFailureKind.startFailed;
-        outcome.completeError(_CaptureFailedException(kind));
-      },
-      onDone: () {
-        if (outcome.isCompleted) return;
-        outcome.completeError(
-          const _CaptureFailedException(CaptureFailureKind.interrupted),
-        );
-      },
-    );
-
+    CaptureSession? session;
+    String? game;
+    StreamSubscription<GachaCredential>? sub;
     try {
+      if (android) {
+        final acquired = await _runAndroidWait(
+          outcome: outcome,
+          needed: needed,
+          prefetched: prefetched,
+        );
+        session = acquired?.session;
+        game = acquired?.game;
+        if (!ref.mounted) return null;
+      } else {
+        try {
+          session = ref.read(gachaCaptureProvider).start();
+        } catch (e, st) {
+          _captureLog.warning('capture start threw', e, st);
+          throw const _CaptureFailedException(CaptureFailureKind.startFailed);
+        }
+      }
+
+      // 判斷途中按了完成或取消時沒有擷取，直接看結局。
+      sub = session?.credentials.listen(
+        (cred) {
+          final firstToken = collector.roleId == null;
+          if (outcome.isCompleted || !ref.mounted || !collector.add(cred)) {
+            return;
+          }
+          if (firstToken && cred.roleId != uid) {
+            final forRole = _neededPools(cred.roleId);
+            if (!listEquals(forRole, needed) || _prefetched.isNotEmpty) {
+              _captureLog.info(
+                'needed pools updated for the captured account '
+                'needed=${forRole.join(',')}',
+              );
+            }
+            needed = forRole;
+            _prefetched = const {};
+            collector.neededPools = needed;
+          }
+          _captureLog.info(
+            'pool arrived pool_id=${cred.poolId} '
+            'obtained=${collector.obtained.length}',
+          );
+          state = state.copyWith(
+            progress: WaitingForCapture(
+              neededPools: needed,
+              obtainedPools: {..._prefetched, ...collector.obtained.keys},
+              gamePackage: game,
+            ),
+          );
+          if (collector.isComplete) outcome.complete(true);
+        },
+        onError: (Object e, StackTrace st) {
+          if (outcome.isCompleted) return;
+          final kind = e is CaptureFailure
+              ? e.kind
+              : CaptureFailureKind.startFailed;
+          outcome.completeError(_CaptureFailedException(kind));
+        },
+        onDone: () {
+          if (outcome.isCompleted) return;
+          outcome.completeError(
+            const _CaptureFailedException(CaptureFailureKind.interrupted),
+          );
+        },
+      );
+
       final finished = await outcome.future;
       _captureLog.info(
         'capture ${finished ? 'finished' : 'cancelled'} '
@@ -547,12 +572,187 @@ class GachaRepository extends Notifier<GachaState> {
             neededPools: waiting.neededPools,
             obtainedPools: waiting.obtainedPools,
             stopping: true,
+            gamePackage: waiting.gamePackage,
           ),
         );
       }
-      await sub.cancel();
-      await session.stop();
+      await sub?.cancel();
+      await session?.stop();
     }
+  }
+
+  /// Android 沒有自動讀取方式而等待時重新判斷（玩家打開了無線偵錯、授權了權限、切回 App 時呼叫）；其他時候為 no-op。
+  Future<void> retryLogAccess() async {
+    final retry = _logAccessRetry;
+    if (retry == null || retry.isCompleted) return;
+    _androidLog.info('log access retry requested');
+    retry.complete();
+  }
+
+  /// Android 的等待流程：決定讀取方式，拿到 shell 後啟動擷取；判斷或啟動途中 [outcome] 已有結局（完成或取消）時回 null。
+  ///
+  /// 沒有自動讀取方式時改顯示原因，[retryLogAccess] 可以重新判斷。回傳的會話 `stop` 會先停擷取再 release
+  /// （中斷連線、依規則關閉無線偵錯）；沒啟動擷取就結束時，這段收尾改在背景做、接到 [_androidTeardown]，
+  /// 取消才不會卡在 root 授權視窗或第一輪啟動。
+  Future<({CaptureSession session, String? game})?> _runAndroidWait({
+    required Completer<bool> outcome,
+    required List<String> needed,
+    required Set<String> prefetched,
+  }) async {
+    // 擷取中斷時結局帶錯誤完成；交給 resolver 當 abort 的 future 不能把錯誤帶出去。
+    final stop = outcome.future.catchError((Object _) => false);
+    LogAccessReady? ready;
+    Future<CaptureSession>? starting;
+    var started = false;
+    try {
+      var forceDisableAfterUse = false;
+      while (true) {
+        final resolving = ref
+            .read(logAccessResolverProvider)
+            .resolve(
+              preferred: ref.read(settingsProvider).logAccessMethod,
+              forceDisableAfterUse: forceDisableAfterUse,
+              abort: stop,
+            );
+        final first = await Future.any<Object?>([resolving, stop]);
+        if (first is! LogAccessOutcome) {
+          _androidLog.info('log access resolve abandoned');
+          // 晚到的結果也要 release，否則連線或打開的無線偵錯會留著。
+          _queueAndroidTeardown(
+            resolving.then((late) async {
+              if (late is LogAccessReady) await late.release();
+            }),
+            'late log access release',
+          );
+          return null;
+        }
+        if (first is LogAccessReady) {
+          ready = first;
+          if (outcome.isCompleted || !ref.mounted) return null;
+          state = state.copyWith(
+            progress: WaitingForCapture(
+              neededPools: needed,
+              obtainedPools: prefetched,
+              gamePackage: first.game,
+            ),
+          );
+          break;
+        }
+        if (outcome.isCompleted || !ref.mounted) return null;
+        final blocked = first as LogAccessBlocked;
+        // App 這次打開過無線偵錯，或請玩家自己打開；之後重試看到它開著，是系統（玩家按了允許）或玩家照引導開的，用完要關回去。
+        if (blocked.enabledWireless ||
+            blocked.reason == LogAccessUnavailable.wirelessDebuggingOff) {
+          forceDisableAfterUse = true;
+        }
+        state = state.copyWith(
+          progress: WaitingForCapture(
+            neededPools: needed,
+            obtainedPools: prefetched,
+            logAccessUnavailable: blocked.reason,
+            rootDenied: blocked.rootDenied,
+          ),
+        );
+        final retry = Completer<void>();
+        _logAccessRetry = retry;
+        final next = await Future.any<Object?>([
+          stop,
+          retry.future.then((_) => retry),
+        ]);
+        _logAccessRetry = null;
+        if (next is bool || !ref.mounted) return null;
+        state = state.copyWith(
+          progress: WaitingForCapture(
+            neededPools: needed,
+            obtainedPools: prefetched,
+            checkingLogAccess: true,
+          ),
+        );
+      }
+      await ref
+          .read(settingsProvider.notifier)
+          .setLogAccessMethod(ready.method);
+      final start = ref.read(androidCaptureProvider).start(ready.exec);
+      starting = start;
+      // start 要等擷取真的開始才回傳；這段期間的完成與取消要立刻生效。
+      final Object? session;
+      try {
+        session = await Future.any<Object?>([start, stop]);
+      } catch (e, st) {
+        _androidLog.warning('android capture start failed', e, st);
+        throw const _CaptureFailedException(CaptureFailureKind.startFailed);
+      }
+      if (session is! CaptureSession) {
+        _androidLog.info('android capture start abandoned');
+        return null;
+      }
+      if (!ref.mounted) return null;
+      started = true;
+      final r = ready;
+      return (
+        session: CaptureSession(
+          credentials: session.credentials,
+          stop: () async {
+            await _stopWatchThenRelease(start, r);
+          },
+        ),
+        game: r.game,
+      );
+    } finally {
+      _logAccessRetry = null;
+      final r = ready;
+      if (r != null && !started) {
+        _queueAndroidTeardown(
+          _stopWatchThenRelease(starting, r).then((leftOn) {
+            if (leftOn) {
+              _androidLog.info(
+                'wireless debugging left on after a cancelled wait',
+              );
+            }
+          }),
+          'android teardown',
+        );
+      }
+    }
+  }
+
+  /// 等背景還在做的 Android 收尾（停擷取、release）做完；沒有時立刻返回。
+  ///
+  /// 設定頁的設定與解除配對要先等它，否則晚到的 release 可能關掉剛為了配對打開的無線偵錯。
+  Future<void> waitAndroidTeardown() async => _androidTeardown;
+
+  /// 把背景收尾接到 [_androidTeardown] 後面（不取代還沒做完的前一段）；錯誤只記 warning，不讓下一次更新失敗。
+  void _queueAndroidTeardown(Future<void> teardown, String what) {
+    final chained = Future.wait<void>([
+      ?_androidTeardown,
+      teardown.catchError(
+        (Object e, StackTrace st) => _androidLog.warning('$what failed', e, st),
+      ),
+    ]);
+    _androidTeardown = chained;
+    unawaited(
+      chained.then((_) {
+        if (identical(_androidTeardown, chained)) _androidTeardown = null;
+      }),
+    );
+  }
+
+  /// 停掉 [starting] 的擷取（還在啟動時等它回來）再 release [ready]；回傳無線偵錯是否因沒有權限關而留著開。
+  ///
+  /// 擷取停下前就 release，停擷取（還原代理）要用的 shell 就沒了。
+  Future<bool> _stopWatchThenRelease(
+    Future<CaptureSession>? starting,
+    LogAccessReady ready,
+  ) async {
+    try {
+      await (await starting)?.stop();
+    } catch (e, st) {
+      _androidLog.warning('android capture stop failed', e, st);
+    }
+    final leftOn = await ready.release();
+    // 連上時可能順便補回授權，設定頁的配對狀態要重讀。
+    if (ref.mounted) ref.invalidate(wirelessPairingStatusProvider);
+    return leftOn;
   }
 
   /// 把 [creds] 存成 [playerId] 的卡池 token；寫檔失敗只記 log，不影響這次抓取。
@@ -811,6 +1011,14 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 擷取中的結局（true＝完成、false＝取消）；擷取以外為 null。
   Completer<bool>? _captureOutcome;
+
+  /// 沒啟動擷取就結束的 Android 等待還在背景做的收尾（停擷取、release）。
+  ///
+  /// root shell 與無線偵錯是共用的：下一次等待若搶先開始，晚到的 release 會關掉它剛拿到的 `su` 或剛打開的無線偵錯。
+  Future<void>? _androidTeardown;
+
+  /// Android 沒有自動讀取方式而等待時，[retryLogAccess] 會完成它以重新判斷。
+  Completer<void>? _logAccessRetry;
 
   /// 目前 HTTP 請求的可取消 client，取消後關閉所有連線。
   CancellableHttpClient? _activeCancellable;
