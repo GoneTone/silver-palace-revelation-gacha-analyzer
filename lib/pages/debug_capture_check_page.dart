@@ -91,14 +91,24 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
   @override
   void dispose() {
     _timer?.cancel();
-    unawaited(_teardown());
+    // 動作進行中離開時，由 [_run] 在動作結束後收尾，避免收掉還在用的 shell。
+    if (_busy == null) unawaited(_teardown());
     super.dispose();
   }
 
   /// 停止擷取並關閉 shell，離開頁面時也走這裡，避免手機代理被留著。
   Future<void> _teardown() async {
-    await _stopCapture();
-    await _closeShell();
+    try {
+      await _stopCapture();
+    } catch (e, st) {
+      _log.warning('debug teardown: stop capture failed', e, st);
+    } finally {
+      try {
+        await _closeShell();
+      } catch (e, st) {
+        _log.warning('debug teardown: close shell failed', e, st);
+      }
+    }
   }
 
   /// 若頁面還在就更新畫面。
@@ -115,7 +125,12 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
       _log.warning('debug page action failed action=$name', e, st);
       _refresh(() => _lastError = '$name: ${e.runtimeType}');
     } finally {
-      _refresh(() => _busy = null);
+      _busy = null;
+      if (mounted) {
+        setState(() {});
+      } else {
+        await _teardown();
+      }
     }
   }
 
@@ -130,14 +145,21 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
       throw StateError('cannot enable wireless debugging');
     }
     final client = AdbShellClient(connect: ops.connect);
-    if (!await connection.connectWithRetry(client)) {
-      await client.close();
-      if (!_wifiWasOn) await platform.setAdbWifiEnabled(false);
-      throw StateError('adb connect failed');
-    }
-    if (!await platform.hasWriteSecureSettings()) {
-      final out = await client.exec(grantWriteSecureSettingsCommand);
-      _log.info('debug grant output="${pmOutputForLog(out)}"');
+    var ok = false;
+    try {
+      if (!await connection.connectWithRetry(client)) {
+        throw StateError('adb connect failed');
+      }
+      if (!await platform.hasWriteSecureSettings()) {
+        final out = await client.exec(grantWriteSecureSettingsCommand);
+        _log.info('debug grant output="${pmOutputForLog(out)}"');
+      }
+      ok = true;
+    } finally {
+      if (!ok) {
+        await client.close();
+        if (!_wifiWasOn) await platform.setAdbWifiEnabled(false);
+      }
     }
     _adb = client;
     _exec = client.exec;
@@ -207,7 +229,9 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
           ),
         ),
         onError: (Object e) => _refresh(
-          () => _lastError = e is CaptureFailure ? e.kind.name : '$e',
+          () => _lastError = e is CaptureFailure
+              ? e.kind.name
+              : '${e.runtimeType}',
         ),
       );
       _timer = Timer.periodic(
@@ -215,11 +239,12 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
         (_) => _refresh(() {}),
       );
       _log.info('debug capture started');
-    } on CaptureFailure catch (e) {
-      _lastError = e.kind.name;
+    } catch (e) {
+      _lastError = e is CaptureFailure ? e.kind.name : '${e.runtimeType}';
       client.close();
       _httpClient = null;
       _proxy = null;
+      if (e is! CaptureFailure) rethrow;
     }
   });
 
@@ -235,6 +260,7 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
     await session.stop();
     _httpClient?.close();
     _httpClient = null;
+    _proxy = null;
     _log.info('debug capture stopped');
     _refresh(() {});
   }
@@ -264,69 +290,72 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
     final hasShell = _exec != null;
     final capturing = _session != null;
     final idle = _busy == null;
-    return Scaffold(
-      appBar: AppBar(title: const Text('C1 capture check')),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.all(AppSpacing.m),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Wrap(
-                spacing: AppSpacing.s,
-                runSpacing: AppSpacing.s,
-                children: [
-                  OutlinedButton(
-                    onPressed: () => openLogAccessSetup(context),
-                    child: const Text('Pair (setup page)'),
-                  ),
-                  OutlinedButton(
-                    onPressed: idle && !capturing ? _connectWireless : null,
-                    child: const Text('Connect wireless'),
-                  ),
-                  OutlinedButton(
-                    onPressed: idle && !capturing ? _connectRoot : null,
-                    child: const Text('Connect root'),
-                  ),
-                  FilledButton(
-                    onPressed: idle && hasShell && !capturing
-                        ? _startCapture
-                        : null,
-                    child: const Text('Start capture'),
-                  ),
-                  FilledButton(
-                    onPressed: idle && capturing
-                        ? () => _run('stop capture', _stopCapture)
-                        : null,
-                    child: const Text('Stop capture'),
-                  ),
-                  OutlinedButton(
-                    onPressed: idle && hasShell
-                        ? () => _run('disconnect', _closeShell)
-                        : null,
-                    child: const Text('Disconnect shell'),
-                  ),
-                  OutlinedButton(
-                    onPressed: idle && hasShell ? _readProxySetting : null,
-                    child: const Text('Refresh'),
-                  ),
-                ],
-              ),
-              const SizedBox(height: AppSpacing.m),
-              _row('Busy', _busy ?? '-'),
-              _row('Shell', _shellKind),
-              _row('Proxy port', _proxy == null ? '-' : '${_proxy!.port}'),
-              _row(
-                'Blocked count',
-                _proxy == null ? '-' : '${_proxy!.blockedCount}',
-              ),
-              _row('http_proxy', _proxySetting),
-              _row('Last error', _lastError),
-              _row(
-                'Credentials',
-                _credentials.isEmpty ? '-' : _credentials.join('\n'),
-              ),
-            ],
+    return PopScope(
+      canPop: idle,
+      child: Scaffold(
+        appBar: AppBar(title: const Text('C1 capture check')),
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.m),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Wrap(
+                  spacing: AppSpacing.s,
+                  runSpacing: AppSpacing.s,
+                  children: [
+                    OutlinedButton(
+                      onPressed: () => openLogAccessSetup(context),
+                      child: const Text('Pair (setup page)'),
+                    ),
+                    OutlinedButton(
+                      onPressed: idle && !capturing ? _connectWireless : null,
+                      child: const Text('Connect wireless'),
+                    ),
+                    OutlinedButton(
+                      onPressed: idle && !capturing ? _connectRoot : null,
+                      child: const Text('Connect root'),
+                    ),
+                    FilledButton(
+                      onPressed: idle && hasShell && !capturing
+                          ? _startCapture
+                          : null,
+                      child: const Text('Start capture'),
+                    ),
+                    FilledButton(
+                      onPressed: idle && capturing
+                          ? () => _run('stop capture', _stopCapture)
+                          : null,
+                      child: const Text('Stop capture'),
+                    ),
+                    OutlinedButton(
+                      onPressed: idle && hasShell
+                          ? () => _run('disconnect', _closeShell)
+                          : null,
+                      child: const Text('Disconnect shell'),
+                    ),
+                    OutlinedButton(
+                      onPressed: idle && hasShell ? _readProxySetting : null,
+                      child: const Text('Refresh'),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: AppSpacing.m),
+                _row('Busy', _busy ?? '-'),
+                _row('Shell', _shellKind),
+                _row('Proxy port', _proxy == null ? '-' : '${_proxy!.port}'),
+                _row(
+                  'Blocked count',
+                  _proxy == null ? '-' : '${_proxy!.blockedCount}',
+                ),
+                _row('http_proxy', _proxySetting),
+                _row('Last error', _lastError),
+                _row(
+                  'Credentials',
+                  _credentials.isEmpty ? '-' : _credentials.join('\n'),
+                ),
+              ],
+            ),
           ),
         ),
       ),
