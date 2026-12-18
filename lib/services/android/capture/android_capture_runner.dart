@@ -117,7 +117,14 @@ class AndroidCaptureRunner {
       service.update(title: title, text: text);
 
   /// 依序設好代理與服務並開始監看；任何一步失敗都撤銷已完成的步驟後丟出 [CaptureFailure]。
+  ///
+  /// 上一次還原仍待處理時先 [retryRestore]，還是失敗就拒絕啟動：
+  /// 否則會把舊的本機代理位址當成玩家原值存下，之後還原回一個已關閉的埠。
   Future<CaptureSession> start(CaptureNotice notice) async {
+    if (restorePending && !await retryRestore()) {
+      _log.warning('capture start refused: previous proxy restore pending');
+      throw const CaptureFailure(CaptureFailureKind.startFailed);
+    }
     final session = _current = _RunningCapture(this);
     try {
       await session.begin(notice);

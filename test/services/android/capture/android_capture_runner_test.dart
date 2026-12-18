@@ -565,6 +565,39 @@ void main() {
     },
   );
 
+  test(
+    'start retries a pending restore first and refuses if it still fails',
+    () async {
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        proxy: '1.2.3.4:8080',
+      );
+      final first = await t.start();
+      t.phone.ignorePut = true;
+      await first.stop();
+      expect(t.runner.restorePending, isTrue);
+      final starts = t.phone.events.where((e) => e == 'service.start').length;
+
+      await expectLater(
+        t.start(),
+        throwsA(_failure(CaptureFailureKind.startFailed)),
+      );
+      expect(
+        t.phone.events.where((e) => e == 'service.start'),
+        hasLength(starts),
+      );
+      expect(t.runner.restorePending, isTrue);
+
+      t.phone.ignorePut = false;
+      final second = await t.start();
+      expect(t.runner.restorePending, isFalse);
+      expect(t.proxies.first.closed, isTrue);
+      expect(t.service.startArgs!['originalProxy'], '1.2.3.4:8080');
+      await second.stop();
+      expect(t.phone.proxy, '1.2.3.4:8080');
+    },
+  );
+
   test('restore that does not take effect stays pending', () async {
     final t = _Rig(client: MockClient((_) async => _ok()));
     final session = await t.start();

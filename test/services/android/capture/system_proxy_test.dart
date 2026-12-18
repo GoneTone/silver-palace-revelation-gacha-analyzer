@@ -96,6 +96,21 @@ void main() {
     );
   });
 
+  test('watchdog quotes a safe custom original inside its script', () {
+    expect(
+      watchdogCommand(
+        port: 41234,
+        appPackage: 'tw.reh.silverpalace.gacha',
+        original: '[::1]:8080',
+      ),
+      r"trap '' HUP; setsid sh -c 'while :; do p=$(settings get global http_proxy); "
+      r'[ "$p" = "127.0.0.1:41234" ] || exit 0; '
+      r'pidof tw.reh.silverpalace.gacha >/dev/null || '
+      r'{ settings put global http_proxy "[::1]:8080"; exit 0; }; '
+      r"sleep 2; done' </dev/null >/dev/null 2>&1 &",
+    );
+  });
+
   test('apply verifies the setting took effect', () async {
     final ok = _FakeShell('127.0.0.1:41234\n');
     await SystemProxyController(ok.exec).apply(41234);
