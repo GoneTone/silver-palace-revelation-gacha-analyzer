@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -68,5 +71,60 @@ void main() {
     final client = MockClient((_) async => throw http.ClientException('x'));
     final result = await redeemRedirect(client, _url, capturedAt: _now);
     expect(result, isA<RedeemFailed>());
+  });
+  test('malformed url is failed', () async {
+    final client = MockClient((_) async => http.Response('', 200));
+    final result = await redeemRedirect(
+      client,
+      'http://[bad',
+      capturedAt: _now,
+    );
+    expect(result, isA<RedeemFailed>());
+  });
+
+  test('302 without location is rejected without result code', () async {
+    final client = MockClient((_) async => http.Response('', 302));
+    final result = await redeemRedirect(client, _url, capturedAt: _now);
+    expect((result as RedeemRejected).status, 302);
+    expect(result.resultCode, isNull);
+  });
+
+  test('302 with malformed location is rejected without result code', () async {
+    final client = MockClient(
+      (_) async => http.Response('', 302, headers: {'location': 'http://[bad'}),
+    );
+    final result = await redeemRedirect(client, _url, capturedAt: _now);
+    expect((result as RedeemRejected).status, 302);
+    expect(result.resultCode, isNull);
+  });
+
+  test('500 is rejected without result code', () async {
+    final client = MockClient((_) async => http.Response('', 500));
+    final result = await redeemRedirect(client, _url, capturedAt: _now);
+    expect((result as RedeemRejected).status, 500);
+    expect(result.resultCode, isNull);
+  });
+
+  test('any exception is failed', () async {
+    for (final error in <Exception>[
+      const HttpException('x'),
+      const TlsException('x'),
+      const FormatException('x'),
+    ]) {
+      final client = MockClient((_) async => throw error);
+      final result = await redeemRedirect(client, _url, capturedAt: _now);
+      expect(result, isA<RedeemFailed>(), reason: '$error');
+    }
+  });
+
+  test('timeout is failed', () async {
+    final client = MockClient((_) => Completer<http.Response>().future);
+    final result = await redeemRedirect(
+      client,
+      _url,
+      capturedAt: _now,
+      timeout: const Duration(milliseconds: 20),
+    );
+    expect((result as RedeemFailed).error, isA<TimeoutException>());
   });
 }

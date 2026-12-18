@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
@@ -49,17 +48,19 @@ final class RedeemFailed extends RedeemResult {
   final Object error;
 }
 
-/// 原樣 GET [url]（不改網址、不跟轉址）並解析入口頁取得憑證。
+/// 原樣 GET [url]（不改網址、不跟轉址）並解析入口頁取得憑證；送出到讀完 body 合計限時 [timeout]。
 Future<RedeemResult> redeemRedirect(
   http.Client client,
   String url, {
   required DateTime capturedAt,
+  Duration timeout = _redeemTimeout,
 }) async {
-  final request = http.Request('GET', Uri.parse(url))..followRedirects = false;
   try {
-    final response = await http.Response.fromStream(
-      await client.send(request).timeout(_redeemTimeout),
-    ).timeout(_redeemTimeout);
+    final request = http.Request('GET', Uri.parse(url))
+      ..followRedirects = false;
+    final response = await (() async => http.Response.fromStream(
+      await client.send(request),
+    ))().timeout(timeout);
     final status = response.statusCode;
     if (status == 200) {
       final cred = GachaCredential.fromRedirect(
@@ -74,20 +75,23 @@ Future<RedeemResult> redeemRedirect(
       _log.warning('redeem rejected status=200 url=${sanitizeUrl(url)}');
       return const RedeemRejected(status: 200);
     }
-    String? resultCode;
-    final location = response.headers['location'];
-    if (status >= 300 && status < 400 && location != null) {
-      resultCode = request.url.resolve(location).queryParameters['result'];
-    }
+    final resultCode = status >= 300 && status < 400
+        ? _resultCodeOf(request.url, response.headers['location'])
+        : null;
     _log.warning('redeem rejected status=$status result=${resultCode ?? '-'}');
     return RedeemRejected(status: status, resultCode: resultCode);
   } on Exception catch (e, st) {
-    if (e is! http.ClientException &&
-        e is! SocketException &&
-        e is! TimeoutException) {
-      rethrow;
-    }
-    _log.warning('redeem failed url=${sanitizeUrl(url)}', e, st);
+    _log.warning('redeem failed', e, st);
     return RedeemFailed(e);
+  }
+}
+
+/// 從 3xx 的 [location]（相對 [base] 解析）取 `result` 參數；沒有或格式壞掉回 null。
+String? _resultCodeOf(Uri base, String? location) {
+  if (location == null) return null;
+  try {
+    return base.resolve(location).queryParameters['result'];
+  } on FormatException {
+    return null;
   }
 }
