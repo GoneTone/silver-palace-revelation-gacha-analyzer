@@ -582,7 +582,7 @@ class GachaRepository extends Notifier<GachaState> {
       _captureOutcome = null;
       _prefetched = const {};
       final waiting = state.progress;
-      if (ref.mounted && waiting is WaitingForCapture) {
+      if (ref.mounted && session != null && waiting is WaitingForCapture) {
         state = state.copyWith(
           progress: WaitingForCapture(
             neededPools: waiting.neededPools,
@@ -758,7 +758,9 @@ class GachaRepository extends Notifier<GachaState> {
         session = await Future.any<Object?>([start, stop]);
       } catch (e, st) {
         _androidLog.warning('android capture start failed', e, st);
-        throw const _CaptureFailedException(CaptureFailureKind.startFailed);
+        throw _CaptureFailedException(
+          e is CaptureFailure ? e.kind : CaptureFailureKind.startFailed,
+        );
       }
       if (session is! CaptureSession) {
         _androidLog.info('android capture start abandoned');

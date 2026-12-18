@@ -348,6 +348,23 @@ void main() {
     expect(fetcher.fetchedPools, isEmpty);
   });
 
+  test('blocked: cancel does not flash a stopping state', () async {
+    resolver.results.add(
+      () => const LogAccessBlocked(LogAccessUnavailable.noWifi),
+    );
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => waitingOf(c)?.logAccessUnavailable != null);
+    final seen = <UpdateProgress?>[];
+    c.listen(gachaRepositoryProvider, (_, s) => seen.add(s.progress));
+    await repo.cancelCapture();
+    await run;
+    expect(
+      seen.whereType<WaitingForCapture>().where((w) => w.stopping),
+      isEmpty,
+    );
+  });
+
   test('retryLogAccess switches blocked wait to watching', () async {
     final ready = _Ready();
     resolver.results
@@ -517,6 +534,23 @@ void main() {
     expect(
       (progress.error as UpdateErrorCapture).kind,
       CaptureFailureKind.startFailed,
+    );
+    await waitUntil(() => ready.released == 1);
+  });
+
+  test('start failure keeps the capture failure kind', () async {
+    final ready = _Ready();
+    resolver.results.add(ready.outcome);
+    androidCapture.startError = const CaptureFailure(
+      CaptureFailureKind.proxyApply,
+    );
+    final (c, repo) = await setUpRepo();
+    await repo.update();
+
+    final progress = progressOf(c)! as UpdateFailed;
+    expect(
+      (progress.error as UpdateErrorCapture).kind,
+      CaptureFailureKind.proxyApply,
     );
     await waitUntil(() => ready.released == 1);
   });

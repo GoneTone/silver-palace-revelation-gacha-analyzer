@@ -330,4 +330,21 @@ void main() {
       CaptureFailureKind.startFailed,
     );
   });
+
+  test(
+    'capture start throwing synchronously skips the stopping state',
+    () async {
+      final (c, repo) = await setUpRepo(withCapture: _ThrowingCapture());
+      final seen = <UpdateProgress?>[];
+      c.listen(gachaRepositoryProvider, (_, s) => seen.add(s.progress));
+
+      await repo.update();
+
+      expect(
+        seen.whereType<WaitingForCapture>().where((w) => w.stopping),
+        isEmpty,
+      );
+      expect(seen.last, isA<UpdateFailed>());
+    },
+  );
 }

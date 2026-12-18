@@ -47,7 +47,7 @@ sealed class LogAccessOutcome {
   const LogAccessOutcome();
 }
 
-/// 可以讀取系統記錄。
+/// 已取得可以執行 shell 指令的方式。
 final class LogAccessReady extends LogAccessOutcome {
   /// 建立結果。
   LogAccessReady({
@@ -126,7 +126,7 @@ const disableAdbWifiCommand = 'settings put global adb_wifi_enabled 0';
 /// [LogAccessResolver.connectWithRetry] 預設的取消檢查：永不取消。
 bool _never() => false;
 
-/// 依 root → 無線偵錯（Android 11 以上）的順序決定怎麼讀系統記錄。
+/// 依 root → 無線偵錯（Android 11 以上）的順序決定怎麼取得 shell（用來讀瀏覽器錯誤頁）。
 class LogAccessResolver {
   /// 建立 resolver；[makeConnector] 讀出配對金鑰並回傳連線函式（傳入的檢查為 true 後不再試下一個位址）。
   LogAccessResolver({
@@ -173,7 +173,7 @@ class LogAccessResolver {
 
   /// 決定讀取方式；[preferred] 先試，[forceDisableAfterUse] 為 true 時用完一律關閉無線偵錯（剛配對完時）。
   ///
-  /// [abort] 完成時（玩家取消或手動送出）結束 root 授權等待，之後的方式都不再嘗試。
+  /// [abort] 完成時（玩家取消或按完成）結束 root 授權等待，之後的方式都不再嘗試。
   /// 讀取方式之前先找白銀之城：沒裝就不跳 root 授權或打開無線偵錯；查詢失敗不能當成沒裝，照常判斷。
   Future<LogAccessOutcome> resolve({
     LogAccessMethod? preferred,
