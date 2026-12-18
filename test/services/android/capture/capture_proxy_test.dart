@@ -273,7 +273,9 @@ void main() {
       },
     );
     final c = await openClient();
-    c.write('CONNECT login.example.com:443 HTTP/1.1\r\n\r\n');
+    c.write(
+      'GET http://login.example.com/ HTTP/1.1\r\nHost: login.example.com\r\n\r\n',
+    );
     await called.future;
     await proxy.close();
     pending.complete(
@@ -281,8 +283,8 @@ void main() {
     );
     final up = await upstream.connection;
     await up.closed.timeout(const Duration(seconds: 2));
+    expect(up.text, isEmpty);
     await c.closed;
-    expect(c.text, isNot(startsWith('HTTP/1.1 200')));
   });
 
   test('upstream failure returns 502', () async {

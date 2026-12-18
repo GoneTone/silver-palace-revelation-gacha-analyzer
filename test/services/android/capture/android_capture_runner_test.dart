@@ -598,6 +598,111 @@ void main() {
     },
   );
 
+  test('empty proxy read before restore keeps the restore pending', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    t.phone.intercept = (c) => c == getProxyCommand ? Uint8List(0) : null;
+    await session.stop();
+    expect(t.runner.restorePending, isTrue);
+    expect(t.proxies.single.closed, isFalse);
+    expect(t.service.stopCalls, 0);
+  });
+
+  test(
+    'error text read back after restore keeps the restore pending',
+    () async {
+      final t = _Rig(client: MockClient((_) async => _ok()));
+      final session = await t.start();
+      var restored = false;
+      t.phone.intercept = (c) {
+        if (c == restoreProxyCommand(null)) restored = true;
+        return c == getProxyCommand && restored
+            ? utf8.encode(
+                'cmd: Failure calling service settings: Failed transaction',
+              )
+            : null;
+      };
+      await session.stop();
+      expect(t.runner.restorePending, isTrue);
+      expect(t.proxies.single.closed, isFalse);
+      expect(t.service.stopCalls, 0);
+    },
+  );
+
+  test('read back throwing after restore keeps the restore pending', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    var restored = false;
+    t.phone.intercept = (c) {
+      if (c == restoreProxyCommand(null)) restored = true;
+      return c == getProxyCommand && restored
+          ? throw StateError('shell down')
+          : null;
+    };
+    await session.stop();
+    expect(t.runner.restorePending, isTrue);
+    expect(t.proxies.single.closed, isFalse);
+    expect(t.service.stopCalls, 0);
+  });
+
+  test('concurrent retryRestore calls share one attempt', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    t.phone.ignorePut = true;
+    await session.stop();
+    t.phone.ignorePut = false;
+    final before = t.phone.events.length;
+    final results = await Future.wait([
+      t.runner.retryRestore(),
+      t.runner.retryRestore(),
+    ]);
+    expect(results, [true, true]);
+    expect(
+      t.phone.events
+          .sublist(before)
+          .where((e) => e == restoreProxyCommand(null)),
+      hasLength(1),
+    );
+    expect(t.service.stopCalls, 1);
+  });
+
+  test(
+    'start waits for an unfinished stop before reading the original',
+    () async {
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        proxy: '1.2.3.4:8080',
+      );
+      final first = await t.start();
+      unawaited(first.stop());
+      final second = await t.start();
+      expect(t.service.startArgs!['originalProxy'], '1.2.3.4:8080');
+      await second.stop();
+      expect(t.phone.proxy, '1.2.3.4:8080');
+    },
+  );
+
+  test('apply and restore both failing still try the watchdog', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    var stale = false;
+    t.phone.intercept = (c) {
+      if (c == restoreProxyCommand(null)) throw StateError('shell down');
+      if (c != getProxyCommand || stale) return null;
+      if (!t.phone.proxy.startsWith('127.0.0.1:')) return null;
+      stale = true;
+      return utf8.encode('null');
+    };
+    await expectLater(
+      t.start(),
+      throwsA(_failure(CaptureFailureKind.proxyApply)),
+    );
+    expect(t.runner.restorePending, isTrue);
+    expect(
+      t.phone.events.where((e) => e.startsWith("trap '' HUP;")),
+      hasLength(1),
+    );
+  });
+
   test('restore that does not take effect stays pending', () async {
     final t = _Rig(client: MockClient((_) async => _ok()));
     final session = await t.start();

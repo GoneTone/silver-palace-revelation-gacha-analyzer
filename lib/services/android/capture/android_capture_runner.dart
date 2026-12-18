@@ -121,6 +121,8 @@ class AndroidCaptureRunner {
   /// 上一次還原仍待處理時先 [retryRestore]，還是失敗就拒絕啟動：
   /// 否則會把舊的本機代理位址當成玩家原值存下，之後還原回一個已關閉的埠。
   Future<CaptureSession> start(CaptureNotice notice) async {
+    // 上一次的 stop 還沒跑完就讀原值，會讀到舊的本機代理。
+    await _current?._stopped;
     if (restorePending && !await retryRestore()) {
       _log.warning('capture start refused: previous proxy restore pending');
       throw const CaptureFailure(CaptureFailureKind.startFailed);
@@ -211,6 +213,12 @@ class _RunningCapture {
   /// [stop] 的結果，重複呼叫共用。
   Future<void>? _stopped;
 
+  /// 是否已嘗試啟動看門狗。
+  bool _watchdogAttempted = false;
+
+  /// 進行中的 [retryRestore]，同時呼叫共用。
+  Future<bool>? _retrying;
+
   /// 依序執行啟動步驟，失敗丟 [CaptureFailure]（呼叫端負責撤銷）。
   Future<void> begin(CaptureNotice notice) async {
     try {
@@ -245,6 +253,15 @@ class _RunningCapture {
       _log.warning('capture start failed at apply port=$port', e, st);
       throw const CaptureFailure(CaptureFailureKind.proxyApply);
     }
+    await _startWatchdog();
+    _log.info('capture started port=$port');
+    _loop = _monitor();
+  }
+
+  /// 啟動看門狗；失敗只記 log，不影響呼叫端。
+  Future<void> _startWatchdog() async {
+    _watchdogAttempted = true;
+    final port = _proxy!.port;
     try {
       await _systemProxy.startWatchdog(
         port: port,
@@ -254,8 +271,6 @@ class _RunningCapture {
     } catch (e, st) {
       _log.warning('watchdog start failed port=$port', e, st);
     }
-    _log.info('capture started port=$port');
-    _loop = _monitor();
   }
 
   /// 停止監看並依序還原代理、關代理、停服務、關 stream；可重複呼叫。
@@ -282,6 +297,8 @@ class _RunningCapture {
       _log.severe(
         'proxy restore failed, keeping local proxy and service running port=${_proxy?.port}',
       );
+      // apply 失敗時還沒有看門狗；代理已不是本機代理的話看門狗會立刻結束，補啟動無害。
+      if (!_watchdogAttempted) await _startWatchdog();
     }
     try {
       await _loop;
@@ -301,8 +318,12 @@ class _RunningCapture {
     _log.info('capture stopped restorePending=$_restorePending');
   }
 
-  /// 重試還原代理；成功（或不需要）時關本機代理、停服務並回 true。
-  Future<bool> retryRestore() async {
+  /// 重試還原代理；成功（或不需要）時關本機代理、停服務並回 true。同時呼叫共用同一次嘗試。
+  Future<bool> retryRestore() =>
+      _retrying ??= _retryRestore().whenComplete(() => _retrying = null);
+
+  /// [retryRestore] 的實際內容。
+  Future<bool> _retryRestore() async {
     if (!_restorePending) return true;
     if (!await _restore()) {
       _log.severe('proxy restore retry failed port=${_proxy?.port}');

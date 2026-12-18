@@ -111,18 +111,32 @@ class SystemProxyController {
   /// 已不是本機代理（玩家自己改過或早已還原）就不寫入，直接當成已還原；shell 失敗照常丟出。
   Future<bool> restoreIfOurs(int port, String? original) async {
     final ours = '127.0.0.1:$port';
-    if (parseProxyValue(shellText(await _exec(getProxyCommand))) != ours) {
+    if (await _readStrict() != ours) {
       _log.info(
         'proxy no longer points at the local proxy, skip restore port=$port',
       );
       return true;
     }
     await restore(original);
-    if (parseProxyValue(shellText(await _exec(getProxyCommand))) == ours) {
+    if (await _readStrict() == ours) {
       _log.warning('restore not effective port=$port');
       return false;
     }
     return true;
+  }
+
+  /// 讀取代理值供還原判斷；空輸出或不安全的值（多半是 shell 錯誤文字）丟 [SystemProxyException]。
+  ///
+  /// 正常無代理時 `settings get` 會印 `null`；root shell 丟掉 stderr、舊版 `shell:` 把錯誤當輸出，
+  /// 都不能被誤判成「已不是本機代理」而關掉本機代理。
+  Future<String?> _readStrict() async {
+    final raw = shellText(await _exec(getProxyCommand));
+    final value = parseProxyValue(raw);
+    if (raw.trim().isEmpty || (value != null && !isSafeProxyValue(value))) {
+      _log.warning('proxy unreadable outputLength=${raw.length}');
+      throw SystemProxyException('proxy unreadable');
+    }
+    return value;
   }
 
   /// 啟動看門狗，App 意外消失時代理仍會被還原；只能在 [apply] 成功後呼叫。
