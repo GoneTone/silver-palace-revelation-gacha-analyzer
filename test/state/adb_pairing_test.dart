@@ -359,6 +359,16 @@ void main() {
     await expectLater(pending, completes);
   });
 
+  test('a double tap on start setup runs it once', () async {
+    final messages = <String>[];
+    final sub = Logger.root.onRecord.listen((r) => messages.add(r.message));
+    addTearDown(sub.cancel);
+    platform.dev = false;
+    await Future.wait([ctl().startSetup(), ctl().startSetup()]);
+    expect(messages.where((m) => m.startsWith('setup started')), hasLength(1));
+    expect(c.read(adbPairingProvider).devOptionsUndetected, isFalse);
+  });
+
   test('starts at the disclosure page', () {
     expect(phase(), PairingPhase.disclosure);
   });

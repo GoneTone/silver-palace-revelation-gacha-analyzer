@@ -113,6 +113,9 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   /// 從通知欄開 Wi‑Fi 時，收起通知欄（回到前景）那一刻通常還沒連上，只靠回到前景會漏掉。
   Timer? _wifiPoll;
 
+  /// 已按過「開始設定」；連按兩次時第二次忽略。
+  bool _setupStarted = false;
+
   /// 玩家剛從本流程前往懸浮視窗權限設定；回到 App 的下一次 [refresh] 記錄結果後清除。
   bool _overlaySettingsOpened = false;
 
@@ -138,6 +141,8 @@ class AdbPairingController extends Notifier<AdbPairingState> {
 
   /// 玩家在說明頁按「開始設定」。
   Future<void> startSetup() async {
+    if (_setupStarted) return;
+    _setupStarted = true;
     wirelessWasOnAtStart = await _platform.isAdbWifiEnabled();
     _log.info('setup started wirelessWasOn=$wirelessWasOnAtStart');
     // 先查好懸浮視窗權限再離開說明頁，配對步驟的編號才不會先顯示 3 再跳成 4。

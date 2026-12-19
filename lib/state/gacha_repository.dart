@@ -672,11 +672,12 @@ class GachaRepository extends Notifier<GachaState> {
     if (answer == null || answer.isCompleted || _overlayAwaitingReturn) return;
     _overlayAwaitingReturn = true;
     await ref.read(overlayPromptStoreProvider).markAsked();
-    if (_overlayAnswer != answer) return;
+    // 等待途中玩家取消、或回到前景已讓詢問結束時，不再打開設定頁。
+    if (_overlayAnswer != answer || answer.isCompleted) return;
     final opened = await ref
         .read(logAccessPlatformProvider)
         .openOverlaySettings();
-    if (_overlayAnswer != answer) return;
+    if (_overlayAnswer != answer || answer.isCompleted) return;
     _overlayAwaitingReturn = opened;
     if (opened) {
       _androidLog.info('overlay prompt opened settings source=capture');

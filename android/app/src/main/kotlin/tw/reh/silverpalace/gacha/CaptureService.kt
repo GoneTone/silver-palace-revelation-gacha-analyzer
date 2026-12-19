@@ -213,7 +213,13 @@ class CaptureService : Service() {
          * [keepNotification] 只在取得全部卡池後為 true，即擷取完成：最後一則懸浮提示照原本的時間顯示完；其餘情況立刻移除。
          */
         fun stop(context: Context, keepNotification: Boolean = false) {
-            if (keepNotification) CaptureOverlay.finish() else CaptureOverlay.hide()
+            if (keepNotification) {
+                CaptureOverlay.finish()
+            } else {
+                CaptureOverlay.hide()
+                lastToast?.cancel()
+                lastToast = null
+            }
             context.startService(
                 Intent(context, CaptureService::class.java)
                     .setAction(ACTION_STOP)

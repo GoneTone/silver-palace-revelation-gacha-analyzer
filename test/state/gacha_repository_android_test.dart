@@ -1566,6 +1566,27 @@ void main() {
       expect(ready.released, 1);
     });
 
+    test(
+      'a resume while saving the answer does not open settings later',
+      () async {
+        platform.overlay = OverlayPermission.denied;
+        resolver.results.add(_Ready().outcome);
+        final (c, repo) = await setUpRepo();
+        final run = repo.update();
+        await waitUntil(() => asking(c));
+
+        final gate = overlayStore.markGate = Completer<void>();
+        final open = repo.overlayPromptOpenSettings();
+        await repo.overlayPromptReturned();
+        gate.complete();
+        await open;
+        expect(platform.overlaySettingsOpens, 0);
+        await waitUntil(() => androidCapture.starts == 1);
+        sendAllPools();
+        await run;
+      },
+    );
+
     test('a double resume logs the result once', () async {
       final messages = <String>[];
       final sub = Logger.root.onRecord.listen((r) => messages.add(r.message));
