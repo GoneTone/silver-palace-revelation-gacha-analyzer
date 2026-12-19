@@ -43,7 +43,9 @@ class CaptureService : Service() {
         /** logcat 標籤。 */
         private const val TAG = "capture.service"
         /** 擷取通知頻道 ID。 */
-        private const val CHANNEL_ID = "capture"
+        private const val CHANNEL_ID = "capture_v2"
+        /** 舊的低重要性頻道 ID（通知會落在「靜音」區），建立新頻道時一併刪除。 */
+        private const val LEGACY_CHANNEL_ID = "capture"
         /** 前景服務通知 ID。 */
         private const val NOTIFICATION_ID = 4203
         /** Dart 要求開始擷取的 action。 */
@@ -274,12 +276,18 @@ class CaptureService : Service() {
         stoppedByDart = false
         started = true
         running = true
-        getSystemService(NotificationManager::class.java).createNotificationChannel(
+        val manager = getSystemService(NotificationManager::class.java)
+        manager.deleteNotificationChannel(LEGACY_CHANNEL_ID)
+        // 一般重要性才不會落在「靜音」區；不出聲、不震動（提示震動由 announce 另外處理）。
+        manager.createNotificationChannel(
             NotificationChannel(
                 CHANNEL_ID,
                 intent.getStringExtra(EXTRA_CHANNEL_NAME).orEmpty(),
-                NotificationManager.IMPORTANCE_LOW,
-            )
+                NotificationManager.IMPORTANCE_DEFAULT,
+            ).apply {
+                setSound(null, null)
+                enableVibration(false)
+            }
         )
         title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
         text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
@@ -307,6 +315,7 @@ class CaptureService : Service() {
             .setContentTitle(title)
             .setContentText(text)
             .setOngoing(true)
+            .setOnlyAlertOnce(true)
             .setContentIntent(openAppIntent())
             .apply { if (showCancel) addAction(cancelAction()) }
             .build()
@@ -318,6 +327,7 @@ class CaptureService : Service() {
             .setContentTitle(title)
             .setContentText(text)
             .setAutoCancel(true)
+            .setOnlyAlertOnce(true)
             .setContentIntent(openAppIntent())
             .build()
 
