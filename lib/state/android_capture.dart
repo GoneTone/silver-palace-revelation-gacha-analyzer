@@ -84,6 +84,7 @@ class RunnerAndroidCapture implements AndroidCapture {
               ? l.capturePoolReadAll
               : l.capturePoolRead(gachaTypeFor(poolId).resolveName(l));
         },
+        poolReadingText: l.capturePoolReading,
         restorePendingTitle: l.progressRestorePendingTitle,
         restorePendingText: l.captureNotifyAllBody,
       ),

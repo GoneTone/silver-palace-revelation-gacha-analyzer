@@ -1427,6 +1427,10 @@
   "captureNotifyAllBody": "Please return to the app",
   "capturePoolRead": "Obtained: {pool}. You can switch to the next one",
   "capturePoolReadAll": "All pools obtained. Please return to the app",
+  "capturePoolReading": "Reading… please don't switch pools yet",
+  "@capturePoolReading": {
+    "description": "Toast shown in the game right after the gacha connection is blocked, while the app is still reading the link; asks the player not to switch pools yet"
+  },
   "progressCheckingLogAccess": "Getting ready to capture...",
   "progressLogUnavailableTitle": "Can't capture automatically",
   "progressOpenGameHintAndroid": "Open Revelation Records in Silver Palace and switch through every pool in the \"Revelation Type\" dropdown, one at a time. After each switch, wait for the \"obtained\" prompt or a short vibration before switching to the next.",

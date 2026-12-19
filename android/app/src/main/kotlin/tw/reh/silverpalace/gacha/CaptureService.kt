@@ -152,20 +152,31 @@ class CaptureService : Service() {
         /** 提示震動的長度（毫秒）。 */
         private const val ANNOUNCE_VIBRATE_MS = 80L
 
+        /** 最後一則 [announce] 顯示的 Toast，新的提示要先取消它才不會排隊。 */
+        @Volatile
+        private var lastToast: Toast? = null
+
         /**
-         * 顯示純文字 Toast（Android 11 起背景只能顯示純文字）並短震動；失敗只記 log，不影響擷取。
+         * 顯示純文字 Toast（Android 11 起背景只能顯示純文字），並取消上一則還在顯示的 Toast；
+         * [vibrate] 為 true 時另外短震動（Toast 為短時間），否則是不震動的長時間「讀取中」提示。失敗只記 log，不影響擷取。
          * 背景的 App 要標成通知類震動，否則系統不會震。
          */
-        fun announce(context: Context, text: String) {
+        fun announce(context: Context, text: String, vibrate: Boolean = true) {
             val app = context.applicationContext
             try {
                 Handler(Looper.getMainLooper()).post {
                     try {
-                        Toast.makeText(app, text, Toast.LENGTH_SHORT).show()
+                        lastToast?.cancel()
+                        lastToast = Toast.makeText(
+                            app,
+                            text,
+                            if (vibrate) Toast.LENGTH_SHORT else Toast.LENGTH_LONG,
+                        ).also { it.show() }
                     } catch (e: Exception) {
                         Log.w(TAG, "announce toast failed", e)
                     }
                 }
+                if (!vibrate) return
                 val vibrator = app.getSystemService(Vibrator::class.java)
                 val effect = VibrationEffect.createOneShot(ANNOUNCE_VIBRATE_MS, VibrationEffect.DEFAULT_AMPLITUDE)
                 if (Build.VERSION.SDK_INT >= 33) {

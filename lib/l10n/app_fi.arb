@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Palaa sovellukseen",
   "capturePoolRead": "Saatu: {pool}. Voit vaihtaa seuraavaan",
   "capturePoolReadAll": "Kaikki poolit saatu. Palaa sovellukseen",
+  "capturePoolReading": "Luetaan… älä vaihda bannerta vielä",
   "progressCheckingLogAccess": "Valmistellaan sieppausta...",
   "progressLogUnavailableTitle": "Automaattinen sieppaus ei onnistu",
   "progressOpenGameHintAndroid": "Avaa pelissä Silver Palace Revelation Records ja vaihda ”Revelation Type” -pudotusvalikosta yksi kerrallaan jokainen pooli. Odota jokaisen vaihdon jälkeen ”saatu”-ilmoitusta tai lyhyttä värinää, ennen kuin vaihdat seuraavaan.",

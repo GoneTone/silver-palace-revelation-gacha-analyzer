@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Torna all’app",
   "capturePoolRead": "Ottenuto: {pool}. Puoi passare al successivo",
   "capturePoolReadAll": "Tutti i banner ottenuti. Torna all’app",
+  "capturePoolReading": "Lettura in corso… non cambiare ancora banner",
   "progressCheckingLogAccess": "Preparazione dell'acquisizione...",
   "progressLogUnavailableTitle": "Impossibile acquisire automaticamente",
   "progressOpenGameHintAndroid": "Apri Revelation Records in Silver Palace e passa uno alla volta a ogni banner del menu a tendina «Revelation Type». Dopo ogni cambio, attendi l’avviso «ottenuto» o una breve vibrazione prima di passare al successivo.",

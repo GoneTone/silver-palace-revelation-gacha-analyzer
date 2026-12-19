@@ -1423,6 +1423,7 @@
   "captureNotifyAllBody": "请回到 App",
   "capturePoolRead": "已获取：{pool}，可以切下一个",
   "capturePoolReadAll": "已获取全部卡池，请回到 App",
+  "capturePoolReading": "读取中，请先别切换卡池",
   "progressCheckingLogAccess": "正在准备捕获...",
   "progressLogUnavailableTitle": "无法自动捕获",
   "progressOpenGameHintAndroid": "请打开白银之城的破幕记录，依次切换「破幕类型」下拉菜单的每个卡池。切到每个卡池后，看到「已获取」的提示或手机震动一下，再切下一个。",

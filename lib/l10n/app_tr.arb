@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Lütfen uygulamaya dönün",
   "capturePoolRead": "Alındı: {pool}. Sonrakine geçebilirsiniz",
   "capturePoolReadAll": "Tüm afişler alındı. Lütfen uygulamaya dönün",
+  "capturePoolReading": "Okunuyor… lütfen henüz afişi değiştirmeyin",
   "progressCheckingLogAccess": "Yakalama hazırlanıyor...",
   "progressLogUnavailableTitle": "Otomatik yakalama yapılamıyor",
   "progressOpenGameHintAndroid": "Silver Palace oyununda Revelation Records sayfasını açın ve “Revelation Type” açılır menüsündeki her afişe tek tek geçin. Her geçişten sonra, bir sonrakine geçmeden önce “alındı” bildirimini veya kısa bir titreşimi bekleyin.",

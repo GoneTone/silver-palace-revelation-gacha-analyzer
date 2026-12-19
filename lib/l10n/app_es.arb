@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Vuelve a la aplicación",
   "capturePoolRead": "Obtenida: {pool}. Puedes pasar a la siguiente",
   "capturePoolReadAll": "Todas las bandas obtenidas. Vuelve a la aplicación",
+  "capturePoolReading": "Leyendo… no cambies de banner todavía",
   "progressCheckingLogAccess": "Preparando la captura...",
   "progressLogUnavailableTitle": "No se puede capturar automáticamente",
   "progressOpenGameHintAndroid": "Abre Registros de Revelaciones en Palacio Argenta y cambia una por una cada banda del desplegable «Tipo de Revelación». Tras cada cambio, espera el aviso de «obtenida» o una vibración breve antes de pasar a la siguiente.",

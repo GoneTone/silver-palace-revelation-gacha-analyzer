@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Gå tillbaka till appen",
   "capturePoolRead": "Hämtad: {pool}. Du kan byta till nästa",
   "capturePoolReadAll": "Alla banners hämtade. Gå tillbaka till appen",
+  "capturePoolReading": "Läser… byt inte banner ännu",
   "progressCheckingLogAccess": "Förbereder avlyssning...",
   "progressLogUnavailableTitle": "Det går inte att avlyssna automatiskt",
   "progressOpenGameHintAndroid": "Öppna Revelation Records i Silver Palace och byt en i taget mellan alla banners i rullgardinsmenyn ”Revelation Type”. Efter varje byte väntar du på meddelandet ”hämtad” eller en kort vibration innan du byter till nästa.",

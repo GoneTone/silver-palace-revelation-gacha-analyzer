@@ -62,6 +62,9 @@ class _FakeService extends CaptureServicePlatform {
   /// 收到的遊戲內提示文字。
   final announces = <String>[];
 
+  /// 與 [announces] 對應的是否震動。
+  final announceVibrates = <bool>[];
+
   /// 事件記錄（與指令共用時間軸）。
   List<String> events;
 
@@ -90,7 +93,10 @@ class _FakeService extends CaptureServicePlatform {
   }) async => updates.add('$title|$text|$showCancel');
 
   @override
-  Future<void> announce(String text) async => announces.add(text);
+  Future<void> announce(String text, {bool vibrate = true}) async {
+    announces.add(text);
+    announceVibrates.add(vibrate);
+  }
 
   @override
   Future<void> stop({bool keepNotification = false}) async {
@@ -305,6 +311,7 @@ const _notice = CaptureNotice(
   text: 'x',
   cancelLabel: 'c',
   poolReadText: _readText,
+  poolReadingText: 'reading',
   restorePendingTitle: 'pending',
   restorePendingText: 'back',
 );
@@ -1285,6 +1292,63 @@ void main() {
     expect(calls, 3);
     await session.stop();
     expect(t.service.announces, ['read:2001']);
+  });
+
+  test('a blocked connect shows the reading toast without vibration', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    t.blocked!();
+    expect(t.service.announces, ['reading']);
+    expect(t.service.announceVibrates, [false]);
+    await session.stop();
+  });
+
+  test('repeated blocks during a burst show the reading toast once', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    t.blocked!();
+    t.blocked!();
+    expect(t.service.announces, ['reading']);
+    await session.stop();
+  });
+
+  test('a block after a read starts a new reading toast', () async {
+    final u = _dump([_url('t1')]);
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+      rounds: [Uint8List(0), u],
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    t.blocked!();
+    await session.credentials.first;
+    expect(t.service.announces, ['reading', 'read:2001']);
+    expect(t.service.announceVibrates, [false, true]);
+    t.blocked!();
+    expect(t.service.announces, ['reading', 'read:2001', 'reading']);
+    expect(t.service.announceVibrates, [false, true, false]);
+    await session.stop();
+  });
+
+  test('no reading toast after the run stops', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    await session.stop();
+    t.blocked!();
+    expect(t.service.announces, isEmpty);
   });
 
   test('unknown pool_id is not announced', () async {

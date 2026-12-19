@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "กรุณากลับไปที่แอป",
   "capturePoolRead": "ได้รับแล้ว: {pool} สลับไปตู้ถัดไปได้",
   "capturePoolReadAll": "ได้รับครบทุกตู้แล้ว กรุณากลับไปที่แอป",
+  "capturePoolReading": "กำลังอ่าน… อย่าเพิ่งสลับตู้",
   "progressCheckingLogAccess": "กำลังเตรียมการดักจับ...",
   "progressLogUnavailableTitle": "ดักจับอัตโนมัติไม่ได้",
   "progressOpenGameHintAndroid": "เปิดประวัติเปิดม่านความจริงใน Silver Palace แล้วสลับทีละตู้ในเมนู \"ประเภทการเปิดม่านความจริง\" หลังสลับแต่ละตู้ ให้รอข้อความ \"ได้รับแล้ว\" หรือโทรศัพท์สั่นเบา ๆ ก่อนสลับไปตู้ถัดไป",

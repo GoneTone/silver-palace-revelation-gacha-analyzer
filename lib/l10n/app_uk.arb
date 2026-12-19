@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Поверніться до застосунку",
   "capturePoolRead": "Отримано: {pool}. Можна перемкнутися на наступний",
   "capturePoolReadAll": "Усі банери отримано. Поверніться до застосунку",
+  "capturePoolReading": "Читання… поки не перемикайте банер",
   "progressCheckingLogAccess": "Підготовка перехоплення...",
   "progressLogUnavailableTitle": "Автоматичне перехоплення неможливе",
   "progressOpenGameHintAndroid": "Відкрийте в грі Silver Palace Revelation Records і по одному перемикайте кожен банер у спадному списку «Revelation Type». Після кожного перемикання дочекайтеся сповіщення «отримано» або короткої вібрації, перш ніж переходити до наступного.",

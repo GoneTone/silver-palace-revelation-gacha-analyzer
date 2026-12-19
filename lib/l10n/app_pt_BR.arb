@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Volte ao app",
   "capturePoolRead": "Obtido: {pool}. Você pode passar para o próximo",
   "capturePoolReadAll": "Todos os banners obtidos. Volte ao app",
+  "capturePoolReading": "Lendo… não troque de banner ainda",
   "progressCheckingLogAccess": "Preparando a captura...",
   "progressLogUnavailableTitle": "Não é possível capturar automaticamente",
   "progressOpenGameHintAndroid": "Abra o Histórico de Revelações em Palácio de Prata e troque, uma a uma, cada bandeira do menu \"Tipo da Revelação\". Depois de cada troca, aguarde o aviso de \"obtido\" ou uma vibração curta antes de passar para a próxima.",

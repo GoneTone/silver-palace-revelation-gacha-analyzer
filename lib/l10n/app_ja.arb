@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "アプリに戻ってください",
   "capturePoolRead": "取得しました：{pool}。次へ切り替えられます",
   "capturePoolReadAll": "すべての撃幕を取得しました。アプリに戻ってください",
+  "capturePoolReading": "読み取り中…まだカードプールを切り替えないでください",
   "progressCheckingLogAccess": "キャプチャの準備をしています...",
   "progressLogUnavailableTitle": "自動でキャプチャできません",
   "progressOpenGameHintAndroid": "シルバーパレスの撃幕履歴を開き、「撃幕タイプ」のプルダウンで各カードプールを順番に切り替えてください。切り替えたら、「取得しました」の表示かスマホの振動を確認してから次へ切り替えてください。",

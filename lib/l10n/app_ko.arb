@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "앱으로 돌아와 주세요",
   "capturePoolRead": "확보함: {pool}. 다음으로 전환해도 됩니다",
   "capturePoolReadAll": "모든 카드 풀을 확보했습니다. 앱으로 돌아와 주세요",
+  "capturePoolReading": "읽는 중… 아직 배너를 전환하지 마세요",
   "progressCheckingLogAccess": "캡처를 준비하는 중...",
   "progressLogUnavailableTitle": "자동으로 캡처할 수 없습니다",
   "progressOpenGameHintAndroid": "실버 팰리스에서 개막 기록을 열고 \"개막 유형\" 드롭다운의 카드 풀을 하나씩 차례로 전환하세요. 전환할 때마다 \"확보했습니다\" 안내가 보이거나 휴대전화가 짧게 진동하면 다음으로 전환하세요.",

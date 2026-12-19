@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Вратите се у апликацију",
   "capturePoolRead": "Добијено: {pool}. Можете прећи на следећи",
   "capturePoolReadAll": "Сви банери су добијени. Вратите се у апликацију",
+  "capturePoolReading": "Читање… још не мењајте банер",
   "progressCheckingLogAccess": "Припрема пресретања...",
   "progressLogUnavailableTitle": "Аутоматско пресретање није могуће",
   "progressOpenGameHintAndroid": "У игри Silver Palace отворите Revelation Records и у падајућем менију „Revelation Type“ један по један пребацујте сваки банер. После сваког пребацивања сачекајте обавештење „добијено“ или кратку вибрацију пре него што пређете на следећи.",

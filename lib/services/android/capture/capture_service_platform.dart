@@ -76,8 +76,9 @@ class CaptureServicePlatform {
   }) =>
       _call('update', {'title': title, 'text': text, 'showCancel': showCancel});
 
-  /// 在遊戲上方顯示純文字 Toast 並短震動，提示玩家這個卡池已讀到。
-  Future<void> announce(String text) => _call('announce', {'text': text});
+  /// 在遊戲上方顯示純文字 Toast，[vibrate] 為 true 時再短震動一下；新的提示會取代還在顯示的上一則。
+  Future<void> announce(String text, {bool vibrate = true}) =>
+      _call('announce', {'text': text, 'vibrate': vibrate});
 
   /// 讀取系統的全域代理原始值（`Settings.Global.HTTP_PROXY`），不需權限；沒設定時為 null。
   ///

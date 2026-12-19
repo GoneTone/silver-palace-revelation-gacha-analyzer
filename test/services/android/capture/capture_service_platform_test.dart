@@ -56,7 +56,19 @@ void main() {
     await CaptureServicePlatform().announce('Read: Limited');
 
     expect(received!.method, 'announce');
-    expect(received!.arguments, {'text': 'Read: Limited'});
+    expect(received!.arguments, {'text': 'Read: Limited', 'vibrate': true});
+  });
+
+  test('announce can skip the vibration', () async {
+    MethodCall? received;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      received = call;
+      return null;
+    });
+
+    await CaptureServicePlatform().announce('Reading', vibrate: false);
+
+    expect(received!.arguments, {'text': 'Reading', 'vibrate': false});
   });
 
   test('start returns false on platform exception', () async {

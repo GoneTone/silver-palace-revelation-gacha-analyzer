@@ -237,6 +237,15 @@ void main() {
     expect(runner.notice!.poolReadText('3001'), '已取得全部卡池，請回到 App');
   });
 
+  test('poolReadingText asks to wait in the app language', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001'},
+    );
+    expect(runner.notice!.poolReadingText, '讀取中，請先別切換卡池');
+  });
+
   test('poolReadText names the pool in the app language', () async {
     final capture = make();
     await capture.start(

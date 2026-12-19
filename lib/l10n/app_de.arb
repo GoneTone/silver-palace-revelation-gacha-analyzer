@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Bitte kehre zur App zurück",
   "capturePoolRead": "Erhalten: {pool}. Du kannst zum nächsten wechseln",
   "capturePoolReadAll": "Alle Banner erhalten. Bitte kehre zur App zurück",
+  "capturePoolReading": "Wird gelesen… bitte noch nicht den Banner wechseln",
   "progressCheckingLogAccess": "Erfassung wird vorbereitet...",
   "progressLogUnavailableTitle": "Automatische Erfassung nicht möglich",
   "progressOpenGameHintAndroid": "Öffne in Silver Palace das Enthüllungsprotokoll und wähle im Dropdown „Enthüllungstyp“ nacheinander jedes Banner aus. Warte nach jedem Wechsel auf den Hinweis „erhalten“ oder eine kurze Vibration, bevor du zum nächsten wechselst.",

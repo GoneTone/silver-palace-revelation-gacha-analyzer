@@ -36,6 +36,7 @@ class CaptureNotice {
     required this.text,
     required this.cancelLabel,
     required this.poolReadText,
+    required this.poolReadingText,
     required this.restorePendingTitle,
     required this.restorePendingText,
   });
@@ -54,6 +55,9 @@ class CaptureNotice {
 
   /// 讀到某卡池的新網址時，遊戲內提示的文字（參數為 `pool_id`）。
   final String Function(String poolId) poolReadText;
+
+  /// 抽卡網域被擋、還在讀網址時，遊戲內提示的文字（請玩家先別切換卡池）。
+  final String poolReadingText;
 
   /// 擷取停止後代理還原失敗時的通知標題。
   final String restorePendingTitle;
@@ -509,6 +513,13 @@ class _RunningCapture {
 
   /// 抽卡網域被擋：喚醒迴圈並（重新）開始連續讀畫面，直到讀到網址或逾 [AndroidCaptureRunner.blockedBurst]。
   void _onBlocked() {
+    final now = _r._now();
+    final until = _burstUntil;
+    final startsBurst = until == null || !now.isBefore(until);
+    if (startsBurst && !_halted) {
+      _monitorLog.info('announce reading');
+      unawaited(_r.service.announce(_notice.poolReadingText, vibrate: false));
+    }
     _burstUntil = _r._now().add(_r.blockedBurst);
     _wake();
   }

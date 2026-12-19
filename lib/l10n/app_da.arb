@@ -1427,6 +1427,7 @@
   "captureNotifyAllBody": "Gå tilbage til appen",
   "capturePoolRead": "Hentet: {pool}. Du kan skifte til den næste",
   "capturePoolReadAll": "Alle puljer hentet. Gå tilbage til appen",
+  "capturePoolReading": "Læser… skift ikke banner endnu",
   "progressCheckingLogAccess": "Gør klar til opsnapning...",
   "progressLogUnavailableTitle": "Kan ikke opsnappe automatisk",
   "progressOpenGameHintAndroid": "Åbn Revelation Records i Silver Palace, og skift gennem hver pulje i rullemenuen “Revelation Type” én ad gangen. Vent efter hvert skift på beskeden “hentet” eller en kort vibration, før du skifter til den næste.",
