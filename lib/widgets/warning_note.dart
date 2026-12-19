@@ -19,8 +19,12 @@ class WarningNote extends StatelessWidget {
     final color = theme.gacha.stateWarning;
     return Row(
       mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(Icons.info_outline, size: 16, color: color),
+        Padding(
+          padding: const EdgeInsets.only(top: 1),
+          child: Icon(Icons.info_outline, size: 16, color: color),
+        ),
         const SizedBox(width: AppSpacing.xs),
         Flexible(
           child: Text(

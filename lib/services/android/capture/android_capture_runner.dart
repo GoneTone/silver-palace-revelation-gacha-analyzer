@@ -62,6 +62,18 @@ class CaptureNotice {
   final String restorePendingText;
 }
 
+/// 監看一輪的結果。
+enum _RoundOutcome {
+  /// 指令失敗。
+  shellFailed,
+
+  /// 沒讀到新的 ticket。
+  nothingNew,
+
+  /// 讀到新的 ticket。
+  newTicket,
+}
+
 /// 把代理、前景服務、錯誤頁監看與兌換串成一個 [CaptureSession]。
 class AndroidCaptureRunner {
   /// 建立執行器；[startProxy]、[now] 供測試注入。
@@ -528,10 +540,15 @@ class _RunningCapture {
   Future<void> _monitor() async {
     try {
       while (!_halted) {
-        final found = await _round();
+        final deadline = _burstUntil;
+        final outcome = await _round();
         if (_halted) break;
-        if (found) _burstUntil = null;
-        final until = _burstUntil;
+        // 讀到新 ticket 才結束連讀；連讀期間又被擋（deadline 變了）則保留新的。
+        if (outcome == _RoundOutcome.newTicket && _burstUntil == deadline) {
+          _burstUntil = null;
+        }
+        // shell 失敗要照一般間隔重試，避免連續失敗瞬間累積到上限。
+        final until = outcome == _RoundOutcome.shellFailed ? null : _burstUntil;
         if (until != null && _r._now().isBefore(until)) {
           _wakePending = false;
           continue;
@@ -553,8 +570,9 @@ class _RunningCapture {
     unawaited(_r.service.announce(_notice.poolReadText(poolId)));
   }
 
-  /// 一輪：執行監看指令、讀出網址、兌換新的 ticket；有讀到網址回 true。
-  Future<bool> _round() async {
+  /// 一輪：執行監看指令、讀出網址、兌換新的 ticket；回傳這輪的結果。
+  Future<_RoundOutcome> _round() async {
+    var outcome = _RoundOutcome.nothingNew;
     final String dump;
     try {
       dump = shellText(await _exec(monitorCommand));
@@ -569,7 +587,7 @@ class _RunningCapture {
       if (_shellFailures >= _r.maxShellFailures) {
         _fail(CaptureFailureKind.interrupted);
       }
-      return false;
+      return _RoundOutcome.shellFailed;
     }
     final urls = redirectUrlsFromDump(dump);
     if (urls == null) {
@@ -580,11 +598,11 @@ class _RunningCapture {
           'monitor output unparsable count=$_unparsableRounds length=${dump.length}',
         );
       }
-      return false;
+      return outcome;
     }
     _unparsableRounds = 0;
     for (final url in urls) {
-      if (_halted) return true;
+      if (_halted) return outcome;
       final ticket = ticketOf(url);
       final poolId = Uri.parse(url).queryParameters['pool_id'] ?? '-';
       if (ticket == null || ticket.isEmpty) {
@@ -594,7 +612,10 @@ class _RunningCapture {
         continue;
       }
       if (_redeemed.contains(ticket)) continue;
-      if (_announced.add(ticket)) _announce(poolId);
+      if (_announced.add(ticket)) {
+        outcome = _RoundOutcome.newTicket;
+        _announce(poolId);
+      }
       final attempt = _attempts[ticket] = (_attempts[ticket] ?? 0) + 1;
       if (attempt == 1) _monitorLog.info('redirect found pool_id=$poolId');
       if (attempt >= _maxRedeemAttempts) _redeemed.add(ticket);
@@ -622,6 +643,6 @@ class _RunningCapture {
           );
       }
     }
-    return urls.isNotEmpty;
+    return outcome;
   }
 }

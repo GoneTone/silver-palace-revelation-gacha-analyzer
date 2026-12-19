@@ -1207,6 +1207,45 @@ void main() {
     },
   );
 
+  test('a stale redeemed url does not end the burst', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+      rounds: [
+        _dump([_url('t1')]),
+        _dump([_url('t1')]),
+        Uint8List(0),
+        _dump([_url('t2')]),
+      ],
+    );
+    final session = await t.start();
+    final got = session.credentials.take(2).toList();
+    await t.phone.monitorReached(1);
+    await pumpEventQueue(times: 50);
+    t.blocked!();
+    expect(await got.timeout(const Duration(seconds: 5)), hasLength(2));
+    await session.stop();
+  });
+
+  test(
+    'a shell failure during the burst goes back to normal polling',
+    () async {
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        pollInterval: const Duration(hours: 1),
+        rounds: [Uint8List(0), null],
+      );
+      final session = await t.start();
+      await t.phone.monitorReached(1);
+      t.blocked!();
+      await t.phone.monitorReached(2).timeout(const Duration(seconds: 5));
+      await pumpEventQueue(times: 50);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(t.phone.monitorCalls, 2);
+      await session.stop();
+    },
+  );
+
   test('the burst ends after its window and polling sleeps again', () async {
     final t = _Rig(
       client: MockClient((_) async => _ok()),
