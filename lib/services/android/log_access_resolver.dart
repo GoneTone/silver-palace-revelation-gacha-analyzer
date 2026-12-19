@@ -420,11 +420,15 @@ class LogAccessResolver {
         forceDisableAfterUse: forceDisableAfterUse,
       );
     }
+    // 用到一半無線偵錯被關掉時 App 會自己重開來連回去，這種情況用完也要關回去。
+    var reEnabled = false;
     final client = AdbShellClient(
       connect: await makeConnector(isAborted),
       rediscover: () async {
         if (!await platform.isAdbWifiEnabled()) {
-          await platform.setAdbWifiEnabled(true);
+          final ok = await platform.setAdbWifiEnabled(true);
+          _log.info('wireless debugging turned off during use, re-enabled=$ok');
+          if (ok) reEnabled = true;
         }
         return discoverConnectPorts();
       },
@@ -456,7 +460,7 @@ class LogAccessResolver {
       healthChanges: client.healthChanges,
       release: () async {
         await client.close();
-        if (wasOn && !forceDisableAfterUse) return false;
+        if (wasOn && !forceDisableAfterUse && !reEnabled) return false;
         if (await platform.setAdbWifiEnabled(false)) return false;
         _log.info('wireless debugging left on: no permission to turn it off');
         return true;

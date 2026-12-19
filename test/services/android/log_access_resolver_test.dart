@@ -107,8 +107,15 @@ class _Session implements AdbSession {
   final commands = <String>[];
   bool closed = false;
 
+  /// 接下來要失敗的指令數（模擬無線偵錯被關掉、連線斷了）。
+  int failures = 0;
+
   @override
   Future<Uint8List> shell(String command) async {
+    if (failures > 0) {
+      failures--;
+      throw StateError('connection lost');
+    }
     commands.add(command);
     return Uint8List.fromList(utf8.encode(command == 'id' ? 'uid=2000' : ''));
   }
@@ -548,6 +555,26 @@ void main() {
     expect(await kept.release(), isFalse);
     expect(platform.adbWifiWrites, isEmpty);
   });
+
+  test(
+    'release turns off wifi debugging that was turned back on to reconnect',
+    () {
+      fakeAsync((async) {
+        platform.adbWifiOn = true;
+        LogAccessReady? r;
+        resolver().resolve().then((v) => r = v as LogAccessReady);
+        async.flushMicrotasks();
+        platform.adbWifiOn = false;
+        session.failures = 2;
+        r!.exec('settings get global http_proxy');
+        async.elapse(const Duration(minutes: 1));
+        expect(platform.adbWifiWrites, [true]);
+        r!.release();
+        async.flushMicrotasks();
+        expect(platform.adbWifiWrites, [true, false]);
+      });
+    },
+  );
 
   test('forceDisableAfterUse turns it off even if it was on', () async {
     platform.adbWifiOn = true;
