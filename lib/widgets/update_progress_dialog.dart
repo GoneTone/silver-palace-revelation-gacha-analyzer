@@ -96,9 +96,20 @@ class UpdateProgressDialog extends ConsumerWidget {
           label: Text(l.actionCancel),
         ),
       ],
-      WaitingForCapture(:final restorePending, :final restoreRetrying)
+      WaitingForCapture(
+        :final restorePending,
+        :final restoreRetrying,
+        :final restoreRetryFailed,
+      )
           when restorePending =>
         [
+          // 重試失敗過才給「關閉」：無線偵錯或 root 已失效時玩家才不會卡在這裡。
+          if (restoreRetryFailed)
+            TextButton.icon(
+              onPressed: restoreRetrying ? null : r.closeRestorePending,
+              icon: const Icon(Icons.close, size: 18),
+              label: Text(l.actionClose),
+            ),
           FilledButton.icon(
             onPressed: restoreRetrying ? null : r.retryRestore,
             icon: const Icon(Icons.refresh, size: 18),
@@ -299,14 +310,18 @@ class _Body extends StatelessWidget {
           Text(l.progressPreparingHint),
         ],
       ),
-      WaitingForCapture(:final restorePending, :final restoreRetryFailed)
+      WaitingForCapture(
+        :final restorePending,
+        :final restoreRetrying,
+        :final restoreRetryFailed,
+      )
           when restorePending =>
         Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l.progressRestorePendingBody),
-            if (restoreRetryFailed) ...[
+            if (restoreRetryFailed && !restoreRetrying) ...[
               const SizedBox(height: AppSpacing.s),
               Text(
                 l.progressRestoreRetryFailed,

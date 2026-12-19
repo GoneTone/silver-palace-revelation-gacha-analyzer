@@ -120,6 +120,9 @@ const revokeWriteSecureSettingsCommand =
 /// 透過 shell 關閉無線偵錯（解除配對收回權限後，App 自己已經不能關，交給 shell 做；會中斷目前連線）。
 const disableAdbWifiCommand = 'settings put global adb_wifi_enabled 0';
 
+/// 能擷取的最低 Android 版本（8.0）：前景服務與震動用的 API 從這版才有，再舊的即使 root 也不支援。
+const _minCaptureSdk = 26;
+
 /// [LogAccessResolver.connectWithRetry] 預設的取消檢查：永不取消。
 bool _never() => false;
 
@@ -171,12 +174,17 @@ class LogAccessResolver {
   /// 決定讀取方式；[preferred] 先試，[forceDisableAfterUse] 為 true 時用完一律關閉無線偵錯（剛配對完時）。
   ///
   /// [abort] 完成時（玩家取消或按完成）結束 root 授權等待，之後的方式都不再嘗試。
-  /// 讀取方式之前先找白銀之城：沒裝就不跳 root 授權或打開無線偵錯；查詢失敗不能當成沒裝，照常判斷。
+  /// Android 8 以下一律不支援。讀取方式之前先找白銀之城：沒裝就不跳 root 授權或打開無線偵錯；查詢失敗不能當成沒裝，照常判斷。
   Future<LogAccessOutcome> resolve({
     LogAccessMethod? preferred,
     bool forceDisableAfterUse = false,
     Future<void>? abort,
   }) async {
+    final sdk = await platform.sdkInt();
+    if (sdk < _minCaptureSdk) {
+      _log.info('log access blocked reason=unsupported sdk=$sdk');
+      return const LogAccessBlocked(LogAccessUnavailable.unsupported);
+    }
     final sw = Stopwatch()..start();
     var finished = false;
     var aborted = false;

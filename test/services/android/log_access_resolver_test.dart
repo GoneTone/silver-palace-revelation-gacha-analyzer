@@ -450,6 +450,27 @@ void main() {
     expect(r.method, LogAccessMethod.root);
   });
 
+  test('android 7 is unsupported even with root', () async {
+    // 擷取用的前景服務與震動 API 要 Android 8 以上才有。
+    platform.sdk = 25;
+    root
+      ..present = true
+      ..granted = true;
+    final r = await resolver().resolve() as LogAccessBlocked;
+    expect(r.reason, LogAccessUnavailable.unsupported);
+    expect(root.verifies, 0);
+    expect(platform.adbWifiWrites, isEmpty);
+  });
+
+  test('android 8 with root still works', () async {
+    platform.sdk = 26;
+    root
+      ..present = true
+      ..granted = true;
+    final r = await resolver().resolve() as LogAccessReady;
+    expect(r.method, LogAccessMethod.root);
+  });
+
   group('game detection', () {
     test('no game: blocked before asking for root', () async {
       root

@@ -36,6 +36,9 @@ class _Repo extends GachaRepository {
   /// finishCapture 被呼叫的次數。
   int finishes = 0;
 
+  /// closeRestorePending 被呼叫的次數。
+  int restoreCloses = 0;
+
   @override
   GachaState build() => GachaState(progress: _progress, isBootstrapping: false);
 
@@ -47,6 +50,9 @@ class _Repo extends GachaRepository {
 
   @override
   void finishCapture() => finishes++;
+
+  @override
+  void closeRestorePending() => restoreCloses++;
 
   @override
   Future<void> cancelCapture() async {
@@ -235,7 +241,7 @@ void main() {
     );
     expect(
       find.text(
-        '這台裝置無法自動擷取破幕紀錄（需要 Android 11 以上，或已 root）。請在電腦版擷取後，透過雲端同步在手機上查看。',
+        '這台裝置無法自動擷取破幕紀錄（需要 Android 11 以上，或 Android 8 以上且已 root）。請在電腦版擷取後，透過雲端同步在手機上查看。',
       ),
       findsOneWidget,
     );
@@ -662,6 +668,7 @@ void main() {
       expect(find.text(l.progressRestorePendingTitle), findsOneWidget);
       expect(find.text(l.progressRestorePendingBody), findsOneWidget);
       expect(find.text(l.progressRestoreRetryFailed), findsNothing);
+      expect(find.text(l.actionClose), findsNothing);
       expect(find.text(l.actionCancel), findsNothing);
       expect(find.text(l.progressCaptureFinish), findsNothing);
       expect(find.byType(LinearProgressIndicator), findsNothing);
@@ -693,7 +700,15 @@ void main() {
       expect(tester.widget<ButtonStyleButton>(button).onPressed, isNull);
     });
 
-    testWidgets('failed retry shows the hint', (tester) async {
+    /// 動作列上文字為 [text] 的按鈕。
+    Finder button(String text) => find.ancestor(
+      of: find.text(text),
+      matching: find.bySubtype<ButtonStyleButton>(),
+    );
+
+    testWidgets('failed retry shows the hint with close and retry', (
+      tester,
+    ) async {
       final l = await pump(
         tester,
         const WaitingForCapture(
@@ -704,11 +719,36 @@ void main() {
         ),
       );
       expect(find.text(l.progressRestoreRetryFailed), findsOneWidget);
-      final button = find.ancestor(
-        of: find.text(l.progressRestoreRetry),
-        matching: find.bySubtype<ButtonStyleButton>(),
+      final retry = button(l.progressRestoreRetry);
+      final close = button(l.actionClose);
+      expect(tester.widget<ButtonStyleButton>(retry).onPressed, isNotNull);
+      expect(tester.widget<ButtonStyleButton>(close).onPressed, isNotNull);
+      expect(
+        tester.getTopLeft(close).dx,
+        lessThan(tester.getTopLeft(retry).dx),
       );
-      expect(tester.widget<ButtonStyleButton>(button).onPressed, isNotNull);
+      await tester.tap(close);
+      expect(repo.restoreCloses, 1);
+    });
+
+    testWidgets('retrying after a failure disables close and retry', (
+      tester,
+    ) async {
+      final l = await pump(
+        tester,
+        const WaitingForCapture(
+          neededPools: _pools,
+          stopping: true,
+          restorePending: true,
+          restoreRetrying: true,
+          restoreRetryFailed: true,
+        ),
+      );
+      final retry = button(l.progressRestoreRetry);
+      final close = button(l.actionClose);
+      expect(tester.widget<ButtonStyleButton>(retry).onPressed, isNull);
+      expect(tester.widget<ButtonStyleButton>(close).onPressed, isNull);
+      expect(find.text(l.progressRestoreRetryFailed), findsNothing);
     });
 
     for (final (viewName, size) in [
@@ -716,28 +756,36 @@ void main() {
       ('a landscape phone', _landscape),
       ('a desktop window', _desktop),
     ]) {
-      testWidgets('restore pending fits $viewName without overflow', (
-        tester,
-      ) async {
-        final l = await pump(
-          tester,
-          const WaitingForCapture(
-            neededPools: _pools,
-            stopping: true,
-            restorePending: true,
-            restoreRetryFailed: true,
-          ),
-          size: size,
+      for (final locale in const [Locale('zh', 'Hant'), Locale('de')]) {
+        testWidgets(
+          'restore pending fits $viewName in $locale without overflow',
+          (tester) async {
+            final l = await pump(
+              tester,
+              const WaitingForCapture(
+                neededPools: _pools,
+                stopping: true,
+                restorePending: true,
+                restoreRetryFailed: true,
+              ),
+              size: size,
+              locale: locale,
+            );
+            expect(tester.takeException(), isNull);
+            expect(
+              find.text(l.progressRestoreRetry).hitTestable(),
+              findsOneWidget,
+            );
+            expect(find.text(l.actionClose).hitTestable(), findsOneWidget);
+            await tester.ensureVisible(find.text(l.progressRestoreRetryFailed));
+            await tester.pump();
+            expect(
+              find.text(l.progressRestoreRetryFailed).hitTestable(),
+              findsOneWidget,
+            );
+          },
         );
-        expect(tester.takeException(), isNull);
-        expect(find.text(l.progressRestoreRetry).hitTestable(), findsOneWidget);
-        await tester.ensureVisible(find.text(l.progressRestoreRetryFailed));
-        await tester.pump();
-        expect(
-          find.text(l.progressRestoreRetryFailed).hitTestable(),
-          findsOneWidget,
-        );
-      });
+      }
     }
   });
 }

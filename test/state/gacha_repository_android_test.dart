@@ -774,6 +774,22 @@ void main() {
       expect(progressOf(c), isNull);
     });
 
+    test('a retry after a failure keeps close shown but ignored', () async {
+      final (c, repo, ready, run) = await reachPending();
+      androidCapture.retryResults.add(false);
+      await repo.retryRestore();
+      final gate = androidCapture.retryGate = Completer<void>();
+      final retry = repo.retryRestore();
+      await waitUntil(() => waitingOf(c)!.restoreRetrying);
+      expect(waitingOf(c)!.restoreRetryFailed, isTrue);
+      repo.closeRestorePending();
+      expect(ready.released, 0);
+      gate.complete();
+      await retry;
+      await run;
+      expect(ready.released, 1);
+    });
+
     test('close does nothing before a retry has failed', () async {
       final (c, repo, ready, run) = await reachPending();
       repo.closeRestorePending();

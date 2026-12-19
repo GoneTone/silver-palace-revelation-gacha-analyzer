@@ -984,7 +984,12 @@ class GachaRepository extends Notifier<GachaState> {
       return;
     }
     _restoreRetrying = true;
-    _showRestorePending(retrying: true);
+    final before = state.progress;
+    // 失敗過的狀態留著，重試期間「關閉」才會照樣顯示（只是不能按）。
+    _showRestorePending(
+      retrying: true,
+      failed: before is WaitingForCapture && before.restoreRetryFailed,
+    );
     var ok = false;
     try {
       ok = await retry();
