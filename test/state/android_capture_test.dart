@@ -225,13 +225,13 @@ void main() {
         neededPools: {'2001', '1001'},
       );
       final zh = await AppLocalizations.delegate.load(const Locale('zh'));
-      for (final p in ['2001', '1001']) {
-        expect(
-          runner.notice!.poolRead(p),
-          zh.capturePoolRead(gachaTypeFor(p).resolveName(zh)),
-        );
-      }
+      String named(String p) =>
+          zh.capturePoolRead(gachaTypeFor(p).resolveName(zh));
+      expect(runner.notice!.poolRead('2001'), named('2001'));
       capture.updateProgress(needed: {'2001', '1001'}, obtained: {'2001'});
+      expect(runner.allReads, isEmpty);
+      // 帳號已確認、只剩一個卡池時讀到最後一個，仍只報卡池名稱，「全部」要等兌換。
+      expect(runner.notice!.poolRead('1001'), named('1001'));
       expect(runner.allReads, isEmpty);
       capture
         ..updateProgress(needed: {'2001', '1001'}, obtained: {'2001', '1001'})

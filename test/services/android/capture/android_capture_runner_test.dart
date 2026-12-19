@@ -69,7 +69,7 @@ class _FakeService extends CaptureServicePlatform {
   /// 與 [announces] 對應的是否有轉圈。
   final announceSpinners = <bool>[];
 
-  /// 與 [announces] 對應的是否為最後一個卡池。
+  /// 與 [announces] 對應的是否為「已取得全部卡池」提示。
   final announceLasts = <bool>[];
 
   /// [announce] 回傳的路徑。

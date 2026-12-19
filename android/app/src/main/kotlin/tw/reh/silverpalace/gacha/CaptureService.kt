@@ -153,7 +153,7 @@ class CaptureService : Service() {
         /** 「讀取中」提示的停留時間（毫秒）。 */
         private const val READING_MS = 5000L
 
-        /** 最後一個卡池提示的停留時間（毫秒）。 */
+        /** 「已取得全部卡池」提示的停留時間（毫秒）。 */
         private const val LAST_MS = 4000L
 
         /** 一般「已取得」提示的停留時間（毫秒）。 */
@@ -165,7 +165,7 @@ class CaptureService : Service() {
         /**
          * 在遊戲上顯示提示：優先用 [CaptureOverlay] 的懸浮膠囊（不受背景 Toast 限流影響），
          * 不行時退回純文字 Toast（Android 11 起背景只能顯示純文字）；不論哪種都先取消上一則還在顯示的 Toast，避免兩者重疊。
-         * [vibrate] 為 true 時另外短震動；[spinner] 為 true 時是含轉圈的「讀取中」提示；[last] 為最後一個卡池，停留較久。
+         * [vibrate] 為 true 時另外短震動；[spinner] 為 true 時是含轉圈的「讀取中」提示；[last] 為「已取得全部卡池」，停留較久。
          * 必須在主執行緒呼叫；回傳 `overlay` 或 `toast:<原因>`。失敗只記 log，不影響擷取。
          */
         fun announce(
