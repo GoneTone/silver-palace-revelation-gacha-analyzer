@@ -105,6 +105,18 @@ class CaptureServicePlatform {
     return false;
   }
 
+  /// 取得本 App 的 APK 路徑（`applicationInfo.sourceDir`），常駐讀取程式以它當 CLASSPATH 啟動；失敗回 null。
+  static Future<String?> apkPath() async {
+    try {
+      return await _channel.invokeMethod<String>('apkPath');
+    } on PlatformException catch (e, st) {
+      _log.warning('apk path failed', e, st);
+    } on MissingPluginException catch (e, st) {
+      _log.warning('apk path failed: no platform implementation', e, st);
+    }
+    return null;
+  }
+
   /// 停止前景服務（不會觸發 [onServiceStopped]）；[keepNotification] 為 true 時把最後的通知留著
   ///（改成可滑掉、沒有取消按鈕，點了開啟本 App），App 回到前景或下次擷取時才收掉。
   Future<void> stop({bool keepNotification = false}) =>

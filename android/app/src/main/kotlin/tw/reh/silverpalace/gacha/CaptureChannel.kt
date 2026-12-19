@@ -7,7 +7,7 @@ import io.flutter.plugin.common.MethodChannel
 
 /**
  * 擷取前景服務的橋接，對應 Dart 端 `CaptureServicePlatform`。
- * Dart → Kotlin：`start`、`update`、`announce`、`stop`、`readGlobalProxy`、`writeGlobalProxy`；Kotlin → Dart（由 [CaptureService] 經 [CaptureService.channel] 呼叫）：
+ * Dart → Kotlin：`start`、`update`、`announce`、`stop`、`readGlobalProxy`、`writeGlobalProxy`、`apkPath`；Kotlin → Dart（由 [CaptureService] 經 [CaptureService.channel] 呼叫）：
  * `cancelRequested`、`serviceStopped`。
  */
 class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
@@ -60,6 +60,7 @@ class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
             }
             "readGlobalProxy" -> result.success(CaptureService.readGlobalProxy(context))
             "writeGlobalProxy" -> result.success(CaptureService.writeGlobalProxy(context, call.argument<String>("value")))
+            "apkPath" -> result.success(context.applicationInfo.sourceDir)
             else -> result.notImplemented()
         }
     }

@@ -141,6 +141,21 @@ void main() {
     expect(ok, isFalse);
   });
 
+  test('apkPath returns the channel value and null on failure', () async {
+    const apk = '/data/app/~~a==/tw.reh.silverpalace.gacha-b==/base.apk';
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      expect(call.method, 'apkPath');
+      return apk;
+    });
+    expect(await CaptureServicePlatform.apkPath(), apk);
+
+    messenger.setMockMethodCallHandler(
+      channel,
+      (_) async => throw PlatformException(code: 'boom'),
+    );
+    expect(await CaptureServicePlatform.apkPath(), isNull);
+  });
+
   test('cancelRequested and serviceStopped invoke callbacks', () async {
     final platform = CaptureServicePlatform();
     var cancels = 0;
