@@ -1254,7 +1254,7 @@
   "proxyResidueBody": "手機的代理設定還沒還原，其他 App 可能連不上網。按「還原」會用 root 或無線偵錯把它改回原本的值。",
   "proxyResidueRestore": "還原",
   "proxyResidueLater": "稍後",
-  "proxyResidueFailed": "無法還原，請確認無線偵錯已開啟後再試一次。也可以到 Wi‑Fi 設定把代理改成「無」。",
+  "proxyResidueFailed": "無法還原。請打開無線偵錯，或允許本 App 使用 root 權限，再試一次。",
   "@proxyResidueTitle": {
     "description": "Dialog title shown at app start when the previous capture left the system proxy pointing at the local capture proxy"
   },
@@ -1268,7 +1268,11 @@
     "description": "Button that dismisses the leftover-proxy dialog and keeps the marker"
   },
   "@proxyResidueFailed": {
-    "description": "Hint shown when restoring the leftover proxy failed, with a manual workaround"
+    "description": "Hint shown when restoring the leftover proxy failed: turn on wireless debugging or allow root, then retry"
+  },
+  "proxyResidueRestoredNotice": "上次擷取沒有正常結束，已把代理設定改回原本的值。",
+  "@proxyResidueRestoredNotice": {
+    "description": "Snackbar at app start (Android and Windows) after a proxy left by an interrupted capture was changed back"
   },
   "captureNotifyChannel": "擷取",
   "captureNotifyProgress": "擷取中…已取得 {obtained}/{needed} 個卡池",

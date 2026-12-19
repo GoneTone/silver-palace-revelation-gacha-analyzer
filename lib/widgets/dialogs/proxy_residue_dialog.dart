@@ -7,12 +7,18 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/android_proxy_resi
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 
 /// 啟動時提示上次擷取留下代理、讓玩家選擇用 shell 還原的對話框；按「稍後」或關閉時標記保留。
-Future<void> showProxyResidueDialog(BuildContext context, ProxyResidue r) =>
-    showDialog<void>(
+///
+/// 還原成功回 true。
+Future<bool> showProxyResidueDialog(
+  BuildContext context,
+  ProxyResidue r,
+) async =>
+    await showDialog<bool>(
       context: context,
       barrierDismissible: false,
       builder: (_) => _ProxyResidueDialog(residue: r),
-    );
+    ) ??
+    false;
 
 /// 還原對話框的畫面狀態。
 enum _Phase {
@@ -50,7 +56,7 @@ class _ProxyResidueDialogState extends ConsumerState<_ProxyResidueDialog> {
     final ok = await ref.read(proxyResidueRestorerProvider)(widget.residue);
     if (!mounted) return;
     if (ok) {
-      Navigator.of(context).pop();
+      Navigator.of(context).pop(true);
     } else {
       setState(() => _phase = _Phase.failed);
     }

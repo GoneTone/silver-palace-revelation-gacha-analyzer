@@ -108,15 +108,34 @@ class _AppShellState extends ConsumerState<AppShell> {
       if (ref.read(isAndroidProvider)) {
         unawaited(ref.read(adsProvider.notifier).start());
         unawaited(_checkProxyResidue());
+      } else if (ref.read(startupProxyRestoredProvider)) {
+        _showProxyRestored();
       }
     });
   }
 
-  /// 啟動時檢查上次擷取有沒有留下代理；只有需要玩家同意用 shell 還原時才跳對話框。
+  /// 啟動時檢查上次擷取有沒有留下代理；只有需要玩家同意用 shell 還原時才跳對話框，還原了就提示。
   Future<void> _checkProxyResidue() async {
     final check = await ref.read(proxyResidueCheckProvider.future);
-    if (!mounted || check is! ResidueNeedsShell) return;
-    await showProxyResidueDialog(context, check.residue);
+    if (!mounted) return;
+    final restored = switch (check) {
+      ResidueRestored() => true,
+      ResidueNeedsShell(:final residue) => await showProxyResidueDialog(
+        context,
+        residue,
+      ),
+      _ => false,
+    };
+    if (restored && mounted) _showProxyRestored();
+  }
+
+  /// 提示已還原上次擷取留下的代理，讓玩家知道之前連不上網的原因已經排除。
+  void _showProxyRestored() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(AppLocalizations.of(context)!.proxyResidueRestoredNotice),
+      ),
+    );
   }
 
   @override

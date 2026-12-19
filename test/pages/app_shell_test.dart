@@ -165,10 +165,14 @@ void main() {
   /// 啟動時代理殘留檢查的結果。
   ProxyResidueCheck residueResult = const NoResidue();
 
+  /// 電腦版啟動時是否還原了殘留的系統代理。
+  var staleProxyRestored = false;
+
   setUp(() {
     SharedPreferences.setMockInitialValues({});
     residueChecks = 0;
     residueResult = const NoResidue();
+    staleProxyRestored = false;
   });
 
   /// 以 [size] 開啟外殼；路由頁面只顯示 `page:<path>`；[android] 為 true 時模擬 Android。
@@ -208,6 +212,8 @@ void main() {
           residueChecks++;
           return residueResult;
         }),
+        proxyResidueRestorerProvider.overrideWithValue((_) async => true),
+        startupProxyRestoredProvider.overrideWithValue(staleProxyRestored),
         if (android) ...[
           isAndroidProvider.overrideWithValue(true),
           adsProvider.overrideWith(_Ads.new),
@@ -296,19 +302,62 @@ void main() {
     expect(find.text(l.proxyResidueTitle), findsOneWidget);
   });
 
+  testWidgets('android: a restore from the dialog shows the notice', (
+    tester,
+  ) async {
+    residueResult = const ResidueNeedsShell(
+      ProxyResidue(port: 40123, original: null),
+    );
+    final l = await pump(tester, const Size(360, 800), android: true);
+    expect(find.text(l.proxyResidueRestoredNotice), findsNothing);
+    await tester.tap(find.text(l.proxyResidueRestore));
+    await tester.pumpAndSettle();
+    expect(find.text(l.proxyResidueTitle), findsNothing);
+    expect(find.text(l.proxyResidueRestoredNotice), findsOneWidget);
+  });
+
+  testWidgets('android: a dialog closed without restoring shows no notice', (
+    tester,
+  ) async {
+    residueResult = const ResidueNeedsShell(
+      ProxyResidue(port: 40123, original: null),
+    );
+    final l = await pump(tester, const Size(360, 800), android: true);
+    await tester.tap(find.text(l.proxyResidueLater));
+    await tester.pumpAndSettle();
+    expect(find.text(l.proxyResidueRestoredNotice), findsNothing);
+  });
+
+  testWidgets('android: an automatic restore shows the notice', (tester) async {
+    residueResult = const ResidueRestored();
+    final l = await pump(tester, const Size(360, 800), android: true);
+    expect(find.text(l.proxyResidueTitle), findsNothing);
+    expect(find.text(l.proxyResidueRestoredNotice), findsOneWidget);
+  });
+
   testWidgets('android: no residue opens no dialog', (tester) async {
     final l = await pump(tester, const Size(360, 800), android: true);
     expect(residueChecks, 1);
     expect(find.text(l.proxyResidueTitle), findsNothing);
+    expect(find.text(l.proxyResidueRestoredNotice), findsNothing);
   });
 
   testWidgets('desktop never checks for a proxy residue', (tester) async {
     residueResult = const ResidueNeedsShell(
       ProxyResidue(port: 40123, original: null),
     );
-    await pump(tester, const Size(1280, 800));
+    final l = await pump(tester, const Size(1280, 800));
     expect(residueChecks, 0);
     expect(find.byType(AlertDialog), findsNothing);
+    expect(find.text(l.proxyResidueRestoredNotice), findsNothing);
+  });
+
+  testWidgets('desktop: a stale proxy reset at start shows the notice', (
+    tester,
+  ) async {
+    staleProxyRestored = true;
+    final l = await pump(tester, const Size(1280, 800));
+    expect(find.text(l.proxyResidueRestoredNotice), findsOneWidget);
   });
 
   /// 底部的更新狀態列。

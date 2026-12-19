@@ -25,15 +25,21 @@ class _FakeResolver extends LogAccessResolver {
         makeConnector: (_) => throw UnimplementedError(),
       );
 
-  /// 每次 resolve 的結果。
-  final LogAccessOutcome outcome;
+  /// 每次 resolve 的結果；測試中途可換。
+  LogAccessOutcome outcome;
+
+  /// 每次 resolve 收到的 forceDisableAfterUse。
+  final forceDisables = <bool>[];
 
   @override
   Future<LogAccessOutcome> resolve({
     LogAccessMethod? preferred,
     bool forceDisableAfterUse = false,
     Future<void>? abort,
-  }) async => outcome;
+  }) async {
+    forceDisables.add(forceDisableAfterUse);
+    return outcome;
+  }
 }
 
 /// resolve 一律丟例外的 resolver 替身。
@@ -200,6 +206,31 @@ void main() {
       expect(await c.read(proxyResidueRestorerProvider)(residue), isFalse);
       expect(await ProxyResidueStore.load(), isNotNull);
     });
+
+    test(
+      'a retry after asking to turn on wireless debugging turns it off after use',
+      () async {
+        await ProxyResidueStore.save(residue);
+        final resolver = _FakeResolver(
+          const LogAccessBlocked(LogAccessUnavailable.wirelessDebuggingOff),
+        );
+        final c = container(
+          overrides: [logAccessResolverProvider.overrideWithValue(resolver)],
+        );
+        final restore = c.read(proxyResidueRestorerProvider);
+        expect(await restore(residue), isFalse);
+        resolver.outcome = const LogAccessBlocked(
+          LogAccessUnavailable.adbConnectFailed,
+        );
+        expect(await restore(residue), isFalse);
+        resolver.outcome = ready();
+        expect(await restore(residue), isTrue);
+        await ProxyResidueStore.save(residue);
+        systemProxy = '127.0.0.1:40123';
+        expect(await restore(residue), isTrue);
+        expect(resolver.forceDisables, [false, true, true, false]);
+      },
+    );
 
     test('blocked keeps the marker', () async {
       await ProxyResidueStore.save(residue);

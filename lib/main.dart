@@ -91,8 +91,9 @@ Future<void> main(List<String> args) async {
         );
       }
 
+      var staleProxyRestored = false;
       if (Platform.isWindows) {
-        await _cleanupStaleProxy(Logger('app.startup'));
+        staleProxyRestored = await _cleanupStaleProxy(Logger('app.startup'));
         _restoreProxyOnWindowClose();
       }
 
@@ -120,6 +121,7 @@ Future<void> main(List<String> args) async {
             itemImageCacheDirProvider.overrideWithValue(itemImageCacheDir),
             appVersionProvider.overrideWithValue(pkgInfo.version),
             logServiceProvider.overrideWithValue(logService),
+            startupProxyRestoredProvider.overrideWithValue(staleProxyRestored),
           ],
           child: const MainApp(),
         ),
@@ -134,18 +136,20 @@ Future<void> main(List<String> args) async {
 }
 
 /// 還原擷取殘留的系統代理（只在 Windows 呼叫），結果記在 [log] 底下，失敗只記 warning 不拋；
-/// [cleanup] 供測試替換 Rust 呼叫。
-Future<void> _cleanupStaleProxy(
+/// 有殘留且已還原時回 true。[cleanup] 供測試替換 Rust 呼叫。
+Future<bool> _cleanupStaleProxy(
   Logger log, {
   Future<bool> Function() cleanup = rust_capture.cleanupStaleProxy,
 }) async {
   try {
     if (await cleanup()) {
       log.info('cleanup_stale_proxy: stale proxy detected and reset');
+      return true;
     }
   } catch (e, st) {
     log.warning('cleanup_stale_proxy failed', e, st);
   }
+  return false;
 }
 
 /// 主視窗要關閉時先還原系統代理：擷取中的代理還原器存在 Rust static 裡，程序結束時不會執行，

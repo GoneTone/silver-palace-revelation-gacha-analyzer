@@ -82,22 +82,47 @@ final proxyResidueCheckProvider = FutureProvider<ProxyResidueCheck>(
 
 /// 用 shell 還原殘留代理的函式，讓對話框（只有 `WidgetRef`）也能呼叫 [restoreProxyResidueWithShell]。
 final proxyResidueRestorerProvider =
-    Provider<Future<bool> Function(ProxyResidue)>(
-      (ref) =>
-          (r) => restoreProxyResidueWithShell(ref, r),
-    );
+    Provider<Future<bool> Function(ProxyResidue)>((ref) {
+      // 被擋時請玩家開過無線偵錯，下一次拿到 shell 用完就關回去（同擷取的規則）。
+      var forceDisableAfterUse = false;
+      return (r) => restoreProxyResidueWithShell(
+        ref,
+        r,
+        forceDisableAfterUse: forceDisableAfterUse,
+        onBlocked: (b) {
+          if (b.asksWirelessOn) forceDisableAfterUse = true;
+        },
+        onReady: () => forceDisableAfterUse = false,
+      );
+    });
 
 /// 用 root 或無線偵錯的 shell 還原 [r]；成功才清標記，被擋住或失敗回 false。
-Future<bool> restoreProxyResidueWithShell(Ref ref, ProxyResidue r) async {
+///
+/// [forceDisableAfterUse] 為 true 時用完一律關閉無線偵錯；被擋住時呼叫 [onBlocked]，拿到 shell 時呼叫 [onReady]。
+Future<bool> restoreProxyResidueWithShell(
+  Ref ref,
+  ProxyResidue r, {
+  bool forceDisableAfterUse = false,
+  void Function(LogAccessBlocked blocked)? onBlocked,
+  void Function()? onReady,
+}) async {
   LogAccessReady? ready;
   try {
     final outcome = await ref
         .read(logAccessResolverProvider)
-        .resolve(preferred: ref.read(settingsProvider).logAccessMethod);
+        .resolve(
+          preferred: ref.read(settingsProvider).logAccessMethod,
+          forceDisableAfterUse: forceDisableAfterUse,
+        );
     if (outcome is! LogAccessReady) {
-      _log.warning('proxy residue restore blocked port=${r.port}');
+      _log.warning(
+        'proxy residue restore blocked port=${r.port} '
+        'asksWirelessOn=${outcome is LogAccessBlocked && outcome.asksWirelessOn}',
+      );
+      if (outcome is LogAccessBlocked) onBlocked?.call(outcome);
       return false;
     }
+    onReady?.call();
     ready = outcome;
     final restored = await SystemProxyController(
       ready.exec,

@@ -117,6 +117,9 @@ final gachaStorageProvider = Provider<GachaStorage>((ref) {
   throw UnimplementedError('gachaStorageProvider must be overridden in main()');
 });
 
+/// 電腦版啟動時是否還原了上次擷取留下的系統代理；`main.dart` 依實際結果覆寫。
+final startupProxyRestoredProvider = Provider<bool>((ref) => false);
+
 /// [GachaCapture] 實作，預設為 [RustGachaCapture]。
 final gachaCaptureProvider = Provider<GachaCapture>(
   (ref) => RustGachaCapture(),
@@ -786,11 +789,7 @@ class GachaRepository extends Notifier<GachaState> {
         }
         if (outcome.isCompleted || !ref.mounted) return null;
         final blocked = first as LogAccessBlocked;
-        // App 這次打開過無線偵錯，或請玩家自己打開；之後重試看到它開著，是系統（玩家按了允許）或玩家照引導開的，用完要關回去。
-        if (blocked.enabledWireless ||
-            blocked.reason == LogAccessUnavailable.wirelessDebuggingOff) {
-          forceDisableAfterUse = true;
-        }
+        if (blocked.asksWirelessOn) forceDisableAfterUse = true;
         state = state.copyWith(
           progress: WaitingForCapture(
             neededPools: needed,

@@ -225,7 +225,7 @@
     - `proxyResidueBody`：手機的代理設定還沒還原，其他 App 可能連不上網。按「還原」會用 root 或無線偵錯把它改回原本的值。
     - `proxyResidueRestore`：還原
     - `proxyResidueLater`：稍後
-    - `proxyResidueFailed`：無法還原，請確認無線偵錯已開啟後再試一次。也可以到 Wi‑Fi 設定把代理改成「無」。
+    - `proxyResidueFailed`：無法還原。請打開無線偵錯，或允許本 App 使用 root 權限，再試一次。（2026-12-20 實機驗收後改：原本的 Wi‑Fi 代理建議實測無效）
     - 失敗時的按鈕沿用既有的 `actionRetry`、`actionClose`。
   - **對話框行為**：`AppDialog(size: sm)`。還原進行中 `showCloseButton: false` 並搭配 `PopScope(canPop: false)`。
 - [ ] **Step 4: 執行，確認通過**：再跑 `fvm flutter build apk --debug`。

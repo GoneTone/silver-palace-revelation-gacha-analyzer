@@ -112,6 +112,10 @@ final class LogAccessBlocked extends LogAccessOutcome {
   /// 之後若由系統打開（例如玩家在詢問視窗按允許），重試時不能當成玩家原本就開著而在用完後留著。
   final bool enabledWireless;
 
+  /// App 這次打開過無線偵錯，或要請玩家自己打開；之後重試看到它開著，是系統（玩家按了允許）或玩家照引導開的，用完要關回去。
+  bool get asksWirelessOn =>
+      enabledWireless || reason == LogAccessUnavailable.wirelessDebuggingOff;
+
   /// 照規則該關掉無線偵錯，但沒有權限關而留著開；更新完成時要提示玩家自行關閉。
   final bool wirelessLeftOn;
 }
