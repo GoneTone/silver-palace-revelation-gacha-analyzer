@@ -204,8 +204,9 @@ class ReaderLink {
     try {
       final v = jsonDecode(json);
       if (v is String && !_texts.isClosed) _texts.add(v);
-    } on FormatException catch (e, st) {
-      _log.warning('ignored a malformed text line', e, st);
+    } on FormatException catch (e) {
+      // FormatException 的 toString 會帶出原始輸入（畫面文字），只記 offset。
+      _log.warning('ignored a malformed text line offset=${e.offset}');
     }
   }
 

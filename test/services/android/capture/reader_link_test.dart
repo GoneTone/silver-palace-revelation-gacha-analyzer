@@ -4,6 +4,7 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logging/logging.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/reader_link.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/silver_palace_game_package.dart';
@@ -199,6 +200,42 @@ void main() {
           readyTimeout: const Duration(seconds: 5),
         );
         await link.stop();
+      },
+    );
+
+    test(
+      'a malformed text line is skipped without logging its content',
+      () async {
+        final oldLevel = Logger.root.level;
+        Logger.root.level = Level.ALL;
+        final records = <LogRecord>[];
+        final sub = Logger.root.onRecord.listen(records.add);
+        addTearDown(() {
+          sub.cancel();
+          Logger.root.level = oldLevel;
+        });
+        final link = await ReaderLink.open(
+          exec: _fakeExec((s, token) async {
+            await _send(s, 'hello $token');
+            await _send(s, 'ready');
+            await _send(
+              s,
+              'text "https://x-gacha.silverpalacegame.com/a?ticket=SECRET',
+            );
+            await _send(s, 'text ${jsonEncode("ok")}');
+          }),
+          apkPath: _apk,
+          readyTimeout: const Duration(seconds: 5),
+        );
+        expect(await link.texts.first, 'ok');
+        await link.stop();
+        expect(records.any((r) => r.message.contains('malformed')), isTrue);
+        for (final r in records) {
+          expect(
+            '${r.message} ${r.error} ${r.stackTrace}',
+            isNot(contains('SECRET')),
+          );
+        }
       },
     );
 
