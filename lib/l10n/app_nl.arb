@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Tijdens het vastleggen toont deze app meldingen zoals \"verkregen\" boven het spel, zodat je weet wanneer je naar de volgende banner kunt wisselen. Tik op \"Naar instellingen\", zoek deze app onder \"Weergeven vóór andere apps\" en schakel de app in. Zodra je terugkeert naar deze app, gaat het verder.",
+  "overlayPromptBody": "Tijdens het vastleggen toont deze app meldingen zoals \"verkregen\" boven het spel, zodat je weet wanneer je naar de volgende banner kunt wisselen. Tik op \"Naar instellingen\", zoek deze app in de lijst die wordt geopend en schakel de app in. Zodra je terugkeert naar deze app, gaat het verder.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

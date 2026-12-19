@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Rögzítés közben az alkalmazás a játék fölött jelzéseket mutat, például „megszerezve”, hogy tudd, mikor válthatsz a következő bannerre. Koppints a „Beállítások megnyitása” gombra, keresd meg ezt az alkalmazást az „A többi alkalmazás fölött” alatt, és kapcsold be. Amint visszatérsz ebbe az alkalmazásba, folytatódik.",
+  "overlayPromptBody": "Rögzítés közben az alkalmazás a játék fölött jelzéseket mutat, például „megszerezve”, hogy tudd, mikor válthatsz a következő bannerre. Koppints a „Beállítások megnyitása” gombra, keresd meg ezt az alkalmazást a megnyíló listában, és kapcsold be. Amint visszatérsz ebbe az alkalmazásba, folytatódik.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

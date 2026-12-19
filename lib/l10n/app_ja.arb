@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "キャプチャ中、このアプリはゲーム画面の上に「取得しました」などの表示を出し、次の撃幕に切り替えるタイミングをお知らせします。「設定を開く」を押し、「他のアプリの上に重ねて表示」からこのアプリを探してオンにしてください。このアプリに戻ると続行します。",
+  "overlayPromptBody": "キャプチャ中、このアプリはゲーム画面の上に「取得しました」などの表示を出し、次の撃幕に切り替えるタイミングをお知らせします。「設定を開く」を押し、開いた一覧からこのアプリを探してオンにしてください。このアプリに戻ると続行します。",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

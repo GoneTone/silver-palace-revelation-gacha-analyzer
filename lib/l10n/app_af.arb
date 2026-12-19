@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Tydens vaslegging wys hierdie app boodskappe soos \"verkry\" bo-oor die speletjie, sodat jy weet wanneer jy na die volgende poel kan oorskakel. Tik \"Gaan na instellings\", soek hierdie app onder \"Wys bo-oor ander apps\" en skakel dit aan. Sodra jy na hierdie app terugkeer, gaan dit voort.",
+  "overlayPromptBody": "Tydens vaslegging wys hierdie app boodskappe soos \"verkry\" bo-oor die speletjie, sodat jy weet wanneer jy na die volgende poel kan oorskakel. Tik \"Gaan na instellings\", soek hierdie app in die lys wat oopmaak en skakel dit aan. Sodra jy na hierdie app terugkeer, gaan dit voort.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

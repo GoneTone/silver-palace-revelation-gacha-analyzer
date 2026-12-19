@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "While capturing, this app shows prompts such as \"obtained\" over the game, so you know when you can switch to the next pool. Tap \"Open settings\", find this app under \"Display over other apps\" and turn it on. Once you return to this app, it will continue.",
+  "overlayPromptBody": "While capturing, this app shows prompts such as \"obtained\" over the game, so you know when you can switch to the next pool. Tap \"Open settings\", find this app in the list that opens and turn it on. Once you return to this app, it will continue.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

@@ -1243,7 +1243,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "捕获时，本 App 会在游戏画面上显示「已获取」等提示，让你知道什么时候可以切下一个卡池。请按「前往设置」，在「显示在其他应用的上层」中找到本 App 并开启，回到本 App 就会继续。",
+  "overlayPromptBody": "捕获时，本 App 会在游戏画面上显示「已获取」等提示，让你知道什么时候可以切下一个卡池。请按「前往设置」，在打开的列表中找到本 App 并开启，回到本 App 就会继续。",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

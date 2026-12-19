@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Током снимања ова апликација приказује преко игре обавештења као што је „добијено“, да бисте знали када можете да пређете на следећи банер. Додирните „Иди на подешавања“, пронађите ову апликацију под „Приказ преко других апликација“ и укључите је. Када се вратите у ову апликацију, наставиће се.",
+  "overlayPromptBody": "Током снимања ова апликација приказује преко игре обавештења као што је „добијено“, да бисте знали када можете да пређете на следећи банер. Додирните „Иди на подешавања“, пронађите ову апликацију на листи која се отвори и укључите је. Када се вратите у ову апликацију, наставиће се.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

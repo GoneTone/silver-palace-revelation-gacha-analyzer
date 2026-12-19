@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "أثناء الالتقاط، يعرض هذا التطبيق تنبيهات مثل \"تم الحصول\" فوق اللعبة لتعرف متى يمكنك التبديل إلى المجموعة التالية. اضغط \"الانتقال إلى الإعدادات\" ثم ابحث عن هذا التطبيق ضمن \"إظهار فوق التطبيقات الأخرى\" وفعّله، وعند عودتك إلى هذا التطبيق سيتابع تلقائيًا.",
+  "overlayPromptBody": "أثناء الالتقاط، يعرض هذا التطبيق تنبيهات مثل \"تم الحصول\" فوق اللعبة لتعرف متى يمكنك التبديل إلى المجموعة التالية. اضغط \"الانتقال إلى الإعدادات\" ثم ابحث عن هذا التطبيق في القائمة التي تظهر وفعّله، وعند عودتك إلى هذا التطبيق سيتابع تلقائيًا.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Khi đang thu thập, ứng dụng này hiển thị thông báo như \"đã lấy\" ngay trên game để bạn biết khi nào có thể chuyển sang banner tiếp theo. Nhấn \"Đi tới cài đặt\", tìm ứng dụng này trong mục \"Hiện trên các ứng dụng khác\" và bật lên. Khi bạn quay lại ứng dụng này, quá trình sẽ tiếp tục.",
+  "overlayPromptBody": "Khi đang thu thập, ứng dụng này hiển thị thông báo như \"đã lấy\" ngay trên game để bạn biết khi nào có thể chuyển sang banner tiếp theo. Nhấn \"Đi tới cài đặt\", tìm ứng dụng này trong danh sách vừa mở và bật lên. Khi bạn quay lại ứng dụng này, quá trình sẽ tiếp tục.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

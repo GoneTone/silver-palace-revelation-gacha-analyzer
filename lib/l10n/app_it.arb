@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Durante l’acquisizione, questa app mostra sopra il gioco avvisi come «ottenuto», così sai quando puoi passare al banner successivo. Tocca «Vai alle impostazioni», trova questa app in «Mostra sopra altre app» e attivala. Quando torni in questa app, si prosegue.",
+  "overlayPromptBody": "Durante l’acquisizione, questa app mostra sopra il gioco avvisi come «ottenuto», così sai quando puoi passare al banner successivo. Tocca «Vai alle impostazioni», trova questa app nell'elenco che si apre e attivala. Quando torni in questa app, si prosegue.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

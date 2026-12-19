@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Yakalama sırasında bu uygulama, bir sonraki afişe ne zaman geçebileceğinizi bilmeniz için oyunun üzerinde \"alındı\" gibi bildirimler gösterir. \"Ayarlara git\" düğmesine dokunun, bu uygulamayı \"Diğer uyg. üzerinde göster\" altında bulup açın. Bu uygulamaya döndüğünüzde devam edecektir.",
+  "overlayPromptBody": "Yakalama sırasında bu uygulama, bir sonraki afişe ne zaman geçebileceğinizi bilmeniz için oyunun üzerinde \"alındı\" gibi bildirimler gösterir. \"Ayarlara git\" düğmesine dokunun, açılan listede bu uygulamayı bulup açın. Bu uygulamaya döndüğünüzde devam edecektir.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

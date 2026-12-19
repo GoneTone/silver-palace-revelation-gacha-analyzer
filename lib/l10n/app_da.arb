@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Under indfangning viser appen beskeder som \"hentet\" oven på spillet, så du ved, hvornår du kan skifte til næste pulje. Tryk på \"Gå til indstillinger\", find appen under \"Vis oven på andre apps\", og slå den til. Når du vender tilbage til appen, fortsætter den.",
+  "overlayPromptBody": "Under indfangning viser appen beskeder som \"hentet\" oven på spillet, så du ved, hvornår du kan skifte til næste pulje. Tryk på \"Gå til indstillinger\", find appen på listen, der åbnes, og slå den til. Når du vender tilbage til appen, fortsætter den.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

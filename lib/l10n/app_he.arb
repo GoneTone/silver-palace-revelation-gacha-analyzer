@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "במהלך הלכידה, האפליקציה מציגה מעל המשחק הודעות כמו \"התקבל\", כדי שתדעו מתי אפשר לעבור למאגר הבא. הקישו על \"מעבר להגדרות\", חפשו את האפליקציה תחת \"הצגה מעל אפליקציות אחרות\" והפעילו אותה. כשתחזרו לאפליקציה, התהליך יימשך.",
+  "overlayPromptBody": "במהלך הלכידה, האפליקציה מציגה מעל המשחק הודעות כמו \"התקבל\", כדי שתדעו מתי אפשר לעבור למאגר הבא. הקישו על \"מעבר להגדרות\", חפשו את האפליקציה ברשימה שתיפתח והפעילו אותה. כשתחזרו לאפליקציה, התהליך יימשך.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

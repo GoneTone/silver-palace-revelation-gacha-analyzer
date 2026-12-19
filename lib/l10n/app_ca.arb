@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Durant la captura, aquesta aplicació mostra avisos com \"obtingut\" sobre el joc perquè sàpigues quan pots canviar al grup següent. Toca \"Ves a la configuració\", cerca aquesta aplicació a \"Mostra sobre altres aplicacions\" i activa-la; en tornar a aquesta aplicació continuarà.",
+  "overlayPromptBody": "Durant la captura, aquesta aplicació mostra avisos com \"obtingut\" sobre el joc perquè sàpigues quan pots canviar al grup següent. Toca \"Ves a la configuració\", cerca aquesta aplicació a la llista que s'obre i activa-la; en tornar a aquesta aplicació continuarà.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

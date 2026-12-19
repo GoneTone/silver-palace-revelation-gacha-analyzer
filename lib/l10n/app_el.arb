@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Κατά την καταγραφή, αυτή η εφαρμογή εμφανίζει πάνω από το παιχνίδι μηνύματα όπως «ελήφθη», ώστε να ξέρετε πότε μπορείτε να περάσετε στην επόμενη δεξαμενή. Πατήστε «Μετάβαση στις ρυθμίσεις», βρείτε αυτήν την εφαρμογή στην ενότητα «Εμφάνιση πάνω σε άλλες εφαρμογές» και ενεργοποιήστε την. Όταν επιστρέψετε σε αυτήν την εφαρμογή, θα συνεχίσει.",
+  "overlayPromptBody": "Κατά την καταγραφή, αυτή η εφαρμογή εμφανίζει πάνω από το παιχνίδι μηνύματα όπως «ελήφθη», ώστε να ξέρετε πότε μπορείτε να περάσετε στην επόμενη δεξαμενή. Πατήστε «Μετάβαση στις ρυθμίσεις», βρείτε αυτήν την εφαρμογή στη λίστα που θα ανοίξει και ενεργοποιήστε την. Όταν επιστρέψετε σε αυτήν την εφαρμογή, θα συνεχίσει.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

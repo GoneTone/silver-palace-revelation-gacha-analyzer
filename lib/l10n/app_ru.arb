@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Во время захвата это приложение показывает поверх игры подсказки вроде «получено», чтобы вы знали, когда можно переключиться на следующий баннер. Нажмите «Перейти в настройки», найдите это приложение в разделе «Поверх других приложений» и включите его. Когда вы вернётесь в приложение, процесс продолжится.",
+  "overlayPromptBody": "Во время захвата это приложение показывает поверх игры подсказки вроде «получено», чтобы вы знали, когда можно переключиться на следующий баннер. Нажмите «Перейти в настройки», найдите это приложение в открывшемся списке и включите его. Когда вы вернётесь в приложение, процесс продолжится.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

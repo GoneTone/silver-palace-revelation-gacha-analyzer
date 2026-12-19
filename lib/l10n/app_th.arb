@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "ระหว่างจับข้อมูล แอปนี้จะแสดงข้อความเช่น \"ได้รับแล้ว\" ทับบนเกม เพื่อให้คุณรู้ว่าเมื่อไรควรสลับไปตู้ถัดไป กด \"ไปที่การตั้งค่า\" แล้วหาแอปนี้ในหัวข้อ \"แสดงทับบนแอปอื่นๆ\" และเปิดไว้ เมื่อกลับมาที่แอปนี้ ระบบจะดำเนินการต่อ",
+  "overlayPromptBody": "ระหว่างจับข้อมูล แอปนี้จะแสดงข้อความเช่น \"ได้รับแล้ว\" ทับบนเกม เพื่อให้คุณรู้ว่าเมื่อไรควรสลับไปตู้ถัดไป กด \"ไปที่การตั้งค่า\" แล้วหาแอปนี้ในรายการที่เปิดขึ้นและเปิดไว้ เมื่อกลับมาที่แอปนี้ ระบบจะดำเนินการต่อ",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },

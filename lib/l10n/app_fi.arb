@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Tallennuksen aikana tämä sovellus näyttää pelin päällä ilmoituksia, kuten \"saatu\", jotta tiedät, milloin voit vaihtaa seuraavaan pooliin. Napauta \"Avaa asetukset\", etsi tämä sovellus kohdasta \"Näkyminen muiden päällä\" ja ota se käyttöön. Kun palaat tähän sovellukseen, toiminta jatkuu.",
+  "overlayPromptBody": "Tallennuksen aikana tämä sovellus näyttää pelin päällä ilmoituksia, kuten \"saatu\", jotta tiedät, milloin voit vaihtaa seuraavaan pooliin. Napauta \"Avaa asetukset\", etsi tämä sovellus avautuvasta luettelosta ja ota se käyttöön. Kun palaat tähän sovellukseen, toiminta jatkuu.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
