@@ -1235,7 +1235,7 @@
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlaySkipped": "3. 已略过游戏内提示",
+  "setupStepOverlaySkipped": "3. 已跳过游戏内提示",
   "@setupStepOverlaySkipped": {
     "description": "Pairing guide step 3 skipped"
   },
@@ -1251,7 +1251,7 @@
   "@overlayPromptOpenSettings": {
     "description": "Button that opens the overlay permission list in system settings"
   },
-  "overlayPromptSkip": "略过",
+  "overlayPromptSkip": "跳过",
   "@overlayPromptSkip": {
     "description": "Button that skips turning on in-game prompts"
   },

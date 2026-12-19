@@ -1247,7 +1247,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Podczas przechwytywania ta aplikacja wyświetla nad grą komunikaty, takie jak „pobrano”, dzięki czemu wiesz, kiedy można przełączyć na następny baner. Kliknij „Przejdź do ustawień”, znajdź tę aplikację w sekcji „Wyświetlanie nad innymi aplikacjami” i włącz ją. Po powrocie do tej aplikacji proces będzie kontynuowany.",
+  "overlayPromptBody": "Podczas przechwytywania ta aplikacja wyświetla nad grą komunikaty, takie jak „pobrano”, dzięki czemu wiesz, kiedy można przełączyć na następny baner. Dotknij „Przejdź do ustawień”, znajdź tę aplikację w sekcji „Wyświetlanie nad innymi aplikacjami” i włącz ją. Po powrocie do tej aplikacji proces będzie kontynuowany.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
