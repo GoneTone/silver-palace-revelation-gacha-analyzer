@@ -121,8 +121,6 @@ class AppSettings {
   /// Android 上次成功讀取遊戲紀錄的方式；null 代表尚未設定。僅存本機，不參與雲端同步。
   final LogAccessMethod? logAccessMethod;
 
-  /// 是否已問過玩家要不要開啟遊戲內提示（懸浮視窗權限）；問過就不再問。僅存本機，不參與雲端同步與匯出。
-
   /// 資料語言代碼（如 `ja`）；null 代表未設定（停用轉換）。獨立於 App UI 語言。
   final String? dataLanguage;
 
@@ -234,8 +232,6 @@ abstract final class SettingsStorage {
 
   /// SharedPreferences key：Android 讀取遊戲紀錄的方式（[LogAccessMethod.name]）。
   static const _kLogAccessMethod = 'pref.logAccessMethod';
-
-  /// SharedPreferences key：是否已問過玩家開啟遊戲內提示。
 
   /// SharedPreferences key：資料語言（語言碼／`"none"`／不存在三態）。
   static const _kDataLanguage = 'pref.dataLanguage';
