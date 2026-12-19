@@ -200,15 +200,20 @@ void main() {
 
   testWidgets('checking log access offers only cancel', (tester) async {
     // 判斷完成前給「開啟白銀之城」，玩家進遊戲後才看到「無法自動擷取」，要來回切換兩次。
+    // 先前存下的卡池連結會讓 obtainedPools 一開始就非空；擷取還沒開始，不該能按「完成」。
     final l = await pump(
       tester,
-      const WaitingForCapture(neededPools: _pools, checkingLogAccess: true),
+      const WaitingForCapture(
+        neededPools: _pools,
+        obtainedPools: {'2001'},
+        checkingLogAccess: true,
+      ),
     );
     expect(find.text(l.progressCheckingLogAccess), findsOneWidget);
     expect(find.byType(LinearProgressIndicator), findsOneWidget);
     expect(find.text(l.actionOpenGame), findsNothing);
     expect(find.text(l.actionCancel), findsOneWidget);
-    expect(tester.widget<ButtonStyleButton>(finishButton(l)).onPressed, isNull);
+    expect(finishButton(l), findsNothing);
   });
 
   testWidgets('open game hidden until the game is known', (tester) async {

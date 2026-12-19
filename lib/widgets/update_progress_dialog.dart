@@ -116,22 +116,31 @@ class UpdateProgressDialog extends ConsumerWidget {
             label: Text(l.progressRestoreRetry),
           ),
         ],
-      WaitingForCapture(:final obtainedPools, :final stopping) => [
-        TextButton.icon(
-          onPressed: stopping
-              ? null
-              : () async {
-                  await r.cancelCapture();
-                },
-          icon: const Icon(Icons.close, size: 18),
-          label: Text(l.actionCancel),
-        ),
-        FilledButton.icon(
-          onPressed: stopping || obtainedPools.isEmpty ? null : r.finishCapture,
-          icon: const Icon(Icons.check, size: 18),
-          label: Text(l.progressCaptureFinish),
-        ),
-      ],
+      WaitingForCapture(
+        :final obtainedPools,
+        :final stopping,
+        :final checkingLogAccess,
+      ) =>
+        [
+          TextButton.icon(
+            onPressed: stopping
+                ? null
+                : () async {
+                    await r.cancelCapture();
+                  },
+            icon: const Icon(Icons.close, size: 18),
+            label: Text(l.actionCancel),
+          ),
+          // 還在準備擷取時不給「完成」：先前存下的卡池連結會讓 obtainedPools 已經非空。
+          if (!checkingLogAccess)
+            FilledButton.icon(
+              onPressed: stopping || obtainedPools.isEmpty
+                  ? null
+                  : r.finishCapture,
+              icon: const Icon(Icons.check, size: 18),
+              label: Text(l.progressCaptureFinish),
+            ),
+        ],
       FetchingBanner(:final stopping) => [
         TextButton.icon(
           onPressed: stopping ? null : r.cancelPreparing,
