@@ -23,11 +23,19 @@ final _log = Logger('capture.android');
 abstract class AndroidCapture {
   /// 透過 [exec] 開始擷取；回傳時擷取已啟動，之後與電腦版一樣從 `credentials` 收憑證、用 `stop` 結束。
   ///
-  /// [neededPools] 是等待畫面要等的卡池，通知上的進度依它計算。
+  /// [neededPools] 是開始時等待畫面要等的卡池，之後由 [updateProgress] 更新。
   /// 即使 `credentials` 從沒被聽過（例如啟動途中就被取消），`stop` 也必須能完成。
   Future<CaptureSession> start(
     ShellExec exec, {
     required Set<String> neededPools,
+  });
+
+  /// 更新本次擷取的進度：[needed] 是目前要等的卡池（帳號換了就是新帳號的清單），[obtained] 是其中已取得的。
+  ///
+  /// 通知上的數字、拿掉取消按鈕的時機，以及遊戲內提示判斷「最後一個卡池」都依它，和等待畫面一致。
+  void updateProgress({
+    required Set<String> needed,
+    required Set<String> obtained,
   });
 
   /// 上一次擷取停止後代理是否還沒還原；為 true 時下一次 [start] 會先用 shell 重試還原。
@@ -58,6 +66,32 @@ class RunnerAndroidCapture implements AndroidCapture {
   /// 取得執行器、設定與平台元件。
   final Ref _ref;
 
+  /// 本次擷取要等的卡池；[updateProgress] 換成更新流程目前的清單。
+  Set<String> _needed = const {};
+
+  /// 上一次通知的進度（已取得數、需要數）；沒變就不重發。
+  (int, int)? _notified;
+
+  /// 本次擷取的執行器；[start] 前為 null。
+  AndroidCaptureRunner? _runner;
+
+  /// 本次擷取的通知語言；[start] 前為 null。
+  AppLocalizations? _l;
+
+  @override
+  void updateProgress({
+    required Set<String> needed,
+    required Set<String> obtained,
+  }) {
+    _needed = needed;
+    final runner = _runner;
+    final l = _l;
+    final progress = (obtained.length, needed.length);
+    if (runner == null || l == null || progress == _notified) return;
+    _notified = progress;
+    _notifyProgress(runner, l, obtained.length, needed.length);
+  }
+
   @override
   bool get restorePending =>
       _ref.read(androidCaptureRunnerProvider).restorePending;
@@ -71,6 +105,10 @@ class RunnerAndroidCapture implements AndroidCapture {
     await _askNotificationPermission();
     await _logOverlayPermission();
     final runner = _ref.read(androidCaptureRunnerProvider);
+    _runner = runner;
+    _l = l;
+    _needed = neededPools;
+    _notified = null;
     // 提示在兌換之前就送出，所以依「已提示過的卡池」判斷是不是最後一個。
     final announced = <String>{};
     final session = await runner.start(
@@ -81,7 +119,7 @@ class RunnerAndroidCapture implements AndroidCapture {
         cancelLabel: l.actionCancel,
         poolRead: (poolId) {
           announced.add(poolId);
-          final last = neededPools.every(announced.contains);
+          final last = _needed.every(announced.contains);
           return (
             text: last
                 ? l.capturePoolReadAll
@@ -95,15 +133,8 @@ class RunnerAndroidCapture implements AndroidCapture {
       ),
       exec,
     );
-    final obtained = <String>{};
     return CaptureSession(
-      // map 只在有人聽時才執行，不影響 stop 完成。
-      credentials: session.credentials.map((cred) {
-        if (neededPools.contains(cred.poolId) && obtained.add(cred.poolId)) {
-          _notifyProgress(runner, l, obtained.length, neededPools.length);
-        }
-        return cred;
-      }),
+      credentials: session.credentials,
       stop: session.stop,
       restorePending: () => runner.restorePending,
       retryRestore: runner.retryRestore,

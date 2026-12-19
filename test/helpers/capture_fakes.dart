@@ -86,6 +86,15 @@ class ScriptedAndroidCapture implements AndroidCapture {
   /// [start] 被呼叫的次數。
   int get starts => execs.length;
 
+  /// 每次 [updateProgress] 收到的進度。
+  final progress = <({Set<String> needed, Set<String> obtained})>[];
+
+  @override
+  void updateProgress({
+    required Set<String> needed,
+    required Set<String> obtained,
+  }) => progress.add((needed: needed, obtained: obtained));
+
   @override
   Future<CaptureSession> start(
     ShellExec exec, {

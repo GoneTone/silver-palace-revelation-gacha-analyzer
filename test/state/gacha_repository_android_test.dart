@@ -565,6 +565,61 @@ void main() {
     await waitUntil(() => ready.released == 1);
   });
 
+  group('capture progress', () {
+    /// 存好帳號 [_uid] 的紀錄與 2001、3001 還能用的舊憑證，其餘卡池要重新擷取。
+    Future<void> prefetchTwoPools() async {
+      await storage.save(
+        BannerStorage(
+          playerId: _uid,
+          languageCode: 'zh-Hant',
+          lastUpdated: DateTime.utc(2026, 12, 1),
+          banners: {for (final t in gachaTypes) t.key: <GachaRecord>[]},
+        ),
+      );
+      await storage.putPoolCredentials(_uid, {
+        for (final p in _allPools) p: _cred(p),
+      });
+      rejectedPools = {'1001', '1002', '4001'};
+    }
+
+    test('same account reports every pool and completes on the last', () async {
+      await prefetchTwoPools();
+      resolver.results.add(_Ready().outcome);
+      final (_, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => androidCapture.starts == 1);
+      expect(androidCapture.neededPools.single, {'1001', '1002', '4001'});
+      for (final p in ['1001', '1002', '4001']) {
+        androidCapture.controller.add(_cred(p));
+      }
+      await run;
+      expect(androidCapture.progress.map((p) => p.obtained.length), [1, 2, 3]);
+      final last = androidCapture.progress.last;
+      expect(last.obtained, last.needed);
+    });
+
+    test('another account switches the reported pools', () async {
+      await prefetchTwoPools();
+      resolver.results.add(_Ready().outcome);
+      final (_, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => androidCapture.starts == 1);
+      GachaCredential other(String p) =>
+          testCredential(poolId: p, roleId: '987654321');
+      androidCapture.controller.add(other('4001'));
+      await pumpEventQueue();
+      expect(androidCapture.progress.single.needed, _allPools.toSet());
+      expect(androidCapture.progress.single.obtained, {'4001'});
+      for (final p in _allPools) {
+        androidCapture.controller.add(other(p));
+      }
+      await run;
+      final last = androidCapture.progress.last;
+      expect(last.obtained, _allPools.toSet());
+      expect(last.needed, _allPools.toSet());
+    });
+  });
+
   test('stop runs before release', () async {
     final ready = _Ready(events: events);
     resolver.results.add(ready.outcome);

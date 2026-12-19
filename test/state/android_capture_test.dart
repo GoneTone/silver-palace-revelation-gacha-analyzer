@@ -177,7 +177,7 @@ void main() {
     expect(n.restorePendingText, '請回到 App');
   });
 
-  test('each new needed pool updates the notification count', () async {
+  test('credentials pass through without touching the notification', () async {
     final capture = make();
     final session = await capture.start(
       (c) async => throw StateError(c),
@@ -187,16 +187,42 @@ void main() {
     session.credentials.listen(got.add);
     runner.controller
       ..add(_cred('2001'))
-      ..add(_cred('2001'))
-      ..add(_cred('3001'))
-      ..add(_cred('9999'));
+      ..add(_cred('3001'));
     await pumpEventQueue();
-    expect(got, hasLength(4));
+    expect(got, hasLength(2));
+    expect(runner.notifies, isEmpty);
+  });
+
+  test('progress updates the notification count once per change', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001', '3001'},
+    );
+    capture
+      ..updateProgress(needed: {'2001', '3001'}, obtained: {'2001'})
+      ..updateProgress(needed: {'2001', '3001'}, obtained: {'2001'})
+      ..updateProgress(needed: {'2001', '3001'}, obtained: {'2001', '3001'});
     expect(runner.notifies, [
       '擷取中…已取得 1／2 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個',
       '已取得全部卡池|請回到 App',
     ]);
     expect(runner.allObtained, [false, true]);
+  });
+
+  test('a switched pool list keeps the capture going', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'4001'},
+    );
+    capture.updateProgress(
+      needed: {'2001', '3001', '1001', '1002', '4001'},
+      obtained: {'4001'},
+    );
+    expect(runner.notifies, ['擷取中…已取得 1／5 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個']);
+    expect(runner.allObtained, [false]);
+    expect(runner.notice!.poolRead('4001').last, isFalse);
   });
 
   test('stop completes without a credentials subscriber', () async {
