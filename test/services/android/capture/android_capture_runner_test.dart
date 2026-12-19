@@ -53,8 +53,11 @@ class _FakeService extends CaptureServicePlatform {
   /// stop 被呼叫的次數。
   int stopCalls = 0;
 
-  /// 收到的 update。
+  /// 收到的 update，格式 `title|text|showCancel`。
   final updates = <String>[];
+
+  /// 每次 stop 是否要求保留通知。
+  final stopKeeps = <bool>[];
 
   /// 收到的遊戲內提示文字。
   final announces = <String>[];
@@ -80,15 +83,19 @@ class _FakeService extends CaptureServicePlatform {
   }
 
   @override
-  Future<void> update({required String title, required String text}) async =>
-      updates.add('$title|$text');
+  Future<void> update({
+    required String title,
+    required String text,
+    bool showCancel = true,
+  }) async => updates.add('$title|$text|$showCancel');
 
   @override
   Future<void> announce(String text) async => announces.add(text);
 
   @override
-  Future<void> stop() async {
+  Future<void> stop({bool keepNotification = false}) async {
     events.add('service.stop');
+    stopKeeps.add(keepNotification);
     stopCalls++;
   }
 }
@@ -296,6 +303,8 @@ const _notice = CaptureNotice(
   text: 'x',
   cancelLabel: 'c',
   poolReadText: _readText,
+  restorePendingTitle: 'pending',
+  restorePendingText: 'back',
 );
 
 /// 測試用的「讀到卡池」提示文字。
@@ -1127,6 +1136,38 @@ void main() {
     expect(t.runner.restorePending, isFalse);
     expect(t.phone.proxy, 'null');
     expect(await ProxyResidueStore.load(), isNull);
+  });
+
+  test('all pools obtained keeps the final notification after stop', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    await t.runner.notify(title: 'all', text: 'back', allObtained: true);
+    expect(t.service.updates, ['all|back|false']);
+    await session.stop();
+    expect(t.service.stopKeeps, [true]);
+  });
+
+  test('a capture that ends early removes the notification', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    await t.runner.notify(title: '1/2', text: 'hint');
+    expect(t.service.updates, ['1/2|hint|true']);
+    await session.stop();
+    expect(t.service.stopKeeps, [false]);
+  });
+
+  test('a pending restore shows a notification without cancel', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    await t.runner.notify(title: 'all', text: 'back', allObtained: true);
+    t.phone.ignorePut = true;
+    await session.stop();
+    expect(t.service.updates.last, 'pending|back|false');
+    expect(t.service.stopKeeps, isEmpty);
+
+    t.phone.ignorePut = false;
+    expect(await t.runner.retryRestore(), isTrue);
+    expect(t.service.stopKeeps, [false]);
   });
 
   test('a blocked gacha connect wakes the monitor at once', () async {

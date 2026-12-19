@@ -42,6 +42,7 @@ class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
                     context,
                     title = call.argument<String>("title").orEmpty(),
                     text = call.argument<String>("text").orEmpty(),
+                    showCancel = call.argument<Boolean>("showCancel") ?: true,
                 )
                 result.success(null)
             }
@@ -50,7 +51,7 @@ class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
                 result.success(null)
             }
             "stop" -> {
-                CaptureService.stop(context)
+                CaptureService.stop(context, call.argument<Boolean>("keepNotification") ?: false)
                 result.success(null)
             }
             "readGlobalProxy" -> result.success(CaptureService.readGlobalProxy(context))

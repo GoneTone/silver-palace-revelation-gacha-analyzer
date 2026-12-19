@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Tots els grups obtinguts",
   "captureNotifyAllBody": "Torna a l'aplicació",
   "capturePoolRead": "Obtingut: {pool}. Pots canviar al següent",
+  "capturePoolReadAll": "Tots els grups obtinguts. Torna a l'aplicació",
   "progressCheckingLogAccess": "S'està preparant la captura...",
   "progressLogUnavailableTitle": "No es pot capturar automàticament",
   "progressOpenGameHintAndroid": "Obre Revelation Records a Silver Palace i canvia un per un cada grup del desplegable «Revelation Type». Després de cada canvi, espera l'avís «obtingut» o una vibració breu abans de canviar al següent.",

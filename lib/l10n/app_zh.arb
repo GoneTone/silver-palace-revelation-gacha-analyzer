@@ -1244,6 +1244,7 @@
       "pool": { "type": "String" }
     }
   },
+  "capturePoolReadAll": "已取得全部卡池，請回到 App",
   "progressCheckingLogAccess": "正在準備擷取...",
   "progressLogUnavailableTitle": "無法自動擷取",
   "progressOpenGameHintAndroid": "請開啟白銀之城的破幕紀錄，依序切換「破幕類型」下拉選單的每個卡池。切到每個卡池後，看到「已取得」的提示或手機震動一下，再切下一個。",

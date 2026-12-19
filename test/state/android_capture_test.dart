@@ -45,6 +45,9 @@ class _FakeRunner extends AndroidCaptureRunner {
   /// 通知更新紀錄，格式 `title|text`。
   final notifies = <String>[];
 
+  /// 每次通知更新是否標成已取得全部卡池。
+  final allObtained = <bool>[];
+
   /// 底層會話 `stop` 被呼叫的次數。
   int stops = 0;
 
@@ -68,8 +71,14 @@ class _FakeRunner extends AndroidCaptureRunner {
   }
 
   @override
-  Future<void> notify({required String title, required String text}) async =>
-      notifies.add('$title|$text');
+  Future<void> notify({
+    required String title,
+    required String text,
+    bool allObtained = false,
+  }) async {
+    notifies.add('$title|$text');
+    this.allObtained.add(allObtained);
+  }
 
   @override
   Future<CaptureSession> start(CaptureNotice notice, ShellExec exec) async {
@@ -149,6 +158,8 @@ void main() {
     expect(n.title, '擷取中…已取得 0／2 個卡池');
     expect(n.text, '切到每個卡池後，看到「已取得」的提示再切下一個');
     expect(n.cancelLabel, '取消');
+    expect(n.restorePendingTitle, '手機的代理設定還沒還原');
+    expect(n.restorePendingText, '請回到 App');
   });
 
   test('each new needed pool updates the notification count', () async {
@@ -170,6 +181,7 @@ void main() {
       '擷取中…已取得 1／2 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個',
       '已取得全部卡池|請回到 App',
     ]);
+    expect(runner.allObtained, [false, true]);
   });
 
   test('stop completes without a credentials subscriber', () async {
@@ -213,11 +225,23 @@ void main() {
     expect(session.restorePending!(), isFalse);
   });
 
+  test('poolReadText asks to return once every needed pool is read', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001', '3001'},
+    );
+    final zh = await AppLocalizations.delegate.load(const Locale('zh'));
+    final name = gachaTypeFor('2001').resolveName(zh);
+    expect(runner.notice!.poolReadText('2001'), '已取得：$name，可以切下一個');
+    expect(runner.notice!.poolReadText('3001'), '已取得全部卡池，請回到 App');
+  });
+
   test('poolReadText names the pool in the app language', () async {
     final capture = make();
     await capture.start(
       (c) async => throw StateError(c),
-      neededPools: {'2001'},
+      neededPools: {'2001', '3001'},
     );
     final zh = await AppLocalizations.delegate.load(const Locale('zh'));
     final en = await AppLocalizations.delegate.load(const Locale('en'));
@@ -226,7 +250,7 @@ void main() {
     final enCapture = make(locale: const Locale('en'));
     await enCapture.start(
       (c) async => throw StateError(c),
-      neededPools: {'2001'},
+      neededPools: {'2001', '3001'},
     );
     final enName = gachaTypeFor('2001').resolveName(en);
     expect(

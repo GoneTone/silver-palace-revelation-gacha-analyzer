@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Alle banners verkregen",
   "captureNotifyAllBody": "Ga terug naar de app",
   "capturePoolRead": "Verkregen: {pool}. Je kunt naar de volgende wisselen",
+  "capturePoolReadAll": "Alle banners verkregen. Ga terug naar de app",
   "progressCheckingLogAccess": "Onderschepping voorbereiden...",
   "progressLogUnavailableTitle": "Automatisch onderscheppen is niet mogelijk",
   "progressOpenGameHintAndroid": "Open Revelation Records in Silver Palace en schakel in de vervolgkeuzelijst ‘Revelation Type’ één voor één elke banner om. Wacht na elke wissel op de melding ‘verkregen’ of een korte trilling voordat je naar de volgende wisselt.",

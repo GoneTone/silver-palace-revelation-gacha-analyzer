@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "כל המאגרים התקבלו",
   "captureNotifyAllBody": "אנא חזרו לאפליקציה",
   "capturePoolRead": "התקבל: {pool}. אפשר לעבור לבא",
+  "capturePoolReadAll": "כל המאגרים התקבלו. אנא חזרו לאפליקציה",
   "progressCheckingLogAccess": "מתכוננים ללכידה...",
   "progressLogUnavailableTitle": "לא ניתן ללכוד אוטומטית",
   "progressOpenGameHintAndroid": "פתחו את Revelation Records ב-Silver Palace והחליפו בזה אחר זה כל מאגר בתפריט הנפתח \"Revelation Type\". לאחר כל החלפה, המתינו להודעה \"התקבל\" או לרטט קצר לפני המעבר לבא.",

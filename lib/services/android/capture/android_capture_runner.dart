@@ -36,6 +36,8 @@ class CaptureNotice {
     required this.text,
     required this.cancelLabel,
     required this.poolReadText,
+    required this.restorePendingTitle,
+    required this.restorePendingText,
   });
 
   /// 通知頻道名稱。
@@ -52,6 +54,12 @@ class CaptureNotice {
 
   /// 讀到某卡池的新網址時，遊戲內提示的文字（參數為 `pool_id`）。
   final String Function(String poolId) poolReadText;
+
+  /// 擷取停止後代理還原失敗時的通知標題。
+  final String restorePendingTitle;
+
+  /// 擷取停止後代理還原失敗時的通知內文。
+  final String restorePendingText;
 }
 
 /// 把代理、前景服務、錯誤頁監看與兌換串成一個 [CaptureSession]。
@@ -112,9 +120,15 @@ class AndroidCaptureRunner {
   /// 重試還原最近一次擷取的代理；成功（或本來就不需要）時關本機代理、停服務並回 true。
   Future<bool> retryRestore() async => await _current?.retryRestore() ?? true;
 
-  /// 更新前景服務通知。
-  Future<void> notify({required String title, required String text}) =>
-      service.update(title: title, text: text);
+  /// 更新前景服務通知；[allObtained] 為 true 時拿掉取消按鈕，擷取結束後通知也留著提示玩家回到 App。
+  Future<void> notify({
+    required String title,
+    required String text,
+    bool allObtained = false,
+  }) {
+    if (allObtained) _current?._keepNotice = true;
+    return service.update(title: title, text: text, showCancel: !allObtained);
+  }
 
   /// 依序設好代理與服務並開始監看；任何一步失敗都撤銷已完成的步驟後丟出 [CaptureFailure]。
   ///
@@ -239,6 +253,9 @@ class _RunningCapture {
   /// 進行中的 [retryRestore]，同時呼叫共用。
   Future<bool>? _retrying;
 
+  /// 停止時是否保留「已取得全部卡池」的通知（玩家還在遊戲裡，要提示回到 App）。
+  bool _keepNotice = false;
+
   /// 依序執行啟動步驟，失敗丟 [CaptureFailure]（呼叫端負責撤銷）。
   Future<void> begin(CaptureNotice notice) async {
     _notice = notice;
@@ -354,12 +371,20 @@ class _RunningCapture {
     }
     // 不等進行中的兌換：它可能卡在網路上，代理要先還原。
     if (await _restore()) {
-      await _release();
+      await _release(keepNotice: _keepNotice);
     } else {
       _restorePending = true;
       _log.severe(
         'proxy restore failed, keeping local proxy and service running port=${_proxy?.port}',
       );
+      // 擷取已結束、取消也不會有作用：通知改成待還原並拿掉取消按鈕。
+      if (_serviceStarted) {
+        await service.update(
+          title: _notice.restorePendingTitle,
+          text: _notice.restorePendingText,
+          showCancel: false,
+        );
+      }
       // 服務之後被系統或玩家停掉時，補還原並收尾。
       service.onServiceStopped = _onServiceStopped = () =>
           unawaited(retryRestore());
@@ -430,8 +455,8 @@ class _RunningCapture {
     }
   }
 
-  /// 關閉本機代理並停止前景服務；一步失敗不影響下一步。
-  Future<void> _release() async {
+  /// 關閉本機代理並停止前景服務（[keepNotice] 時保留最後的通知）；一步失敗不影響下一步。
+  Future<void> _release({bool keepNotice = false}) async {
     try {
       await _proxy?.close();
     } catch (e, st) {
@@ -439,7 +464,7 @@ class _RunningCapture {
     }
     if (_serviceStarted) {
       try {
-        await _r.service.stop();
+        await _r.service.stop(keepNotification: keepNotice);
       } catch (e, st) {
         _log.warning('stop service failed', e, st);
       }

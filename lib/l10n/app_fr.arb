@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Toutes les bannières obtenues",
   "captureNotifyAllBody": "Veuillez revenir à l’application",
   "capturePoolRead": "Obtenue : {pool}. Vous pouvez passer à la suivante",
+  "capturePoolReadAll": "Toutes les bannières obtenues. Veuillez revenir à l’application",
   "progressCheckingLogAccess": "Préparation de la capture...",
   "progressLogUnavailableTitle": "Capture automatique impossible",
   "progressOpenGameHintAndroid": "Ouvrez l'Historique des révélations dans Silver Palace et sélectionnez une à une chaque bannière du menu « Type de révélation ». Après chaque changement, attendez l’indication « obtenue » ou une courte vibration avant de passer à la suivante.",

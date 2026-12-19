@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Minden banner megszerezve",
   "captureNotifyAllBody": "Kérjük, térj vissza az alkalmazásba",
   "capturePoolRead": "Megszerezve: {pool}. Válthatsz a következőre",
+  "capturePoolReadAll": "Minden banner megszerezve. Kérjük, térj vissza az alkalmazásba",
   "progressCheckingLogAccess": "Rögzítés előkészítése...",
   "progressLogUnavailableTitle": "Az automatikus rögzítés nem lehetséges",
   "progressOpenGameHintAndroid": "Nyisd meg a Silver Palace játékban a Revelation Records oldalt, és a „Revelation Type” legördülő menüben egyenként válts át minden bannerre. Minden váltás után várd meg a „megszerezve” jelzést vagy egy rövid rezgést, mielőtt a következőre váltasz.",

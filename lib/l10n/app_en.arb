@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "All pools obtained",
   "captureNotifyAllBody": "Please return to the app",
   "capturePoolRead": "Obtained: {pool}. You can switch to the next one",
+  "capturePoolReadAll": "All pools obtained. Please return to the app",
   "progressCheckingLogAccess": "Getting ready to capture...",
   "progressLogUnavailableTitle": "Can't capture automatically",
   "progressOpenGameHintAndroid": "Open Revelation Records in Silver Palace and switch through every pool in the \"Revelation Type\" dropdown, one at a time. After each switch, wait for the \"obtained\" prompt or a short vibration before switching to the next.",

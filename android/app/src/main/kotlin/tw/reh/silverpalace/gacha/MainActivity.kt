@@ -20,6 +20,11 @@ class MainActivity : FlutterActivity() {
         capture = CaptureChannel(this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
+    override fun onResume() {
+        super.onResume()
+        CaptureService.clearKeptNotification(this)
+    }
+
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
         logAccess?.detach()
         logAccess = null

@@ -62,6 +62,10 @@ class CaptureService : Service() {
         private const val EXTRA_TEXT = "text"
         /** 取消按鈕文字的 extra。 */
         private const val EXTRA_CANCEL_LABEL = "cancelLabel"
+        /** 通知是否顯示取消按鈕的 extra。 */
+        private const val EXTRA_SHOW_CANCEL = "showCancel"
+        /** 停止時是否保留最後通知的 extra。 */
+        private const val EXTRA_KEEP_NOTIFICATION = "keepNotification"
         /** 本機代理連接埠的 extra。 */
         private const val EXTRA_PROXY_PORT = "proxyPort"
         /** 擷取前原本代理值的 extra。 */
@@ -129,13 +133,14 @@ class CaptureService : Service() {
             )
         }
 
-        /** 更新通知的標題與內容。 */
-        fun update(context: Context, title: String, text: String) {
+        /** 更新通知的標題與內容；[showCancel] 為 false 時拿掉取消按鈕。 */
+        fun update(context: Context, title: String, text: String, showCancel: Boolean) {
             context.startService(
                 Intent(context, CaptureService::class.java)
                     .setAction(ACTION_UPDATE)
                     .putExtra(EXTRA_TITLE, title)
                     .putExtra(EXTRA_TEXT, text)
+                    .putExtra(EXTRA_SHOW_CANCEL, showCancel)
             )
         }
 
@@ -172,14 +177,30 @@ class CaptureService : Service() {
             }
         }
 
-        /** Dart 要求停止服務（不會通知 Dart）。 */
-        fun stop(context: Context) {
-            context.startService(Intent(context, CaptureService::class.java).setAction(ACTION_STOP))
+        /** Dart 要求停止服務（不會通知 Dart）；[keepNotification] 為 true 時把最後的通知留著提示玩家回到 App。 */
+        fun stop(context: Context, keepNotification: Boolean = false) {
+            context.startService(
+                Intent(context, CaptureService::class.java)
+                    .setAction(ACTION_STOP)
+                    .putExtra(EXTRA_KEEP_NOTIFICATION, keepNotification)
+            )
+        }
+
+        /** App 回到前景時收掉擷取結束後留下的通知；擷取進行中（服務在前景）時不動。 */
+        fun clearKeptNotification(context: Context) {
+            if (running) return
+            context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
         }
     }
 
     /** 通知上取消按鈕的文字，由 [ACTION_START] 帶入。 */
     private var cancelLabel = ""
+
+    /** 目前通知的標題，停止時保留通知要用。 */
+    private var title = ""
+
+    /** 目前通知的內文，停止時保留通知要用。 */
+    private var text = ""
 
     /** 本機代理的連接埠，保底還原時用來判斷系統代理是否仍是本機代理。 */
     private var proxyPort = 0
@@ -207,10 +228,14 @@ class CaptureService : Service() {
         }
         when (action) {
             ACTION_START -> begin(intent!!)
-            ACTION_UPDATE -> getSystemService(NotificationManager::class.java).notify(
-                NOTIFICATION_ID,
-                notification(intent.getStringExtra(EXTRA_TITLE).orEmpty(), intent.getStringExtra(EXTRA_TEXT).orEmpty()),
-            )
+            ACTION_UPDATE -> {
+                title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
+                text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
+                getSystemService(NotificationManager::class.java).notify(
+                    NOTIFICATION_ID,
+                    notification(title, text, intent.getBooleanExtra(EXTRA_SHOW_CANCEL, true)),
+                )
+            }
             ACTION_CANCEL -> {
                 Log.i(TAG, "cancel requested from notification")
                 val ch = channel
@@ -223,7 +248,13 @@ class CaptureService : Service() {
             }
             else -> {
                 stoppedByDart = true
-                stopForeground(STOP_FOREGROUND_REMOVE)
+                if (intent?.getBooleanExtra(EXTRA_KEEP_NOTIFICATION, false) == true) {
+                    // 先脫離前景再重發：還是前景服務的通知時系統會強制維持常駐。
+                    stopForeground(STOP_FOREGROUND_DETACH)
+                    getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, keptNotification())
+                } else {
+                    stopForeground(STOP_FOREGROUND_REMOVE)
+                }
                 stopSelf()
             }
         }
@@ -245,7 +276,9 @@ class CaptureService : Service() {
                 NotificationManager.IMPORTANCE_LOW,
             )
         )
-        val n = notification(intent.getStringExtra(EXTRA_TITLE).orEmpty(), intent.getStringExtra(EXTRA_TEXT).orEmpty())
+        title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
+        text = intent.getStringExtra(EXTRA_TEXT).orEmpty()
+        val n = notification(title, text)
         if (Build.VERSION.SDK_INT >= 34) {
             startForeground(NOTIFICATION_ID, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
         } else {
@@ -262,15 +295,25 @@ class CaptureService : Service() {
         }
     }
 
-    /** 組出前景服務通知（點擊開啟 App，附取消按鈕）。 */
-    private fun notification(title: String, text: String): Notification =
+    /** 組出前景服務通知（點擊開啟 App；[showCancel] 時附取消按鈕）。 */
+    private fun notification(title: String, text: String, showCancel: Boolean = true): Notification =
         Notification.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.mipmap.ic_launcher)
             .setContentTitle(title)
             .setContentText(text)
             .setOngoing(true)
             .setContentIntent(openAppIntent())
-            .addAction(cancelAction())
+            .apply { if (showCancel) addAction(cancelAction()) }
+            .build()
+
+    /** 擷取結束後留下的通知：沒有取消按鈕、可滑掉，點了開啟 App 並收掉。 */
+    private fun keptNotification(): Notification =
+        Notification.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.mipmap.ic_launcher)
+            .setContentTitle(title)
+            .setContentText(text)
+            .setAutoCancel(true)
+            .setContentIntent(openAppIntent())
             .build()
 
     /** 點通知本體時開啟主畫面的 PendingIntent。 */

@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Všechny bannery získány",
   "captureNotifyAllBody": "Vraťte se prosím do aplikace",
   "capturePoolRead": "Získáno: {pool}. Můžete přepnout na další",
+  "capturePoolReadAll": "Všechny bannery získány. Vraťte se prosím do aplikace",
   "progressCheckingLogAccess": "Příprava zachycení...",
   "progressLogUnavailableTitle": "Automatické zachycení není možné",
   "progressOpenGameHintAndroid": "Otevřete ve hře Silver Palace Revelation Records a v rozbalovací nabídce „Revelation Type“ postupně přepněte každý baner. Po každém přepnutí počkejte na upozornění „získáno“ nebo krátké zavibrování, než přepnete na další.",

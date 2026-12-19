@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Pobrano wszystkie bannery",
   "captureNotifyAllBody": "Wróć do aplikacji",
   "capturePoolRead": "Pobrano: {pool}. Możesz przełączyć na następny",
+  "capturePoolReadAll": "Pobrano wszystkie bannery. Wróć do aplikacji",
   "progressCheckingLogAccess": "Przygotowywanie przechwytywania...",
   "progressLogUnavailableTitle": "Nie można przechwycić automatycznie",
   "progressOpenGameHintAndroid": "Otwórz w grze Silver Palace Revelation Records i na rozwijanej liście „Revelation Type” przełączaj po kolei każdy baner. Po każdym przełączeniu poczekaj na komunikat „pobrano” lub krótką wibrację, zanim przełączysz na następny.",

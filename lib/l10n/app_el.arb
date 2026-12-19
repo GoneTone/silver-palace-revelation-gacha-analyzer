@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Ελήφθησαν όλες οι δεξαμενές",
   "captureNotifyAllBody": "Επιστρέψτε στην εφαρμογή",
   "capturePoolRead": "Ελήφθη: {pool}. Μπορείτε να περάσετε στην επόμενη",
+  "capturePoolReadAll": "Ελήφθησαν όλες οι δεξαμενές. Επιστρέψτε στην εφαρμογή",
   "progressCheckingLogAccess": "Προετοιμασία καταγραφής...",
   "progressLogUnavailableTitle": "Δεν είναι δυνατή η αυτόματη καταγραφή",
   "progressOpenGameHintAndroid": "Ανοίξτε το Revelation Records στο Silver Palace και εναλλάξτε μία-μία κάθε δεξαμενή στο αναπτυσσόμενο μενού «Revelation Type». Μετά από κάθε εναλλαγή, περιμένετε το μήνυμα «ελήφθη» ή μια σύντομη δόνηση πριν περάσετε στην επόμενη.",

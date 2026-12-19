@@ -70,14 +70,22 @@ class RunnerAndroidCapture implements AndroidCapture {
     final l = _localizations();
     await _askNotificationPermission();
     final runner = _ref.read(androidCaptureRunnerProvider);
+    // 提示在兌換之前就送出，所以依「已提示過的卡池」判斷是不是最後一個。
+    final announced = <String>{};
     final session = await runner.start(
       CaptureNotice(
         notificationChannelName: l.captureNotifyChannel,
         title: l.captureNotifyProgress(0, neededPools.length),
         text: l.captureNotifyHint,
         cancelLabel: l.actionCancel,
-        poolReadText: (poolId) =>
-            l.capturePoolRead(gachaTypeFor(poolId).resolveName(l)),
+        poolReadText: (poolId) {
+          announced.add(poolId);
+          return neededPools.every(announced.contains)
+              ? l.capturePoolReadAll
+              : l.capturePoolRead(gachaTypeFor(poolId).resolveName(l));
+        },
+        restorePendingTitle: l.progressRestorePendingTitle,
+        restorePendingText: l.captureNotifyAllBody,
       ),
       exec,
     );
@@ -117,6 +125,7 @@ class RunnerAndroidCapture implements AndroidCapture {
           ? l.captureNotifyAllTitle
           : l.captureNotifyProgress(obtained, needed),
       text: all ? l.captureNotifyAllBody : l.captureNotifyHint,
+      allObtained: all,
     );
   }
 

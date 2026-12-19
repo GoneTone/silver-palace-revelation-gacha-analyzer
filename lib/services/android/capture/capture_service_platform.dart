@@ -68,9 +68,13 @@ class CaptureServicePlatform {
     'originalProxy': originalProxy,
   });
 
-  /// 更新通知的標題與內容。
-  Future<void> update({required String title, required String text}) =>
-      _call('update', {'title': title, 'text': text});
+  /// 更新通知的標題與內容；[showCancel] 為 false 時拿掉取消按鈕（已經不能取消時）。
+  Future<void> update({
+    required String title,
+    required String text,
+    bool showCancel = true,
+  }) =>
+      _call('update', {'title': title, 'text': text, 'showCancel': showCancel});
 
   /// 在遊戲上方顯示純文字 Toast 並短震動，提示玩家這個卡池已讀到。
   Future<void> announce(String text) => _call('announce', {'text': text});
@@ -100,6 +104,8 @@ class CaptureServicePlatform {
     return false;
   }
 
-  /// 停止前景服務（不會觸發 [onServiceStopped]）。
-  Future<void> stop() => _call('stop');
+  /// 停止前景服務（不會觸發 [onServiceStopped]）；[keepNotification] 為 true 時把最後的通知留著
+  ///（改成可滑掉、沒有取消按鈕，點了開啟本 App），App 回到前景或下次擷取時才收掉。
+  Future<void> stop({bool keepNotification = false}) =>
+      _call('stop', {'keepNotification': keepNotification});
 }

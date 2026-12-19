@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Đã lấy tất cả banner",
   "captureNotifyAllBody": "Vui lòng quay lại ứng dụng",
   "capturePoolRead": "Đã lấy: {pool}. Bạn có thể chuyển sang banner tiếp theo",
+  "capturePoolReadAll": "Đã lấy tất cả banner. Vui lòng quay lại ứng dụng",
   "progressCheckingLogAccess": "Đang chuẩn bị bắt dữ liệu...",
   "progressLogUnavailableTitle": "Không thể bắt dữ liệu tự động",
   "progressOpenGameHintAndroid": "Hãy mở Revelation Records trong Silver Palace rồi lần lượt chuyển từng banner trong danh sách “Revelation Type”. Sau mỗi lần chuyển, hãy đợi thông báo “đã lấy” hoặc điện thoại rung nhẹ rồi mới chuyển sang banner tiếp theo.",

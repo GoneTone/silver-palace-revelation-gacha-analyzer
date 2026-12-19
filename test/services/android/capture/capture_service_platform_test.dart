@@ -91,6 +91,27 @@ void main() {
     expect(methods, ['update', 'stop']);
   });
 
+  test('update and stop send their notification flags', () async {
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      calls.add(call);
+      return null;
+    });
+    final platform = CaptureServicePlatform();
+
+    await platform.update(title: 't', text: 'x');
+    await platform.update(title: 't', text: 'x', showCancel: false);
+    await platform.stop();
+    await platform.stop(keepNotification: true);
+
+    expect(calls.map((c) => c.arguments), [
+      {'title': 't', 'text': 'x', 'showCancel': true},
+      {'title': 't', 'text': 'x', 'showCancel': false},
+      {'keepNotification': false},
+      {'keepNotification': true},
+    ]);
+  });
+
   test('missing plugin makes start false and swallows the rest', () async {
     final platform = CaptureServicePlatform();
 

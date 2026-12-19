@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Todas as bandeiras obtidas",
   "captureNotifyAllBody": "Volte à aplicação",
   "capturePoolRead": "Obtida: {pool}. Pode passar à seguinte",
+  "capturePoolReadAll": "Todas as bandeiras obtidas. Volte à aplicação",
   "progressCheckingLogAccess": "A preparar a captura...",
   "progressLogUnavailableTitle": "Não é possível capturar automaticamente",
   "progressOpenGameHintAndroid": "Abra o Histórico de Revelações em Palácio de Prata e mude, uma a uma, cada bandeira do menu «Tipo da Revelação». Depois de cada mudança, aguarde o aviso de «obtida» ou uma vibração curta antes de passar à seguinte.",

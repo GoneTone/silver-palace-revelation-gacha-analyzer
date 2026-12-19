@@ -1426,6 +1426,7 @@
   "captureNotifyAllTitle": "Toate bannerele obținute",
   "captureNotifyAllBody": "Revino în aplicație",
   "capturePoolRead": "Obținut: {pool}. Poți trece la următorul",
+  "capturePoolReadAll": "Toate bannerele obținute. Revino în aplicație",
   "progressCheckingLogAccess": "Se pregătește captura...",
   "progressLogUnavailableTitle": "Nu se poate captura automat",
   "progressOpenGameHintAndroid": "Deschideți Revelation Records în Silver Palace și comutați pe rând fiecare banner din lista „Revelation Type”. După fiecare comutare, așteptați mesajul „obținut” sau o scurtă vibrație înainte de a trece la următorul.",
