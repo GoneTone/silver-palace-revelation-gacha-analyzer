@@ -18,6 +18,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_
 
 /// 固定進度、記錄呼叫的 repository 替身。
 class _Repo extends GachaRepository {
+  /// 建立替身，進度固定為 [_progress]。
   _Repo(this._progress);
 
   /// 替身回報的固定進度。
@@ -98,6 +99,7 @@ void main() {
   late _Repo repo;
   late _Platform platform;
 
+  /// 以 [progress] 開啟更新對話框；[size] 有值時改用該視窗大小（dpr 1），回傳目前語言的字串。
   Future<AppLocalizations> pump(
     WidgetTester tester,
     UpdateProgress progress, {

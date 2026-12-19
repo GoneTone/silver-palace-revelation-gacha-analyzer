@@ -125,6 +125,23 @@ void main() {
     },
   );
 
+  test(
+    'residue without an original proxy is cleared with the setting permission',
+    () async {
+      // 多數玩家原本沒有代理：寫回 null 後讀回空值，要算還原成功。
+      await ProxyResidueStore.save(
+        const ProxyResidue(port: 40123, original: null),
+      );
+      final c = container();
+      expect(
+        await c.read(proxyResidueCheckProvider.future),
+        isA<ResidueRestored>(),
+      );
+      expect(systemProxy, isNull);
+      expect(await ProxyResidueStore.load(), isNull);
+    },
+  );
+
   test('no permission asks before restoring with a shell', () async {
     await ProxyResidueStore.save(residue);
     canWrite = false;

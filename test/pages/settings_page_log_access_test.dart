@@ -290,6 +290,7 @@ void main() {
   });
 
   testWidgets('unpair waits for a pending android teardown', (tester) async {
+    // 取消後背景的 release 還沒做完時解除配對，release 可能關掉解除配對要用的無線偵錯。
     final gate = _TeardownRepo.gate = Completer<void>();
     final (_, l) = await pump(
       tester,
@@ -319,6 +320,7 @@ void main() {
     final setup = find.widgetWithText(OutlinedButton, l.settingsSetupLogAccess);
     await tester.tap(setup);
     await tester.pump();
+    // 等待期間重複點擊不能疊開好幾個設定頁。
     await tester.tap(setup);
     await tester.pump();
     expect(find.byType(LogAccessSetupPage), findsNothing);

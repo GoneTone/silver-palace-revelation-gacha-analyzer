@@ -18,7 +18,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
-/// 不碰 MethodChannel 的前景服務替身。
+/// 前景服務替身：父類別建構子仍會接管 channel 的回呼，但執行器替身不會呼叫任何服務方法。
 class _FakeService extends CaptureServicePlatform {
   /// 建立替身。
   _FakeService();

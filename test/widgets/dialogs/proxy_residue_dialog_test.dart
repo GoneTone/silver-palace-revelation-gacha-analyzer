@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
@@ -7,6 +9,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/proxy_residue.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/system_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
@@ -37,6 +40,22 @@ class _ThrowingResolver extends LogAccessResolver {
     bool forceDisableAfterUse = false,
     Future<void>? abort,
   }) async => throw StateError('resolve failed');
+}
+
+/// 回傳固定 [LogAccessReady] 的 resolver 替身。
+class _ReadyResolver extends _ThrowingResolver {
+  /// 建立替身，每次 resolve 都回 [ready]。
+  _ReadyResolver(this.ready);
+
+  /// resolve 的結果。
+  final LogAccessReady ready;
+
+  @override
+  Future<LogAccessOutcome> resolve({
+    LogAccessMethod? preferred,
+    bool forceDisableAfterUse = false,
+    Future<void>? abort,
+  }) async => ready;
 }
 
 /// 用 [restorer] 取代 shell 還原，開啟對話框。
@@ -129,6 +148,36 @@ void main() {
     expect(find.textContaining('無法還原'), findsOneWidget);
     expect(find.text('重試'), findsOneWidget);
     expect(find.text('關閉'), findsOneWidget);
+  });
+
+  testWidgets('a release that never completes still closes on success', (
+    tester,
+  ) async {
+    var proxy = '127.0.0.1:${_residue.port}';
+    final ready = LogAccessReady(
+      exec: (command) async {
+        if (command == getProxyCommand) return utf8.encode(proxy);
+        proxy = 'null';
+        return Uint8List(0);
+      },
+      method: LogAccessMethod.wirelessDebugging,
+      // 斷線中的無線偵錯：中斷連線永遠等不到回應。
+      release: () => Completer<bool>().future,
+    );
+    await _open(
+      tester,
+      null,
+      overrides: [
+        logAccessResolverProvider.overrideWithValue(_ReadyResolver(ready)),
+      ],
+    );
+    await tester.tap(find.text('還原'));
+    await tester.pump();
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    await tester.pump(const Duration(seconds: 11));
+    await tester.pumpAndSettle();
+    expect(proxy, 'null');
+    expect(find.text('上次擷取沒有正常結束'), findsNothing);
   });
 
   testWidgets('later keeps the marker', (tester) async {

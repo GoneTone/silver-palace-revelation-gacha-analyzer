@@ -16,9 +16,11 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/pages/app_shell.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/proxy_residue.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/play_review.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/play_update.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_proxy_residue.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/cloud_sync.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
@@ -157,7 +159,17 @@ void main() {
   late StreamController<UpdateDownloadProgress> progress;
   late _Prompt prompt;
 
-  setUp(() => SharedPreferences.setMockInitialValues({}));
+  /// 啟動時代理殘留檢查被讀取的次數。
+  var residueChecks = 0;
+
+  /// 啟動時代理殘留檢查的結果。
+  ProxyResidueCheck residueResult = const NoResidue();
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+    residueChecks = 0;
+    residueResult = const NoResidue();
+  });
 
   /// 以 [size] 開啟外殼；路由頁面只顯示 `page:<path>`；[android] 為 true 時模擬 Android。
   Future<AppLocalizations> pump(
@@ -192,6 +204,10 @@ void main() {
         windowsUpdateProvider.overrideWith(() => windows),
         playDownloadProgressProvider.overrideWith((ref) => progress.stream),
         reviewPromptProvider.overrideWithValue(prompt),
+        proxyResidueCheckProvider.overrideWith((ref) async {
+          residueChecks++;
+          return residueResult;
+        }),
         if (android) ...[
           isAndroidProvider.overrideWithValue(true),
           adsProvider.overrideWith(_Ads.new),
@@ -267,6 +283,32 @@ void main() {
     expect(prompt.calls, hasLength(1));
     expect(prompt.calls.single.$1, same(done));
     expect(prompt.calls.single.$2, isFalse);
+  });
+
+  testWidgets('android: a residue that needs a shell opens the dialog', (
+    tester,
+  ) async {
+    residueResult = const ResidueNeedsShell(
+      ProxyResidue(port: 40123, original: null),
+    );
+    final l = await pump(tester, const Size(360, 800), android: true);
+    expect(residueChecks, 1);
+    expect(find.text(l.proxyResidueTitle), findsOneWidget);
+  });
+
+  testWidgets('android: no residue opens no dialog', (tester) async {
+    final l = await pump(tester, const Size(360, 800), android: true);
+    expect(residueChecks, 1);
+    expect(find.text(l.proxyResidueTitle), findsNothing);
+  });
+
+  testWidgets('desktop never checks for a proxy residue', (tester) async {
+    residueResult = const ResidueNeedsShell(
+      ProxyResidue(port: 40123, original: null),
+    );
+    await pump(tester, const Size(1280, 800));
+    expect(residueChecks, 0);
+    expect(find.byType(AlertDialog), findsNothing);
   });
 
   /// 底部的更新狀態列。

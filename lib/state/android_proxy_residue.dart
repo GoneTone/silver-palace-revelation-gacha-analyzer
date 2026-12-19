@@ -111,6 +111,19 @@ Future<bool> restoreProxyResidueWithShell(Ref ref, ProxyResidue r) async {
     _log.warning('proxy residue restore failed port=${r.port}', e, st);
     return false;
   } finally {
-    await ready?.release();
+    await _releaseBounded(ready, r.port);
+  }
+}
+
+/// release 等待的上限：斷線中的無線偵錯可能永遠等不到中斷連線的回應，對話框不能因此卡在還原中。
+const _releaseTimeout = Duration(seconds: 10);
+
+/// release [ready]，最多等 [_releaseTimeout]；逾時或出錯只記 log。
+Future<void> _releaseBounded(LogAccessReady? ready, int port) async {
+  if (ready == null) return;
+  try {
+    await ready.release().timeout(_releaseTimeout);
+  } catch (e, st) {
+    _log.warning('proxy residue shell release failed port=$port', e, st);
   }
 }
