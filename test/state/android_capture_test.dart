@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logging/logging.dart';
 import 'package:http/testing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
@@ -95,7 +96,14 @@ class _FakeRunner extends AndroidCaptureRunner {
 /// 記錄通知權限呼叫的替身。
 class _FakePlatform extends LogAccessPlatform {
   /// 建立替身；[enabled] 為通知是否已開。
-  _FakePlatform(this.enabled, this.events);
+  _FakePlatform(
+    this.enabled,
+    this.events, [
+    this.overlay = OverlayPermission.granted,
+  ]);
+
+  /// 懸浮權限狀態。
+  final OverlayPermission overlay;
 
   /// 通知是否已開。
   final bool enabled;
@@ -105,6 +113,9 @@ class _FakePlatform extends LogAccessPlatform {
 
   @override
   Future<bool> areNotificationsEnabled() async => enabled;
+
+  @override
+  Future<OverlayPermission> overlayPermission() async => overlay;
 
   @override
   Future<bool> requestNotificationPermission() async {
@@ -133,13 +144,17 @@ void main() {
   late ProviderContainer container;
 
   /// 建立容器；[notifications] 為通知權限是否已開，[locale] 為 App 語言。
-  AndroidCapture make({bool notifications = true, Locale? locale}) {
+  AndroidCapture make({
+    bool notifications = true,
+    Locale? locale,
+    OverlayPermission overlay = OverlayPermission.granted,
+  }) {
     runner = _FakeRunner();
     container = ProviderContainer(
       overrides: <Override>[
         androidCaptureRunnerProvider.overrideWithValue(runner),
         logAccessPlatformProvider.overrideWithValue(
-          _FakePlatform(notifications, runner.events),
+          _FakePlatform(notifications, runner.events, overlay),
         ),
         localeProvider.overrideWithValue(locale ?? const Locale('zh')),
       ],
@@ -225,7 +240,7 @@ void main() {
     expect(session.restorePending!(), isFalse);
   });
 
-  test('poolReadText asks to return once every needed pool is read', () async {
+  test('poolRead asks to return once every needed pool is read', () async {
     final capture = make();
     await capture.start(
       (c) async => throw StateError(c),
@@ -233,8 +248,51 @@ void main() {
     );
     final zh = await AppLocalizations.delegate.load(const Locale('zh'));
     final name = gachaTypeFor('2001').resolveName(zh);
-    expect(runner.notice!.poolReadText('2001'), '已取得：$name，可以切下一個');
-    expect(runner.notice!.poolReadText('3001'), '已取得全部卡池，請回到 App');
+    expect(runner.notice!.poolRead('2001').text, '已取得：$name，可以切下一個');
+    expect(runner.notice!.poolRead('3001').text, '已取得全部卡池，請回到 App');
+  });
+
+  test('poolRead marks only the final needed pool as last', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001', '1001'},
+    );
+    final zh = await AppLocalizations.delegate.load(const Locale('zh'));
+    final first = runner.notice!.poolRead('2001');
+    expect(first.last, isFalse);
+    expect(
+      first.text,
+      zh.capturePoolRead(gachaTypeFor('2001').resolveName(zh)),
+    );
+    final second = runner.notice!.poolRead('1001');
+    expect(second.last, isTrue);
+    expect(second.text, zh.capturePoolReadAll);
+  });
+
+  test('capture start logs the overlay permission', () async {
+    final records = <LogRecord>[];
+    final level = Logger.root.level;
+    Logger.root.level = Level.ALL;
+    addTearDown(() => Logger.root.level = level);
+    final sub = Logger('capture.android').onRecord.listen(records.add);
+    addTearDown(sub.cancel);
+    for (final (permission, expected) in [
+      (
+        OverlayPermission.denied,
+        'overlay permission granted=false supported=true',
+      ),
+      (
+        OverlayPermission.unsupported,
+        'overlay permission granted=false supported=false',
+      ),
+    ]) {
+      records.clear();
+      await make(
+        overlay: permission,
+      ).start((c) async => throw StateError(c), neededPools: {'2001'});
+      expect(records.map((r) => r.message), contains(expected));
+    }
   });
 
   test('poolReadingText asks to wait in the app language', () async {
@@ -246,7 +304,7 @@ void main() {
     expect(runner.notice!.poolReadingText, '讀取中，請先別切換卡池');
   });
 
-  test('poolReadText names the pool in the app language', () async {
+  test('poolRead names the pool in the app language', () async {
     final capture = make();
     await capture.start(
       (c) async => throw StateError(c),
@@ -255,7 +313,7 @@ void main() {
     final zh = await AppLocalizations.delegate.load(const Locale('zh'));
     final en = await AppLocalizations.delegate.load(const Locale('en'));
     final zhName = gachaTypeFor('2001').resolveName(zh);
-    expect(runner.notice!.poolReadText('2001'), '已取得：$zhName，可以切下一個');
+    expect(runner.notice!.poolRead('2001').text, '已取得：$zhName，可以切下一個');
     final enCapture = make(locale: const Locale('en'));
     await enCapture.start(
       (c) async => throw StateError(c),
@@ -263,7 +321,7 @@ void main() {
     );
     final enName = gachaTypeFor('2001').resolveName(en);
     expect(
-      runner.notice!.poolReadText('2001'),
+      runner.notice!.poolRead('2001').text,
       'Obtained: $enName. You can switch to the next one',
     );
   });

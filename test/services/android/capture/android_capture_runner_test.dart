@@ -66,6 +66,15 @@ class _FakeService extends CaptureServicePlatform {
   /// 與 [announces] 對應的是否震動。
   final announceVibrates = <bool>[];
 
+  /// 與 [announces] 對應的是否為最後一個卡池。
+  final announceLasts = <bool>[];
+
+  /// [announce] 回傳的路徑。
+  String announceRoute = 'overlay';
+
+  /// 為 true 時 [announce] 回傳失敗的 Future。
+  bool announceFails = false;
+
   /// 事件記錄（與指令共用時間軸）。
   List<String> events;
 
@@ -94,9 +103,16 @@ class _FakeService extends CaptureServicePlatform {
   }) async => updates.add('$title|$text|$showCancel');
 
   @override
-  Future<void> announce(String text, {bool vibrate = true}) async {
+  Future<String> announce(
+    String text, {
+    bool vibrate = true,
+    bool last = false,
+  }) async {
     announces.add(text);
     announceVibrates.add(vibrate);
+    announceLasts.add(last);
+    if (announceFails) throw StateError('announce failed');
+    return announceRoute;
   }
 
   @override
@@ -361,14 +377,15 @@ const _notice = CaptureNotice(
   title: 't',
   text: 'x',
   cancelLabel: 'c',
-  poolReadText: _readText,
+  poolRead: _readText,
   poolReadingText: 'reading',
   restorePendingTitle: 'pending',
   restorePendingText: 'back',
 );
 
 /// 測試用的「讀到卡池」提示文字。
-String _readText(String poolId) => 'read:$poolId';
+({String text, bool last}) _readText(String poolId) =>
+    (text: 'read:$poolId', last: false);
 
 /// 斷言丟出指定種類的 [CaptureFailure]。
 Matcher _failure(CaptureFailureKind kind) =>
@@ -1343,6 +1360,74 @@ void main() {
     expect(calls, 3);
     await session.stop();
     expect(t.service.announces, ['read:2001']);
+  });
+
+  test('the last pool announces with last=true', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      rounds: [
+        _dump([_url('t1')]),
+      ],
+    );
+    final session = await t.runner.start(
+      CaptureNotice(
+        notificationChannelName: 'ch',
+        title: 't',
+        text: 'x',
+        cancelLabel: 'c',
+        poolRead: (id) => (text: 'all', last: id == '2001'),
+        poolReadingText: 'reading',
+        restorePendingTitle: 'pending',
+        restorePendingText: 'back',
+      ),
+      t.phone.exec,
+    );
+    await session.credentials.first;
+    expect(t.service.announces, ['all']);
+    expect(t.service.announceLasts, [true]);
+    await session.stop();
+  });
+
+  test('announce route is logged', () async {
+    final records = _records('capture.monitor');
+    final u = _dump([_url('t1')]);
+    final t = _Rig(client: MockClient((_) async => _ok()), rounds: [u]);
+    t.service.announceRoute = 'toast:noPermission';
+    final session = await t.start();
+    await session.credentials.first;
+    await pumpEventQueue();
+    expect(
+      records.map((r) => r.message),
+      contains('announce via=toast reason=noPermission pool_id=2001'),
+    );
+    await session.stop();
+
+    final records2 = _records('capture.monitor');
+    final t2 = _Rig(client: MockClient((_) async => _ok()), rounds: [u]);
+    final session2 = await t2.start();
+    await session2.credentials.first;
+    await pumpEventQueue();
+    expect(
+      records2.map((r) => r.message),
+      contains('announce via=overlay pool_id=2001'),
+    );
+    await session2.stop();
+  });
+
+  test('a failing announce does not stop the capture', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      rounds: [
+        _dump([_url('t1')]),
+        _dump([_url('t1'), _url('t2')]),
+      ],
+    );
+    t.service.announceFails = true;
+    final session = await t.start();
+    final creds = await session.credentials.take(2).toList();
+    expect(creds, hasLength(2));
+    expect(t.service.announces, ['read:2001', 'read:2001']);
+    await session.stop();
   });
 
   test('a read within the delay shows no reading toast', () async {

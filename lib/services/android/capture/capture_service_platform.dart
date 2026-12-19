@@ -76,9 +76,29 @@ class CaptureServicePlatform {
   }) =>
       _call('update', {'title': title, 'text': text, 'showCancel': showCancel});
 
-  /// 在遊戲上方顯示純文字 Toast，[vibrate] 為 true 時再短震動一下；新的提示會取代還在顯示的上一則。
-  Future<void> announce(String text, {bool vibrate = true}) =>
-      _call('announce', {'text': text, 'vibrate': vibrate});
+  /// 在遊戲上方顯示提示（優先用懸浮視窗，不行就退回 Toast），[vibrate] 為 true 時再短震動一下；
+  /// [last] 為 true 表示這是最後一個要擷取的卡池，提示停留較久。新的提示會取代還在顯示的上一則。
+  ///
+  /// 回傳原生端走的路徑：`overlay` 或 `toast:<原因>`；平台失敗時回 `toast:error`。
+  Future<String> announce(
+    String text, {
+    bool vibrate = true,
+    bool last = false,
+  }) async {
+    try {
+      final route = await _channel.invokeMethod<String>('announce', {
+        'text': text,
+        'vibrate': vibrate,
+        'last': last,
+      });
+      return route ?? 'toast:error';
+    } on PlatformException catch (e, st) {
+      _log.warning('announce failed code=${e.code}', e, st);
+    } on MissingPluginException catch (e, st) {
+      _log.warning('announce unavailable: no platform implementation', e, st);
+    }
+    return 'toast:error';
+  }
 
   /// 讀取系統的全域代理原始值（`Settings.Global.HTTP_PROXY`），不需權限；沒設定時為 null。
   ///

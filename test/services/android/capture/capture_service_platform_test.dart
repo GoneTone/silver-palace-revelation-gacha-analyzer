@@ -50,13 +50,45 @@ void main() {
     MethodCall? received;
     messenger.setMockMethodCallHandler(channel, (call) async {
       received = call;
-      return null;
+      return 'overlay';
     });
 
     await CaptureServicePlatform().announce('Read: Limited');
 
     expect(received!.method, 'announce');
-    expect(received!.arguments, {'text': 'Read: Limited', 'vibrate': true});
+    expect(received!.arguments, {
+      'text': 'Read: Limited',
+      'vibrate': true,
+      'last': false,
+    });
+  });
+
+  test('announce sends last and returns the route', () async {
+    MethodCall? received;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      received = call;
+      return 'overlay';
+    });
+
+    final route = await CaptureServicePlatform().announce(
+      'All read',
+      last: true,
+    );
+
+    expect(route, 'overlay');
+    expect(received!.arguments, {
+      'text': 'All read',
+      'vibrate': true,
+      'last': true,
+    });
+  });
+
+  test('announce falls back to toast:error when the channel fails', () async {
+    messenger.setMockMethodCallHandler(
+      channel,
+      (_) async => throw PlatformException(code: 'boom'),
+    );
+    expect(await CaptureServicePlatform().announce('x'), 'toast:error');
   });
 
   test('announce can skip the vibration', () async {
@@ -68,7 +100,11 @@ void main() {
 
     await CaptureServicePlatform().announce('Reading', vibrate: false);
 
-    expect(received!.arguments, {'text': 'Reading', 'vibrate': false});
+    expect(received!.arguments, {
+      'text': 'Reading',
+      'vibrate': false,
+      'last': false,
+    });
   });
 
   test('start returns false on platform exception', () async {

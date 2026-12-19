@@ -69,6 +69,7 @@ class RunnerAndroidCapture implements AndroidCapture {
   }) async {
     final l = _localizations();
     await _askNotificationPermission();
+    await _logOverlayPermission();
     final runner = _ref.read(androidCaptureRunnerProvider);
     // 提示在兌換之前就送出，所以依「已提示過的卡池」判斷是不是最後一個。
     final announced = <String>{};
@@ -78,11 +79,15 @@ class RunnerAndroidCapture implements AndroidCapture {
         title: l.captureNotifyProgress(0, neededPools.length),
         text: l.captureNotifyHint,
         cancelLabel: l.actionCancel,
-        poolReadText: (poolId) {
+        poolRead: (poolId) {
           announced.add(poolId);
-          return neededPools.every(announced.contains)
-              ? l.capturePoolReadAll
-              : l.capturePoolRead(gachaTypeFor(poolId).resolveName(l));
+          final last = neededPools.every(announced.contains);
+          return (
+            text: last
+                ? l.capturePoolReadAll
+                : l.capturePoolRead(gachaTypeFor(poolId).resolveName(l)),
+            last: last,
+          );
         },
         poolReadingText: l.capturePoolReading,
         restorePendingTitle: l.progressRestorePendingTitle,
@@ -111,6 +116,17 @@ class RunnerAndroidCapture implements AndroidCapture {
     if (await platform.areNotificationsEnabled()) return;
     final granted = await platform.requestNotificationPermission();
     _log.info('capture notification permission granted=$granted');
+  }
+
+  /// 記下懸浮提示權限狀態，方便從 log 判斷提示走懸浮還是快顯訊息。
+  Future<void> _logOverlayPermission() async {
+    final permission = await _ref
+        .read(logAccessPlatformProvider)
+        .overlayPermission();
+    _log.info(
+      'overlay permission granted=${permission == OverlayPermission.granted} '
+      'supported=${permission != OverlayPermission.unsupported}',
+    );
   }
 
   /// 把通知更新成已取得 [obtained]／[needed] 個卡池。

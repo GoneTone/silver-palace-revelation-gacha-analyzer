@@ -13,9 +13,7 @@ import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
 import android.os.Build
 import android.media.AudioAttributes
-import android.os.Handler
 import android.os.IBinder
-import android.os.Looper
 import android.os.Process
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
@@ -152,30 +150,47 @@ class CaptureService : Service() {
         /** 提示震動的長度（毫秒）。 */
         private const val ANNOUNCE_VIBRATE_MS = 80L
 
+        /** 「讀取中」提示的停留時間（毫秒）。 */
+        private const val READING_MS = 5000L
+
+        /** 最後一個卡池提示的停留時間（毫秒）。 */
+        private const val LAST_MS = 4000L
+
+        /** 一般「已取得」提示的停留時間（毫秒）。 */
+        private const val OBTAINED_MS = 2500L
+
         /** 最後一則 [announce] 顯示的 Toast，新的提示要先取消它才不會排隊；只在主執行緒存取。 */
         private var lastToast: Toast? = null
 
         /**
-         * 顯示純文字 Toast（Android 11 起背景只能顯示純文字），並取消上一則還在顯示的 Toast；
-         * [vibrate] 為 true 時另外短震動（Toast 為短時間），否則是不震動的長時間「讀取中」提示。失敗只記 log，不影響擷取。
-         * 背景的 App 要標成通知類震動，否則系統不會震。
+         * 在遊戲上顯示提示：優先用 [CaptureOverlay] 的懸浮膠囊（不受背景 Toast 限流影響），
+         * 不行時退回純文字 Toast（Android 11 起背景只能顯示純文字）並取消上一則還在顯示的 Toast。
+         * [vibrate] 為 true 時另外短震動，否則是不震動、含轉圈的「讀取中」提示；[last] 為最後一個卡池，停留較久。
+         * 必須在主執行緒呼叫；回傳 `overlay` 或 `toast:<原因>`。失敗只記 log，不影響擷取。
          */
-        fun announce(context: Context, text: String, vibrate: Boolean = true) {
+        fun announce(context: Context, text: String, vibrate: Boolean = true, last: Boolean = false): String {
             val app = context.applicationContext
-            try {
-                Handler(Looper.getMainLooper()).post {
-                    try {
-                        lastToast?.cancel()
-                        lastToast = Toast.makeText(
-                            app,
-                            text,
-                            if (vibrate) Toast.LENGTH_SHORT else Toast.LENGTH_LONG,
-                        ).also { it.show() }
-                    } catch (e: Exception) {
-                        Log.w(TAG, "announce toast failed", e)
-                    }
+            val durationMs = if (!vibrate) READING_MS else if (last) LAST_MS else OBTAINED_MS
+            val failure = CaptureOverlay.show(app, text, spinner = !vibrate, durationMs = durationMs)
+            if (failure != null) {
+                try {
+                    lastToast?.cancel()
+                    lastToast = Toast.makeText(
+                        app,
+                        text,
+                        if (vibrate) Toast.LENGTH_SHORT else Toast.LENGTH_LONG,
+                    ).also { it.show() }
+                } catch (e: Exception) {
+                    Log.w(TAG, "announce toast failed type=${e.javaClass.simpleName}")
                 }
-                if (!vibrate) return
+            }
+            if (vibrate) vibrateOnce(app)
+            return if (failure == null) "overlay" else "toast:$failure"
+        }
+
+        /** 短震動一下提示玩家；背景的 App 要標成通知類震動，否則系統不會震。失敗只記 log。 */
+        private fun vibrateOnce(app: Context) {
+            try {
                 val vibrator = app.getSystemService(Vibrator::class.java)
                 val effect = VibrationEffect.createOneShot(ANNOUNCE_VIBRATE_MS, VibrationEffect.DEFAULT_AMPLITUDE)
                 if (Build.VERSION.SDK_INT >= 33) {
@@ -188,12 +203,13 @@ class CaptureService : Service() {
                     )
                 }
             } catch (e: Exception) {
-                Log.w(TAG, "announce vibrate failed", e)
+                Log.w(TAG, "announce vibrate failed type=${e.javaClass.simpleName}")
             }
         }
 
         /** Dart 要求停止服務（不會通知 Dart）；[keepNotification] 為 true 時把最後的通知留著提示玩家回到 App。 */
         fun stop(context: Context, keepNotification: Boolean = false) {
+            CaptureOverlay.hide()
             context.startService(
                 Intent(context, CaptureService::class.java)
                     .setAction(ACTION_STOP)
@@ -387,6 +403,7 @@ class CaptureService : Service() {
 
     override fun onDestroy() {
         running = false
+        CaptureOverlay.hide()
         restoreProxyIfStillOurs()
         val dartAlive = channel != null
         if (!stoppedByDart) {

@@ -94,6 +94,39 @@ void main() {
     expect(calls.single.method, 'manufacturer');
   });
 
+  test('overlayPermission maps channel values', () async {
+    for (final (raw, expected) in [
+      ('granted', OverlayPermission.granted),
+      ('denied', OverlayPermission.denied),
+      ('unsupported', OverlayPermission.unsupported),
+    ]) {
+      respond((_) => raw);
+      expect(await LogAccessPlatform().overlayPermission(), expected);
+      expect(calls.single.method, 'overlayPermission');
+    }
+  });
+
+  test(
+    'overlayPermission is unsupported on errors and unknown values',
+    () async {
+      final p = LogAccessPlatform();
+      respond((_) => throw PlatformException(code: 'boom'));
+      expect(await p.overlayPermission(), OverlayPermission.unsupported);
+      respond((_) => 'weird');
+      expect(await p.overlayPermission(), OverlayPermission.unsupported);
+      respond((_) => throw MissingPluginException());
+      expect(await p.overlayPermission(), OverlayPermission.unsupported);
+      messenger.setMockMethodCallHandler(channel, null);
+      expect(await p.overlayPermission(), OverlayPermission.unsupported);
+    },
+  );
+
+  test('openOverlaySettings calls the channel', () async {
+    respond((_) => null);
+    await LogAccessPlatform().openOverlaySettings();
+    expect(calls.single.method, 'openOverlaySettings');
+  });
+
   test('missing plugin returns conservative defaults', () async {
     final p = LogAccessPlatform();
     expect(await p.isWifiConnected(), isFalse);

@@ -47,12 +47,14 @@ class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
                 result.success(null)
             }
             "announce" -> {
-                CaptureService.announce(
-                    context,
-                    call.argument<String>("text").orEmpty(),
-                    call.argument<Boolean>("vibrate") ?: true,
+                result.success(
+                    CaptureService.announce(
+                        context,
+                        call.argument<String>("text").orEmpty(),
+                        call.argument<Boolean>("vibrate") ?: true,
+                        call.argument<Boolean>("last") ?: false,
+                    )
                 )
-                result.success(null)
             }
             "stop" -> {
                 CaptureService.stop(context, call.argument<Boolean>("keepNotification") ?: false)

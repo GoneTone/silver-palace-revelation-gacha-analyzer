@@ -7,6 +7,18 @@ import 'silver_palace_game_package.dart';
 /// 沒連 Wi‑Fi 時多久檢查一次是否已連上（設定頁與更新等待畫面共用）。
 const wifiPollInterval = Duration(seconds: 1);
 
+/// 「重疊顯示於其他應用程式上方」權限的狀態。
+enum OverlayPermission {
+  /// 已允許。
+  granted,
+
+  /// 尚未允許，可請玩家去設定開啟。
+  denied,
+
+  /// 這台裝置不支援（低記憶體裝置、非 Android 或查詢失敗），不引導玩家開啟。
+  unsupported,
+}
+
 /// Android 讀取遊戲記錄所需的系統功能（Kotlin `LogAccessChannel`）的 Dart 包裝。
 ///
 /// 所有方法遇到平台錯誤或非 Android（沒有 plugin）都記 warning 並回保守值，不往外丟。
@@ -98,6 +110,19 @@ class LogAccessPlatform {
   /// 請求通知權限（Android 13 以上），回傳最終是否允許。
   Future<bool> requestNotificationPermission() =>
       _call('requestNotificationPermission', false);
+
+  /// 「重疊顯示於其他應用程式上方」權限的狀態；失敗、沒有 plugin 或不認得的值一律視為 [OverlayPermission.unsupported]。
+  Future<OverlayPermission> overlayPermission() async {
+    final raw = await _call<String?>('overlayPermission', null);
+    return OverlayPermission.values.firstWhere(
+      (p) => p.name == raw,
+      orElse: () => OverlayPermission.unsupported,
+    );
+  }
+
+  /// 開啟系統的「重疊顯示於其他應用程式上方」設定（Android 11 起是 App 清單，要玩家自己找到本 App）。
+  Future<void> openOverlaySettings() =>
+      _call<Object?>('openOverlaySettings', null);
 
   /// 裝置上安裝的白銀之城套件（已排序）；查詢失敗時回 null，與「沒有安裝」區分。
   Future<List<String>?> installedGamePackages() async {

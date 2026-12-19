@@ -39,7 +39,7 @@ class CaptureNotice {
     required this.title,
     required this.text,
     required this.cancelLabel,
-    required this.poolReadText,
+    required this.poolRead,
     required this.poolReadingText,
     required this.restorePendingTitle,
     required this.restorePendingText,
@@ -57,8 +57,8 @@ class CaptureNotice {
   /// 通知上取消按鈕的文字。
   final String cancelLabel;
 
-  /// 讀到某卡池的新網址時，遊戲內提示的文字（參數為 `pool_id`）。
-  final String Function(String poolId) poolReadText;
+  /// 讀到某卡池的新網址時，遊戲內提示的文字與是否為最後一個卡池（參數為 `pool_id`）。
+  final ({String text, bool last}) Function(String poolId) poolRead;
 
   /// 抽卡網域被擋、還在讀網址時，遊戲內提示的文字（請玩家先別切換卡池）。
   final String poolReadingText;
@@ -584,10 +584,15 @@ class _RunningCapture {
     _readingTimer = Timer(_r.readingToastDelay, () {
       _readingTimer = null;
       if (_halted || _announced.length != armedCount) return;
-      _monitorLog.info('announce reading');
       _readingShownAt = _r._now();
       _readingShownCount = _announced.length;
-      unawaited(_r.service.announce(_notice.poolReadingText, vibrate: false));
+      unawaited(
+        _sendAnnounce(
+          'announce reading',
+          _notice.poolReadingText,
+          vibrate: false,
+        ),
+      );
     });
   }
 
@@ -751,8 +756,42 @@ class _RunningCapture {
   /// 在遊戲內提示讀到了 [poolId] 的網址；不在 [gachaTypes] 的卡池不提示。
   void _announce(String poolId) {
     if (gachaTypes.every((t) => t.key != poolId)) return;
-    _monitorLog.info('announce pool_id=$poolId');
-    unawaited(_r.service.announce(_notice.poolReadText(poolId)));
+    final read = _notice.poolRead(poolId);
+    unawaited(
+      _sendAnnounce(
+        'announce',
+        read.text,
+        last: read.last,
+        suffix: ' pool_id=$poolId',
+      ),
+    );
+  }
+
+  /// 送出遊戲內提示並記下原生端走的路徑（`announce via=<overlay|toast> [reason=<r>]<suffix>`）；失敗只記型別，不影響擷取。
+  Future<void> _sendAnnounce(
+    String label,
+    String text, {
+    bool vibrate = true,
+    bool last = false,
+    String suffix = '',
+  }) async {
+    try {
+      final route = await _r.service.announce(
+        text,
+        vibrate: vibrate,
+        last: last,
+      );
+      final (via, reason) = switch (route.split(':')) {
+        [final via] => (via, null),
+        [final via, ...final rest] => (via, rest.join(':')),
+        _ => (route, null),
+      };
+      _monitorLog.info(
+        '$label via=$via${reason == null ? '' : ' reason=$reason'}$suffix',
+      );
+    } catch (e) {
+      _monitorLog.warning('announce failed type=${e.runtimeType}');
+    }
   }
 
   /// 一輪：執行監看指令、讀出網址、兌換新的 ticket；回傳這輪的結果。

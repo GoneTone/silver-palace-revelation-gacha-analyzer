@@ -9,6 +9,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.ConnectivityManager
+import android.net.Uri
 import android.net.NetworkCapabilities
 import android.net.nsd.NsdManager
 import android.net.nsd.NsdServiceInfo
@@ -84,6 +85,13 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
                 startOrLog(
                     Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                         .putExtra(Settings.EXTRA_APP_PACKAGE, activity.packageName)
+                )
+                result.success(null)
+            }
+            "overlayPermission" -> result.success(CaptureOverlay.permission(activity))
+            "openOverlaySettings" -> {
+                startOrLog(
+                    Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${activity.packageName}"))
                 )
                 result.success(null)
             }
