@@ -195,6 +195,7 @@ class AdbPairingController extends Notifier<AdbPairingState> {
       _go(PairingPhase.needNotifications);
       return;
     }
+    if (!ref.mounted) return;
     if (overlay == OverlayPermission.denied &&
         !ref.read(settingsProvider).overlayPromptAsked) {
       _go(PairingPhase.needOverlay);
@@ -212,9 +213,10 @@ class AdbPairingController extends Notifier<AdbPairingState> {
       }
       return;
     }
+    if (!ref.mounted) return;
     _wifiPoll?.cancel();
     _wifiPoll = null;
-    if (state.noWifi && ref.mounted) {
+    if (state.noWifi) {
       _log.info('pairing unblocked: wifi connected');
       state = state.copyWith(noWifi: false);
     }

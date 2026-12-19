@@ -30,10 +30,14 @@ class _Platform extends LogAccessPlatform {
   int wirelessOpens = 0;
   Future<({bool ok, String message})> Function(int, String)? handler;
 
+  /// 設定後 [areNotificationsEnabled] 等它完成才回應，用來模擬查詢途中離開頁面。
+  Completer<bool>? notificationsGate;
+
   @override
   Future<bool> isDevelopmentSettingsEnabled() async => dev;
   @override
-  Future<bool> areNotificationsEnabled() async => notifications;
+  Future<bool> areNotificationsEnabled() async =>
+      notificationsGate?.future ?? notifications;
   @override
   Future<bool> isWifiConnected() async => wifi;
   @override
@@ -166,6 +170,9 @@ void main() {
   late _Ops ops;
   late ProviderContainer c;
 
+  /// 模擬設定頁的監聽；關掉它就等同離開頁面，讓 autoDispose 回收 provider。
+  late ProviderSubscription<AdbPairingState> page;
+
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     platform = _Platform();
@@ -191,7 +198,7 @@ void main() {
   setUp(() => c.read(settingsProvider.notifier).waitForLoad());
 
   // 頁面在畫面上時會一直監聽；測試同樣保持監聽，避免 autoDispose 在流程途中回收。
-  setUp(() => c.listen(adbPairingProvider, (_, _) {}));
+  setUp(() => page = c.listen(adbPairingProvider, (_, _) {}));
 
   AdbPairingController ctl() => c.read(adbPairingProvider.notifier);
   PairingPhase phase() => c.read(adbPairingProvider).phase;
@@ -254,6 +261,18 @@ void main() {
       expect(phase(), PairingPhase.ready);
       expect(asked(), isTrue);
     });
+  });
+
+  test('leaving the page while refresh is pending does not throw', () async {
+    platform.overlay = OverlayPermission.denied;
+    final gate = platform.notificationsGate = Completer<bool>();
+    final pending = ctl().startSetup();
+    await Future<void>.delayed(Duration.zero);
+    page.close();
+    await Future<void>.delayed(Duration.zero);
+    expect(platform.handler, isNull, reason: 'provider should be disposed');
+    gate.complete(true);
+    await expectLater(pending, completes);
   });
 
   test('starts at the disclosure page', () {
