@@ -27,7 +27,19 @@ class WaitingForCapture extends UpdateProgress {
     this.credentialReady = false,
     this.rootDenied = false,
     this.gamePackage,
+    this.restorePending = false,
+    this.restoreRetrying = false,
+    this.restoreRetryFailed = false,
   });
+
+  /// Android 擷取已停但系統代理還沒還原：保留 shell，畫面改為說明並提供「重試還原」。
+  final bool restorePending;
+
+  /// 正在重試還原代理（同一時間只會有一次）；期間重試按鈕停用。
+  final bool restoreRetrying;
+
+  /// 最近一次重試還原失敗；畫面說明後仍可再試。
+  final bool restoreRetryFailed;
 
   /// Android「開啟白銀之城」要開的套件名稱；還沒決定或查不到時為 null。
   final String? gamePackage;
@@ -158,6 +170,20 @@ class UpdateCompleted extends UpdateProgress {
 
   /// 超過官方保留期未更新、中間可能缺少紀錄的 banner 名稱 key 列表（見 `hasRetentionGap`）。
   final List<String> retentionGapBanners;
+
+  /// 回傳其餘欄位相同、但 [wirelessDebuggingLeftOn] 為 true 的副本（背景 release 晚到時補上提示）。
+  UpdateCompleted withWirelessDebuggingLeftOn() => UpdateCompleted(
+    totalNewRecords: totalNewRecords,
+    failedBanners: failedBanners,
+    updatedAt: updatedAt,
+    itemImagesDownloaded: itemImagesDownloaded,
+    importSummary: importSummary,
+    itemDetailsRefreshed: itemDetailsRefreshed,
+    staleItemsPruned: staleItemsPruned,
+    wirelessDebuggingLeftOn: true,
+    fromRecordUpdate: fromRecordUpdate,
+    retentionGapBanners: retentionGapBanners,
+  );
 }
 
 /// 更新失敗。

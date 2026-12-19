@@ -390,7 +390,11 @@ class GachaRepository extends Notifier<GachaState> {
     final Map<String, GachaCredential>? creds;
     try {
       creds = await _runCapture(uid: uid, prefetched: prefetched);
-    } on _CaptureFailedException {
+    } catch (e) {
+      // 電腦版只有擷取失敗才先存第一輪；Android 判斷讀取方式出錯時也要存。
+      if (e is! _CaptureFailedException && !ref.read(isAndroidProvider)) {
+        rethrow;
+      }
       if (firstRound != null && firstRound.merged.isNotEmpty && ref.mounted) {
         _log.warning(
           'capture failed, saving pools fetched with stored tokens '
@@ -797,19 +801,26 @@ class GachaRepository extends Notifier<GachaState> {
       if (!ref.mounted) return null;
       started = true;
       final r = ready;
+      final inner = session;
       return (
         session: CaptureSession(
-          credentials: session.credentials,
+          credentials: inner.credentials,
+          restorePending: inner.restorePending,
+          retryRestore: inner.retryRestore,
           stop: () async {
             await healthSub?.cancel();
             if (!_releaseInBackground) {
-              if (await _stopWatchThenRelease(starting, r)) {
-                _wirelessLeftOn = true;
-              }
+              final leftOn = await _stopWatchThenRelease(
+                starting,
+                r,
+                afterStop: () => _waitPendingRestore(inner),
+              );
+              if (leftOn) _wirelessLeftOn = true;
               return;
             }
             // 取消或中斷時仍先停擷取（還原代理）才結束；release 可能卡在中斷連線，改在背景做。
             await _stopWatch(starting);
+            await _waitPendingRestore(inner);
             _queueStopWatchThenRelease(null, r);
           },
         ),
@@ -869,10 +880,13 @@ class GachaRepository extends Notifier<GachaState> {
   ) {
     _queueAndroidTeardown(
       _stopWatchThenRelease(starting, ready).then((leftOn) {
-        if (leftOn) {
-          _androidLog.info(
-            'wireless debugging left on after a cancelled or interrupted wait',
-          );
+        if (!leftOn) return;
+        _androidLog.info(
+          'wireless debugging left on after a cancelled or interrupted wait',
+        );
+        final shown = state.progress;
+        if (ref.mounted && shown is UpdateCompleted) {
+          state = state.copyWith(progress: shown.withWirelessDebuggingLeftOn());
         }
       }),
       'android teardown',
@@ -881,16 +895,89 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 停掉 [starting] 的擷取（還在啟動時等它回來）再 release [ready]；回傳無線偵錯是否因沒有權限關而留著開。
   ///
-  /// 擷取停下前就 release，停擷取（還原代理）要用的 shell 就沒了。
+  /// 擷取停下前就 release，停擷取（還原代理）要用的 shell 就沒了；[afterStop] 在停擷取之後、release 之前執行（等代理還原成功）。
   Future<bool> _stopWatchThenRelease(
     Future<CaptureSession>? starting,
-    LogAccessReady ready,
-  ) async {
+    LogAccessReady ready, {
+    Future<void> Function()? afterStop,
+  }) async {
     await _stopWatch(starting);
+    await afterStop?.call();
     final leftOn = await ready.release();
     // 連上時可能順便補回授權，設定頁的配對狀態要重讀。
     if (ref.mounted) ref.invalidate(wirelessPairingStatusProvider);
     return leftOn;
+  }
+
+  /// 擷取停下後代理若還沒還原（Android），顯示待還原畫面並等 [retryRestore] 成功；不用等時立刻返回。
+  ///
+  /// 還原要靠 shell，所以成功前不能 release；這段期間取消與完成都不作用。
+  Future<void> _waitPendingRestore(CaptureSession session) async {
+    final retry = session.retryRestore;
+    if (retry == null || session.restorePending?.call() != true) return;
+    if (!ref.mounted || state.progress is! WaitingForCapture) return;
+    _androidLog.warning('proxy restore pending, keeping the shell for retries');
+    final done = Completer<void>();
+    _restoreRetry = retry;
+    _restoreDone = done;
+    _showRestorePending();
+    try {
+      await done.future;
+    } finally {
+      _restoreRetry = null;
+      _restoreDone = null;
+    }
+  }
+
+  /// 玩家按「重試還原」：同一時間只跑一次；成功就讓 [_waitPendingRestore] 繼續往下 release，失敗則留在待還原畫面。
+  Future<void> retryRestore() async {
+    final retry = _restoreRetry;
+    final done = _restoreDone;
+    if (retry == null || done == null || done.isCompleted || _restoreRetrying) {
+      return;
+    }
+    _restoreRetrying = true;
+    _showRestorePending(retrying: true);
+    var ok = false;
+    try {
+      ok = await retry();
+    } catch (e, st) {
+      _androidLog.warning('proxy restore retry threw', e, st);
+    }
+    _restoreRetrying = false;
+    _androidLog.info('proxy restore retry ok=$ok');
+    if (ok) {
+      final shown = state.progress;
+      if (ref.mounted && shown is WaitingForCapture) {
+        state = state.copyWith(
+          progress: WaitingForCapture(
+            neededPools: shown.neededPools,
+            obtainedPools: shown.obtainedPools,
+            stopping: true,
+            gamePackage: shown.gamePackage,
+          ),
+        );
+      }
+      done.complete();
+    } else if (ref.mounted) {
+      _showRestorePending(failed: true);
+    }
+  }
+
+  /// 把等待畫面換成待還原狀態（保留卡池打勾與遊戲套件）；[retrying]、[failed] 對應重試中與重試失敗。
+  void _showRestorePending({bool retrying = false, bool failed = false}) {
+    final shown = state.progress;
+    if (shown is! WaitingForCapture) return;
+    state = state.copyWith(
+      progress: WaitingForCapture(
+        neededPools: shown.neededPools,
+        obtainedPools: shown.obtainedPools,
+        gamePackage: shown.gamePackage,
+        restorePending: true,
+        restoreRetrying: retrying,
+        restoreRetryFailed: failed,
+      ),
+    );
   }
 
   /// 停掉 [starting] 的擷取（還在啟動時等它回來）；錯誤只記 warning，照樣往下 release。
@@ -1181,6 +1268,15 @@ class GachaRepository extends Notifier<GachaState> {
   ///
   /// root shell 與無線偵錯是共用的：下一次等待若搶先開始，晚到的 release 會關掉它剛拿到的 `su` 或剛打開的無線偵錯。
   Future<void>? _androidTeardown;
+
+  /// 待還原期間用來重試還原代理的函式；不在待還原時為 null。
+  Future<bool> Function()? _restoreRetry;
+
+  /// 待還原期間，還原成功時完成它，讓停擷取的流程繼續 release；不在待還原時為 null。
+  Completer<void>? _restoreDone;
+
+  /// 是否有一次重試還原正在進行（同一時間只跑一次）。
+  bool _restoreRetrying = false;
 
   /// Android 沒有自動讀取方式而等待時，[retryLogAccess] 會完成它以重新判斷。
   Completer<void>? _logAccessRetry;

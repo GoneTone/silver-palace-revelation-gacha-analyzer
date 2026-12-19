@@ -182,29 +182,17 @@ void main() {
       expect(platform.adbWifiWrites, [true, false]);
     });
 
-    test('no port found at all turns it off without connecting', () async {
+    test('no connect port is a connect failure', () async {
       platform.ports = [];
       final res = resolver();
       final r = await res.resolve() as LogAccessBlocked;
-      expect(r.reason, LogAccessUnavailable.wirelessPortNotFound);
+      expect(r.reason, LogAccessUnavailable.adbConnectFailed);
       expect(r.enabledWireless, isTrue);
       expect(r.wirelessLeftOn, isFalse);
       expect(platform.discoverCalls, res.discoverAttempts);
       expect(platform.adbWifiWrites, [true, false]);
       expect(madeConnectors, 0);
       expect(attemptedPorts, isEmpty);
-    });
-
-    test('no port found without permission reports it left on', () async {
-      platform
-        ..ports = []
-        ..adbWifiOn = true
-        ..canWriteSettings = false;
-      final r =
-          await resolver().resolve(forceDisableAfterUse: true)
-              as LogAccessBlocked;
-      expect(r.reason, LogAccessUnavailable.wirelessPortNotFound);
-      expect(r.wirelessLeftOn, isTrue);
     });
 
     test('abort during the retry wait stops further attempts', () {

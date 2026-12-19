@@ -67,6 +67,18 @@ class ScriptedAndroidCapture implements AndroidCapture {
   /// 設定時 [start] 等它完成才回傳會話，模擬擷取還在啟動。
   Completer<void>? startGate;
 
+  /// 會話 `restorePending` 回報的值；設為 true 模擬 stop 後代理還原失敗。
+  bool restorePending = false;
+
+  /// 每次 `retryRestore` 的結果，依序取用；用完後視為成功。成功時 [restorePending] 轉為 false。
+  final retryResults = <bool>[];
+
+  /// 設定時 `retryRestore` 等它完成才回結果，模擬還原進行中。
+  Completer<void>? retryGate;
+
+  /// `retryRestore` 被呼叫的次數。
+  int retries = 0;
+
   /// [start] 被呼叫的次數。
   int get starts => execs.length;
 
@@ -84,6 +96,15 @@ class ScriptedAndroidCapture implements AndroidCapture {
     final session = controller = StreamController<GachaCredential>();
     return CaptureSession(
       credentials: session.stream,
+      restorePending: () => restorePending,
+      retryRestore: () async {
+        retries++;
+        events?.add('retryRestore');
+        await retryGate?.future;
+        final ok = retryResults.isEmpty || retryResults.removeAt(0);
+        if (ok) restorePending = false;
+        return ok;
+      },
       stop: () async {
         stops++;
         events?.add('stop');

@@ -675,6 +675,120 @@ void main() {
     },
   );
 
+  group('pending proxy restore', () {
+    /// 開始更新並讓擷取在 stop 後回報還原失敗，停在待還原畫面。
+    Future<(ProviderContainer, GachaRepository, _Ready, Future<void>)>
+    reachPending() async {
+      final ready = _Ready(events: events);
+      resolver.results.add(ready.outcome);
+      androidCapture.restorePending = true;
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => androidCapture.starts == 1);
+      sendAllPools();
+      await waitUntil(() => waitingOf(c)?.restorePending ?? false);
+      return (c, repo, ready, run);
+    }
+
+    test('restore pending keeps the shell and shows the retry state', () async {
+      final (c, _, ready, run) = await reachPending();
+      expect(events, ['stop']);
+      expect(ready.released, 0);
+      expect(waitingOf(c)!.restoreRetrying, isFalse);
+      expect(waitingOf(c)!.restoreRetryFailed, isFalse);
+      expect(waitingOf(c)!.obtainedPools, _allPools.toSet());
+      androidCapture.retryResults.add(true);
+      await c.read(gachaRepositoryProvider.notifier).retryRestore();
+      await run;
+    });
+
+    test('retry restore twice runs one attempt', () async {
+      final (c, repo, _, run) = await reachPending();
+      final gate = androidCapture.retryGate = Completer<void>();
+      final first = repo.retryRestore();
+      final second = repo.retryRestore();
+      await waitUntil(() => waitingOf(c)!.restoreRetrying);
+      expect(waitingOf(c)!.restorePending, isTrue);
+      gate.complete();
+      await Future.wait([first, second]);
+      await run;
+      expect(androidCapture.retries, 1);
+    });
+
+    test('failed retry shows the failure and keeps waiting', () async {
+      final (c, repo, ready, run) = await reachPending();
+      androidCapture.retryResults.add(false);
+      await repo.retryRestore();
+      expect(waitingOf(c)!.restorePending, isTrue);
+      expect(waitingOf(c)!.restoreRetrying, isFalse);
+      expect(waitingOf(c)!.restoreRetryFailed, isTrue);
+      expect(ready.released, 0);
+
+      await repo.retryRestore();
+      await run;
+      expect(androidCapture.retries, 2);
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test('successful retry releases the shell and fetches', () async {
+      final (c, repo, ready, run) = await reachPending();
+      await repo.retryRestore();
+      await run;
+      expect(events, ['stop', 'retryRestore', 'release']);
+      expect(ready.released, 1);
+      expect(fetcher.fetchedPools, _allPools);
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test('cancel is ignored while restore is pending', () async {
+      final (c, repo, ready, run) = await reachPending();
+      await repo.cancelCapture();
+      repo.finishCapture();
+      expect(waitingOf(c)!.restorePending, isTrue);
+      expect(ready.released, 0);
+      await repo.retryRestore();
+      await run;
+      expect(fetcher.fetchedPools, _allPools);
+    });
+  });
+
+  test('resolver error saves round one first on android', () async {
+    await storeTokens();
+    rejectedPools = {'4001'};
+    resolver.results.add(() => throw StateError('resolver exploded'));
+    final (c, repo) = await setUpRepo();
+    await repo.update();
+
+    expect(progressOf(c), isA<UpdateFailed>());
+    final saved = await storage.load(_uid);
+    expect(saved!.banners['2001'], isNotEmpty);
+  });
+
+  test(
+    'cancel with round one shows the wireless left on hint once release reports it',
+    () async {
+      await storeTokens();
+      rejectedPools = {'4001'};
+      final ready = _Ready(leftOn: true);
+      final releaseGate = ready.releaseGate = Completer<void>();
+      resolver.results.add(ready.outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => androidCapture.starts == 1);
+      await repo.cancelCapture();
+      await run;
+      final done = progressOf(c)! as UpdateCompleted;
+      expect(done.wirelessDebuggingLeftOn, isFalse);
+
+      releaseGate.complete();
+      await repo.waitAndroidTeardown();
+      expect(
+        (progressOf(c)! as UpdateCompleted).wirelessDebuggingLeftOn,
+        isTrue,
+      );
+    },
+  );
+
   test('afterPairing passes forceDisableAfterUse', () async {
     resolver.results.add(_Ready().outcome);
     final (_, repo) = await setUpRepo();

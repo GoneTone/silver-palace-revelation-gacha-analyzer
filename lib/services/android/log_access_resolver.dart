@@ -22,11 +22,8 @@ enum LogAccessUnavailable {
   /// 沒有連上 Wi‑Fi（無線偵錯無法使用）。
   noWifi,
 
-  /// 已配對但連不上無線偵錯（配對可能失效）。
+  /// 已配對但連不上無線偵錯（配對可能失效，或找不到連接埠）。
   adbConnectFailed,
-
-  /// 已配對、無線偵錯開著，但 mDNS 找不到連接埠。
-  wirelessPortNotFound,
 
   /// 無線偵錯是關的，App 也沒有權限打開（手動開關模式）。
   wirelessDebuggingOff,
@@ -387,7 +384,7 @@ class LogAccessResolver {
     final ports = await discoverConnectPorts();
     if (ports.isEmpty) {
       return _blockedAfterConnectFailure(
-        LogAccessUnavailable.wirelessPortNotFound,
+        LogAccessUnavailable.adbConnectFailed,
         wasOn: wasOn,
         forceDisableAfterUse: forceDisableAfterUse,
       );
