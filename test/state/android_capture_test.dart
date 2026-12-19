@@ -176,7 +176,7 @@ void main() {
     expect(runner.exec, same(exec));
     final n = runner.notice!;
     expect(n.notificationChannelName, '擷取');
-    expect(n.title, '擷取中…已取得 0／2 個卡池');
+    expect(n.title, '擷取中…已取得 0/2 個卡池');
     expect(n.text, '切到每個卡池後，看到「已取得」的提示再切下一個');
     expect(n.cancelLabel, '取消');
     expect(n.restorePendingTitle, '手機的代理設定還沒還原');
@@ -190,7 +190,7 @@ void main() {
       neededPools: {'2001', '3001', '4001'},
       obtainedPools: {'2001', '3001'},
     );
-    expect(runner.notice!.title, '擷取中…已取得 2／3 個卡池');
+    expect(runner.notice!.title, '擷取中…已取得 2/3 個卡池');
     capture.updateProgress(
       needed: {'2001', '3001', '4001'},
       obtained: {'2001', '3001'},
@@ -225,7 +225,7 @@ void main() {
       ..updateProgress(needed: {'2001', '3001'}, obtained: {'2001'})
       ..updateProgress(needed: {'2001', '3001'}, obtained: {'2001', '3001'});
     expect(runner.notifies, [
-      '擷取中…已取得 1／2 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個',
+      '擷取中…已取得 1/2 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個',
       '已取得全部卡池|請回到 App',
     ]);
     expect(runner.allObtained, [false, true]);
@@ -276,7 +276,7 @@ void main() {
       needed: {'2001', '3001', '1001', '1002', '4001'},
       obtained: {'4001'},
     );
-    expect(runner.notifies, ['擷取中…已取得 1／5 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個']);
+    expect(runner.notifies, ['擷取中…已取得 1/5 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個']);
     expect(runner.allObtained, [false]);
     expect(runner.allReads, isEmpty);
   });

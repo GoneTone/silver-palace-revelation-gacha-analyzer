@@ -261,7 +261,7 @@
 - [ ] **Step 1: 寫失敗的測試**（runner 用假的 `CaptureServicePlatform` 與假 shell）：
   - `start passes the exec and a notice in the app language`。
   - `each new needed pool updates the notification count`：
-    - 標題依序是「擷取中…已取得 1／2 個卡池」、「已取得全部卡池」。
+    - 標題依序是「擷取中…已取得 1/2 個卡池」、「已取得全部卡池」。
     - 同一卡池重複送出不重複計算。
   - `notification cancel cancels the update`：服務送出 `cancelRequested` 後，repository 的進度清掉。
   - `asks for notifications before starting when they are off`：
@@ -274,7 +274,7 @@
   - **文字取得**：依目前 App 語言取得 `AppLocalizations`。沿用專案在 widget 外取字串的既有做法；沒有的話，用 `lookupAppLocalizations` 搭配設定的語言。
   - **文案（`app_zh.arb`）**：
     - `captureNotifyChannel`：擷取
-    - `captureNotifyProgress`：擷取中…已取得 {obtained}／{needed} 個卡池
+    - `captureNotifyProgress`：擷取中…已取得 {obtained}/{needed} 個卡池
     - `captureNotifyHint`：切到每個卡池後，看到「已取得」的提示再切下一個
     - `captureNotifyAllTitle`：已取得全部卡池
     - `captureNotifyAllBody`：請回到 App

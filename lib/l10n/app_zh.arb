@@ -1271,7 +1271,7 @@
     "description": "Hint shown when restoring the leftover proxy failed, with a manual workaround"
   },
   "captureNotifyChannel": "擷取",
-  "captureNotifyProgress": "擷取中…已取得 {obtained}／{needed} 個卡池",
+  "captureNotifyProgress": "擷取中…已取得 {obtained}/{needed} 個卡池",
   "@captureNotifyProgress": {
     "placeholders": {
       "obtained": { "type": "int" },
