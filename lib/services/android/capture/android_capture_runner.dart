@@ -586,13 +586,7 @@ class _RunningCapture {
       if (_halted || _announced.length != armedCount) return;
       _readingShownAt = _r._now();
       _readingShownCount = _announced.length;
-      unawaited(
-        _sendAnnounce(
-          'announce reading',
-          _notice.poolReadingText,
-          vibrate: false,
-        ),
-      );
+      unawaited(_sendAnnounce(_notice.poolReadingText));
     });
   }
 
@@ -757,37 +751,29 @@ class _RunningCapture {
   void _announce(String poolId) {
     if (gachaTypes.every((t) => t.key != poolId)) return;
     final read = _notice.poolRead(poolId);
-    unawaited(
-      _sendAnnounce(
-        'announce',
-        read.text,
-        last: read.last,
-        suffix: ' pool_id=$poolId',
-      ),
-    );
+    unawaited(_sendAnnounce(read.text, poolId: poolId, last: read.last));
   }
 
-  /// 送出遊戲內提示並記下原生端走的路徑（`announce via=<overlay|toast> [reason=<r>]<suffix>`）；失敗只記型別，不影響擷取。
+  /// 送出遊戲內提示並記下原生端走的路徑；沒有 [poolId] 時是不震動的「讀取中」提示。失敗只記型別，不影響擷取。
+  ///
+  /// log 格式：`announce via=<overlay|toast> [reason=<r>] pool_id=<id>` 或 `announce reading via=...`。
   Future<void> _sendAnnounce(
-    String label,
     String text, {
-    bool vibrate = true,
+    String? poolId,
     bool last = false,
-    String suffix = '',
   }) async {
     try {
       final route = await _r.service.announce(
         text,
-        vibrate: vibrate,
+        vibrate: poolId != null,
         last: last,
       );
-      final (via, reason) = switch (route.split(':')) {
-        [final via] => (via, null),
-        [final via, ...final rest] => (via, rest.join(':')),
-        _ => (route, null),
-      };
+      // 原生端回 `overlay` 或 `toast:<原因>`。
+      final via = route.replaceFirst(':', ' reason=');
       _monitorLog.info(
-        '$label via=$via${reason == null ? '' : ' reason=$reason'}$suffix',
+        poolId == null
+            ? 'announce reading via=$via'
+            : 'announce via=$via pool_id=$poolId',
       );
     } catch (e) {
       _monitorLog.warning('announce failed type=${e.runtimeType}');

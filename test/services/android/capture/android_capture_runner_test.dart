@@ -1414,6 +1414,24 @@ void main() {
     await session2.stop();
   });
 
+  test('reading announce route is logged', () async {
+    final records = _records('capture.monitor');
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    t.service.announceRoute = 'toast:revoked';
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    t.blocked!();
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    expect(
+      records.map((r) => r.message),
+      contains('announce reading via=toast reason=revoked'),
+    );
+    await session.stop();
+  });
+
   test('a failing announce does not stop the capture', () async {
     final t = _Rig(
       client: MockClient((_) async => _ok()),

@@ -91,6 +91,15 @@ void main() {
     expect(await CaptureServicePlatform().announce('x'), 'toast:error');
   });
 
+  test('announce falls back to toast:error without a route', () async {
+    messenger.setMockMethodCallHandler(channel, (_) async => null);
+    expect(await CaptureServicePlatform().announce('x'), 'toast:error');
+  });
+
+  test('announce falls back to toast:error without a plugin', () async {
+    expect(await CaptureServicePlatform().announce('x'), 'toast:error');
+  });
+
   test('announce can skip the vibration', () async {
     MethodCall? received;
     messenger.setMockMethodCallHandler(channel, (call) async {

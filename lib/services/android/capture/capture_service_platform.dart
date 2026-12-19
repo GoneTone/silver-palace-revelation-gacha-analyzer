@@ -38,18 +38,24 @@ class CaptureServicePlatform {
     return null;
   }
 
-  /// 呼叫 [method]，失敗時記 warning 並回 false。
-  Future<bool> _call(String method, [Object? args]) async {
+  /// [_invoke] 失敗時的回傳值，與 Kotlin 端回傳的 null 區分。
+  static const _failed = Object();
+
+  /// 呼叫 [method] 並回傳 Kotlin 端的回傳值；失敗時記 warning 並回 [_failed]。
+  Future<Object?> _invoke(String method, [Object? args]) async {
     try {
-      await _channel.invokeMethod<Object?>(method, args);
-      return true;
+      return await _channel.invokeMethod<Object?>(method, args);
     } on PlatformException catch (e, st) {
       _log.warning('$method failed code=${e.code}', e, st);
     } on MissingPluginException catch (e, st) {
       _log.warning('$method unavailable: no platform implementation', e, st);
     }
-    return false;
+    return _failed;
   }
+
+  /// 呼叫 [method]，失敗時記 warning 並回 false。
+  Future<bool> _call(String method, [Object? args]) async =>
+      !identical(await _invoke(method, args), _failed);
 
   /// 啟動前景服務；[originalProxy] 是擷取前系統的代理設定（null 表示原本沒有），服務被殺時用來保底還原。
   Future<bool> start({
@@ -85,19 +91,12 @@ class CaptureServicePlatform {
     bool vibrate = true,
     bool last = false,
   }) async {
-    try {
-      final route = await _channel.invokeMethod<String>('announce', {
-        'text': text,
-        'vibrate': vibrate,
-        'last': last,
-      });
-      return route ?? 'toast:error';
-    } on PlatformException catch (e, st) {
-      _log.warning('announce failed code=${e.code}', e, st);
-    } on MissingPluginException catch (e, st) {
-      _log.warning('announce unavailable: no platform implementation', e, st);
-    }
-    return 'toast:error';
+    final route = await _invoke('announce', {
+      'text': text,
+      'vibrate': vibrate,
+      'last': last,
+    });
+    return route is String ? route : 'toast:error';
   }
 
   /// 讀取系統的全域代理原始值（`Settings.Global.HTTP_PROXY`），不需權限；沒設定時為 null。
