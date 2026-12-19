@@ -151,6 +151,9 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
         ],
         if (_overlay case final overlay?
             when overlay != OverlayPermission.unsupported) ...[
+          // 上方是按鈕時補上與按鈕上方相同的間距，讓按鈕上下對稱。
+          if (wireless || effective == null)
+            const SizedBox(height: AppSpacing.s),
           _Row(
             label: l.settingsOverlay,
             value: overlay == OverlayPermission.granted

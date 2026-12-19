@@ -395,6 +395,26 @@ void main() {
       expect(overlayButton(l), findsNothing);
     });
 
+    for (final (name, paired, button) in [
+      ('unpair', true, (AppLocalizations l) => l.settingsUnpair),
+      ('setup', false, (AppLocalizations l) => l.settingsSetupLogAccess),
+    ]) {
+      testWidgets('$name button has equal space above and below', (
+        tester,
+      ) async {
+        platform.overlay = OverlayPermission.granted;
+        final (_, l) = await pump(tester, paired: paired);
+        final rect = tester.getRect(
+          find.widgetWithText(OutlinedButton, button(l)),
+        );
+        final above = paired ? l.settingsPaired : l.logAccessMethodNone;
+        final gapAbove = rect.top - tester.getBottomLeft(find.text(above)).dy;
+        final gapBelow =
+            tester.getTopLeft(find.text(l.settingsOverlay)).dy - rect.bottom;
+        expect(gapBelow, moreOrLessEquals(gapAbove, epsilon: 0.5));
+      });
+    }
+
     testWidgets('overlay row shows off with an open button', (tester) async {
       platform.overlay = OverlayPermission.denied;
       final (_, l) = await pump(tester, method: LogAccessMethod.root);
