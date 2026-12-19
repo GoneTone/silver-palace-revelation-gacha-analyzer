@@ -756,17 +756,12 @@ void main() {
     expect(repo.updates, 1);
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets(
-    'android update button explains that mobile fetch is unavailable',
-    (tester) async {
-      final l = await pump(tester, const Size(360, 800), android: true);
-      await tester.tap(find.byTooltip(l.actionUpdate));
-      await tester.pumpAndSettle();
-      expect(find.text(l.androidUpdateUnavailableTitle), findsOneWidget);
-      expect(repo.updates, 0);
-    },
-    variant: TargetPlatformVariant.only(TargetPlatform.android),
-  );
+  testWidgets('android update button starts an update', (tester) async {
+    final l = await pump(tester, const Size(360, 800), android: true);
+    await tester.tap(find.byTooltip(l.actionUpdate));
+    await tester.pumpAndSettle();
+    expect(repo.updates, 1);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   for (final (name, locale) in [('ja', Locale('ja')), ('en', Locale('en'))]) {
     testWidgets('account menu fits a phone and shows the full alias ($name)', (

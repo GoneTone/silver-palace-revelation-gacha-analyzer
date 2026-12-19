@@ -1155,7 +1155,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "게임 로그 파일 읽기",
+  "setupTitle": "자동 캡처",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1163,7 +1163,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android에서는 앱이 다른 앱의 파일을 직접 읽을 수 없습니다. 이 앱은 기본 제공되는 무선 디버깅 기능으로 명조의 로그 파일을 읽어 튜닝 기록 URL을 가져옵니다.",
+  "setupWhyBody": "이 앱은 기본 제공되는 무선 디버깅 기능으로 게임의 개막 기록 페이지에 표시되는 URL을 읽어 기록을 가져옵니다.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• 명조의 로그 파일만 읽습니다\n• 읽은 직후 연결을 끊고, 이 앱이 무선 디버깅을 켰다면 다시 끕니다\n• 무선 디버깅을 켜고 끄는 권한을 스스로 부여하므로 다시 설정할 필요가 없습니다\n• 설정에서 언제든지 해제할 수 있습니다",
+  "setupWhatBody": "• 캡처하는 동안에만 휴대폰 프록시를 임시로 설정하고, 개막 기록 페이지 연결만 차단합니다. 나머지 연결은 그대로 전달하며 복호화하지 않습니다\n• 캡처가 끝나면 즉시 프록시를 되돌리고 연결을 끊으며, 이 앱이 무선 디버깅을 켰다면 함께 끕니다\n• 무선 디버깅을 켜고 끄는 권한을 스스로 부여하므로 다시 설정할 필요가 없습니다\n• 설정에서 언제든지 해제할 수 있습니다",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "게임 로그 파일 접근",
+  "settingsLogAccess": "자동 캡처",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "방식",
+  "settingsLogAccessMethod": "캡처 방식",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1415,8 +1415,6 @@
   "dialogOpenTitle": "열기",
   "actionSave": "저장",
   "settingsLogsShare": "로그 공유",
-  "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
   "proxyResidueTitle": "지난 캡처가 정상적으로 종료되지 않았습니다",
   "proxyResidueBody": "휴대폰의 프록시 설정이 복원되지 않아 다른 앱이 연결되지 않을 수 있습니다. 「복원」을 누르면 root 또는 무선 디버깅으로 원래 값으로 되돌립니다.",
   "proxyResidueRestore": "복원",

@@ -8,10 +8,11 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/section_card.dart';
 
-/// 開啟「讀取遊戲 log 檔」設定頁；[retryGrant] 為 true 時直接進到授權步驟（設定頁的「重試授權」）。
+/// 開啟「自動擷取」設定頁；[retryGrant] 為 true 時直接進到授權步驟（設定頁的「重試授權」）。
 Future<void> openLogAccessSetup(
   BuildContext context, {
   bool retryGrant = false,
@@ -63,12 +64,16 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
     super.dispose();
   }
 
-  /// 設定完成：停留一下後返回。
+  /// 設定完成：停留一下後返回並開始一次更新（開始設定前沒開無線偵錯的話，用完會關掉）。
   void _finish() {
     if (_leaving) return;
     _leaving = true;
+    final repo = ref.read(gachaRepositoryProvider.notifier);
+    final wasOn = ref.read(adbPairingProvider.notifier).wirelessWasOnAtStart;
     Future<void>.delayed(_doneDelay, () {
-      if (mounted) Navigator.of(context).pop();
+      if (!mounted) return;
+      Navigator.of(context).pop();
+      unawaited(repo.update(afterPairing: !wasOn));
     });
   }
 

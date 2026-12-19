@@ -94,33 +94,38 @@ void main() {
     return AppLocalizations.of(tester.element(find.byWidget(child)))!;
   }
 
-  testWidgets(
-    'Android: startGachaUpdate shows the unavailable dialog and never starts an update',
-    (tester) async {
-      final l = await pump(tester, const _StartButton(), android: true);
+  testWidgets('Android: startGachaUpdate starts an update', (tester) async {
+    await pump(tester, const _StartButton(), android: true);
 
-      await tester.tap(find.text('start'));
-      await tester.pumpAndSettle();
+    await tester.tap(find.text('start'));
+    await tester.pumpAndSettle();
 
-      expect(find.text(l.androidUpdateUnavailableTitle), findsOneWidget);
-      expect(find.text(l.androidUpdateUnavailableBody), findsOneWidget);
-      expect(repo.updates, 0);
-    },
-  );
+    expect(repo.updates, 1);
+    expect(repo.recaptures, 0);
+  });
 
-  testWidgets('Android: account add shows the unavailable dialog', (
+  testWidgets('Android: recapture calls forceRecaptureAndUpdate', (
     tester,
   ) async {
+    await pump(tester, const _StartButton(recapture: true), android: true);
+
+    await tester.tap(find.text('start'));
+    await tester.pumpAndSettle();
+
+    expect(repo.recaptures, 1);
+    expect(repo.updates, 0);
+  });
+
+  testWidgets('Android: account add starts a recapture', (tester) async {
     final l = await pump(tester, const AccountManagement(), android: true);
 
     await tester.tap(find.widgetWithText(FilledButton, l.accountAdd));
     await tester.pumpAndSettle();
 
-    expect(find.text(l.androidUpdateUnavailableTitle), findsOneWidget);
-    expect(repo.recaptures, 0);
+    expect(repo.recaptures, 1);
   });
 
-  testWidgets('Android: uid menu account add shows the unavailable dialog', (
+  testWidgets('Android: uid menu account add starts a recapture', (
     tester,
   ) async {
     final l = await pump(tester, const UidIndicator(), android: true);
@@ -130,34 +135,27 @@ void main() {
     await tester.tap(find.text(l.accountAdd).last);
     await tester.pumpAndSettle();
 
-    expect(find.text(l.androidUpdateUnavailableTitle), findsOneWidget);
-    expect(repo.recaptures, 0);
+    expect(repo.recaptures, 1);
   });
 
   testWidgets('desktop: startGachaUpdate calls update', (tester) async {
-    final l = await pump(tester, const _StartButton(), android: false);
+    await pump(tester, const _StartButton(), android: false);
 
     await tester.tap(find.text('start'));
     await tester.pumpAndSettle();
 
     expect(repo.updates, 1);
-    expect(find.text(l.androidUpdateUnavailableTitle), findsNothing);
   });
 
   testWidgets('desktop: recapture calls forceRecaptureAndUpdate', (
     tester,
   ) async {
-    final l = await pump(
-      tester,
-      const _StartButton(recapture: true),
-      android: false,
-    );
+    await pump(tester, const _StartButton(recapture: true), android: false);
 
     await tester.tap(find.text('start'));
     await tester.pumpAndSettle();
 
     expect(repo.recaptures, 1);
     expect(repo.updates, 0);
-    expect(find.text(l.androidUpdateUnavailableTitle), findsNothing);
   });
 }

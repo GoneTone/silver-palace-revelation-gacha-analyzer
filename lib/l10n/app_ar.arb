@@ -1155,7 +1155,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "قراءة ملف سجل أحداث اللعبة",
+  "setupTitle": "Auto Capture",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1163,7 +1163,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "لا يسمح Android للتطبيقات بقراءة ملفات التطبيقات الأخرى مباشرةً. يستخدم هذا التطبيق ميزة تصحيح الأخطاء اللاسلكي المضمّنة لقراءة ملف سجل أحداث Wuthering Waves والحصول منه على رابط سجل الاستدعاء.",
+  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• يقرأ ملف سجل أحداث Wuthering Waves فقط\n• يقطع الاتصال فور انتهاء القراءة، ويوقف تصحيح الأخطاء اللاسلكي إذا كان هذا التطبيق هو من شغّله\n• يمنح نفسه إذن تشغيل تصحيح الأخطاء اللاسلكي وإيقافه، فلا تحتاج إلى إعداده مجددًا\n• يمكنك إزالة ذلك في أي وقت من الإعدادات",
+  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "الوصول إلى ملف سجل أحداث اللعبة",
+  "settingsLogAccess": "Auto Capture",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "الطريقة",
+  "settingsLogAccessMethod": "Capture method",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1415,8 +1415,6 @@
   "dialogOpenTitle": "فتح",
   "actionSave": "حفظ",
   "settingsLogsShare": "مشاركة السجلات",
-  "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
   "proxyResidueTitle": "لم تنتهِ آخر عملية التقاط بشكل صحيح",
   "proxyResidueBody": "لم تتم استعادة إعداد الوكيل (Proxy) في الهاتف، لذا قد لا تتمكن التطبيقات الأخرى من الاتصال. سيعيده «استعادة» إلى قيمته الأصلية باستخدام root أو تصحيح الأخطاء اللاسلكي.",
   "proxyResidueRestore": "استعادة",

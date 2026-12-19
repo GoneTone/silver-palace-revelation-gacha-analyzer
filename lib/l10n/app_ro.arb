@@ -1155,7 +1155,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Citirea fișierului jurnal al jocului",
+  "setupTitle": "Auto Capture",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1163,7 +1163,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android nu permite aplicațiilor să citească direct fișierele altor aplicații. Această aplicație folosește funcția integrată Remedierea erorilor wireless pentru a citi fișierul jurnal al Wuthering Waves și a obține din el URL-ul istoricului convocărilor.",
+  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Citește doar fișierul jurnal al Wuthering Waves\n• Se deconectează imediat după citire și dezactivează remedierea erorilor wireless dacă această aplicație a activat-o\n• Își acordă permisiunea de a activa și dezactiva remedierea erorilor wireless, ca să nu fie nevoie să configurați din nou\n• Puteți elimina oricând această permisiune din Setări",
+  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Acces la fișierul jurnal al jocului",
+  "settingsLogAccess": "Auto Capture",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "Metodă",
+  "settingsLogAccessMethod": "Capture method",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1415,8 +1415,6 @@
   "dialogOpenTitle": "Deschide",
   "actionSave": "Salvează",
   "settingsLogsShare": "Distribuie jurnalele",
-  "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
   "proxyResidueTitle": "Ultima captură nu s-a încheiat corect",
   "proxyResidueBody": "Setarea proxy a telefonului nu a fost restabilită, așa că alte aplicații s-ar putea să nu se conecteze. „Restabilește” o readuce la valoarea inițială prin root sau depanare wireless.",
   "proxyResidueRestore": "Restabilește",

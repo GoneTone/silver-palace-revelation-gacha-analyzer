@@ -1155,7 +1155,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "ゲームのログファイルの読み取り",
+  "setupTitle": "自動キャプチャ",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1163,7 +1163,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android では、アプリが他のアプリのファイルを直接読むことはできません。このアプリはシステム標準の「ワイヤレス デバッグ」を使って鳴潮のログファイルを読み、集音履歴の URL を取得します。",
+  "setupWhyBody": "このアプリはシステム標準の「ワイヤレス デバッグ」を使って、ゲーム内の撃幕履歴ページに表示される URL を読み取り、履歴の取得に使います。",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "・鳴潮のログファイルだけを読み取ります\n・読み取り後すぐに切断します（ワイヤレス デバッグをこのアプリがオンにした場合はオフに戻します）\n・ワイヤレス デバッグのオン／オフを自分で行う権限を付与し、次回からは設定不要です\n・設定画面からいつでも解除できます",
+  "setupWhatBody": "・キャプチャ中だけスマートフォンのプロキシを一時的に設定し、撃幕履歴ページへの通信だけを遮断します。それ以外の通信はそのまま転送し、復号もしません\n・キャプチャ終了後すぐにプロキシを元に戻して切断します（ワイヤレス デバッグをこのアプリがオンにした場合はオフに戻します）\n・ワイヤレス デバッグのオン／オフを自分で行う権限を付与し、次回からは設定不要です\n・設定画面からいつでも解除できます",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "ゲームのログファイルの読み取り",
+  "settingsLogAccess": "自動キャプチャ",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "読み取り方法",
+  "settingsLogAccessMethod": "キャプチャ方法",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1415,8 +1415,6 @@
   "dialogOpenTitle": "開く",
   "actionSave": "保存",
   "settingsLogsShare": "ログを共有",
-  "androidUpdateUnavailableTitle": "スマートフォンでは記録を取得できません",
-  "androidUpdateUnavailableBody": "技術的な制約により、Android 版では現在、撃幕履歴を自動で取得できません。ゲームがスマートフォンに記録ページのアドレスを残さず、記録ページのリンクも一度しか使えないためです。Windows 版で記録を取得し、クラウド同期でスマートフォンから確認してください。",
   "proxyResidueTitle": "前回のキャプチャが正常に終了していません",
   "proxyResidueBody": "スマートフォンのプロキシ設定が元に戻っていないため、他のアプリが接続できない可能性があります。「復元」を押すと、root またはワイヤレスデバッグで元の値に戻します。",
   "proxyResidueRestore": "復元",

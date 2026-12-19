@@ -1155,7 +1155,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Ler arquivo de log do jogo",
+  "setupTitle": "Auto Capture",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1163,7 +1163,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "O Android não permite que apps leiam diretamente os arquivos de outros apps. Este app usa o recurso nativo de depuração por Wi‑Fi para ler o arquivo de log do Wuthering Waves e obter dele o URL do histórico de invocações.",
+  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Lê apenas o arquivo de log do Wuthering Waves\n• Desconecta logo após a leitura e desativa a depuração por Wi‑Fi se foi este app que a ativou\n• Concede a si mesmo permissão para ativar e desativar a depuração por Wi‑Fi, para você não precisar configurar de novo\n• Você pode remover isso a qualquer momento nas Configurações",
+  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Acesso ao arquivo de log do jogo",
+  "settingsLogAccess": "Auto Capture",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "Método",
+  "settingsLogAccessMethod": "Capture method",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1415,8 +1415,6 @@
   "dialogOpenTitle": "Abrir",
   "actionSave": "Salvar",
   "settingsLogsShare": "Compartilhar logs",
-  "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
   "proxyResidueTitle": "A última captura não terminou corretamente",
   "proxyResidueBody": "A configuração de proxy do celular não foi restaurada, então outros apps podem não conseguir se conectar. «Restaurar» a devolve ao valor original usando root ou a depuração sem fio.",
   "proxyResidueRestore": "Restaurar",

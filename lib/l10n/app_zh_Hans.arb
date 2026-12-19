@@ -1151,7 +1151,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "读取游戏 log 文件",
+  "setupTitle": "自动捕获",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1159,7 +1159,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android 不允许 App 直接读取其他 App 的文件。本 App 会通过系统内置的「无线调试」，读取鸣潮的 log 文件，从中获取唤取记录网址。",
+  "setupWhyBody": "本 App 会通过系统内置的「无线调试」，读取游戏破幕记录页上显示的网址，用来获取你的记录。",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1167,7 +1167,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "・只读取鸣潮的 log 文件\n・读完立刻断开连接；无线调试如果是本 App 打开的，会一并关闭\n・授权自己开关无线调试，之后不用再设置\n・可以随时在设置页解除",
+  "setupWhatBody": "・捕获时临时设置手机的代理，只拦下破幕记录页的连接，其他连接照常转发、不解密\n・捕获结束立刻还原代理并断开连接；无线调试如果是本 App 打开的，会一并关闭\n・授权自己开关无线调试，之后不用再设置\n・可以随时在设置页解除",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1315,11 +1315,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "读取游戏 log 文件",
+  "settingsLogAccess": "自动捕获",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "读取方式",
+  "settingsLogAccessMethod": "捕获方式",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1411,8 +1411,6 @@
   "dialogOpenTitle": "打开",
   "actionSave": "保存",
   "settingsLogsShare": "分享日志",
-  "androidUpdateUnavailableTitle": "无法在手机上获取记录",
-  "androidUpdateUnavailableBody": "由于技术限制，Android 版目前无法自动获取破幕记录：游戏在手机上不会留下记录页的网址，记录页的链接也只能使用一次。请在电脑版获取记录后，通过云同步在手机上查看。",
   "proxyResidueTitle": "上次抓取没有正常结束",
   "proxyResidueBody": "手机的代理设置还没还原，其他 App 可能无法联网。点「还原」会用 root 或无线调试把它改回原来的值。",
   "proxyResidueRestore": "还原",

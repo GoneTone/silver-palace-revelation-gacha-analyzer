@@ -1155,7 +1155,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Lees die speletjie se loglêer",
+  "setupTitle": "Auto Capture",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1163,7 +1163,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android laat nie apps toe om ander apps se lêers direk te lees nie. Hierdie app gebruik die ingeboude Draadlose ontfouting-funksie om Wuthering Waves se loglêer te lees en die Convene Records-URL daaruit te kry.",
+  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Lees slegs Wuthering Waves se loglêer\n• Ontkoppel direk ná die lees, en skakel draadlose ontfouting af as hierdie app dit aangeskakel het\n• Gee homself toestemming om draadlose ontfouting aan en af te skakel, sodat jy dit nie weer hoef op te stel nie\n• Jy kan dit enige tyd in Instellings verwyder",
+  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Toegang tot die speletjie se loglêer",
+  "settingsLogAccess": "Auto Capture",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "Metode",
+  "settingsLogAccessMethod": "Capture method",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1415,8 +1415,6 @@
   "dialogOpenTitle": "Maak oop",
   "actionSave": "Stoor",
   "settingsLogsShare": "Deel logs",
-  "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
   "proxyResidueTitle": "Die laaste vaslegging het nie behoorlik geëindig nie",
   "proxyResidueBody": "Die foon se proxy-instelling is nie herstel nie, so ander toepassings kan dalk nie koppel nie. «Herstel» verander dit terug na die oorspronklike waarde met root of draadlose ontfouting.",
   "proxyResidueRestore": "Herstel",

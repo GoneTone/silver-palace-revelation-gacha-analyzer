@@ -44,11 +44,9 @@ const _perLocale = {
   'vi': ['triệu hồi'],
 };
 
-/// 允許出現鳴潮用語的鍵：姊妹作名稱與留給子專案 C 的 Android 設定說明。
+/// 允許出現鳴潮用語的鍵：姊妹作名稱。
 const _allowed = {
   'gameNameWuwa', // 姊妹作清單裡的鳴潮版名稱。
-  'setupWhyBody', // 子專案 C 改寫 Android 擷取時移除。
-  'setupWhatBody', // 子專案 C 改寫 Android 擷取時移除。
 };
 
 void main() {

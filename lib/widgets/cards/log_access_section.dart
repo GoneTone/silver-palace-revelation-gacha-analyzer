@@ -7,11 +7,12 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_method.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 
-/// 設定頁「讀取遊戲 log 檔」區塊（只在 Android 顯示）：讀取方式、配對狀態、重試授權與解除配對。
+/// 設定頁「自動擷取」區塊（只在 Android 顯示）：讀取方式、配對狀態、重試授權與解除配對。
 class LogAccessSection extends ConsumerStatefulWidget {
   /// 建立 [LogAccessSection]。
   const LogAccessSection({super.key});
@@ -107,7 +108,7 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
     );
   }
 
-  /// 開啟設定頁，回來後重新讀取配對狀態。
+  /// 開啟設定頁（先等背景收尾做完），回來後重新讀取配對狀態。
   Future<void> _openSetup(
     BuildContext context, {
     bool retryGrant = false,
@@ -115,6 +116,8 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
     if (_openingSetup) return;
     _openingSetup = true;
     try {
+      await ref.read(gachaRepositoryProvider.notifier).waitAndroidTeardown();
+      if (!context.mounted) return;
       await openLogAccessSetup(context, retryGrant: retryGrant);
     } finally {
       _openingSetup = false;
@@ -146,6 +149,7 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
     setState(() => _unpairing = true);
     final bool revoked;
     try {
+      await ref.read(gachaRepositoryProvider.notifier).waitAndroidTeardown();
       revoked = await ref.read(unpairWirelessDebuggingProvider)();
     } finally {
       if (mounted) setState(() => _unpairing = false);

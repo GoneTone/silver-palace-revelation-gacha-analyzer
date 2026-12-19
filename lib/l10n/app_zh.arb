@@ -951,7 +951,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "讀取遊戲 log 檔",
+  "setupTitle": "自動擷取",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -959,7 +959,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android 不允許 App 直接讀取其他 App 的檔案。本 App 會透過系統內建的「無線偵錯」，讀取鳴潮的 log 檔，從中取得喚取記錄網址。",
+  "setupWhyBody": "本 App 會透過系統內建的「無線偵錯」，讀取遊戲破幕紀錄頁上顯示的網址，用來取得你的紀錄。",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -967,7 +967,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "・只讀取鳴潮的 log 檔\n・讀完立刻中斷連線；無線偵錯若是本 App 打開的，會一併關閉\n・授權自己開關無線偵錯，之後不用再設定\n・可以隨時在設定頁解除",
+  "setupWhatBody": "・擷取時暫時設定手機的代理，只擋下破幕紀錄頁的連線，其他連線照常轉送、不解密\n・擷取結束立刻還原代理並中斷連線；無線偵錯若是本 App 打開的，會一併關閉\n・授權自己開關無線偵錯，之後不用再設定\n・可以隨時在設定頁解除",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1115,11 +1115,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "讀取遊戲 log 檔",
+  "settingsLogAccess": "自動擷取",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "讀取方式",
+  "settingsLogAccessMethod": "擷取方式",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1207,14 +1207,6 @@
   "dialogOpenTitle": "開啟",
   "actionSave": "儲存",
   "settingsLogsShare": "分享 logs",
-  "androidUpdateUnavailableTitle": "無法在手機上取得紀錄",
-  "androidUpdateUnavailableBody": "因為技術限制，Android 版目前無法自動取得破幕紀錄：遊戲在手機上不會留下紀錄頁的網址，紀錄頁的連結也只能使用一次。請在電腦版取得紀錄後，透過雲端同步在手機上查看。",
-  "@androidUpdateUnavailableTitle": {
-    "description": "Title of the dialog shown on Android when the user tries to fetch records, which is not supported yet"
-  },
-  "@androidUpdateUnavailableBody": {
-    "description": "Body of the dialog explaining why Android cannot fetch records and pointing to the Windows version plus cloud sync"
-  },
   "proxyResidueTitle": "上次擷取沒有正常結束",
   "proxyResidueBody": "手機的代理設定還沒還原，其他 App 可能連不上網。按「還原」會用 root 或無線偵錯把它改回原本的值。",
   "proxyResidueRestore": "還原",

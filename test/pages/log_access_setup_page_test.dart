@@ -40,13 +40,14 @@ class _Ctl extends AdbPairingController {
 
 /// 記錄 update 呼叫的 repository 替身。
 class _Repo extends GachaRepository {
-  /// [update] 被呼叫的次數。
-  int updates = 0;
+  /// 每次 [update] 帶入的 `afterPairing`。
+  final updates = <bool>[];
 
   @override
   GachaState build() => const GachaState(isBootstrapping: false);
   @override
-  Future<void> update({bool afterPairing = false}) async => updates++;
+  Future<void> update({bool afterPairing = false}) async =>
+      updates.add(afterPairing);
 }
 
 /// 記錄跳轉的平台替身。
@@ -294,17 +295,28 @@ void main() {
     expect(ctl.calls, contains('retryGrant'));
   });
 
-  testWidgets('done pops without starting an update', (tester) async {
+  testWidgets('done pops and starts an update after pairing', (tester) async {
     final l = await pump(tester, const AdbPairingState(PairingPhase.ready));
     ctl.go(PairingPhase.done);
     await tester.pump();
     expect(find.text(l.setupDoneTitle), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 3));
     expect(find.byType(LogAccessSetupPage), findsNothing);
-    expect(repo.updates, 0);
+    expect(repo.updates, [true]);
   });
 
-  testWidgets('skipping the grant also returns', (tester) async {
+  testWidgets('keeps wireless debugging on when it was on before setup', (
+    tester,
+  ) async {
+    await pump(tester, const AdbPairingState(PairingPhase.ready));
+    ctl
+      ..wirelessWasOnAtStart = true
+      ..go(PairingPhase.done);
+    await tester.pumpAndSettle(const Duration(seconds: 3));
+    expect(repo.updates, [false]);
+  });
+
+  testWidgets('skipping the grant also returns and updates', (tester) async {
     final l = await pump(
       tester,
       const AdbPairingState(PairingPhase.grantFailed),
@@ -314,7 +326,7 @@ void main() {
     expect(find.text(l.setupDoneManualBody), findsOneWidget);
     await tester.pumpAndSettle(const Duration(seconds: 3));
     expect(find.byType(LogAccessSetupPage), findsNothing);
-    expect(repo.updates, 0);
+    expect(repo.updates, [true]);
   });
 
   testWidgets('resuming the app refreshes the steps', (tester) async {

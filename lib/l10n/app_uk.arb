@@ -1155,7 +1155,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Читання лог-файлу гри",
+  "setupTitle": "Auto Capture",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1163,7 +1163,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android не дозволяє застосункам напряму читати файли інших застосунків. Цей застосунок використовує вбудовану функцію «Налагодження через Wi‑Fi», щоб прочитати лог-файл Wuthering Waves і отримати з нього URL історії скликань.",
+  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Читає лише лог-файл Wuthering Waves\n• Одразу після читання від’єднується, а налагодження через Wi‑Fi вимикає, якщо його увімкнув цей застосунок\n• Надає собі дозвіл умикати й вимикати налагодження через Wi‑Fi, щоб не потрібно було налаштовувати його знову\n• Це можна скасувати будь-коли в налаштуваннях",
+  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Доступ до лог-файлу гри",
+  "settingsLogAccess": "Auto Capture",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "Спосіб",
+  "settingsLogAccessMethod": "Capture method",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1415,8 +1415,6 @@
   "dialogOpenTitle": "Відкрити",
   "actionSave": "Зберегти",
   "settingsLogsShare": "Поділитися журналами",
-  "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
   "proxyResidueTitle": "Попередній перехват завершився некоректно",
   "proxyResidueBody": "Налаштування проксі на телефоні не відновлено, тому інші застосунки можуть не підключатися. «Відновити» поверне початкове значення через root або бездротове налагодження.",
   "proxyResidueRestore": "Відновити",

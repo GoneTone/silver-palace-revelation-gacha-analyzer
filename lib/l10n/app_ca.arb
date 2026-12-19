@@ -1155,7 +1155,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Lectura del fitxer de registre del joc",
+  "setupTitle": "Auto Capture",
   "@setupTitle": {
     "description": "App bar title of the log access setup disclosure page"
   },
@@ -1163,7 +1163,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Android no permet que les aplicacions llegeixin directament els fitxers d'altres aplicacions. Aquesta aplicació fa servir la funció integrada Depuració sense fil per llegir el fitxer de registre de Wuthering Waves i obtenir-ne l'URL de l'historial de convocacions.",
+  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Només llegeix el fitxer de registre de Wuthering Waves\n• Es desconnecta just després de llegir-lo i, si aquesta aplicació havia activat la depuració sense fil, la desactiva\n• Es concedeix permís per activar i desactivar la depuració sense fil, perquè no l'hagis de tornar a configurar\n• Pots retirar-ho en qualsevol moment a Configuració",
+  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Accés al fitxer de registre del joc",
+  "settingsLogAccess": "Auto Capture",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app reads the game log"
   },
-  "settingsLogAccessMethod": "Mètode",
+  "settingsLogAccessMethod": "Capture method",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1415,8 +1415,6 @@
   "dialogOpenTitle": "Obre",
   "actionSave": "Desa",
   "settingsLogsShare": "Comparteix els registres",
-  "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
   "proxyResidueTitle": "L'última captura no ha acabat correctament",
   "proxyResidueBody": "El paràmetre de proxy del telèfon no s'ha restaurat, així que és possible que altres aplicacions no es puguin connectar. «Restaura» el torna al valor original amb root o depuració sense fil.",
   "proxyResidueRestore": "Restaura",

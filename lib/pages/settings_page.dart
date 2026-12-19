@@ -8,7 +8,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:logging/logging.dart';
 
-import 'package:silver_palace_revelation_gacha_analyzer/pages/debug_capture_check_page.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/log_service.dart';
@@ -23,7 +22,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.da
 import 'package:silver_palace_revelation_gacha_analyzer/services/platform_import.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/settings_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/feature_gates.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
@@ -119,22 +117,8 @@ class SettingsPage extends ConsumerWidget {
                 child: const _DataManagement(),
               ),
               const SizedBox(height: AppSpacing.m),
-              // 階段 3 移除：實機驗證 Android 擷取用的暫時入口。
-              if (const bool.fromEnvironment('C1_CAPTURE_CHECK') &&
-                  ref.watch(isAndroidProvider)) ...[
-                OutlinedButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const DebugCaptureCheckPage(),
-                    ),
-                  ),
-                  child: const Text('C1 capture check'),
-                ),
-                const SizedBox(height: AppSpacing.m),
-              ],
-              // Android 讀取遊戲紀錄的方式；Android 擷取做好前先藏起來。
-              if (ref.watch(isAndroidProvider) &&
-                  ref.watch(androidLogAccessEnabledProvider)) ...[
+              // Android 擷取破幕紀錄網址的方式。
+              if (ref.watch(isAndroidProvider)) ...[
                 SectionCard(
                   title: l.settingsLogAccess,
                   icon: Icons.sports_esports_outlined,
