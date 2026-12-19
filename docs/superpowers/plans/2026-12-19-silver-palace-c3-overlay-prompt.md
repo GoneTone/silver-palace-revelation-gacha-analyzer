@@ -6,6 +6,8 @@
 
 **Architecture:** 原生端新增 `CaptureOverlay`（Kotlin）負責畫膠囊與判斷權限；`CaptureService.announce` 每次先試懸浮、失敗退回 Toast，並回傳走了哪一種。Dart 端只多傳「是不是最後一個卡池」、記 log。三個入口共用一個本機偏好設定旗標 `overlayPromptAsked` 與一組 ARB 字串。
 
+> 實作後的變更：「已問過」旗標後來從 `AppSettings.overlayPromptAsked` 移到獨立的 `OverlayPromptStore`（本機檔 `overlay_prompt.xml`，不隨備份與換機還原），見設計文件第六節。下文 Task 2、Task 4 對 `overlayPromptAsked`／`setOverlayPromptAsked()` 的描述是當時的計畫，保留作為紀錄。
+
 **Tech Stack:** Kotlin（Android `WindowManager`、`Settings.canDrawOverlays`）、Flutter／Riverpod、SharedPreferences、ARB（31 語系）。
 
 **Spec:** `docs/superpowers/specs/2026-12-19-silver-palace-c3-overlay-prompt-design.md`
