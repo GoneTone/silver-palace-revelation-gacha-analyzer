@@ -45,9 +45,10 @@ final class ResidueNeedsShell extends ProxyResidueCheck {
 
 /// 檢查上次擷取有沒有留下代理：能用設定權限還原就直接還原，否則回報需要 shell。
 Future<ProxyResidueCheck> checkProxyResidue(Ref ref) async {
-  final r = await ProxyResidueStore.load();
-  if (r == null) return const NoResidue();
+  ProxyResidue? r;
   try {
+    r = await ProxyResidueStore.load();
+    if (r == null) return const NoResidue();
     final current = parseProxyValue(
       await CaptureServicePlatform.readGlobalProxy() ?? '',
     );
@@ -67,7 +68,8 @@ Future<ProxyResidueCheck> checkProxyResidue(Ref ref) async {
       }
     }
   } catch (e, st) {
-    _log.warning('proxy residue check failed port=${r.port}', e, st);
+    _log.warning('proxy residue check failed port=${r?.port}', e, st);
+    if (r == null) return const NoResidue();
   }
   _log.info('proxy residue found port=${r.port} action=needs-shell');
   return ResidueNeedsShell(r);
@@ -87,16 +89,18 @@ final proxyResidueRestorerProvider =
 
 /// 用 root 或無線偵錯的 shell 還原 [r]；成功才清標記，被擋住或失敗回 false。
 Future<bool> restoreProxyResidueWithShell(Ref ref, ProxyResidue r) async {
-  final outcome = await ref
-      .read(logAccessResolverProvider)
-      .resolve(preferred: ref.read(settingsProvider).logAccessMethod);
-  if (outcome is! LogAccessReady) {
-    _log.warning('proxy residue restore blocked port=${r.port}');
-    return false;
-  }
+  LogAccessReady? ready;
   try {
+    final outcome = await ref
+        .read(logAccessResolverProvider)
+        .resolve(preferred: ref.read(settingsProvider).logAccessMethod);
+    if (outcome is! LogAccessReady) {
+      _log.warning('proxy residue restore blocked port=${r.port}');
+      return false;
+    }
+    ready = outcome;
     final restored = await SystemProxyController(
-      outcome.exec,
+      ready.exec,
     ).restoreIfOurs(r.port, r.original);
     if (restored) {
       await ProxyResidueStore.clear();
@@ -107,6 +111,6 @@ Future<bool> restoreProxyResidueWithShell(Ref ref, ProxyResidue r) async {
     _log.warning('proxy residue restore failed port=${r.port}', e, st);
     return false;
   } finally {
-    await outcome.release();
+    await ready?.release();
   }
 }

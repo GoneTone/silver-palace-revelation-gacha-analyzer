@@ -327,6 +327,25 @@ void main() {
     await session.stop();
   });
 
+  test(
+    'a leftover marker keeps its original across the next capture',
+    () async {
+      await ProxyResidueStore.save(
+        const ProxyResidue(port: 39999, original: '1.2.3.4:8080'),
+      );
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        proxy: '127.0.0.1:39999',
+      );
+      final session = await t.start();
+      expect(t.service.startArgs?['originalProxy'], '1.2.3.4:8080');
+      expect((await ProxyResidueStore.load())?.original, '1.2.3.4:8080');
+      await session.stop();
+      expect(t.phone.proxy, '1.2.3.4:8080');
+      expect(await ProxyResidueStore.load(), isNull);
+    },
+  );
+
   test('marker is cleared after a verified restore', () async {
     final t = _Rig(client: MockClient((_) async => _ok()));
     final session = await t.start();

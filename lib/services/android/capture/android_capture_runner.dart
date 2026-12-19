@@ -239,7 +239,7 @@ class _RunningCapture {
   Future<void> begin(CaptureNotice notice) async {
     _notice = notice;
     try {
-      _original = await _systemProxy.readCurrent();
+      _original = await _carryOverOriginal(await _systemProxy.readCurrent());
       _proxy = await _r._startProxy(onGachaBlocked: _wake);
     } catch (e, st) {
       _log.warning('capture start failed at prepare', e, st);
@@ -274,6 +274,20 @@ class _RunningCapture {
     await _startWatchdog();
     _log.info('capture started port=$port');
     _loop = _monitor();
+  }
+
+  /// 上次的殘留標記仍指向現在的系統代理時，沿用標記裡的原值：現值是上次留下的本機代理，不是玩家的原值。
+  Future<String?> _carryOverOriginal(String? current) async {
+    try {
+      final old = await ProxyResidueStore.load();
+      if (old != null && current == '127.0.0.1:${old.port}') {
+        _log.info('carrying over the original proxy of a leftover marker');
+        return old.original;
+      }
+    } catch (e, st) {
+      _log.warning('read proxy residue failed', e, st);
+    }
+    return current;
   }
 
   /// 改代理之前先存殘留標記，設定到一半被殺也有標記；存不下來只記 log，擷取照常進行。

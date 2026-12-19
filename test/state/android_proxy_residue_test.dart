@@ -36,6 +36,20 @@ class _FakeResolver extends LogAccessResolver {
   }) async => outcome;
 }
 
+/// resolve 一律丟例外的 resolver 替身。
+class _ThrowingResolver extends _FakeResolver {
+  /// 建立替身。
+  _ThrowingResolver()
+    : super(const LogAccessBlocked(LogAccessUnavailable.unsupported));
+
+  @override
+  Future<LogAccessOutcome> resolve({
+    LogAccessMethod? preferred,
+    bool forceDisableAfterUse = false,
+    Future<void>? abort,
+  }) async => throw StateError('resolve failed');
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const channel = MethodChannel(CaptureServicePlatform.channelName);
@@ -75,6 +89,12 @@ void main() {
   }
 
   test('no marker is no residue', () async {
+    final c = container();
+    expect(await c.read(proxyResidueCheckProvider.future), isA<NoResidue>());
+  });
+
+  test('a throwing marker load is no residue', () async {
+    SharedPreferences.setMockInitialValues({'pref.captureProxyResidue': 5});
     final c = container();
     expect(await c.read(proxyResidueCheckProvider.future), isA<NoResidue>());
   });
@@ -151,6 +171,17 @@ void main() {
       expect(systemProxy, '1.2.3.4:8080');
       expect(await ProxyResidueStore.load(), isNull);
       expect(released, 1);
+    });
+
+    test('a throwing resolver returns false', () async {
+      await ProxyResidueStore.save(residue);
+      final c = container(
+        overrides: [
+          logAccessResolverProvider.overrideWithValue(_ThrowingResolver()),
+        ],
+      );
+      expect(await c.read(proxyResidueRestorerProvider)(residue), isFalse);
+      expect(await ProxyResidueStore.load(), isNotNull);
     });
 
     test('blocked keeps the marker', () async {

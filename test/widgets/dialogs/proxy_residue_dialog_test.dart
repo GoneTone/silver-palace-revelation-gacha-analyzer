@@ -1,11 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/proxy_residue.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/android_proxy_residue.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
@@ -15,10 +20,30 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/proxy_re
 /// 待還原的假標記。
 const _residue = ProxyResidue(port: 40123, original: null);
 
+/// resolve 一律丟例外的 resolver 替身。
+class _ThrowingResolver extends LogAccessResolver {
+  /// 建立替身；父類別的依賴都不會被用到。
+  _ThrowingResolver()
+    : super(
+        platform: LogAccessPlatform(),
+        root: RootShell(),
+        keyStore: AdbKeyStore(),
+        makeConnector: (_) => throw UnimplementedError(),
+      );
+
+  @override
+  Future<LogAccessOutcome> resolve({
+    LogAccessMethod? preferred,
+    bool forceDisableAfterUse = false,
+    Future<void>? abort,
+  }) async => throw StateError('resolve failed');
+}
+
 /// 用 [restorer] 取代 shell 還原，開啟對話框。
 Future<void> _open(
   WidgetTester tester,
-  Future<bool> Function(ProxyResidue) restorer, {
+  Future<bool> Function(ProxyResidue)? restorer, {
+  List<Override> overrides = const [],
   Size size = const Size(360, 640),
   Locale locale = const Locale('zh'),
 }) async {
@@ -27,7 +52,11 @@ Future<void> _open(
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
     ProviderScope(
-      overrides: [proxyResidueRestorerProvider.overrideWithValue(restorer)],
+      overrides: [
+        if (restorer != null)
+          proxyResidueRestorerProvider.overrideWithValue(restorer),
+        ...overrides,
+      ],
       child: MaterialApp(
         theme: buildDarkTheme(),
         localizationsDelegates: appLocalizationsDelegates,
@@ -85,6 +114,21 @@ void main() {
     await tester.tap(find.text('重試'));
     await tester.pumpAndSettle();
     expect(find.text('上次擷取沒有正常結束'), findsNothing);
+  });
+
+  testWidgets('a throwing restore ends in the failed state', (tester) async {
+    await _open(
+      tester,
+      null,
+      overrides: [
+        logAccessResolverProvider.overrideWithValue(_ThrowingResolver()),
+      ],
+    );
+    await tester.tap(find.text('還原'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('無法還原'), findsOneWidget);
+    expect(find.text('重試'), findsOneWidget);
+    expect(find.text('關閉'), findsOneWidget);
   });
 
   testWidgets('later keeps the marker', (tester) async {
