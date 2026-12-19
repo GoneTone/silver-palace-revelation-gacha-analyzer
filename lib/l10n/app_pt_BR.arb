@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "O proxy do celular não foi restaurado",
   "progressRestorePendingBody": "A captura terminou, mas não foi possível devolver a configuração de proxy do celular ao valor original. A rede continua passando por este app: os outros apps continuam online.\n\nConfirme que a depuração sem fio continua ativada (ou que o acesso root continua concedido) e toque em \"Tentar restaurar de novo\". Se ainda não funcionar, toque em \"Fechar\": o app tenta de novo ao ser encerrado e verifica de novo na próxima vez que você abri-lo.",
   "progressRestoreRetry": "Tentar restaurar de novo",
-  "progressRestoreRetryFailed": "Ainda não foi possível restaurar. Confirme que a depuração sem fio continua ativada e tente de novo, ou toque em \"Fechar\".",
+  "progressRestoreRetryFailed": "Ainda não foi possível restaurar. Confirme que a depuração sem fio continua ativada (ou que o acesso root continua concedido) e tente de novo, ou toque em \"Fechar\".",
   "logUnavailableNotPaired": "A captura automática ainda não foi configurada. Depois de uma configuração única, cada atualização é capturada automaticamente.",
   "logUnavailableNoWifi": "A depuração sem fio só funciona com Wi‑Fi. O app continua automaticamente quando você se conectar a Wi‑Fi.",
   "logUnavailableAdbFailed": "Não foi possível conectar à depuração sem fio. O pareamento pode ter expirado; pareie de novo.",

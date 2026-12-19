@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "A telefon proxybeállítása nincs visszaállítva",
   "progressRestorePendingBody": "A rögzítés véget ért, de a telefon proxybeállítását nem sikerült visszaállítani az eredeti értékre. A hálózat még mindig ezen az alkalmazáson keresztül megy: a többi alkalmazás tud csatlakozni.\n\nGyőződj meg róla, hogy a vezeték nélküli hibakeresés még be van kapcsolva (vagy a root-hozzáférés még érvényes), majd koppints az „Újrapróbálkozás a visszaállítással” gombra. Ha továbbra sem sikerül, koppints a „Bezárás” gombra: az alkalmazás kilépéskor újra megpróbálja, és a következő megnyitáskor is ellenőrzi.",
   "progressRestoreRetry": "Újrapróbálkozás a visszaállítással",
-  "progressRestoreRetryFailed": "A visszaállítás még mindig nem sikerült. Győződj meg róla, hogy a vezeték nélküli hibakeresés még be van kapcsolva, és próbáld újra, vagy koppints a „Bezárás” gombra.",
+  "progressRestoreRetryFailed": "A visszaállítás még mindig nem sikerült. Győződj meg róla, hogy a vezeték nélküli hibakeresés még be van kapcsolva (vagy a root-hozzáférés még érvényes), és próbáld újra, vagy koppints a „Bezárás” gombra.",
   "logUnavailableNotPaired": "Az automatikus rögzítés még nincs beállítva. Egyszeri beállítás után minden frissítésnél automatikusan rögzít.",
   "logUnavailableNoWifi": "A vezeték nélküli hibakeresés csak Wi‑Fi-n működik. Az alkalmazás automatikusan folytatja, amint csatlakozol a Wi‑Fi-hez.",
   "logUnavailableAdbFailed": "Nem sikerült csatlakozni a vezeték nélküli hibakereséshez. A párosítás lejárhatott; párosíts újra.",

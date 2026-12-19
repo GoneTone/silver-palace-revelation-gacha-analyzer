@@ -378,7 +378,7 @@
 | `progressRestorePendingTitle` | 手機的代理設定還沒還原 |
 | `progressRestorePendingBody` | 擷取已經結束，但沒能把手機的代理設定改回原本的值。目前網路仍經過本 App 轉送，其他 App 還能上網，但本 App 被關掉後可能會連不上。\n\n請確認無線偵錯仍然開著（或 root 授權仍有效），再按「重試還原」。 |
 | `progressRestoreRetry` | 重試還原 |
-| `progressRestoreRetryFailed` | 還是無法還原，請確認無線偵錯仍然開著後再試一次。 |
+| `progressRestoreRetryFailed` | 還是無法還原。請確認無線偵錯仍然開著（或 root 授權仍有效）後再試一次，或按「關閉」。（2026-12-20 實機驗收後補上 root，和內文一致） |
 | `logUnavailableNotPaired` | 尚未設定自動擷取。設定一次之後，每次更新都會自動擷取。 |
 | `logUnavailableNoWifi` | 無線偵錯只能在連上 Wi‑Fi 時使用。連上 Wi‑Fi 後就會自動繼續。 |
 | `logUnavailableAdbFailed` | 連不上無線偵錯。可能是配對已失效，請重新配對。 |

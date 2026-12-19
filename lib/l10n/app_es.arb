@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "El proxy del teléfono no se ha restaurado",
   "progressRestorePendingBody": "La captura ha terminado, pero no se pudo devolver el proxy del teléfono a su valor original. La red sigue pasando por esta app: las demás apps pueden seguir en línea.\n\nComprueba que la depuración inalámbrica sigue activada (o que el acceso root sigue concedido) y pulsa «Reintentar restauración». Si sigue sin funcionar, pulsa «Cerrar»: la app lo volverá a intentar al cerrarse y lo comprobará la próxima vez que la abras.",
   "progressRestoreRetry": "Reintentar restauración",
-  "progressRestoreRetryFailed": "Sigue sin poder restaurarse. Comprueba que la depuración inalámbrica sigue activada y vuelve a intentarlo, o pulsa «Cerrar».",
+  "progressRestoreRetryFailed": "Sigue sin poder restaurarse. Comprueba que la depuración inalámbrica sigue activada (o que el acceso root sigue concedido) y vuelve a intentarlo, o pulsa «Cerrar».",
   "logUnavailableNotPaired": "La captura automática aún no está configurada. Tras una configuración única, cada actualización se captura automáticamente.",
   "logUnavailableNoWifi": "La depuración inalámbrica solo funciona con Wi‑Fi. La app continúa automáticamente cuando te conectes a Wi‑Fi.",
   "logUnavailableAdbFailed": "No se pudo conectar con la depuración inalámbrica. Puede que el emparejamiento haya caducado; vuelve a emparejar.",

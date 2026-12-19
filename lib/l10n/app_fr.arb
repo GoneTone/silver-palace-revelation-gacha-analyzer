@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Le proxy du téléphone n’a pas été rétabli",
   "progressRestorePendingBody": "La capture est terminée, mais le paramètre de proxy du téléphone n’a pas pu être rétabli. Le réseau passe toujours par cette application : les autres applications peuvent rester en ligne.\n\nVérifiez que le débogage sans fil est toujours activé (ou que l’accès root est toujours accordé), puis appuyez sur « Réessayer la restauration ». Si cela ne fonctionne toujours pas, appuyez sur « Fermer » : l’application réessaiera en se fermant et vérifiera de nouveau à sa prochaine ouverture.",
   "progressRestoreRetry": "Réessayer la restauration",
-  "progressRestoreRetryFailed": "La restauration a encore échoué. Vérifiez que le débogage sans fil est toujours activé, puis réessayez, ou appuyez sur « Fermer ».",
+  "progressRestoreRetryFailed": "La restauration a encore échoué. Vérifiez que le débogage sans fil est toujours activé (ou que l'accès root est toujours accordé), puis réessayez, ou appuyez sur « Fermer ».",
   "logUnavailableNotPaired": "La capture automatique n’est pas encore configurée. Après une configuration unique, chaque mise à jour capture automatiquement.",
   "logUnavailableNoWifi": "Le débogage sans fil ne fonctionne qu’en Wi‑Fi. L’application reprend automatiquement une fois connectée en Wi‑Fi.",
   "logUnavailableAdbFailed": "Connexion au débogage sans fil impossible. L’appairage a peut-être expiré ; appairez à nouveau.",

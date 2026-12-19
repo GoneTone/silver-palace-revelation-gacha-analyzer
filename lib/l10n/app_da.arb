@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Telefonens proxy er ikke blevet gendannet",
   "progressRestorePendingBody": "Opsnapningen er slut, men telefonens proxyindstilling kunne ikke sættes tilbage. Netværket går stadig gennem denne app: andre apps kan stadig komme online.\n\nSørg for, at trådløs fejlfinding stadig er slået til (eller at root-adgang stadig er givet), og tryk derefter på “Prøv gendannelse igen”. Hvis det stadig ikke virker, kan du trykke på “Luk”: appen prøver igen, når den lukker, og tjekker igen, næste gang du åbner den.",
   "progressRestoreRetry": "Prøv gendannelse igen",
-  "progressRestoreRetryFailed": "Kunne stadig ikke gendanne. Sørg for, at trådløs fejlfinding stadig er slået til, og prøv igen, eller tryk på “Luk”.",
+  "progressRestoreRetryFailed": "Kunne stadig ikke gendanne. Sørg for, at trådløs fejlfinding stadig er slået til (eller at root-adgangen stadig er givet), og prøv igen, eller tryk på “Luk”.",
   "logUnavailableNotPaired": "Automatisk opsnapning er ikke sat op endnu. Efter en engangsopsætning opsnappes hver opdatering automatisk.",
   "logUnavailableNoWifi": "Trådløs fejlfinding virker kun på Wi‑Fi. Appen fortsætter automatisk, når du har forbindelse til Wi‑Fi.",
   "logUnavailableAdbFailed": "Kunne ikke oprette forbindelse til trådløs fejlfinding. Parringen kan være udløbet; par igen.",

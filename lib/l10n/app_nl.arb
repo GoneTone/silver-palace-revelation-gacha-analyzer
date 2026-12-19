@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "De proxy van de telefoon is nog niet hersteld",
   "progressRestorePendingBody": "Het onderscheppen is afgelopen, maar de proxyinstelling van de telefoon kon niet worden teruggezet. Het netwerk loopt nog via deze app: andere apps kunnen online blijven.\n\nControleer of draadloos foutopsporen nog aanstaat (of de roottoegang nog is verleend) en tik op ‘Herstel opnieuw proberen’. Lukt het nog steeds niet, tik dan op ‘Sluiten’: de app probeert het opnieuw bij het afsluiten en controleert het de volgende keer dat je hem opent.",
   "progressRestoreRetry": "Herstel opnieuw proberen",
-  "progressRestoreRetryFailed": "Herstellen is opnieuw mislukt. Controleer of draadloos foutopsporen nog aanstaat en probeer het opnieuw, of tik op ‘Sluiten’.",
+  "progressRestoreRetryFailed": "Herstellen is opnieuw mislukt. Controleer of draadloos foutopsporen nog aanstaat (of roottoegang nog is verleend) en probeer het opnieuw, of tik op ‘Sluiten’.",
   "logUnavailableNotPaired": "Automatisch onderscheppen is nog niet ingesteld. Na een eenmalige instelling wordt elke update automatisch onderschept.",
   "logUnavailableNoWifi": "Draadloos foutopsporen werkt alleen via Wi‑Fi. De app gaat automatisch verder zodra je met Wi‑Fi bent verbonden.",
   "logUnavailableAdbFailed": "Kan geen verbinding maken met draadloos foutopsporen. De koppeling is mogelijk verlopen; koppel opnieuw.",

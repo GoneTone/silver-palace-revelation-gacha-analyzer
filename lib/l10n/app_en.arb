@@ -1484,7 +1484,7 @@
   "progressRestorePendingTitle": "Your phone's proxy hasn't been restored",
   "progressRestorePendingBody": "Capture has ended, but the phone's proxy setting couldn't be changed back. Your network is still routed through this app: other apps can still go online.\n\nMake sure wireless debugging is still on (or root access is still granted), then tap \"Retry restore\". If it still doesn't work, tap \"Close\": this app tries again when it exits, and checks again the next time you open it.",
   "progressRestoreRetry": "Retry restore",
-  "progressRestoreRetryFailed": "Still couldn't restore. Make sure wireless debugging is still on, then try again, or tap \"Close\".",
+  "progressRestoreRetryFailed": "Still couldn't restore. Make sure wireless debugging is still on (or root access is still granted), then try again, or tap \"Close\".",
   "logUnavailableNotPaired": "Automatic capture isn't set up yet. After a one-time setup, every update captures automatically.",
   "logUnavailableNoWifi": "Wireless debugging only works on Wi‑Fi. The app continues automatically once you connect to Wi‑Fi.",
   "logUnavailableAdbFailed": "Couldn't connect to wireless debugging. The pairing may have expired; please pair again.",

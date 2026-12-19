@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Proxy-ul telefonului nu a fost restaurat",
   "progressRestorePendingBody": "Captura s-a încheiat, dar setarea proxy a telefonului nu a putut fi readusă la valoarea inițială. Rețeaua trece în continuare prin această aplicație: celelalte aplicații pot rămâne online.\n\nVerificați că depanarea wireless este încă pornită (sau că accesul root este încă acordat), apoi atingeți „Reîncearcă restaurarea”. Dacă tot nu merge, atingeți „Închide”: aplicația va încerca din nou la închidere și va verifica din nou la următoarea deschidere.",
   "progressRestoreRetry": "Reîncearcă restaurarea",
-  "progressRestoreRetryFailed": "Restaurarea tot nu a reușit. Verificați că depanarea wireless este încă pornită și încercați din nou sau atingeți „Închide”.",
+  "progressRestoreRetryFailed": "Restaurarea tot nu a reușit. Verificați că depanarea wireless este încă pornită (sau că accesul root este încă acordat) și încercați din nou sau atingeți „Închide”.",
   "logUnavailableNotPaired": "Captura automată nu este încă configurată. După o configurare unică, fiecare actualizare se capturează automat.",
   "logUnavailableNoWifi": "Depanarea wireless funcționează doar prin Wi‑Fi. Aplicația continuă automat după ce vă conectați la Wi‑Fi.",
   "logUnavailableAdbFailed": "Nu s-a putut conecta la depanarea wireless. Asocierea poate fi expirată; asociați din nou.",

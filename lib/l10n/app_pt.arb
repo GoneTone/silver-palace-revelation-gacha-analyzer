@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "O proxy do telemóvel não foi restaurado",
   "progressRestorePendingBody": "A captura terminou, mas não foi possível repor a definição de proxy do telemóvel. A rede continua a passar por esta aplicação: as outras aplicações continuam online.\n\nConfirme que a depuração sem fios continua ativa (ou que o acesso root continua concedido) e toque em «Tentar restaurar de novo». Se continuar a não funcionar, toque em «Fechar»: a aplicação volta a tentar ao fechar e verifica novamente da próxima vez que a abrir.",
   "progressRestoreRetry": "Tentar restaurar de novo",
-  "progressRestoreRetryFailed": "Continua sem ser possível restaurar. Confirme que a depuração sem fios continua ativa e tente de novo, ou toque em «Fechar».",
+  "progressRestoreRetryFailed": "Continua sem ser possível restaurar. Confirme que a depuração sem fios continua ativa (ou que o acesso root continua concedido) e tente de novo, ou toque em «Fechar».",
   "logUnavailableNotPaired": "A captura automática ainda não está configurada. Depois de uma configuração única, cada atualização é capturada automaticamente.",
   "logUnavailableNoWifi": "A depuração sem fios só funciona com Wi‑Fi. A aplicação continua automaticamente quando se ligar a Wi‑Fi.",
   "logUnavailableAdbFailed": "Não foi possível ligar à depuração sem fios. O emparelhamento pode ter expirado; emparelhe de novo.",

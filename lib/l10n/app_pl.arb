@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Proxy telefonu nie zostało przywrócone",
   "progressRestorePendingBody": "Przechwytywanie zakończyło się, ale nie udało się przywrócić ustawienia proxy telefonu. Sieć nadal przechodzi przez tę aplikację: inne aplikacje mogą działać online.\n\nUpewnij się, że debugowanie bezprzewodowe jest nadal włączone (lub dostęp root nadal przyznany), i dotknij „Ponów przywracanie”. Jeśli nadal się nie udaje, dotknij „Zamknij”: aplikacja spróbuje ponownie przy zamykaniu i sprawdzi to przy następnym otwarciu.",
   "progressRestoreRetry": "Ponów przywracanie",
-  "progressRestoreRetryFailed": "Nadal nie udało się przywrócić. Upewnij się, że debugowanie bezprzewodowe jest nadal włączone, i spróbuj ponownie albo dotknij „Zamknij”.",
+  "progressRestoreRetryFailed": "Nadal nie udało się przywrócić. Upewnij się, że debugowanie bezprzewodowe jest nadal włączone (lub dostęp root jest nadal przyznany), i spróbuj ponownie albo dotknij „Zamknij”.",
   "logUnavailableNotPaired": "Automatyczne przechwytywanie nie jest jeszcze skonfigurowane. Po jednorazowej konfiguracji każda aktualizacja przechwytuje automatycznie.",
   "logUnavailableNoWifi": "Debugowanie bezprzewodowe działa tylko przez Wi‑Fi. Aplikacja kontynuuje automatycznie po połączeniu z Wi‑Fi.",
   "logUnavailableAdbFailed": "Nie można połączyć się z debugowaniem bezprzewodowym. Parowanie mogło wygasnąć; sparuj ponownie.",

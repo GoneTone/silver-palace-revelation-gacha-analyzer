@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Telefonens proxy er ikke gjenopprettet",
   "progressRestorePendingBody": "Registreringen er ferdig, men telefonens proxyinnstilling kunne ikke settes tilbake. Nettverket går fortsatt gjennom denne appen: andre apper kan fortsatt være pålogget.\n\nSørg for at trådløs feilsøking fortsatt er på (eller at root-tilgang fortsatt er gitt), og trykk deretter «Prøv gjenoppretting på nytt». Hvis det fortsatt ikke fungerer, trykker du «Lukk»: appen prøver igjen når den avsluttes, og sjekker på nytt neste gang du åpner den.",
   "progressRestoreRetry": "Prøv gjenoppretting på nytt",
-  "progressRestoreRetryFailed": "Klarte fortsatt ikke å gjenopprette. Sørg for at trådløs feilsøking fortsatt er på, og prøv igjen, eller trykk «Lukk».",
+  "progressRestoreRetryFailed": "Klarte fortsatt ikke å gjenopprette. Sørg for at trådløs feilsøking fortsatt er på (eller at root-tilgangen fortsatt er gitt), og prøv igjen, eller trykk «Lukk».",
   "logUnavailableNotPaired": "Automatisk registrering er ikke satt opp ennå. Etter et engangsoppsett registreres hver oppdatering automatisk.",
   "logUnavailableNoWifi": "Trådløs feilsøking fungerer bare på Wi‑Fi. Appen fortsetter automatisk når du er koblet til Wi‑Fi.",
   "logUnavailableAdbFailed": "Kunne ikke koble til trådløs feilsøking. Paringen kan ha utløpt; par på nytt.",

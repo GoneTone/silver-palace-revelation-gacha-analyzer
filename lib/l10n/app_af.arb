@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Die foon se instaanbediener is nog nie teruggestel nie",
   "progressRestorePendingBody": "Die vaslegging het geëindig, maar die foon se instaanbediener-instelling kon nie teruggestel word nie. Die netwerk gaan nog deur hierdie program: ander programme kan steeds aanlyn gaan.\n\nMaak seker draadlose ontfouting is nog aan (of root-toegang is nog toegestaan), en tik dan “Probeer herstel weer”. As dit steeds nie werk nie, tik “Maak toe”: hierdie program probeer weer wanneer dit afsluit en kyk weer die volgende keer dat jy dit oopmaak.",
   "progressRestoreRetry": "Probeer herstel weer",
-  "progressRestoreRetryFailed": "Kon steeds nie herstel nie. Maak seker draadlose ontfouting is nog aan en probeer weer, of tik “Maak toe”.",
+  "progressRestoreRetryFailed": "Kon steeds nie herstel nie. Maak seker draadlose ontfouting is nog aan (of root-toegang is nog toegestaan) en probeer weer, of tik “Maak toe”.",
   "logUnavailableNotPaired": "Outomatiese vaslegging is nog nie opgestel nie. Ná 'n eenmalige opstelling word elke opdatering outomaties vasgelê.",
   "logUnavailableNoWifi": "Draadlose ontfouting werk net op Wi‑Fi. Die program gaan outomaties voort sodra jy aan Wi‑Fi koppel.",
   "logUnavailableAdbFailed": "Kon nie aan draadlose ontfouting koppel nie. Die koppeling het dalk verval; koppel asseblief weer.",

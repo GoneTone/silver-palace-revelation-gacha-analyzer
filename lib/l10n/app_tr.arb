@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Telefonun proxy ayarı geri yüklenmedi",
   "progressRestorePendingBody": "Yakalama bitti, ancak telefonun proxy ayarı eski değerine döndürülemedi. Ağ hâlâ bu uygulamadan geçiyor: diğer uygulamalar çevrimiçi kalabilir.\n\nKablosuz hata ayıklamanın hâlâ açık olduğundan (veya root erişiminin hâlâ verilmiş olduğundan) emin olun ve “Geri yüklemeyi yeniden dene”ye dokunun. Hâlâ olmazsa “Kapat”a dokunun: uygulama kapanırken tekrar dener ve bir sonraki açılışta yeniden kontrol eder.",
   "progressRestoreRetry": "Geri yüklemeyi yeniden dene",
-  "progressRestoreRetryFailed": "Yine geri yüklenemedi. Kablosuz hata ayıklamanın hâlâ açık olduğundan emin olup tekrar deneyin veya “Kapat”a dokunun.",
+  "progressRestoreRetryFailed": "Yine geri yüklenemedi. Kablosuz hata ayıklamanın hâlâ açık olduğundan (veya root erişiminin hâlâ verili olduğundan) emin olup tekrar deneyin veya “Kapat”a dokunun.",
   "logUnavailableNotPaired": "Otomatik yakalama henüz ayarlanmadı. Bir kez ayarladıktan sonra her güncelleme otomatik olarak yakalanır.",
   "logUnavailableNoWifi": "Kablosuz hata ayıklama yalnızca Wi‑Fi ile çalışır. Wi‑Fi bağlantısı kurulunca uygulama otomatik olarak devam eder.",
   "logUnavailableAdbFailed": "Kablosuz hata ayıklamaya bağlanılamadı. Eşleştirmenin süresi dolmuş olabilir; lütfen yeniden eşleştirin.",

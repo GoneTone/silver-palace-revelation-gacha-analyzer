@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Proxy của điện thoại chưa được khôi phục",
   "progressRestorePendingBody": "Quá trình bắt dữ liệu đã kết thúc nhưng không thể đặt lại cài đặt proxy của điện thoại về giá trị ban đầu. Mạng vẫn đang đi qua ứng dụng này: các ứng dụng khác vẫn có thể online.\n\nHãy đảm bảo gỡ lỗi không dây vẫn đang bật (hoặc quyền root vẫn còn hiệu lực), rồi nhấn “Thử khôi phục lại”. Nếu vẫn không được, hãy nhấn “Đóng”: ứng dụng sẽ thử lại khi thoát và kiểm tra lại vào lần mở tiếp theo.",
   "progressRestoreRetry": "Thử khôi phục lại",
-  "progressRestoreRetryFailed": "Vẫn chưa khôi phục được. Hãy đảm bảo gỡ lỗi không dây vẫn đang bật rồi thử lại, hoặc nhấn “Đóng”.",
+  "progressRestoreRetryFailed": "Vẫn chưa khôi phục được. Hãy đảm bảo gỡ lỗi không dây vẫn đang bật (hoặc quyền root vẫn còn hiệu lực) rồi thử lại, hoặc nhấn “Đóng”.",
   "logUnavailableNotPaired": "Chưa thiết lập bắt dữ liệu tự động. Sau khi thiết lập một lần, mỗi lần cập nhật sẽ tự động bắt dữ liệu.",
   "logUnavailableNoWifi": "Gỡ lỗi không dây chỉ dùng được khi có Wi‑Fi. Ứng dụng sẽ tự động tiếp tục khi bạn kết nối Wi‑Fi.",
   "logUnavailableAdbFailed": "Không thể kết nối với gỡ lỗi không dây. Có thể ghép nối đã hết hạn; hãy ghép nối lại.",

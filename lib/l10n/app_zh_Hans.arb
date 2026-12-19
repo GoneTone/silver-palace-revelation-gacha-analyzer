@@ -1477,7 +1477,7 @@
   "progressRestorePendingTitle": "手机的代理设置还没还原",
   "progressRestorePendingBody": "捕获已经结束，但没能把手机的代理设置改回原来的值。目前网络仍经过本 App 转发，其他 App 还能上网。\n\n请确认无线调试仍然开着（或 root 授权仍有效），再点「重试还原」。如果还是不行，可以点「关闭」，本 App 结束时会自动再试一次，下次打开本 App 也会检查。",
   "progressRestoreRetry": "重试还原",
-  "progressRestoreRetryFailed": "还是无法还原。请确认无线调试仍然开着后再试一次，或点「关闭」。",
+  "progressRestoreRetryFailed": "还是无法还原。请确认无线调试仍然开着（或 root 授权仍有效）后再试一次，或点「关闭」。",
   "logUnavailableNotPaired": "尚未设置自动捕获。设置一次之后，每次更新都会自动捕获。",
   "logUnavailableNoWifi": "无线调试只能在连上 Wi‑Fi 时使用。连上 Wi‑Fi 后就会自动继续。",
   "logUnavailableAdbFailed": "连不上无线调试。可能是配对已失效，请重新配对。",

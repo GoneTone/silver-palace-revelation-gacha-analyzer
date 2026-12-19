@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Il proxy del telefono non è stato ripristinato",
   "progressRestorePendingBody": "L'acquisizione è terminata, ma non è stato possibile riportare il proxy del telefono al valore originale. La rete passa ancora da questa app: le altre app possono restare online.\n\nVerifica che il debug wireless sia ancora attivo (o che l'accesso root sia ancora concesso), poi tocca «Riprova il ripristino». Se ancora non funziona, tocca «Chiudi»: l'app riproverà alla chiusura e controllerà di nuovo la prossima volta che la apri.",
   "progressRestoreRetry": "Riprova il ripristino",
-  "progressRestoreRetryFailed": "Il ripristino non è riuscito di nuovo. Verifica che il debug wireless sia ancora attivo e riprova, oppure tocca «Chiudi».",
+  "progressRestoreRetryFailed": "Il ripristino non è riuscito di nuovo. Verifica che il debug wireless sia ancora attivo (o che l'accesso root sia ancora concesso) e riprova, oppure tocca «Chiudi».",
   "logUnavailableNotPaired": "L'acquisizione automatica non è ancora configurata. Dopo una configurazione una tantum, ogni aggiornamento acquisisce automaticamente.",
   "logUnavailableNoWifi": "Il debug wireless funziona solo con il Wi‑Fi. L'app prosegue automaticamente appena ti connetti al Wi‑Fi.",
   "logUnavailableAdbFailed": "Impossibile connettersi al debug wireless. L'associazione potrebbe essere scaduta; associa di nuovo.",

@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Telefonens proxy har inte återställts",
   "progressRestorePendingBody": "Avlyssningen är klar, men telefonens proxyinställning kunde inte återställas. Nätverket går fortfarande via den här appen: andra appar kan fortfarande vara online.\n\nKontrollera att trådlös felsökning fortfarande är på (eller att root-åtkomst fortfarande är beviljad) och tryck på ”Försök återställa igen”. Om det fortfarande inte fungerar trycker du på ”Stäng”: appen försöker igen när den avslutas och kontrollerar igen nästa gång du öppnar den.",
   "progressRestoreRetry": "Försök återställa igen",
-  "progressRestoreRetryFailed": "Kunde fortfarande inte återställa. Kontrollera att trådlös felsökning fortfarande är på och försök igen, eller tryck på ”Stäng”.",
+  "progressRestoreRetryFailed": "Kunde fortfarande inte återställa. Kontrollera att trådlös felsökning fortfarande är på (eller att root-åtkomsten fortfarande är beviljad) och försök igen, eller tryck på ”Stäng”.",
   "logUnavailableNotPaired": "Automatisk avlyssning är inte konfigurerad ännu. Efter en engångsinställning avlyssnas varje uppdatering automatiskt.",
   "logUnavailableNoWifi": "Trådlös felsökning fungerar bara via Wi‑Fi. Appen fortsätter automatiskt när du är ansluten till Wi‑Fi.",
   "logUnavailableAdbFailed": "Det gick inte att ansluta till trådlös felsökning. Parkopplingen kan ha upphört; parkoppla igen.",

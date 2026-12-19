@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Proxy telefonu nebyla obnovena",
   "progressRestorePendingBody": "Zachycení skončilo, ale nastavení proxy telefonu se nepodařilo vrátit na původní hodnotu. Síť stále prochází touto aplikací: ostatní aplikace mohou zůstat online.\n\nZkontrolujte, že bezdrátové ladění je stále zapnuté (nebo že je stále udělen přístup root), a klepněte na „Zkusit obnovení znovu“. Pokud to stále nejde, klepněte na „Zavřít“: aplikace to zkusí znovu při ukončení a při příštím spuštění to znovu zkontroluje.",
   "progressRestoreRetry": "Zkusit obnovení znovu",
-  "progressRestoreRetryFailed": "Obnovení se opět nepodařilo. Zkontrolujte, že bezdrátové ladění je stále zapnuté, a zkuste to znovu, nebo klepněte na „Zavřít“.",
+  "progressRestoreRetryFailed": "Obnovení se opět nepodařilo. Zkontrolujte, že bezdrátové ladění je stále zapnuté (nebo že oprávnění root stále platí), a zkuste to znovu, nebo klepněte na „Zavřít“.",
   "logUnavailableNotPaired": "Automatické zachycení ještě není nastaveno. Po jednorázovém nastavení se při každé aktualizaci zachytí automaticky.",
   "logUnavailableNoWifi": "Bezdrátové ladění funguje jen přes Wi‑Fi. Jakmile se připojíte k Wi‑Fi, aplikace automaticky pokračuje.",
   "logUnavailableAdbFailed": "K bezdrátovému ladění se nepodařilo připojit. Párování mohlo vypršet; spárujte znovu.",

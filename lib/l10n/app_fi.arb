@@ -1481,7 +1481,7 @@
   "progressRestorePendingTitle": "Puhelimen välityspalvelinta ei ole palautettu",
   "progressRestorePendingBody": "Sieppaus on päättynyt, mutta puhelimen välityspalvelinasetusta ei saatu palautettua. Verkkoliikenne kulkee yhä tämän sovelluksen kautta: muut sovellukset pääsevät edelleen verkkoon.\n\nVarmista, että langaton virheenkorjaus on yhä päällä (tai root-oikeus on yhä myönnetty), ja napauta ”Yritä palautusta uudelleen”. Jos se ei vieläkään onnistu, napauta ”Sulje”: sovellus yrittää uudelleen sulkeutuessaan ja tarkistaa asian, kun avaat sen seuraavan kerran.",
   "progressRestoreRetry": "Yritä palautusta uudelleen",
-  "progressRestoreRetryFailed": "Palautus ei vieläkään onnistunut. Varmista, että langaton virheenkorjaus on yhä päällä, ja yritä uudelleen tai napauta ”Sulje”.",
+  "progressRestoreRetryFailed": "Palautus ei vieläkään onnistunut. Varmista, että langaton virheenkorjaus on yhä päällä (tai että root-oikeus on yhä voimassa), ja yritä uudelleen tai napauta ”Sulje”.",
   "logUnavailableNotPaired": "Automaattista sieppausta ei ole vielä määritetty. Kertaluonteisen määrityksen jälkeen jokainen päivitys siepataan automaattisesti.",
   "logUnavailableNoWifi": "Langaton virheenkorjaus toimii vain Wi‑Fi-yhteydellä. Sovellus jatkaa automaattisesti, kun yhdistät Wi‑Fi-verkkoon.",
   "logUnavailableAdbFailed": "Yhteyttä langattomaan virheenkorjaukseen ei saatu. Laitepari on voinut vanhentua; muodosta laitepari uudelleen.",
