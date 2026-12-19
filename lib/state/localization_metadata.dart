@@ -220,3 +220,11 @@ List<MapEntry<String, LocaleMetadata>> sortedLocaleMetadata(
 ) =>
     meta.entries.toList()
       ..sort((a, b) => a.value.nativeName.compareTo(b.value.nativeName));
+
+/// 跟隨系統語言時 App 實際使用的語言：先依 [localeListResolution]，沒有結果再交給 Flutter 預設比對。
+Locale resolveSystemLocale(
+  List<Locale> systemLocales,
+  Iterable<Locale> supportedLocales,
+) =>
+    localeListResolution(systemLocales, supportedLocales) ??
+    basicLocaleListResolution(systemLocales, supportedLocales);

@@ -773,7 +773,13 @@ class GachaRepository extends Notifier<GachaState> {
       try {
         final start = ref
             .read(androidCaptureProvider)
-            .start(ready.exec, neededPools: needed.toSet());
+            .start(
+              ready.exec,
+              neededPools: {
+                for (final p in needed)
+                  if (!prefetched.contains(p)) p,
+              },
+            );
         starting = start;
         session = await Future.any<Object?>([start, stop]);
       } catch (e, st) {

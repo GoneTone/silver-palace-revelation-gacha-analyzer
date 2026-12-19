@@ -166,6 +166,7 @@ GachaRecord _fresh(GachaCredential cred) => GachaRecord(
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   late Directory tempDir;
   late GachaStorage storage;
   late _FakeResolver resolver;
@@ -350,6 +351,18 @@ void main() {
     await run;
     expect(progressOf(c), isNull);
     expect(fetcher.fetchedPools, isEmpty);
+  });
+
+  test('notification cancel cancels the update', () async {
+    resolver.results.add(_Ready().outcome);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+    expect(waitingOf(c), isNotNull);
+
+    c.read(androidCaptureRunnerProvider).onCancelRequested!();
+    await run;
+    expect(progressOf(c), isNull);
   });
 
   test('blocked: cancel does not flash a stopping state', () async {
@@ -629,6 +642,20 @@ void main() {
       for (final p in _allPools) p: _cred(p),
     });
   }
+
+  test('capture only waits for the pools without a usable token', () async {
+    await storeTokens();
+    rejectedPools = {'1001', '4001'};
+    resolver.results.add(_Ready().outcome);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+    expect(androidCapture.neededPools.single, {'1001', '4001'});
+
+    await repo.cancelCapture();
+    await run;
+    expect(progressOf(c), isA<UpdateCompleted>());
+  });
 
   test(
     'start that throws synchronously releases the access and fails',

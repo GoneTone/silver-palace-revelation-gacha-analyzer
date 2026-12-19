@@ -5,6 +5,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/testing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/android_capture_runner.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
@@ -12,7 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_e
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/android_capture.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 /// 不碰 MethodChannel 的前景服務替身。
@@ -101,18 +103,6 @@ class _FakePlatform extends LogAccessPlatform {
   }
 }
 
-/// 記錄 [cancelCapture] 的 repository 替身。
-class _SpyRepo extends GachaRepository {
-  /// [cancelCapture] 被呼叫的次數。
-  int cancels = 0;
-
-  @override
-  GachaState build() => const GachaState(isBootstrapping: false);
-
-  @override
-  Future<void> cancelCapture() async => cancels++;
-}
-
 /// 假憑證，只有 [poolId] 有意義。
 GachaCredential _cred(String poolId) => GachaCredential(
   poolId: poolId,
@@ -193,16 +183,6 @@ void main() {
     expect(runner.stops, 1);
   });
 
-  test('notification cancel cancels the update', () async {
-    final spy = _SpyRepo();
-    final c = ProviderContainer(
-      overrides: <Override>[gachaRepositoryProvider.overrideWith(() => spy)],
-    );
-    addTearDown(c.dispose);
-    c.read(androidCaptureRunnerProvider).onCancelRequested!();
-    expect(spy.cancels, 1);
-  });
-
   test('asks for notifications before starting when they are off', () async {
     final capture = make(notifications: false);
     await capture.start(
@@ -240,10 +220,29 @@ void main() {
       (c) async => throw StateError(c),
       neededPools: {'2001'},
     );
-    expect(runner.notice!.poolReadText('2001'), startsWith('已取得：'));
-    expect(runner.notice!.poolReadText('2001'), endsWith('，可以切下一個'));
-    final en = make(locale: const Locale('en'));
-    await en.start((c) async => throw StateError(c), neededPools: {'2001'});
-    expect(runner.notice!.poolReadText('2001'), startsWith('Obtained: '));
+    final zh = await AppLocalizations.delegate.load(const Locale('zh'));
+    final en = await AppLocalizations.delegate.load(const Locale('en'));
+    final zhName = gachaTypeFor('2001').resolveName(zh);
+    expect(runner.notice!.poolReadText('2001'), '已取得：$zhName，可以切下一個');
+    final enCapture = make(locale: const Locale('en'));
+    await enCapture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001'},
+    );
+    final enName = gachaTypeFor('2001').resolveName(en);
+    expect(
+      runner.notice!.poolReadText('2001'),
+      'Obtained: $enName. You can switch to the next one',
+    );
+  });
+
+  test('system locale skips unsupported languages to the next preference', () {
+    expect(
+      resolveSystemLocale(const [
+        Locale('sw'),
+        Locale('ja'),
+      ], AppLocalizations.supportedLocales),
+      const Locale('ja'),
+    );
   });
 }

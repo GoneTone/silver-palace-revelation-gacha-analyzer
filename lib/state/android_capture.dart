@@ -113,18 +113,14 @@ class RunnerAndroidCapture implements AndroidCapture {
     );
   }
 
-  /// 依 App 目前的語言設定取字串；跟隨系統時依系統語言清單解析，認不得就用英文。
+  /// 依 App 目前的語言設定取字串；跟隨系統時依系統語言清單解析。
   AppLocalizations _localizations() {
-    final system = PlatformDispatcher.instance.locales;
     final locale =
         _ref.read(localeProvider) ??
-        localeListResolution(system, AppLocalizations.supportedLocales) ??
-        (system.isEmpty ? const Locale('en') : system.first);
-    try {
-      return lookupAppLocalizations(locale);
-    } catch (e, st) {
-      _log.warning('unsupported locale for capture notice, using en', e, st);
-      return lookupAppLocalizations(const Locale('en'));
-    }
+        resolveSystemLocale(
+          PlatformDispatcher.instance.locales,
+          AppLocalizations.supportedLocales,
+        );
+    return lookupAppLocalizations(locale);
   }
 }

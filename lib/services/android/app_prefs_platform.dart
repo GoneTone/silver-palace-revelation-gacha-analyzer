@@ -76,9 +76,7 @@ LanguagePreference? languagePreferenceOfSystemTag(
 ) {
   if (tag.isEmpty) return const SystemLanguage();
   final requested = _localeOfTag(tag);
-  final resolved =
-      localeListResolution([requested], released) ??
-      basicLocaleListResolution([requested], released);
+  final resolved = resolveSystemLocale([requested], released);
   // 舊版送給系統的挪威文是 no，系統端可能還存著，所以 App 端與系統端兩種寫法都認。
   final code = resolved.languageCode;
   if (requested.languageCode != code &&

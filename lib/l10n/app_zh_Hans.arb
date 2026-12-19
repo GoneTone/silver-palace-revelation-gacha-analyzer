@@ -1418,9 +1418,9 @@
   "proxyResidueRestore": "还原",
   "proxyResidueLater": "稍后",
   "proxyResidueFailed": "无法还原，请确认无线调试已开启后再试一次。也可以到 Wi‑Fi 设置把代理改成「无」。",
-  "captureNotifyChannel": "抓取",
-  "captureNotifyProgress": "抓取中…已获取 {obtained}／{needed} 个卡池",
-  "captureNotifyHint": "切到每个卡池后，看到“已获取”的提示再切下一个",
+  "captureNotifyChannel": "捕获",
+  "captureNotifyProgress": "捕获中…已获取 {obtained}／{needed} 个卡池",
+  "captureNotifyHint": "切到每个卡池后，看到「已获取」的提示再切下一个",
   "captureNotifyAllTitle": "已获取全部卡池",
   "captureNotifyAllBody": "请回到 App",
   "capturePoolRead": "已获取：{pool}，可以切下一个"
