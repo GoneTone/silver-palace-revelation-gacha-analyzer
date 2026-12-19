@@ -246,6 +246,18 @@ void main() {
     expect(runner.allReads, isEmpty);
   });
 
+  test('a second capture starts from a clean state', () async {
+    final capture = make();
+    Future<Uint8List> exec(String c) async => throw StateError(c);
+    await capture.start(exec, neededPools: {'4001'});
+    capture.updateProgress(needed: {'4001'}, obtained: {'4001'});
+    await capture.start(exec, neededPools: {'4001'});
+    expect(runner.notice!.poolRead('4001').last, isFalse);
+    capture.updateProgress(needed: {'4001'}, obtained: {'4001'});
+    expect(runner.allReads, hasLength(2));
+    expect(runner.allObtained, [true, true]);
+  });
+
   test('a switched pool list keeps the capture going', () async {
     final capture = make();
     await capture.start(

@@ -86,6 +86,9 @@ class ScriptedAndroidCapture implements AndroidCapture {
   /// [start] 被呼叫的次數。
   int get starts => execs.length;
 
+  /// 第一次 `stop` 時已收到幾次 [updateProgress]；用來確認進度在停止之前送出。
+  int? progressAtStop;
+
   /// 每次 [updateProgress] 收到的進度。
   final progress = <({Set<String> needed, Set<String> obtained})>[];
 
@@ -120,6 +123,7 @@ class ScriptedAndroidCapture implements AndroidCapture {
       },
       stop: () async {
         stops++;
+        progressAtStop ??= progress.length;
         events?.add('stop');
         // 擷取還在啟動時就被取消的會話沒有人聽，等 close 會永遠等不到。
         if (!session.isClosed) unawaited(session.close());

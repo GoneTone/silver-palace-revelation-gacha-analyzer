@@ -185,7 +185,7 @@ class CaptureService : Service() {
                     lastToast = Toast.makeText(
                         app,
                         text,
-                        if (vibrate) Toast.LENGTH_SHORT else Toast.LENGTH_LONG,
+                        if (spinner || last) Toast.LENGTH_LONG else Toast.LENGTH_SHORT,
                     ).also { it.show() }
                 } catch (e: Exception) {
                     Log.w(TAG, "announce toast failed type=${e.javaClass.simpleName}")

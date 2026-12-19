@@ -596,6 +596,7 @@ void main() {
       expect(androidCapture.progress.map((p) => p.obtained.length), [1, 2, 3]);
       final last = androidCapture.progress.last;
       expect(last.obtained, last.needed);
+      expect(androidCapture.progressAtStop, 3);
     });
 
     test('another account switches the reported pools', () async {
@@ -604,6 +605,8 @@ void main() {
       final (_, repo) = await setUpRepo();
       final run = repo.update();
       await waitUntil(() => androidCapture.starts == 1);
+
+      /// 遊戲登入的另一個帳號的憑證。
       GachaCredential other(String p) =>
           testCredential(poolId: p, roleId: '987654321');
       androidCapture.controller.add(other('4001'));
