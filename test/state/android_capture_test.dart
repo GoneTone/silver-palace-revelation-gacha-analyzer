@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -140,11 +141,9 @@ void main() {
 
   test('start passes the exec and a notice in the app language', () async {
     final capture = make();
-    await capture.start(
-      (c) async => throw StateError(c),
-      neededPools: {'2001', '3001'},
-    );
-    expect(runner.exec, isNotNull);
+    Future<Uint8List> exec(String c) async => throw StateError(c);
+    await capture.start(exec, neededPools: {'2001', '3001'});
+    expect(runner.exec, same(exec));
     final n = runner.notice!;
     expect(n.notificationChannelName, '擷取');
     expect(n.title, '擷取中…已取得 0／2 個卡池');
