@@ -280,6 +280,12 @@ class _RunningCapture {
   /// 監看停止時完成，讓等待讀取程式的流程提前結束。
   final _haltSignal = Completer<void>();
 
+  /// 讀取程式文字的處理佇列；兌換重試與新文字都排在這裡，確保同時只兌換一個。
+  Future<void> _readerChain = Future<void>.value();
+
+  /// 等待重新兌換的計時器；監看停止或退回 dump 時取消。
+  final _retryTimers = <Timer>{};
+
   /// 喚醒迴圈睡眠的計時器與 completer。
   Timer? _sleepTimer;
 
@@ -538,6 +544,7 @@ class _RunningCapture {
   void _halt() {
     _halted = true;
     if (!_haltSignal.isCompleted) _haltSignal.complete();
+    _cancelRetries();
     _readingTimer?.cancel();
     _readingTimer = null;
     _wake();
@@ -647,23 +654,52 @@ class _RunningCapture {
 
   /// 依序處理 [link] 送來的文字（同時只處理一段），直到連線結束或監看停止。
   Future<String> _consume(ReaderLink link) async {
-    var chain = Future<void>.value();
-    final sub = link.texts.listen(
-      (text) => chain = chain.then((_) => _handleText(text)),
-    );
+    final sub = link.texts.listen((text) => _enqueue(() => _handleText(text)));
     await Future.any([link.closed, _haltSignal.future]);
     await sub.cancel();
+    // 退回 dump 後由它重讀頁面（嘗試次數共用，上限不變），不再重試。
+    _cancelRetries();
     // 斷線前已收到的文字先處理完，免得之後的 dump 與它同時兌換同一個 ticket。
-    if (!_halted) await chain;
+    if (!_halted) await _readerChain;
     return 'disconnected';
   }
 
+  /// 把 [task] 排到 [_readerChain] 尾端。
+  void _enqueue(Future<void> Function() task) =>
+      _readerChain = _readerChain.then((_) => task());
+
+  /// 取消所有等待中的兌換重試。
+  void _cancelRetries() {
+    for (final timer in _retryTimers) {
+      timer.cancel();
+    }
+    _retryTimers.clear();
+  }
+
   /// 處理讀取程式的一段畫面文字；例外只記型別，不能中斷後續文字。
-  Future<void> _handleText(String text) async {
+  Future<void> _handleText(String text) =>
+      _handleReaderUrls(redirectUrlsFromText(text));
+
+  /// 兌換 [urls]；讀取程式每段文字只送一次，所以兌換失敗且未達上限的網址要自己排程重試（等同 dump 每輪重讀）。
+  Future<void> _handleReaderUrls(List<String> urls) async {
     try {
-      await _handleUrls(redirectUrlsFromText(text));
+      await _handleUrls(urls);
     } catch (e) {
       _monitorLog.warning('reader text handling failed type=${e.runtimeType}');
+    }
+    if (_halted) return;
+    for (final url in urls) {
+      final ticket = ticketOf(url);
+      if (ticket == null || ticket.isEmpty || _redeemed.contains(ticket)) {
+        continue;
+      }
+      if ((_attempts[ticket] ?? 0) == 0) continue;
+      late final Timer timer;
+      timer = Timer(_r.pollInterval, () {
+        _retryTimers.remove(timer);
+        if (!_halted) _enqueue(() => _handleReaderUrls([url]));
+      });
+      _retryTimers.add(timer);
     }
   }
 

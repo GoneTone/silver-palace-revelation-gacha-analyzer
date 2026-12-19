@@ -1456,8 +1456,9 @@ void main() {
       List<Uint8List?> rounds = const [],
       Duration pollInterval = const Duration(milliseconds: 1),
       Duration readingToastDelay = const Duration(milliseconds: 40),
+      http.Client? client,
     }) => _Rig(
-      client: MockClient((_) async => _ok()),
+      client: client ?? MockClient((_) async => _ok()),
       rounds: rounds,
       pollInterval: pollInterval,
       readingToastDelay: readingToastDelay,
@@ -1466,12 +1467,27 @@ void main() {
     );
 
     /// 讓 runner 的 openReader 丟 [error] 的 rig。
-    _Rig failingRig(Object error, {List<Uint8List?> rounds = const []}) => _Rig(
+    _Rig failingRig(
+      Object error, {
+      List<Uint8List?> rounds = const [],
+      int maxShellFailures = 3,
+    }) => _Rig(
       client: MockClient((_) async => _ok()),
       rounds: rounds,
+      maxShellFailures: maxShellFailures,
       apkPath: _apk,
       openReader: ({required exec, required apkPath}) async => throw error,
     );
+
+    /// 記錄每次 [readerKillCommand] 執行當下 monitor 已被呼叫的次數。
+    List<int> trackKills(_Rig t) {
+      final killsAt = <int>[];
+      t.phone.intercept = (c) {
+        if (c == readerKillCommand) killsAt.add(t.phone.monitorCalls);
+        return null;
+      };
+      return killsAt;
+    }
 
     test(
       'reader mode redeems a url from reader text without running dump',
@@ -1496,10 +1512,11 @@ void main() {
         ],
       );
       final records = _records('capture.android');
+      final killsAt = trackKills(t);
       final session = await t.start();
       await session.credentials.first;
-      final ev = t.phone.events;
-      expect(ev, contains(readerKillCommand));
+      expect(killsAt, hasLength(2));
+      expect(killsAt.last, 0, reason: 'killed before the first dump');
       expect(t.phone.monitorCalls, greaterThanOrEqualTo(1));
       expect(
         records.map((r) => r.message),
@@ -1528,6 +1545,7 @@ void main() {
     test('a failing kill command never counts as a shell failure', () async {
       final t = failingRig(
         const ReaderTimeout(),
+        maxShellFailures: 1,
         rounds: [
           _dump([_url('t1')]),
         ],
@@ -1547,6 +1565,7 @@ void main() {
           _dump([_url('t1'), _url('t2')]),
         ],
       );
+      final killsAt = trackKills(t);
       final session = await t.start();
       final got = <Object>[];
       final sub = session.credentials.listen(got.add);
@@ -1558,10 +1577,67 @@ void main() {
       await pumpEventQueue();
       expect(got, hasLength(2));
       expect(t.service.announces, ['read:2001', 'read:2001']);
-      final ev = t.phone.events;
-      expect(ev, contains(readerKillCommand));
+      expect(reader.stopCalls, 1);
+      expect(killsAt, hasLength(2));
+      expect(killsAt.last, 0, reason: 'killed before the first dump');
       await sub.cancel();
       await session.stop();
+    });
+
+    test('reader mode retries a failed redeem up to the attempt cap', () async {
+      var gets = 0;
+      final reader = _FakeReader();
+      final t = readerRig(
+        reader,
+        client: MockClient((_) async {
+          if (++gets == 1) throw http.ClientException('network down');
+          return _ok();
+        }),
+      );
+      final session = await t.start();
+      reader.say(_url('t1'));
+      await session.credentials.first;
+      expect(gets, 2);
+      expect(t.service.announces, ['read:2001']);
+      await session.stop();
+    });
+
+    test('reader mode gives up after the attempt cap', () async {
+      var gets = 0;
+      final reader = _FakeReader();
+      final t = readerRig(
+        reader,
+        client: MockClient((_) async {
+          gets++;
+          throw http.ClientException('network down');
+        }),
+      );
+      final session = await t.start();
+      reader.say(_url('t1'));
+      await Future<void>.delayed(const Duration(milliseconds: 200));
+      expect(gets, 3);
+      expect(t.service.announces, ['read:2001']);
+      await session.stop();
+    });
+
+    test('a redeem retry pending at halt is not executed', () async {
+      var gets = 0;
+      final reader = _FakeReader();
+      final t = readerRig(
+        reader,
+        pollInterval: const Duration(hours: 1),
+        client: MockClient((_) async {
+          gets++;
+          throw http.ClientException('network down');
+        }),
+      );
+      final session = await t.start();
+      reader.say(_url('t1'));
+      await pumpEventQueue();
+      expect(gets, 1);
+      await session.stop();
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      expect(gets, 1);
     });
 
     test('stop during reader startup starts no monitor', () async {
