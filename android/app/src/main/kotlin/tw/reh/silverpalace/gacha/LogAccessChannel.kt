@@ -89,12 +89,11 @@ class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenge
                 result.success(null)
             }
             "overlayPermission" -> result.success(CaptureOverlay.permission(activity))
-            "openOverlaySettings" -> {
+            "openOverlaySettings" -> result.success(
                 startOrLog(
                     Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${activity.packageName}"))
                 )
-                result.success(null)
-            }
+            )
             "areNotificationsEnabled" -> result.success(areNotificationsEnabled())
             "requestNotificationPermission" -> {
                 if (Build.VERSION.SDK_INT < 33 || areNotificationsEnabled()) {

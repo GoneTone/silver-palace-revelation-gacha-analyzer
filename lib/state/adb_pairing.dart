@@ -140,7 +140,13 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   Future<void> startSetup() async {
     wirelessWasOnAtStart = await _platform.isAdbWifiEnabled();
     _log.info('setup started wirelessWasOn=$wirelessWasOnAtStart');
-    _go(PairingPhase.needDevOptions);
+    // 先查好懸浮視窗權限再離開說明頁，配對步驟的編號才不會先顯示 3 再跳成 4。
+    final overlay = await _platform.overlayPermission();
+    if (!ref.mounted) return;
+    state = state.copyWith(
+      phase: PairingPhase.needDevOptions,
+      overlay: overlay,
+    );
     await refresh();
   }
 
@@ -223,7 +229,7 @@ class AdbPairingController extends Notifier<AdbPairingState> {
       state = state.copyWith(noWifi: false);
     }
     if (phase == PairingPhase.waitingCode) {
-      if (!await _platform.isPairingServiceRunning()) {
+      if (!await _platform.isPairingServiceRunning() && ref.mounted) {
         _log.info('pairing service not running, restarting');
         await _platform.startPairingService();
       }
@@ -249,9 +255,12 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   }
 
   /// 前往系統的懸浮視窗權限設定；回到 App 時 [refresh] 會重新檢查。
+  ///
+  /// 已在前往途中（連按兩次）時忽略；設定頁打不開時不記錄回來後的結果。
   Future<void> openOverlaySettings() async {
+    if (_overlaySettingsOpened) return;
     _overlaySettingsOpened = true;
-    await _platform.openOverlaySettings();
+    _overlaySettingsOpened = await _platform.openOverlaySettings();
   }
 
   /// 玩家略過遊戲內提示：記住已問過，繼續下一步。

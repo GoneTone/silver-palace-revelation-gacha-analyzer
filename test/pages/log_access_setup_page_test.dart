@@ -32,7 +32,11 @@ class _Ctl extends AdbPairingController {
   @override
   Future<void> retryGrant() async => calls.add('retryGrant');
   @override
-  Future<void> openOverlaySettings() async => calls.add('openOverlay');
+  Future<bool> openOverlaySettings() async {
+    calls.add('openOverlay');
+    return true;
+  }
+
   @override
   Future<void> skipOverlay() async => calls.add('skipOverlay');
   @override

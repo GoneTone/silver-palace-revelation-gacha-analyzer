@@ -55,15 +55,23 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
     super.dispose();
   }
 
-  /// 前往懸浮視窗權限設定，並記下回來後要記一筆結果 log。
-  Future<void> _openOverlaySettings() {
+  /// 最近一次權限查詢的序號；回來的結果不是最新一次查詢就丟掉。
+  int _overlayQuery = 0;
+
+  /// 前往懸浮視窗權限設定，並記下回來後要記一筆結果 log；已在前往途中（連按兩次）時忽略，設定頁打不開時不記錄。
+  Future<void> _openOverlaySettings() async {
+    if (_overlaySettingsOpened) return;
     _overlaySettingsOpened = true;
-    return ref.read(logAccessPlatformProvider).openOverlaySettings();
+    _overlaySettingsOpened = await ref
+        .read(logAccessPlatformProvider)
+        .openOverlaySettings();
   }
 
   /// 重新查詢懸浮視窗權限。
   Future<void> _refreshOverlay() async {
+    final query = ++_overlayQuery;
     final state = await ref.read(logAccessPlatformProvider).overlayPermission();
+    if (query != _overlayQuery) return;
     if (_overlaySettingsOpened) {
       _overlaySettingsOpened = false;
       _log.info(
@@ -88,6 +96,7 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
     final wireless =
         effective == LogAccessMethod.wirelessDebugging ||
         (effective == null && paired);
+    final overlayOn = _overlay == OverlayPermission.granted;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -156,12 +165,8 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
             const SizedBox(height: AppSpacing.s),
           _Row(
             label: l.settingsOverlay,
-            value: overlay == OverlayPermission.granted
-                ? l.settingsOverlayOn
-                : l.settingsOverlayOff,
-            color: overlay == OverlayPermission.granted
-                ? tokens.stateSuccess
-                : tokens.stateWarning,
+            value: overlayOn ? l.settingsOverlayOn : l.settingsOverlayOff,
+            color: overlayOn ? tokens.stateSuccess : tokens.stateWarning,
           ),
           if (overlay == OverlayPermission.denied) ...[
             const SizedBox(height: AppSpacing.s),

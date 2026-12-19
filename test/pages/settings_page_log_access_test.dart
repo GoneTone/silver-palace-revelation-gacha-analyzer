@@ -60,11 +60,30 @@ class _FakePlatform extends LogAccessPlatform {
   @override
   Future<void> openWirelessDebugging() async => opens++;
 
-  @override
-  Future<OverlayPermission> overlayPermission() async => overlay;
+  /// [overlayPermission] 被呼叫的次數。
+  int overlayQueries = 0;
+
+  /// 非 null 時下一次 [overlayPermission] 等它完成才回應（回應的是呼叫當下的 [overlay]）。
+  Completer<void>? nextOverlayGate;
+
+  /// [openOverlaySettings] 是否找得到設定頁。
+  bool overlayOpenOk = true;
 
   @override
-  Future<void> openOverlaySettings() async => overlayOpens++;
+  Future<OverlayPermission> overlayPermission() async {
+    overlayQueries++;
+    final value = overlay;
+    final gate = nextOverlayGate;
+    nextOverlayGate = null;
+    await gate?.future;
+    return value;
+  }
+
+  @override
+  Future<bool> openOverlaySettings() async {
+    overlayOpens++;
+    return overlayOpenOk;
+  }
 }
 
 void main() {
@@ -95,6 +114,7 @@ void main() {
     bool paired = true,
     bool canToggle = true,
     Locale locale = const Locale('zh'),
+    Size size = const Size(1000, 4000),
   }) async {
     late ProviderContainer container;
     await tester.runAsync(() async {
@@ -136,7 +156,7 @@ void main() {
       await container.read(gachaRepositoryProvider.notifier).waitForBootstrap();
     });
     addTearDown(container.dispose);
-    tester.view.physicalSize = const Size(1000, 4000);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
@@ -448,6 +468,64 @@ void main() {
       expect(overlayButton(l), findsNothing);
     });
 
+    /// 模擬從系統設定回到本 App。
+    Future<void> resume(WidgetTester tester) async {
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pump();
+      await tester.pump();
+    }
+
+    testWidgets('a double tap opens the settings once', (tester) async {
+      platform.overlay = OverlayPermission.denied;
+      final (_, l) = await pump(tester);
+      await tester.tap(overlayButton(l));
+      await tester.pump();
+      await tester.tap(overlayButton(l));
+      await tester.pump();
+      expect(platform.overlayOpens, 1);
+    });
+
+    testWidgets('a failed open logs no result and can be tried again', (
+      tester,
+    ) async {
+      final lines = <String>[];
+      final sub = Logger.root.onRecord.listen((r) => lines.add(r.message));
+      addTearDown(sub.cancel);
+      platform
+        ..overlay = OverlayPermission.denied
+        ..overlayOpenOk = false;
+      final (_, l) = await pump(tester);
+      await tester.tap(overlayButton(l));
+      await tester.pump();
+      await resume(tester);
+      expect(lines.where((m) => m.contains('source=settings')), isEmpty);
+      await tester.tap(overlayButton(l));
+      await tester.pump();
+      expect(platform.overlayOpens, 2);
+    });
+
+    testWidgets('a stale query answer does not overwrite a newer one', (
+      tester,
+    ) async {
+      platform
+        ..overlay = OverlayPermission.denied
+        ..nextOverlayGate = Completer<void>();
+      final gate = platform.nextOverlayGate!;
+      final (_, l) = await pump(tester);
+      platform.overlay = OverlayPermission.granted;
+      await resume(tester);
+      expect(find.text(l.settingsOverlayOn), findsOneWidget);
+      gate.complete();
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(l.settingsOverlayOn), findsOneWidget);
+    });
+
     testWidgets('logs the permission once after returning from settings', (
       tester,
     ) async {
@@ -455,53 +533,40 @@ void main() {
       final sub = Logger.root.onRecord.listen((r) => lines.add(r.message));
       addTearDown(sub.cancel);
       bool isResult(String m) => m.contains('source=settings');
-      Future<void> resume() async {
-        for (final state in [
-          AppLifecycleState.inactive,
-          AppLifecycleState.resumed,
-        ]) {
-          tester.binding.handleAppLifecycleStateChanged(state);
-        }
-        await tester.pump();
-        await tester.pump();
-      }
 
       platform.overlay = OverlayPermission.denied;
       final (_, l) = await pump(tester);
-      await resume();
+      await resume(tester);
       expect(lines.where(isResult), isEmpty);
       await tester.tap(overlayButton(l));
       await tester.pump();
       platform.overlay = OverlayPermission.granted;
-      await resume();
+      await resume(tester);
       expect(lines.where(isResult), [
         'overlay permission after settings granted=true source=settings',
       ]);
-      await resume();
+      await resume(tester);
       expect(lines.where(isResult), hasLength(1));
     });
 
     testWidgets('overlay row is hidden when unsupported', (tester) async {
       final (_, l) = await pump(tester);
+      expect(platform.overlayQueries, greaterThan(0));
       expect(find.text(l.settingsOverlay), findsNothing);
       expect(overlayButton(l), findsNothing);
     });
 
-    testWidgets('overlay row fits 360x640', (tester) async {
-      platform.overlay = OverlayPermission.denied;
-      tester.view.physicalSize = const Size(360, 640);
-      await pump(tester, locale: const Locale('de'));
-      tester.view.physicalSize = const Size(360, 640);
-      await tester.pump();
-      expect(tester.takeException(), isNull);
-    });
-
-    testWidgets('overlay row fits 873x393', (tester) async {
-      platform.overlay = OverlayPermission.denied;
-      await pump(tester, locale: const Locale('de'));
-      tester.view.physicalSize = const Size(873, 393);
-      await tester.pump();
-      expect(tester.takeException(), isNull);
-    });
+    for (final size in [const Size(360, 640), const Size(873, 393)]) {
+      testWidgets('overlay row fits $size', (tester) async {
+        platform.overlay = OverlayPermission.denied;
+        final (_, l) = await pump(
+          tester,
+          locale: const Locale('de'),
+          size: size,
+        );
+        await tester.scrollUntilVisible(overlayButton(l), 200);
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 }

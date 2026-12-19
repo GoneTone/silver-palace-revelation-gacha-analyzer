@@ -139,11 +139,23 @@ class _FakePlatform extends LogAccessPlatform {
   /// openOverlaySettings 被呼叫的次數。
   int overlaySettingsOpens = 0;
 
-  @override
-  Future<OverlayPermission> overlayPermission() async => overlay;
+  /// [openOverlaySettings] 是否找得到設定頁。
+  bool overlayOpenOk = true;
+
+  /// 非 null 時 [overlayPermission] 等它完成才回應，用來模擬查詢途中取消。
+  Completer<void>? overlayGate;
 
   @override
-  Future<void> openOverlaySettings() async => overlaySettingsOpens++;
+  Future<OverlayPermission> overlayPermission() async {
+    await overlayGate?.future;
+    return overlay;
+  }
+
+  @override
+  Future<bool> openOverlaySettings() async {
+    overlaySettingsOpens++;
+    return overlayOpenOk;
+  }
 }
 
 /// 前景狀態可控制的替身。
@@ -1477,6 +1489,107 @@ void main() {
       sendAllPools();
       await run;
       expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test('a double tap opens the settings once', () async {
+      platform.overlay = OverlayPermission.denied;
+      resolver.results.add(_Ready().outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => asking(c));
+
+      await Future.wait([
+        repo.overlayPromptOpenSettings(),
+        repo.overlayPromptOpenSettings(),
+      ]);
+      expect(platform.overlaySettingsOpens, 1);
+
+      await repo.cancelCapture();
+      await run;
+    });
+
+    test('a failed open keeps asking and can be tried again', () async {
+      final messages = <String>[];
+      final sub = Logger.root.onRecord.listen((r) => messages.add(r.message));
+      addTearDown(sub.cancel);
+      platform
+        ..overlay = OverlayPermission.denied
+        ..overlayOpenOk = false;
+      resolver.results.add(_Ready().outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => asking(c));
+
+      await repo.overlayPromptOpenSettings();
+      await repo.overlayPromptReturned();
+      await pumpEventQueue();
+      expect(asking(c), isTrue);
+      expect(androidCapture.starts, 0);
+      expect(
+        messages.where((m) => m.startsWith('overlay prompt opened settings')),
+        isEmpty,
+      );
+      await repo.overlayPromptOpenSettings();
+      expect(platform.overlaySettingsOpens, 2);
+
+      await repo.cancelCapture();
+      await run;
+    });
+
+    test('a resume after cancelling logs nothing and never starts', () async {
+      final messages = <String>[];
+      final sub = Logger.root.onRecord.listen((r) => messages.add(r.message));
+      addTearDown(sub.cancel);
+      platform.overlay = OverlayPermission.denied;
+      final ready = _Ready();
+      resolver.results.add(ready.outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => asking(c));
+      await repo.overlayPromptOpenSettings();
+
+      final gate = platform.overlayGate = Completer<void>();
+      final returned = repo.overlayPromptReturned();
+      await repo.cancelCapture();
+      await run;
+      gate.complete();
+      await returned;
+      await repo.overlayPromptReturned();
+      await repo.waitAndroidTeardown();
+      expect(
+        messages.where(
+          (m) => m.startsWith('overlay permission after settings'),
+        ),
+        isEmpty,
+      );
+      expect(androidCapture.starts, 0);
+      expect(ready.released, 1);
+    });
+
+    test('a double resume logs the result once', () async {
+      final messages = <String>[];
+      final sub = Logger.root.onRecord.listen((r) => messages.add(r.message));
+      addTearDown(sub.cancel);
+      platform.overlay = OverlayPermission.denied;
+      resolver.results.add(_Ready().outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => asking(c));
+      await repo.overlayPromptOpenSettings();
+
+      await Future.wait([
+        repo.overlayPromptReturned(),
+        repo.overlayPromptReturned(),
+      ]);
+      await waitUntil(() => androidCapture.starts == 1);
+      expect(
+        messages.where(
+          (m) => m.startsWith('overlay permission after settings'),
+        ),
+        hasLength(1),
+      );
+      sendAllPools();
+      await run;
     });
 
     test('returned without opening settings is a no-op', () async {

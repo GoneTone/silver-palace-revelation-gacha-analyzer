@@ -48,10 +48,23 @@ class _Platform extends LogAccessPlatform {
       notifications = grantNotifications;
   @override
   Future<OverlayPermission> overlayPermission() async => overlay;
+
+  /// [openOverlaySettings] 是否找得到設定頁。
+  bool overlayOpenOk = true;
   @override
-  Future<void> openOverlaySettings() async => overlayOpens++;
+  Future<bool> openOverlaySettings() async {
+    overlayOpens++;
+    return overlayOpenOk;
+  }
+
+  /// 設定後 [isPairingServiceRunning] 等它完成才回應，用來模擬查詢途中離開頁面。
+  Completer<void>? serviceRunningGate;
   @override
-  Future<bool> isPairingServiceRunning() async => serviceRunning;
+  Future<bool> isPairingServiceRunning() async {
+    await serviceRunningGate?.future;
+    return serviceRunning;
+  }
+
   @override
   Future<void> startPairingService() async {
     serviceStarts++;
@@ -258,6 +271,71 @@ void main() {
       expect(asked(), isFalse);
     });
 
+    test(
+      'setup never shows a step before the overlay state is known',
+      () async {
+        platform
+          ..overlay = OverlayPermission.denied
+          ..dev = false;
+        final seen = <AdbPairingState>[];
+        c.listen(adbPairingProvider, (_, s) => seen.add(s));
+        await ctl().startSetup();
+        expect(
+          seen.where(
+            (s) => s.phase != PairingPhase.disclosure && s.overlay == null,
+          ),
+          isEmpty,
+        );
+      },
+    );
+
+    test('walks dev options → notifications → overlay → ready', () async {
+      platform
+        ..overlay = OverlayPermission.denied
+        ..dev = false
+        ..notifications = false;
+      await ctl().startSetup();
+      expect(phase(), PairingPhase.needDevOptions);
+      platform.dev = true;
+      await ctl().refresh();
+      expect(phase(), PairingPhase.needNotifications);
+      platform.notifications = true;
+      await ctl().refresh();
+      expect(phase(), PairingPhase.needOverlay);
+      await ctl().skipOverlay();
+      expect(phase(), PairingPhase.ready);
+    });
+
+    test('a double tap opens the overlay settings once', () async {
+      platform.overlay = OverlayPermission.denied;
+      await ctl().startSetup();
+      await Future.wait([
+        ctl().openOverlaySettings(),
+        ctl().openOverlaySettings(),
+      ]);
+      expect(platform.overlayOpens, 1);
+    });
+
+    test('a failed open logs no result and can be tried again', () async {
+      final messages = <String>[];
+      final sub = Logger.root.onRecord.listen((r) => messages.add(r.message));
+      addTearDown(sub.cancel);
+      platform
+        ..overlay = OverlayPermission.denied
+        ..overlayOpenOk = false;
+      await ctl().startSetup();
+      await ctl().openOverlaySettings();
+      await ctl().refresh();
+      expect(
+        messages.where(
+          (m) => m.startsWith('overlay permission after settings'),
+        ),
+        isEmpty,
+      );
+      await ctl().openOverlaySettings();
+      expect(platform.overlayOpens, 2);
+    });
+
     test('returning with permission moves on', () async {
       platform.overlay = OverlayPermission.denied;
       await ctl().startSetup();
@@ -455,6 +533,24 @@ void main() {
     expect(platform.serviceStarts, 2);
     expect(phase(), PairingPhase.waitingCode);
   });
+
+  test(
+    'leaving the page while checking the service does not restart it',
+    () async {
+      await ctl().startSetup();
+      await ctl().openWirelessDebugging();
+      platform.serviceRunning = false;
+      final gate = platform.serviceRunningGate = Completer<void>();
+      final pending = ctl().refresh();
+      await Future<void>.delayed(Duration.zero);
+      page.close();
+      await Future<void>.delayed(Duration.zero);
+      expect(platform.handler, isNull, reason: 'provider should be disposed');
+      gate.complete();
+      await pending;
+      expect(platform.serviceStarts, 1);
+    },
+  );
 
   test('retryGrant after enabling the option → done', () async {
     ops.grantWorks = false;

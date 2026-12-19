@@ -120,9 +120,12 @@ class LogAccessPlatform {
     );
   }
 
-  /// 開啟系統的「重疊顯示於其他應用程式上方」設定（Android 11 起是 App 清單，要玩家自己找到本 App）。
-  Future<void> openOverlaySettings() =>
-      _call<Object?>('openOverlaySettings', null);
+  /// 開啟系統的「重疊顯示於其他應用程式上方」設定（Android 11 起是 App 清單，要玩家自己找到本 App）；找不到設定頁時回 false。
+  Future<bool> openOverlaySettings() async {
+    final opened = await _call('openOverlaySettings', false);
+    if (!opened) _log.warning('overlay settings not found');
+    return opened;
+  }
 
   /// 裝置上安裝的白銀之城套件（已排序）；查詢失敗時回 null，與「沒有安裝」區分。
   Future<List<String>?> installedGamePackages() async {

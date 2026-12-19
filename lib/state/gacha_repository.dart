@@ -664,15 +664,23 @@ class GachaRepository extends Notifier<GachaState> {
     retry.complete();
   }
 
-  /// 第一次擷取詢問遊戲內提示時按「前往設定」：記下已問過、打開系統設定，等玩家回到本 App（[overlayPromptReturned]）才繼續；不在詢問時為 no-op。
+  /// 第一次擷取詢問遊戲內提示時按「前往設定」：記下已問過、打開系統設定，等玩家回到本 App（[overlayPromptReturned]）才繼續。
+  ///
+  /// 不在詢問或已在前往途中（連按兩次）時為 no-op；設定頁打不開時留在詢問，可以再按或略過。
   Future<void> overlayPromptOpenSettings() async {
     final answer = _overlayAnswer;
-    if (answer == null || answer.isCompleted) return;
-    await ref.read(overlayPromptStoreProvider).markAsked();
-    if (answer.isCompleted) return;
-    _androidLog.info('overlay prompt opened settings source=capture');
+    if (answer == null || answer.isCompleted || _overlayAwaitingReturn) return;
     _overlayAwaitingReturn = true;
-    await ref.read(logAccessPlatformProvider).openOverlaySettings();
+    await ref.read(overlayPromptStoreProvider).markAsked();
+    if (_overlayAnswer != answer) return;
+    final opened = await ref
+        .read(logAccessPlatformProvider)
+        .openOverlaySettings();
+    if (_overlayAnswer != answer) return;
+    _overlayAwaitingReturn = opened;
+    if (opened) {
+      _androidLog.info('overlay prompt opened settings source=capture');
+    }
   }
 
   /// 等待畫面回到前景時呼叫：按過「前往設定」、還在詢問時記下權限結果並繼續擷取（沒開就用快顯訊息）；其他時候為 no-op。
@@ -686,6 +694,8 @@ class GachaRepository extends Notifier<GachaState> {
     final permission = await ref
         .read(logAccessPlatformProvider)
         .overlayPermission();
+    // 查詢途中玩家取消了：這次詢問已結束，不再記錄結果。
+    if (_overlayAnswer != answer) return;
     _androidLog.info(
       'overlay permission after settings '
       'granted=${permission == OverlayPermission.granted} source=capture',
