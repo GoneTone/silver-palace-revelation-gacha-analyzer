@@ -663,9 +663,49 @@ class GachaRepository extends Notifier<GachaState> {
     retry.complete();
   }
 
+  /// 第一次擷取詢問遊戲內提示時按「前往設定」：記下已問過、打開系統設定，等玩家回到本 App（[overlayPromptReturned]）才繼續；不在詢問時為 no-op。
+  Future<void> overlayPromptOpenSettings() async {
+    final answer = _overlayAnswer;
+    if (answer == null || answer.isCompleted) return;
+    await ref.read(settingsProvider.notifier).setOverlayPromptAsked();
+    if (answer.isCompleted) return;
+    _androidLog.info('overlay prompt opened settings source=capture');
+    _overlayAwaitingReturn = true;
+    await ref.read(logAccessPlatformProvider).openOverlaySettings();
+  }
+
+  /// 等待畫面回到前景時呼叫：按過「前往設定」、還在詢問時記下權限結果並繼續擷取（沒開就用快顯訊息）；其他時候為 no-op。
+  Future<void> overlayPromptReturned() async {
+    final answer = _overlayAnswer;
+    if (answer == null || answer.isCompleted || !_overlayAwaitingReturn) {
+      return;
+    }
+    // 回到前景可能連續觸發兩次，先清掉才不會重複記錄。
+    _overlayAwaitingReturn = false;
+    final permission = await ref
+        .read(logAccessPlatformProvider)
+        .overlayPermission();
+    _androidLog.info(
+      'overlay permission after settings '
+      'granted=${permission == OverlayPermission.granted} source=capture',
+    );
+    if (!answer.isCompleted) answer.complete();
+  }
+
+  /// 第一次擷取詢問遊戲內提示時按「略過」：記下已問過（之後不再問）並繼續擷取；不在詢問時為 no-op。
+  Future<void> overlayPromptSkip() async {
+    final answer = _overlayAnswer;
+    if (answer == null || answer.isCompleted) return;
+    await ref.read(settingsProvider.notifier).setOverlayPromptAsked();
+    if (answer.isCompleted) return;
+    _androidLog.info('overlay prompt skipped source=capture');
+    answer.complete();
+  }
+
   /// Android 的等待流程：決定讀取方式，拿到 shell 後啟動擷取；判斷或啟動途中 [outcome] 已有結局（完成或取消）時回 null。
   ///
   /// 上一次還沒做完的背景收尾先等它做完。沒有自動讀取方式時改顯示原因，[retryLogAccess] 可以重新判斷。
+  /// 拿到讀取方式後、開始擷取前，沒有遊戲內提示權限也還沒問過時先問一次（[overlayPromptSkip]、[overlayPromptReturned] 繼續）。
   /// 回傳的會話 `stop` 會先停擷取再 release（中斷連線、依規則關閉無線偵錯）；使用者取消或擷取中斷時停擷取照樣等它做完，
   /// release 改在背景做、接到 [_androidTeardown]。沒啟動擷取就結束時整段收尾都在背景做，
   /// 取消才不會卡在 root 授權視窗或第一輪啟動。
@@ -714,14 +754,6 @@ class GachaRepository extends Notifier<GachaState> {
         blockedLeftOn = first is LogAccessBlocked && first.wirelessLeftOn;
         if (first is LogAccessReady) {
           ready = first;
-          if (outcome.isCompleted || !ref.mounted) return null;
-          state = state.copyWith(
-            progress: WaitingForCapture(
-              neededPools: needed,
-              obtainedPools: prefetched,
-              gamePackage: first.game,
-            ),
-          );
           break;
         }
         if (outcome.isCompleted || !ref.mounted) return null;
@@ -755,6 +787,38 @@ class GachaRepository extends Notifier<GachaState> {
           ),
         );
       }
+      if (outcome.isCompleted || !ref.mounted) return null;
+      // 沒有遊戲內提示權限、也還沒問過時，開始擷取前問一次（不分 root 或無線偵錯）。
+      if (!ref.read(settingsProvider).overlayPromptAsked &&
+          await ref.read(logAccessPlatformProvider).overlayPermission() ==
+              OverlayPermission.denied) {
+        if (outcome.isCompleted || !ref.mounted) return null;
+        _androidLog.info('overlay prompt shown source=capture');
+        state = state.copyWith(
+          progress: WaitingForCapture(
+            neededPools: needed,
+            obtainedPools: prefetched,
+            gamePackage: ready.game,
+            overlayPrompt: true,
+          ),
+        );
+        final answer = Completer<void>();
+        _overlayAnswer = answer;
+        _overlayAwaitingReturn = false;
+        final next = await Future.any<Object?>([
+          stop,
+          answer.future.then((_) => answer),
+        ]);
+        if (next is bool || !ref.mounted) return null;
+      }
+      if (outcome.isCompleted || !ref.mounted) return null;
+      state = state.copyWith(
+        progress: WaitingForCapture(
+          neededPools: needed,
+          obtainedPools: prefetched,
+          gamePackage: ready.game,
+        ),
+      );
       await ref
           .read(settingsProvider.notifier)
           .setLogAccessMethod(ready.method);
@@ -832,6 +896,8 @@ class GachaRepository extends Notifier<GachaState> {
       );
     } finally {
       _logAccessRetry = null;
+      _overlayAnswer = null;
+      _overlayAwaitingReturn = false;
       if (blockedLeftOn) _wirelessLeftOn = true;
       final r = ready;
       if (r != null && !started) {
@@ -1413,6 +1479,12 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// Android 沒有自動讀取方式而等待時，[retryLogAccess] 會完成它以重新判斷。
   Completer<void>? _logAccessRetry;
+
+  /// 第一次擷取詢問遊戲內提示時，玩家選了「略過」或從設定回來就完成它以繼續擷取；不在詢問時為 null。
+  Completer<void>? _overlayAnswer;
+
+  /// 詢問中按過「前往設定」、還沒回到本 App；[overlayPromptReturned] 只在這時才繼續。
+  bool _overlayAwaitingReturn = false;
 
   /// 目前 HTTP 請求的可取消 client，取消後關閉所有連線。
   CancellableHttpClient? _activeCancellable;

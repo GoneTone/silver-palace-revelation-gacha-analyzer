@@ -30,7 +30,11 @@ class WaitingForCapture extends UpdateProgress {
     this.restorePending = false,
     this.restoreRetrying = false,
     this.restoreRetryFailed = false,
+    this.overlayPrompt = false,
   });
+
+  /// Android 開始擷取前詢問要不要開遊戲內提示的權限（沒權限、也還沒問過時問一次）；擷取還沒開始。
+  final bool overlayPrompt;
 
   /// Android 擷取已停但系統代理還沒還原：保留 shell，畫面改為說明並提供「重試還原」。
   final bool restorePending;

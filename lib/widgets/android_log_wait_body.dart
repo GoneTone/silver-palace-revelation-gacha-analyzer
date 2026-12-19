@@ -17,7 +17,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/capture_pool_che
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/warning_note.dart';
 
 /// Android 等待擷取破幕紀錄時的對話框內容：可以自動擷取時顯示進度、卡池清單與「開啟白銀之城」，
-/// 沒有自動擷取方式時顯示原因與對應操作。
+/// 沒有自動擷取方式時顯示原因與對應操作，開始擷取前詢問遊戲內提示時顯示說明與「前往設定」「略過」。
 class AndroidLogWaitBody extends ConsumerStatefulWidget {
   /// 建立 [AndroidLogWaitBody]。
   const AndroidLogWaitBody({super.key, required this.progress});
@@ -29,9 +29,9 @@ class AndroidLogWaitBody extends ConsumerStatefulWidget {
   ConsumerState<AndroidLogWaitBody> createState() => _AndroidLogWaitBodyState();
 }
 
-/// [AndroidLogWaitBody] 的狀態：切回前景時重新判斷讀取方式。
+/// [AndroidLogWaitBody] 的狀態：切回前景時重新判斷讀取方式或結束遊戲內提示詢問。
 class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
-  /// 切回前景時觸發重新判斷（玩家可能剛打開無線偵錯、授權或裝好遊戲）。
+  /// 切回前景時觸發重新判斷（玩家可能剛打開無線偵錯、授權、裝好遊戲或從遊戲內提示權限設定回來）。
   late final AppLifecycleListener _lifecycle;
 
   /// 本畫面的 logger（沿用讀取方式判斷的 logger 名稱）。
@@ -45,9 +45,7 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
   @override
   void initState() {
     super.initState();
-    _lifecycle = AppLifecycleListener(
-      onResume: () => unawaited(_retryIfBlocked()),
-    );
+    _lifecycle = AppLifecycleListener(onResume: _onResume);
     _syncWifiPoll();
   }
 
@@ -113,6 +111,16 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
     }
   }
 
+  /// 回到前景時：詢問遊戲內提示中就請 repository 看玩家是不是從設定回來，否則沒有自動擷取方式時重新判斷。
+  void _onResume() {
+    final repo = ref.read(gachaRepositoryProvider.notifier);
+    if (widget.progress.overlayPrompt) {
+      unawaited(repo.overlayPromptReturned());
+    } else {
+      unawaited(_retryIfBlocked());
+    }
+  }
+
   /// 沒有自動擷取方式時請 repository 重新判斷。
   ///
   /// Wi‑Fi 還沒允許無線偵錯時，玩家在系統視窗按「取消」也會回到本 App；這時重試會再跳一次詢問，
@@ -148,6 +156,32 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
     final p = widget.progress;
     final reason = p.logAccessUnavailable;
     final platform = ref.read(logAccessPlatformProvider);
+
+    if (p.overlayPrompt) {
+      final repo = ref.read(gachaRepositoryProvider.notifier);
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text(l.overlayPromptBody, textAlign: TextAlign.center),
+          const SizedBox(height: AppSpacing.s),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: AppSpacing.s,
+            runSpacing: AppSpacing.s,
+            children: [
+              FilledButton(
+                onPressed: repo.overlayPromptOpenSettings,
+                child: Text(l.overlayPromptOpenSettings),
+              ),
+              OutlinedButton(
+                onPressed: repo.overlayPromptSkip,
+                child: Text(l.overlayPromptSkip),
+              ),
+            ],
+          ),
+        ],
+      );
+    }
 
     if (reason != null) {
       return Column(

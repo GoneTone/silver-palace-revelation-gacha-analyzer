@@ -75,7 +75,14 @@ class _FakeResolver extends LogAccessResolver {
 /// 記錄 release 次數、可控制 health stream 的 ready 結果。
 class _Ready {
   /// 建立替身；[events] 與擷取替身共用。
-  _Ready({this.leftOn = false, this.events});
+  _Ready({
+    this.leftOn = false,
+    this.events,
+    this.method = LogAccessMethod.wirelessDebugging,
+  });
+
+  /// 回報的讀取方式。
+  final LogAccessMethod method;
 
   /// release 回傳值（無線偵錯是否因沒有權限關而留著開）。
   final bool leftOn;
@@ -98,7 +105,7 @@ class _Ready {
   /// 產生 [LogAccessReady]。
   LogAccessReady outcome() => LogAccessReady(
     exec: exec,
-    method: LogAccessMethod.wirelessDebugging,
+    method: method,
     game: silverPalaceGooglePlayPackage,
     healthChanges: health.stream,
     release: () async {
@@ -123,6 +130,18 @@ class _FakePlatform extends LogAccessPlatform {
     writes.add(enabled);
     return canWrite;
   }
+
+  /// 遊戲內提示權限的狀態；預設不支援（不詢問）。
+  OverlayPermission overlay = OverlayPermission.unsupported;
+
+  /// openOverlaySettings 被呼叫的次數。
+  int overlaySettingsOpens = 0;
+
+  @override
+  Future<OverlayPermission> overlayPermission() async => overlay;
+
+  @override
+  Future<void> openOverlaySettings() async => overlaySettingsOpens++;
 }
 
 /// 前景狀態可控制的替身。
@@ -1393,4 +1412,125 @@ void main() {
       );
     },
   );
+
+  group('overlay prompt at the first capture', () {
+    /// 目前是否停在遊戲內提示詢問。
+    bool asking(ProviderContainer c) => waitingOf(c)?.overlayPrompt ?? false;
+
+    for (final method in [
+      LogAccessMethod.wirelessDebugging,
+      LogAccessMethod.root,
+    ]) {
+      test('asks once before starting when denied and not asked '
+          '(${method.name})', () async {
+        platform.overlay = OverlayPermission.denied;
+        resolver.results.add(_Ready(method: method).outcome);
+        final (c, repo) = await setUpRepo();
+        final run = repo.update();
+        await waitUntil(() => asking(c));
+        expect(waitingOf(c)!.gamePackage, silverPalaceGooglePlayPackage);
+        expect(androidCapture.starts, 0);
+
+        await repo.overlayPromptSkip();
+        await waitUntil(() => androidCapture.starts == 1);
+        expect(c.read(settingsProvider).overlayPromptAsked, isTrue);
+        expect(asking(c), isFalse);
+        expect(waitingOf(c)!.gamePackage, silverPalaceGooglePlayPackage);
+        sendAllPools();
+        await run;
+        expect(progressOf(c), isA<UpdateCompleted>());
+        expect(androidCapture.starts, 1);
+      });
+    }
+
+    test('open settings continues only after returning', () async {
+      final messages = <String>[];
+      final sub = Logger.root.onRecord.listen((r) => messages.add(r.message));
+      addTearDown(sub.cancel);
+      platform.overlay = OverlayPermission.denied;
+      resolver.results.add(_Ready().outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => asking(c));
+
+      await repo.overlayPromptOpenSettings();
+      await pumpEventQueue();
+      expect(androidCapture.starts, 0);
+      expect(platform.overlaySettingsOpens, 1);
+      expect(c.read(settingsProvider).overlayPromptAsked, isTrue);
+      expect(asking(c), isTrue);
+
+      await repo.overlayPromptReturned();
+      await waitUntil(() => androidCapture.starts == 1);
+      expect(
+        messages,
+        contains(
+          'overlay permission after settings granted=false '
+          'source=capture',
+        ),
+      );
+      sendAllPools();
+      await run;
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test('returned without opening settings is a no-op', () async {
+      platform.overlay = OverlayPermission.denied;
+      resolver.results.add(_Ready().outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => asking(c));
+
+      await repo.overlayPromptReturned();
+      await pumpEventQueue();
+      expect(asking(c), isTrue);
+      expect(androidCapture.starts, 0);
+
+      await repo.cancelCapture();
+      await run;
+    });
+
+    for (final (label, permission, asked) in [
+      ('granted', OverlayPermission.granted, false),
+      ('unsupported', OverlayPermission.unsupported, false),
+      ('already asked', OverlayPermission.denied, true),
+    ]) {
+      test('no prompt when $label', () async {
+        platform.overlay = permission;
+        resolver.results.add(_Ready().outcome);
+        final (c, repo) = await setUpRepo();
+        if (asked) {
+          await c.read(settingsProvider.notifier).setOverlayPromptAsked();
+        }
+        final seen = <UpdateProgress?>[];
+        c.listen(gachaRepositoryProvider, (_, s) => seen.add(s.progress));
+        final run = repo.update();
+        await waitUntil(() => androidCapture.starts == 1);
+        sendAllPools();
+        await run;
+        expect(
+          seen.whereType<WaitingForCapture>().where((w) => w.overlayPrompt),
+          isEmpty,
+        );
+        expect(progressOf(c), isA<UpdateCompleted>());
+      });
+    }
+
+    test('cancel during the prompt releases and never starts', () async {
+      platform.overlay = OverlayPermission.denied;
+      final ready = _Ready();
+      resolver.results.add(ready.outcome);
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => asking(c));
+
+      await repo.cancelCapture();
+      await run;
+      await repo.waitAndroidTeardown();
+      expect(progressOf(c), isNull);
+      expect(androidCapture.starts, 0);
+      expect(ready.released, 1);
+      expect(c.read(settingsProvider).overlayPromptAsked, isFalse);
+    });
+  });
 }

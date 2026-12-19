@@ -116,6 +116,14 @@ class UpdateProgressDialog extends ConsumerWidget {
             label: Text(l.progressRestoreRetry),
           ),
         ],
+      // 詢問遊戲內提示時擷取還沒開始：只給取消。
+      WaitingForCapture(overlayPrompt: true) => [
+        TextButton.icon(
+          onPressed: r.cancelCapture,
+          icon: const Icon(Icons.close, size: 18),
+          label: Text(l.actionCancel),
+        ),
+      ],
       WaitingForCapture(
         :final obtainedPools,
         :final stopping,
@@ -231,6 +239,11 @@ class _Title extends StatelessWidget {
         Icons.warning_amber_rounded,
         tokens.stateDanger,
         l.progressRestorePendingTitle,
+      ),
+      WaitingForCapture(overlayPrompt: true) => (
+        Icons.info_outline,
+        tokens.textPrimary,
+        l.overlayPromptTitle,
       ),
       WaitingForCapture(
         :final logAccessUnavailable,

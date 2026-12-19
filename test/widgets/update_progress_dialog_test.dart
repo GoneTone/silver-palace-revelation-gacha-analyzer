@@ -168,6 +168,24 @@ void main() {
     expect(repo.finishCalls, 1);
   });
 
+  testWidgets('overlay prompt header and actions', (tester) async {
+    // 先前存下的卡池連結會讓 obtainedPools 非空；詢問時擷取還沒開始，不該能按「完成」。
+    await _pumpDialog(
+      tester,
+      progress: const WaitingForCapture(
+        neededPools: ['2001', '3001'],
+        obtainedPools: {'3001'},
+        overlayPrompt: true,
+      ),
+    );
+    final l = l10nOf(tester);
+    expect(find.text(l.overlayPromptTitle), findsOneWidget);
+    expect(find.byIcon(Icons.info_outline), findsOneWidget);
+    expect(find.text(l.progressWaiting), findsNothing);
+    expect(find.text(l.actionCancel), findsOneWidget);
+    expect(find.text(l.progressCaptureFinish), findsNothing);
+  });
+
   testWidgets('both buttons are disabled while the capture stops', (
     tester,
   ) async {

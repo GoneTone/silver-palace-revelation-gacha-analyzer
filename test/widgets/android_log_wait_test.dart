@@ -40,6 +40,9 @@ class _Repo extends GachaRepository {
   /// closeRestorePending 被呼叫的次數。
   int restoreCloses = 0;
 
+  /// 遊戲內提示詢問上被呼叫過的方法。
+  final overlayCalls = <String>[];
+
   @override
   GachaState build() => GachaState(progress: _progress, isBootstrapping: false);
 
@@ -54,6 +57,16 @@ class _Repo extends GachaRepository {
 
   @override
   void closeRestorePending() => restoreCloses++;
+
+  @override
+  Future<void> overlayPromptOpenSettings() async =>
+      overlayCalls.add('openSettings');
+
+  @override
+  Future<void> overlayPromptReturned() async => overlayCalls.add('returned');
+
+  @override
+  Future<void> overlayPromptSkip() async => overlayCalls.add('skip');
 
   @override
   Future<void> cancelCapture() async {
@@ -502,6 +515,63 @@ void main() {
     expect(repo.retries, 1);
   });
 
+  testWidgets('overlay prompt shows body and both buttons', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        obtainedPools: {'2001'},
+        gamePackage: silverPalaceGooglePlayPackage,
+        overlayPrompt: true,
+      ),
+    );
+    expect(find.text(l.overlayPromptBody), findsOneWidget);
+    expect(find.text(l.actionOpenGame), findsNothing);
+    expect(find.text(l.progressOpenGameHintAndroid), findsNothing);
+    await tester.tap(
+      find.widgetWithText(FilledButton, l.overlayPromptOpenSettings),
+    );
+    await tester.tap(find.widgetWithText(OutlinedButton, l.overlayPromptSkip));
+    expect(repo.overlayCalls, ['openSettings', 'skip']);
+  });
+
+  testWidgets('overlay prompt resume calls overlayPromptReturned', (
+    tester,
+  ) async {
+    await pump(
+      tester,
+      const WaitingForCapture(neededPools: _pools, overlayPrompt: true),
+    );
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(repo.overlayCalls, ['returned']);
+    expect(repo.retries, 0);
+  });
+
+  for (final (viewName, size) in [
+    ('a portrait phone', _portrait),
+    ('a landscape phone', _landscape),
+  ]) {
+    testWidgets('overlay prompt fits $viewName in de', (tester) async {
+      final l = await pump(
+        tester,
+        const WaitingForCapture(
+          neededPools: _pools,
+          gamePackage: silverPalaceGooglePlayPackage,
+          overlayPrompt: true,
+        ),
+        locale: const Locale('de'),
+        size: size,
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text(l.actionCancel).hitTestable(), findsOneWidget);
+      await tester.ensureVisible(find.text(l.overlayPromptSkip));
+      await tester.pump();
+      expect(find.text(l.overlayPromptSkip).hitTestable(), findsOneWidget);
+    });
+  }
+
   testWidgets('resuming the app retries when unavailable', (tester) async {
     await pump(
       tester,
@@ -561,6 +631,15 @@ void main() {
             logAccessUnavailable: LogAccessUnavailable.wirelessDebuggingOff,
           ),
           _wirelessLast,
+        ),
+        (
+          'overlay prompt',
+          WaitingForCapture(
+            neededPools: _pools,
+            gamePackage: silverPalaceGooglePlayPackage,
+            overlayPrompt: true,
+          ),
+          _overlaySkipLast,
         ),
       ];
 
@@ -899,3 +978,6 @@ String _setupLast(AppLocalizations l) => l.actionSetupLogAccess;
 
 /// 無線偵錯關閉時最後一個元素：「前往無線偵錯」。
 String _wirelessLast(AppLocalizations l) => l.actionOpenWirelessDebugging;
+
+/// 遊戲內提示詢問時最後一個元素：「略過」。
+String _overlaySkipLast(AppLocalizations l) => l.overlayPromptSkip;

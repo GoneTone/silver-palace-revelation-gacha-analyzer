@@ -173,6 +173,7 @@ Kotlin `Service`，`foregroundServiceType="specialUse"`，manifest 加 `FOREGROU
   - 擷取中：「擷取中…已取得 X／Y 個卡池，請在遊戲中切換卡池」，附「取消」動作。
   - 全部取得：「已取得全部卡池，請回到 App」，點擊回到 App。
 - 通知權限：配對引導已經要求過；root 路徑沒有的話，在開始擷取前要求一次，被拒仍可擷取（只是看不到通知）。
+- 遊戲內懸浮提示的權限見 `2026-12-19-silver-palace-c3-overlay-prompt-design.md`。
 - 上架時要在 Play Console 的「應用程式內容 → 前景服務權限」申報 `specialUse`，附說明與示範影片。這是使用者發布時的手動步驟，README 的發布說明或 release checklist 要記上。
 
 ## 九、系統代理控制
