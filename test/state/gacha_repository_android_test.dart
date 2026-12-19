@@ -964,11 +964,42 @@ void main() {
       expect(held.released, 0, reason: 'the new capture is still running');
       sendAllPools();
       await run;
+      await repo.waitAndroidTeardown();
       expect(progressOf(c), isA<UpdateCompleted>());
       expect(next.released, 1);
       expect(held.released, 1);
       expect(events, ['stop', 'release', 'release']);
     });
+
+    test(
+      'a held shell whose release hangs does not block the next update',
+      () async {
+        // 被保留的 shell 多半已經斷線，release 可能永遠等不到回應。
+        final held = _Ready()..releaseGate = Completer<void>();
+        final next = _Ready();
+        resolver.results
+          ..add(held.outcome)
+          ..add(next.outcome);
+        androidCapture
+          ..startError = const CaptureFailure(CaptureFailureKind.startFailed)
+          ..restorePending = true;
+        final (c, repo) = await setUpRepo();
+        await repo.update();
+        await repo.waitAndroidTeardown();
+
+        repo.clearProgress();
+        androidCapture
+          ..startError = null
+          ..restorePending = false;
+        final run = repo.update();
+        await waitUntil(() => androidCapture.starts == 2);
+        sendAllPools();
+        await run.timeout(const Duration(seconds: 5));
+        expect(progressOf(c), isA<UpdateCompleted>());
+        expect(next.released, 1);
+        expect(held.released, 1);
+      },
+    );
   });
 
   test('afterPairing passes forceDisableAfterUse', () async {

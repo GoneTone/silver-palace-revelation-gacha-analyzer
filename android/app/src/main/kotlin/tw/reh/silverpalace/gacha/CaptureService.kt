@@ -76,6 +76,9 @@ class CaptureService : Service() {
         /** 目前的 Flutter channel；engine 被回收時為 null。由 [CaptureChannel] 設定。 */
         @Volatile var channel: MethodChannel? = null
 
+        /** 本 App 的畫面是否在前景（由 MainActivity 設定）；在前景時擷取結束不必留通知。 */
+        @Volatile var appResumed = false
+
         /** 服務是否在擷取中；[CaptureChannel.detach] 用來決定要不要停止服務。 */
         @Volatile var running = false
             private set
@@ -186,8 +189,9 @@ class CaptureService : Service() {
             )
         }
 
-        /** App 回到前景時收掉擷取結束後留下的通知；擷取進行中（服務在前景）時不動。 */
-        fun clearKeptNotification(context: Context) {
+        /** App 回到前景時記下狀態並收掉擷取結束後留下的通知；擷取進行中（服務在前景）時不動通知。 */
+        fun onAppResumed(context: Context) {
+            appResumed = true
             if (running) return
             context.getSystemService(NotificationManager::class.java).cancel(NOTIFICATION_ID)
         }
@@ -248,7 +252,8 @@ class CaptureService : Service() {
             }
             else -> {
                 stoppedByDart = true
-                if (intent?.getBooleanExtra(EXTRA_KEEP_NOTIFICATION, false) == true) {
+                // 玩家已經回到 App 時不用再提示。
+                if (intent?.getBooleanExtra(EXTRA_KEEP_NOTIFICATION, false) == true && !appResumed) {
                     // 先脫離前景再重發：還是前景服務的通知時系統會強制維持常駐。
                     stopForeground(STOP_FOREGROUND_DETACH)
                     getSystemService(NotificationManager::class.java).notify(NOTIFICATION_ID, keptNotification())

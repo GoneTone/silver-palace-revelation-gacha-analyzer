@@ -73,6 +73,25 @@ final class LogAccessReady extends LogAccessOutcome {
   final Stream<bool> healthChanges;
 }
 
+/// release [ready]，最多等 [timeout]；逾時或出錯只記 warning 並回 false（視為沒有留著開）。
+///
+/// 斷線中的無線偵錯可能永遠等不到中斷連線的回應，呼叫端不能因此卡住。
+Future<bool> releaseBounded(
+  LogAccessReady ready, {
+  Duration timeout = const Duration(seconds: 10),
+}) async {
+  try {
+    return await ready.release().timeout(timeout);
+  } catch (e, st) {
+    LogAccessResolver._log.warning(
+      'log access release failed method=${ready.method.name}',
+      e,
+      st,
+    );
+    return false;
+  }
+}
+
 /// 沒有自動讀取方式。
 final class LogAccessBlocked extends LogAccessOutcome {
   /// 建立結果。

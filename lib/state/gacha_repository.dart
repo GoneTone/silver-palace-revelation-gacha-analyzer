@@ -892,19 +892,23 @@ class GachaRepository extends Notifier<GachaState> {
         _androidLog.info(
           'wireless debugging left on after a cancelled or interrupted wait',
         );
-        if (!ref.mounted || run != _updateRun) return;
-        final shown = state.progress;
-        if (_isUpdating) {
-          _wirelessLeftOn = true;
-        } else if (shown is UpdateCompleted &&
-            identical(shown, _runCompleted)) {
-          final patched = shown.withWirelessDebuggingLeftOn();
-          _runCompleted = patched;
-          state = state.copyWith(progress: patched);
-        }
+        _markWirelessLeftOnLater(run);
       }),
       'android teardown',
     );
+  }
+
+  /// 背景 release 晚到地回報無線偵錯留著開：更新 [run] 還在跑就交給完成畫面，已顯示完成就補上提示。
+  void _markWirelessLeftOnLater(int run) {
+    if (!ref.mounted || run != _updateRun) return;
+    final shown = state.progress;
+    if (_isUpdating) {
+      _wirelessLeftOn = true;
+    } else if (shown is UpdateCompleted && identical(shown, _runCompleted)) {
+      final patched = shown.withWirelessDebuggingLeftOn();
+      _runCompleted = patched;
+      state = state.copyWith(progress: patched);
+    }
   }
 
   /// 停掉 [starting] 的擷取（還在啟動時等它回來）再 release [ready]；回傳無線偵錯是否因沒有權限關而留著開。
@@ -924,26 +928,33 @@ class GachaRepository extends Notifier<GachaState> {
       _heldShells.add(ready);
       return false;
     }
-    var leftOn = await ready.release();
-    if (await _releaseHeldShells()) leftOn = true;
+    final leftOn = await ready.release();
+    _queueHeldShellsRelease();
     // 連上時可能順便補回授權，設定頁的配對狀態要重讀。
     if (ref.mounted) ref.invalidate(wirelessPairingStatusProvider);
     return leftOn;
   }
 
-  /// 已沒有待還原時 release [_heldShells]；回傳其中是否有無線偵錯因沒有權限關而留著開。
-  Future<bool> _releaseHeldShells() async {
-    if (_heldShells.isEmpty || _androidRestorePending()) return false;
+  /// 已沒有待還原時把 [_heldShells] 的 release 排進背景收尾。
+  ///
+  /// 保留的 shell 多半已經斷線，release 可能卡住，所以不讓這次更新等它，每個最多等 [releaseBounded] 的上限。
+  void _queueHeldShellsRelease() {
+    if (_heldShells.isEmpty || _androidRestorePending()) return;
     final held = [..._heldShells];
     _heldShells.clear();
     _androidLog.info(
       'releasing shells held for a proxy restore count=${held.length}',
     );
-    var leftOn = false;
-    for (final r in held) {
-      if (await r.release()) leftOn = true;
-    }
-    return leftOn;
+    final run = _updateRun;
+    _queueAndroidTeardown(() async {
+      var leftOn = false;
+      for (final r in held) {
+        if (await releaseBounded(r)) leftOn = true;
+      }
+      if (!leftOn) return;
+      _androidLog.info('wireless debugging left on after a held shell release');
+      _markWirelessLeftOnLater(run);
+    }(), 'held shell release');
   }
 
   /// 執行器是否還有代理待還原；provider 已被釋放時視為沒有。

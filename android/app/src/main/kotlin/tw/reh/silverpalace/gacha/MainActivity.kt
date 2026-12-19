@@ -22,7 +22,12 @@ class MainActivity : FlutterActivity() {
 
     override fun onResume() {
         super.onResume()
-        CaptureService.clearKeptNotification(this)
+        CaptureService.onAppResumed(this)
+    }
+
+    override fun onPause() {
+        CaptureService.appResumed = false
+        super.onPause()
     }
 
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
