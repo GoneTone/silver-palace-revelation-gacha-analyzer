@@ -195,6 +195,18 @@ void main() {
       expect(attemptedPorts, isEmpty);
     });
 
+    test('no connect port without permission reports it left on', () async {
+      platform
+        ..ports = []
+        ..adbWifiOn = true
+        ..canWriteSettings = false;
+      final r =
+          await resolver().resolve(forceDisableAfterUse: true)
+              as LogAccessBlocked;
+      expect(r.reason, LogAccessUnavailable.adbConnectFailed);
+      expect(r.wirelessLeftOn, isTrue);
+    });
+
     test('abort during the retry wait stops further attempts', () {
       fakeAsync((async) {
         connectable = false;

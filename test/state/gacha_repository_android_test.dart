@@ -789,6 +789,65 @@ void main() {
     },
   );
 
+  test('leftOn hint is not applied to a different completed result', () async {
+    await storeTokens();
+    rejectedPools = {'4001'};
+    final ready = _Ready(leftOn: true);
+    final releaseGate = ready.releaseGate = Completer<void>();
+    resolver.results.add(ready.outcome);
+    final (c, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+    await repo.cancelCapture();
+    await run;
+    repo.clearProgress();
+    rejectedPools = {};
+    await repo.update();
+    expect(progressOf(c), isA<UpdateCompleted>());
+
+    releaseGate.complete();
+    await repo.waitAndroidTeardown();
+    expect(
+      (progressOf(c)! as UpdateCompleted).wirelessDebuggingLeftOn,
+      isFalse,
+    );
+  });
+
+  test(
+    'abandoned start with a pending restore retries once and keeps the shell',
+    () async {
+      final ready = _Ready(events: events);
+      resolver.results.add(ready.outcome);
+      final gate = androidCapture.startGate = Completer<void>();
+      androidCapture.restorePending = true;
+      androidCapture.retryResults.add(false);
+      final (_, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => androidCapture.starts == 1);
+      await repo.cancelCapture();
+      await run;
+      gate.complete();
+      await repo.waitAndroidTeardown();
+      expect(androidCapture.retries, 1);
+      expect(ready.released, 0, reason: 'a later start needs a live shell');
+    },
+  );
+
+  test('abandoned start releases once the single retry restores', () async {
+    final ready = _Ready(events: events);
+    resolver.results.add(ready.outcome);
+    final gate = androidCapture.startGate = Completer<void>();
+    androidCapture.restorePending = true;
+    final (_, repo) = await setUpRepo();
+    final run = repo.update();
+    await waitUntil(() => androidCapture.starts == 1);
+    await repo.cancelCapture();
+    await run;
+    gate.complete();
+    await repo.waitAndroidTeardown();
+    expect(events, ['stop', 'retryRestore', 'release']);
+  });
+
   test('afterPairing passes forceDisableAfterUse', () async {
     resolver.results.add(_Ready().outcome);
     final (_, repo) = await setUpRepo();

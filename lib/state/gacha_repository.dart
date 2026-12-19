@@ -263,6 +263,8 @@ class GachaRepository extends Notifier<GachaState> {
     if (_isUpdating) return; // 防止重入
     _isUpdating = true;
     _cancelTriggered = false;
+    _updateRun++;
+    _runCompleted = null;
     _afterPairing = afterPairing && ref.read(isAndroidProvider);
     _androidWaitRan = false;
     _wirelessLeftOn = false;
@@ -321,6 +323,8 @@ class GachaRepository extends Notifier<GachaState> {
         ),
       );
     } finally {
+      final done = ref.mounted ? state.progress : null;
+      _runCompleted = done is UpdateCompleted ? done : null;
       await _disableWirelessIfPairingUnused();
       _activeCancellable?.client.close();
       _activeCancellable = null;
@@ -878,15 +882,22 @@ class GachaRepository extends Notifier<GachaState> {
     Future<CaptureSession>? starting,
     LogAccessReady ready,
   ) {
+    final run = _updateRun;
     _queueAndroidTeardown(
       _stopWatchThenRelease(starting, ready).then((leftOn) {
         if (!leftOn) return;
         _androidLog.info(
           'wireless debugging left on after a cancelled or interrupted wait',
         );
+        if (!ref.mounted || run != _updateRun) return;
         final shown = state.progress;
-        if (ref.mounted && shown is UpdateCompleted) {
-          state = state.copyWith(progress: shown.withWirelessDebuggingLeftOn());
+        if (_isUpdating) {
+          _wirelessLeftOn = true;
+        } else if (shown is UpdateCompleted &&
+            identical(shown, _runCompleted)) {
+          final patched = shown.withWirelessDebuggingLeftOn();
+          _runCompleted = patched;
+          state = state.copyWith(progress: patched);
         }
       }),
       'android teardown',
@@ -895,14 +906,18 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 停掉 [starting] 的擷取（還在啟動時等它回來）再 release [ready]；回傳無線偵錯是否因沒有權限關而留著開。
   ///
-  /// 擷取停下前就 release，停擷取（還原代理）要用的 shell 就沒了；[afterStop] 在停擷取之後、release 之前執行（等代理還原成功）。
+  /// 擷取停下前就 release，停擷取（還原代理）要用的 shell 就沒了；[afterStop] 在停擷取之後、release 之前執行（等代理還原成功）；沒給時改為只重試一次，仍失敗就不 release。
   Future<bool> _stopWatchThenRelease(
     Future<CaptureSession>? starting,
     LogAccessReady ready, {
     Future<void> Function()? afterStop,
   }) async {
-    await _stopWatch(starting);
-    await afterStop?.call();
+    final stopped = await _stopWatch(starting);
+    if (afterStop != null) {
+      await afterStop();
+    } else if (!await _restoreOnceForTeardown(stopped)) {
+      return false;
+    }
     final leftOn = await ready.release();
     // 連上時可能順便補回授權，設定頁的配對狀態要重讀。
     if (ref.mounted) ref.invalidate(wirelessPairingStatusProvider);
@@ -981,12 +996,35 @@ class GachaRepository extends Notifier<GachaState> {
   }
 
   /// 停掉 [starting] 的擷取（還在啟動時等它回來）；錯誤只記 warning，照樣往下 release。
-  Future<void> _stopWatch(Future<CaptureSession>? starting) async {
+  Future<CaptureSession?> _stopWatch(Future<CaptureSession>? starting) async {
     try {
-      await (await starting)?.stop();
+      final session = await starting;
+      await session?.stop();
+      return session;
     } catch (e, st) {
       _androidLog.warning('android capture stop failed', e, st);
+      return null;
     }
+  }
+
+  /// 沒有畫面可等的背景收尾：停擷取後代理仍待還原時只重試一次；回傳是否可以 release。
+  ///
+  /// 還是失敗就保留 shell（release 後下一次擷取會拿著失效的 shell 還原而啟動失敗）。
+  Future<bool> _restoreOnceForTeardown(CaptureSession? session) async {
+    final retry = session?.retryRestore;
+    if (retry == null || session?.restorePending?.call() != true) return true;
+    var ok = false;
+    try {
+      ok = await retry();
+    } catch (e, st) {
+      _androidLog.warning('proxy restore retry threw', e, st);
+    }
+    if (!ok) {
+      _androidLog.severe(
+        'proxy restore still pending after teardown retry, keeping the shell',
+      );
+    }
+    return ok;
   }
 
   /// 把 [creds] 存成 [playerId] 的卡池 token；寫檔失敗只記 log，不影響這次抓取。
@@ -1268,6 +1306,12 @@ class GachaRepository extends Notifier<GachaState> {
   ///
   /// root shell 與無線偵錯是共用的：下一次等待若搶先開始，晚到的 release 會關掉它剛拿到的 `su` 或剛打開的無線偵錯。
   Future<void>? _androidTeardown;
+
+  /// 更新流程的執行序號；背景收尾靠它確認結果還屬於這一次更新。
+  int _updateRun = 0;
+
+  /// 最近一次更新結束時顯示的 [UpdateCompleted]；背景 release 晚到時只在這個實例上補提示。
+  UpdateCompleted? _runCompleted;
 
   /// 待還原期間用來重試還原代理的函式；不在待還原時為 null。
   Future<bool> Function()? _restoreRetry;
