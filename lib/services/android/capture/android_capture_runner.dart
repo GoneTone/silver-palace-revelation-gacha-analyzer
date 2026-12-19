@@ -70,6 +70,7 @@ class AndroidCaptureRunner {
     required this.httpClient,
     this.appPackage = appPackageName,
     this.pollInterval = const Duration(seconds: 1),
+    this.blockedBurst = const Duration(seconds: 5),
     Future<CaptureProxy> Function({void Function()? onGachaBlocked})?
     startProxy,
     DateTime Function()? now,
@@ -91,6 +92,9 @@ class AndroidCaptureRunner {
 
   /// 監看迴圈兩輪之間的間隔（從上一輪結束起算）。
   final Duration pollInterval;
+
+  /// 抽卡網域被擋後連續讀畫面（不睡）的最長時間；錯誤頁要晚一點才畫出來。
+  final Duration blockedBurst;
 
   /// shell 連續失敗幾次就中止擷取。
   final int maxShellFailures;
@@ -238,6 +242,9 @@ class _RunningCapture {
   /// 睡眠之外（讀畫面中）收到喚醒要求；下一次 [_sleep] 立刻結束。
   bool _wakePending = false;
 
+  /// 連續讀畫面的截止時間；null 表示不在連讀中。
+  DateTime? _burstUntil;
+
   /// 這次擷取的通知文字，[_announce] 取提示文字用。
   late CaptureNotice _notice;
 
@@ -261,7 +268,7 @@ class _RunningCapture {
     _notice = notice;
     try {
       _original = await _carryOverOriginal(await _systemProxy.readCurrent());
-      _proxy = await _r._startProxy(onGachaBlocked: _wake);
+      _proxy = await _r._startProxy(onGachaBlocked: _onBlocked);
     } catch (e, st) {
       _log.warning('capture start failed at prepare', e, st);
       throw const CaptureFailure(CaptureFailureKind.startFailed);
@@ -488,6 +495,12 @@ class _RunningCapture {
     }
   }
 
+  /// 抽卡網域被擋：喚醒迴圈並（重新）開始連續讀畫面，直到讀到網址或逾 [AndroidCaptureRunner.blockedBurst]。
+  void _onBlocked() {
+    _burstUntil = _r._now().add(_r.blockedBurst);
+    _wake();
+  }
+
   /// 送出錯誤（每個會話最多一個）並停止監看；代理仍待 [stop] 還原。
   void _fail(CaptureFailureKind kind) {
     _halt();
@@ -515,8 +528,15 @@ class _RunningCapture {
   Future<void> _monitor() async {
     try {
       while (!_halted) {
-        await _round();
+        final found = await _round();
         if (_halted) break;
+        if (found) _burstUntil = null;
+        final until = _burstUntil;
+        if (until != null && _r._now().isBefore(until)) {
+          _wakePending = false;
+          continue;
+        }
+        _burstUntil = null;
         await _sleep();
       }
     } catch (e) {
@@ -533,8 +553,8 @@ class _RunningCapture {
     unawaited(_r.service.announce(_notice.poolReadText(poolId)));
   }
 
-  /// 一輪：執行監看指令、讀出網址、兌換新的 ticket。
-  Future<void> _round() async {
+  /// 一輪：執行監看指令、讀出網址、兌換新的 ticket；有讀到網址回 true。
+  Future<bool> _round() async {
     final String dump;
     try {
       dump = shellText(await _exec(monitorCommand));
@@ -549,7 +569,7 @@ class _RunningCapture {
       if (_shellFailures >= _r.maxShellFailures) {
         _fail(CaptureFailureKind.interrupted);
       }
-      return;
+      return false;
     }
     final urls = redirectUrlsFromDump(dump);
     if (urls == null) {
@@ -560,11 +580,11 @@ class _RunningCapture {
           'monitor output unparsable count=$_unparsableRounds length=${dump.length}',
         );
       }
-      return;
+      return false;
     }
     _unparsableRounds = 0;
     for (final url in urls) {
-      if (_halted) return;
+      if (_halted) return true;
       final ticket = ticketOf(url);
       final poolId = Uri.parse(url).queryParameters['pool_id'] ?? '-';
       if (ticket == null || ticket.isEmpty) {
@@ -602,5 +622,6 @@ class _RunningCapture {
           );
       }
     }
+    return urls.isNotEmpty;
   }
 }

@@ -250,6 +250,7 @@ class _Rig {
     Duration shellTimeout = const Duration(seconds: 15),
     Duration restoreTimeout = const Duration(seconds: 45),
     Duration pollInterval = const Duration(milliseconds: 1),
+    Duration blockedBurst = const Duration(seconds: 5),
     void Function()? onCancelRequested,
   }) {
     phone
@@ -260,6 +261,7 @@ class _Rig {
       service: service,
       httpClient: client,
       pollInterval: pollInterval,
+      blockedBurst: blockedBurst,
       maxShellFailures: maxShellFailures,
       shellTimeout: shellTimeout,
       restoreTimeout: restoreTimeout,
@@ -1179,6 +1181,46 @@ void main() {
     await t.phone.monitorReached(1);
     t.blocked!();
     await t.phone.monitorReached(2).timeout(const Duration(seconds: 5));
+    await session.stop();
+  });
+
+  test(
+    'after a block the monitor dumps back-to-back until a url shows',
+    () async {
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        pollInterval: const Duration(hours: 1),
+        rounds: [
+          Uint8List(0),
+          Uint8List(0),
+          Uint8List(0),
+          _dump([_url('t1')]),
+        ],
+      );
+      final session = await t.start();
+      await t.phone.monitorReached(1);
+      t.blocked!();
+      await t.phone.monitorReached(4).timeout(const Duration(seconds: 5));
+      await pumpEventQueue(times: 50);
+      expect(t.phone.monitorCalls, 4);
+      await session.stop();
+    },
+  );
+
+  test('the burst ends after its window and polling sleeps again', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+      blockedBurst: const Duration(milliseconds: 50),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    t.blocked!();
+    await t.phone.monitorReached(3).timeout(const Duration(seconds: 5));
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    final settled = t.phone.monitorCalls;
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    expect(t.phone.monitorCalls, settled);
     await session.stop();
   });
 
