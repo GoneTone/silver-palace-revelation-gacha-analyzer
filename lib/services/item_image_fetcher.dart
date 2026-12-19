@@ -145,8 +145,9 @@ class ItemImageFetcher {
     }
   }
 
-  /// 抓 [lang]（App 語言碼）搜尋索引裡的角色稱號 → 4 位數角色編號；同一稱號對到
-  /// 多個角色時剔除（例如男女主角共用的稱號）。任何一步失敗回 null。
+  /// 抓 [lang]（App 語言碼）搜尋索引裡的角色稱號 → 4 位數角色編號。摘要每一段都當候選
+  /// （稱號不一定在固定位置）；同一段對到多個角色時剔除（男女主角共用的稱號，以及元素、
+  /// 定位、星等這類通用字）。任何一步失敗回 null。
   Future<Map<String, int>?> fetchCharacterTitles({
     required String lang,
     required http.Client client,
@@ -173,9 +174,10 @@ class ItemImageFetcher {
         final id = row[1];
         final summary = row[3];
         if (id is! int || summary is! String) continue;
-        final title = summary.split(' · ').last.trim();
-        if (title.isEmpty) continue;
-        (ids[title] ??= {}).add(id);
+        for (final segment in summary.split(' · ')) {
+          final key = segment.trim();
+          if (key.isNotEmpty) (ids[key] ??= {}).add(id);
+        }
       }
       final titles = {
         for (final e in ids.entries)

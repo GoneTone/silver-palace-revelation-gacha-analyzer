@@ -235,7 +235,7 @@ void main() {
     });
 
     test(
-      'fetchCharacterTitles maps the last summary segment to the character number',
+      'fetchCharacterTitles maps a unique title to the character number',
       () async {
         final titles = await ItemImageFetcher().fetchCharacterTitles(
           lang: 'en',
@@ -244,8 +244,35 @@ void main() {
         expect(titles!['Cinderella'], 1501);
         expect(titles['Doctor'], 1003);
         expect(titles.containsKey('Detective'), isFalse); // 1001、1002 同稱號
+        // 角色共用的元素、定位、星等不能當稱號。
+        expect(titles.containsKey('5★'), isFalse);
+        expect(titles.containsKey('Hero'), isFalse);
       },
     );
+
+    test('fetchCharacterTitles finds the title wherever it sits', () async {
+      String row(int id, String summary) =>
+          '[0, $id, "n$id", "$summary", 5, "", "x.webp"]';
+      final search =
+          '{"v": "1", "m": ["characters"], "r": ['
+          '${row(1501, '燃燒 · 兇手 · 5★ · 灰姑娘 · 俱焚之車')}, '
+          '${row(1001, '重力 · 英雄 · 5★ · 偵探 · 劍')}, '
+          '${row(1002, '重力 · 英雄 · 5★ · 偵探 · 盾')}]}';
+      final titles = await ItemImageFetcher().fetchCharacterTitles(
+        lang: 'en',
+        client: _spClient(
+          overrides: {
+            '/search/index-en.e5423cc4.json': () => _utf8Response(search),
+          },
+        ),
+      );
+      expect(titles!['灰姑娘'], 1501);
+      expect(titles['俱焚之車'], 1501); // 只屬於單一角色的武器名，無害
+      expect(titles.containsKey('偵探'), isFalse);
+      expect(titles.containsKey('燃燒'), isTrue); // 此資料裡只有 1501 是燃燒
+      expect(titles.containsKey('5★'), isFalse);
+      expect(titles.containsKey('英雄'), isFalse);
+    });
 
     test('fetchItemPage returns the page html and null on non-2xx', () async {
       final fetcher = ItemImageFetcher();
