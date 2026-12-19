@@ -1416,5 +1416,10 @@
   "actionSave": "저장",
   "settingsLogsShare": "로그 공유",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "지난 캡처가 정상적으로 종료되지 않았습니다",
+  "proxyResidueBody": "휴대폰의 프록시 설정이 복원되지 않아 다른 앱이 연결되지 않을 수 있습니다. 「복원」을 누르면 root 또는 무선 디버깅으로 원래 값으로 되돌립니다.",
+  "proxyResidueRestore": "복원",
+  "proxyResidueLater": "나중에",
+  "proxyResidueFailed": "복원할 수 없습니다. 무선 디버깅이 켜져 있는지 확인한 후 다시 시도해 주세요. Wi‑Fi 설정에서 프록시를 「없음」으로 바꿀 수도 있습니다."
 }

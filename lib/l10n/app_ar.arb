@@ -1416,5 +1416,10 @@
   "actionSave": "حفظ",
   "settingsLogsShare": "مشاركة السجلات",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "لم تنتهِ آخر عملية التقاط بشكل صحيح",
+  "proxyResidueBody": "لم تتم استعادة إعداد الوكيل (Proxy) في الهاتف، لذا قد لا تتمكن التطبيقات الأخرى من الاتصال. سيعيده «استعادة» إلى قيمته الأصلية باستخدام root أو تصحيح الأخطاء اللاسلكي.",
+  "proxyResidueRestore": "استعادة",
+  "proxyResidueLater": "لاحقًا",
+  "proxyResidueFailed": "تعذّرت الاستعادة. تأكد من تفعيل تصحيح الأخطاء اللاسلكي ثم حاول مرة أخرى. يمكنك أيضًا ضبط الوكيل على «بدون» من إعدادات Wi‑Fi."
 }

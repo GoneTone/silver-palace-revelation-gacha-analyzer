@@ -1,0 +1,121 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/proxy_residue.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_proxy_residue.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/proxy_residue_dialog.dart';
+
+/// 待還原的假標記。
+const _residue = ProxyResidue(port: 40123, original: null);
+
+/// 用 [restorer] 取代 shell 還原，開啟對話框。
+Future<void> _open(
+  WidgetTester tester,
+  Future<bool> Function(ProxyResidue) restorer, {
+  Size size = const Size(360, 640),
+  Locale locale = const Locale('zh'),
+}) async {
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.reset);
+  await tester.pumpWidget(
+    ProviderScope(
+      overrides: [proxyResidueRestorerProvider.overrideWithValue(restorer)],
+      child: MaterialApp(
+        theme: buildDarkTheme(),
+        localizationsDelegates: appLocalizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: locale,
+        home: Builder(
+          builder: (context) => TextButton(
+            onPressed: () => showProxyResidueDialog(context, _residue),
+            child: const Text('open'),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.tap(find.text('open'));
+  await tester.pumpAndSettle();
+}
+
+void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  testWidgets('restore uses a shell and closes on success', (tester) async {
+    final gate = Completer<bool>();
+    ProxyResidue? received;
+    await _open(tester, (r) {
+      received = r;
+      return gate.future;
+    });
+    await tester.tap(find.text('還原'));
+    await tester.pump();
+    expect(received, _residue);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.byType(AppDialogCloseButton), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pump();
+    expect(find.text('上次擷取沒有正常結束'), findsOneWidget);
+
+    gate.complete(true);
+    await tester.pumpAndSettle();
+    expect(find.text('上次擷取沒有正常結束'), findsNothing);
+  });
+
+  testWidgets('failed restore shows the hint with retry and close', (
+    tester,
+  ) async {
+    var ok = false;
+    await _open(tester, (_) async => ok);
+    await tester.tap(find.text('還原'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('無法還原'), findsOneWidget);
+    expect(find.text('重試'), findsOneWidget);
+    expect(find.text('關閉'), findsOneWidget);
+
+    ok = true;
+    await tester.tap(find.text('重試'));
+    await tester.pumpAndSettle();
+    expect(find.text('上次擷取沒有正常結束'), findsNothing);
+  });
+
+  testWidgets('later keeps the marker', (tester) async {
+    await ProxyResidueStore.save(_residue);
+    var called = false;
+    await _open(tester, (_) async => called = true);
+    await tester.tap(find.text('稍後'));
+    await tester.pumpAndSettle();
+    expect(find.text('上次擷取沒有正常結束'), findsNothing);
+    expect(called, isFalse);
+    expect(await ProxyResidueStore.load(), isNotNull);
+  });
+
+  for (final (name, size) in [
+    ('portrait phone', const Size(360, 640)),
+    ('landscape phone', const Size(873, 393)),
+    ('desktop', const Size(1280, 800)),
+  ]) {
+    for (final locale in const [Locale('zh'), Locale('de')]) {
+      testWidgets('$name $locale fits without overflow in every state', (
+        tester,
+      ) async {
+        await _open(tester, (_) async => false, size: size, locale: locale);
+        expect(tester.takeException(), isNull);
+        await tester.tap(find.byType(FilledButton));
+        await tester.pumpAndSettle();
+        expect(tester.takeException(), isNull);
+        final dialog = tester.getRect(find.byType(AlertDialog));
+        expect(dialog.bottom, lessThanOrEqualTo(size.height));
+        expect(dialog.right, lessThanOrEqualTo(size.width));
+      });
+    }
+  }
+}

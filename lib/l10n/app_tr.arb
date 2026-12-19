@@ -1416,5 +1416,10 @@
   "actionSave": "Kaydet",
   "settingsLogsShare": "Günlükleri paylaş",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Son yakalama düzgün sonlanmadı",
+  "proxyResidueBody": "Telefonun proxy ayarı geri alınmadı, bu yüzden diğer uygulamalar bağlanamayabilir. «Geri yükle», root veya kablosuz hata ayıklama ile ayarı özgün değerine döndürür.",
+  "proxyResidueRestore": "Geri yükle",
+  "proxyResidueLater": "Sonra",
+  "proxyResidueFailed": "Geri yüklenemedi. Kablosuz hata ayıklamanın açık olduğundan emin olup tekrar deneyin. Proxy'yi Wi‑Fi ayarlarında «Yok» olarak da ayarlayabilirsiniz."
 }

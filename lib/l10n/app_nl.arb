@@ -1416,5 +1416,10 @@
   "actionSave": "Opslaan",
   "settingsLogsShare": "Logs delen",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "De laatste opname is niet goed beëindigd",
+  "proxyResidueBody": "De proxy-instelling van de telefoon is niet hersteld, dus andere apps kunnen mogelijk geen verbinding maken. Met ‘Herstellen’ zet je hem via root of draadloos foutopsporen terug naar de oorspronkelijke waarde.",
+  "proxyResidueRestore": "Herstellen",
+  "proxyResidueLater": "Later",
+  "proxyResidueFailed": "Herstellen is mislukt. Controleer of draadloos foutopsporen aanstaat en probeer het opnieuw. Je kunt de proxy ook op ‘Geen’ zetten in de wifi-instellingen."
 }

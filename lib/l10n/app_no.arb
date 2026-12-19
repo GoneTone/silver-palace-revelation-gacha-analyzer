@@ -1416,5 +1416,10 @@
   "actionSave": "Lagre",
   "settingsLogsShare": "Del logger",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Forrige opptak ble ikke avsluttet riktig",
+  "proxyResidueBody": "Telefonens proxy-innstilling er ikke gjenopprettet, så andre apper kan miste tilkoblingen. «Gjenopprett» setter den tilbake til opprinnelig verdi via root eller trådløs feilsøking.",
+  "proxyResidueRestore": "Gjenopprett",
+  "proxyResidueLater": "Senere",
+  "proxyResidueFailed": "Kunne ikke gjenopprette. Sjekk at trådløs feilsøking er slått på, og prøv igjen. Du kan også sette proxy til «Ingen» i Wi‑Fi-innstillingene."
 }

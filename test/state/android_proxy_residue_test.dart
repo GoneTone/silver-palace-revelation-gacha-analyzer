@@ -1,0 +1,171 @@
+import 'dart:convert';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/proxy_residue.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/system_proxy.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_proxy_residue.dart';
+
+/// 回傳預先排好結果的 resolver 替身。
+class _FakeResolver extends LogAccessResolver {
+  /// 建立替身；父類別的依賴都不會被用到。
+  _FakeResolver(this.outcome)
+    : super(
+        platform: LogAccessPlatform(),
+        root: RootShell(),
+        keyStore: AdbKeyStore(),
+        makeConnector: (_) => throw UnimplementedError(),
+      );
+
+  /// 每次 resolve 的結果。
+  final LogAccessOutcome outcome;
+
+  @override
+  Future<LogAccessOutcome> resolve({
+    LogAccessMethod? preferred,
+    bool forceDisableAfterUse = false,
+    Future<void>? abort,
+  }) async => outcome;
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel(CaptureServicePlatform.channelName);
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  const residue = ProxyResidue(port: 40123, original: '1.2.3.4:8080');
+
+  /// 假系統代理值（`null` 表示沒設定）。
+  String? systemProxy = '127.0.0.1:40123';
+
+  /// 是否有 `WRITE_SECURE_SETTINGS`。
+  var canWrite = true;
+
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
+    systemProxy = '127.0.0.1:40123';
+    canWrite = true;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      switch (call.method) {
+        case 'readGlobalProxy':
+          return systemProxy;
+        case 'writeGlobalProxy':
+          if (!canWrite) return false;
+          systemProxy = (call.arguments as Map)['value'] as String?;
+          return true;
+      }
+      return null;
+    });
+  });
+  tearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+  /// 取得測試用的 [ProviderContainer]。
+  ProviderContainer container({List<Override> overrides = const []}) {
+    final c = ProviderContainer(overrides: overrides);
+    addTearDown(c.dispose);
+    return c;
+  }
+
+  test('no marker is no residue', () async {
+    final c = container();
+    expect(await c.read(proxyResidueCheckProvider.future), isA<NoResidue>());
+  });
+
+  test('residue changed by the player only clears the marker', () async {
+    await ProxyResidueStore.save(residue);
+    systemProxy = '9.9.9.9:3128';
+    final c = container();
+    expect(
+      await c.read(proxyResidueCheckProvider.future),
+      isA<ResidueCleared>(),
+    );
+    expect(systemProxy, '9.9.9.9:3128');
+    expect(await ProxyResidueStore.load(), isNull);
+  });
+
+  test(
+    'residue still pointing at us is restored with the setting permission',
+    () async {
+      await ProxyResidueStore.save(residue);
+      final c = container();
+      expect(
+        await c.read(proxyResidueCheckProvider.future),
+        isA<ResidueRestored>(),
+      );
+      expect(systemProxy, '1.2.3.4:8080');
+      expect(await ProxyResidueStore.load(), isNull);
+    },
+  );
+
+  test('no permission asks before restoring with a shell', () async {
+    await ProxyResidueStore.save(residue);
+    canWrite = false;
+    final c = container();
+    final check = await c.read(proxyResidueCheckProvider.future);
+    expect(check, isA<ResidueNeedsShell>());
+    expect((check as ResidueNeedsShell).residue.port, 40123);
+    expect(systemProxy, '127.0.0.1:40123');
+    expect(await ProxyResidueStore.load(), isNotNull);
+  });
+
+  group('restore with a shell', () {
+    /// 假手機 shell 與其收到的指令。
+    final commands = <String>[];
+    var released = 0;
+
+    LogAccessReady ready() => LogAccessReady(
+      exec: (command) async {
+        commands.add(command);
+        if (command == getProxyCommand) return utf8.encode('$systemProxy');
+        systemProxy = '1.2.3.4:8080';
+        return Uint8List(0);
+      },
+      method: LogAccessMethod.root,
+      release: () async {
+        released++;
+        return false;
+      },
+    );
+
+    setUp(() {
+      commands.clear();
+      released = 0;
+    });
+
+    test('restores, clears the marker and releases the shell', () async {
+      await ProxyResidueStore.save(residue);
+      final c = container(
+        overrides: [
+          logAccessResolverProvider.overrideWithValue(_FakeResolver(ready())),
+        ],
+      );
+      expect(await c.read(proxyResidueRestorerProvider)(residue), isTrue);
+      expect(systemProxy, '1.2.3.4:8080');
+      expect(await ProxyResidueStore.load(), isNull);
+      expect(released, 1);
+    });
+
+    test('blocked keeps the marker', () async {
+      await ProxyResidueStore.save(residue);
+      final c = container(
+        overrides: [
+          logAccessResolverProvider.overrideWithValue(
+            _FakeResolver(
+              const LogAccessBlocked(LogAccessUnavailable.unsupported),
+            ),
+          ),
+        ],
+      );
+      expect(await c.read(proxyResidueRestorerProvider)(residue), isFalse);
+      expect(await ProxyResidueStore.load(), isNotNull);
+    });
+  });
+}

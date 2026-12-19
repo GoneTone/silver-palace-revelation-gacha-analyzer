@@ -1416,5 +1416,10 @@
   "actionSave": "Stoor",
   "settingsLogsShare": "Deel logs",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Die laaste vaslegging het nie behoorlik geëindig nie",
+  "proxyResidueBody": "Die foon se proxy-instelling is nie herstel nie, so ander toepassings kan dalk nie koppel nie. «Herstel» verander dit terug na die oorspronklike waarde met root of draadlose ontfouting.",
+  "proxyResidueRestore": "Herstel",
+  "proxyResidueLater": "Later",
+  "proxyResidueFailed": "Kon nie herstel nie. Maak seker draadlose ontfouting is aan en probeer weer. Jy kan ook die proxy op «Geen» stel in die Wi‑Fi-instellings."
 }

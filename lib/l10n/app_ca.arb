@@ -1416,5 +1416,10 @@
   "actionSave": "Desa",
   "settingsLogsShare": "Comparteix els registres",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "L'última captura no ha acabat correctament",
+  "proxyResidueBody": "El paràmetre de proxy del telèfon no s'ha restaurat, així que és possible que altres aplicacions no es puguin connectar. «Restaura» el torna al valor original amb root o depuració sense fil.",
+  "proxyResidueRestore": "Restaura",
+  "proxyResidueLater": "Més tard",
+  "proxyResidueFailed": "No s'ha pogut restaurar. Comprova que la depuració sense fil estigui activada i torna-ho a provar. També pots posar el proxy a «Cap» als paràmetres de Wi‑Fi."
 }

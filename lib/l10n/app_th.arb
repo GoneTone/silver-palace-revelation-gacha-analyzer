@@ -1416,5 +1416,10 @@
   "actionSave": "บันทึก",
   "settingsLogsShare": "แชร์ล็อก",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "การจับข้อมูลครั้งล่าสุดไม่ได้สิ้นสุดอย่างถูกต้อง",
+  "proxyResidueBody": "การตั้งค่าพร็อกซีของโทรศัพท์ยังไม่ถูกคืนค่า แอปอื่นอาจเชื่อมต่อไม่ได้ การกด「คืนค่า」จะใช้ root หรือการดีบักผ่านไร้สายเปลี่ยนกลับเป็นค่าเดิม",
+  "proxyResidueRestore": "คืนค่า",
+  "proxyResidueLater": "ภายหลัง",
+  "proxyResidueFailed": "คืนค่าไม่สำเร็จ โปรดตรวจสอบว่าเปิดการดีบักผ่านไร้สายแล้วลองอีกครั้ง หรือตั้งพร็อกซีเป็น「ไม่มี」ในการตั้งค่า Wi‑Fi"
 }

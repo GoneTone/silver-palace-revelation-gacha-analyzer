@@ -76,6 +76,37 @@ class CaptureService : Service() {
         @Volatile var running = false
             private set
 
+        /** 讀取系統的全域代理（`Settings.Global.HTTP_PROXY`），不需權限；沒設定時為 null。 */
+        fun readGlobalProxy(context: Context): String? =
+            Settings.Global.getString(context.contentResolver, HTTP_PROXY)
+
+        /**
+         * 把全域代理寫成 [value]（null 表示清除：先設 `:0` 讓 App 立刻放掉代理再刪除）。
+         * 沒有 `WRITE_SECURE_SETTINGS` 或寫入被拒絕時記 warning 並回 false。
+         */
+        fun writeGlobalProxy(context: Context, value: String?): Boolean {
+            if (context.checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED) {
+                Log.w(TAG, "writing system proxy skipped: WRITE_SECURE_SETTINGS is not granted")
+                return false
+            }
+            return try {
+                val resolver = context.contentResolver
+                if (value != null) {
+                    Settings.Global.putString(resolver, HTTP_PROXY, value)
+                } else {
+                    Settings.Global.putString(resolver, HTTP_PROXY, ":0")
+                    Settings.Global.putString(resolver, HTTP_PROXY, null)
+                }
+                true
+            } catch (e: SecurityException) {
+                Log.w(TAG, "writing system proxy was denied", e)
+                false
+            } catch (e: Exception) {
+                Log.w(TAG, "writing system proxy failed", e)
+                false
+            }
+        }
+
         /** 啟動前景服務並顯示通知。 */
         fun start(
             context: Context,
@@ -270,24 +301,9 @@ class CaptureService : Service() {
 
     /** 系統的代理仍指向本機代理時寫回原值；沒有 `WRITE_SECURE_SETTINGS` 或寫入被拒絕就略過。 */
     private fun restoreProxyIfStillOurs() {
-        try {
-            if (!proxyStillOurs()) return
-            if (checkSelfPermission(Manifest.permission.WRITE_SECURE_SETTINGS) != PackageManager.PERMISSION_GRANTED) {
-                Log.w(TAG, "proxy still points at the local proxy but WRITE_SECURE_SETTINGS is not granted")
-                return
-            }
-            val original = originalProxy
-            if (original != null) {
-                Settings.Global.putString(contentResolver, HTTP_PROXY, original)
-            } else {
-                Settings.Global.putString(contentResolver, HTTP_PROXY, ":0")
-                Settings.Global.putString(contentResolver, HTTP_PROXY, null)
-            }
-            Log.i(TAG, "restored system proxy on service destroy originalProxySet=${original != null}")
-        } catch (e: SecurityException) {
-            Log.w(TAG, "restoring system proxy was denied", e)
-        } catch (e: Exception) {
-            Log.w(TAG, "restoring system proxy failed", e)
+        if (!proxyStillOurs()) return
+        if (writeGlobalProxy(this, originalProxy)) {
+            Log.i(TAG, "restored system proxy on service destroy originalProxySet=${originalProxy != null}")
         }
     }
 

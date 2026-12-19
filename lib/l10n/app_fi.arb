@@ -1416,5 +1416,10 @@
   "actionSave": "Tallenna",
   "settingsLogsShare": "Jaa lokit",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Edellinen tallennus ei päättynyt oikein",
+  "proxyResidueBody": "Puhelimen välityspalvelinasetusta ei ole palautettu, joten muut sovellukset eivät välttämättä saa yhteyttä. ”Palauta” muuttaa sen takaisin alkuperäiseen arvoon rootin tai langattoman virheenkorjauksen avulla.",
+  "proxyResidueRestore": "Palauta",
+  "proxyResidueLater": "Myöhemmin",
+  "proxyResidueFailed": "Palautus epäonnistui. Varmista, että langaton virheenkorjaus on päällä, ja yritä uudelleen. Voit myös asettaa välityspalvelimeksi ”Ei mitään” Wi‑Fi-asetuksissa."
 }

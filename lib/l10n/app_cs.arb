@@ -1416,5 +1416,10 @@
   "actionSave": "Uložit",
   "settingsLogsShare": "Sdílet logy",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Poslední zachytávání neskončilo správně",
+  "proxyResidueBody": "Nastavení proxy v telefonu nebylo obnoveno, takže se ostatní aplikace nemusí připojit. „Obnovit“ vrátí původní hodnotu přes root nebo bezdrátové ladění.",
+  "proxyResidueRestore": "Obnovit",
+  "proxyResidueLater": "Později",
+  "proxyResidueFailed": "Obnovení se nepodařilo. Zkontrolujte, že je zapnuté bezdrátové ladění, a zkuste to znovu. Proxy můžete také nastavit na „Žádné“ v nastavení Wi‑Fi."
 }

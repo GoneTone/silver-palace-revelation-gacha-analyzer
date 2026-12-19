@@ -1412,5 +1412,10 @@
   "actionSave": "保存",
   "settingsLogsShare": "分享日志",
   "androidUpdateUnavailableTitle": "无法在手机上获取记录",
-  "androidUpdateUnavailableBody": "由于技术限制，Android 版目前无法自动获取破幕记录：游戏在手机上不会留下记录页的网址，记录页的链接也只能使用一次。请在电脑版获取记录后，通过云同步在手机上查看。"
+  "androidUpdateUnavailableBody": "由于技术限制，Android 版目前无法自动获取破幕记录：游戏在手机上不会留下记录页的网址，记录页的链接也只能使用一次。请在电脑版获取记录后，通过云同步在手机上查看。",
+  "proxyResidueTitle": "上次抓取没有正常结束",
+  "proxyResidueBody": "手机的代理设置还没还原，其他 App 可能无法联网。点「还原」会用 root 或无线调试把它改回原来的值。",
+  "proxyResidueRestore": "还原",
+  "proxyResidueLater": "稍后",
+  "proxyResidueFailed": "无法还原，请确认无线调试已开启后再试一次。也可以到 Wi‑Fi 设置把代理改成「无」。"
 }

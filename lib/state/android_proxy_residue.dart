@@ -1,0 +1,112 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logging/logging.dart';
+
+import '../services/android/capture/capture_service_platform.dart';
+import '../services/android/capture/proxy_residue.dart';
+import '../services/android/capture/system_proxy.dart';
+import '../services/android/log_access_resolver.dart';
+import 'settings.dart';
+
+/// 啟動時檢查並還原代理殘留的記錄器。
+final _log = Logger('app.startup');
+
+/// 啟動時檢查代理殘留的結果。
+sealed class ProxyResidueCheck {
+  /// 建立結果。
+  const ProxyResidueCheck();
+}
+
+/// 沒有殘留標記。
+final class NoResidue extends ProxyResidueCheck {
+  /// 建立結果。
+  const NoResidue();
+}
+
+/// 有標記，但系統代理已不是本機代理（已還原或被玩家改過）；只清掉標記。
+final class ResidueCleared extends ProxyResidueCheck {
+  /// 建立結果。
+  const ResidueCleared();
+}
+
+/// 系統代理仍指向本機代理，已用設定權限還原。
+final class ResidueRestored extends ProxyResidueCheck {
+  /// 建立結果。
+  const ResidueRestored();
+}
+
+/// 系統代理仍指向本機代理，且沒有設定權限，需要玩家同意後用 shell 還原。
+final class ResidueNeedsShell extends ProxyResidueCheck {
+  /// 建立結果。
+  const ResidueNeedsShell(this.residue);
+
+  /// 待還原的標記。
+  final ProxyResidue residue;
+}
+
+/// 檢查上次擷取有沒有留下代理：能用設定權限還原就直接還原，否則回報需要 shell。
+Future<ProxyResidueCheck> checkProxyResidue(Ref ref) async {
+  final r = await ProxyResidueStore.load();
+  if (r == null) return const NoResidue();
+  try {
+    final current = parseProxyValue(
+      await CaptureServicePlatform.readGlobalProxy() ?? '',
+    );
+    if (current != '127.0.0.1:${r.port}') {
+      await ProxyResidueStore.clear();
+      _log.info('proxy residue found port=${r.port} action=cleared');
+      return const ResidueCleared();
+    }
+    if (await CaptureServicePlatform.writeGlobalProxy(r.original)) {
+      final after = parseProxyValue(
+        await CaptureServicePlatform.readGlobalProxy() ?? '',
+      );
+      if (after == r.original) {
+        await ProxyResidueStore.clear();
+        _log.info('proxy residue found port=${r.port} action=restored');
+        return const ResidueRestored();
+      }
+    }
+  } catch (e, st) {
+    _log.warning('proxy residue check failed port=${r.port}', e, st);
+  }
+  _log.info('proxy residue found port=${r.port} action=needs-shell');
+  return ResidueNeedsShell(r);
+}
+
+/// 啟動時的殘留檢查結果。
+final proxyResidueCheckProvider = FutureProvider<ProxyResidueCheck>(
+  checkProxyResidue,
+);
+
+/// 用 shell 還原殘留代理的函式，讓對話框（只有 `WidgetRef`）也能呼叫 [restoreProxyResidueWithShell]。
+final proxyResidueRestorerProvider =
+    Provider<Future<bool> Function(ProxyResidue)>(
+      (ref) =>
+          (r) => restoreProxyResidueWithShell(ref, r),
+    );
+
+/// 用 root 或無線偵錯的 shell 還原 [r]；成功才清標記，被擋住或失敗回 false。
+Future<bool> restoreProxyResidueWithShell(Ref ref, ProxyResidue r) async {
+  final outcome = await ref
+      .read(logAccessResolverProvider)
+      .resolve(preferred: ref.read(settingsProvider).logAccessMethod);
+  if (outcome is! LogAccessReady) {
+    _log.warning('proxy residue restore blocked port=${r.port}');
+    return false;
+  }
+  try {
+    final restored = await SystemProxyController(
+      outcome.exec,
+    ).restoreIfOurs(r.port, r.original);
+    if (restored) {
+      await ProxyResidueStore.clear();
+      _log.info('proxy residue restored with shell port=${r.port}');
+    }
+    return restored;
+  } catch (e, st) {
+    _log.warning('proxy residue restore failed port=${r.port}', e, st);
+    return false;
+  } finally {
+    await outcome.release();
+  }
+}

@@ -1416,5 +1416,10 @@
   "actionSave": "Lưu",
   "settingsLogsShare": "Chia sẻ log",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Lần chặn bắt gần nhất chưa kết thúc đúng cách",
+  "proxyResidueBody": "Cài đặt proxy của điện thoại chưa được khôi phục nên các ứng dụng khác có thể không kết nối được. Nhấn «Khôi phục» sẽ dùng root hoặc gỡ lỗi không dây để đổi về giá trị ban đầu.",
+  "proxyResidueRestore": "Khôi phục",
+  "proxyResidueLater": "Để sau",
+  "proxyResidueFailed": "Không thể khôi phục. Hãy kiểm tra gỡ lỗi không dây đã bật rồi thử lại. Bạn cũng có thể đặt proxy thành «Không» trong cài đặt Wi‑Fi."
 }

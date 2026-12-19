@@ -1416,5 +1416,10 @@
   "actionSave": "Save",
   "settingsLogsShare": "Share logs",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "The last capture didn't end properly",
+  "proxyResidueBody": "The phone's proxy setting hasn't been restored, so other apps may not be able to connect. Tapping Restore uses root or wireless debugging to change it back to its original value.",
+  "proxyResidueRestore": "Restore",
+  "proxyResidueLater": "Later",
+  "proxyResidueFailed": "Couldn't restore. Make sure wireless debugging is turned on and try again. You can also set the proxy to \"None\" in the Wi‑Fi settings."
 }

@@ -1416,5 +1416,10 @@
   "actionSave": "Spara",
   "settingsLogsShare": "Dela loggar",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Den senaste inspelningen avslutades inte korrekt",
+  "proxyResidueBody": "Telefonens proxyinställning har inte återställts, så andra appar kanske inte kan ansluta. ”Återställ” ändrar tillbaka den till det ursprungliga värdet via root eller trådlös felsökning.",
+  "proxyResidueRestore": "Återställ",
+  "proxyResidueLater": "Senare",
+  "proxyResidueFailed": "Det gick inte att återställa. Kontrollera att trådlös felsökning är på och försök igen. Du kan också ställa in proxyn på ”Ingen” i Wi‑Fi-inställningarna."
 }

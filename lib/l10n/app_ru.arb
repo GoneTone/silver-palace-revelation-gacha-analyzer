@@ -1416,5 +1416,10 @@
   "actionSave": "Сохранить",
   "settingsLogsShare": "Поделиться журналами",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Прошлый перехват завершился некорректно",
+  "proxyResidueBody": "Настройка прокси на телефоне не восстановлена, поэтому другие приложения могут не подключаться. «Восстановить» вернёт исходное значение через root или беспроводную отладку.",
+  "proxyResidueRestore": "Восстановить",
+  "proxyResidueLater": "Позже",
+  "proxyResidueFailed": "Не удалось восстановить. Убедитесь, что беспроводная отладка включена, и повторите попытку. Также можно выбрать для прокси «Нет» в настройках Wi‑Fi."
 }

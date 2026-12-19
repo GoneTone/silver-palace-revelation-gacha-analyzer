@@ -10,6 +10,7 @@ import '../log_access_resolver.dart';
 import 'capture_proxy.dart';
 import 'capture_service_platform.dart';
 import 'error_page_reader.dart';
+import 'proxy_residue.dart';
 import 'redirect_redeemer.dart';
 import '../shell_exec.dart';
 import 'system_proxy.dart';
@@ -262,6 +263,7 @@ class _RunningCapture {
         _fail(CaptureFailureKind.interrupted);
     _r.service.onCancelRequested = _onCancelRequested = () =>
         _r.onCancelRequested?.call();
+    await _saveResidue(port);
     _applyAttempted = true;
     try {
       await _systemProxy.apply(port);
@@ -272,6 +274,26 @@ class _RunningCapture {
     await _startWatchdog();
     _log.info('capture started port=$port');
     _loop = _monitor();
+  }
+
+  /// 改代理之前先存殘留標記，設定到一半被殺也有標記；存不下來只記 log，擷取照常進行。
+  Future<void> _saveResidue(int port) async {
+    try {
+      await ProxyResidueStore.save(
+        ProxyResidue(port: port, original: _original),
+      );
+    } catch (e, st) {
+      _log.warning('save proxy residue failed port=$port', e, st);
+    }
+  }
+
+  /// 確認代理已還原後清掉殘留標記；清不掉只記 log。
+  Future<void> _clearResidue() async {
+    try {
+      await ProxyResidueStore.clear();
+    } catch (e, st) {
+      _log.warning('clear proxy residue failed', e, st);
+    }
   }
 
   /// 啟動看門狗；失敗只記 log，不影響呼叫端。
@@ -357,11 +379,16 @@ class _RunningCapture {
     return true;
   }
 
-  /// 代理仍指向本機代理就還原並確認；沒改過代理或已不是本機代理都算成功，失敗回 false。
+  /// 代理仍指向本機代理就還原並確認；沒改過代理或已不是本機代理都算成功（並清殘留標記），失敗回 false。
   Future<bool> _restore() async {
     if (!_applyAttempted) return true;
     try {
-      return await _restoreProxy.restoreIfOurs(_proxy!.port, _original);
+      final restored = await _restoreProxy.restoreIfOurs(
+        _proxy!.port,
+        _original,
+      );
+      if (restored) await _clearResidue();
+      return restored;
     } catch (e, st) {
       _log.warning('restore proxy failed port=${_proxy?.port}', e, st);
       return false;

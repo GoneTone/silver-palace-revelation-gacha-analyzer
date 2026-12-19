@@ -9,6 +9,7 @@ import 'package:go_router/go_router.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_proxy_residue.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/app_release.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/cloud_sync.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
@@ -17,6 +18,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/review_prompt.dart
 import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/new_version_dialog.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/proxy_residue_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_type_icons.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/last_updated_label.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/team_links_bar.dart';
@@ -105,8 +107,16 @@ class _AppShellState extends ConsumerState<AppShell> {
       unawaited(ref.read(cloudSyncProvider.notifier).start());
       if (ref.read(isAndroidProvider)) {
         unawaited(ref.read(adsProvider.notifier).start());
+        unawaited(_checkProxyResidue());
       }
     });
+  }
+
+  /// 啟動時檢查上次擷取有沒有留下代理；只有需要玩家同意用 shell 還原時才跳對話框。
+  Future<void> _checkProxyResidue() async {
+    final check = await ref.read(proxyResidueCheckProvider.future);
+    if (!mounted || check is! ResidueNeedsShell) return;
+    await showProxyResidueDialog(context, check.residue);
   }
 
   @override

@@ -1214,5 +1214,25 @@
   },
   "@androidUpdateUnavailableBody": {
     "description": "Body of the dialog explaining why Android cannot fetch records and pointing to the Windows version plus cloud sync"
+  },
+  "proxyResidueTitle": "上次擷取沒有正常結束",
+  "proxyResidueBody": "手機的代理設定還沒還原，其他 App 可能連不上網。按「還原」會用 root 或無線偵錯把它改回原本的值。",
+  "proxyResidueRestore": "還原",
+  "proxyResidueLater": "稍後",
+  "proxyResidueFailed": "無法還原，請確認無線偵錯已開啟後再試一次。也可以到 Wi‑Fi 設定把代理改成「無」。",
+  "@proxyResidueTitle": {
+    "description": "Dialog title shown at app start when the previous capture left the system proxy pointing at the local capture proxy"
+  },
+  "@proxyResidueBody": {
+    "description": "Dialog body explaining the leftover proxy setting and what the restore button does"
+  },
+  "@proxyResidueRestore": {
+    "description": "Button that restores the leftover proxy setting"
+  },
+  "@proxyResidueLater": {
+    "description": "Button that dismisses the leftover-proxy dialog and keeps the marker"
+  },
+  "@proxyResidueFailed": {
+    "description": "Hint shown when restoring the leftover proxy failed, with a manual workaround"
   }
 }

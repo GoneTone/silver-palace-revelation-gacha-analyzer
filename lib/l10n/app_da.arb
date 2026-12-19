@@ -1416,5 +1416,10 @@
   "actionSave": "Gem",
   "settingsLogsShare": "Del logs",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "Den sidste optagelse blev ikke afsluttet korrekt",
+  "proxyResidueBody": "Telefonens proxyindstilling er ikke blevet gendannet, så andre apps kan muligvis ikke oprette forbindelse. „Gendan“ ændrer den tilbage til den oprindelige værdi via root eller trådløs fejlfinding.",
+  "proxyResidueRestore": "Gendan",
+  "proxyResidueLater": "Senere",
+  "proxyResidueFailed": "Kunne ikke gendanne. Kontrollér, at trådløs fejlfinding er slået til, og prøv igen. Du kan også sætte proxyen til „Ingen“ i Wi‑Fi-indstillingerne."
 }

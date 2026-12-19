@@ -1416,5 +1416,10 @@
   "actionSave": "שמירה",
   "settingsLogsShare": "שיתוף היומנים",
   "androidUpdateUnavailableTitle": "Records can't be fetched on mobile",
-  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync."
+  "androidUpdateUnavailableBody": "Due to a technical limitation, the Android version can't fetch Revelation records automatically yet: the game doesn't leave the record page's address on the phone, and the page link can only be used once. Fetch your records with the Windows version, then view them on your phone through cloud sync.",
+  "proxyResidueTitle": "הלכידה האחרונה לא הסתיימה כראוי",
+  "proxyResidueBody": "הגדרת הפרוקסי בטלפון לא שוחזרה, ולכן ייתכן שאפליקציות אחרות לא יצליחו להתחבר. הלחיצה על ״שחזור״ תחזיר אותה לערך המקורי באמצעות root או ניפוי באגים אלחוטי.",
+  "proxyResidueRestore": "שחזור",
+  "proxyResidueLater": "מאוחר יותר",
+  "proxyResidueFailed": "השחזור נכשל. ודאו שניפוי באגים אלחוטי מופעל ונסו שוב. אפשר גם להגדיר את הפרוקסי ל״ללא״ בהגדרות ה‑Wi‑Fi."
 }

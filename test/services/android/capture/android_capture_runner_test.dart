@@ -6,10 +6,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:logging/logging.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/android_capture_runner.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/error_page_reader.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/proxy_residue.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/system_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
@@ -305,6 +307,57 @@ List<LogRecord> _records(String name) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  setUp(() => SharedPreferences.setMockInitialValues({}));
+
+  test('marker is saved before the proxy is applied', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      proxy: '1.2.3.4:8080',
+    );
+    ProxyResidue? seen;
+    final session = await t.start((c) async {
+      if (c.startsWith('settings put global http_proxy 127.0.0.1:')) {
+        seen = await ProxyResidueStore.load();
+      }
+      return t.phone.exec(c);
+    });
+    expect(seen?.port, 40000);
+    expect(seen?.original, '1.2.3.4:8080');
+    await session.stop();
+  });
+
+  test('marker is cleared after a verified restore', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    expect(await ProxyResidueStore.load(), isNotNull);
+    await session.stop();
+    expect(await ProxyResidueStore.load(), isNull);
+  });
+
+  test('marker is cleared when the player already changed the proxy', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    t.phone.proxy = '9.9.9.9:3128';
+    await session.stop();
+    expect(await ProxyResidueStore.load(), isNull);
+  });
+
+  test('marker stays while restore is pending', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    var failRestore = true;
+    t.phone.intercept = (c) => c == restoreProxyCommand(null) && failRestore
+        ? throw StateError('shell down')
+        : null;
+    await session.stop();
+    expect(t.runner.restorePending, isTrue);
+    expect(await ProxyResidueStore.load(), isNotNull);
+
+    failRestore = false;
+    expect(await t.runner.retryRestore(), isTrue);
+    expect(await ProxyResidueStore.load(), isNull);
+  });
 
   test('unparsable dumps are warned about every 5th round', () async {
     final records = _records('capture.monitor');

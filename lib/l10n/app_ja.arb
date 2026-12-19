@@ -1416,5 +1416,10 @@
   "actionSave": "保存",
   "settingsLogsShare": "ログを共有",
   "androidUpdateUnavailableTitle": "スマートフォンでは記録を取得できません",
-  "androidUpdateUnavailableBody": "技術的な制約により、Android 版では現在、撃幕履歴を自動で取得できません。ゲームがスマートフォンに記録ページのアドレスを残さず、記録ページのリンクも一度しか使えないためです。Windows 版で記録を取得し、クラウド同期でスマートフォンから確認してください。"
+  "androidUpdateUnavailableBody": "技術的な制約により、Android 版では現在、撃幕履歴を自動で取得できません。ゲームがスマートフォンに記録ページのアドレスを残さず、記録ページのリンクも一度しか使えないためです。Windows 版で記録を取得し、クラウド同期でスマートフォンから確認してください。",
+  "proxyResidueTitle": "前回のキャプチャが正常に終了していません",
+  "proxyResidueBody": "スマートフォンのプロキシ設定が元に戻っていないため、他のアプリが接続できない可能性があります。「復元」を押すと、root またはワイヤレスデバッグで元の値に戻します。",
+  "proxyResidueRestore": "復元",
+  "proxyResidueLater": "あとで",
+  "proxyResidueFailed": "復元できませんでした。ワイヤレスデバッグがオンになっていることを確認して、もう一度お試しください。Wi‑Fi 設定でプロキシを「なし」に変更することもできます。"
 }

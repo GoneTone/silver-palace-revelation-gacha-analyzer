@@ -75,6 +75,31 @@ class CaptureServicePlatform {
   /// 在遊戲上方顯示純文字 Toast 並短震動，提示玩家這個卡池已讀到。
   Future<void> announce(String text) => _call('announce', {'text': text});
 
+  /// 讀取系統的全域代理原始值（`Settings.Global.HTTP_PROXY`），不需權限；沒設定時為 null。
+  ///
+  /// 與前景服務無關所以是靜態方法，不會接管 channel 回呼；平台錯誤照常丟出，由呼叫端決定怎麼處理。
+  static Future<String?> readGlobalProxy() =>
+      _channel.invokeMethod<String>('readGlobalProxy');
+
+  /// 用 `WRITE_SECURE_SETTINGS` 把全域代理寫成 [value]（null 表示清除）；沒有權限或失敗回 false。
+  static Future<bool> writeGlobalProxy(String? value) async {
+    try {
+      return await _channel.invokeMethod<bool>('writeGlobalProxy', {
+            'value': value,
+          }) ??
+          false;
+    } on PlatformException catch (e, st) {
+      _log.warning('writeGlobalProxy failed code=${e.code}', e, st);
+    } on MissingPluginException catch (e, st) {
+      _log.warning(
+        'writeGlobalProxy unavailable: no platform implementation',
+        e,
+        st,
+      );
+    }
+    return false;
+  }
+
   /// 停止前景服務（不會觸發 [onServiceStopped]）。
   Future<void> stop() => _call('stop');
 }
