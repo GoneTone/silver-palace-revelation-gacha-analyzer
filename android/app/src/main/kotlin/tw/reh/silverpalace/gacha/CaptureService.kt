@@ -12,10 +12,17 @@ import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
 import android.os.Build
+import android.media.AudioAttributes
+import android.os.Handler
 import android.os.IBinder
+import android.os.Looper
 import android.os.Process
+import android.os.VibrationAttributes
+import android.os.VibrationEffect
+import android.os.Vibrator
 import android.provider.Settings
 import android.util.Log
+import android.widget.Toast
 import io.flutter.plugin.common.MethodChannel
 
 /**
@@ -99,6 +106,39 @@ class CaptureService : Service() {
                     .putExtra(EXTRA_TITLE, title)
                     .putExtra(EXTRA_TEXT, text)
             )
+        }
+
+        /** 提示震動的長度（毫秒）。 */
+        private const val ANNOUNCE_VIBRATE_MS = 80L
+
+        /**
+         * 顯示純文字 Toast（Android 11 起背景只能顯示純文字）並短震動；失敗只記 log，不影響擷取。
+         * 背景的 App 要標成通知類震動，否則系統不會震。
+         */
+        fun announce(context: Context, text: String) {
+            val app = context.applicationContext
+            try {
+                Handler(Looper.getMainLooper()).post {
+                    try {
+                        Toast.makeText(app, text, Toast.LENGTH_SHORT).show()
+                    } catch (e: Exception) {
+                        Log.w(TAG, "announce toast failed", e)
+                    }
+                }
+                val vibrator = app.getSystemService(Vibrator::class.java)
+                val effect = VibrationEffect.createOneShot(ANNOUNCE_VIBRATE_MS, VibrationEffect.DEFAULT_AMPLITUDE)
+                if (Build.VERSION.SDK_INT >= 33) {
+                    vibrator.vibrate(effect, VibrationAttributes.createForUsage(VibrationAttributes.USAGE_NOTIFICATION))
+                } else {
+                    @Suppress("DEPRECATION")
+                    vibrator.vibrate(
+                        effect,
+                        AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION_EVENT).build(),
+                    )
+                }
+            } catch (e: Exception) {
+                Log.w(TAG, "announce vibrate failed", e)
+            }
         }
 
         /** Dart 要求停止服務（不會通知 Dart）。 */

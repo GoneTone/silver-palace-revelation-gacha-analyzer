@@ -11,6 +11,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/error_page_reader.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/system_proxy.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
 
 /// 假 token。
@@ -52,6 +53,9 @@ class _FakeService extends CaptureServicePlatform {
   /// 收到的 update。
   final updates = <String>[];
 
+  /// 收到的遊戲內提示文字。
+  final announces = <String>[];
+
   /// 事件記錄（與指令共用時間軸）。
   List<String> events;
 
@@ -75,6 +79,9 @@ class _FakeService extends CaptureServicePlatform {
   @override
   Future<void> update({required String title, required String text}) async =>
       updates.add('$title|$text');
+
+  @override
+  Future<void> announce(String text) async => announces.add(text);
 
   @override
   Future<void> stop() async {
@@ -222,6 +229,7 @@ class _Rig {
     this.startOk = true,
     Duration shellTimeout = const Duration(seconds: 15),
     Duration restoreTimeout = const Duration(seconds: 45),
+    Duration pollInterval = const Duration(milliseconds: 1),
     void Function()? onCancelRequested,
   }) {
     phone
@@ -229,15 +237,15 @@ class _Rig {
       ..proxy = proxy;
     service = _FakeService(phone.events)..startResult = startOk;
     runner = AndroidCaptureRunner(
-      exec: phone.exec,
       service: service,
       httpClient: client,
-      pollInterval: const Duration(milliseconds: 1),
+      pollInterval: pollInterval,
       maxShellFailures: maxShellFailures,
       shellTimeout: shellTimeout,
       restoreTimeout: restoreTimeout,
       onCancelRequested: onCancelRequested,
-      startProxy: () async {
+      startProxy: ({onGachaBlocked}) async {
+        blocked = onGachaBlocked;
         final p = _FakeProxy(phone.events, 40000 + proxies.length);
         proxies.add(p);
         return p;
@@ -254,6 +262,9 @@ class _Rig {
   /// 服務是否啟動成功。
   final bool startOk;
 
+  /// runner 交給代理的「抽卡網域被擋」回呼。
+  void Function()? blocked;
+
   /// 假服務。
   late final _FakeService service;
 
@@ -261,7 +272,8 @@ class _Rig {
   late final AndroidCaptureRunner runner;
 
   /// 啟動擷取。
-  Future<CaptureSession> start() => runner.start(_notice);
+  Future<CaptureSession> start([ShellExec? exec]) =>
+      runner.start(_notice, exec ?? phone.exec);
 }
 
 /// 測試用通知文字。
@@ -270,7 +282,11 @@ const _notice = CaptureNotice(
   title: 't',
   text: 'x',
   cancelLabel: 'c',
+  poolReadText: _readText,
 );
+
+/// 測試用的「讀到卡池」提示文字。
+String _readText(String poolId) => 'read:$poolId';
 
 /// 斷言丟出指定種類的 [CaptureFailure]。
 Matcher _failure(CaptureFailureKind kind) =>
@@ -959,5 +975,96 @@ void main() {
     expect(t.phone.monitorCalls, 3);
     await session.stop().timeout(const Duration(seconds: 5));
     expect(t.phone.events, contains(restoreProxyCommand(null)));
+  });
+
+  test('start uses the exec it is given', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final other = _Phone();
+    final first = await t.start(other.exec);
+    expect(other.events, contains(getProxyCommand));
+    expect(t.phone.events, isNot(contains(getProxyCommand)));
+    await first.stop();
+    expect(other.events, contains(restoreProxyCommand(null)));
+
+    final second = await t.start();
+    expect(t.phone.events, contains(getProxyCommand));
+    await second.stop();
+    expect(t.phone.events, contains(restoreProxyCommand(null)));
+  });
+
+  test('restore retry uses the exec of the pending capture', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final other = _Phone();
+    final first = await t.start();
+    t.phone.ignorePut = true;
+    await first.stop();
+    expect(t.runner.restorePending, isTrue);
+
+    t.phone.ignorePut = false;
+    final second = await t.start(other.exec);
+    expect(t.phone.events, contains(restoreProxyCommand(null)));
+    expect(other.events, isNot(contains(restoreProxyCommand(null))));
+    await second.stop();
+  });
+
+  test('a blocked gacha connect wakes the monitor at once', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    t.blocked!();
+    await t.phone.monitorReached(2).timeout(const Duration(seconds: 5));
+    await session.stop();
+  });
+
+  test('a new redirect url announces its pool once', () async {
+    final requested = Completer<void>();
+    final release = Completer<http.Response>();
+    final u = _dump([_url('t1')]);
+    final t = _Rig(
+      client: MockClient((_) {
+        if (!requested.isCompleted) requested.complete();
+        return release.future;
+      }),
+      rounds: [u, u, u],
+    );
+    final session = await t.start();
+    await requested.future;
+    expect(t.service.announces, ['read:2001']);
+    release.complete(_ok());
+    await t.phone.monitorReached(4);
+    await session.stop();
+    expect(t.service.announces, ['read:2001']);
+  });
+
+  test('unknown pool_id is not announced', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      rounds: [
+        _dump([_url('t1').replaceFirst('pool_id=2001', 'pool_id=9999')]),
+      ],
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(3);
+    await session.stop();
+    expect(t.service.announces, isEmpty);
+  });
+
+  test('restore pending re-arms onServiceStopped', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    t.phone.ignorePut = true;
+    await session.stop();
+    expect(t.runner.restorePending, isTrue);
+    expect(t.service.onServiceStopped, isNotNull);
+
+    t.phone.ignorePut = false;
+    t.service.onServiceStopped!();
+    await pumpEventQueue();
+    expect(t.runner.restorePending, isFalse);
+    expect(t.proxies.single.closed, isTrue);
+    expect(t.service.onServiceStopped, isNull);
   });
 }

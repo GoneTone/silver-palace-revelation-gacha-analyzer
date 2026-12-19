@@ -44,7 +44,12 @@ final _badRequest = latin1.encode(
 /// 擷取期間手機全域代理指向的本機轉送代理：一律原樣轉送、不解密，只拒絕連往抽卡網域的 CONNECT。
 class CaptureProxy {
   /// 以已綁定的 [_server] 與連上游的 [_connect] 建立；外部請用 [start]。
-  CaptureProxy._(this._server, this._connect, this._headerTimeout);
+  CaptureProxy._(
+    this._server,
+    this._connect,
+    this._headerTimeout,
+    this._onGachaBlocked,
+  );
 
   /// 日誌記錄器。
   static final _log = Logger('capture.proxy');
@@ -61,6 +66,9 @@ class CaptureProxy {
   /// 進行中的連線（含上游），[close] 時一併關閉。
   final _live = <Socket>{};
 
+  /// 擋下抽卡網域 CONNECT 時呼叫。
+  final void Function()? _onGachaBlocked;
+
   /// 是否已呼叫 [close]；之後才連上的上游要立刻關掉。
   bool _closed = false;
 
@@ -70,11 +78,12 @@ class CaptureProxy {
   /// 擋下抽卡網域 CONNECT 的次數。
   int get blockedCount => _blockedCount;
 
-  /// 在 loopback 隨機連接埠啟動代理；[connect] 預設為帶 [upstreamTimeout] 的 [Socket.connect]，[headerTimeout] 內沒送完請求標頭的連線會被關閉。
+  /// 在 loopback 隨機連接埠啟動代理；[connect] 預設為帶 [upstreamTimeout] 的 [Socket.connect]，[headerTimeout] 內沒送完請求標頭的連線會被關閉；擋下抽卡網域的 CONNECT 時呼叫 [onGachaBlocked]。
   static Future<CaptureProxy> start({
     UpstreamConnector? connect,
     Duration upstreamTimeout = const Duration(seconds: 10),
     Duration headerTimeout = const Duration(seconds: 30),
+    void Function()? onGachaBlocked,
   }) async {
     final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
     final proxy = CaptureProxy._(
@@ -82,6 +91,7 @@ class CaptureProxy {
       connect ??
           (host, port) => Socket.connect(host, port, timeout: upstreamTimeout),
       headerTimeout,
+      onGachaBlocked,
     );
     server.listen(
       proxy._handle,
@@ -174,6 +184,7 @@ class CaptureProxy {
       if (isGachaHost(hp.$1)) {
         _blockedCount++;
         _log.info('blocked gacha CONNECT count=$_blockedCount');
+        _onGachaBlocked?.call();
         return _reject(client, _badGateway);
       }
       final upstream = await _openUpstream(client, hp.$1, hp.$2);

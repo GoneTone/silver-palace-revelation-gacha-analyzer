@@ -176,6 +176,35 @@ void main() {
     expect(connectCalls, isEmpty);
   });
 
+  test('blocked gacha connect calls onGachaBlocked', () async {
+    var blocked = 0;
+    await proxy.close();
+    proxy = await CaptureProxy.start(
+      connect: connectToUpstream,
+      onGachaBlocked: () => blocked++,
+    );
+    final c = await openClient();
+    c.write(
+      'CONNECT pd-release-asia-gacha.silverpalacegame.com:443 HTTP/1.1\r\nHost: x\r\n\r\n',
+    );
+    await c.closed;
+    expect(blocked, 1);
+  });
+
+  test('other hosts do not call onGachaBlocked', () async {
+    var blocked = 0;
+    await proxy.close();
+    proxy = await CaptureProxy.start(
+      connect: connectToUpstream,
+      onGachaBlocked: () => blocked++,
+    );
+    final c = await openClient();
+    c.write('CONNECT login.example.com:443 HTTP/1.1\r\nHost: x\r\n\r\n');
+    await upstream.connection;
+    await c.waitFor((t) => t.contains('200'));
+    expect(blocked, 0);
+  });
+
   test('connect to other host is tunnelled', () async {
     final c = await openClient();
     c.write('CONNECT login.example.com:443 HTTP/1.1\r\nHost: x\r\n\r\nping');

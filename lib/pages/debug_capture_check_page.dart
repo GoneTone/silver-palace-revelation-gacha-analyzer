@@ -61,10 +61,10 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
 
   /// 整個頁面共用的擷取執行器，保留還原待處理的狀態；shell 透過 [_shellExec] 取目前連線。
   late final _runner = AndroidCaptureRunner(
-    exec: _shellExec,
     service: CaptureServicePlatform(),
     httpClient: _httpClient,
-    startProxy: () async => _proxy = await CaptureProxy.start(),
+    startProxy: ({onGachaBlocked}) async =>
+        _proxy = await CaptureProxy.start(onGachaBlocked: onGachaBlocked),
     onCancelRequested: () => _run('cancel from notification', _stopCapture),
   );
 
@@ -220,12 +220,14 @@ class _DebugCaptureCheckPageState extends ConsumerState<DebugCaptureCheckPage> {
     _lastError = '-';
     try {
       final session = await _runner.start(
-        const CaptureNotice(
+        CaptureNotice(
           notificationChannelName: 'Capture check',
           title: 'C1 capture check',
           text: 'Capturing',
           cancelLabel: 'Cancel',
+          poolReadText: (poolId) => 'Read pool $poolId',
         ),
+        _shellExec,
       );
       _session = session;
       _sub = session.credentials.listen(

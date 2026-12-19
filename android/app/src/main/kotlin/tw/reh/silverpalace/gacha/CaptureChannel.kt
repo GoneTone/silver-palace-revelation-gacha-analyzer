@@ -7,7 +7,7 @@ import io.flutter.plugin.common.MethodChannel
 
 /**
  * 擷取前景服務的橋接，對應 Dart 端 `CaptureServicePlatform`。
- * Dart → Kotlin：`start`、`update`、`stop`；Kotlin → Dart（由 [CaptureService] 經 [CaptureService.channel] 呼叫）：
+ * Dart → Kotlin：`start`、`update`、`announce`、`stop`；Kotlin → Dart（由 [CaptureService] 經 [CaptureService.channel] 呼叫）：
  * `cancelRequested`、`serviceStopped`。
  */
 class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
@@ -43,6 +43,10 @@ class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
                     title = call.argument<String>("title").orEmpty(),
                     text = call.argument<String>("text").orEmpty(),
                 )
+                result.success(null)
+            }
+            "announce" -> {
+                CaptureService.announce(context, call.argument<String>("text").orEmpty())
                 result.success(null)
             }
             "stop" -> {

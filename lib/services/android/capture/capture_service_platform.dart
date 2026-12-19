@@ -72,6 +72,9 @@ class CaptureServicePlatform {
   Future<void> update({required String title, required String text}) =>
       _call('update', {'title': title, 'text': text});
 
+  /// 在遊戲上方顯示純文字 Toast 並短震動，提示玩家這個卡池已讀到。
+  Future<void> announce(String text) => _call('announce', {'text': text});
+
   /// 停止前景服務（不會觸發 [onServiceStopped]）。
   Future<void> stop() => _call('stop');
 }

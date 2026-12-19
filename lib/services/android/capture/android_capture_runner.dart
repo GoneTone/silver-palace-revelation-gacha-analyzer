@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:http/http.dart' as http;
 import 'package:logging/logging.dart';
 
+import '../../../data/gacha_types.dart';
 import '../../../state/gacha_capture.dart';
 import '../../gacha_credential.dart';
 import '../log_access_resolver.dart';
@@ -33,6 +34,7 @@ class CaptureNotice {
     required this.title,
     required this.text,
     required this.cancelLabel,
+    required this.poolReadText,
   });
 
   /// 通知頻道名稱。
@@ -46,32 +48,28 @@ class CaptureNotice {
 
   /// 通知上取消按鈕的文字。
   final String cancelLabel;
+
+  /// 讀到某卡池的新網址時，遊戲內提示的文字（參數為 `pool_id`）。
+  final String Function(String poolId) poolReadText;
 }
 
 /// 把代理、前景服務、錯誤頁監看與兌換串成一個 [CaptureSession]。
 class AndroidCaptureRunner {
   /// 建立執行器；[startProxy]、[now] 供測試注入。
   AndroidCaptureRunner({
-    required this.exec,
     required this.service,
     required this.httpClient,
     this.appPackage = appPackageName,
     this.pollInterval = const Duration(seconds: 1),
-    Future<CaptureProxy> Function()? startProxy,
+    Future<CaptureProxy> Function({void Function()? onGachaBlocked})?
+    startProxy,
     DateTime Function()? now,
     this.maxShellFailures = 3,
     this.shellTimeout = const Duration(seconds: 15),
     this.restoreTimeout = const Duration(seconds: 45),
     this.onCancelRequested,
-  }) : _exec = ((command) => exec(command).timeout(shellTimeout)),
-       _startProxy = startProxy ?? CaptureProxy.start,
+  }) : _startProxy = startProxy ?? CaptureProxy.start,
        _now = now ?? (() => DateTime.now().toUtc());
-
-  /// 在手機上執行 shell 指令（未加逾時的原始函式）。
-  final ShellExec exec;
-
-  /// 套上 [shellTimeout] 的 [exec]，內部一律用它。
-  final ShellExec _exec;
 
   /// 前景服務。
   final CaptureServicePlatform service;
@@ -97,8 +95,9 @@ class AndroidCaptureRunner {
   /// 玩家按下通知上的取消時呼叫。
   final void Function()? onCancelRequested;
 
-  /// 啟動本機代理的函式。
-  final Future<CaptureProxy> Function() _startProxy;
+  /// 啟動本機代理的函式；參數是抽卡網域被擋下時的回呼。
+  final Future<CaptureProxy> Function({void Function()? onGachaBlocked})
+  _startProxy;
 
   /// 取得目前 UTC 時間的函式。
   final DateTime Function() _now;
@@ -118,16 +117,17 @@ class AndroidCaptureRunner {
 
   /// 依序設好代理與服務並開始監看；任何一步失敗都撤銷已完成的步驟後丟出 [CaptureFailure]。
   ///
+  /// 這次擷取的 shell 指令一律走 [exec]，待還原的重試也沿用它。
   /// 上一次還原仍待處理時先 [retryRestore]，還是失敗就拒絕啟動：
   /// 否則會把舊的本機代理位址當成玩家原值存下，之後還原回一個已關閉的埠。
-  Future<CaptureSession> start(CaptureNotice notice) async {
+  Future<CaptureSession> start(CaptureNotice notice, ShellExec exec) async {
     // 上一次的 stop 還沒跑完就讀原值，會讀到舊的本機代理。
     await _current?._stopped;
     if (restorePending && !await retryRestore()) {
       _log.warning('capture start refused: previous proxy restore pending');
       throw const CaptureFailure(CaptureFailureKind.startFailed);
     }
-    final session = _current = _RunningCapture(this);
+    final session = _current = _RunningCapture(this, exec);
     try {
       await session.begin(notice);
     } on CaptureFailure {
@@ -140,12 +140,18 @@ class AndroidCaptureRunner {
 
 /// 一次進行中的擷取：持有要撤銷的資源與監看迴圈狀態。
 class _RunningCapture {
-  /// 建立並綁定 [_r] 的設定。
-  _RunningCapture(this._r)
-    : _systemProxy = SystemProxyController(_r._exec),
+  /// 建立並綁定 [_r] 的設定與這次擷取用的 [exec]。
+  _RunningCapture(this._r, ShellExec exec)
+    : _exec = ((command) => exec(command).timeout(_r.shellTimeout)),
+      _systemProxy = SystemProxyController(
+        (command) => exec(command).timeout(_r.shellTimeout),
+      ),
       _restoreProxy = SystemProxyController(
-        (command) => _r.exec(command).timeout(_r.restoreTimeout),
+        (command) => exec(command).timeout(_r.restoreTimeout),
       );
+
+  /// 套上 [AndroidCaptureRunner.shellTimeout] 的 shell 執行函式。
+  final ShellExec _exec;
 
   /// 所屬執行器。
   final AndroidCaptureRunner _r;
@@ -210,6 +216,15 @@ class _RunningCapture {
   /// 迴圈睡眠的 completer。
   Completer<void>? _sleeping;
 
+  /// 睡眠之外（讀畫面中）收到喚醒要求；下一次 [_sleep] 立刻結束。
+  bool _wakePending = false;
+
+  /// 這次擷取的通知文字，[_announce] 取提示文字用。
+  late CaptureNotice _notice;
+
+  /// 已提示過卡池的 ticket。
+  final _announced = <String>{};
+
   /// [stop] 的結果，重複呼叫共用。
   Future<void>? _stopped;
 
@@ -221,9 +236,10 @@ class _RunningCapture {
 
   /// 依序執行啟動步驟，失敗丟 [CaptureFailure]（呼叫端負責撤銷）。
   Future<void> begin(CaptureNotice notice) async {
+    _notice = notice;
     try {
       _original = await _systemProxy.readCurrent();
-      _proxy = await _r._startProxy();
+      _proxy = await _r._startProxy(onGachaBlocked: _wake);
     } catch (e, st) {
       _log.warning('capture start failed at prepare', e, st);
       throw const CaptureFailure(CaptureFailureKind.startFailed);
@@ -297,6 +313,9 @@ class _RunningCapture {
       _log.severe(
         'proxy restore failed, keeping local proxy and service running port=${_proxy?.port}',
       );
+      // 服務之後被系統或玩家停掉時，補還原並收尾。
+      service.onServiceStopped = _onServiceStopped = () =>
+          unawaited(retryRestore());
       // apply 失敗時還沒有看門狗；代理已不是本機代理的話看門狗會立刻結束，補啟動無害。
       if (!_watchdogAttempted) await _startWatchdog();
     }
@@ -308,7 +327,7 @@ class _RunningCapture {
     // 最後才刪：排在還原之後，迴圈也已結束不會再產生新檔。
     if (_loop != null) {
       try {
-        await _r._exec(removeDumpCommand);
+        await _exec(removeDumpCommand);
       } catch (e, st) {
         _log.warning('remove dump file failed', e, st);
       }
@@ -330,6 +349,9 @@ class _RunningCapture {
       return false;
     }
     _restorePending = false;
+    if (identical(_r.service.onServiceStopped, _onServiceStopped)) {
+      _r.service.onServiceStopped = null;
+    }
     _log.info('proxy restore retry succeeded port=${_proxy?.port}');
     await _release();
     return true;
@@ -365,9 +387,18 @@ class _RunningCapture {
   /// 停止監看迴圈並喚醒睡眠中的迴圈。
   void _halt() {
     _halted = true;
+    _wake();
+  }
+
+  /// 喚醒睡眠中的迴圈，不停止監看；迴圈正在讀畫面時改記下來，下一次睡眠立刻結束。
+  void _wake() {
     _sleepTimer?.cancel();
     final sleeping = _sleeping;
-    if (sleeping != null && !sleeping.isCompleted) sleeping.complete();
+    if (sleeping != null && !sleeping.isCompleted) {
+      sleeping.complete();
+    } else {
+      _wakePending = true;
+    }
   }
 
   /// 送出錯誤（每個會話最多一個）並停止監看；代理仍待 [stop] 還原。
@@ -379,9 +410,14 @@ class _RunningCapture {
     out.addError(CaptureFailure(kind));
   }
 
-  /// 睡 [AndroidCaptureRunner.pollInterval]，被 [_halt] 喚醒時提前結束。
+  /// 睡 [AndroidCaptureRunner.pollInterval]，被 [_halt] 或 [_wake] 喚醒時提前結束。
   Future<void> _sleep() {
     final c = _sleeping = Completer<void>();
+    if (_wakePending) {
+      _wakePending = false;
+      c.complete();
+      return c.future;
+    }
     _sleepTimer = Timer(_r.pollInterval, () {
       if (!c.isCompleted) c.complete();
     });
@@ -403,11 +439,18 @@ class _RunningCapture {
     }
   }
 
+  /// 在遊戲內提示讀到了 [poolId] 的網址；不在 [gachaTypes] 的卡池不提示。
+  void _announce(String poolId) {
+    if (gachaTypes.every((t) => t.key != poolId)) return;
+    _monitorLog.info('announce pool_id=$poolId');
+    unawaited(_r.service.announce(_notice.poolReadText(poolId)));
+  }
+
   /// 一輪：執行監看指令、讀出網址、兌換新的 ticket。
   Future<void> _round() async {
     final String dump;
     try {
-      dump = shellText(await _r._exec(monitorCommand));
+      dump = shellText(await _exec(monitorCommand));
       _shellFailures = 0;
     } catch (e, st) {
       _shellFailures++;
@@ -444,6 +487,7 @@ class _RunningCapture {
         continue;
       }
       if (_redeemed.contains(ticket)) continue;
+      if (_announced.add(ticket)) _announce(poolId);
       final attempt = _attempts[ticket] = (_attempts[ticket] ?? 0) + 1;
       if (attempt == 1) _monitorLog.info('redirect found pool_id=$poolId');
       if (attempt >= _maxRedeemAttempts) _redeemed.add(ticket);

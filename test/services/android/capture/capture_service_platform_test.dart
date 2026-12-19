@@ -46,6 +46,19 @@ void main() {
     });
   });
 
+  test('announce sends the text', () async {
+    MethodCall? received;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      received = call;
+      return null;
+    });
+
+    await CaptureServicePlatform().announce('Read: Limited');
+
+    expect(received!.method, 'announce');
+    expect(received!.arguments, {'text': 'Read: Limited'});
+  });
+
   test('start returns false on platform exception', () async {
     messenger.setMockMethodCallHandler(
       channel,
