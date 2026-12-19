@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Setarea proxy a telefonului nu a fost restabilită, așa că alte aplicații s-ar putea să nu se conecteze. „Restabilește” o readuce la valoarea inițială prin root sau depanare wireless.",
   "proxyResidueRestore": "Restabilește",
   "proxyResidueLater": "Mai târziu",
-  "proxyResidueFailed": "Nu s-a putut restabili. Verifică dacă depanarea wireless este activată și încearcă din nou. Poți seta proxy-ul pe „Niciunul” și din setările Wi‑Fi."
+  "proxyResidueFailed": "Nu s-a putut restabili. Verifică dacă depanarea wireless este activată și încearcă din nou. Poți seta proxy-ul pe „Niciunul” și din setările Wi‑Fi.",
+  "captureNotifyChannel": "Captură",
+  "captureNotifyProgress": "Se captează… {obtained}/{needed} bannere obținute",
+  "captureNotifyHint": "După ce treci la fiecare banner, așteaptă mesajul „obținut” înainte de a trece la următorul",
+  "captureNotifyAllTitle": "Toate bannerele obținute",
+  "captureNotifyAllBody": "Revino în aplicație",
+  "capturePoolRead": "Obținut: {pool}. Poți trece la următorul"
 }

@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "L'impostazione proxy del telefono non è stata ripristinata, quindi altre app potrebbero non riuscire a connettersi. «Ripristina» la riporta al valore originale tramite root o debug wireless.",
   "proxyResidueRestore": "Ripristina",
   "proxyResidueLater": "Più tardi",
-  "proxyResidueFailed": "Impossibile ripristinare. Verifica che il debug wireless sia attivo e riprova. Puoi anche impostare il proxy su «Nessuno» nelle impostazioni Wi‑Fi."
+  "proxyResidueFailed": "Impossibile ripristinare. Verifica che il debug wireless sia attivo e riprova. Puoi anche impostare il proxy su «Nessuno» nelle impostazioni Wi‑Fi.",
+  "captureNotifyChannel": "Acquisizione",
+  "captureNotifyProgress": "Acquisizione… {obtained}/{needed} banner ottenuti",
+  "captureNotifyHint": "Dopo aver cambiato banner, attendi l’avviso «ottenuto» prima di passare al successivo",
+  "captureNotifyAllTitle": "Tutti i banner ottenuti",
+  "captureNotifyAllBody": "Torna all’app",
+  "capturePoolRead": "Ottenuto: {pool}. Puoi passare al successivo"
 }

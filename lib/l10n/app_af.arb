@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Die foon se proxy-instelling is nie herstel nie, so ander toepassings kan dalk nie koppel nie. «Herstel» verander dit terug na die oorspronklike waarde met root of draadlose ontfouting.",
   "proxyResidueRestore": "Herstel",
   "proxyResidueLater": "Later",
-  "proxyResidueFailed": "Kon nie herstel nie. Maak seker draadlose ontfouting is aan en probeer weer. Jy kan ook die proxy op «Geen» stel in die Wi‑Fi-instellings."
+  "proxyResidueFailed": "Kon nie herstel nie. Maak seker draadlose ontfouting is aan en probeer weer. Jy kan ook die proxy op «Geen» stel in die Wi‑Fi-instellings.",
+  "captureNotifyChannel": "Vaslegging",
+  "captureNotifyProgress": "Vasleg… {obtained}/{needed} poele verkry",
+  "captureNotifyHint": "Wag ná die oorskakeling na elke poel vir die \"verkry\"-boodskap voordat jy na die volgende oorskakel",
+  "captureNotifyAllTitle": "Alle poele verkry",
+  "captureNotifyAllBody": "Gaan asseblief terug na die toepassing",
+  "capturePoolRead": "Verkry: {pool}. Jy kan na die volgende oorskakel"
 }

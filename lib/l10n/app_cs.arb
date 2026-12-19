@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Nastavení proxy v telefonu nebylo obnoveno, takže se ostatní aplikace nemusí připojit. „Obnovit“ vrátí původní hodnotu přes root nebo bezdrátové ladění.",
   "proxyResidueRestore": "Obnovit",
   "proxyResidueLater": "Později",
-  "proxyResidueFailed": "Obnovení se nepodařilo. Zkontrolujte, že je zapnuté bezdrátové ladění, a zkuste to znovu. Proxy můžete také nastavit na „Žádné“ v nastavení Wi‑Fi."
+  "proxyResidueFailed": "Obnovení se nepodařilo. Zkontrolujte, že je zapnuté bezdrátové ladění, a zkuste to znovu. Proxy můžete také nastavit na „Žádné“ v nastavení Wi‑Fi.",
+  "captureNotifyChannel": "Zachycení",
+  "captureNotifyProgress": "Zachytávání… získáno {obtained}/{needed} banerů",
+  "captureNotifyHint": "Po přepnutí na každý baner počkejte na upozornění „získáno“ a teprve poté přepněte na další",
+  "captureNotifyAllTitle": "Všechny bannery získány",
+  "captureNotifyAllBody": "Vraťte se prosím do aplikace",
+  "capturePoolRead": "Získáno: {pool}. Můžete přepnout na další"
 }

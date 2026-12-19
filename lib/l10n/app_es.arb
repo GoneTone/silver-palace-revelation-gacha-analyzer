@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "El ajuste de proxy del teléfono no se ha restaurado, por lo que otras aplicaciones podrían no conectarse. «Restaurar» lo devuelve a su valor original mediante root o la depuración inalámbrica.",
   "proxyResidueRestore": "Restaurar",
   "proxyResidueLater": "Más tarde",
-  "proxyResidueFailed": "No se pudo restaurar. Comprueba que la depuración inalámbrica esté activada e inténtalo de nuevo. También puedes poner el proxy en «Ninguno» en los ajustes de Wi‑Fi."
+  "proxyResidueFailed": "No se pudo restaurar. Comprueba que la depuración inalámbrica esté activada e inténtalo de nuevo. También puedes poner el proxy en «Ninguno» en los ajustes de Wi‑Fi.",
+  "captureNotifyChannel": "Captura",
+  "captureNotifyProgress": "Capturando… {obtained}/{needed} bandas obtenidas",
+  "captureNotifyHint": "Tras cambiar a cada banda, espera el aviso de «obtenida» antes de pasar a la siguiente",
+  "captureNotifyAllTitle": "Todas las bandas obtenidas",
+  "captureNotifyAllBody": "Vuelve a la aplicación",
+  "capturePoolRead": "Obtenida: {pool}. Puedes pasar a la siguiente"
 }

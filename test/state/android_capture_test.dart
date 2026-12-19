@@ -1,0 +1,249 @@
+import 'dart:async';
+import 'dart:ui';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:http/testing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/android_capture_runner.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_credential.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+
+/// 不碰 MethodChannel 的前景服務替身。
+class _FakeService extends CaptureServicePlatform {
+  /// 建立替身。
+  _FakeService();
+}
+
+/// 只記錄 [start] 收到的內容、不真的擷取的執行器替身。
+class _FakeRunner extends AndroidCaptureRunner {
+  /// 建立替身。
+  _FakeRunner()
+    : super(
+        service: _FakeService(),
+        httpClient: MockClient((_) async => throw 1),
+      );
+
+  /// [start] 收到的通知文字。
+  CaptureNotice? notice;
+
+  /// [start] 收到的 shell。
+  ShellExec? exec;
+
+  /// 憑證來源。
+  final controller = StreamController<GachaCredential>();
+
+  /// 通知更新紀錄，格式 `title|text`。
+  final notifies = <String>[];
+
+  /// 底層會話 `stop` 被呼叫的次數。
+  int stops = 0;
+
+  /// 假的待還原狀態。
+  bool pending = false;
+
+  /// [retryRestore] 被呼叫的次數。
+  int retries = 0;
+
+  /// 開始前的事件順序紀錄。
+  List<String> events = [];
+
+  @override
+  bool get restorePending => pending;
+
+  @override
+  Future<bool> retryRestore() async {
+    retries++;
+    pending = false;
+    return true;
+  }
+
+  @override
+  Future<void> notify({required String title, required String text}) async =>
+      notifies.add('$title|$text');
+
+  @override
+  Future<CaptureSession> start(CaptureNotice notice, ShellExec exec) async {
+    events.add('start');
+    this.notice = notice;
+    this.exec = exec;
+    return CaptureSession(
+      credentials: controller.stream,
+      stop: () async => stops++,
+    );
+  }
+}
+
+/// 記錄通知權限呼叫的替身。
+class _FakePlatform extends LogAccessPlatform {
+  /// 建立替身；[enabled] 為通知是否已開。
+  _FakePlatform(this.enabled, this.events);
+
+  /// 通知是否已開。
+  final bool enabled;
+
+  /// 與執行器共用的事件順序。
+  final List<String> events;
+
+  @override
+  Future<bool> areNotificationsEnabled() async => enabled;
+
+  @override
+  Future<bool> requestNotificationPermission() async {
+    events.add('request');
+    return false;
+  }
+}
+
+/// 記錄 [cancelCapture] 的 repository 替身。
+class _SpyRepo extends GachaRepository {
+  /// [cancelCapture] 被呼叫的次數。
+  int cancels = 0;
+
+  @override
+  GachaState build() => const GachaState(isBootstrapping: false);
+
+  @override
+  Future<void> cancelCapture() async => cancels++;
+}
+
+/// 假憑證，只有 [poolId] 有意義。
+GachaCredential _cred(String poolId) => GachaCredential(
+  poolId: poolId,
+  roleId: '123456789',
+  region: 'asia',
+  worldId: '976',
+  lang: 'c_zhtw',
+  timeOffset: const Duration(hours: 8),
+  origin: 'https://example.invalid',
+  listPath: '/list',
+  accessToken: 'fake-token-0123456789012345678901234567890',
+  capturedAt: DateTime.utc(2026),
+);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late _FakeRunner runner;
+  late ProviderContainer container;
+
+  /// 建立容器；[notifications] 為通知權限是否已開，[locale] 為 App 語言。
+  AndroidCapture make({bool notifications = true, Locale? locale}) {
+    runner = _FakeRunner();
+    container = ProviderContainer(
+      overrides: <Override>[
+        androidCaptureRunnerProvider.overrideWithValue(runner),
+        logAccessPlatformProvider.overrideWithValue(
+          _FakePlatform(notifications, runner.events),
+        ),
+        localeProvider.overrideWithValue(locale ?? const Locale('zh')),
+      ],
+    );
+    addTearDown(container.dispose);
+    return container.read(androidCaptureProvider);
+  }
+
+  test('start passes the exec and a notice in the app language', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001', '3001'},
+    );
+    expect(runner.exec, isNotNull);
+    final n = runner.notice!;
+    expect(n.notificationChannelName, '擷取');
+    expect(n.title, '擷取中…已取得 0／2 個卡池');
+    expect(n.text, '切到每個卡池後，看到「已取得」的提示再切下一個');
+    expect(n.cancelLabel, '取消');
+  });
+
+  test('each new needed pool updates the notification count', () async {
+    final capture = make();
+    final session = await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001', '3001'},
+    );
+    final got = <GachaCredential>[];
+    session.credentials.listen(got.add);
+    runner.controller
+      ..add(_cred('2001'))
+      ..add(_cred('2001'))
+      ..add(_cred('3001'))
+      ..add(_cred('9999'));
+    await pumpEventQueue();
+    expect(got, hasLength(4));
+    expect(runner.notifies, [
+      '擷取中…已取得 1／2 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個',
+      '已取得全部卡池|請回到 App',
+    ]);
+  });
+
+  test('stop completes without a credentials subscriber', () async {
+    final capture = make();
+    final session = await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001'},
+    );
+    await session.stop().timeout(const Duration(seconds: 1));
+    expect(runner.stops, 1);
+  });
+
+  test('notification cancel cancels the update', () async {
+    final spy = _SpyRepo();
+    final c = ProviderContainer(
+      overrides: <Override>[gachaRepositoryProvider.overrideWith(() => spy)],
+    );
+    addTearDown(c.dispose);
+    c.read(androidCaptureRunnerProvider).onCancelRequested!();
+    expect(spy.cancels, 1);
+  });
+
+  test('asks for notifications before starting when they are off', () async {
+    final capture = make(notifications: false);
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001'},
+    );
+    expect(runner.events, ['request', 'start']);
+  });
+
+  test('does not ask for notifications when they are on', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001'},
+    );
+    expect(runner.events, ['start']);
+  });
+
+  test('session exposes restore pending and retry', () async {
+    final capture = make();
+    final session = await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001'},
+    );
+    runner.pending = true;
+    expect(session.restorePending!(), isTrue);
+    expect(await session.retryRestore!(), isTrue);
+    expect(runner.retries, 1);
+    expect(session.restorePending!(), isFalse);
+  });
+
+  test('poolReadText names the pool in the app language', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001'},
+    );
+    expect(runner.notice!.poolReadText('2001'), startsWith('已取得：'));
+    expect(runner.notice!.poolReadText('2001'), endsWith('，可以切下一個'));
+    final en = make(locale: const Locale('en'));
+    await en.start((c) async => throw StateError(c), neededPools: {'2001'});
+    expect(runner.notice!.poolReadText('2001'), startsWith('Obtained: '));
+  });
+}

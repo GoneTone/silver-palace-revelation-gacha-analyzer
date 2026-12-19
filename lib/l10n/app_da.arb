@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Telefonens proxyindstilling er ikke blevet gendannet, så andre apps kan muligvis ikke oprette forbindelse. „Gendan“ ændrer den tilbage til den oprindelige værdi via root eller trådløs fejlfinding.",
   "proxyResidueRestore": "Gendan",
   "proxyResidueLater": "Senere",
-  "proxyResidueFailed": "Kunne ikke gendanne. Kontrollér, at trådløs fejlfinding er slået til, og prøv igen. Du kan også sætte proxyen til „Ingen“ i Wi‑Fi-indstillingerne."
+  "proxyResidueFailed": "Kunne ikke gendanne. Kontrollér, at trådløs fejlfinding er slået til, og prøv igen. Du kan også sætte proxyen til „Ingen“ i Wi‑Fi-indstillingerne.",
+  "captureNotifyChannel": "Optagelse",
+  "captureNotifyProgress": "Optager… {obtained}/{needed} puljer hentet",
+  "captureNotifyHint": "Efter skift til hver pulje skal du vente på beskeden \"hentet\", før du skifter til den næste",
+  "captureNotifyAllTitle": "Alle puljer hentet",
+  "captureNotifyAllBody": "Gå tilbage til appen",
+  "capturePoolRead": "Hentet: {pool}. Du kan skifte til den næste"
 }

@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "A definição de proxy do telemóvel não foi reposta, pelo que outras aplicações podem não conseguir ligar-se. «Repor» volta a colocá-la no valor original através de root ou da depuração sem fios.",
   "proxyResidueRestore": "Repor",
   "proxyResidueLater": "Mais tarde",
-  "proxyResidueFailed": "Não foi possível repor. Confirme que a depuração sem fios está ativada e tente novamente. Também pode definir o proxy como «Nenhum» nas definições de Wi‑Fi."
+  "proxyResidueFailed": "Não foi possível repor. Confirme que a depuração sem fios está ativada e tente novamente. Também pode definir o proxy como «Nenhum» nas definições de Wi‑Fi.",
+  "captureNotifyChannel": "Captura",
+  "captureNotifyProgress": "A capturar… {obtained}/{needed} bandeiras obtidas",
+  "captureNotifyHint": "Depois de mudar para cada bandeira, aguarde o aviso de «obtida» antes de passar à seguinte",
+  "captureNotifyAllTitle": "Todas as bandeiras obtidas",
+  "captureNotifyAllBody": "Volte à aplicação",
+  "capturePoolRead": "Obtida: {pool}. Pode passar à seguinte"
 }

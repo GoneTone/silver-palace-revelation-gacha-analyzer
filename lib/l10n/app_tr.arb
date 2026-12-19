@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Telefonun proxy ayarı geri alınmadı, bu yüzden diğer uygulamalar bağlanamayabilir. «Geri yükle», root veya kablosuz hata ayıklama ile ayarı özgün değerine döndürür.",
   "proxyResidueRestore": "Geri yükle",
   "proxyResidueLater": "Sonra",
-  "proxyResidueFailed": "Geri yüklenemedi. Kablosuz hata ayıklamanın açık olduğundan emin olup tekrar deneyin. Proxy'yi Wi‑Fi ayarlarında «Yok» olarak da ayarlayabilirsiniz."
+  "proxyResidueFailed": "Geri yüklenemedi. Kablosuz hata ayıklamanın açık olduğundan emin olup tekrar deneyin. Proxy'yi Wi‑Fi ayarlarında «Yok» olarak da ayarlayabilirsiniz.",
+  "captureNotifyChannel": "Yakalama",
+  "captureNotifyProgress": "Yakalanıyor… {obtained}/{needed} afiş alındı",
+  "captureNotifyHint": "Her afişe geçtikten sonra, bir sonrakine geçmeden önce \"alındı\" bildirimini bekleyin",
+  "captureNotifyAllTitle": "Tüm afişler alındı",
+  "captureNotifyAllBody": "Lütfen uygulamaya dönün",
+  "capturePoolRead": "Alındı: {pool}. Sonrakine geçebilirsiniz"
 }

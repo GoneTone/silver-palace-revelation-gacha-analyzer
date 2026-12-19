@@ -771,7 +771,9 @@ class GachaRepository extends Notifier<GachaState> {
       // start 要等擷取真的開始才回傳；這段期間的完成與取消要立刻生效。
       final Object? session;
       try {
-        final start = ref.read(androidCaptureProvider).start(ready.exec);
+        final start = ref
+            .read(androidCaptureProvider)
+            .start(ready.exec, neededPools: needed.toSet());
         starting = start;
         session = await Future.any<Object?>([start, stop]);
       } catch (e, st) {

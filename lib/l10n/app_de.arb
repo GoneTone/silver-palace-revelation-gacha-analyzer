@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Die Proxy-Einstellung des Telefons wurde nicht zurückgesetzt, daher können andere Apps möglicherweise keine Verbindung herstellen. „Wiederherstellen“ setzt sie per Root oder Wireless-Debugging auf den ursprünglichen Wert zurück.",
   "proxyResidueRestore": "Wiederherstellen",
   "proxyResidueLater": "Später",
-  "proxyResidueFailed": "Wiederherstellung nicht möglich. Prüfe, ob Wireless-Debugging aktiviert ist, und versuche es erneut. Du kannst den Proxy auch in den WLAN-Einstellungen auf „Keiner“ setzen."
+  "proxyResidueFailed": "Wiederherstellung nicht möglich. Prüfe, ob Wireless-Debugging aktiviert ist, und versuche es erneut. Du kannst den Proxy auch in den WLAN-Einstellungen auf „Keiner“ setzen.",
+  "captureNotifyChannel": "Erfassung",
+  "captureNotifyProgress": "Erfasse… {obtained}/{needed} Banner erhalten",
+  "captureNotifyHint": "Warte nach dem Wechsel zu jedem Banner auf den Hinweis „erhalten“, bevor du zum nächsten wechselst",
+  "captureNotifyAllTitle": "Alle Banner erhalten",
+  "captureNotifyAllBody": "Bitte kehre zur App zurück",
+  "capturePoolRead": "Erhalten: {pool}. Du kannst zum nächsten wechseln"
 }

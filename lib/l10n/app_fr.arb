@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Le paramètre de proxy du téléphone n'a pas été rétabli, donc d'autres applications peuvent ne plus se connecter. « Restaurer » le remet à sa valeur d'origine via root ou le débogage sans fil.",
   "proxyResidueRestore": "Restaurer",
   "proxyResidueLater": "Plus tard",
-  "proxyResidueFailed": "Restauration impossible. Vérifiez que le débogage sans fil est activé, puis réessayez. Vous pouvez aussi régler le proxy sur « Aucun » dans les paramètres Wi‑Fi."
+  "proxyResidueFailed": "Restauration impossible. Vérifiez que le débogage sans fil est activé, puis réessayez. Vous pouvez aussi régler le proxy sur « Aucun » dans les paramètres Wi‑Fi.",
+  "captureNotifyChannel": "Capture",
+  "captureNotifyProgress": "Capture… {obtained}/{needed} bannières obtenues",
+  "captureNotifyHint": "Après avoir basculé sur chaque bannière, attendez l’indication « obtenue » avant de passer à la suivante",
+  "captureNotifyAllTitle": "Toutes les bannières obtenues",
+  "captureNotifyAllBody": "Veuillez revenir à l’application",
+  "capturePoolRead": "Obtenue : {pool}. Vous pouvez passer à la suivante"
 }

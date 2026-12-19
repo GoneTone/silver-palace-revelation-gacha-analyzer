@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Puhelimen välityspalvelinasetusta ei ole palautettu, joten muut sovellukset eivät välttämättä saa yhteyttä. ”Palauta” muuttaa sen takaisin alkuperäiseen arvoon rootin tai langattoman virheenkorjauksen avulla.",
   "proxyResidueRestore": "Palauta",
   "proxyResidueLater": "Myöhemmin",
-  "proxyResidueFailed": "Palautus epäonnistui. Varmista, että langaton virheenkorjaus on päällä, ja yritä uudelleen. Voit myös asettaa välityspalvelimeksi ”Ei mitään” Wi‑Fi-asetuksissa."
+  "proxyResidueFailed": "Palautus epäonnistui. Varmista, että langaton virheenkorjaus on päällä, ja yritä uudelleen. Voit myös asettaa välityspalvelimeksi ”Ei mitään” Wi‑Fi-asetuksissa.",
+  "captureNotifyChannel": "Tallennus",
+  "captureNotifyProgress": "Tallennetaan… {obtained}/{needed} poolia saatu",
+  "captureNotifyHint": "Kun olet vaihtanut poolin, odota \"saatu\"-ilmoitusta ennen seuraavaan vaihtamista",
+  "captureNotifyAllTitle": "Kaikki poolit saatu",
+  "captureNotifyAllBody": "Palaa sovellukseen",
+  "capturePoolRead": "Saatu: {pool}. Voit vaihtaa seuraavaan"
 }

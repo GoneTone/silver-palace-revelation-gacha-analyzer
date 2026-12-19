@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "The phone's proxy setting hasn't been restored, so other apps may not be able to connect. Tapping Restore uses root or wireless debugging to change it back to its original value.",
   "proxyResidueRestore": "Restore",
   "proxyResidueLater": "Later",
-  "proxyResidueFailed": "Couldn't restore. Make sure wireless debugging is turned on and try again. You can also set the proxy to \"None\" in the Wi‑Fi settings."
+  "proxyResidueFailed": "Couldn't restore. Make sure wireless debugging is turned on and try again. You can also set the proxy to \"None\" in the Wi‑Fi settings.",
+  "captureNotifyChannel": "Capture",
+  "captureNotifyProgress": "Capturing… {obtained}/{needed} pools obtained",
+  "captureNotifyHint": "After switching to each pool, wait for the \"obtained\" prompt before switching to the next",
+  "captureNotifyAllTitle": "All pools obtained",
+  "captureNotifyAllBody": "Please return to the app",
+  "capturePoolRead": "Obtained: {pool}. You can switch to the next one"
 }

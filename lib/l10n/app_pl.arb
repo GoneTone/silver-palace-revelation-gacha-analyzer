@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Ustawienie proxy telefonu nie zostało przywrócone, więc inne aplikacje mogą nie łączyć się z siecią. „Przywróć” cofnie je do pierwotnej wartości przez root lub debugowanie bezprzewodowe.",
   "proxyResidueRestore": "Przywróć",
   "proxyResidueLater": "Później",
-  "proxyResidueFailed": "Nie udało się przywrócić. Upewnij się, że debugowanie bezprzewodowe jest włączone, i spróbuj ponownie. Możesz też ustawić proxy na „Brak” w ustawieniach Wi‑Fi."
+  "proxyResidueFailed": "Nie udało się przywrócić. Upewnij się, że debugowanie bezprzewodowe jest włączone, i spróbuj ponownie. Możesz też ustawić proxy na „Brak” w ustawieniach Wi‑Fi.",
+  "captureNotifyChannel": "Przechwytywanie",
+  "captureNotifyProgress": "Przechwytywanie… pobrano {obtained}/{needed} banerów",
+  "captureNotifyHint": "Po przełączeniu na każdy baner poczekaj na komunikat „pobrano”, zanim przełączysz na następny",
+  "captureNotifyAllTitle": "Pobrano wszystkie bannery",
+  "captureNotifyAllBody": "Wróć do aplikacji",
+  "capturePoolRead": "Pobrano: {pool}. Możesz przełączyć na następny"
 }

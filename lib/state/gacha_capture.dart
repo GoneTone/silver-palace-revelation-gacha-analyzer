@@ -50,13 +50,24 @@ CaptureFailureKind captureFailureKindOf(Object error) {
 /// 單次擷取會話：持續送出各卡池憑證，直到 [stop]。
 class CaptureSession {
   /// 建立 [CaptureSession]。
-  CaptureSession({required this.credentials, required this.stop});
+  CaptureSession({
+    required this.credentials,
+    required this.stop,
+    this.restorePending,
+    this.retryRestore,
+  });
 
   /// 每個有效的破幕紀錄入口頁送一個憑證；失敗以 [CaptureFailure] 錯誤事件送出。
   final Stream<GachaCredential> credentials;
 
   /// 停止擷取，回傳時系統代理已還原。
   final Future<void> Function() stop;
+
+  /// [stop] 之後代理是否還沒還原；電腦版為 null。
+  final bool Function()? restorePending;
+
+  /// 重試還原代理，成功回 true；電腦版為 null。
+  final Future<bool> Function()? retryRestore;
 }
 
 /// 本模組的 logger。

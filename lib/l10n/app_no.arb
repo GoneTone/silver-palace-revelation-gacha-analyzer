@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Telefonens proxy-innstilling er ikke gjenopprettet, så andre apper kan miste tilkoblingen. «Gjenopprett» setter den tilbake til opprinnelig verdi via root eller trådløs feilsøking.",
   "proxyResidueRestore": "Gjenopprett",
   "proxyResidueLater": "Senere",
-  "proxyResidueFailed": "Kunne ikke gjenopprette. Sjekk at trådløs feilsøking er slått på, og prøv igjen. Du kan også sette proxy til «Ingen» i Wi‑Fi-innstillingene."
+  "proxyResidueFailed": "Kunne ikke gjenopprette. Sjekk at trådløs feilsøking er slått på, og prøv igjen. Du kan også sette proxy til «Ingen» i Wi‑Fi-innstillingene.",
+  "captureNotifyChannel": "Opptak",
+  "captureNotifyProgress": "Tar opp… {obtained}/{needed} puljer hentet",
+  "captureNotifyHint": "Etter at du har byttet til hver pulje, vent på meldingen \"hentet\" før du bytter til neste",
+  "captureNotifyAllTitle": "Alle puljer hentet",
+  "captureNotifyAllBody": "Gå tilbake til appen",
+  "capturePoolRead": "Hentet: {pool}. Du kan bytte til neste"
 }

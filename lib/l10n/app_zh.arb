@@ -1234,5 +1234,22 @@
   },
   "@proxyResidueFailed": {
     "description": "Hint shown when restoring the leftover proxy failed, with a manual workaround"
+  },
+  "captureNotifyChannel": "擷取",
+  "captureNotifyProgress": "擷取中…已取得 {obtained}／{needed} 個卡池",
+  "@captureNotifyProgress": {
+    "placeholders": {
+      "obtained": { "type": "int" },
+      "needed": { "type": "int" }
+    }
+  },
+  "captureNotifyHint": "切到每個卡池後，看到「已取得」的提示再切下一個",
+  "captureNotifyAllTitle": "已取得全部卡池",
+  "captureNotifyAllBody": "請回到 App",
+  "capturePoolRead": "已取得：{pool}，可以切下一個",
+  "@capturePoolRead": {
+    "placeholders": {
+      "pool": { "type": "String" }
+    }
   }
 }

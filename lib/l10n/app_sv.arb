@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "Telefonens proxyinställning har inte återställts, så andra appar kanske inte kan ansluta. ”Återställ” ändrar tillbaka den till det ursprungliga värdet via root eller trådlös felsökning.",
   "proxyResidueRestore": "Återställ",
   "proxyResidueLater": "Senare",
-  "proxyResidueFailed": "Det gick inte att återställa. Kontrollera att trådlös felsökning är på och försök igen. Du kan också ställa in proxyn på ”Ingen” i Wi‑Fi-inställningarna."
+  "proxyResidueFailed": "Det gick inte att återställa. Kontrollera att trådlös felsökning är på och försök igen. Du kan också ställa in proxyn på ”Ingen” i Wi‑Fi-inställningarna.",
+  "captureNotifyChannel": "Inspelning",
+  "captureNotifyProgress": "Spelar in… {obtained}/{needed} banners hämtade",
+  "captureNotifyHint": "När du har bytt till en banner, vänta på meddelandet \"hämtad\" innan du byter till nästa",
+  "captureNotifyAllTitle": "Alla banners hämtade",
+  "captureNotifyAllBody": "Gå tillbaka till appen",
+  "capturePoolRead": "Hämtad: {pool}. Du kan byta till nästa"
 }

@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "A configuração de proxy do celular não foi restaurada, então outros apps podem não conseguir se conectar. «Restaurar» a devolve ao valor original usando root ou a depuração sem fio.",
   "proxyResidueRestore": "Restaurar",
   "proxyResidueLater": "Depois",
-  "proxyResidueFailed": "Não foi possível restaurar. Confirme que a depuração sem fio está ativada e tente de novo. Você também pode definir o proxy como «Nenhum» nas configurações de Wi‑Fi."
+  "proxyResidueFailed": "Não foi possível restaurar. Confirme que a depuração sem fio está ativada e tente de novo. Você também pode definir o proxy como «Nenhum» nas configurações de Wi‑Fi.",
+  "captureNotifyChannel": "Captura",
+  "captureNotifyProgress": "Capturando… {obtained}/{needed} banners obtidos",
+  "captureNotifyHint": "Depois de trocar para cada banner, aguarde o aviso de \"obtido\" antes de passar para o próximo",
+  "captureNotifyAllTitle": "Todos os banners obtidos",
+  "captureNotifyAllBody": "Volte ao app",
+  "capturePoolRead": "Obtido: {pool}. Você pode passar para o próximo"
 }

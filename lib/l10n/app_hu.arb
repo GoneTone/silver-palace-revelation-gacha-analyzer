@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "A telefon proxybeállítása nem lett visszaállítva, ezért más alkalmazások nem biztos, hogy kapcsolódni tudnak. A „Visszaállítás” rootal vagy vezeték nélküli hibakereséssel az eredeti értékre állítja vissza.",
   "proxyResidueRestore": "Visszaállítás",
   "proxyResidueLater": "Később",
-  "proxyResidueFailed": "A visszaállítás nem sikerült. Ellenőrizd, hogy be van-e kapcsolva a vezeték nélküli hibakeresés, majd próbáld újra. A proxyt a Wi‑Fi-beállításokban „Nincs” értékre is állíthatod."
+  "proxyResidueFailed": "A visszaállítás nem sikerült. Ellenőrizd, hogy be van-e kapcsolva a vezeték nélküli hibakeresés, majd próbáld újra. A proxyt a Wi‑Fi-beállításokban „Nincs” értékre is állíthatod.",
+  "captureNotifyChannel": "Rögzítés",
+  "captureNotifyProgress": "Rögzítés… {obtained}/{needed} bannert sikerült megszerezni",
+  "captureNotifyHint": "Miután átváltottál egy bannerre, várd meg a „megszerezve” jelzést, mielőtt a következőre váltasz",
+  "captureNotifyAllTitle": "Minden banner megszerezve",
+  "captureNotifyAllBody": "Kérjük, térj vissza az alkalmazásba",
+  "capturePoolRead": "Megszerezve: {pool}. Válthatsz a következőre"
 }

@@ -1421,5 +1421,11 @@
   "proxyResidueBody": "スマートフォンのプロキシ設定が元に戻っていないため、他のアプリが接続できない可能性があります。「復元」を押すと、root またはワイヤレスデバッグで元の値に戻します。",
   "proxyResidueRestore": "復元",
   "proxyResidueLater": "あとで",
-  "proxyResidueFailed": "復元できませんでした。ワイヤレスデバッグがオンになっていることを確認して、もう一度お試しください。Wi‑Fi 設定でプロキシを「なし」に変更することもできます。"
+  "proxyResidueFailed": "復元できませんでした。ワイヤレスデバッグがオンになっていることを確認して、もう一度お試しください。Wi‑Fi 設定でプロキシを「なし」に変更することもできます。",
+  "captureNotifyChannel": "キャプチャ",
+  "captureNotifyProgress": "キャプチャ中…{obtained}／{needed} 個の撃幕を取得済み",
+  "captureNotifyHint": "各撃幕に切り替えたら、「取得しました」の表示を確認してから次へ切り替えてください",
+  "captureNotifyAllTitle": "すべての撃幕を取得しました",
+  "captureNotifyAllBody": "アプリに戻ってください",
+  "capturePoolRead": "取得しました：{pool}。次へ切り替えられます"
 }

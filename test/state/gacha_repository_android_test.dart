@@ -143,7 +143,10 @@ class _Foreground extends AppForeground {
 /// [start] 同步丟出例外的擷取替身（還沒回傳 Future 就失敗）。
 class _SyncThrowCapture extends ScriptedAndroidCapture {
   @override
-  Future<CaptureSession> start(ShellExec exec) {
+  Future<CaptureSession> start(
+    ShellExec exec, {
+    required Set<String> neededPools,
+  }) {
     execs.add(exec);
     throw StateError('vpn service missing');
   }
