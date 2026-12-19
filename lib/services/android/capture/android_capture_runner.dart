@@ -635,7 +635,13 @@ class _RunningCapture {
   ///
   /// 讀取程式握著 UiAutomation 連線時 `uiautomator dump` 會失敗，所以離開前一定先關連線並 [_killReader]。
   Future<String> _readFromReader() async {
-    final apkPath = await _r._apkPath();
+    final String? apkPath;
+    try {
+      apkPath = await _r._apkPath();
+    } catch (e, st) {
+      _readerLog.warning('apk path failed', e, st);
+      return 'noApkPath';
+    }
     if (apkPath == null) return 'noApkPath';
     if (_halted) return 'halted';
     ReaderLink? link;
@@ -671,8 +677,12 @@ class _RunningCapture {
   }
 
   /// 把 [task] 排到 [_readerChain] 尾端。
-  void _enqueue(Future<void> Function() task) =>
-      _readerChain = _readerChain.then((_) => task());
+  void _enqueue(Future<void> Function() task) => _readerChain = _readerChain
+      .then((_) => task())
+      // 佇列一旦失敗，後面的文字全被跳過；例外可能帶網址，只記型別。
+      .catchError((Object e) {
+        _readerLog.warning('reader text handling failed type=${e.runtimeType}');
+      });
 
   /// 取消所有等待中的兌換重試。
   void _cancelRetries() {
@@ -691,7 +701,7 @@ class _RunningCapture {
     try {
       await _handleUrls(urls);
     } catch (e) {
-      _monitorLog.warning('reader text handling failed type=${e.runtimeType}');
+      _readerLog.warning('reader text handling failed type=${e.runtimeType}');
     }
     if (_halted || !_readerActive) return;
     for (final url in urls) {

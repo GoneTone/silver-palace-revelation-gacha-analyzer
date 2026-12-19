@@ -226,6 +226,6 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
 
 - `pkill` 的比對字串寫成 `'[t]w.reh.silverpalace.gacha.reader.ScreenReader'`。無線偵錯時 adbd 用 `sh -c "<指令>"` 執行，那個 shell 的命令列含有原字串，直接比對會連自己一起殺掉。
 - 啟動指令把 stdin、stdout、stderr 導到 `/dev/null`（與看門狗相同），否則背景程序會佔住 adb 的輸出，指令不會返回。
-- 讀取程式在、App 的 `uiautomator dump` 會失敗（`already registered`），所以每條退回路徑都先 `stop` 再 `pkill`，之後才跑 dump。
+- 讀取程式仍在執行時，App 的 `uiautomator dump` 會失敗（`already registered`），所以每條退回路徑都先 `stop` 再 `pkill`，之後才跑 dump。
 - `ReaderLink.open` 丟出任何例外都退回 dump（不只 `ReaderUnavailable`），攝取不會因讀取程式啟動失敗而中斷。
 - 常駐模式下兌換失敗會照 dump 的規則重試：隔一個輪詢間隔用同一個網址再試，上限 3 次；讀取程式結束或攝取停止時，待重試的工作一併丟棄，不會和 dump 同時兌換同一張 ticket。

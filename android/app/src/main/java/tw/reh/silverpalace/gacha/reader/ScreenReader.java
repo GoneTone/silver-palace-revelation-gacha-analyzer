@@ -42,6 +42,7 @@ public final class ScreenReader {
     /** 連回 App 的 socket 輸出端。 */
     private static OutputStream out;
 
+    /** 只有靜態入口，不建立實例。 */
     private ScreenReader() {}
 
     /** app_process 入口。 */
@@ -89,7 +90,7 @@ public final class ScreenReader {
                 try {
                     invoke(ua, "disconnect", new Class<?>[0]);
                 } catch (Throwable ignored) {
-                    // 結束中，斷線失敗無從處理
+                    // 結束中，斷線失敗無從處理。
                 }
             }
             if (thread != null) thread.quitSafely();

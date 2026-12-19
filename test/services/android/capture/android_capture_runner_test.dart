@@ -300,6 +300,7 @@ class _Rig {
     Duration readingToastDelay = const Duration(milliseconds: 40),
     void Function()? onCancelRequested,
     String? apkPath,
+    Future<String?> Function()? apkPathFn,
     Future<ReaderLink> Function({
       required ShellExec exec,
       required String apkPath,
@@ -320,7 +321,7 @@ class _Rig {
       shellTimeout: shellTimeout,
       restoreTimeout: restoreTimeout,
       onCancelRequested: onCancelRequested,
-      apkPath: () async => apkPath,
+      apkPath: apkPathFn ?? () async => apkPath,
       openReader: openReader,
       startProxy: ({onGachaBlocked}) async {
         blocked = onGachaBlocked;
@@ -1679,6 +1680,45 @@ void main() {
         await session.stop();
       },
     );
+
+    test(
+      'a handling error keeps the reader queue alive and logs no url',
+      () async {
+        final records = _records('capture');
+        final reader = _FakeReader();
+        final t = readerRig(reader);
+        final session = await t.start();
+        // 查詢字串含截斷的 UTF-8 百分比編碼，ticketOf 會丟例外。
+        reader.say('${_url('bad')}&x=%E0%A4%A');
+        await pumpEventQueue();
+        reader.say(_url('t1'));
+        await session.credentials.first;
+        for (final r in records) {
+          final text = '${r.message} ${r.error} ${r.stackTrace}';
+          expect(text, isNot(contains('ticket=')));
+          expect(text, isNot(contains('silverpalacegame')));
+        }
+        await session.stop();
+      },
+    );
+
+    test('an apk path error falls back to dump', () async {
+      final records = _records('capture.reader');
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        rounds: [
+          _dump([_url('t1')]),
+        ],
+        apkPathFn: () async => throw StateError('boom'),
+      );
+      final session = await t.start();
+      await session.credentials.first;
+      expect(
+        records.map((r) => r.message),
+        contains('reader fallback reason=noApkPath'),
+      );
+      await session.stop();
+    });
 
     test('stop during reader startup starts no monitor', () async {
       final reader = _FakeReader();
