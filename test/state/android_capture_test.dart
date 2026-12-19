@@ -183,6 +183,21 @@ void main() {
     expect(n.restorePendingText, '請回到 App');
   });
 
+  test('start counts the pools already fetched', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001', '3001', '4001'},
+      obtainedPools: {'2001', '3001'},
+    );
+    expect(runner.notice!.title, '擷取中…已取得 2／3 個卡池');
+    capture.updateProgress(
+      needed: {'2001', '3001', '4001'},
+      obtained: {'2001', '3001'},
+    );
+    expect(runner.notifies, isEmpty);
+  });
+
   test('credentials pass through without touching the notification', () async {
     final capture = make();
     final session = await capture.start(

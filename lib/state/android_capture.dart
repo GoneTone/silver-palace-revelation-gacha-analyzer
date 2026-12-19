@@ -23,11 +23,12 @@ final _log = Logger('capture.android');
 abstract class AndroidCapture {
   /// 透過 [exec] 開始擷取；回傳時擷取已啟動，之後與電腦版一樣從 `credentials` 收憑證、用 `stop` 結束。
   ///
-  /// [neededPools] 是開始時等待畫面要等的卡池（通知上的初始數字），之後由 [updateProgress] 更新。
+  /// [neededPools] 是等待畫面列出的卡池、[obtainedPools] 是其中已用舊憑證抓好的（通知上的初始數字），之後由 [updateProgress] 更新。
   /// 即使 `credentials` 從沒被聽過（例如啟動途中就被取消），`stop` 也必須能完成。
   Future<CaptureSession> start(
     ShellExec exec, {
     required Set<String> neededPools,
+    Set<String> obtainedPools = const {},
   });
 
   /// 更新本次擷取的進度：[needed] 是目前要等的卡池（帳號換了就是新帳號的清單），[obtained] 是其中已取得的。
@@ -105,6 +106,7 @@ class RunnerAndroidCapture implements AndroidCapture {
   Future<CaptureSession> start(
     ShellExec exec, {
     required Set<String> neededPools,
+    Set<String> obtainedPools = const {},
   }) async {
     final l = _localizations();
     await _askNotificationPermission();
@@ -113,11 +115,14 @@ class RunnerAndroidCapture implements AndroidCapture {
     _runner = runner;
     _l = l;
     _allAnnounced = false;
-    _notified = null;
+    _notified = (obtainedPools.length, neededPools.length);
     final session = await runner.start(
       CaptureNotice(
         notificationChannelName: l.captureNotifyChannel,
-        title: l.captureNotifyProgress(0, neededPools.length),
+        title: l.captureNotifyProgress(
+          obtainedPools.length,
+          neededPools.length,
+        ),
         text: l.captureNotifyHint,
         cancelLabel: l.actionCancel,
         poolRead: (poolId) =>

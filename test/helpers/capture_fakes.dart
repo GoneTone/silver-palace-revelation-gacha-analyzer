@@ -55,6 +55,9 @@ class ScriptedAndroidCapture implements AndroidCapture {
   /// 每次 [start] 收到的需要卡池。
   final neededPools = <Set<String>>[];
 
+  /// 每次 [start] 收到的已取得卡池。
+  final obtainedPools = <Set<String>>[];
+
   /// 最近一次 [start] 的憑證來源。
   late StreamController<GachaCredential> controller;
 
@@ -102,9 +105,11 @@ class ScriptedAndroidCapture implements AndroidCapture {
   Future<CaptureSession> start(
     ShellExec exec, {
     required Set<String> neededPools,
+    Set<String> obtainedPools = const {},
   }) async {
     execs.add(exec);
     this.neededPools.add(neededPools);
+    this.obtainedPools.add(obtainedPools);
     final gate = startGate;
     if (gate != null) await gate.future;
     final error = startError;

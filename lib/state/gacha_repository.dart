@@ -577,13 +577,16 @@ class GachaRepository extends Notifier<GachaState> {
           );
           if (android) {
             // 通知與遊戲內提示要跟等待畫面用同一組卡池（帳號換了也一樣）；必須在完成之前送出，才會保留「已取得全部」的通知。
-            final waitFor = collector.neededPools.toSet();
+            final waitFor = needed.toSet();
             ref
                 .read(androidCaptureProvider)
                 .updateProgress(
                   needed: waitFor,
                   obtained: {
-                    for (final p in collector.obtained.keys)
+                    for (final p in {
+                      ..._prefetched,
+                      ...collector.obtained.keys,
+                    })
                       if (waitFor.contains(p)) p,
                   },
                 );
@@ -872,10 +875,8 @@ class GachaRepository extends Notifier<GachaState> {
             .read(androidCaptureProvider)
             .start(
               ready.exec,
-              neededPools: {
-                for (final p in needed)
-                  if (!prefetched.contains(p)) p,
-              },
+              neededPools: needed.toSet(),
+              obtainedPools: prefetched,
             );
         starting = start;
         session = await Future.any<Object?>([start, stop]);

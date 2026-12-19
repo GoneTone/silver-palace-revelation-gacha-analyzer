@@ -179,6 +179,7 @@ class _SyncThrowCapture extends ScriptedAndroidCapture {
   Future<CaptureSession> start(
     ShellExec exec, {
     required Set<String> neededPools,
+    Set<String> obtainedPools = const {},
   }) {
     execs.add(exec);
     throw StateError('vpn service missing');
@@ -588,13 +589,16 @@ void main() {
       final (_, repo) = await setUpRepo();
       final run = repo.update();
       await waitUntil(() => androidCapture.starts == 1);
-      expect(androidCapture.neededPools.single, {'1001', '1002', '4001'});
+      // 通知和等待畫面一樣算全部卡池，用舊憑證抓好的先算已取得。
+      expect(androidCapture.neededPools.single, _allPools.toSet());
+      expect(androidCapture.obtainedPools.single, {'2001', '3001'});
       for (final p in ['1001', '1002', '4001']) {
         androidCapture.controller.add(_cred(p));
       }
       await run;
-      expect(androidCapture.progress.map((p) => p.obtained.length), [1, 2, 3]);
+      expect(androidCapture.progress.map((p) => p.obtained.length), [3, 4, 5]);
       final last = androidCapture.progress.last;
+      expect(last.needed, _allPools.toSet());
       expect(last.obtained, last.needed);
       expect(androidCapture.progressAtStop, 3);
     });
@@ -744,7 +748,8 @@ void main() {
     final (c, repo) = await setUpRepo();
     final run = repo.update();
     await waitUntil(() => androidCapture.starts == 1);
-    expect(androidCapture.neededPools.single, {'1001', '4001'});
+    expect(androidCapture.neededPools.single, _allPools.toSet());
+    expect(androidCapture.obtainedPools.single, {'2001', '3001', '1002'});
 
     await repo.cancelCapture();
     await run;
