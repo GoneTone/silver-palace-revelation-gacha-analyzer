@@ -207,3 +207,25 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
 - Dart 端連線等待上限的確切值。建議 3 秒：遊戲錯誤頁通常在攝取開始數秒後才會出現，等待期間 dump 不跑也無妨。
 - 畫面文字的行格式（JSON 字串或其他跳脫方式）與錯誤碼的命名。
 - `pkill` 的比對字串。要夠獨特，不能誤殺其他程序。
+
+## 十三、實機驗收結果（2026-12-19）
+
+| 項目 | 結果 |
+| --- | --- |
+| 0. 可行性 | 通過。手機從 `base.apk`（路徑含 `~~`、`==`）以 shell 身分啟動，`hello`→`ready` 9 ms，兩次攝取從擋下 CONNECT 到收到網址文字 112 ms、84 ms；模擬器經 App 的 Magisk 授權以 root（`u:r:magisk:s0`）啟動，`su` 結束後仍存活。兩邊收到 `stop` 都立刻結束，沒有殘留。 |
+| 1. 手機，無線偵錯 | 通過（卡池部分）。`reader connected ms=765`；4 個卡池（2001、3001、1001、1002；新手池已消失）從擋下到「已取得」83、72、75、77 ms，全部兌換成功。 |
+| 2. 模擬器，root | 通過（啟動部分）。模擬器沒有遊戲，改裝只有啟動圖示的假套件 `com.elementagames.silverpalace.google` 通過遊戲檢查（姊妹專案也這樣驗）。App 以 root shell 啟動讀取程式，`reader connected ms=355`；取消後讀取程式結束、代理還原。沒有遊戲畫面，讀網址未驗；Android 13 的反射介面可用。驗完已移除假套件。 |
+| 3. 備援 | 通過。第一個卡池由讀取程式取得後，從電腦結束讀取程式，約 1 秒內記 `reader fallback reason=disconnected`；其餘 3 個卡池改由 dump 取得（2.4、3.1、1.9 秒），沒有重複兌換。 |
+| 4. 強制停止 | 通過。讀取程式在 155 ms 內因 socket 中斷自行結束，1 秒內代理回到 `null`、沒有殘留；下一次攝取 `reader connected ms=751`。 |
+| 5. 無障礙服務 | 未驗證（測試環境沒有使用 TalkBack）。 |
+| 6. 快顯訊息數量 | **未通過**。第 4 則「已取得」被系統丟棄（`above allowed toast quota ... blocked and discarded`）。Android 12 起，背景 App 的快顯訊息有數量上限（AOSP 原始碼為 20 秒內 3 則、42 秒內 5 則），遊戲在前景時本 App 一定是背景；退回 dump 時「讀取中」也會佔額度。使用者決定改用懸浮提示（「顯示在其他應用程式上層」權限），另行設計，先出 HTML 樣稿。 |
+| 7. release 版 | R8 規則有效：release apk 的 dex 保留 `tw.reh.silverpalace.gacha.reader.ScreenReader` 與 `main(String[])`。實機跑 release 版依 CLAUDE.md 待公開發布後。 |
+| 8. 代理還原 | 每次實測後手機與模擬器的 `http_proxy` 都是 `null`。 |
+
+實作過程的決定（使用者可推翻）：
+
+- `pkill` 的比對字串寫成 `'[t]w.reh.silverpalace.gacha.reader.ScreenReader'`。無線偵錯時 adbd 用 `sh -c "<指令>"` 執行，那個 shell 的命令列含有原字串，直接比對會連自己一起殺掉。
+- 啟動指令把 stdin、stdout、stderr 導到 `/dev/null`（與看門狗相同），否則背景程序會佔住 adb 的輸出，指令不會返回。
+- 讀取程式在、App 的 `uiautomator dump` 會失敗（`already registered`），所以每條退回路徑都先 `stop` 再 `pkill`，之後才跑 dump。
+- `ReaderLink.open` 丟出任何例外都退回 dump（不只 `ReaderUnavailable`），攝取不會因讀取程式啟動失敗而中斷。
+- 常駐模式下兌換失敗會照 dump 的規則重試：隔一個輪詢間隔用同一個網址再試，上限 3 次；讀取程式結束或攝取停止時，待重試的工作一併丟棄，不會和 dump 同時兌換同一張 ticket。
