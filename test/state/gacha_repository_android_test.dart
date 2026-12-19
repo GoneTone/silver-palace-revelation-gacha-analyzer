@@ -740,6 +740,50 @@ void main() {
       expect(progressOf(c), isA<UpdateCompleted>());
     });
 
+    test('close after a failed retry releases the shell and fetches', () async {
+      final (c, repo, ready, run) = await reachPending();
+      androidCapture.retryResults.add(false);
+      await repo.retryRestore();
+      expect(waitingOf(c)!.restoreRetryFailed, isTrue);
+
+      repo.closeRestorePending();
+      await run;
+      expect(events, ['stop', 'retryRestore', 'release']);
+      expect(ready.released, 1);
+      expect(androidCapture.restorePending, isTrue);
+      expect(fetcher.fetchedPools, _allPools);
+      expect(progressOf(c), isA<UpdateCompleted>());
+    });
+
+    test('close on a cancelled capture releases the shell', () async {
+      final ready = _Ready(events: events);
+      resolver.results.add(ready.outcome);
+      androidCapture.restorePending = true;
+      final (c, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => androidCapture.starts == 1);
+      await repo.cancelCapture();
+      await waitUntil(() => waitingOf(c)?.restorePending ?? false);
+      androidCapture.retryResults.add(false);
+      await repo.retryRestore();
+
+      repo.closeRestorePending();
+      await run;
+      await repo.waitAndroidTeardown();
+      expect(ready.released, 1);
+      expect(progressOf(c), isNull);
+    });
+
+    test('close does nothing before a retry has failed', () async {
+      final (c, repo, ready, run) = await reachPending();
+      repo.closeRestorePending();
+      await pumpEventQueue();
+      expect(waitingOf(c)!.restorePending, isTrue);
+      expect(ready.released, 0);
+      await repo.retryRestore();
+      await run;
+    });
+
     test('cancel is ignored while restore is pending', () async {
       final (c, repo, ready, run) = await reachPending();
       await repo.cancelCapture();
@@ -846,6 +890,69 @@ void main() {
     gate.complete();
     await repo.waitAndroidTeardown();
     expect(events, ['stop', 'retryRestore', 'release']);
+  });
+
+  group('pending restore without a session', () {
+    test('start failure with a pending restore keeps the shell', () async {
+      final ready = _Ready();
+      resolver.results.add(ready.outcome);
+      androidCapture
+        ..startError = const CaptureFailure(CaptureFailureKind.startFailed)
+        ..restorePending = true;
+      final (c, repo) = await setUpRepo();
+      await repo.update();
+      await repo.waitAndroidTeardown();
+      expect(progressOf(c), isA<UpdateFailed>());
+      expect(ready.released, 0, reason: 'a later start needs a live shell');
+    });
+
+    test('stop throwing with a pending restore keeps the shell', () async {
+      final ready = _Ready();
+      resolver.results.add(ready.outcome);
+      final gate = androidCapture.startGate = Completer<void>();
+      androidCapture
+        ..stopError = StateError('stop exploded')
+        ..restorePending = true;
+      final (_, repo) = await setUpRepo();
+      final run = repo.update();
+      await waitUntil(() => androidCapture.starts == 1);
+      await repo.cancelCapture();
+      await run;
+      gate.complete();
+      await repo.waitAndroidTeardown();
+      expect(androidCapture.stops, 1);
+      expect(ready.released, 0, reason: 'a later start needs a live shell');
+    });
+
+    test('the held shell is released after a later successful start', () async {
+      final held = _Ready(events: events);
+      final next = _Ready(events: events);
+      resolver.results
+        ..add(held.outcome)
+        ..add(next.outcome);
+      androidCapture
+        ..startError = const CaptureFailure(CaptureFailureKind.startFailed)
+        ..restorePending = true;
+      final (c, repo) = await setUpRepo();
+      await repo.update();
+      await repo.waitAndroidTeardown();
+      expect(held.released, 0);
+
+      repo.clearProgress();
+      androidCapture
+        ..startError = null
+        // 真的執行器在下一次啟動成功前會先還原上一次的代理。
+        ..restorePending = false;
+      final run = repo.update();
+      await waitUntil(() => androidCapture.starts == 2);
+      expect(held.released, 0, reason: 'the new capture is still running');
+      sendAllPools();
+      await run;
+      expect(progressOf(c), isA<UpdateCompleted>());
+      expect(next.released, 1);
+      expect(held.released, 1);
+      expect(events, ['stop', 'release', 'release']);
+    });
   });
 
   test('afterPairing passes forceDisableAfterUse', () async {

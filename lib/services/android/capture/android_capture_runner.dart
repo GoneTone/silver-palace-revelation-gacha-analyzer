@@ -119,12 +119,16 @@ class AndroidCaptureRunner {
   /// 依序設好代理與服務並開始監看；任何一步失敗都撤銷已完成的步驟後丟出 [CaptureFailure]。
   ///
   /// 這次擷取的 shell 指令一律走 [exec]，待還原的重試也沿用它。
-  /// 上一次還原仍待處理時先 [retryRestore]，還是失敗就拒絕啟動：
-  /// 否則會把舊的本機代理位址當成玩家原值存下，之後還原回一個已關閉的埠。
+  /// 上一次還原仍待處理時先 [retryRestore]（用那次擷取的 shell），失敗再改用 [exec] 試一次；
+  /// 都失敗就拒絕啟動：否則會把舊的本機代理位址當成玩家原值存下，之後還原回一個已關閉的埠。
   Future<CaptureSession> start(CaptureNotice notice, ShellExec exec) async {
     // 上一次的 stop 還沒跑完就讀原值，會讀到舊的本機代理。
-    await _current?._stopped;
-    if (restorePending && !await retryRestore()) {
+    final previous = _current;
+    await previous?._stopped;
+    if (previous != null &&
+        previous._restorePending &&
+        !await previous.retryRestore() &&
+        !await previous.retryRestore(exec)) {
       _log.warning('capture start refused: previous proxy restore pending');
       throw const CaptureFailure(CaptureFailureKind.startFailed);
     }
@@ -291,13 +295,20 @@ class _RunningCapture {
   }
 
   /// 改代理之前先存殘留標記，設定到一半被殺也有標記；存不下來只記 log，擷取照常進行。
+  ///
+  /// 存不下來時清掉舊標記：它的連接埠與原值不屬於這次擷取，留著會讓啟動檢查誤判。
   Future<void> _saveResidue(int port) async {
     try {
       await ProxyResidueStore.save(
         ProxyResidue(port: port, original: _original),
       );
     } catch (e, st) {
-      _log.warning('save proxy residue failed port=$port', e, st);
+      _log.warning(
+        'save proxy residue failed port=$port, clearing the older marker',
+        e,
+        st,
+      );
+      await _clearResidue();
     }
   }
 
@@ -374,14 +385,24 @@ class _RunningCapture {
   }
 
   /// 重試還原代理；成功（或不需要）時關本機代理、停服務並回 true。同時呼叫共用同一次嘗試。
-  Future<bool> retryRestore() =>
-      _retrying ??= _retryRestore().whenComplete(() => _retrying = null);
+  ///
+  /// 給 [exec] 時改用它還原（這次擷取的 shell 可能已經 release 而失效）。
+  Future<bool> retryRestore([ShellExec? exec]) =>
+      _retrying ??= _retryRestore(exec).whenComplete(() => _retrying = null);
 
   /// [retryRestore] 的實際內容。
-  Future<bool> _retryRestore() async {
+  Future<bool> _retryRestore(ShellExec? exec) async {
     if (!_restorePending) return true;
-    if (!await _restore()) {
-      _log.severe('proxy restore retry failed port=${_proxy?.port}');
+    final via = exec == null
+        ? _restoreProxy
+        : SystemProxyController(
+            (command) => exec(command).timeout(_r.restoreTimeout),
+          );
+    if (!await _restore(via)) {
+      _log.severe(
+        'proxy restore retry failed port=${_proxy?.port} '
+        'shell=${exec == null ? 'capture' : 'new'}',
+      );
       return false;
     }
     _restorePending = false;
@@ -393,11 +414,11 @@ class _RunningCapture {
     return true;
   }
 
-  /// 代理仍指向本機代理就還原並確認；沒改過代理或已不是本機代理都算成功（並清殘留標記），失敗回 false。
-  Future<bool> _restore() async {
+  /// 代理仍指向本機代理就用 [via]（預設這次擷取的 shell）還原並確認；沒改過代理或已不是本機代理都算成功（並清殘留標記），失敗回 false。
+  Future<bool> _restore([SystemProxyController? via]) async {
     if (!_applyAttempted) return true;
     try {
-      final restored = await _restoreProxy.restoreIfOurs(
+      final restored = await (via ?? _restoreProxy).restoreIfOurs(
         _proxy!.port,
         _original,
       );

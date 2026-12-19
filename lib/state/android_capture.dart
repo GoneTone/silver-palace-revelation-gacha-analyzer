@@ -29,6 +29,9 @@ abstract class AndroidCapture {
     ShellExec exec, {
     required Set<String> neededPools,
   });
+
+  /// 上一次擷取停止後代理是否還沒還原；為 true 時下一次 [start] 會先用 shell 重試還原。
+  bool get restorePending;
 }
 
 /// 整個 App 共用的擷取執行器：[CaptureServicePlatform] 只能有一個 channel 回呼。
@@ -54,6 +57,10 @@ class RunnerAndroidCapture implements AndroidCapture {
 
   /// 取得執行器、設定與平台元件。
   final Ref _ref;
+
+  @override
+  bool get restorePending =>
+      _ref.read(androidCaptureRunnerProvider).restorePending;
 
   @override
   Future<CaptureSession> start(

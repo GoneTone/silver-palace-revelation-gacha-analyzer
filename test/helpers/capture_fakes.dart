@@ -64,10 +64,14 @@ class ScriptedAndroidCapture implements AndroidCapture {
   /// 設定時 [start] 丟出它，模擬擷取啟動失敗。
   Object? startError;
 
+  /// 設定時會話 `stop` 停完後丟出它，模擬停止出錯。
+  Object? stopError;
+
   /// 設定時 [start] 等它完成才回傳會話，模擬擷取還在啟動。
   Completer<void>? startGate;
 
-  /// 會話 `restorePending` 回報的值；設為 true 模擬 stop 後代理還原失敗。
+  /// 會話與 [AndroidCapture.restorePending] 回報的值；設為 true 模擬 stop 後代理還原失敗。
+  @override
   bool restorePending = false;
 
   /// 每次 `retryRestore` 的結果，依序取用；用完後視為成功。成功時 [restorePending] 轉為 false。
@@ -110,6 +114,8 @@ class ScriptedAndroidCapture implements AndroidCapture {
         events?.add('stop');
         // 擷取還在啟動時就被取消的會話沒有人聽，等 close 會永遠等不到。
         if (!session.isClosed) unawaited(session.close());
+        final error = stopError;
+        if (error != null) throw error;
       },
     );
   }

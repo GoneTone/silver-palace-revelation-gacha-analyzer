@@ -817,15 +817,15 @@ class GachaRepository extends Notifier<GachaState> {
               final leftOn = await _stopWatchThenRelease(
                 starting,
                 r,
-                afterStop: () => _waitPendingRestore(inner),
+                afterStop: () => _settleRestore(inner),
               );
               if (leftOn) _wirelessLeftOn = true;
               return;
             }
             // 取消或中斷時仍先停擷取（還原代理）才結束；release 可能卡在中斷連線，改在背景做。
             await _stopWatch(starting);
-            await _waitPendingRestore(inner);
-            _queueStopWatchThenRelease(null, r);
+            final settled = await _settleRestore(inner);
+            _queueStopWatchThenRelease(null, r, afterStop: () async => settled);
           },
         ),
         game: game,
@@ -880,11 +880,14 @@ class GachaRepository extends Notifier<GachaState> {
   /// 把 [_stopWatchThenRelease] 排進背景收尾；[starting] 為 null 表示擷取已經停好，只剩 release。
   void _queueStopWatchThenRelease(
     Future<CaptureSession>? starting,
-    LogAccessReady ready,
-  ) {
+    LogAccessReady ready, {
+    Future<bool> Function()? afterStop,
+  }) {
     final run = _updateRun;
     _queueAndroidTeardown(
-      _stopWatchThenRelease(starting, ready).then((leftOn) {
+      _stopWatchThenRelease(starting, ready, afterStop: afterStop).then((
+        leftOn,
+      ) {
         if (!leftOn) return;
         _androidLog.info(
           'wireless debugging left on after a cancelled or interrupted wait',
@@ -906,31 +909,59 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 停掉 [starting] 的擷取（還在啟動時等它回來）再 release [ready]；回傳無線偵錯是否因沒有權限關而留著開。
   ///
-  /// 擷取停下前就 release，停擷取（還原代理）要用的 shell 就沒了；[afterStop] 在停擷取之後、release 之前執行（等代理還原成功）；沒給時改為只重試一次，仍失敗就不 release。
+  /// 擷取停下前就 release，停擷取（還原代理）要用的 shell 就沒了。[afterStop] 在停擷取之後、release 之前執行，
+  /// 回傳是否可以 release；沒給時改為只重試一次。不能 release 時把 [ready] 留到 [_heldShells]。
   Future<bool> _stopWatchThenRelease(
     Future<CaptureSession>? starting,
     LogAccessReady ready, {
-    Future<void> Function()? afterStop,
+    Future<bool> Function()? afterStop,
   }) async {
     final stopped = await _stopWatch(starting);
-    if (afterStop != null) {
-      await afterStop();
-    } else if (!await _restoreOnceForTeardown(stopped)) {
+    final canRelease = afterStop != null
+        ? await afterStop()
+        : await _restoreOnceForTeardown(stopped);
+    if (!canRelease) {
+      _heldShells.add(ready);
       return false;
     }
-    final leftOn = await ready.release();
+    var leftOn = await ready.release();
+    if (await _releaseHeldShells()) leftOn = true;
     // 連上時可能順便補回授權，設定頁的配對狀態要重讀。
     if (ref.mounted) ref.invalidate(wirelessPairingStatusProvider);
     return leftOn;
   }
 
-  /// 擷取停下後代理若還沒還原（Android），顯示待還原畫面並等 [retryRestore] 成功；不用等時立刻返回。
+  /// 已沒有待還原時 release [_heldShells]；回傳其中是否有無線偵錯因沒有權限關而留著開。
+  Future<bool> _releaseHeldShells() async {
+    if (_heldShells.isEmpty || _androidRestorePending()) return false;
+    final held = [..._heldShells];
+    _heldShells.clear();
+    _androidLog.info(
+      'releasing shells held for a proxy restore count=${held.length}',
+    );
+    var leftOn = false;
+    for (final r in held) {
+      if (await r.release()) leftOn = true;
+    }
+    return leftOn;
+  }
+
+  /// 執行器是否還有代理待還原；provider 已被釋放時視為沒有。
+  bool _androidRestorePending() =>
+      ref.mounted && ref.read(androidCaptureProvider).restorePending;
+
+  /// 擷取停下後代理是否已處理好、可以 release：待還原時先顯示待還原畫面等玩家，沒有畫面可等時只重試一次。
+  Future<bool> _settleRestore(CaptureSession session) async =>
+      await _waitPendingRestore(session) ||
+      await _restoreOnceForTeardown(session);
+
+  /// 擷取停下後代理若還沒還原（Android），顯示待還原畫面並等 [retryRestore] 成功；回傳是否處理好（不用等也算），沒有畫面可等時回 false。
   ///
   /// 還原要靠 shell，所以成功前不能 release；這段期間取消與完成都不作用。
-  Future<void> _waitPendingRestore(CaptureSession session) async {
+  Future<bool> _waitPendingRestore(CaptureSession session) async {
     final retry = session.retryRestore;
-    if (retry == null || session.restorePending?.call() != true) return;
-    if (!ref.mounted || state.progress is! WaitingForCapture) return;
+    if (retry == null || session.restorePending?.call() != true) return true;
+    if (!ref.mounted || state.progress is! WaitingForCapture) return false;
     _androidLog.warning('proxy restore pending, keeping the shell for retries');
     final done = Completer<void>();
     _restoreRetry = retry;
@@ -942,6 +973,7 @@ class GachaRepository extends Notifier<GachaState> {
       _restoreRetry = null;
       _restoreDone = null;
     }
+    return true;
   }
 
   /// 玩家按「重試還原」：同一時間只跑一次；成功就讓 [_waitPendingRestore] 繼續往下 release，失敗則留在待還原畫面。
@@ -979,6 +1011,33 @@ class GachaRepository extends Notifier<GachaState> {
     }
   }
 
+  /// 玩家在重試還原失敗後按「關閉」：不再等還原，release shell 並照常存檔、抓資料；還沒失敗過或重試中時忽略。
+  ///
+  /// 執行器保留待還原的代理與服務，之後由服務結束時的保底還原、看門狗、啟動檢查或下一次啟動擷取補還原。
+  void closeRestorePending() {
+    final done = _restoreDone;
+    final shown = state.progress;
+    if (done == null ||
+        done.isCompleted ||
+        _restoreRetrying ||
+        shown is! WaitingForCapture ||
+        !shown.restoreRetryFailed) {
+      return;
+    }
+    _androidLog.warning(
+      'proxy restore pending closed by user, releasing the shell and continuing',
+    );
+    state = state.copyWith(
+      progress: WaitingForCapture(
+        neededPools: shown.neededPools,
+        obtainedPools: shown.obtainedPools,
+        stopping: true,
+        gamePackage: shown.gamePackage,
+      ),
+    );
+    done.complete();
+  }
+
   /// 把等待畫面換成待還原狀態（保留卡池打勾與遊戲套件）；[retrying]、[failed] 對應重試中與重試失敗。
   void _showRestorePending({bool retrying = false, bool failed = false}) {
     final shown = state.progress;
@@ -1009,10 +1068,18 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 沒有畫面可等的背景收尾：停擷取後代理仍待還原時只重試一次；回傳是否可以 release。
   ///
-  /// 還是失敗就保留 shell（release 後下一次擷取會拿著失效的 shell 還原而啟動失敗）。
+  /// 還是失敗就保留 shell，讓下一次啟動擷取先用它重試還原。沒有會話（啟動或停止丟出例外）時無從重試，
+  /// 只看執行器是否還有代理待還原。
   Future<bool> _restoreOnceForTeardown(CaptureSession? session) async {
-    final retry = session?.retryRestore;
-    if (retry == null || session?.restorePending?.call() != true) return true;
+    if (session == null) {
+      if (!_androidRestorePending()) return true;
+      _androidLog.severe(
+        'proxy restore pending without a capture session, keeping the shell',
+      );
+      return false;
+    }
+    final retry = session.retryRestore;
+    if (retry == null || session.restorePending?.call() != true) return true;
     var ok = false;
     try {
       ok = await retry();
@@ -1306,6 +1373,12 @@ class GachaRepository extends Notifier<GachaState> {
   ///
   /// root shell 與無線偵錯是共用的：下一次等待若搶先開始，晚到的 release 會關掉它剛拿到的 `su` 或剛打開的無線偵錯。
   Future<void>? _androidTeardown;
+
+  /// 代理還沒還原而先不 release 的 shell（下一次啟動擷取要靠它重試還原）。
+  ///
+  /// 等之後某次收尾 release 自己的 shell、且已沒有待還原時再一併 release；不能更早：
+  /// root shell 與無線偵錯是共用的，下一次擷取進行中就 release 會斷掉它的 shell。
+  final _heldShells = <LogAccessReady>[];
 
   /// 更新流程的執行序號；背景收尾靠它確認結果還屬於這一次更新。
   int _updateRun = 0;

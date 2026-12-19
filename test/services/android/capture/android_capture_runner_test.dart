@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/android_capture_runner.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
@@ -220,6 +221,16 @@ class _Phone {
   }
 }
 
+/// 寫入一律失敗、讀取與刪除照常的偏好設定替身（模擬殘留標記存不進去）。
+class _SetFailingStore extends InMemorySharedPreferencesStore {
+  /// 以既有的 [data] 建立。
+  _SetFailingStore(super.data) : super.withData();
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async =>
+      throw StateError('disk full');
+}
+
 /// 一組測試用的 runner 與替身。
 class _Rig {
   /// 建立 runner，輪詢間隔壓到 1ms。
@@ -345,6 +356,19 @@ void main() {
       expect(await ProxyResidueStore.load(), isNull);
     },
   );
+
+  test('a failed marker save clears an older marker', () async {
+    const key = 'flutter.pref.captureProxyResidue';
+    final store = _SetFailingStore({
+      key: '{"port":39999,"original":"1.2.3.4:8080"}',
+    });
+    SharedPreferencesStorePlatform.instance = store;
+    SharedPreferences.resetStatic();
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    expect((await store.getAll()).containsKey(key), isFalse);
+    await session.stop();
+  });
 
   test('marker is cleared after a verified restore', () async {
     final t = _Rig(client: MockClient((_) async => _ok()));
@@ -1080,6 +1104,29 @@ void main() {
     expect(t.phone.events.sublist(before), contains(restoreProxyCommand(null)));
     expect(other.events, isNot(contains(restoreProxyCommand(null))));
     await second.stop();
+  });
+
+  test('a dead pending exec falls back to the new exec', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final old = _Phone();
+    final first = await t.start(old.exec);
+    final port = t.proxies.single.port;
+    old.ignorePut = true;
+    await first.stop();
+    expect(t.runner.restorePending, isTrue);
+    expect(await ProxyResidueStore.load(), isNotNull);
+
+    old.intercept = (_) => throw StateError('shell released');
+    t.phone.proxy = '127.0.0.1:$port';
+    final second = await t.start();
+    expect(t.phone.events, contains(restoreProxyCommand(null)));
+    expect(t.proxies.first.closed, isTrue);
+    expect(t.service.stopCalls, 1);
+    expect(t.service.startArgs!['originalProxy'], isNull);
+    await second.stop();
+    expect(t.runner.restorePending, isFalse);
+    expect(t.phone.proxy, 'null');
+    expect(await ProxyResidueStore.load(), isNull);
   });
 
   test('a blocked gacha connect wakes the monitor at once', () async {
