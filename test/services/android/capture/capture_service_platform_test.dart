@@ -59,6 +59,7 @@ void main() {
     expect(received!.arguments, {
       'text': 'Read: Limited',
       'vibrate': true,
+      'spinner': false,
       'last': false,
     });
   });
@@ -79,6 +80,7 @@ void main() {
     expect(received!.arguments, {
       'text': 'All read',
       'vibrate': true,
+      'spinner': false,
       'last': true,
     });
   });
@@ -107,11 +109,16 @@ void main() {
       return null;
     });
 
-    await CaptureServicePlatform().announce('Reading', vibrate: false);
+    await CaptureServicePlatform().announce(
+      'Reading',
+      vibrate: false,
+      spinner: true,
+    );
 
     expect(received!.arguments, {
       'text': 'Reading',
       'vibrate': false,
+      'spinner': true,
       'last': false,
     });
   });

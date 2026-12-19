@@ -52,6 +52,12 @@ class _FakeRunner extends AndroidCaptureRunner {
   /// 底層會話 `stop` 被呼叫的次數。
   int stops = 0;
 
+  /// [announceAllRead] 收到的文字。
+  final allReads = <String>[];
+
+  @override
+  void announceAllRead(String text) => allReads.add(text);
+
   /// 假的待還原狀態。
   bool pending = false;
 
@@ -210,6 +216,36 @@ void main() {
     expect(runner.allObtained, [false, true]);
   });
 
+  test('the first read never says all before the account is known', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'4001'},
+    );
+    final zh = await AppLocalizations.delegate.load(const Locale('zh'));
+    final read = runner.notice!.poolRead('4001');
+    expect(read.last, isFalse);
+    expect(read.text, zh.capturePoolRead(gachaTypeFor('4001').resolveName(zh)));
+    capture.updateProgress(needed: {'4001'}, obtained: {'4001'});
+    expect(runner.allReads, [zh.capturePoolReadAll]);
+  });
+
+  test('no follow-up when the last read already said all', () async {
+    final capture = make();
+    await capture.start(
+      (c) async => throw StateError(c),
+      neededPools: {'2001', '1001'},
+    );
+    runner.notice!.poolRead('2001');
+    capture.updateProgress(needed: {'2001', '1001'}, obtained: {'2001'});
+    expect(runner.notice!.poolRead('1001').last, isTrue);
+    capture.updateProgress(
+      needed: {'2001', '1001'},
+      obtained: {'2001', '1001'},
+    );
+    expect(runner.allReads, isEmpty);
+  });
+
   test('a switched pool list keeps the capture going', () async {
     final capture = make();
     await capture.start(
@@ -275,6 +311,7 @@ void main() {
     final zh = await AppLocalizations.delegate.load(const Locale('zh'));
     final name = gachaTypeFor('2001').resolveName(zh);
     expect(runner.notice!.poolRead('2001').text, '已取得：$name，可以切下一個');
+    capture.updateProgress(needed: {'2001', '3001'}, obtained: {'2001'});
     expect(runner.notice!.poolRead('3001').text, '已取得全部卡池，請回到 App');
   });
 
@@ -291,6 +328,7 @@ void main() {
       first.text,
       zh.capturePoolRead(gachaTypeFor('2001').resolveName(zh)),
     );
+    capture.updateProgress(needed: {'2001', '1001'}, obtained: {'2001'});
     final second = runner.notice!.poolRead('1001');
     expect(second.last, isTrue);
     expect(second.text, zh.capturePoolReadAll);

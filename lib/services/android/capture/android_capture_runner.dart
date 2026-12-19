@@ -168,6 +168,11 @@ class AndroidCaptureRunner {
   /// 重試還原最近一次擷取的代理；成功（或本來就不需要）時關本機代理、停服務並回 true。
   Future<bool> retryRestore() async => await _current?.retryRestore() ?? true;
 
+  /// 補送「已取得全部卡池」的遊戲內提示（不震動、停留較久）；讀到最後一個卡池時帳號還沒確認，兌換後才確定全部到齊時用。
+  ///
+  /// 沒有進行中的擷取或已停止監看時不送。
+  void announceAllRead(String text) => _current?._announceAllRead(text);
+
   /// 更新前景服務通知；[allObtained] 為 true 時拿掉取消按鈕，擷取結束後通知也留著提示玩家回到 App。
   Future<void> notify({
     required String title,
@@ -586,7 +591,7 @@ class _RunningCapture {
       if (_halted || _announced.length != armedCount) return;
       _readingShownAt = _r._now();
       _readingShownCount = _announced.length;
-      unawaited(_sendAnnounce(_notice.poolReadingText));
+      unawaited(_sendAnnounce(_notice.poolReadingText, reading: true));
     });
   }
 
@@ -754,26 +759,37 @@ class _RunningCapture {
     unawaited(_sendAnnounce(read.text, poolId: poolId, last: read.last));
   }
 
-  /// 送出遊戲內提示並記下原生端走的路徑；沒有 [poolId] 時是不震動的「讀取中」提示。失敗只記型別，不影響擷取。
+  /// [AndroidCaptureRunner.announceAllRead] 的實際內容；已停止監看時不送。
+  void _announceAllRead(String text) {
+    if (_halted) return;
+    unawaited(_sendAnnounce(text, last: true));
+  }
+
+  /// 送出遊戲內提示並記下原生端走的路徑；失敗只記型別，不影響擷取。
   ///
-  /// log 格式：`announce via=<overlay|toast> [reason=<r>] pool_id=<id>` 或 `announce reading via=...`。
+  /// 有 [poolId] 是讀到卡池（震動）；[reading] 是不震動、有轉圈的「讀取中」；兩者皆無是補送的「已取得全部」（不震動）。
+  /// log 格式：`announce via=<overlay|toast> [reason=<r>] pool_id=<id>`、`announce reading via=...` 或 `announce all via=...`。
   Future<void> _sendAnnounce(
     String text, {
     String? poolId,
+    bool reading = false,
     bool last = false,
   }) async {
     try {
       final route = await _r.service.announce(
         text,
         vibrate: poolId != null,
+        spinner: reading,
         last: last,
       );
       // 原生端回 `overlay` 或 `toast:<原因>`。
       final via = route.replaceFirst(':', ' reason=');
       _monitorLog.info(
-        poolId == null
+        poolId != null
+            ? 'announce via=$via pool_id=$poolId'
+            : reading
             ? 'announce reading via=$via'
-            : 'announce via=$via pool_id=$poolId',
+            : 'announce all via=$via',
       );
     } catch (e) {
       _monitorLog.warning('announce failed type=${e.runtimeType}');

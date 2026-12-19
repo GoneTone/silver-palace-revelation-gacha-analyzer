@@ -52,6 +52,7 @@ class CaptureChannel(private val context: Context, messenger: BinaryMessenger) :
                         context,
                         call.argument<String>("text").orEmpty(),
                         call.argument<Boolean>("vibrate") ?: true,
+                        call.argument<Boolean>("spinner") ?: false,
                         call.argument<Boolean>("last") ?: false,
                     )
                 )

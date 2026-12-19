@@ -66,6 +66,9 @@ class _FakeService extends CaptureServicePlatform {
   /// 與 [announces] 對應的是否震動。
   final announceVibrates = <bool>[];
 
+  /// 與 [announces] 對應的是否有轉圈。
+  final announceSpinners = <bool>[];
+
   /// 與 [announces] 對應的是否為最後一個卡池。
   final announceLasts = <bool>[];
 
@@ -106,10 +109,12 @@ class _FakeService extends CaptureServicePlatform {
   Future<String> announce(
     String text, {
     bool vibrate = true,
+    bool spinner = false,
     bool last = false,
   }) async {
     announces.add(text);
     announceVibrates.add(vibrate);
+    announceSpinners.add(spinner);
     announceLasts.add(last);
     if (announceFails) throw StateError('announce failed');
     return announceRoute;
@@ -1481,7 +1486,28 @@ void main() {
     await Future<void>.delayed(const Duration(milliseconds: 120));
     expect(t.service.announces, ['reading']);
     expect(t.service.announceVibrates, [false]);
+    expect(t.service.announceSpinners, [true]);
     await session.stop();
+  });
+
+  test('announceAllRead shows a quiet last prompt and logs it', () async {
+    final records = _records('capture.monitor');
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    final session = await t.start();
+    t.runner.announceAllRead('all');
+    await pumpEventQueue();
+    expect(t.service.announces, ['all']);
+    expect(t.service.announceVibrates, [false]);
+    expect(t.service.announceSpinners, [false]);
+    expect(t.service.announceLasts, [true]);
+    expect(records.map((r) => r.message), contains('announce all via=overlay'));
+    await session.stop();
+    t.runner.announceAllRead('late');
+    await pumpEventQueue();
+    expect(t.service.announces, ['all']);
   });
 
   test('a later block after a read can show the reading toast again', () async {

@@ -69,6 +69,12 @@ class RunnerAndroidCapture implements AndroidCapture {
   /// 本次擷取要等的卡池；[updateProgress] 換成更新流程目前的清單。
   Set<String> _needed = const {};
 
+  /// 本次擷取是否已收到 [updateProgress]，即帳號已由兌換結果確認；確認前讀到網址不說「全部」。
+  bool _accountKnown = false;
+
+  /// 本次擷取是否已在遊戲內說過「已取得全部卡池」。
+  bool _allAnnounced = false;
+
   /// 上一次通知的進度（已取得數、需要數）；沒變就不重發。
   (int, int)? _notified;
 
@@ -84,10 +90,17 @@ class RunnerAndroidCapture implements AndroidCapture {
     required Set<String> obtained,
   }) {
     _needed = needed;
+    _accountKnown = true;
     final runner = _runner;
     final l = _l;
+    if (runner == null || l == null) return;
+    // 讀到最後一個卡池時帳號還沒確認、沒說「全部」：兌換後確定全部到齊才補說。
+    if (!_allAnnounced && needed.every(obtained.contains)) {
+      _allAnnounced = true;
+      runner.announceAllRead(l.capturePoolReadAll);
+    }
     final progress = (obtained.length, needed.length);
-    if (runner == null || l == null || progress == _notified) return;
+    if (progress == _notified) return;
     _notified = progress;
     _notifyProgress(runner, l, obtained.length, needed.length);
   }
@@ -108,6 +121,8 @@ class RunnerAndroidCapture implements AndroidCapture {
     _runner = runner;
     _l = l;
     _needed = neededPools;
+    _accountKnown = false;
+    _allAnnounced = false;
     _notified = null;
     // 提示在兌換之前就送出，所以依「已提示過的卡池」判斷是不是最後一個。
     final announced = <String>{};
@@ -119,7 +134,9 @@ class RunnerAndroidCapture implements AndroidCapture {
         cancelLabel: l.actionCancel,
         poolRead: (poolId) {
           announced.add(poolId);
-          final last = _needed.every(announced.contains);
+          // 帳號由兌換結果確認；確認前遊戲可能登入另一個帳號，要等的卡池不一定是 [_needed]。
+          final last = _accountKnown && _needed.every(announced.contains);
+          if (last) _allAnnounced = true;
           return (
             text: last
                 ? l.capturePoolReadAll

@@ -83,17 +83,20 @@ class CaptureServicePlatform {
       _call('update', {'title': title, 'text': text, 'showCancel': showCancel});
 
   /// 在遊戲上方顯示提示（優先用懸浮視窗，不行就退回 Toast），[vibrate] 為 true 時再短震動一下；
-  /// [last] 為 true 表示這是最後一個要擷取的卡池，提示停留較久。新的提示會取代還在顯示的上一則。
+  /// [spinner] 為 true 時是有轉圈的「讀取中」提示；[last] 為 true 表示這是最後一個要擷取的卡池，提示停留較久。
+  /// 新的提示會取代還在顯示的上一則。
   ///
   /// 回傳原生端走的路徑：`overlay` 或 `toast:<原因>`；平台失敗時回 `toast:error`。
   Future<String> announce(
     String text, {
     bool vibrate = true,
+    bool spinner = false,
     bool last = false,
   }) async {
     final route = await _invoke('announce', {
       'text': text,
       'vibrate': vibrate,
+      'spinner': spinner,
       'last': last,
     });
     return route is String ? route : 'toast:error';

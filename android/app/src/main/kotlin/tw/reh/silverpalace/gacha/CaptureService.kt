@@ -165,13 +165,19 @@ class CaptureService : Service() {
         /**
          * 在遊戲上顯示提示：優先用 [CaptureOverlay] 的懸浮膠囊（不受背景 Toast 限流影響），
          * 不行時退回純文字 Toast（Android 11 起背景只能顯示純文字）；不論哪種都先取消上一則還在顯示的 Toast，避免兩者重疊。
-         * [vibrate] 為 true 時另外短震動，否則是不震動、含轉圈的「讀取中」提示；[last] 為最後一個卡池，停留較久。
+         * [vibrate] 為 true 時另外短震動；[spinner] 為 true 時是含轉圈的「讀取中」提示；[last] 為最後一個卡池，停留較久。
          * 必須在主執行緒呼叫；回傳 `overlay` 或 `toast:<原因>`。失敗只記 log，不影響擷取。
          */
-        fun announce(context: Context, text: String, vibrate: Boolean = true, last: Boolean = false): String {
+        fun announce(
+            context: Context,
+            text: String,
+            vibrate: Boolean = true,
+            spinner: Boolean = false,
+            last: Boolean = false,
+        ): String {
             val app = context.applicationContext
-            val durationMs = if (!vibrate) READING_MS else if (last) LAST_MS else OBTAINED_MS
-            val failure = CaptureOverlay.show(app, text, spinner = !vibrate, durationMs = durationMs)
+            val durationMs = if (spinner) READING_MS else if (last) LAST_MS else OBTAINED_MS
+            val failure = CaptureOverlay.show(app, text, spinner = spinner, durationMs = durationMs)
             lastToast?.cancel()
             lastToast = null
             if (failure != null) {
