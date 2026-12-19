@@ -29,6 +29,31 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
   /// 是否正在開啟設定頁（等背景收尾時重複點擊只開一次）。
   bool _openingSetup = false;
 
+  /// 遊戲內提示（懸浮視窗）權限狀態；null 為查詢中，查詢失敗視為不支援。
+  OverlayPermission? _overlay;
+
+  /// 從系統設定回到本 App 時重新查詢權限。
+  late final AppLifecycleListener _lifecycle;
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(onResume: _refreshOverlay);
+    _refreshOverlay();
+  }
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    super.dispose();
+  }
+
+  /// 重新查詢懸浮視窗權限。
+  Future<void> _refreshOverlay() async {
+    final state = await ref.read(logAccessPlatformProvider).overlayPermission();
+    if (mounted) setState(() => _overlay = state);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -103,6 +128,30 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
               child: Text(l.settingsSetupLogAccess),
             ),
           ),
+        ],
+        if (_overlay case final overlay?
+            when overlay != OverlayPermission.unsupported) ...[
+          _Row(
+            label: l.settingsOverlay,
+            value: overlay == OverlayPermission.granted
+                ? l.settingsOverlayOn
+                : l.settingsOverlayOff,
+            color: overlay == OverlayPermission.granted
+                ? tokens.stateSuccess
+                : tokens.stateWarning,
+          ),
+          if (overlay == OverlayPermission.denied) ...[
+            const SizedBox(height: AppSpacing.s),
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: OutlinedButton(
+                onPressed: ref
+                    .read(logAccessPlatformProvider)
+                    .openOverlaySettings,
+                child: Text(l.overlayPromptTitle),
+              ),
+            ),
+          ],
         ],
       ],
     );

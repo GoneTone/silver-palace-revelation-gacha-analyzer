@@ -26,6 +26,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.d
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/log_access_section.dart';
 
 /// 空 [GachaCapture] 替身。
@@ -49,8 +50,20 @@ class _FakePlatform extends LogAccessPlatform {
   /// [openWirelessDebugging] 被呼叫的次數。
   int opens = 0;
 
+  /// [overlayPermission] 回傳的狀態。
+  OverlayPermission overlay = OverlayPermission.unsupported;
+
+  /// [openOverlaySettings] 被呼叫的次數。
+  int overlayOpens = 0;
+
   @override
   Future<void> openWirelessDebugging() async => opens++;
+
+  @override
+  Future<OverlayPermission> overlayPermission() async => overlay;
+
+  @override
+  Future<void> openOverlaySettings() async => overlayOpens++;
 }
 
 void main() {
@@ -80,6 +93,7 @@ void main() {
     LogAccessMethod? method,
     bool paired = true,
     bool canToggle = true,
+    Locale locale = const Locale('zh'),
   }) async {
     late ProviderContainer container;
     await tester.runAsync(() async {
@@ -130,7 +144,7 @@ void main() {
         child: MaterialApp(
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('zh'),
+          locale: locale,
           theme: buildDarkTheme(),
           home: const Scaffold(body: SettingsPage()),
         ),
@@ -360,5 +374,72 @@ void main() {
     unpairGate!.complete();
     await tester.pumpAndSettle();
     expect(unpairs, 1);
+  });
+
+  group('overlay row', () {
+    Finder overlayButton(AppLocalizations l) =>
+        find.widgetWithText(OutlinedButton, l.overlayPromptTitle);
+
+    testWidgets('overlay row shows on in success color', (tester) async {
+      platform.overlay = OverlayPermission.granted;
+      final (_, l) = await pump(tester, paired: false);
+      final text = tester.widget<Text>(find.text(l.settingsOverlayOn));
+      expect(find.text(l.settingsOverlay), findsOneWidget);
+      expect(
+        text.style?.color,
+        Theme.of(
+          tester.element(find.byType(LogAccessSection)),
+        ).gacha.stateSuccess,
+      );
+      expect(overlayButton(l), findsNothing);
+    });
+
+    testWidgets('overlay row shows off with an open button', (tester) async {
+      platform.overlay = OverlayPermission.denied;
+      final (_, l) = await pump(tester, method: LogAccessMethod.root);
+      final text = tester.widget<Text>(find.text(l.settingsOverlayOff));
+      expect(
+        text.style?.color,
+        Theme.of(
+          tester.element(find.byType(LogAccessSection)),
+        ).gacha.stateWarning,
+      );
+      await tester.tap(overlayButton(l));
+      await tester.pump();
+      expect(platform.overlayOpens, 1);
+    });
+
+    testWidgets('overlay row refreshes on resume', (tester) async {
+      platform.overlay = OverlayPermission.denied;
+      final (_, l) = await pump(tester);
+      await tester.tap(overlayButton(l));
+      await tester.pump();
+      platform.overlay = OverlayPermission.granted;
+      for (final state in [
+        AppLifecycleState.inactive,
+        AppLifecycleState.resumed,
+      ]) {
+        tester.binding.handleAppLifecycleStateChanged(state);
+      }
+      await tester.pump();
+      await tester.pump();
+      expect(find.text(l.settingsOverlayOn), findsOneWidget);
+      expect(overlayButton(l), findsNothing);
+    });
+
+    testWidgets('overlay row is hidden when unsupported', (tester) async {
+      final (_, l) = await pump(tester);
+      expect(find.text(l.settingsOverlay), findsNothing);
+      expect(overlayButton(l), findsNothing);
+    });
+
+    testWidgets('overlay row fits 360x640', (tester) async {
+      platform.overlay = OverlayPermission.denied;
+      tester.view.physicalSize = const Size(360, 640);
+      await pump(tester, locale: const Locale('de'));
+      tester.view.physicalSize = const Size(360, 640);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    });
   });
 }
