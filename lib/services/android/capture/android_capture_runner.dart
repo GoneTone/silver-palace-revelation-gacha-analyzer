@@ -283,6 +283,9 @@ class _RunningCapture {
   /// 讀取程式文字的處理佇列；兌換重試與新文字都排在這裡，確保同時只兌換一個。
   Future<void> _readerChain = Future<void>.value();
 
+  /// 讀取程式是否仍在服務中；結束（斷線、停止）後不再排程或執行兌換重試。
+  bool _readerActive = false;
+
   /// 等待重新兌換的計時器；監看停止或退回 dump 時取消。
   final _retryTimers = <Timer>{};
 
@@ -655,7 +658,10 @@ class _RunningCapture {
   /// 依序處理 [link] 送來的文字（同時只處理一段），直到連線結束或監看停止。
   Future<String> _consume(ReaderLink link) async {
     final sub = link.texts.listen((text) => _enqueue(() => _handleText(text)));
+    _readerActive = true;
     await Future.any([link.closed, _haltSignal.future]);
+    // 先於等待佇列清空：清空期間才失敗的兌換不能再排程重試，否則會與 dump 同時兌換。
+    _readerActive = false;
     await sub.cancel();
     // 退回 dump 後由它重讀頁面（嘗試次數共用，上限不變），不再重試。
     _cancelRetries();
@@ -687,7 +693,7 @@ class _RunningCapture {
     } catch (e) {
       _monitorLog.warning('reader text handling failed type=${e.runtimeType}');
     }
-    if (_halted) return;
+    if (_halted || !_readerActive) return;
     for (final url in urls) {
       final ticket = ticketOf(url);
       if (ticket == null || ticket.isEmpty || _redeemed.contains(ticket)) {
@@ -697,7 +703,9 @@ class _RunningCapture {
       late final Timer timer;
       timer = Timer(_r.pollInterval, () {
         _retryTimers.remove(timer);
-        if (!_halted) _enqueue(() => _handleReaderUrls([url]));
+        if (!_halted && _readerActive) {
+          _enqueue(() => _handleReaderUrls([url]));
+        }
       });
       _retryTimers.add(timer);
     }

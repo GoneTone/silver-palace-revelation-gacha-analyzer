@@ -1625,7 +1625,7 @@ void main() {
       final reader = _FakeReader();
       final t = readerRig(
         reader,
-        pollInterval: const Duration(hours: 1),
+        pollInterval: const Duration(milliseconds: 50),
         client: MockClient((_) async {
           gets++;
           throw http.ClientException('network down');
@@ -1636,9 +1636,49 @@ void main() {
       await pumpEventQueue();
       expect(gets, 1);
       await session.stop();
-      await Future<void>.delayed(const Duration(milliseconds: 50));
+      await Future<void>.delayed(const Duration(milliseconds: 150));
       expect(gets, 1);
     });
+
+    test(
+      'a redeem failing during the disconnect drain schedules no retry into dump mode',
+      () async {
+        final reader = _FakeReader();
+        final hold = Completer<void>();
+        var gets = 0;
+        var inFlight = 0;
+        var maxInFlight = 0;
+        final t = readerRig(
+          reader,
+          pollInterval: const Duration(milliseconds: 20),
+          rounds: List.filled(10, _dump([_url('t1')])),
+          client: MockClient((_) async {
+            final first = ++gets == 1;
+            maxInFlight = ++inFlight > maxInFlight ? inFlight : maxInFlight;
+            try {
+              if (first) {
+                await hold.future;
+              } else {
+                await Future<void>.delayed(const Duration(milliseconds: 30));
+              }
+              throw http.ClientException('network down');
+            } finally {
+              inFlight--;
+            }
+          }),
+        );
+        final session = await t.start();
+        reader.say(_url('t1'));
+        await pumpEventQueue();
+        reader.disconnect();
+        await pumpEventQueue();
+        hold.complete();
+        await Future<void>.delayed(const Duration(milliseconds: 400));
+        expect(gets, 3);
+        expect(maxInFlight, 1);
+        await session.stop();
+      },
+    );
 
     test('stop during reader startup starts no monitor', () async {
       final reader = _FakeReader();
