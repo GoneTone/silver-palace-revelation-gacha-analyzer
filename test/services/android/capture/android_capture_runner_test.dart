@@ -996,13 +996,16 @@ void main() {
     final t = _Rig(client: MockClient((_) async => _ok()));
     final other = _Phone();
     final first = await t.start();
+    final port = t.proxies.single.port;
     t.phone.ignorePut = true;
     await first.stop();
     expect(t.runner.restorePending, isTrue);
 
     t.phone.ignorePut = false;
+    other.proxy = '127.0.0.1:$port';
+    final before = t.phone.events.length;
     final second = await t.start(other.exec);
-    expect(t.phone.events, contains(restoreProxyCommand(null)));
+    expect(t.phone.events.sublist(before), contains(restoreProxyCommand(null)));
     expect(other.events, isNot(contains(restoreProxyCommand(null))));
     await second.stop();
   });
@@ -1022,19 +1025,23 @@ void main() {
   test('a new redirect url announces its pool once', () async {
     final requested = Completer<void>();
     final release = Completer<http.Response>();
+    var calls = 0;
     final u = _dump([_url('t1')]);
     final t = _Rig(
       client: MockClient((_) {
         if (!requested.isCompleted) requested.complete();
-        return release.future;
+        if (++calls == 1) return release.future;
+        if (calls == 2) throw http.ClientException('network down');
+        return Future.value(_ok());
       }),
-      rounds: [u, u, u],
+      rounds: [u, u, u, u],
     );
     final session = await t.start();
     await requested.future;
     expect(t.service.announces, ['read:2001']);
-    release.complete(_ok());
-    await t.phone.monitorReached(4);
+    release.completeError(http.ClientException('network down'));
+    await session.credentials.first;
+    expect(calls, 3);
     await session.stop();
     expect(t.service.announces, ['read:2001']);
   });
