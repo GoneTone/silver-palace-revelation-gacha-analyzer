@@ -14,6 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.d
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/app_link.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/capture_pool_checklist.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/warning_note.dart';
 
 /// Android 等待擷取破幕紀錄時的對話框內容：可以自動擷取時顯示進度、卡池清單與「開啟白銀之城」，
 /// 沒有自動擷取方式時顯示原因與對應操作。
@@ -238,17 +239,12 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
         const SizedBox(height: AppSpacing.l),
         Text(l.progressOpenGameHintAndroid, textAlign: TextAlign.center),
         const SizedBox(height: AppSpacing.s),
-        Text(
-          l.progressCaptureNormalPageNote,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.gacha.textMuted,
-          ),
-        ),
+        WarningNote(l.progressCaptureNormalPageNote, centered: true),
         const SizedBox(height: AppSpacing.m),
         CapturePoolChecklist(
           neededPools: p.neededPools,
           obtainedPools: p.obtainedPools,
+          centered: true,
         ),
         if (p.logConnectionLost) ...[
           const SizedBox(height: AppSpacing.s),

@@ -14,6 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metad
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/capture_pool_checklist.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
 
 /// 固定進度、記錄呼叫的 repository 替身。
@@ -246,6 +247,87 @@ void main() {
       findsOneWidget,
     );
   });
+
+  /// [text] 所在的「圖示加提醒色文字」提示列的文字樣式與圖示。
+  void expectWarningNote(WidgetTester tester, String text) {
+    final warn = Theme.of(
+      tester.element(find.text(text)),
+    ).extension<GachaTokens>()!.stateWarning;
+    expect(tester.widget<Text>(find.text(text)).style?.color, warn);
+    final row = find.ancestor(of: find.text(text), matching: find.byType(Row));
+    expect(
+      find.descendant(of: row.first, matching: find.byIcon(Icons.info_outline)),
+      findsOneWidget,
+    );
+  }
+
+  /// 打勾清單的 Wrap 對齊方式。
+  WrapAlignment checklistAlignment(WidgetTester tester) => tester
+      .widget<Wrap>(
+        find.descendant(
+          of: find.byType(CapturePoolChecklist),
+          matching: find.byType(Wrap),
+        ),
+      )
+      .alignment;
+
+  testWidgets('android wait is centered and its notes use the warning style', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(neededPools: _pools, obtainedPools: {'2001'}),
+    );
+    expect(checklistAlignment(tester), WrapAlignment.center);
+    expectWarningNote(tester, l.progressCaptureNormalPageNote);
+    final premiere = l.progressCapturePremiereNote(
+      gachaTypeFor('4001').resolveName(l),
+      gachaTypeFor('4001').primaryPity.threshold,
+    );
+    expectWarningNote(tester, premiere);
+    expect(
+      tester.widget<Text>(find.text(premiere)).textAlign,
+      TextAlign.center,
+    );
+  });
+
+  testWidgets('desktop wait stays left aligned with a warning premiere note', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(neededPools: _pools, obtainedPools: {'2001'}),
+      android: false,
+    );
+    expect(checklistAlignment(tester), WrapAlignment.start);
+    final premiere = l.progressCapturePremiereNote(
+      gachaTypeFor('4001').resolveName(l),
+      gachaTypeFor('4001').primaryPity.threshold,
+    );
+    expectWarningNote(tester, premiere);
+    expect(
+      tester.widget<Text>(find.text(premiere)).textAlign,
+      isNot(TextAlign.center),
+    );
+  });
+
+  for (final (viewName, size) in [
+    ('a portrait phone', _portrait),
+    ('a landscape phone', _landscape),
+    ('a desktop window', _desktop),
+  ]) {
+    testWidgets('desktop wait with the premiere note fits $viewName', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const WaitingForCapture(neededPools: _pools),
+        android: false,
+        size: size,
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
 
   testWidgets('desktop wait is unchanged', (tester) async {
     final l = await pump(
