@@ -1,0 +1,759 @@
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/pages/log_access_setup_page.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/silver_palace_game_package.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/wireless_blocker_vendor.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
+
+/// 固定進度、記錄呼叫的 repository 替身。
+class _Repo extends GachaRepository {
+  _Repo(this._progress);
+
+  /// 替身回報的固定進度。
+  final UpdateProgress _progress;
+
+  /// retryLogAccess 被呼叫的次數。
+  int retries = 0;
+
+  /// cancelCapture 被呼叫的次數。
+  int cancels = 0;
+
+  /// retryRestore 被呼叫的次數。
+  int restoreRetries = 0;
+
+  /// finishCapture 被呼叫的次數。
+  int finishes = 0;
+
+  @override
+  GachaState build() => GachaState(progress: _progress, isBootstrapping: false);
+
+  @override
+  Future<void> retryLogAccess() async => retries++;
+
+  @override
+  Future<void> retryRestore() async => restoreRetries++;
+
+  @override
+  void finishCapture() => finishes++;
+
+  @override
+  Future<void> cancelCapture() async {
+    cancels++;
+    state = const GachaState(isBootstrapping: false);
+  }
+}
+
+/// 記錄呼叫的平台替身。
+class _Platform extends LogAccessPlatform {
+  /// 被呼叫過的方法。
+  final calls = <String>[];
+
+  /// 無線偵錯開關目前的狀態。
+  bool adbWifiOn = false;
+
+  /// 是否連著 Wi‑Fi。
+  bool wifi = false;
+
+  @override
+  Future<bool> isWifiConnected() async => wifi;
+
+  @override
+  Future<bool> isAdbWifiEnabled() async => adbWifiOn;
+
+  @override
+  Future<bool> launchGame(String package) async {
+    calls.add('launchGame $package');
+    return true;
+  }
+
+  @override
+  Future<void> openWirelessDebugging() async =>
+      calls.add('openWirelessDebugging');
+}
+
+/// 直向手機（360×640）。
+const _portrait = Size(360, 640);
+
+/// 橫向手機（873×393，實機 2400×1080、dpr 2.75）。
+const _landscape = Size(873, 393);
+
+/// 電腦視窗（1280×800）。
+const _desktop = Size(1280, 800);
+
+/// 等待畫面會列出的卡池。
+const _pools = ['2001', '1001', '3001', '4001'];
+
+void main() {
+  late _Repo repo;
+  late _Platform platform;
+
+  Future<AppLocalizations> pump(
+    WidgetTester tester,
+    UpdateProgress progress, {
+    bool android = true,
+    Locale locale = const Locale('zh', 'Hant'),
+    WirelessBlockerVendor? vendor,
+    Size? size,
+  }) async {
+    if (size != null) {
+      tester.view.physicalSize = size;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+    }
+    repo = _Repo(progress);
+    platform = _Platform();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          isAndroidProvider.overrideWithValue(android),
+          logAccessPlatformProvider.overrideWithValue(platform),
+          gachaRepositoryProvider.overrideWith(() => repo),
+          wirelessBlockerVendorProvider.overrideWith((ref) async => vendor),
+        ],
+        child: MaterialApp(
+          theme: buildDarkTheme(),
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          locale: locale,
+          home: const Scaffold(body: Center(child: UpdateProgressDialog())),
+        ),
+      ),
+    );
+    // LinearProgressIndicator 是無限動畫，不能 pumpAndSettle。
+    await tester.pump(const Duration(milliseconds: 100));
+    return AppLocalizations.of(
+      tester.element(find.byType(UpdateProgressDialog)),
+    )!;
+  }
+
+  /// 動作列的完成按鈕（`progressCaptureFinish`）。
+  Finder finishButton(AppLocalizations l) => find.ancestor(
+    of: find.text(l.progressCaptureFinish),
+    matching: find.bySubtype<ButtonStyleButton>(),
+  );
+
+  testWidgets('android wait shows the pool checklist, hints and open game', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        obtainedPools: {'2001'},
+        gamePackage: silverPalaceGooglePlayPackage,
+      ),
+    );
+    expect(find.text(l.progressWaiting), findsOneWidget);
+    expect(find.text(l.progressOpenGameHintAndroid), findsOneWidget);
+    expect(find.text(l.progressCaptureNormalPageNote), findsOneWidget);
+    expect(find.text(l.progressOpenGameHint), findsNothing);
+    for (final id in _pools) {
+      expect(find.text(gachaTypeFor(id).resolveName(l)), findsOneWidget);
+    }
+    expect(find.byIcon(Icons.check_circle), findsOneWidget);
+    expect(find.text(l.actionCancel), findsOneWidget);
+    expect(finishButton(l), findsOneWidget);
+    final bar = tester.getTopLeft(find.byType(LinearProgressIndicator)).dy;
+    final hint = tester.getTopLeft(find.text(l.progressOpenGameHintAndroid)).dy;
+    final note = tester
+        .getTopLeft(find.text(l.progressCaptureNormalPageNote))
+        .dy;
+    final pool = tester
+        .getTopLeft(find.text(gachaTypeFor('2001').resolveName(l)))
+        .dy;
+    final open = tester.getTopLeft(find.text(l.actionOpenGame)).dy;
+    expect(bar < hint && hint < note && note < pool && pool < open, isTrue);
+    await tester.tap(find.text(l.actionOpenGame));
+    expect(platform.calls, ['launchGame $silverPalaceGooglePlayPackage']);
+  });
+
+  testWidgets('android finish is enabled once a pool is obtained', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(neededPools: _pools, obtainedPools: {'2001'}),
+    );
+    await tester.tap(find.text(l.progressCaptureFinish));
+    expect(repo.finishes, 1);
+  });
+
+  testWidgets('checking log access offers only cancel', (tester) async {
+    // 判斷完成前給「開啟白銀之城」，玩家進遊戲後才看到「無法自動擷取」，要來回切換兩次。
+    final l = await pump(
+      tester,
+      const WaitingForCapture(neededPools: _pools, checkingLogAccess: true),
+    );
+    expect(find.text(l.progressCheckingLogAccess), findsOneWidget);
+    expect(find.byType(LinearProgressIndicator), findsOneWidget);
+    expect(find.text(l.actionOpenGame), findsNothing);
+    expect(find.text(l.actionCancel), findsOneWidget);
+    expect(tester.widget<ButtonStyleButton>(finishButton(l)).onPressed, isNull);
+  });
+
+  testWidgets('open game hidden until the game is known', (tester) async {
+    final l = await pump(tester, const WaitingForCapture(neededPools: _pools));
+    expect(find.text(l.actionOpenGame), findsNothing);
+  });
+
+  testWidgets('game not installed offers check again and the store', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.gameNotInstalled,
+      ),
+    );
+    expect(find.text(l.logUnavailableGameNotInstalled), findsOneWidget);
+    expect(find.text(l.updateOpenPlayStore), findsOneWidget);
+    await tester.tap(find.text(l.actionRedetectGame));
+    expect(repo.retries, 1);
+  });
+
+  testWidgets('unsupported explains the requirement', (tester) async {
+    await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.unsupported,
+      ),
+    );
+    expect(
+      find.text(
+        '這台裝置無法自動擷取破幕紀錄（需要 Android 11 以上，或已 root）。請在電腦版擷取後，透過雲端同步在手機上查看。',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('desktop wait is unchanged', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(neededPools: _pools, obtainedPools: {'2001'}),
+      android: false,
+    );
+    expect(find.text(l.progressWaiting), findsOneWidget);
+    expect(find.text(l.progressOpenGameHint), findsOneWidget);
+    expect(find.text(l.progressOpenGameHintAndroid), findsNothing);
+    expect(find.text(l.progressCaptureNormalPageNote), findsNothing);
+    expect(find.text(l.actionOpenGame), findsNothing);
+    expect(find.byType(Scrollbar), findsNothing);
+    for (final id in _pools) {
+      expect(find.text(gachaTypeFor(id).resolveName(l)), findsOneWidget);
+    }
+  });
+
+  testWidgets('credential ready asks to return to the app', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(neededPools: _pools, credentialReady: true),
+    );
+    expect(find.text(l.progressCredentialReady), findsOneWidget);
+    expect(find.text(l.progressOpenGameHintAndroid), findsNothing);
+    expect(find.text(l.actionOpenGame), findsNothing);
+  });
+
+  testWidgets('root denial explains how to allow it', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.notPaired,
+        rootDenied: true,
+      ),
+    );
+    expect(find.text(l.logRootDeniedHint), findsOneWidget);
+  });
+
+  testWidgets('no root denial hint otherwise', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.notPaired,
+      ),
+    );
+    expect(find.text(l.logRootDeniedHint), findsNothing);
+  });
+
+  testWidgets('connection lost shows the warning', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(neededPools: _pools, logConnectionLost: true),
+    );
+    expect(find.text(l.progressLogConnectionLost), findsOneWidget);
+  });
+
+  for (final reason in LogAccessUnavailable.values) {
+    testWidgets(
+      'unavailable ${reason.name} shows reason without progress bar',
+      (tester) async {
+        final l = await pump(
+          tester,
+          WaitingForCapture(neededPools: _pools, logAccessUnavailable: reason),
+        );
+        expect(find.text(l.progressLogUnavailableTitle), findsOneWidget);
+        expect(find.byType(LinearProgressIndicator), findsNothing);
+        final text = switch (reason) {
+          LogAccessUnavailable.notPaired => l.logUnavailableNotPaired,
+          LogAccessUnavailable.noWifi => l.logUnavailableNoWifi,
+          LogAccessUnavailable.adbConnectFailed => l.logUnavailableAdbFailed,
+          LogAccessUnavailable.wirelessDebuggingOff =>
+            l.logUnavailableWirelessOff,
+          LogAccessUnavailable.unsupported => l.logUnavailableUnsupported,
+          LogAccessUnavailable.networkNotAllowed =>
+            l.logUnavailableNetworkNotAllowed,
+          LogAccessUnavailable.gameNotInstalled =>
+            l.logUnavailableGameNotInstalled,
+        };
+        expect(find.text(text), findsOneWidget);
+      },
+    );
+  }
+
+  for (final (reason, label) in [
+    (LogAccessUnavailable.notPaired, 'setup'),
+    (LogAccessUnavailable.adbConnectFailed, 'repair'),
+  ]) {
+    testWidgets('${reason.name} ends the update and opens the setup page', (
+      tester,
+    ) async {
+      final l = await pump(
+        tester,
+        WaitingForCapture(neededPools: _pools, logAccessUnavailable: reason),
+      );
+      await tester.tap(
+        find.text(label == 'setup' ? l.actionSetupLogAccess : l.actionRepair),
+      );
+      await tester.pumpAndSettle();
+      expect(repo.cancels, 1);
+      expect(find.byType(LogAccessSetupPage), findsOneWidget);
+    });
+  }
+
+  testWidgets('wireless debugging off offers to open it', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.wirelessDebuggingOff,
+      ),
+    );
+    await tester.tap(find.text(l.actionOpenWirelessDebugging));
+    expect(platform.calls, ['openWirelessDebugging']);
+  });
+
+  testWidgets('network not allowed: resume retries only once allowed', (
+    tester,
+  ) async {
+    // 玩家在系統視窗按「取消」也會回到本 App；這時重試會再跳一次詢問，變成關不掉的迴圈。
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.networkNotAllowed,
+      ),
+    );
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump(const Duration(seconds: 3));
+    expect(repo.retries, 0);
+
+    platform.adbWifiOn = true;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump(const Duration(seconds: 3));
+    expect(repo.retries, 1);
+
+    await tester.tap(find.text(l.actionRetry));
+    await tester.pump();
+    expect(repo.retries, 2, reason: 'the button asks again');
+  });
+
+  testWidgets('no wifi retries as soon as wifi connects without a resume', (
+    tester,
+  ) async {
+    // 從通知欄開 Wi‑Fi 時，收起通知欄（回到前景）那一刻通常還沒連上，要在畫面上持續偵測。
+    await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.noWifi,
+      ),
+    );
+    await tester.pump(const Duration(seconds: 3));
+    expect(repo.retries, 0);
+
+    platform.wifi = true;
+    await tester.pump(const Duration(seconds: 1));
+    expect(repo.retries, 1);
+  });
+
+  testWidgets('resuming the app retries when unavailable', (tester) async {
+    await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.wirelessDebuggingOff,
+      ),
+    );
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(repo.retries, 1);
+  });
+
+  // 每個畫面在三種視窗都不溢出，且最後一個元素捲得到、點得到。
+  const waits =
+      <(String, WaitingForCapture, String Function(AppLocalizations))>[
+        (
+          'checking',
+          WaitingForCapture(neededPools: _pools, checkingLogAccess: true),
+          _checkingLast,
+        ),
+        (
+          'waiting',
+          WaitingForCapture(
+            neededPools: _pools,
+            gamePackage: silverPalaceGooglePlayPackage,
+            logConnectionLost: true,
+          ),
+          _openGameLast,
+        ),
+        (
+          'game not installed',
+          WaitingForCapture(
+            neededPools: _pools,
+            logAccessUnavailable: LogAccessUnavailable.gameNotInstalled,
+          ),
+          _storeLast,
+        ),
+        (
+          'connection lost',
+          WaitingForCapture(neededPools: _pools, logConnectionLost: true),
+          _connectionLostLast,
+        ),
+        (
+          'not paired',
+          WaitingForCapture(
+            neededPools: _pools,
+            logAccessUnavailable: LogAccessUnavailable.notPaired,
+          ),
+          _setupLast,
+        ),
+        (
+          'wireless off',
+          WaitingForCapture(
+            neededPools: _pools,
+            logAccessUnavailable: LogAccessUnavailable.wirelessDebuggingOff,
+          ),
+          _wirelessLast,
+        ),
+      ];
+
+  for (final (label, progress, last) in waits) {
+    for (final (viewName, size) in [
+      ('a portrait phone', _portrait),
+      ('a landscape phone', _landscape),
+      ('a desktop window', _desktop),
+    ]) {
+      testWidgets('$label fits $viewName without overflow', (tester) async {
+        final l = await pump(tester, progress, size: size);
+        expect(tester.takeException(), isNull);
+        final target = find.text(last(l));
+        await tester.ensureVisible(target);
+        await tester.pump();
+        expect(target.hitTestable(), findsOneWidget, reason: label);
+      });
+    }
+  }
+
+  for (final reason in [
+    LogAccessUnavailable.notPaired,
+    LogAccessUnavailable.gameNotInstalled,
+    LogAccessUnavailable.networkNotAllowed,
+  ]) {
+    testWidgets('long english ${reason.name} wraps on a narrow phone', (
+      tester,
+    ) async {
+      // 實機直向 1080 寬、dpr 2.625 → 約 411 邏輯像素。
+      await pump(
+        tester,
+        WaitingForCapture(neededPools: _pools, logAccessUnavailable: reason),
+        locale: const Locale('en'),
+        size: const Size(411, 800),
+      );
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  const samsungHintReasons = [
+    LogAccessUnavailable.wirelessDebuggingOff,
+    LogAccessUnavailable.networkNotAllowed,
+    LogAccessUnavailable.adbConnectFailed,
+  ];
+
+  for (final reason in samsungHintReasons) {
+    testWidgets('samsung sees the auto blocker hint on ${reason.name}', (
+      tester,
+    ) async {
+      final l = await pump(
+        tester,
+        WaitingForCapture(neededPools: _pools, logAccessUnavailable: reason),
+        vendor: WirelessBlockerVendor.samsung,
+      );
+      expect(find.text(l.logSamsungAutoBlockerHint), findsOneWidget);
+    });
+
+    testWidgets(
+      'samsung ${reason.name} fits a landscape phone without overflow',
+      (tester) async {
+        final l = await pump(
+          tester,
+          WaitingForCapture(neededPools: _pools, logAccessUnavailable: reason),
+          vendor: WirelessBlockerVendor.samsung,
+          size: _landscape,
+        );
+        expect(tester.takeException(), isNull);
+        // 動作列的取消永遠碰得到。
+        expect(find.text(l.actionCancel).hitTestable(), findsOneWidget);
+      },
+    );
+  }
+
+  for (final locale in [const Locale('en'), const Locale('de')]) {
+    testWidgets(
+      'samsung networkNotAllowed in ${locale.languageCode} shows a scrollbar in landscape',
+      (tester) async {
+        final l = await pump(
+          tester,
+          const WaitingForCapture(
+            neededPools: _pools,
+            logAccessUnavailable: LogAccessUnavailable.networkNotAllowed,
+          ),
+          locale: locale,
+          vendor: WirelessBlockerVendor.samsung,
+          size: _landscape,
+        );
+        expect(tester.takeException(), isNull);
+        // 長語系加上三星提示時，橫向放不下重試按鈕；捲軸要常駐，看得出還能往下捲。
+        final position = tester
+            .state<ScrollableState>(
+              find.descendant(
+                of: find.byType(Scrollbar),
+                matching: find.byType(Scrollable),
+              ),
+            )
+            .position;
+        expect(position.maxScrollExtent, greaterThan(0));
+        expect(find.text(l.actionRetry).hitTestable(), findsNothing);
+        expect(
+          tester.widget<Scrollbar>(find.byType(Scrollbar)).thumbVisibility,
+          isTrue,
+        );
+        await tester.dragUntilVisible(
+          find.text(l.actionRetry),
+          find.byType(SingleChildScrollView),
+          const Offset(0, -100),
+        );
+        await tester.pumpAndSettle();
+        expect(find.text(l.actionRetry).hitTestable(), findsOneWidget);
+      },
+    );
+  }
+
+  // 測試字型的拉丁字母比實際寬很多，德文在這裡會誤判成要捲；以 Roboto 實測各長語系直向都放得下。
+  for (final locale in [const Locale('zh'), const Locale('en')]) {
+    testWidgets(
+      'portrait phone in ${locale.languageCode} fits without scrolling, so no scrollbar thumb',
+      (tester) async {
+        // 實機直向 1080×2400、dpr 2.625 → 約 411×914 邏輯像素。
+        await pump(
+          tester,
+          const WaitingForCapture(
+            neededPools: _pools,
+            logAccessUnavailable: LogAccessUnavailable.networkNotAllowed,
+          ),
+          locale: locale,
+          vendor: WirelessBlockerVendor.samsung,
+          size: const Size(411, 914),
+        );
+        // 捲軸常駐只在放不下時畫 thumb；能捲的距離為 0 就不會出現。
+        final position = tester
+            .state<ScrollableState>(
+              find.descendant(
+                of: find.byType(Scrollbar),
+                matching: find.byType(Scrollable),
+              ),
+            )
+            .position;
+        expect(position.maxScrollExtent, 0);
+      },
+    );
+  }
+
+  for (final reason in [
+    LogAccessUnavailable.noWifi,
+    LogAccessUnavailable.notPaired,
+  ]) {
+    testWidgets(
+      'samsung does not see the auto blocker hint on ${reason.name}',
+      (tester) async {
+        final l = await pump(
+          tester,
+          WaitingForCapture(neededPools: _pools, logAccessUnavailable: reason),
+          vendor: WirelessBlockerVendor.samsung,
+        );
+        expect(find.text(l.logSamsungAutoBlockerHint), findsNothing);
+      },
+    );
+  }
+
+  testWidgets('other vendors do not see the auto blocker hint', (tester) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.networkNotAllowed,
+      ),
+    );
+    expect(find.text(l.logSamsungAutoBlockerHint), findsNothing);
+  });
+
+  testWidgets('completed shows wireless left on hint', (tester) async {
+    final l = await pump(
+      tester,
+      UpdateCompleted(
+        totalNewRecords: 0,
+        failedBanners: const [],
+        updatedAt: DateTime.utc(2026),
+        itemImagesDownloaded: 0,
+        wirelessDebuggingLeftOn: true,
+      ),
+    );
+    expect(find.text(l.progressWirelessLeftOnHint), findsOneWidget);
+  });
+
+  group('restore pending', () {
+    const pending = WaitingForCapture(
+      neededPools: _pools,
+      obtainedPools: {'2001'},
+      stopping: true,
+      restorePending: true,
+    );
+
+    testWidgets('restore pending shows only the retry action', (tester) async {
+      final l = await pump(tester, pending);
+      expect(find.text(l.progressRestorePendingTitle), findsOneWidget);
+      expect(find.text(l.progressRestorePendingBody), findsOneWidget);
+      expect(find.text(l.progressRestoreRetryFailed), findsNothing);
+      expect(find.text(l.actionCancel), findsNothing);
+      expect(find.text(l.progressCaptureFinish), findsNothing);
+      expect(find.byType(LinearProgressIndicator), findsNothing);
+      final icon = tester.widget<Icon>(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.byIcon(Icons.warning_amber_rounded),
+        ),
+      );
+      expect(icon.color, buildDarkTheme().gacha.stateDanger);
+      await tester.tap(find.text(l.progressRestoreRetry));
+      expect(repo.restoreRetries, 1);
+    });
+
+    testWidgets('retrying disables the retry action', (tester) async {
+      final l = await pump(
+        tester,
+        const WaitingForCapture(
+          neededPools: _pools,
+          stopping: true,
+          restorePending: true,
+          restoreRetrying: true,
+        ),
+      );
+      final button = find.ancestor(
+        of: find.text(l.progressRestoreRetry),
+        matching: find.bySubtype<ButtonStyleButton>(),
+      );
+      expect(tester.widget<ButtonStyleButton>(button).onPressed, isNull);
+    });
+
+    testWidgets('failed retry shows the hint', (tester) async {
+      final l = await pump(
+        tester,
+        const WaitingForCapture(
+          neededPools: _pools,
+          stopping: true,
+          restorePending: true,
+          restoreRetryFailed: true,
+        ),
+      );
+      expect(find.text(l.progressRestoreRetryFailed), findsOneWidget);
+      final button = find.ancestor(
+        of: find.text(l.progressRestoreRetry),
+        matching: find.bySubtype<ButtonStyleButton>(),
+      );
+      expect(tester.widget<ButtonStyleButton>(button).onPressed, isNotNull);
+    });
+
+    for (final (viewName, size) in [
+      ('a portrait phone', _portrait),
+      ('a landscape phone', _landscape),
+      ('a desktop window', _desktop),
+    ]) {
+      testWidgets('restore pending fits $viewName without overflow', (
+        tester,
+      ) async {
+        final l = await pump(
+          tester,
+          const WaitingForCapture(
+            neededPools: _pools,
+            stopping: true,
+            restorePending: true,
+            restoreRetryFailed: true,
+          ),
+          size: size,
+        );
+        expect(tester.takeException(), isNull);
+        expect(find.text(l.progressRestoreRetry).hitTestable(), findsOneWidget);
+        await tester.ensureVisible(find.text(l.progressRestoreRetryFailed));
+        await tester.pump();
+        expect(
+          find.text(l.progressRestoreRetryFailed).hitTestable(),
+          findsOneWidget,
+        );
+      });
+    }
+  });
+}
+
+/// 判斷讀取方式時最後一個元素：標題「正在準備擷取...」。
+String _checkingLast(AppLocalizations l) => l.progressCheckingLogAccess;
+
+/// 連線中斷（沒有遊戲套件）時最後一個元素：連線中斷警告。
+String _connectionLostLast(AppLocalizations l) => l.progressLogConnectionLost;
+
+/// 等待畫面最後一個元素：「開啟白銀之城」。
+String _openGameLast(AppLocalizations l) => l.actionOpenGame;
+
+/// 找不到遊戲時最後一個元素：「前往 Google Play」。
+String _storeLast(AppLocalizations l) => l.updateOpenPlayStore;
+
+/// 尚未配對時最後一個元素：「設定自動擷取」。
+String _setupLast(AppLocalizations l) => l.actionSetupLogAccess;
+
+/// 無線偵錯關閉時最後一個元素：「前往無線偵錯」。
+String _wirelessLast(AppLocalizations l) => l.actionOpenWirelessDebugging;

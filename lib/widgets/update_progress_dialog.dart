@@ -9,6 +9,8 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/utils/uid_display.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/android_log_wait_body.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/capture_pool_checklist.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/app_dialog.dart';
 
 /// 顯示破幕資料更新進度的 dialog，包含 [LinearProgressIndicator] 與各狀態文字。
@@ -42,7 +44,12 @@ class UpdateProgressDialog extends ConsumerWidget {
     final tokens = Theme.of(context).gacha;
     final android = ref.watch(isAndroidProvider);
     final maskUid = ref.watch(settingsProvider.select((s) => s.maskUidInUi));
-    final body = _Body(progress: progress, l: l, maskUid: maskUid);
+    final body = _Body(
+      progress: progress,
+      l: l,
+      android: android,
+      maskUid: maskUid,
+    );
 
     return _CloseIfIdleOnOpen(
       close: closeSelf,
@@ -55,7 +62,12 @@ class UpdateProgressDialog extends ConsumerWidget {
           scrollable: !android,
           // 進行中的更新只能用下方按鈕取消（會一併收掉擷取流程），不給 ✕ 直接關窗。
           showCloseButton: false,
-          title: _Title(progress: progress, l: l, tokens: tokens),
+          title: _Title(
+            progress: progress,
+            l: l,
+            tokens: tokens,
+            android: android,
+          ),
           content: android
               // 長語系的內容可能超出畫面；捲軸常駐才看得出還能往下捲。
               ? Scrollbar(
@@ -84,6 +96,15 @@ class UpdateProgressDialog extends ConsumerWidget {
           label: Text(l.actionCancel),
         ),
       ],
+      WaitingForCapture(:final restorePending, :final restoreRetrying)
+          when restorePending =>
+        [
+          FilledButton.icon(
+            onPressed: restoreRetrying ? null : r.retryRestore,
+            icon: const Icon(Icons.refresh, size: 18),
+            label: Text(l.progressRestoreRetry),
+          ),
+        ],
       WaitingForCapture(:final obtainedPools, :final stopping) => [
         TextButton.icon(
           onPressed: stopping
@@ -158,7 +179,15 @@ class _CloseIfIdleOnOpenState extends ConsumerState<_CloseIfIdleOnOpen> {
 /// Dialog 標題列：依 [progress] 狀態切換圖示、顏色與文字。
 class _Title extends StatelessWidget {
   /// 建立 [_Title]。
-  const _Title({required this.progress, required this.l, required this.tokens});
+  const _Title({
+    required this.progress,
+    required this.l,
+    required this.tokens,
+    required this.android,
+  });
+
+  /// 是否為 Android（等待時標題會依讀取方式的判斷結果切換）。
+  final bool android;
 
   /// 當前更新進度狀態。
   final UpdateProgress? progress;
@@ -177,11 +206,28 @@ class _Title extends StatelessWidget {
         tokens.textPrimary,
         l.progressPreparing,
       ),
-      WaitingForCapture() => (
-        Icons.hourglass_top,
-        tokens.textPrimary,
-        l.progressWaiting,
+      WaitingForCapture(restorePending: true) => (
+        Icons.warning_amber_rounded,
+        tokens.stateDanger,
+        l.progressRestorePendingTitle,
       ),
+      WaitingForCapture(
+        :final logAccessUnavailable,
+        :final checkingLogAccess,
+      ) =>
+        (
+          logAccessUnavailable == null
+              ? Icons.hourglass_top
+              : Icons.info_outline,
+          tokens.textPrimary,
+          !android
+              ? l.progressWaiting
+              : checkingLogAccess
+              ? l.progressCheckingLogAccess
+              : logAccessUnavailable == null
+              ? l.progressWaiting
+              : l.progressLogUnavailableTitle,
+        ),
       FetchingBanner() => (
         Icons.cloud_download_outlined,
         tokens.textPrimary,
@@ -213,7 +259,15 @@ class _Title extends StatelessWidget {
 /// Dialog 內容區：依 [progress] 狀態切換進度列、說明文字或結果摘要。
 class _Body extends StatelessWidget {
   /// 建立 [_Body]。
-  const _Body({required this.progress, required this.l, required this.maskUid});
+  const _Body({
+    required this.progress,
+    required this.l,
+    required this.android,
+    required this.maskUid,
+  });
+
+  /// 是否為 Android（等待擷取時改用 [AndroidLogWaitBody]）。
+  final bool android;
 
   /// 是否依介面隱私設定遮蔽 UID（`AppSettings.maskUidInUi`）。
   final bool maskUid;
@@ -245,6 +299,23 @@ class _Body extends StatelessWidget {
           Text(l.progressPreparingHint),
         ],
       ),
+      WaitingForCapture(:final restorePending, :final restoreRetryFailed)
+          when restorePending =>
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.progressRestorePendingBody),
+            if (restoreRetryFailed) ...[
+              const SizedBox(height: AppSpacing.s),
+              Text(
+                l.progressRestoreRetryFailed,
+                style: TextStyle(color: tokens.stateDanger),
+              ),
+            ],
+          ],
+        ),
+      final WaitingForCapture p when android => AndroidLogWaitBody(progress: p),
       WaitingForCapture(:final neededPools, :final obtainedPools) => Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -253,42 +324,10 @@ class _Body extends StatelessWidget {
           const SizedBox(height: AppSpacing.l),
           Text(l.progressOpenGameHint),
           const SizedBox(height: AppSpacing.m),
-          Wrap(
-            spacing: AppSpacing.l,
-            runSpacing: AppSpacing.s,
-            children: [
-              for (final t in gachaTypes)
-                if (neededPools.contains(t.key))
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      obtainedPools.contains(t.key)
-                          ? Icon(
-                              Icons.check_circle,
-                              size: 18,
-                              color: tokens.stateSuccess,
-                            )
-                          : Icon(
-                              Icons.more_horiz,
-                              size: 18,
-                              color: tokens.textMuted,
-                            ),
-                      const SizedBox(width: AppSpacing.xs),
-                      Flexible(child: Text(t.resolveName(l))),
-                    ],
-                  ),
-            ],
+          CapturePoolChecklist(
+            neededPools: neededPools,
+            obtainedPools: obtainedPools,
           ),
-          if (neededPools.contains('4001')) ...[
-            const SizedBox(height: AppSpacing.s),
-            Text(
-              l.progressCapturePremiereNote(
-                gachaTypeFor('4001').resolveName(l),
-                gachaTypeFor('4001').primaryPity.threshold,
-              ),
-              style: theme.textTheme.bodySmall,
-            ),
-          ],
         ],
       ),
       FetchingBanner(
@@ -338,6 +377,7 @@ class _Body extends StatelessWidget {
         :final importSummary,
         :final itemDetailsRefreshed,
         :final staleItemsPruned,
+        :final wirelessDebuggingLeftOn,
         :final retentionGapBanners,
       ) =>
         Column(
@@ -383,6 +423,13 @@ class _Body extends StatelessWidget {
                 l.progressRetentionGapHint(
                   retentionGapBanners.map(resolveBannerName).join('、'),
                 ),
+                style: TextStyle(color: tokens.stateWarning),
+              ),
+            ],
+            if (wirelessDebuggingLeftOn) ...[
+              const SizedBox(height: AppSpacing.s),
+              Text(
+                l.progressWirelessLeftOnHint,
                 style: TextStyle(color: tokens.stateWarning),
               ),
             ],
