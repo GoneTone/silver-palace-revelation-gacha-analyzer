@@ -13,6 +13,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/error_page_reader.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/proxy_residue.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/reader_link.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/system_proxy.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
@@ -244,6 +245,45 @@ class _SetFailingStore extends InMemorySharedPreferencesStore {
       throw StateError('disk full');
 }
 
+/// 假常駐讀取程式連線：由測試推送文字、結束連線。
+class _FakeReader implements ReaderLink {
+  /// 推送文字用的 controller。
+  final controller = StreamController<String>();
+
+  /// 連線結束的 completer。
+  final closedCompleter = Completer<void>();
+
+  /// [stop] 被呼叫的次數。
+  int stopCalls = 0;
+
+  @override
+  Stream<String> get texts => controller.stream;
+
+  @override
+  Future<void> get closed => closedCompleter.future;
+
+  @override
+  Future<void> stop() async {
+    stopCalls++;
+    if (!closedCompleter.isCompleted) closedCompleter.complete();
+  }
+
+  /// 推送一段畫面文字。
+  void say(String text) => controller.add(text);
+
+  /// 模擬讀取程式斷線。
+  void disconnect() {
+    unawaited(controller.close());
+    if (!closedCompleter.isCompleted) closedCompleter.complete();
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// 測試用的 APK 路徑。
+const _apk = '/data/app/~~x==/pkg-y==/base.apk';
+
 /// 一組測試用的 runner 與替身。
 class _Rig {
   /// 建立 runner，輪詢間隔壓到 1ms。
@@ -259,6 +299,12 @@ class _Rig {
     Duration blockedBurst = const Duration(seconds: 5),
     Duration readingToastDelay = const Duration(milliseconds: 40),
     void Function()? onCancelRequested,
+    String? apkPath,
+    Future<ReaderLink> Function({
+      required ShellExec exec,
+      required String apkPath,
+    })?
+    openReader,
   }) {
     phone
       ..rounds = [...rounds]
@@ -274,6 +320,8 @@ class _Rig {
       shellTimeout: shellTimeout,
       restoreTimeout: restoreTimeout,
       onCancelRequested: onCancelRequested,
+      apkPath: () async => apkPath,
+      openReader: openReader,
       startProxy: ({onGachaBlocked}) async {
         blocked = onGachaBlocked;
         final p = _FakeProxy(phone.events, 40000 + proxies.length);
@@ -1399,5 +1447,187 @@ void main() {
     expect(t.runner.restorePending, isFalse);
     expect(t.proxies.single.closed, isTrue);
     expect(t.service.onServiceStopped, isNull);
+  });
+
+  group('resident reader', () {
+    /// 讓 runner 用 [reader] 當讀取程式的 rig。
+    _Rig readerRig(
+      _FakeReader reader, {
+      List<Uint8List?> rounds = const [],
+      Duration pollInterval = const Duration(milliseconds: 1),
+      Duration readingToastDelay = const Duration(milliseconds: 40),
+    }) => _Rig(
+      client: MockClient((_) async => _ok()),
+      rounds: rounds,
+      pollInterval: pollInterval,
+      readingToastDelay: readingToastDelay,
+      apkPath: _apk,
+      openReader: ({required exec, required apkPath}) async => reader,
+    );
+
+    /// 讓 runner 的 openReader 丟 [error] 的 rig。
+    _Rig failingRig(Object error, {List<Uint8List?> rounds = const []}) => _Rig(
+      client: MockClient((_) async => _ok()),
+      rounds: rounds,
+      apkPath: _apk,
+      openReader: ({required exec, required apkPath}) async => throw error,
+    );
+
+    test(
+      'reader mode redeems a url from reader text without running dump',
+      () async {
+        final reader = _FakeReader();
+        final t = readerRig(reader);
+        final session = await t.start();
+        reader.say('位於 ${_url('t1')} 的網頁');
+        await session.credentials.first;
+        expect(t.service.announces, ['read:2001']);
+        expect(t.phone.monitorCalls, 0);
+        await session.stop();
+        expect(t.phone.monitorCalls, 0);
+      },
+    );
+
+    test('reader timeout falls back to the dump loop', () async {
+      final t = failingRig(
+        const ReaderTimeout(),
+        rounds: [
+          _dump([_url('t1')]),
+        ],
+      );
+      final records = _records('capture.android');
+      final session = await t.start();
+      await session.credentials.first;
+      final ev = t.phone.events;
+      expect(ev, contains(readerKillCommand));
+      expect(t.phone.monitorCalls, greaterThanOrEqualTo(1));
+      expect(
+        records.map((r) => r.message),
+        contains('reader fallback reason=timeout'),
+      );
+      await session.stop();
+    });
+
+    test('any launch exception falls back to the dump loop', () async {
+      final records = _records('capture.android');
+      final t = failingRig(
+        StateError('bind failed'),
+        rounds: [
+          _dump([_url('t1')]),
+        ],
+      );
+      final session = await t.start();
+      await session.credentials.first;
+      expect(
+        records.map((r) => r.message),
+        contains('reader fallback reason=launchFailed'),
+      );
+      await session.stop();
+    });
+
+    test('a failing kill command never counts as a shell failure', () async {
+      final t = failingRig(
+        const ReaderTimeout(),
+        rounds: [
+          _dump([_url('t1')]),
+        ],
+      );
+      t.phone.intercept = (c) =>
+          c == readerKillCommand ? throw StateError('exit 1') : null;
+      final session = await t.start();
+      await session.credentials.first;
+      await session.stop();
+    });
+
+    test('fallback after disconnect keeps the redeemed tickets', () async {
+      final reader = _FakeReader();
+      final t = readerRig(
+        reader,
+        rounds: [
+          _dump([_url('t1'), _url('t2')]),
+        ],
+      );
+      final session = await t.start();
+      final got = <Object>[];
+      final sub = session.credentials.listen(got.add);
+      reader.say(_url('t1'));
+      await pumpEventQueue();
+      expect(got, hasLength(1));
+      reader.disconnect();
+      await t.phone.monitorReached(1);
+      await pumpEventQueue();
+      expect(got, hasLength(2));
+      expect(t.service.announces, ['read:2001', 'read:2001']);
+      final ev = t.phone.events;
+      expect(ev, contains(readerKillCommand));
+      await sub.cancel();
+      await session.stop();
+    });
+
+    test('stop during reader startup starts no monitor', () async {
+      final reader = _FakeReader();
+      final opening = Completer<ReaderLink>();
+      final entered = Completer<void>();
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        apkPath: _apk,
+        openReader: ({required exec, required apkPath}) {
+          entered.complete();
+          return opening.future;
+        },
+      );
+      final session = await t.start();
+      await entered.future;
+      final stopping = session.stop();
+      await pumpEventQueue();
+      opening.complete(reader);
+      await stopping;
+      await pumpEventQueue();
+      expect(reader.stopCalls, 1);
+      expect(t.phone.monitorCalls, 0);
+      expect(t.phone.events.where((e) => e == readerKillCommand), hasLength(2));
+    });
+
+    test('the reader is stopped on capture stop', () async {
+      final reader = _FakeReader();
+      final t = readerRig(reader);
+      final session = await t.start();
+      await pumpEventQueue();
+      await session.stop();
+      expect(reader.stopCalls, 1);
+      expect(t.phone.events.last, removeDumpCommand);
+      expect(t.phone.events, contains(restoreProxyCommand(null)));
+    });
+
+    test('apk path unavailable falls back to dump', () async {
+      final records = _records('capture.android');
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        rounds: [
+          _dump([_url('t1')]),
+        ],
+      );
+      final session = await t.start();
+      await session.credentials.first;
+      expect(
+        records.map((r) => r.message),
+        contains('reader fallback reason=noApkPath'),
+      );
+      await session.stop();
+    });
+
+    test(
+      'the reading toast still shows in reader mode when no text arrives',
+      () async {
+        final reader = _FakeReader();
+        final t = readerRig(reader, pollInterval: const Duration(hours: 1));
+        final session = await t.start();
+        await pumpEventQueue();
+        t.blocked!();
+        await Future<void>.delayed(const Duration(milliseconds: 120));
+        expect(t.service.announces, ['reading']);
+        await session.stop();
+      },
+    );
   });
 }

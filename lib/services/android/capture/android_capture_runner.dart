@@ -11,6 +11,7 @@ import 'capture_proxy.dart';
 import 'capture_service_platform.dart';
 import 'error_page_reader.dart';
 import 'proxy_residue.dart';
+import 'reader_link.dart';
 import 'redirect_redeemer.dart';
 import '../shell_exec.dart';
 import 'system_proxy.dart';
@@ -20,6 +21,9 @@ final _log = Logger('capture.android');
 
 /// 監看迴圈的記錄器。
 final _monitorLog = Logger('capture.monitor');
+
+/// 常駐讀取程式的記錄器。
+final _readerLog = Logger('capture.reader');
 
 /// 同一 ticket 兌換失敗（網路層）時最多嘗試的次數，含第一次。
 const _maxRedeemAttempts = 3;
@@ -95,7 +99,15 @@ class AndroidCaptureRunner {
     this.shellTimeout = const Duration(seconds: 15),
     this.restoreTimeout = const Duration(seconds: 45),
     this.onCancelRequested,
+    Future<String?> Function()? apkPath,
+    Future<ReaderLink> Function({
+      required ShellExec exec,
+      required String apkPath,
+    })?
+    openReader,
   }) : _startProxy = startProxy ?? CaptureProxy.start,
+       _apkPath = apkPath ?? CaptureServicePlatform.apkPath,
+       _openReader = openReader ?? ReaderLink.open,
        _now = now ?? (() => DateTime.now().toUtc());
 
   /// 前景服務。
@@ -136,6 +148,16 @@ class AndroidCaptureRunner {
 
   /// 取得目前 UTC 時間的函式。
   final DateTime Function() _now;
+
+  /// 取得本 App APK 路徑的函式；null 表示取不到。
+  final Future<String?> Function() _apkPath;
+
+  /// 啟動常駐讀取程式並等它就緒的函式。
+  final Future<ReaderLink> Function({
+    required ShellExec exec,
+    required String apkPath,
+  })
+  _openReader;
 
   /// 最近一次 [start] 的擷取（含啟動失敗的）。
   _RunningCapture? _current;
@@ -255,6 +277,9 @@ class _RunningCapture {
   /// 監看迴圈的完成 future。
   Future<void>? _loop;
 
+  /// 監看停止時完成，讓等待讀取程式的流程提前結束。
+  final _haltSignal = Completer<void>();
+
   /// 喚醒迴圈睡眠的計時器與 completer。
   Timer? _sleepTimer;
 
@@ -332,7 +357,7 @@ class _RunningCapture {
     }
     await _startWatchdog();
     _log.info('capture started port=$port');
-    _loop = _monitor();
+    _loop = _watch();
   }
 
   /// 上次的殘留標記仍指向現在的系統代理時，沿用標記裡的原值：現值是上次留下的本機代理，不是玩家的原值。
@@ -512,6 +537,7 @@ class _RunningCapture {
   /// 停止監看迴圈並喚醒睡眠中的迴圈。
   void _halt() {
     _halted = true;
+    if (!_haltSignal.isCompleted) _haltSignal.complete();
     _readingTimer?.cancel();
     _readingTimer = null;
     _wake();
@@ -578,6 +604,69 @@ class _RunningCapture {
     return c.future;
   }
 
+  /// 先用常駐讀取程式監看；它不可用或中途斷線就單向退回 [_monitor]（每次擷取最多一次）。
+  Future<void> _watch() async {
+    await _killReader();
+    if (_halted) return;
+    final reason = await _readFromReader();
+    if (_halted) return;
+    _readerLog.info('reader fallback reason=$reason');
+    await _monitor();
+  }
+
+  /// 結束殘留的讀取程式；沒有行程可殺時 pkill 會失敗，所以一律忽略失敗也不計入 shell 失敗。
+  Future<void> _killReader() async {
+    try {
+      await _exec(readerKillCommand);
+    } catch (_) {}
+  }
+
+  /// 啟動讀取程式並處理它送來的文字，直到斷線或停止；回傳退回 dump 的原因。
+  ///
+  /// 讀取程式握著 UiAutomation 連線時 `uiautomator dump` 會失敗，所以離開前一定先關連線並 [_killReader]。
+  Future<String> _readFromReader() async {
+    final apkPath = await _r._apkPath();
+    if (apkPath == null) return 'noApkPath';
+    if (_halted) return 'halted';
+    ReaderLink? link;
+    try {
+      link = await _r._openReader(exec: _exec, apkPath: apkPath);
+      if (_halted) return 'halted';
+      return await _consume(link);
+    } on ReaderUnavailable catch (e) {
+      return e.reason;
+    } catch (e, st) {
+      // 任何啟動例外（含 bind 失敗、路徑不安全）都不能讓擷取失敗。
+      _readerLog.warning('reader launch failed', e, st);
+      return 'launchFailed';
+    } finally {
+      await link?.stop();
+      await _killReader();
+    }
+  }
+
+  /// 依序處理 [link] 送來的文字（同時只處理一段），直到連線結束或監看停止。
+  Future<String> _consume(ReaderLink link) async {
+    var chain = Future<void>.value();
+    final sub = link.texts.listen(
+      (text) => chain = chain.then((_) => _handleText(text)),
+    );
+    await Future.any([link.closed, _haltSignal.future]);
+    await sub.cancel();
+    // 斷線前已收到的文字先處理完，免得之後的 dump 與它同時兌換同一個 ticket。
+    if (!_halted) await chain;
+    return 'disconnected';
+  }
+
+  /// 處理讀取程式的一段畫面文字；例外只記型別，不能中斷後續文字。
+  Future<void> _handleText(String text) async {
+    try {
+      await _handleUrls(redirectUrlsFromText(text));
+    } catch (e) {
+      _monitorLog.warning('reader text handling failed type=${e.runtimeType}');
+    }
+  }
+
   /// 監看迴圈：一輪結束後才睡下一輪，因此不會重疊。
   Future<void> _monitor() async {
     try {
@@ -614,7 +703,6 @@ class _RunningCapture {
 
   /// 一輪：執行監看指令、讀出網址、兌換新的 ticket；回傳這輪的結果。
   Future<_RoundOutcome> _round() async {
-    var outcome = _RoundOutcome.nothingNew;
     final String dump;
     try {
       dump = shellText(await _exec(monitorCommand));
@@ -640,9 +728,15 @@ class _RunningCapture {
           'monitor output unparsable count=$_unparsableRounds length=${dump.length}',
         );
       }
-      return outcome;
+      return _RoundOutcome.nothingNew;
     }
     _unparsableRounds = 0;
+    return _handleUrls(urls);
+  }
+
+  /// 依序兌換 [urls] 中尚未兌換的 ticket，並在遊戲內提示卡池；回傳這批的結果。
+  Future<_RoundOutcome> _handleUrls(List<String> urls) async {
+    var outcome = _RoundOutcome.nothingNew;
     for (final url in urls) {
       if (_halted) return outcome;
       final ticket = ticketOf(url);

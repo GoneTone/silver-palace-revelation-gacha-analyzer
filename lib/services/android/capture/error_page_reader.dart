@@ -49,6 +49,18 @@ String _restoreLegacyEntities(String url) => url.replaceAllMapped(
   (m) => '&${_legacyEntityNames[m[0]!.codeUnitAt(0) - 0xA0]}',
 );
 
+/// 從一段畫面文字取出依出現順序去重的抽卡 redirect 網址。
+List<String> redirectUrlsFromText(String text) {
+  final urls = <String>{};
+  for (final m in _urlPattern.allMatches(text)) {
+    // 錯誤頁把網址裡的 `&reg`、`&times` 等顯示成實體字元，還原回原樣。
+    final url = _restoreLegacyEntities(m[0]!);
+    final uri = Uri.tryParse(url);
+    if (uri != null && isGachaRedirectUri(uri)) urls.add(url);
+  }
+  return urls.toList();
+}
+
 /// 從 uiautomator dump 取出依出現順序去重的抽卡 redirect 網址。
 ///
 /// 空輸出（遊戲不在前景）回空清單；有輸出卻不是 XML（dump 失敗）回 null。
@@ -64,13 +76,7 @@ List<String>? redirectUrlsFromDump(String xml) {
   for (final node in doc.findAllElements('node')) {
     for (final attr in const ['text', 'content-desc']) {
       final value = node.getAttribute(attr);
-      if (value == null) continue;
-      for (final m in _urlPattern.allMatches(value)) {
-        // 錯誤頁把網址裡的 `&reg`、`&times` 等顯示成實體字元，還原回原樣。
-        final url = _restoreLegacyEntities(m[0]!);
-        final uri = Uri.tryParse(url);
-        if (uri != null && isGachaRedirectUri(uri)) urls.add(url);
-      }
+      if (value != null) urls.addAll(redirectUrlsFromText(value));
     }
   }
   return urls.toList();

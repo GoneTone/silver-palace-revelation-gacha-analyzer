@@ -24,6 +24,24 @@ String _textNode(String url) =>
     '<node class="android.view.View" text="${url.replaceAll('&', '&amp;')}" content-desc="" />';
 
 void main() {
+  test('redirectUrlsFromText finds a url in plain node text and restores ®ion', () {
+    expect(
+      redirectUrlsFromText(
+        '位於 https://x-gacha.silverpalacegame.com/gacha/redirect?ticket=t1®ion=asia 的網頁',
+      ),
+      [
+        'https://x-gacha.silverpalacegame.com/gacha/redirect?ticket=t1&region=asia',
+      ],
+    );
+  });
+
+  test('redirectUrlsFromText ignores other hosts', () {
+    expect(
+      redirectUrlsFromText('https://example.com/gacha/redirect?ticket=t1'),
+      isEmpty,
+    );
+  });
+
   test('extracts redirect url and restores it byte for byte', () {
     expect(redirectUrlsFromDump(_dump(_textNode(_url))), [_original]);
   });
