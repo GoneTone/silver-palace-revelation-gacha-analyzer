@@ -389,8 +389,7 @@ const _notice = CaptureNotice(
 );
 
 /// 測試用的「讀到卡池」提示文字。
-({String text, bool last}) _readText(String poolId) =>
-    (text: 'read:$poolId', last: false);
+String _readText(String poolId) => 'read:$poolId';
 
 /// 斷言丟出指定種類的 [CaptureFailure]。
 Matcher _failure(CaptureFailureKind kind) =>
@@ -1367,29 +1366,18 @@ void main() {
     expect(t.service.announces, ['read:2001']);
   });
 
-  test('the last pool announces with last=true', () async {
+  test('a pool read never claims to be the last', () async {
     final t = _Rig(
       client: MockClient((_) async => _ok()),
       rounds: [
         _dump([_url('t1')]),
       ],
     );
-    final session = await t.runner.start(
-      CaptureNotice(
-        notificationChannelName: 'ch',
-        title: 't',
-        text: 'x',
-        cancelLabel: 'c',
-        poolRead: (id) => (text: 'all', last: id == '2001'),
-        poolReadingText: 'reading',
-        restorePendingTitle: 'pending',
-        restorePendingText: 'back',
-      ),
-      t.phone.exec,
-    );
+    final session = await t.start();
     await session.credentials.first;
-    expect(t.service.announces, ['all']);
-    expect(t.service.announceLasts, [true]);
+    expect(t.service.announces, ['read:2001']);
+    expect(t.service.announceLasts, [false]);
+    expect(t.service.announceVibrates, [true]);
     await session.stop();
   });
 

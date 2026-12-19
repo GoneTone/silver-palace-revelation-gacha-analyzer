@@ -216,35 +216,29 @@ void main() {
     expect(runner.allObtained, [false, true]);
   });
 
-  test('the first read never says all before the account is known', () async {
-    final capture = make();
-    await capture.start(
-      (c) async => throw StateError(c),
-      neededPools: {'4001'},
-    );
-    final zh = await AppLocalizations.delegate.load(const Locale('zh'));
-    final read = runner.notice!.poolRead('4001');
-    expect(read.last, isFalse);
-    expect(read.text, zh.capturePoolRead(gachaTypeFor('4001').resolveName(zh)));
-    capture.updateProgress(needed: {'4001'}, obtained: {'4001'});
-    expect(runner.allReads, [zh.capturePoolReadAll]);
-  });
-
-  test('no follow-up when the last read already said all', () async {
-    final capture = make();
-    await capture.start(
-      (c) async => throw StateError(c),
-      neededPools: {'2001', '1001'},
-    );
-    runner.notice!.poolRead('2001');
-    capture.updateProgress(needed: {'2001', '1001'}, obtained: {'2001'});
-    expect(runner.notice!.poolRead('1001').last, isTrue);
-    capture.updateProgress(
-      needed: {'2001', '1001'},
-      obtained: {'2001', '1001'},
-    );
-    expect(runner.allReads, isEmpty);
-  });
+  test(
+    'reads name the pool and all comes once after the last redemption',
+    () async {
+      final capture = make();
+      await capture.start(
+        (c) async => throw StateError(c),
+        neededPools: {'2001', '1001'},
+      );
+      final zh = await AppLocalizations.delegate.load(const Locale('zh'));
+      for (final p in ['2001', '1001']) {
+        expect(
+          runner.notice!.poolRead(p),
+          zh.capturePoolRead(gachaTypeFor(p).resolveName(zh)),
+        );
+      }
+      capture.updateProgress(needed: {'2001', '1001'}, obtained: {'2001'});
+      expect(runner.allReads, isEmpty);
+      capture
+        ..updateProgress(needed: {'2001', '1001'}, obtained: {'2001', '1001'})
+        ..updateProgress(needed: {'2001', '1001'}, obtained: {'2001', '1001'});
+      expect(runner.allReads, [zh.capturePoolReadAll]);
+    },
+  );
 
   test('a second capture starts from a clean state', () async {
     final capture = make();
@@ -252,7 +246,6 @@ void main() {
     await capture.start(exec, neededPools: {'4001'});
     capture.updateProgress(needed: {'4001'}, obtained: {'4001'});
     await capture.start(exec, neededPools: {'4001'});
-    expect(runner.notice!.poolRead('4001').last, isFalse);
     capture.updateProgress(needed: {'4001'}, obtained: {'4001'});
     expect(runner.allReads, hasLength(2));
     expect(runner.allObtained, [true, true]);
@@ -270,7 +263,7 @@ void main() {
     );
     expect(runner.notifies, ['擷取中…已取得 1／5 個卡池|切到每個卡池後，看到「已取得」的提示再切下一個']);
     expect(runner.allObtained, [false]);
-    expect(runner.notice!.poolRead('4001').last, isFalse);
+    expect(runner.allReads, isEmpty);
   });
 
   test('stop completes without a credentials subscriber', () async {
@@ -312,38 +305,6 @@ void main() {
     expect(await session.retryRestore!(), isTrue);
     expect(runner.retries, 1);
     expect(session.restorePending!(), isFalse);
-  });
-
-  test('poolRead asks to return once every needed pool is read', () async {
-    final capture = make();
-    await capture.start(
-      (c) async => throw StateError(c),
-      neededPools: {'2001', '3001'},
-    );
-    final zh = await AppLocalizations.delegate.load(const Locale('zh'));
-    final name = gachaTypeFor('2001').resolveName(zh);
-    expect(runner.notice!.poolRead('2001').text, '已取得：$name，可以切下一個');
-    capture.updateProgress(needed: {'2001', '3001'}, obtained: {'2001'});
-    expect(runner.notice!.poolRead('3001').text, '已取得全部卡池，請回到 App');
-  });
-
-  test('poolRead marks only the final needed pool as last', () async {
-    final capture = make();
-    await capture.start(
-      (c) async => throw StateError(c),
-      neededPools: {'2001', '1001'},
-    );
-    final zh = await AppLocalizations.delegate.load(const Locale('zh'));
-    final first = runner.notice!.poolRead('2001');
-    expect(first.last, isFalse);
-    expect(
-      first.text,
-      zh.capturePoolRead(gachaTypeFor('2001').resolveName(zh)),
-    );
-    capture.updateProgress(needed: {'2001', '1001'}, obtained: {'2001'});
-    final second = runner.notice!.poolRead('1001');
-    expect(second.last, isTrue);
-    expect(second.text, zh.capturePoolReadAll);
   });
 
   test('capture start logs the overlay permission', () async {
@@ -389,7 +350,7 @@ void main() {
     final zh = await AppLocalizations.delegate.load(const Locale('zh'));
     final en = await AppLocalizations.delegate.load(const Locale('en'));
     final zhName = gachaTypeFor('2001').resolveName(zh);
-    expect(runner.notice!.poolRead('2001').text, '已取得：$zhName，可以切下一個');
+    expect(runner.notice!.poolRead('2001'), '已取得：$zhName，可以切下一個');
     final enCapture = make(locale: const Locale('en'));
     await enCapture.start(
       (c) async => throw StateError(c),
@@ -397,7 +358,7 @@ void main() {
     );
     final enName = gachaTypeFor('2001').resolveName(en);
     expect(
-      runner.notice!.poolRead('2001').text,
+      runner.notice!.poolRead('2001'),
       'Obtained: $enName. You can switch to the next one',
     );
   });

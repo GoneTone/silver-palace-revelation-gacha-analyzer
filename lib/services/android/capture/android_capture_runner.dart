@@ -57,8 +57,8 @@ class CaptureNotice {
   /// 通知上取消按鈕的文字。
   final String cancelLabel;
 
-  /// 讀到某卡池的新網址時，遊戲內提示的文字與是否為最後一個卡池（參數為 `pool_id`）。
-  final ({String text, bool last}) Function(String poolId) poolRead;
+  /// 讀到某卡池的新網址時，遊戲內提示的文字（參數為 `pool_id`）；「已取得全部」改由 [AndroidCaptureRunner.announceAllRead] 在兌換後送出。
+  final String Function(String poolId) poolRead;
 
   /// 抽卡網域被擋、還在讀網址時，遊戲內提示的文字（請玩家先別切換卡池）。
   final String poolReadingText;
@@ -168,7 +168,7 @@ class AndroidCaptureRunner {
   /// 重試還原最近一次擷取的代理；成功（或本來就不需要）時關本機代理、停服務並回 true。
   Future<bool> retryRestore() async => await _current?.retryRestore() ?? true;
 
-  /// 補送「已取得全部卡池」的遊戲內提示（不震動、停留較久）；讀到最後一個卡池時帳號還沒確認，兌換後才確定全部到齊時用。
+  /// 送出「已取得全部卡池」的遊戲內提示（不震動、停留較久）；兌換後確定全部到齊時呼叫。
   ///
   /// 沒有進行中的擷取或已停止監看時不送。
   void announceAllRead(String text) => _current?._announceAllRead(text);
@@ -755,8 +755,7 @@ class _RunningCapture {
   /// 在遊戲內提示讀到了 [poolId] 的網址；不在 [gachaTypes] 的卡池不提示。
   void _announce(String poolId) {
     if (gachaTypes.every((t) => t.key != poolId)) return;
-    final read = _notice.poolRead(poolId);
-    unawaited(_sendAnnounce(read.text, poolId: poolId, last: read.last));
+    unawaited(_sendAnnounce(_notice.poolRead(poolId), poolId: poolId));
   }
 
   /// [AndroidCaptureRunner.announceAllRead] 的實際內容；已停止監看時不送。
@@ -767,7 +766,7 @@ class _RunningCapture {
 
   /// 送出遊戲內提示並記下原生端走的路徑；失敗只記型別，不影響擷取。
   ///
-  /// 有 [poolId] 是讀到卡池（震動）；[reading] 是不震動、有轉圈的「讀取中」；兩者皆無是補送的「已取得全部」（不震動）。
+  /// 有 [poolId] 是讀到卡池（震動）；[reading] 是不震動、有轉圈的「讀取中」；兩者皆無是兌換後的「已取得全部」（不震動）。
   /// log 格式：`announce via=<overlay|toast> [reason=<r>] pool_id=<id>`、`announce reading via=...` 或 `announce all via=...`。
   Future<void> _sendAnnounce(
     String text, {

@@ -23,7 +23,7 @@ final _log = Logger('capture.android');
 abstract class AndroidCapture {
   /// 透過 [exec] 開始擷取；回傳時擷取已啟動，之後與電腦版一樣從 `credentials` 收憑證、用 `stop` 結束。
   ///
-  /// [neededPools] 是開始時等待畫面要等的卡池，之後由 [updateProgress] 更新。
+  /// [neededPools] 是開始時等待畫面要等的卡池（通知上的初始數字），之後由 [updateProgress] 更新。
   /// 即使 `credentials` 從沒被聽過（例如啟動途中就被取消），`stop` 也必須能完成。
   Future<CaptureSession> start(
     ShellExec exec, {
@@ -32,7 +32,7 @@ abstract class AndroidCapture {
 
   /// 更新本次擷取的進度：[needed] 是目前要等的卡池（帳號換了就是新帳號的清單），[obtained] 是其中已取得的。
   ///
-  /// 通知上的數字、拿掉取消按鈕的時機，以及遊戲內提示判斷「最後一個卡池」都依它，和等待畫面一致。
+  /// 通知上的數字、拿掉取消按鈕的時機，以及遊戲內的「已取得全部卡池」提示都依它，和等待畫面一致。
   void updateProgress({
     required Set<String> needed,
     required Set<String> obtained,
@@ -66,12 +66,6 @@ class RunnerAndroidCapture implements AndroidCapture {
   /// 取得執行器、設定與平台元件。
   final Ref _ref;
 
-  /// 本次擷取要等的卡池；[updateProgress] 換成更新流程目前的清單。
-  Set<String> _needed = const {};
-
-  /// 本次擷取是否已收到 [updateProgress]，即帳號已由兌換結果確認；確認前讀到網址不說「全部」。
-  bool _accountKnown = false;
-
   /// 本次擷取是否已在遊戲內說過「已取得全部卡池」。
   bool _allAnnounced = false;
 
@@ -89,12 +83,10 @@ class RunnerAndroidCapture implements AndroidCapture {
     required Set<String> needed,
     required Set<String> obtained,
   }) {
-    _needed = needed;
-    _accountKnown = true;
     final runner = _runner;
     final l = _l;
     if (runner == null || l == null) return;
-    // 讀到最後一個卡池時帳號還沒確認、沒說「全部」：兌換後確定全部到齊才補說。
+    // 「全部」只在兌換後確定到齊時說：讀到網址當下還不知道遊戲登入哪個帳號、兌換也可能失敗。
     if (!_allAnnounced && needed.every(obtained.contains)) {
       _allAnnounced = true;
       runner.announceAllRead(l.capturePoolReadAll);
@@ -120,30 +112,16 @@ class RunnerAndroidCapture implements AndroidCapture {
     final runner = _ref.read(androidCaptureRunnerProvider);
     _runner = runner;
     _l = l;
-    _needed = neededPools;
-    _accountKnown = false;
     _allAnnounced = false;
     _notified = null;
-    // 提示在兌換之前就送出，所以依「已提示過的卡池」判斷是不是最後一個。
-    final announced = <String>{};
     final session = await runner.start(
       CaptureNotice(
         notificationChannelName: l.captureNotifyChannel,
         title: l.captureNotifyProgress(0, neededPools.length),
         text: l.captureNotifyHint,
         cancelLabel: l.actionCancel,
-        poolRead: (poolId) {
-          announced.add(poolId);
-          // 帳號由兌換結果確認；確認前遊戲可能登入另一個帳號，要等的卡池不一定是 [_needed]。
-          final last = _accountKnown && _needed.every(announced.contains);
-          if (last) _allAnnounced = true;
-          return (
-            text: last
-                ? l.capturePoolReadAll
-                : l.capturePoolRead(gachaTypeFor(poolId).resolveName(l)),
-            last: last,
-          );
-        },
+        poolRead: (poolId) =>
+            l.capturePoolRead(gachaTypeFor(poolId).resolveName(l)),
         poolReadingText: l.capturePoolReading,
         restorePendingTitle: l.progressRestorePendingTitle,
         restorePendingText: l.captureNotifyAllBody,
