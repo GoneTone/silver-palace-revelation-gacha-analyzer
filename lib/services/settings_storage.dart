@@ -86,7 +86,6 @@ class AppSettings {
     this.skippedReleaseTag,
     this.maskUidInUi = false,
     this.logAccessMethod,
-    this.overlayPromptAsked = false,
     this.dataLanguage,
     this.dataLanguageSeeded = false,
     this.cloudAccountEmail,
@@ -123,7 +122,6 @@ class AppSettings {
   final LogAccessMethod? logAccessMethod;
 
   /// 是否已問過玩家要不要開啟遊戲內提示（懸浮視窗權限）；問過就不再問。僅存本機，不參與雲端同步與匯出。
-  final bool overlayPromptAsked;
 
   /// 資料語言代碼（如 `ja`）；null 代表未設定（停用轉換）。獨立於 App UI 語言。
   final String? dataLanguage;
@@ -165,7 +163,6 @@ class AppSettings {
     bool? maskUidInUi,
     LogAccessMethod? logAccessMethod,
     bool clearLogAccessMethod = false,
-    bool? overlayPromptAsked,
     String? dataLanguage,
     bool clearDataLanguage = false,
     bool? dataLanguageSeeded,
@@ -191,7 +188,6 @@ class AppSettings {
     logAccessMethod: clearLogAccessMethod
         ? null
         : (logAccessMethod ?? this.logAccessMethod),
-    overlayPromptAsked: overlayPromptAsked ?? this.overlayPromptAsked,
     dataLanguage: clearDataLanguage
         ? null
         : (dataLanguage ?? this.dataLanguage),
@@ -240,7 +236,6 @@ abstract final class SettingsStorage {
   static const _kLogAccessMethod = 'pref.logAccessMethod';
 
   /// SharedPreferences key：是否已問過玩家開啟遊戲內提示。
-  static const _kOverlayPromptAsked = 'pref.overlayPromptAsked';
 
   /// SharedPreferences key：資料語言（語言碼／`"none"`／不存在三態）。
   static const _kDataLanguage = 'pref.dataLanguage';
@@ -273,7 +268,6 @@ abstract final class SettingsStorage {
       logAccessMethod: LogAccessMethod.fromName(
         prefs.getString(_kLogAccessMethod),
       ),
-      overlayPromptAsked: prefs.getBool(_kOverlayPromptAsked) ?? false,
       dataLanguage: dataLangRaw == null || dataLangRaw == 'none'
           ? null
           : dataLangRaw,
@@ -318,7 +312,6 @@ abstract final class SettingsStorage {
     } else {
       await prefs.setString(_kLogAccessMethod, s.logAccessMethod!.name);
     }
-    await prefs.setBool(_kOverlayPromptAsked, s.overlayPromptAsked);
     if (!s.dataLanguageSeeded) {
       await prefs.remove(_kDataLanguage);
     } else {

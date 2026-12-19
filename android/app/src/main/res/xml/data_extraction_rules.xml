@@ -1,16 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Android 12 以上的雲端備份與裝置轉移，排除項目同 backup_rules.xml。 -->
+<!-- Android 12 以上的雲端備份與裝置轉移，排除項目同 backup_rules.xml（含 overlay_prompt.xml：
+     「已問過遊戲內提示權限」的旗標，權限本身不會跟著還原，所以旗標也不還原）。 -->
 <data-extraction-rules>
     <cloud-backup>
         <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
         <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml"/>
         <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml"/>
         <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:FlutterSecureStorage.xml"/>
+        <exclude domain="sharedpref" path="overlay_prompt.xml"/>
     </cloud-backup>
     <device-transfer>
         <exclude domain="sharedpref" path="FlutterSecureStorage.xml"/>
         <exclude domain="sharedpref" path="FlutterSecureKeyStorage.xml"/>
         <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration.xml"/>
         <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:FlutterSecureStorage.xml"/>
+        <exclude domain="sharedpref" path="overlay_prompt.xml"/>
     </device-transfer>
 </data-extraction-rules>

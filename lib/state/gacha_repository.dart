@@ -11,6 +11,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/alias_merge.dart'
 import 'package:silver_palace_revelation_gacha_analyzer/data/gacha_types.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/overlay_prompt_store.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/log_sanitize.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/accounts_bundle.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.dart';
@@ -667,7 +668,7 @@ class GachaRepository extends Notifier<GachaState> {
   Future<void> overlayPromptOpenSettings() async {
     final answer = _overlayAnswer;
     if (answer == null || answer.isCompleted) return;
-    await ref.read(settingsProvider.notifier).setOverlayPromptAsked();
+    await ref.read(overlayPromptStoreProvider).markAsked();
     if (answer.isCompleted) return;
     _androidLog.info('overlay prompt opened settings source=capture');
     _overlayAwaitingReturn = true;
@@ -696,7 +697,7 @@ class GachaRepository extends Notifier<GachaState> {
   Future<void> overlayPromptSkip() async {
     final answer = _overlayAnswer;
     if (answer == null || answer.isCompleted) return;
-    await ref.read(settingsProvider.notifier).setOverlayPromptAsked();
+    await ref.read(overlayPromptStoreProvider).markAsked();
     if (answer.isCompleted) return;
     _androidLog.info('overlay prompt skipped source=capture');
     answer.complete();
@@ -789,7 +790,7 @@ class GachaRepository extends Notifier<GachaState> {
       }
       if (outcome.isCompleted || !ref.mounted) return null;
       // 沒有遊戲內提示權限、也還沒問過時，開始擷取前問一次（不分 root 或無線偵錯）。
-      if (!ref.read(settingsProvider).overlayPromptAsked &&
+      if (!await ref.read(overlayPromptStoreProvider).asked() &&
           await ref.read(logAccessPlatformProvider).overlayPermission() ==
               OverlayPermission.denied) {
         if (outcome.isCompleted || !ref.mounted) return null;

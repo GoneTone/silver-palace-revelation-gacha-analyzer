@@ -116,14 +116,6 @@ class SettingsNotifier extends Notifier<AppSettings> {
     Logger('app.settings').info('logAccessMethod=${method?.name}');
   }
 
-  /// 記下已問過玩家開啟遊戲內提示並持久化；只會設成 true，已是 true 時不做事。
-  Future<void> setOverlayPromptAsked() async {
-    if (state.overlayPromptAsked) return;
-    state = state.copyWith(overlayPromptAsked: true);
-    await SettingsStorage.save(state);
-    Logger('app.settings').info('overlayPromptAsked=true');
-  }
-
   /// 切換「遮蔽介面 UID」設定並持久化；變更值同步寫入 log。
   Future<void> setMaskUidInUi(bool value) async {
     state = state.copyWith(maskUidInUi: value);

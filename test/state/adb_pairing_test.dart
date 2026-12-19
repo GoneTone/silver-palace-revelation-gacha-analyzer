@@ -12,9 +12,12 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_she
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/overlay_prompt_store.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
+
+import '../helpers/fake_overlay_prompt_store.dart';
 
 /// 可設定狀態的平台替身。
 class _Platform extends LogAccessPlatform {
@@ -169,6 +172,7 @@ void main() {
   late _Platform platform;
   late _Ops ops;
   late ProviderContainer c;
+  late FakeOverlayPromptStore overlayStore;
 
   /// 模擬設定頁的監聽；關掉它就等同離開頁面，讓 autoDispose 回收 provider。
   late ProviderSubscription<AdbPairingState> page;
@@ -177,8 +181,10 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     platform = _Platform();
     ops = _Ops(platform);
+    overlayStore = FakeOverlayPromptStore();
     c = ProviderContainer(
       overrides: [
+        overlayPromptStoreProvider.overrideWithValue(overlayStore),
         logAccessPlatformProvider.overrideWithValue(platform),
         adbPairingOpsProvider.overrideWithValue(ops),
         logAccessResolverProvider.overrideWithValue(
@@ -204,7 +210,7 @@ void main() {
   PairingPhase phase() => c.read(adbPairingProvider).phase;
 
   /// 設定「已問過遊戲內提示」旗標的目前值。
-  bool asked() => c.read(settingsProvider).overlayPromptAsked;
+  bool asked() => overlayStore.value;
 
   group('overlay step', () {
     test('denied and not asked stops at needOverlay', () async {
@@ -222,7 +228,7 @@ void main() {
     });
 
     test('asked before skips the overlay step', () async {
-      await c.read(settingsProvider.notifier).setOverlayPromptAsked();
+      await overlayStore.markAsked();
       platform.overlay = OverlayPermission.denied;
       await ctl().startSetup();
       expect(phase(), PairingPhase.ready);

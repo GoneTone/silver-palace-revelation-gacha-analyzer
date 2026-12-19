@@ -7,6 +7,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_she
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/overlay_prompt_store.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 /// 無線偵錯設定流程的階段。
@@ -174,9 +175,10 @@ class AdbPairingController extends Notifier<AdbPairingState> {
         'granted=${overlay == OverlayPermission.granted} source=setup',
       );
     }
-    final settings = ref.read(settingsProvider.notifier);
+    final store = ref.read(overlayPromptStoreProvider);
     if (overlay == OverlayPermission.granted) {
-      await settings.setOverlayPromptAsked();
+      await store.markAsked();
+      if (!ref.mounted) return;
     }
     if (!await _platform.isDevelopmentSettingsEnabled()) {
       // 第一次檢查在按「開始設定」時；之後回到 App 仍偵測不到，多半是入口還在但總開關被關掉
@@ -196,8 +198,8 @@ class AdbPairingController extends Notifier<AdbPairingState> {
       return;
     }
     if (!ref.mounted) return;
-    if (overlay == OverlayPermission.denied &&
-        !ref.read(settingsProvider).overlayPromptAsked) {
+    if (overlay == OverlayPermission.denied && !await store.asked()) {
+      if (!ref.mounted) return;
       _go(PairingPhase.needOverlay);
       return;
     }
@@ -255,7 +257,8 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   /// 玩家略過遊戲內提示：記住已問過，繼續下一步。
   Future<void> skipOverlay() async {
     _log.info('overlay prompt skipped source=setup');
-    await ref.read(settingsProvider.notifier).setOverlayPromptAsked();
+    await ref.read(overlayPromptStoreProvider).markAsked();
+    if (!ref.mounted) return;
     await refresh();
   }
 

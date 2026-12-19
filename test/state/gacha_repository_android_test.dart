@@ -14,6 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/android/overlay_prompt_store.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/shell_exec.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/silver_palace_game_package.dart';
@@ -31,6 +32,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 import '../helpers/capture_fakes.dart';
 import '../helpers/fake_gacha_fetcher.dart';
+import '../helpers/fake_overlay_prompt_store.dart';
 import '../helpers/wait_until.dart';
 
 /// 側欄順序的 5 個卡池。
@@ -194,6 +196,7 @@ void main() {
   late FakeGachaFetcher fetcher;
   late List<String> events;
   late _FakePlatform platform;
+  late FakeOverlayPromptStore overlayStore;
   late _Foreground foreground;
 
   /// 這些卡池的已存 token 會被伺服器拒絕。
@@ -208,6 +211,7 @@ void main() {
   setUp(() async {
     tempDir = await Directory.systemTemp.createTemp('repo_android_');
     SharedPreferences.setMockInitialValues({});
+    overlayStore = FakeOverlayPromptStore();
     storage = GachaStorage(tempDir);
     resolver = _FakeResolver();
     events = [];
@@ -238,6 +242,7 @@ void main() {
         isAndroidProvider.overrideWithValue(android),
         logAccessResolverProvider.overrideWithValue(resolver),
         logAccessPlatformProvider.overrideWithValue(platform),
+        overlayPromptStoreProvider.overrideWithValue(overlayStore),
         appForegroundProvider.overrideWithValue(foreground),
         androidCaptureProvider.overrideWithValue(androidCapture),
         gachaCaptureProvider.overrideWithValue(capture),
@@ -1433,7 +1438,7 @@ void main() {
 
         await repo.overlayPromptSkip();
         await waitUntil(() => androidCapture.starts == 1);
-        expect(c.read(settingsProvider).overlayPromptAsked, isTrue);
+        expect(overlayStore.value, isTrue);
         expect(asking(c), isFalse);
         expect(waitingOf(c)!.gamePackage, silverPalaceGooglePlayPackage);
         sendAllPools();
@@ -1457,7 +1462,7 @@ void main() {
       await pumpEventQueue();
       expect(androidCapture.starts, 0);
       expect(platform.overlaySettingsOpens, 1);
-      expect(c.read(settingsProvider).overlayPromptAsked, isTrue);
+      expect(overlayStore.value, isTrue);
       expect(asking(c), isTrue);
 
       await repo.overlayPromptReturned();
@@ -1500,7 +1505,7 @@ void main() {
         resolver.results.add(_Ready().outcome);
         final (c, repo) = await setUpRepo();
         if (asked) {
-          await c.read(settingsProvider.notifier).setOverlayPromptAsked();
+          await overlayStore.markAsked();
         }
         final seen = <UpdateProgress?>[];
         c.listen(gachaRepositoryProvider, (_, s) => seen.add(s.progress));
@@ -1530,7 +1535,7 @@ void main() {
       expect(progressOf(c), isNull);
       expect(androidCapture.starts, 0);
       expect(ready.released, 1);
-      expect(c.read(settingsProvider).overlayPromptAsked, isFalse);
+      expect(overlayStore.value, isFalse);
     });
   });
 }
