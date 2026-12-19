@@ -398,10 +398,15 @@ void main() {
       (tester) async {
         final l = await pump(
           tester,
-          WaitingForCapture(neededPools: _pools, logAccessUnavailable: reason),
+          WaitingForCapture(
+            neededPools: _pools,
+            obtainedPools: const {'2001'},
+            logAccessUnavailable: reason,
+          ),
         );
         expect(find.text(l.progressLogUnavailableTitle), findsOneWidget);
         expect(find.byType(LinearProgressIndicator), findsNothing);
+        expect(finishButton(l), findsNothing);
         final text = switch (reason) {
           LogAccessUnavailable.notPaired => l.logUnavailableNotPaired,
           LogAccessUnavailable.noWifi => l.logUnavailableNoWifi,

@@ -120,6 +120,7 @@ class UpdateProgressDialog extends ConsumerWidget {
         :final obtainedPools,
         :final stopping,
         :final checkingLogAccess,
+        :final logAccessUnavailable,
       ) =>
         [
           TextButton.icon(
@@ -131,8 +132,8 @@ class UpdateProgressDialog extends ConsumerWidget {
             icon: const Icon(Icons.close, size: 18),
             label: Text(l.actionCancel),
           ),
-          // 還在準備擷取時不給「完成」：先前存下的卡池連結會讓 obtainedPools 已經非空。
-          if (!checkingLogAccess)
+          // 擷取還沒開始（準備中或無法自動擷取）時不給「完成」：先前存下的卡池連結會讓 obtainedPools 已經非空。
+          if (!checkingLogAccess && logAccessUnavailable == null)
             FilledButton.icon(
               onPressed: stopping || obtainedPools.isEmpty
                   ? null
