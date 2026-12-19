@@ -1155,15 +1155,15 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Auto Capture",
+  "setupTitle": "Otomatik Yakalama",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "Bu neden gerekli?",
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
+  "setupWhyBody": "Bu uygulama, oyunun Revelation Records sayfasında gösterilen URL'yi okumak için yerleşik Kablosuz hata ayıklama özelliğini kullanır ve kayıtlarınızı almak için bu URL'yi kullanır.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "setupWhatBody": "• Yakalama sırasında telefonda geçici olarak bir proxy ayarlar; yalnızca Revelation Records sayfasına giden bağlantılar engellenir, diğer her şey normal şekilde iletilir ve hiçbir şeyin şifresi çözülmez\n• Yakalama biter bitmez proxy'yi eski haline getirir ve bağlantıyı keser; kablosuz hata ayıklamayı bu uygulama açtıysa kapatır\n• Kablosuz hata ayıklamayı açıp kapatmak için kendine izin verir, böylece yeniden kurmanız gerekmez\n• Bunu istediğiniz zaman Ayarlar'dan kaldırabilirsiniz",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Auto Capture",
+  "settingsLogAccess": "Otomatik Yakalama",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Capture method",
+  "settingsLogAccessMethod": "Yakalama Yöntemi",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },

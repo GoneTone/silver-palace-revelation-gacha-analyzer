@@ -1157,7 +1157,7 @@
   },
   "setupTitle": "Auto Capture",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "Why is this needed?",
   "@setupWhyTitle": {
@@ -1321,7 +1321,7 @@
   },
   "settingsLogAccess": "Auto Capture",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
   "settingsLogAccessMethod": "Capture method",
   "@settingsLogAccessMethod": {

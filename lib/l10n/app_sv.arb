@@ -1155,15 +1155,15 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Auto Capture",
+  "setupTitle": "Automatisk avlyssning",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "Varför behövs det här?",
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
+  "setupWhyBody": "Den här appen använder den inbyggda funktionen Trådlös felsökning för att läsa den URL som visas på spelets Revelation Records-sida och använder den för att hämta dina poster.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "setupWhatBody": "• Ställer tillfälligt in en proxy på telefonen under avlyssningen; bara anslutningar till Revelation Records-sidan blockeras, allt annat vidarebefordras som vanligt och inget dekrypteras\n• Återställer proxyn och kopplar från direkt när avlyssningen är klar, och stänger av trådlös felsökning om den här appen slog på den\n• Ger sig själv behörighet att slå på och av trådlös felsökning, så att du inte behöver konfigurera det igen\n• Du kan när som helst ta bort detta under Inställningar",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Auto Capture",
+  "settingsLogAccess": "Automatisk avlyssning",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Capture method",
+  "settingsLogAccessMethod": "Avlyssningsmetod",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },

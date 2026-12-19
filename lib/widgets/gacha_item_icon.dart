@@ -7,7 +7,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.d
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/preloaded_item_images.dart';
 
-/// 顯示一筆喚取物品的 icon；無圖（武器/道具/負取/未抓）一律 [_Placeholder]。
+/// 顯示一筆破幕物品的 icon；無圖（動機/道具/未抓）一律 [_Placeholder]。
 ///
 /// 「是否有圖」權威為圖片索引的實際抓取結果（D7）：index 無成功 icon 時
 /// 一律走 placeholder（依稀有度上色），絕不回 [SizedBox.shrink]。
@@ -20,7 +20,7 @@ class GachaItemIcon extends ConsumerWidget {
     this.circular = false,
   });
 
-  /// 喚取記錄；用其 resourceId / name / qualityLevel。
+  /// 破幕紀錄；用其 resourceId / name / qualityLevel。
   final GachaRecord record;
 
   /// icon 邊長（px，依使用情境調整：時間軸等為 32、五星一覽為 48）。

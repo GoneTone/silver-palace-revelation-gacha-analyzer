@@ -1155,15 +1155,15 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Auto Capture",
+  "setupTitle": "Captura automática",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "¿Por qué es necesario?",
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
+  "setupWhyBody": "Esta app usa la función integrada de depuración inalámbrica para leer la URL que se muestra en la página Registros de Revelaciones del juego y la utiliza para obtener tus registros.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "setupWhatBody": "• Configura temporalmente un proxy en tu teléfono durante la captura; solo se bloquean las conexiones a la página Registros de Revelaciones, el resto se reenvía con normalidad y no se descifra nada\n• Restaura el proxy y se desconecta en cuanto termina la captura, y desactiva la depuración inalámbrica si fue esta app quien la activó\n• Se concede a sí misma permiso para activar y desactivar la depuración inalámbrica, para que no tengas que volver a configurarla\n• Puedes quitarlo en cualquier momento en Ajustes",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Auto Capture",
+  "settingsLogAccess": "Captura automática",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Capture method",
+  "settingsLogAccessMethod": "Método de captura",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },

@@ -1155,15 +1155,15 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Auto Capture",
+  "setupTitle": "Automatische Erfassung",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "Wozu wird das benötigt?",
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
+  "setupWhyBody": "Diese App nutzt die integrierte Funktion „Debugging über WLAN“, um die URL zu lesen, die auf der Seite „Enthüllungsprotokoll“ des Spiels angezeigt wird, und holt damit deine Einträge.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "setupWhatBody": "• Richtet während der Erfassung vorübergehend einen Proxy auf deinem Smartphone ein; nur Verbindungen zur Seite „Enthüllungsprotokoll“ werden blockiert, alles andere wird wie gewohnt weitergeleitet und nichts wird entschlüsselt\n• Stellt den Proxy direkt nach der Erfassung wieder her und trennt die Verbindung; Debugging über WLAN wird deaktiviert, falls diese App es aktiviert hat\n• Erteilt sich selbst die Berechtigung, Debugging über WLAN ein- und auszuschalten, damit du es nicht erneut einrichten musst\n• Du kannst das jederzeit in den Einstellungen entfernen",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Auto Capture",
+  "settingsLogAccess": "Automatische Erfassung",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Capture method",
+  "settingsLogAccessMethod": "Erfassungsmethode",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },

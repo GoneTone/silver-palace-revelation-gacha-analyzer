@@ -1155,15 +1155,15 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Auto Capture",
+  "setupTitle": "Automatikus rögzítés",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "Miért van erre szükség?",
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
+  "setupWhyBody": "Ez az alkalmazás a beépített vezeték nélküli hibakeresés segítségével olvassa be a játék Revelation Records oldalán megjelenő URL-t, és ennek segítségével szerzi meg a rekordjaidat.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "setupWhatBody": "• A rögzítés idejére ideiglenesen proxyt állít be a telefonon; csak a(z) Revelation Records oldalra irányuló kapcsolatokat blokkolja, minden mást a szokásos módon továbbít, és semmit nem fejt vissza\n• A rögzítés végén azonnal visszaállítja a proxyt és bontja a kapcsolatot, és kikapcsolja a vezeték nélküli hibakeresést, ha azt ez az alkalmazás kapcsolta be\n• Engedélyt ad magának a vezeték nélküli hibakeresés be- és kikapcsolására, így nem kell újra beállítania\n• Ezt bármikor visszavonhatja a Beállításokban",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Auto Capture",
+  "settingsLogAccess": "Automatikus rögzítés",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Capture method",
+  "settingsLogAccessMethod": "Rögzítési módszer",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },

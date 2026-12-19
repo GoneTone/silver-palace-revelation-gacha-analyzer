@@ -1155,15 +1155,15 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Auto Capture",
+  "setupTitle": "Automatisk indfangning",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "Hvorfor er det nødvendigt?",
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
+  "setupWhyBody": "Denne app bruger den indbyggede trådløse fejlretning til at læse den URL, der vises på spillets Revelation Records-side, og bruger den til at hente dine optegnelser.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "setupWhatBody": "• Opsætter midlertidigt en proxy på din telefon under indfangning; kun forbindelser til Revelation Records-siden blokeres, alt andet videresendes som normalt, og intet dekrypteres\n• Gendanner proxyen og afbryder forbindelsen, så snart indfangningen slutter, og slår trådløs fejlretning fra, hvis det var denne app, der slog den til\n• Giver sig selv tilladelse til at slå trådløs fejlretning til og fra, så du ikke skal konfigurere det igen\n• Du kan til enhver tid fjerne dette under Indstillinger",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Auto Capture",
+  "settingsLogAccess": "Automatisk indfangning",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Capture method",
+  "settingsLogAccessMethod": "Indfangningsmetode",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },

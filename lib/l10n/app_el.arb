@@ -1155,15 +1155,15 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Auto Capture",
+  "setupTitle": "Αυτόματη καταγραφή",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "Γιατί χρειάζεται;",
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
+  "setupWhyBody": "Αυτή η εφαρμογή χρησιμοποιεί την ενσωματωμένη λειτουργία ασύρματου εντοπισμού σφαλμάτων για να διαβάσει τη διεύθυνση URL που εμφανίζεται στη σελίδα Revelation Records του παιχνιδιού και τη χρησιμοποιεί για να λάβει τις εγγραφές σας.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "setupWhatBody": "• Ορίζει προσωρινά έναν διακομιστή μεσολάβησης (proxy) στο τηλέφωνό σας κατά την καταγραφή· αποκλείονται μόνο οι συνδέσεις προς τη σελίδα Revelation Records, όλα τα υπόλοιπα προωθούνται κανονικά και τίποτα δεν αποκρυπτογραφείται\n• Επαναφέρει το proxy και αποσυνδέεται αμέσως μόλις τελειώσει η καταγραφή, και απενεργοποιεί τον ασύρματο εντοπισμό σφαλμάτων αν τον είχε ενεργοποιήσει αυτή η εφαρμογή\n• Παραχωρεί στον εαυτό της άδεια να ενεργοποιεί και να απενεργοποιεί τον ασύρματο εντοπισμό σφαλμάτων, ώστε να μη χρειαστεί να τον ρυθμίσετε ξανά\n• Μπορείτε να το αφαιρέσετε οποιαδήποτε στιγμή από τις Ρυθμίσεις",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Auto Capture",
+  "settingsLogAccess": "Αυτόματη καταγραφή",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Capture method",
+  "settingsLogAccessMethod": "Μέθοδος καταγραφής",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },

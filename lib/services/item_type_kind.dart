@@ -6,7 +6,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_inde
 /// 區隔，永不碰撞。
 const kItemKindCharacter = 'kind:character';
 
-/// 動機類型聚合鍵（沿用鳴潮時代的 `weapon` 名稱）；`kind:` 前綴的用意參見 [kItemKindCharacter]。
+/// 動機類型聚合鍵（鍵名沿用 `weapon`）；`kind:` 前綴的用意參見 [kItemKindCharacter]。
 const kItemKindWeapon = 'kind:weapon';
 
 /// 解析單筆 [r] 的類型聚合鍵：以 [index] 的網站歸屬 kind（`resourceId → kind`）

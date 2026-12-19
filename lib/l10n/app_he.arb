@@ -1155,15 +1155,15 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Auto Capture",
+  "setupTitle": "לכידה אוטומטית",
   "@setupTitle": {
-    "description": "App bar title of the log access setup disclosure page"
+    "description": "App bar title of the auto capture setup disclosure page"
   },
   "setupWhyTitle": "למה זה נחוץ?",
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "This app uses the built-in Wireless debugging feature to read the URL shown on the game's Revelation Records page, and uses it to get your records.",
+  "setupWhyBody": "האפליקציה משתמשת בניפוי באגים אלחוטי המובנה כדי לקרוא את כתובת ה-URL המוצגת בדף Revelation Records של המשחק, ומשתמשת בה כדי להשיג את הרשומות שלכם.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1171,7 +1171,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Temporarily sets a proxy on your phone while capturing; only connections to the Revelation Records page are blocked, everything else is forwarded as usual and nothing is decrypted\n• Restores the proxy and disconnects as soon as capture ends, and turns wireless debugging off if this app turned it on\n• Grants itself permission to turn wireless debugging on and off, so you don't need to set it up again\n• You can remove this at any time in Settings",
+  "setupWhatBody": "• מגדירה זמנית פרוקסי בטלפון בזמן הלכידה; רק חיבורים לדף Revelation Records נחסמים, כל השאר מועבר כרגיל ושום דבר אינו מפוענח\n• מחזירה את הפרוקסי למצבו ומתנתקת מיד עם סיום הלכידה, ומכבה את ניפוי הבאגים האלחוטי אם האפליקציה היא שהפעילה אותו\n• מעניקה לעצמה הרשאה להפעיל ולכבות ניפוי באגים אלחוטי, כך שלא תצטרכו להגדיר שוב\n• אפשר להסיר זאת בכל עת בהגדרות",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1319,11 +1319,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Auto Capture",
+  "settingsLogAccess": "לכידה אוטומטית",
   "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app reads the game log"
+    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Capture method",
+  "settingsLogAccessMethod": "שיטת לכידה",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
