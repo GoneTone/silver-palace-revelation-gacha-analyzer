@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Parkoppla",
+  "setupStepOverlay": "3. Aktivera aviseringar i spelet",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Aviseringar i spelet är på",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Aviseringar i spelet hoppades över",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Aktivera aviseringar i spelet",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Under inhämtningen visar appen aviseringar som \"hämtad\" ovanpå spelet så att du vet när du kan byta till nästa banner. Tryck på \"Öppna inställningar\", hitta appen under \"Visa ovanpå andra appar\" och aktivera den. När du kommer tillbaka till appen fortsätter det.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Öppna inställningar",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Hoppa över",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Aviseringar i spelet",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "På",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Av",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Parkoppla",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Tryck på knappen nedan för att öppna Trådlös felsökning\n2. Aktivera \"Trådlös felsökning\" och tryck på \"Parkoppla enheten med en parkopplingskod\"\n3. Svep nedåt från skärmens överkant och ange, i den här appens avisering, den 6-siffriga kopplingskoden som visas på kopplingsskärmen i Trådlös felsökning",
   "@setupStepPairBody": {

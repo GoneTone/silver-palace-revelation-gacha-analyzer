@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Ghép nối",
+  "setupStepOverlay": "3. Bật thông báo trong game",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Đã bật thông báo trong game",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Đã bỏ qua thông báo trong game",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Bật thông báo trong game",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Khi đang thu thập, ứng dụng này hiển thị thông báo như \"đã lấy\" ngay trên game để bạn biết khi nào có thể chuyển sang banner tiếp theo. Nhấn \"Đi tới cài đặt\", tìm ứng dụng này trong mục \"Hiện trên các ứng dụng khác\" và bật lên. Khi bạn quay lại ứng dụng này, quá trình sẽ tiếp tục.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Đi tới cài đặt",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Bỏ qua",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Thông báo trong game",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Đã bật",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Chưa bật",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Ghép nối",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Nhấn nút bên dưới để mở Gỡ lỗi qua Wi‑Fi\n2. Bật “Gỡ lỗi qua Wi‑Fi” và nhấn “Ghép nối thiết bị bằng mã ghép nối”\n3. Vuốt xuống từ đầu màn hình và nhập mã ghép nối 6 chữ số hiển thị trên màn hình ghép nối của Gỡ lỗi qua Wi‑Fi vào thông báo của ứng dụng này",
   "@setupStepPairBody": {

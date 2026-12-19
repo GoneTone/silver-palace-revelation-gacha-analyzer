@@ -6,6 +6,7 @@ import 'package:fake_async/fake_async.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logging/logging.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/adb_shell_client.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
@@ -13,6 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_acc
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/settings.dart';
 
 /// 可設定狀態的平台替身。
 class _Platform extends LogAccessPlatform {
@@ -22,6 +24,8 @@ class _Platform extends LogAccessPlatform {
   bool grantNotifications = true;
   bool serviceRunning = false;
   bool wss = false;
+  OverlayPermission overlay = OverlayPermission.unsupported;
+  int overlayOpens = 0;
   int serviceStarts = 0;
   int wirelessOpens = 0;
   Future<({bool ok, String message})> Function(int, String)? handler;
@@ -35,6 +39,10 @@ class _Platform extends LogAccessPlatform {
   @override
   Future<bool> requestNotificationPermission() async =>
       notifications = grantNotifications;
+  @override
+  Future<OverlayPermission> overlayPermission() async => overlay;
+  @override
+  Future<void> openOverlaySettings() async => overlayOpens++;
   @override
   Future<bool> isPairingServiceRunning() async => serviceRunning;
   @override
@@ -158,7 +166,8 @@ void main() {
   late _Ops ops;
   late ProviderContainer c;
 
-  setUp(() {
+  setUp(() async {
+    SharedPreferences.setMockInitialValues({});
     platform = _Platform();
     ops = _Ops(platform);
     c = ProviderContainer(
@@ -179,12 +188,73 @@ void main() {
     );
   });
   tearDown(() => c.dispose());
+  setUp(() => c.read(settingsProvider.notifier).waitForLoad());
 
   // 頁面在畫面上時會一直監聽；測試同樣保持監聽，避免 autoDispose 在流程途中回收。
   setUp(() => c.listen(adbPairingProvider, (_, _) {}));
 
   AdbPairingController ctl() => c.read(adbPairingProvider.notifier);
   PairingPhase phase() => c.read(adbPairingProvider).phase;
+
+  /// 設定「已問過遊戲內提示」旗標的目前值。
+  bool asked() => c.read(settingsProvider).overlayPromptAsked;
+
+  group('overlay step', () {
+    test('denied and not asked stops at needOverlay', () async {
+      platform.overlay = OverlayPermission.denied;
+      await ctl().startSetup();
+      expect(phase(), PairingPhase.needOverlay);
+      expect(c.read(adbPairingProvider).overlay, OverlayPermission.denied);
+    });
+
+    test('granted passes through and marks asked', () async {
+      platform.overlay = OverlayPermission.granted;
+      await ctl().startSetup();
+      expect(phase(), PairingPhase.ready);
+      expect(asked(), isTrue);
+    });
+
+    test('asked before skips the overlay step', () async {
+      await c.read(settingsProvider.notifier).setOverlayPromptAsked();
+      platform.overlay = OverlayPermission.denied;
+      await ctl().startSetup();
+      expect(phase(), PairingPhase.ready);
+    });
+
+    test('unsupported skips the overlay step without marking asked', () async {
+      await ctl().startSetup();
+      expect(phase(), PairingPhase.ready);
+      expect(asked(), isFalse);
+    });
+
+    test('skipOverlay marks asked and moves on', () async {
+      platform.overlay = OverlayPermission.denied;
+      await ctl().startSetup();
+      await ctl().skipOverlay();
+      expect(asked(), isTrue);
+      expect(phase(), PairingPhase.ready);
+    });
+
+    test('returning without permission stays at needOverlay', () async {
+      platform.overlay = OverlayPermission.denied;
+      await ctl().startSetup();
+      await ctl().openOverlaySettings();
+      expect(platform.overlayOpens, 1);
+      await ctl().refresh();
+      expect(phase(), PairingPhase.needOverlay);
+      expect(asked(), isFalse);
+    });
+
+    test('returning with permission moves on', () async {
+      platform.overlay = OverlayPermission.denied;
+      await ctl().startSetup();
+      await ctl().openOverlaySettings();
+      platform.overlay = OverlayPermission.granted;
+      await ctl().refresh();
+      expect(phase(), PairingPhase.ready);
+      expect(asked(), isTrue);
+    });
+  });
 
   test('starts at the disclosure page', () {
     expect(phase(), PairingPhase.disclosure);

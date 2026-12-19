@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Muodosta laitepari",
+  "setupStepOverlay": "3. Ota pelinsisäiset ilmoitukset käyttöön",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Pelinsisäiset ilmoitukset ovat käytössä",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Pelinsisäiset ilmoitukset ohitettu",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Ota pelinsisäiset ilmoitukset käyttöön",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Tallennuksen aikana tämä sovellus näyttää pelin päällä ilmoituksia, kuten \"saatu\", jotta tiedät, milloin voit vaihtaa seuraavaan pooliin. Napauta \"Avaa asetukset\", etsi tämä sovellus kohdasta \"Näkyminen muiden päällä\" ja ota se käyttöön. Kun palaat tähän sovellukseen, toiminta jatkuu.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Avaa asetukset",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Ohita",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Pelinsisäiset ilmoitukset",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Käytössä",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Ei käytössä",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Muodosta laitepari",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Avaa Langaton virheenkorjaus alla olevalla painikkeella\n2. Ota käyttöön ”Langaton virheenkorjaus” ja napauta ”Yhdistä laite laiteparikoodilla”\n3. Pyyhkäise alas näytön yläreunasta ja syötä tämän sovelluksen ilmoitukseen 6-numeroinen laiteparikoodi, joka näkyy langattoman virheenkorjauksen laiteparinäytöllä",
   "@setupStepPairBody": {

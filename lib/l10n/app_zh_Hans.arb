@@ -1227,9 +1227,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. 配对",
+  "setupStepOverlay": "3. 开启游戏内提示",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. 已开启游戏内提示",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. 已略过游戏内提示",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "开启游戏内提示",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "捕获时，本 App 会在游戏画面上显示「已获取」等提示，让你知道什么时候可以切下一个卡池。请按「前往设置」，在「显示在其他应用的上层」中找到本 App 并开启，回到本 App 就会继续。",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "前往设置",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "略过",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "游戏内提示",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "已开启",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "未开启",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. 配对",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. 点下方按钮，会跳到「无线调试」\n2. 打开「无线调试」，点「使用配对码配对设备」\n3. 从屏幕顶端往下拉，在本 App 的通知中，输入「无线调试」配对画面上显示的 6 位数配对码",
   "@setupStepPairBody": {

@@ -124,13 +124,18 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
     ),
   ];
 
-  /// 配對引導的三個步驟；只有目前的步驟展開內容。
+  /// 配對引導的步驟（遊戲內提示僅在裝置允許時出現）；只有目前的步驟展開內容。
   List<Widget> _steps(AppLocalizations l, AdbPairingState s) {
     final ctl = ref.read(adbPairingProvider.notifier);
     final platform = ref.read(logAccessPlatformProvider);
     final phase = s.phase;
     final devDone = phase != PairingPhase.needDevOptions;
     final notifDone = devDone && phase != PairingPhase.needNotifications;
+    final overlayShown =
+        s.overlay == OverlayPermission.granted ||
+        s.overlay == OverlayPermission.denied;
+    final overlayDone = notifDone && phase != PairingPhase.needOverlay;
+    final pairReached = overlayShown ? overlayDone : notifDone;
     final pairing = phase == PairingPhase.pairing;
     final waiting = phase == PairingPhase.waitingCode;
     final warning = TextStyle(color: Theme.of(context).gacha.stateWarning);
@@ -189,11 +194,41 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
                   ),
               ],
       ),
+      if (overlayShown)
+        _Step(
+          title: !overlayDone
+              ? l.setupStepOverlay
+              : s.overlay == OverlayPermission.granted
+              ? l.setupStepOverlayDone
+              : l.setupStepOverlaySkipped,
+          done: overlayDone && s.overlay == OverlayPermission.granted,
+          active: notifDone,
+          children: !notifDone || overlayDone
+              ? const []
+              : [
+                  Text(l.overlayPromptBody),
+                  const SizedBox(height: AppSpacing.s),
+                  Wrap(
+                    spacing: AppSpacing.s,
+                    runSpacing: AppSpacing.s,
+                    children: [
+                      FilledButton(
+                        onPressed: ctl.openOverlaySettings,
+                        child: Text(l.overlayPromptOpenSettings),
+                      ),
+                      OutlinedButton(
+                        onPressed: ctl.skipOverlay,
+                        child: Text(l.overlayPromptSkip),
+                      ),
+                    ],
+                  ),
+                ],
+        ),
       _Step(
-        title: l.setupStepPair,
+        title: l.setupStepPair(overlayShown ? 4 : 3),
         done: false,
-        active: notifDone,
-        children: !notifDone
+        active: pairReached,
+        children: !pairReached
             ? const []
             : [
                 if (pairing) ...[

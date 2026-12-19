@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Сопряжение",
+  "setupStepOverlay": "3. Включите подсказки в игре",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Подсказки в игре включены",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Подсказки в игре пропущены",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Включите подсказки в игре",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Во время захвата это приложение показывает поверх игры подсказки вроде «получено», чтобы вы знали, когда можно переключиться на следующий баннер. Нажмите «Перейти в настройки», найдите это приложение в разделе «Поверх других приложений» и включите его. Когда вы вернётесь в приложение, процесс продолжится.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Перейти в настройки",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Пропустить",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Подсказки в игре",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Включено",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Выключено",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Сопряжение",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Нажмите кнопку ниже, чтобы открыть «Отладку по Wi‑Fi»\n2. Включите «Отладку по Wi‑Fi» и нажмите «Подключить устройство с помощью кода подключения»\n3. Проведите вниз от верхнего края экрана и в уведомлении этого приложения введите 6-значный код, показанный на экране подключения в «Отладке по Wi‑Fi»",
   "@setupStepPairBody": {

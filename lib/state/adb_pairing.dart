@@ -20,6 +20,9 @@ enum PairingPhase {
   /// 通知權限還沒允許（配對碼要從通知輸入）。
   needNotifications,
 
+  /// 遊戲內提示（懸浮視窗權限）還沒開，也還沒被略過。
+  needOverlay,
+
   /// 可以前往無線偵錯開始配對。
   ready,
 
@@ -50,6 +53,7 @@ class AdbPairingState {
     this.notificationsDenied = false,
     this.devOptionsUndetected = false,
     this.noWifi = false,
+    this.overlay,
   });
 
   /// 目前階段。
@@ -64,21 +68,26 @@ class AdbPairingState {
   /// 配對步驟時沒連 Wi‑Fi（系統不讓無線偵錯開啟，畫面改提示並禁用按鈕）。
   final bool noWifi;
 
+  /// 懸浮視窗權限的狀態；尚未查詢為 null。
+  final OverlayPermission? overlay;
+
   /// 複製並替換指定欄位。
   AdbPairingState copyWith({
     PairingPhase? phase,
     bool? notificationsDenied,
     bool? devOptionsUndetected,
     bool? noWifi,
+    OverlayPermission? overlay,
   }) => AdbPairingState(
     phase ?? this.phase,
     notificationsDenied: notificationsDenied ?? this.notificationsDenied,
     devOptionsUndetected: devOptionsUndetected ?? this.devOptionsUndetected,
     noWifi: noWifi ?? this.noWifi,
+    overlay: overlay ?? this.overlay,
   );
 }
 
-/// 無線偵錯設定流程：說明頁 → 開發人員選項 → 通知權限 → 配對 → 授權。
+/// 無線偵錯設定流程：說明頁 → 開發人員選項 → 通知權限 → 遊戲內提示 → 配對 → 授權。
 class AdbPairingController extends Notifier<AdbPairingState> {
   /// 本流程的 logger。
   static final _log = Logger('capture.pairing');
@@ -102,6 +111,9 @@ class AdbPairingController extends Notifier<AdbPairingState> {
   ///
   /// 從通知欄開 Wi‑Fi 時，收起通知欄（回到前景）那一刻通常還沒連上，只靠回到前景會漏掉。
   Timer? _wifiPoll;
+
+  /// 玩家剛從本流程前往懸浮視窗權限設定；回到 App 的下一次 [refresh] 記錄結果後清除。
+  bool _overlaySettingsOpened = false;
 
   /// 切換階段；玩家已離開設定頁（provider 已回收）時忽略。
   void _go(PairingPhase phase) {
@@ -151,6 +163,21 @@ class AdbPairingController extends Notifier<AdbPairingState> {
             PairingPhase.doneManual) {
       return;
     }
+    // 提早查詢，讓前面步驟就能決定配對步驟的編號（沒有懸浮視窗權限這一步時是 3，否則是 4）。
+    final overlay = await _platform.overlayPermission();
+    if (!ref.mounted) return;
+    state = state.copyWith(overlay: overlay);
+    if (_overlaySettingsOpened) {
+      _overlaySettingsOpened = false;
+      _log.info(
+        'overlay permission after settings '
+        'granted=${overlay == OverlayPermission.granted} source=setup',
+      );
+    }
+    final settings = ref.read(settingsProvider.notifier);
+    if (overlay == OverlayPermission.granted) {
+      await settings.setOverlayPromptAsked();
+    }
     if (!await _platform.isDevelopmentSettingsEnabled()) {
       // 第一次檢查在按「開始設定」時；之後回到 App 仍偵測不到，多半是入口還在但總開關被關掉
       // （例如 vivo 連點版本號碼只會說入口已顯示），才提示玩家去開總開關。
@@ -166,6 +193,11 @@ class AdbPairingController extends Notifier<AdbPairingState> {
     }
     if (!await _platform.areNotificationsEnabled()) {
       _go(PairingPhase.needNotifications);
+      return;
+    }
+    if (overlay == OverlayPermission.denied &&
+        !ref.read(settingsProvider).overlayPromptAsked) {
+      _go(PairingPhase.needOverlay);
       return;
     }
     if (!await _platform.isWifiConnected()) {
@@ -209,6 +241,19 @@ class AdbPairingController extends Notifier<AdbPairingState> {
       if (ref.mounted) state = state.copyWith(notificationsDenied: true);
       return;
     }
+    await refresh();
+  }
+
+  /// 前往系統的懸浮視窗權限設定；回到 App 時 [refresh] 會重新檢查。
+  Future<void> openOverlaySettings() async {
+    _overlaySettingsOpened = true;
+    await _platform.openOverlaySettings();
+  }
+
+  /// 玩家略過遊戲內提示：記住已問過，繼續下一步。
+  Future<void> skipOverlay() async {
+    _log.info('overlay prompt skipped source=setup');
+    await ref.read(settingsProvider.notifier).setOverlayPromptAsked();
     await refresh();
   }
 

@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Koppeln",
+  "setupStepOverlay": "3. Hinweise im Spiel aktivieren",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Hinweise im Spiel aktiviert",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Hinweise im Spiel übersprungen",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Hinweise im Spiel aktivieren",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Während der Erfassung zeigt diese App über dem Spiel Hinweise wie „erhalten“ an, damit du weißt, wann du zum nächsten Banner wechseln kannst. Tippe auf „Einstellungen öffnen“, suche diese App unter „Über anderen Apps einblenden“ und aktiviere sie. Sobald du zu dieser App zurückkehrst, geht es weiter.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Einstellungen öffnen",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Überspringen",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Hinweise im Spiel",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Aktiviert",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Deaktiviert",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Koppeln",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Tippe unten auf die Schaltfläche, um „Debugging über WLAN“ zu öffnen\n2. Aktiviere „Debugging über WLAN“ und tippe auf „Gerät über einen Kopplungscode koppeln“\n3. Wische vom oberen Bildschirmrand nach unten und gib in der Benachrichtigung dieser App den 6-stelligen Kopplungscode ein, der auf dem Kopplungsbildschirm von „Debugging über WLAN“ angezeigt wird",
   "@setupStepPairBody": {

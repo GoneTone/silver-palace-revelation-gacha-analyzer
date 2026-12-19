@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. התאמה",
+  "setupStepOverlay": "3. הפעלת התראות במשחק",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. התראות במשחק מופעלות",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. התראות במשחק דולגו",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "הפעלת התראות במשחק",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "במהלך הלכידה, האפליקציה מציגה מעל המשחק הודעות כמו \"התקבל\", כדי שתדעו מתי אפשר לעבור למאגר הבא. הקישו על \"מעבר להגדרות\", חפשו את האפליקציה תחת \"הצגה מעל אפליקציות אחרות\" והפעילו אותה. כשתחזרו לאפליקציה, התהליך יימשך.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "מעבר להגדרות",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "דילוג",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "התראות במשחק",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "מופעל",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "כבוי",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. התאמה",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. הקישו על הכפתור למטה כדי לפתוח ניפוי באגים אלחוטי\n2. הפעילו את \"ניפוי באגים אלחוטי\" והקישו על \"התאמת מכשיר באמצעות קוד התאמה\"\n3. החליקו מטה מראש המסך, ובהתראה של האפליקציה הזינו את קוד ההתאמה בן 6 הספרות שמוצג במסך ההתאמה של ניפוי באגים אלחוטי",
   "@setupStepPairBody": {

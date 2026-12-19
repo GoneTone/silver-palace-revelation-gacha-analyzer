@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Σύζευξη",
+  "setupStepOverlay": "3. Ενεργοποίηση ειδοποιήσεων στο παιχνίδι",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Οι ειδοποιήσεις στο παιχνίδι ενεργοποιήθηκαν",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Οι ειδοποιήσεις στο παιχνίδι παραλείφθηκαν",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Ενεργοποίηση ειδοποιήσεων στο παιχνίδι",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Κατά την καταγραφή, αυτή η εφαρμογή εμφανίζει πάνω από το παιχνίδι μηνύματα όπως «ελήφθη», ώστε να ξέρετε πότε μπορείτε να περάσετε στην επόμενη δεξαμενή. Πατήστε «Μετάβαση στις ρυθμίσεις», βρείτε αυτήν την εφαρμογή στην ενότητα «Εμφάνιση πάνω σε άλλες εφαρμογές» και ενεργοποιήστε την. Όταν επιστρέψετε σε αυτήν την εφαρμογή, θα συνεχίσει.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Μετάβαση στις ρυθμίσεις",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Παράλειψη",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Ειδοποιήσεις στο παιχνίδι",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Ενεργοποιημένο",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Απενεργοποιημένο",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Σύζευξη",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Πατήστε το παρακάτω κουμπί για να ανοίξετε τον Ασύρματο εντοπισμό σφαλμάτων\n2. Ενεργοποιήστε τον «Ασύρματο εντοπισμό σφαλμάτων» και πατήστε «Σύζευξη συσκευής με κωδικό σύζευξης»\n3. Σύρετε προς τα κάτω από το επάνω μέρος της οθόνης και, στην ειδοποίηση αυτής της εφαρμογής, εισαγάγετε τον 6ψήφιο κωδικό σύζευξης που εμφανίζεται στην οθόνη σύζευξης του Ασύρματου εντοπισμού σφαλμάτων",
   "@setupStepPairBody": {

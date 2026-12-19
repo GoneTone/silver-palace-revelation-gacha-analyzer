@@ -32,6 +32,10 @@ class _Ctl extends AdbPairingController {
   @override
   Future<void> retryGrant() async => calls.add('retryGrant');
   @override
+  Future<void> openOverlaySettings() async => calls.add('openOverlay');
+  @override
+  Future<void> skipOverlay() async => calls.add('skipOverlay');
+  @override
   void skipGrant() => state = state.copyWith(phase: PairingPhase.doneManual);
 
   /// 測試直接切換階段。
@@ -73,6 +77,7 @@ void main() {
     WidgetTester tester,
     AdbPairingState initial, {
     WirelessBlockerVendor? vendor,
+    Locale locale = const Locale('zh'),
   }) async {
     ctl = _Ctl(initial);
     repo = _Repo();
@@ -89,7 +94,7 @@ void main() {
           theme: buildDarkTheme(),
           localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          locale: const Locale('zh'),
+          locale: locale,
           home: Builder(
             builder: (ctx) => Scaffold(
               body: TextButton(
@@ -169,6 +174,95 @@ void main() {
     await tester.pump();
     await tester.tap(find.text(l.setupOpenNotificationSettings));
     expect(platform.calls, ['notif']);
+  });
+
+  group('overlay step', () {
+    testWidgets('overlay step shows body and both buttons', (tester) async {
+      final l = await pump(
+        tester,
+        const AdbPairingState(
+          PairingPhase.needOverlay,
+          overlay: OverlayPermission.denied,
+        ),
+      );
+      expect(find.text(l.setupStepOverlay), findsOneWidget);
+      expect(find.text(l.overlayPromptBody), findsOneWidget);
+      expect(
+        find.widgetWithText(FilledButton, l.overlayPromptOpenSettings),
+        findsOneWidget,
+      );
+      expect(
+        find.widgetWithText(OutlinedButton, l.overlayPromptSkip),
+        findsOneWidget,
+      );
+      expect(find.text(l.setupStepPair(4)), findsOneWidget);
+      expect(find.text(l.setupStepPairBody), findsNothing);
+      await tester.tap(find.text(l.overlayPromptOpenSettings));
+      await tester.tap(find.text(l.overlayPromptSkip));
+      expect(ctl.calls, ['openOverlay', 'skipOverlay']);
+    });
+
+    testWidgets('skipped overlay step shows the skipped title', (tester) async {
+      final l = await pump(
+        tester,
+        const AdbPairingState(
+          PairingPhase.ready,
+          overlay: OverlayPermission.denied,
+        ),
+      );
+      expect(find.text(l.setupStepOverlaySkipped), findsOneWidget);
+      expect(find.text(l.overlayPromptBody), findsNothing);
+      expect(find.text(l.setupStepPair(4)), findsOneWidget);
+    });
+
+    testWidgets('granted overlay step shows the done title', (tester) async {
+      final l = await pump(
+        tester,
+        const AdbPairingState(
+          PairingPhase.ready,
+          overlay: OverlayPermission.granted,
+        ),
+      );
+      expect(find.text(l.setupStepOverlayDone), findsOneWidget);
+    });
+
+    testWidgets('unsupported hides the overlay step', (tester) async {
+      final l = await pump(
+        tester,
+        const AdbPairingState(
+          PairingPhase.ready,
+          overlay: OverlayPermission.unsupported,
+        ),
+      );
+      expect(find.text(l.setupStepOverlay), findsNothing);
+      expect(find.text(l.setupStepOverlayDone), findsNothing);
+      expect(find.text(l.setupStepOverlaySkipped), findsNothing);
+      expect(find.text(l.setupStepPair(3)), findsOneWidget);
+    });
+
+    for (final (name, size) in [
+      ('360x640', const Size(360, 640)),
+      ('873x393', const Size(873, 393)),
+    ]) {
+      testWidgets('overlay step fits $name in de', (tester) async {
+        tester.view.physicalSize = size;
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final l = await pump(
+          tester,
+          const AdbPairingState(
+            PairingPhase.needOverlay,
+            overlay: OverlayPermission.denied,
+          ),
+          locale: const Locale('de'),
+        );
+        expect(tester.takeException(), isNull);
+        final skip = find.text(l.overlayPromptSkip);
+        await tester.scrollUntilVisible(skip, 100);
+        expect(tester.getRect(skip).right, lessThanOrEqualTo(size.width));
+        expect(tester.takeException(), isNull);
+      });
+    }
   });
 
   testWidgets('ready step opens wireless debugging', (tester) async {

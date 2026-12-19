@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. الإقران",
+  "setupStepOverlay": "3. تفعيل التنبيهات داخل اللعبة",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. تم تفعيل التنبيهات داخل اللعبة",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. تم تخطي التنبيهات داخل اللعبة",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "تفعيل التنبيهات داخل اللعبة",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "أثناء الالتقاط، يعرض هذا التطبيق تنبيهات مثل \"تم الحصول\" فوق اللعبة لتعرف متى يمكنك التبديل إلى المجموعة التالية. اضغط \"الانتقال إلى الإعدادات\" ثم ابحث عن هذا التطبيق ضمن \"إظهار فوق التطبيقات الأخرى\" وفعّله، وعند عودتك إلى هذا التطبيق سيتابع تلقائيًا.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "الانتقال إلى الإعدادات",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "تخطي",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "التنبيهات داخل اللعبة",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "مفعّل",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "غير مفعّل",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. الإقران",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. اضغط على الزر أدناه لفتح تصحيح الأخطاء اللاسلكي\n2. فعّل «تصحيح الأخطاء اللاسلكي» واضغط «إقران الجهاز باستخدام رمز الإقران»\n3. اسحب من أعلى الشاشة لأسفل، وفي إشعار هذا التطبيق أدخل رمز الإقران المكوّن من 6 أرقام الظاهر في شاشة الإقران ضمن تصحيح الأخطاء اللاسلكي",
   "@setupStepPairBody": {

@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. จับคู่",
+  "setupStepOverlay": "3. เปิดการแจ้งเตือนในเกม",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. เปิดการแจ้งเตือนในเกมแล้ว",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. ข้ามการแจ้งเตือนในเกมแล้ว",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "เปิดการแจ้งเตือนในเกม",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "ระหว่างจับข้อมูล แอปนี้จะแสดงข้อความเช่น \"ได้รับแล้ว\" ทับบนเกม เพื่อให้คุณรู้ว่าเมื่อไรควรสลับไปตู้ถัดไป กด \"ไปที่การตั้งค่า\" แล้วหาแอปนี้ในหัวข้อ \"แสดงทับบนแอปอื่นๆ\" และเปิดไว้ เมื่อกลับมาที่แอปนี้ ระบบจะดำเนินการต่อ",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "ไปที่การตั้งค่า",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "ข้าม",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "การแจ้งเตือนในเกม",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "เปิด",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "ปิด",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. จับคู่",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. แตะปุ่มด้านล่างเพื่อเปิดการแก้ไขข้อบกพร่องผ่าน Wi‑Fi\n2. เปิด “การแก้ไขข้อบกพร่องผ่าน Wi‑Fi” แล้วแตะ “จับคู่อุปกรณ์ด้วยรหัสการจับคู่”\n3. ปัดลงจากด้านบนของหน้าจอ แล้วป้อนรหัสการจับคู่ 6 หลักที่แสดงบนหน้าจอจับคู่ของการแก้ไขข้อบกพร่องผ่าน Wi‑Fi ในการแจ้งเตือนของแอปนี้",
   "@setupStepPairBody": {

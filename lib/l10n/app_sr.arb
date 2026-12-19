@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Упаривање",
+  "setupStepOverlay": "3. Укључите обавештења у игри",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Обавештења у игри су укључена",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Обавештења у игри су прескочена",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Укључите обавештења у игри",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Током снимања ова апликација приказује преко игре обавештења као што је „добијено“, да бисте знали када можете да пређете на следећи банер. Додирните „Иди на подешавања“, пронађите ову апликацију под „Приказ преко других апликација“ и укључите је. Када се вратите у ову апликацију, наставиће се.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Иди на подешавања",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Прескочи",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Обавештења у игри",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Укључено",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Искључено",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Упаривање",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Додирните дугме испод да отворите „Бежично отклањање грешака“\n2. Укључите „Бежично отклањање грешака“ и додирните „Упарите уређај помоћу кода за упаривање“\n3. Превуците надоле са врха екрана и у обавештењу ове апликације унесите 6-цифрени кôд за упаривање приказан на екрану за упаривање у „Бежичном отклањању грешака“",
   "@setupStepPairBody": {

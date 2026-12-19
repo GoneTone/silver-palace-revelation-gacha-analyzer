@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Eşleyin",
+  "setupStepOverlay": "3. Oyun içi bildirimleri açın",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Oyun içi bildirimler açık",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Oyun içi bildirimler atlandı",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Oyun içi bildirimleri açın",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Yakalama sırasında bu uygulama, bir sonraki afişe ne zaman geçebileceğinizi bilmeniz için oyunun üzerinde \"alındı\" gibi bildirimler gösterir. \"Ayarlara git\" düğmesine dokunun, bu uygulamayı \"Diğer uyg. üzerinde göster\" altında bulup açın. Bu uygulamaya döndüğünüzde devam edecektir.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Ayarlara git",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Atla",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Oyun içi bildirimler",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Açık",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Kapalı",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Eşleyin",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Kablosuz hata ayıklamayı açmak için aşağıdaki düğmeye dokunun\n2. \"Kablosuz hata ayıklama\"yı açın ve \"Eşleme kodu ile cihaz eşle\"ye dokunun\n3. Ekranın üstünden aşağı kaydırın ve Kablosuz hata ayıklama eşleme ekranında gösterilen 6 haneli eşleme kodunu bu uygulamanın bildirimine girin",
   "@setupStepPairBody": {

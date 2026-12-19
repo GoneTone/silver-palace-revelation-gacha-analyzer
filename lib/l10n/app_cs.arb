@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Spárování",
+  "setupStepOverlay": "3. Zapněte upozornění ve hře",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Upozornění ve hře jsou zapnuta",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Upozornění ve hře přeskočena",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Zapněte upozornění ve hře",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Při zachytávání zobrazuje tato aplikace nad hrou upozornění jako „získáno“, abyste věděli, kdy můžete přepnout na další baner. Klepněte na „Přejít do nastavení“, najděte tuto aplikaci v části „Zobrazení přes ostatní aplikace“ a zapněte ji. Po návratu do této aplikace bude pokračovat.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Přejít do nastavení",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Přeskočit",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Upozornění ve hře",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Zapnuto",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Vypnuto",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Spárování",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Klepnutím na tlačítko níže otevřete Bezdrátové ladění\n2. Zapněte „Bezdrátové ladění“ a klepněte na „Párovat zařízení pomocí párovacího kódu“\n3. Přejeďte prstem shora dolů a v oznámení této aplikace zadejte 6místný párovací kód zobrazený na obrazovce párování v Bezdrátovém ladění",
   "@setupStepPairBody": {

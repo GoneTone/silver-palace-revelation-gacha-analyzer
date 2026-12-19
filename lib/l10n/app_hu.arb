@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Párosítás",
+  "setupStepOverlay": "3. Játékbeli jelzések bekapcsolása",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. A játékbeli jelzések be vannak kapcsolva",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. A játékbeli jelzések kihagyva",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Játékbeli jelzések bekapcsolása",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Rögzítés közben az alkalmazás a játék fölött jelzéseket mutat, például „megszerezve”, hogy tudd, mikor válthatsz a következő bannerre. Koppints a „Beállítások megnyitása” gombra, keresd meg ezt az alkalmazást az „A többi alkalmazás fölött” alatt, és kapcsold be. Amint visszatérsz ebbe az alkalmazásba, folytatódik.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Beállítások megnyitása",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Kihagyás",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Játékbeli jelzések",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Bekapcsolva",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Kikapcsolva",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Párosítás",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Koppintson az alábbi gombra a Vezeték nélküli hibakeresés megnyitásához\n2. Kapcsolja be a „Vezeték nélküli hibakeresés” lehetőséget, és koppintson az „Eszköz párosítása párosítókóddal” elemre\n3. Húzza le az ujját a képernyő tetejéről, és az alkalmazás értesítésébe írja be a Vezeték nélküli hibakeresés párosítási képernyőjén látható 6 számjegyű párosítókódot",
   "@setupStepPairBody": {

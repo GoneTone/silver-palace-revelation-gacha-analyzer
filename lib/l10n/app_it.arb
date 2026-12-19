@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Accoppia",
+  "setupStepOverlay": "3. Attiva gli avvisi nel gioco",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Avvisi nel gioco attivati",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Avvisi nel gioco saltati",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Attiva gli avvisi nel gioco",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Durante l’acquisizione, questa app mostra sopra il gioco avvisi come «ottenuto», così sai quando puoi passare al banner successivo. Tocca «Vai alle impostazioni», trova questa app in «Mostra sopra altre app» e attivala. Quando torni in questa app, si prosegue.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Vai alle impostazioni",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Salta",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Avvisi nel gioco",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Attivo",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Non attivo",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Accoppia",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Tocca il pulsante qui sotto per aprire Debug wireless\n2. Attiva «Debug wireless» e tocca «Accoppia dispositivo con codice di accoppiamento»\n3. Scorri verso il basso dalla parte superiore dello schermo e, nella notifica di questa app, inserisci il codice di accoppiamento a 6 cifre mostrato nella schermata di accoppiamento di Debug wireless",
   "@setupStepPairBody": {

@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Bind saam",
+  "setupStepOverlay": "3. Skakel speletjie-boodskappe aan",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Speletjie-boodskappe is aan",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Speletjie-boodskappe oorgeslaan",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Skakel speletjie-boodskappe aan",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Tydens vaslegging wys hierdie app boodskappe soos \"verkry\" bo-oor die speletjie, sodat jy weet wanneer jy na die volgende poel kan oorskakel. Tik \"Gaan na instellings\", soek hierdie app onder \"Wys bo-oor ander apps\" en skakel dit aan. Sodra jy na hierdie app terugkeer, gaan dit voort.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Gaan na instellings",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Slaan oor",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Speletjie-boodskappe",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Aan",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Af",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Bind saam",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Tik op die knoppie hieronder om Draadlose ontfouting oop te maak\n2. Skakel “Draadlose ontfouting” aan en tik op “Gebruik saambindkode om toestel saam te bind”\n3. Swiep van die bokant van die skerm af en voer in hierdie app se kennisgewing die 6-syfer-saambindkode in wat op die saambindskerm van Draadlose ontfouting gewys word",
   "@setupStepPairBody": {

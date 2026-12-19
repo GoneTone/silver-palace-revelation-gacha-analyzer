@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Vincula",
+  "setupStepOverlay": "3. Activa els avisos dins del joc",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Avisos dins del joc activats",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Avisos dins del joc omesos",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Activa els avisos dins del joc",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Durant la captura, aquesta aplicació mostra avisos com \"obtingut\" sobre el joc perquè sàpigues quan pots canviar al grup següent. Toca \"Ves a la configuració\", cerca aquesta aplicació a \"Mostra sobre altres aplicacions\" i activa-la; en tornar a aquesta aplicació continuarà.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Ves a la configuració",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Omet",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Avisos dins del joc",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Activat",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Desactivat",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Vincula",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Toca el botó de sota per obrir Depuració sense fil\n2. Activa «Depuració sense fil» i toca «Vincula el dispositiu amb un codi de vinculació»\n3. Llisca cap avall des de la part superior de la pantalla i, a la notificació d'aquesta aplicació, introdueix el codi de vinculació de 6 dígits que es mostra a la pantalla de vinculació de Depuració sense fil",
   "@setupStepPairBody": {

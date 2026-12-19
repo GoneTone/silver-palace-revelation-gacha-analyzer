@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Підключення",
+  "setupStepOverlay": "3. Увімкніть підказки в грі",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Підказки в грі ввімкнено",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Підказки в грі пропущено",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Увімкніть підказки в грі",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Під час захоплення цей застосунок показує поверх гри підказки на кшталт «отримано», щоб ви знали, коли можна перемкнутися на наступний банер. Натисніть «Перейти до налаштувань», знайдіть цей застосунок у розділі «Показувати поверх додатків» і увімкніть його. Коли ви повернетеся до застосунку, процес триватиме.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Перейти до налаштувань",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Пропустити",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Підказки в грі",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Увімкнено",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Вимкнено",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Підключення",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Натисніть кнопку нижче, щоб відкрити «Налагодження через Wi‑Fi»\n2. Увімкніть «Налагодження через Wi‑Fi» й натисніть «Підключати пристрій за допомогою коду підключення»\n3. Проведіть униз від верхнього краю екрана й у сповіщенні цього застосунку введіть 6-значний код, показаний на екрані підключення в «Налагодженні через Wi‑Fi»",
   "@setupStepPairBody": {

@@ -1231,9 +1231,52 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepPair": "3. Koppelen",
+  "setupStepOverlay": "3. Meldingen in het spel inschakelen",
+  "@setupStepOverlay": {
+    "description": "Pairing guide step 3 title (in-game prompts)"
+  },
+  "setupStepOverlayDone": "3. Meldingen in het spel staan aan",
+  "@setupStepOverlayDone": {
+    "description": "Pairing guide step 3 done"
+  },
+  "setupStepOverlaySkipped": "3. Meldingen in het spel overgeslagen",
+  "@setupStepOverlaySkipped": {
+    "description": "Pairing guide step 3 skipped"
+  },
+  "overlayPromptTitle": "Meldingen in het spel inschakelen",
+  "@overlayPromptTitle": {
+    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
+  },
+  "overlayPromptBody": "Tijdens het vastleggen toont deze app meldingen zoals \"verkregen\" boven het spel, zodat je weet wanneer je naar de volgende banner kunt wisselen. Tik op \"Naar instellingen\", zoek deze app onder \"Weergeven vóór andere apps\" en schakel de app in. Zodra je terugkeert naar deze app, gaat het verder.",
+  "@overlayPromptBody": {
+    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
+  },
+  "overlayPromptOpenSettings": "Naar instellingen",
+  "@overlayPromptOpenSettings": {
+    "description": "Button that opens the overlay permission list in system settings"
+  },
+  "overlayPromptSkip": "Overslaan",
+  "@overlayPromptSkip": {
+    "description": "Button that skips turning on in-game prompts"
+  },
+  "settingsOverlay": "Meldingen in het spel",
+  "@settingsOverlay": {
+    "description": "Settings row label: in-game prompts"
+  },
+  "settingsOverlayOn": "Aan",
+  "@settingsOverlayOn": {
+    "description": "Settings row value: in-game prompts are on"
+  },
+  "settingsOverlayOff": "Uit",
+  "@settingsOverlayOff": {
+    "description": "Settings row value: in-game prompts are off"
+  },
+  "setupStepPair": "{step}. Koppelen",
   "@setupStepPair": {
-    "description": "Pairing guide step 3 title"
+    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
+    "placeholders": {
+      "step": { "type": "int" }
+    }
   },
   "setupStepPairBody": "1. Tik op de knop hieronder om Draadloze foutopsporing te openen\n2. Zet \"Draadloze foutopsporing\" aan en tik op \"Apparaat koppelen met koppelingscode\"\n3. Veeg vanaf de bovenkant van het scherm omlaag en voer in de melding van deze app de 6-cijferige koppelingscode in die op het koppelingsscherm van Draadloze foutopsporing wordt getoond",
   "@setupStepPairBody": {

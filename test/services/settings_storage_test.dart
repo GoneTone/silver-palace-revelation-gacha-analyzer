@@ -231,6 +231,16 @@ void main() {
     });
   });
 
+  group('overlayPromptAsked', () {
+    test('overlayPromptAsked round-trips and defaults to false', () async {
+      expect((await SettingsStorage.load()).overlayPromptAsked, isFalse);
+      await SettingsStorage.save(
+        AppSettings.defaults.copyWith(overlayPromptAsked: true),
+      );
+      expect((await SettingsStorage.load()).overlayPromptAsked, isTrue);
+    });
+  });
+
   group('maskUidInUi', () {
     test('defaults to false when key absent', () async {
       final s = await SettingsStorage.load();
