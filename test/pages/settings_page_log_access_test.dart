@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
+import 'package:logging/logging.dart';
 import 'package:http/testing.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -427,6 +428,39 @@ void main() {
       expect(overlayButton(l), findsNothing);
     });
 
+    testWidgets('logs the permission once after returning from settings', (
+      tester,
+    ) async {
+      final lines = <String>[];
+      final sub = Logger.root.onRecord.listen((r) => lines.add(r.message));
+      addTearDown(sub.cancel);
+      bool isResult(String m) => m.contains('source=settings');
+      Future<void> resume() async {
+        for (final state in [
+          AppLifecycleState.inactive,
+          AppLifecycleState.resumed,
+        ]) {
+          tester.binding.handleAppLifecycleStateChanged(state);
+        }
+        await tester.pump();
+        await tester.pump();
+      }
+
+      platform.overlay = OverlayPermission.denied;
+      final (_, l) = await pump(tester);
+      await resume();
+      expect(lines.where(isResult), isEmpty);
+      await tester.tap(overlayButton(l));
+      await tester.pump();
+      platform.overlay = OverlayPermission.granted;
+      await resume();
+      expect(lines.where(isResult), [
+        'overlay permission after settings granted=true source=settings',
+      ]);
+      await resume();
+      expect(lines.where(isResult), hasLength(1));
+    });
+
     testWidgets('overlay row is hidden when unsupported', (tester) async {
       final (_, l) = await pump(tester);
       expect(find.text(l.settingsOverlay), findsNothing);
@@ -438,6 +472,14 @@ void main() {
       tester.view.physicalSize = const Size(360, 640);
       await pump(tester, locale: const Locale('de'));
       tester.view.physicalSize = const Size(360, 640);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('overlay row fits 873x393', (tester) async {
+      platform.overlay = OverlayPermission.denied;
+      await pump(tester, locale: const Locale('de'));
+      tester.view.physicalSize = const Size(873, 393);
       await tester.pump();
       expect(tester.takeException(), isNull);
     });

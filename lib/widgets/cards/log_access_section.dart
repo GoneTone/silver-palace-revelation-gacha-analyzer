@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:logging/logging.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/pages/log_access_setup_page.dart';
@@ -32,6 +33,12 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
   /// 遊戲內提示（懸浮視窗）權限狀態；null 為查詢中，查詢失敗視為不支援。
   OverlayPermission? _overlay;
 
+  /// 記錄權限查詢結果的 logger。
+  static final _log = Logger('capture.pairing');
+
+  /// 是否按過「開啟遊戲內提示」，下次回到 App 時記一筆結果 log。
+  bool _overlaySettingsOpened = false;
+
   /// 從系統設定回到本 App 時重新查詢權限。
   late final AppLifecycleListener _lifecycle;
 
@@ -48,9 +55,22 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
     super.dispose();
   }
 
+  /// 前往懸浮視窗權限設定，並記下回來後要記一筆結果 log。
+  Future<void> _openOverlaySettings() {
+    _overlaySettingsOpened = true;
+    return ref.read(logAccessPlatformProvider).openOverlaySettings();
+  }
+
   /// 重新查詢懸浮視窗權限。
   Future<void> _refreshOverlay() async {
     final state = await ref.read(logAccessPlatformProvider).overlayPermission();
+    if (_overlaySettingsOpened) {
+      _overlaySettingsOpened = false;
+      _log.info(
+        'overlay permission after settings '
+        'granted=${state == OverlayPermission.granted} source=settings',
+      );
+    }
     if (mounted) setState(() => _overlay = state);
   }
 
@@ -145,9 +165,7 @@ class _LogAccessSectionState extends ConsumerState<LogAccessSection> {
             Align(
               alignment: AlignmentDirectional.centerStart,
               child: OutlinedButton(
-                onPressed: ref
-                    .read(logAccessPlatformProvider)
-                    .openOverlaySettings,
+                onPressed: _openOverlaySettings,
                 child: Text(l.overlayPromptTitle),
               ),
             ),
