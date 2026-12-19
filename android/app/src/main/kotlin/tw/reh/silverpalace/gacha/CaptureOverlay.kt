@@ -96,6 +96,21 @@ object CaptureOverlay {
     /** 時間到自動移除膠囊（保留「曾顯示成功」的記錄）。 */
     private val expire = Runnable { removePill() }
 
+    /** 膠囊被系統從視窗拿掉（不是本物件移除的）時清掉參照，下一次 [show] 才會重新加回去，而不是更新一個看不到的 View。 */
+    private val detachWatcher = object : View.OnAttachStateChangeListener {
+        override fun onViewAttachedToWindow(v: View) = Unit
+
+        override fun onViewDetachedFromWindow(v: View) {
+            if (v !== pill) return
+            Log.i(TAG, "overlay removed by system")
+            main.removeCallbacks(expire)
+            pill = null
+            label = null
+            spinnerView = null
+            windowManager = null
+        }
+    }
+
     /** 懸浮權限狀態：`unsupported`（Android 8 以前沒有 `TYPE_APPLICATION_OVERLAY`，或低記憶體裝置）、`granted` 或 `denied`。 */
     fun permission(context: Context): String = when {
         Build.VERSION.SDK_INT < Build.VERSION_CODES.O -> "unsupported"
@@ -206,6 +221,7 @@ object CaptureOverlay {
                 setStroke(dp(context, STROKE_DP), ACCENT_COLOR)
             }
             accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            addOnAttachStateChangeListener(detachWatcher)
             addView(spinner)
             addView(text)
         }

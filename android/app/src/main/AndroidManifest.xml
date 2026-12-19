@@ -10,6 +10,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <!-- 擷取時在遊戲內提示已讀到卡池的短震動。 -->
     <uses-permission android:name="android.permission.VIBRATE"/>
+    <!-- 擷取時把提示畫在遊戲上方（「重疊顯示於其他應用程式上方」），避開背景快顯訊息的數量限制。 -->
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE"/>
