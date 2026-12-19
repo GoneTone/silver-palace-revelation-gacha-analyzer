@@ -1239,9 +1239,9 @@
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlaySkipped": "3. התראות במשחק דולגו",
-  "@setupStepOverlaySkipped": {
-    "description": "Pairing guide step 3 skipped"
+  "setupStepOverlayOff": "3. התראות במשחק כבויות",
+  "@setupStepOverlayOff": {
+    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
   "overlayPromptTitle": "הפעלת התראות במשחק",
   "@overlayPromptTitle": {

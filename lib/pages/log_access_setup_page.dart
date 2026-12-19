@@ -200,7 +200,7 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
               ? l.setupStepOverlay
               : s.overlay == OverlayPermission.granted
               ? l.setupStepOverlayDone
-              : l.setupStepOverlaySkipped,
+              : l.setupStepOverlayOff,
           done: overlayDone && s.overlay == OverlayPermission.granted,
           active: notifDone,
           children: !notifDone || overlayDone

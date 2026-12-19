@@ -1239,9 +1239,9 @@
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlaySkipped": "3. In-game prompts skipped",
-  "@setupStepOverlaySkipped": {
-    "description": "Pairing guide step 3 skipped"
+  "setupStepOverlayOff": "3. In-game prompts off",
+  "@setupStepOverlayOff": {
+    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
   "overlayPromptTitle": "Turn on in-game prompts",
   "@overlayPromptTitle": {

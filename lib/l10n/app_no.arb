@@ -1239,9 +1239,9 @@
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlaySkipped": "3. Varsler i spillet ble hoppet over",
-  "@setupStepOverlaySkipped": {
-    "description": "Pairing guide step 3 skipped"
+  "setupStepOverlayOff": "3. Varsler i spillet er av",
+  "@setupStepOverlayOff": {
+    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
   "overlayPromptTitle": "Slå på varsler i spillet",
   "@overlayPromptTitle": {

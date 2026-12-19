@@ -1239,9 +1239,9 @@
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlaySkipped": "3. Підказки в грі пропущено",
-  "@setupStepOverlaySkipped": {
-    "description": "Pairing guide step 3 skipped"
+  "setupStepOverlayOff": "3. Підказки в грі вимкнено",
+  "@setupStepOverlayOff": {
+    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
   "overlayPromptTitle": "Увімкніть підказки в грі",
   "@overlayPromptTitle": {

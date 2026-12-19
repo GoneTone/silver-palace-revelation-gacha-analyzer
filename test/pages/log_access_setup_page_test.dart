@@ -206,7 +206,9 @@ void main() {
       expect(ctl.calls, ['openOverlay', 'skipOverlay']);
     });
 
-    testWidgets('skipped overlay step shows the skipped title', (tester) async {
+    testWidgets('asked but still off shows the neutral off title', (
+      tester,
+    ) async {
       final l = await pump(
         tester,
         const AdbPairingState(
@@ -214,7 +216,7 @@ void main() {
           overlay: OverlayPermission.denied,
         ),
       );
-      expect(find.text(l.setupStepOverlaySkipped), findsOneWidget);
+      expect(find.text(l.setupStepOverlayOff), findsOneWidget);
       expect(find.text(l.overlayPromptBody), findsNothing);
       expect(find.text(l.setupStepPair(4)), findsOneWidget);
     });
@@ -240,7 +242,7 @@ void main() {
       );
       expect(find.text(l.setupStepOverlay), findsNothing);
       expect(find.text(l.setupStepOverlayDone), findsNothing);
-      expect(find.text(l.setupStepOverlaySkipped), findsNothing);
+      expect(find.text(l.setupStepOverlayOff), findsNothing);
       expect(find.text(l.setupStepPair(3)), findsOneWidget);
     });
 

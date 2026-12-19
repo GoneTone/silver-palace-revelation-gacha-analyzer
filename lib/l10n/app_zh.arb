@@ -1035,9 +1035,9 @@
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlaySkipped": "3. 已略過遊戲內提示",
-  "@setupStepOverlaySkipped": {
-    "description": "Pairing guide step 3 skipped"
+  "setupStepOverlayOff": "3. 遊戲內提示未開啟",
+  "@setupStepOverlayOff": {
+    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
   "overlayPromptTitle": "開啟遊戲內提示",
   "@overlayPromptTitle": {
