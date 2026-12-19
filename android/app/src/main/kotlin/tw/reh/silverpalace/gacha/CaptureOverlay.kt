@@ -6,6 +6,7 @@ import android.content.res.ColorStateList
 import android.graphics.Color
 import android.graphics.PixelFormat
 import android.graphics.drawable.GradientDrawable
+import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
@@ -95,8 +96,9 @@ object CaptureOverlay {
     /** 時間到自動移除膠囊（保留「曾顯示成功」的記錄）。 */
     private val expire = Runnable { removePill() }
 
-    /** 懸浮權限狀態：`unsupported`（低記憶體裝置）、`granted` 或 `denied`。 */
+    /** 懸浮權限狀態：`unsupported`（Android 8 以前沒有 `TYPE_APPLICATION_OVERLAY`，或低記憶體裝置）、`granted` 或 `denied`。 */
     fun permission(context: Context): String = when {
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O -> "unsupported"
         context.getSystemService(ActivityManager::class.java)?.isLowRamDevice == true -> "unsupported"
         Settings.canDrawOverlays(context) -> "granted"
         else -> "denied"
@@ -135,9 +137,14 @@ object CaptureOverlay {
         return null
     }
 
-    /** 立刻移除膠囊並清掉「本次曾顯示成功」，擷取結束時呼叫。 */
+    /** 立刻移除膠囊並清掉「本次曾顯示成功」；擷取取消、出錯或服務被停掉時呼叫。 */
     fun hide() {
         removePill()
+        shownThisCapture = false
+    }
+
+    /** 擷取完成：只清掉「本次曾顯示成功」，最後一則膠囊照原本的計時顯示完才移除；下一次擷取的 [show] 會直接取代它。 */
+    fun finish() {
         shownThisCapture = false
     }
 

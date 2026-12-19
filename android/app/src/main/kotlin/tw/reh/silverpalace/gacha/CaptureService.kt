@@ -207,9 +207,12 @@ class CaptureService : Service() {
             }
         }
 
-        /** Dart 要求停止服務（不會通知 Dart）；[keepNotification] 為 true 時把最後的通知留著提示玩家回到 App。 */
+        /**
+         * Dart 要求停止服務（不會通知 Dart）；[keepNotification] 為 true 時把最後的通知留著提示玩家回到 App。
+         * [keepNotification] 只在取得全部卡池後為 true，即擷取完成：最後一則懸浮提示照原本的時間顯示完；其餘情況立刻移除。
+         */
         fun stop(context: Context, keepNotification: Boolean = false) {
-            CaptureOverlay.hide()
+            if (keepNotification) CaptureOverlay.finish() else CaptureOverlay.hide()
             context.startService(
                 Intent(context, CaptureService::class.java)
                     .setAction(ACTION_STOP)
@@ -403,7 +406,8 @@ class CaptureService : Service() {
 
     override fun onDestroy() {
         running = false
-        CaptureOverlay.hide()
+        // Dart 要求的停止已在 [stop] 處理過懸浮提示（完成時要讓最後一則照計時顯示完）。
+        if (!stoppedByDart) CaptureOverlay.hide()
         restoreProxyIfStillOurs()
         val dartAlive = channel != null
         if (!stoppedByDart) {
