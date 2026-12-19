@@ -152,8 +152,7 @@ class CaptureService : Service() {
         /** 提示震動的長度（毫秒）。 */
         private const val ANNOUNCE_VIBRATE_MS = 80L
 
-        /** 最後一則 [announce] 顯示的 Toast，新的提示要先取消它才不會排隊。 */
-        @Volatile
+        /** 最後一則 [announce] 顯示的 Toast，新的提示要先取消它才不會排隊；只在主執行緒存取。 */
         private var lastToast: Toast? = null
 
         /**

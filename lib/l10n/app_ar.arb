@@ -1427,7 +1427,7 @@
   "captureNotifyAllBody": "يرجى العودة إلى التطبيق",
   "capturePoolRead": "تم الحصول على: {pool}. يمكنك التبديل إلى التالية",
   "capturePoolReadAll": "تم الحصول على جميع المجموعات. يرجى العودة إلى التطبيق",
-  "capturePoolReading": "جارٍ القراءة… يرجى عدم تبديل الحزمة بعد",
+  "capturePoolReading": "جارٍ القراءة… يرجى عدم تبديل البانر بعد",
   "progressCheckingLogAccess": "جارٍ التحضير للالتقاط...",
   "progressLogUnavailableTitle": "تعذّر الالتقاط التلقائي",
   "progressOpenGameHintAndroid": "افتح Revelation Records في Silver Palace وبدّل بين كل مجموعة في القائمة المنسدلة «Revelation Type» واحدة تلو الأخرى. بعد كل تبديل، انتظر رسالة \"تم الحصول\" أو اهتزازًا قصيرًا قبل التبديل إلى التالية.",

@@ -87,6 +87,7 @@ class AndroidCaptureRunner {
     this.appPackage = appPackageName,
     this.pollInterval = const Duration(seconds: 1),
     this.blockedBurst = const Duration(seconds: 5),
+    this.readingToastDelay = const Duration(milliseconds: 500),
     Future<CaptureProxy> Function({void Function()? onGachaBlocked})?
     startProxy,
     DateTime Function()? now,
@@ -111,6 +112,11 @@ class AndroidCaptureRunner {
 
   /// 抽卡網域被擋後連續讀畫面（不睡）的最長時間；錯誤頁要晚一點才畫出來。
   final Duration blockedBurst;
+
+  /// 抽卡網域被擋後，等多久仍沒讀到網址才提示「讀取中」。
+  ///
+  /// 讀得快時只會看到「已取得」，避免快顯訊息數量加倍而撞上 Android 對背景 App 的快顯訊息限流；讀得慢才補上「讀取中」。
+  final Duration readingToastDelay;
 
   /// shell 連續失敗幾次就中止擷取。
   final int maxShellFailures;
@@ -263,6 +269,15 @@ class _RunningCapture {
 
   /// 這次擷取的通知文字，[_announce] 取提示文字用。
   late CaptureNotice _notice;
+
+  /// 等待顯示「讀取中」提示的計時器；null 表示沒有在等。
+  Timer? _readingTimer;
+
+  /// 上一次顯示「讀取中」的時間與當時已提示的 ticket 數，用來避免同一個卡住的頁面重複提示。
+  DateTime? _readingShownAt;
+
+  /// 上一次顯示「讀取中」時 [_announced] 的數量。
+  int _readingShownCount = 0;
 
   /// 已提示過卡池的 ticket。
   final _announced = <String>{};
@@ -497,6 +512,8 @@ class _RunningCapture {
   /// 停止監看迴圈並喚醒睡眠中的迴圈。
   void _halt() {
     _halted = true;
+    _readingTimer?.cancel();
+    _readingTimer = null;
     _wake();
   }
 
@@ -513,15 +530,29 @@ class _RunningCapture {
 
   /// 抽卡網域被擋：喚醒迴圈並（重新）開始連續讀畫面，直到讀到網址或逾 [AndroidCaptureRunner.blockedBurst]。
   void _onBlocked() {
-    final now = _r._now();
-    final until = _burstUntil;
-    final startsBurst = until == null || !now.isBefore(until);
-    if (startsBurst && !_halted) {
-      _monitorLog.info('announce reading');
-      unawaited(_r.service.announce(_notice.poolReadingText, vibrate: false));
-    }
+    _armReadingToast();
     _burstUntil = _r._now().add(_r.blockedBurst);
     _wake();
+  }
+
+  /// 排程「讀取中」提示：等待中、或上次提示後還沒有新 ticket 且未逾 [AndroidCaptureRunner.blockedBurst] 時不重複排。
+  void _armReadingToast() {
+    if (_halted || _readingTimer != null) return;
+    final shownAt = _readingShownAt;
+    if (shownAt != null &&
+        _announced.length == _readingShownCount &&
+        _r._now().isBefore(shownAt.add(_r.blockedBurst))) {
+      return;
+    }
+    final armedCount = _announced.length;
+    _readingTimer = Timer(_r.readingToastDelay, () {
+      _readingTimer = null;
+      if (_halted || _announced.length != armedCount) return;
+      _monitorLog.info('announce reading');
+      _readingShownAt = _r._now();
+      _readingShownCount = _announced.length;
+      unawaited(_r.service.announce(_notice.poolReadingText, vibrate: false));
+    });
   }
 
   /// 送出錯誤（每個會話最多一個）並停止監看；代理仍待 [stop] 還原。

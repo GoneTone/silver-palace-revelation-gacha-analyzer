@@ -257,6 +257,7 @@ class _Rig {
     Duration restoreTimeout = const Duration(seconds: 45),
     Duration pollInterval = const Duration(milliseconds: 1),
     Duration blockedBurst = const Duration(seconds: 5),
+    Duration readingToastDelay = const Duration(milliseconds: 40),
     void Function()? onCancelRequested,
   }) {
     phone
@@ -268,6 +269,7 @@ class _Rig {
       httpClient: client,
       pollInterval: pollInterval,
       blockedBurst: blockedBurst,
+      readingToastDelay: readingToastDelay,
       maxShellFailures: maxShellFailures,
       shellTimeout: shellTimeout,
       restoreTimeout: restoreTimeout,
@@ -1294,46 +1296,62 @@ void main() {
     expect(t.service.announces, ['read:2001']);
   });
 
-  test('a blocked connect shows the reading toast without vibration', () async {
-    final t = _Rig(
-      client: MockClient((_) async => _ok()),
-      pollInterval: const Duration(hours: 1),
-    );
-    final session = await t.start();
-    await t.phone.monitorReached(1);
-    t.blocked!();
-    expect(t.service.announces, ['reading']);
-    expect(t.service.announceVibrates, [false]);
-    await session.stop();
-  });
-
-  test('repeated blocks during a burst show the reading toast once', () async {
-    final t = _Rig(
-      client: MockClient((_) async => _ok()),
-      pollInterval: const Duration(hours: 1),
-    );
-    final session = await t.start();
-    await t.phone.monitorReached(1);
-    t.blocked!();
-    t.blocked!();
-    expect(t.service.announces, ['reading']);
-    await session.stop();
-  });
-
-  test('a block after a read starts a new reading toast', () async {
+  test('a read within the delay shows no reading toast', () async {
     final u = _dump([_url('t1')]);
     final t = _Rig(
       client: MockClient((_) async => _ok()),
       pollInterval: const Duration(hours: 1),
+      readingToastDelay: const Duration(milliseconds: 200),
       rounds: [Uint8List(0), u],
     );
     final session = await t.start();
     await t.phone.monitorReached(1);
     t.blocked!();
     await session.credentials.first;
-    expect(t.service.announces, ['reading', 'read:2001']);
-    expect(t.service.announceVibrates, [false, true]);
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    expect(t.service.announces, ['read:2001']);
+    expect(t.service.announceVibrates, [true]);
+    await session.stop();
+  });
+
+  test('no read within the delay shows the reading toast once', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(1);
     t.blocked!();
+    t.blocked!();
+    expect(t.service.announces, isEmpty);
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    t.blocked!();
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    expect(t.service.announces, ['reading']);
+    expect(t.service.announceVibrates, [false]);
+    await session.stop();
+  });
+
+  test('a later block after a read can show the reading toast again', () async {
+    final u = _dump([_url('t1')]);
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    t.phone.monitorHold = const Duration(milliseconds: 30);
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    t.blocked!();
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    expect(t.service.announces, ['reading']);
+    t.phone.rounds = [
+      ...List.filled(t.phone.monitorCalls + 2, Uint8List(0)),
+      u,
+    ];
+    await session.credentials.first;
+    expect(t.service.announces, ['reading', 'read:2001']);
+    t.blocked!();
+    await Future<void>.delayed(const Duration(milliseconds: 120));
     expect(t.service.announces, ['reading', 'read:2001', 'reading']);
     expect(t.service.announceVibrates, [false, true, false]);
     await session.stop();
@@ -1346,8 +1364,11 @@ void main() {
     );
     final session = await t.start();
     await t.phone.monitorReached(1);
-    await session.stop();
     t.blocked!();
+    await session.stop();
+    await Future<void>.delayed(const Duration(milliseconds: 120));
+    t.blocked!();
+    await Future<void>.delayed(const Duration(milliseconds: 120));
     expect(t.service.announces, isEmpty);
   });
 
