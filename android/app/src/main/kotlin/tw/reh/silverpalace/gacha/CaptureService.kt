@@ -11,8 +11,8 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.graphics.drawable.Icon
-import android.os.Build
 import android.media.AudioAttributes
+import android.os.Build
 import android.os.IBinder
 import android.os.Process
 import android.os.VibrationAttributes
@@ -296,6 +296,8 @@ class CaptureService : Service() {
             }
             else -> {
                 stoppedByDart = true
+                // 擷取已結束：之後到 onDestroy 之間 App 回到前景時，onAppResumed 才會收掉下面保留的通知。
+                running = false
                 // 玩家已經回到 App 時不用再提示。
                 if (intent?.getBooleanExtra(EXTRA_KEEP_NOTIFICATION, false) == true && !appResumed) {
                     // 先脫離前景再重發：還是前景服務的通知時系統會強制維持常駐。
@@ -404,6 +406,8 @@ class CaptureService : Service() {
         if (!proxyStillOurs()) return
         if (writeGlobalProxy(this, originalProxy)) {
             Log.i(TAG, "restored system proxy on service destroy originalProxySet=${originalProxy != null}")
+        } else {
+            Log.w(TAG, "restoring system proxy on service destroy failed port=$proxyPort")
         }
     }
 
