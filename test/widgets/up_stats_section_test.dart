@@ -4,7 +4,10 @@ import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_local
 import 'package:silver_palace_revelation_gacha_analyzer/services/up_stats.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metadata.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/rank_palette.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_stats_section.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_tag.dart';
 
 import '../helpers/gacha_record_helpers.dart';
 
@@ -153,4 +156,55 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('non-UP bar and key use the faded colour', (tester) async {
+    await _pump(
+      tester,
+      UpStatsSection(upStats: _up([4, 3, 4, 2, 1, 1, 0, 0, 0, 0])),
+    );
+    final bar = tester.widget<Container>(
+      find.byKey(const Key('upStatsBar5NonUp')),
+    );
+    expect(
+      (bar.decoration! as BoxDecoration).color,
+      nonUpColor(GachaTokens.dark.fiveStar),
+    );
+    final swatch = nonUpColor(GachaTokens.dark.textMuted);
+    expect(
+      find.byWidgetPredicate(
+        (w) =>
+            w is Container &&
+            w.decoration is BoxDecoration &&
+            (w.decoration! as BoxDecoration).color == swatch,
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('row tags are larger than the record-list UP tag', (
+    tester,
+  ) async {
+    await _pump(
+      tester,
+      UpStatsSection(upStats: _up([4, 3, 4, 2, 1, 1, 0, 0, 0, 0])),
+    );
+    expect(
+      tester.widget<Text>(find.text('5★ UP')).style?.fontSize,
+      kUpStatsTagFontSize,
+    );
+    expect(kUpStatsTagFontSize, greaterThan(kUpTagFontSize));
+  });
+
+  testWidgets('the title takes the given style', (tester) async {
+    await _pump(
+      tester,
+      UpStatsSection(
+        upStats: _up([4, 3, 4, 2, 1, 1, 0, 0, 0, 0]),
+        titleStyle: const TextStyle(fontSize: 9),
+      ),
+    );
+    final title = tester.widget<Text>(find.text('UP 統計'));
+    final span = (title.textSpan! as TextSpan).children!.first as TextSpan;
+    expect(span.style?.fontSize, 9);
+  });
 }

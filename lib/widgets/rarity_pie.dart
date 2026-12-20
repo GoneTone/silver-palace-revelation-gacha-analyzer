@@ -10,9 +10,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_rin
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/rank_palette.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_stats_section.dart';
 
-/// [color] 的非 UP 色。
-Color _nonUp(Color color) => color.withValues(alpha: kNonUpAlpha);
-
 /// 將 [stats] 轉為 5★／4★／3★ 三筆 [DistributionEntry]，供圖例使用；有 [upStats]
 /// 時 5★、4★ 帶非 UP 色，圖例畫成雙色色塊。
 List<DistributionEntry> rarityDistributionEntries(
@@ -24,14 +21,14 @@ List<DistributionEntry> rarityDistributionEntries(
   return [
     DistributionEntry(
       color: tokens.fiveStar,
-      secondaryColor: upStats == null ? null : _nonUp(tokens.fiveStar),
+      secondaryColor: upStats == null ? null : nonUpColor(tokens.fiveStar),
       name: l.rarityStar(5),
       count: stats.fiveStarCount,
       rate: stats.fiveStarRate,
     ),
     DistributionEntry(
       color: tokens.fourStar,
-      secondaryColor: upStats == null ? null : _nonUp(tokens.fourStar),
+      secondaryColor: upStats == null ? null : nonUpColor(tokens.fourStar),
       name: l.rarityStar(4),
       count: stats.fourStarCount,
       rate: stats.fourStarRate,
@@ -67,7 +64,7 @@ List<DistributionEntry> rarityRingEntries(
         rate: stats.total == 0 ? 0 : up.upCount / stats.total,
       ),
       DistributionEntry(
-        color: _nonUp(e.color),
+        color: nonUpColor(e.color),
         name: e.name,
         count: nonUp,
         rate: stats.total == 0 ? 0 : nonUp / stats.total,

@@ -526,6 +526,11 @@ void main() {
       expect(t.takeException(), isNull);
       expect(find.byType(UpStatsSection), findsOneWidget);
       expect(find.textContaining('只計限時卡池'), findsNothing);
+      // UP 統計是稀有度方框裡的小節，標題不能比方框標題「稀有度分布」大。
+      final title = t.widget<Text>(find.text('UP 統計'));
+      final span = (title.textSpan! as TextSpan).children!.first as TextSpan;
+      final box = t.widget<Text>(find.text('稀有度分布'));
+      expect(span.style?.fontSize, box.style?.fontSize);
     });
 
     testWidgets('standard banner share has no UP stats', (t) async {

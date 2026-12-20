@@ -104,15 +104,9 @@ void main() {
       final e = rarityRingEntries(_overall, GachaTokens.dark, zh, upStats: _up);
       expect(e.map((x) => x.count), [2, 1, 4, 6, 87]);
       expect(e[0].color, GachaTokens.dark.fiveStar);
-      expect(
-        e[1].color,
-        GachaTokens.dark.fiveStar.withValues(alpha: kNonUpAlpha),
-      );
+      expect(e[1].color, nonUpColor(GachaTokens.dark.fiveStar));
       expect(e[2].color, GachaTokens.dark.fourStar);
-      expect(
-        e[3].color,
-        GachaTokens.dark.fourStar.withValues(alpha: kNonUpAlpha),
-      );
+      expect(e[3].color, nonUpColor(GachaTokens.dark.fourStar));
       expect(e[4].color, GachaTokens.dark.threeStar);
     });
 
@@ -133,14 +127,8 @@ void main() {
           upStats: _up,
         );
         expect(withUp, hasLength(3));
-        expect(
-          withUp[0].secondaryColor,
-          GachaTokens.dark.fiveStar.withValues(alpha: kNonUpAlpha),
-        );
-        expect(
-          withUp[1].secondaryColor,
-          GachaTokens.dark.fourStar.withValues(alpha: kNonUpAlpha),
-        );
+        expect(withUp[0].secondaryColor, nonUpColor(GachaTokens.dark.fiveStar));
+        expect(withUp[1].secondaryColor, nonUpColor(GachaTokens.dark.fourStar));
         expect(withUp[2].secondaryColor, isNull);
         expect(
           rarityDistributionEntries(

@@ -34,4 +34,17 @@ void main() {
       expect(accentForRank(99, tokens), tokens.textMuted);
     });
   });
+
+  group('nonUpColor', () {
+    test('mixes each theme rank colour 35% towards white', () {
+      expect(nonUpColor(GachaTokens.dark.fiveStar).toARGB32(), 0xFFE4C39D);
+      expect(nonUpColor(GachaTokens.dark.fourStar).toARGB32(), 0xFFCFB9D9);
+      expect(nonUpColor(GachaTokens.light.fiveStar).toARGB32(), 0xFFCAA177);
+      expect(nonUpColor(GachaTokens.light.fourStar).toARGB32(), 0xFFAB92BD);
+    });
+
+    test('stays opaque', () {
+      expect(nonUpColor(GachaTokens.dark.fiveStar).a, 1);
+    });
+  });
 }

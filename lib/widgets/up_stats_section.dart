@@ -8,6 +8,9 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_leg
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/rank_palette.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_tag.dart';
 
+/// UP 統計列的膠囊標籤字級，比紀錄列表的 [kUpTagFontSize] 大，才配得上旁邊的大字件數。
+const double kUpStatsTagFontSize = 13;
+
 /// 沒有分母時比例的顯示文字。
 const String _kNoRate = '—';
 
@@ -21,6 +24,7 @@ class UpStatsSection extends StatelessWidget {
     super.key,
     required this.upStats,
     this.showLimitedPoolNote = false,
+    this.titleStyle,
   });
 
   /// 限時卡池的 UP 統計。
@@ -28,6 +32,10 @@ class UpStatsSection extends StatelessWidget {
 
   /// 標題後是否註明「只計限時卡池（N 抽）」；綜合頁與綜合分享圖為 true。
   final bool showLimitedPoolNote;
+
+  /// 「UP 統計」標題的字型；預設 bodyMedium 粗體。分享圖的方框標題是 labelSmall，
+  /// 要傳同一個字型，免得小節標題比方框標題還大。
+  final TextStyle? titleStyle;
 
   @override
   Widget build(BuildContext context) {
@@ -69,10 +77,12 @@ class UpStatsSection extends StatelessWidget {
               children: [
                 TextSpan(
                   text: l.statsUpStatsTitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: tokens.textPrimary,
-                    fontWeight: FontWeight.bold,
-                  ),
+                  style:
+                      titleStyle ??
+                      theme.textTheme.bodyMedium?.copyWith(
+                        color: tokens.textPrimary,
+                        fontWeight: FontWeight.bold,
+                      ),
                 ),
                 // 中日文註記自帶全形括號，其他語言要和標題隔一個空白。
                 if (note != null)
@@ -88,10 +98,7 @@ class UpStatsSection extends StatelessWidget {
             spacing: AppSpacing.s,
             children: [
               keyItem(tokens.textMuted, 'UP'),
-              keyItem(
-                tokens.textMuted.withValues(alpha: kNonUpAlpha),
-                l.statsNonUp,
-              ),
+              keyItem(nonUpColor(tokens.textMuted), l.statsNonUp),
             ],
           ),
         ),
@@ -146,7 +153,7 @@ class _UpRow extends StatelessWidget {
 
     final up = stats.upCount;
     final nonUp = stats.rankCount - up;
-    final faint = color.withValues(alpha: kNonUpAlpha);
+    final faint = nonUpColor(color);
 
     /// 比例條的一段。
     Widget segment(String key, int flex, Color c) => Expanded(
@@ -169,7 +176,11 @@ class _UpRow extends StatelessWidget {
           name: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              UpTag(rank: rank, label: l.statsUpRowLabel(star)),
+              UpTag(
+                rank: rank,
+                label: l.statsUpRowLabel(star),
+                fontSize: kUpStatsTagFontSize,
+              ),
               const SizedBox(width: AppSpacing.s),
               Flexible(
                 child: Text.rich(

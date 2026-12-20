@@ -10,6 +10,8 @@ Color accentForRank(int rank, GachaTokens t) => switch (rank) {
   _ => t.textMuted,
 };
 
-/// 非 UP 部分的透明度：圓環的非 UP 段、圖例雙色色塊右半、UP 統計比例條淡色段共用，
-/// 顏色是同星級主題色乘上這個值。
-const double kNonUpAlpha = 0.42;
+/// 非 UP 部分的顏色：把 [color] 往白色混 35%，深淺主題都是同色「淡一階」。
+///
+/// 圓環的非 UP 段、圖例雙色色塊右半、UP 統計的比例條淡色段與說明色塊共用。
+/// 不用半透明是因為深色卡底會把金、紫兩色都壓成灰褐，分不出星級。
+Color nonUpColor(Color color) => Color.lerp(color, Colors.white, 0.35)!;

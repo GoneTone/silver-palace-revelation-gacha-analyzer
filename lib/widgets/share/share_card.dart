@@ -525,6 +525,7 @@ class _SectionView extends StatelessWidget {
                       : UpStatsSection(
                           upStats: section.upStats!,
                           showLimitedPoolNote: section.isAcrossBanners,
+                          titleStyle: theme.textTheme.labelSmall,
                         ),
                   tokens: tokens,
                 ),
