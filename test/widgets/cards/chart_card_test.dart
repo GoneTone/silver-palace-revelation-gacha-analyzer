@@ -4,7 +4,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_legend.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_ring_pie.dart';
 
 void main() {
   testWidgets('renders title and chart child', (tester) async {
@@ -190,7 +189,7 @@ void main() {
           ),
         );
 
-    testWidgets('standard card with a footer grows and keeps the ring size', (
+    testWidgets('standard card without a footer keeps its fixed height', (
       tester,
     ) async {
       await pumpCard(
@@ -198,26 +197,65 @@ void main() {
         const ChartCard(
           title: 't',
           chart: SizedBox.expand(key: Key('chart')),
-          legend: SizedBox(key: Key('legend'), height: 72),
-          footer: SizedBox(key: Key('footer'), height: 120),
+          legend: SizedBox(height: 72),
         ),
         500,
       );
-      expect(
-        tester.getSize(find.byKey(const Key('chart'))).height,
-        kDefaultRingDiameter,
-      );
-      expect(
-        tester.getSize(find.byType(ChartCard)).height,
-        greaterThan(kChartCardHeight),
-      );
-      expect(
-        tester.getTopLeft(find.byKey(const Key('footer'))).dy,
-        greaterThanOrEqualTo(
-          tester.getBottomLeft(find.byKey(const Key('legend'))).dy,
-        ),
-      );
+      expect(tester.getSize(find.byType(ChartCard)).height, kChartCardHeight);
     });
+
+    testWidgets(
+      'a footer adds height below an unchanged chart and legend in a stretched row',
+      (tester) async {
+        /// 一張標準版卡片；[id] 區分元件 key，[footer] 為選用底部內容。
+        Widget standard(String id, {Widget? footer}) => Expanded(
+          child: ChartCard(
+            key: Key('card$id'),
+            title: 't',
+            chart: SizedBox.expand(key: Key('chart$id')),
+            legend: SizedBox(key: Key('legend$id'), height: 72),
+            footer: footer,
+          ),
+        );
+        await pumpCard(
+          tester,
+          IntrinsicHeight(
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                standard(
+                  'A',
+                  footer: const SizedBox(key: Key('footer'), height: 120),
+                ),
+                const SizedBox(width: AppSpacing.m),
+                standard('B'),
+              ],
+            ),
+          ),
+          1000,
+        );
+        Rect rect(String key) => tester.getRect(find.byKey(Key(key)));
+
+        // 有 footer 的卡只在下方多出 footer 的高度，同列另一張被撐到一樣高。
+        expect(
+          tester.getSize(find.byKey(const Key('cardA'))).height,
+          kChartCardHeight + 120,
+        );
+        expect(
+          tester.getSize(find.byKey(const Key('cardB'))).height,
+          kChartCardHeight + 120,
+        );
+        // 圓餅與圖例和沒有 footer 的卡完全對齊，不會被撐高而浮在中間。
+        expect(rect('chartA').top, rect('chartB').top);
+        expect(rect('chartA').height, rect('chartB').height);
+        expect(rect('legendA').top, rect('legendB').top);
+        expect(
+          rect('footer').top,
+          greaterThanOrEqualTo(rect('legendA').bottom),
+        );
+        expect(tester.takeException(), isNull);
+      },
+    );
 
     for (final layout in [
       ChartCardLayout.compact,
