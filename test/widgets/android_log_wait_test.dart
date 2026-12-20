@@ -14,6 +14,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/localization_metad
 import 'package:silver_palace_revelation_gacha_analyzer/state/platform.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/android_log_wait_body.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/capture_pool_checklist.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/update_progress_dialog.dart';
 
@@ -174,6 +175,7 @@ void main() {
         neededPools: _pools,
         obtainedPools: {'2001'},
         gamePackage: silverPalaceGooglePlayPackage,
+        logConnectionLost: true,
       ),
     );
     expect(find.text(l.progressWaiting), findsOneWidget);
@@ -194,8 +196,12 @@ void main() {
     final pool = tester
         .getTopLeft(find.text(gachaTypeFor('2001').resolveName(l)))
         .dy;
+    final lost = tester.getTopLeft(find.text(l.progressLogConnectionLost)).dy;
     final open = tester.getTopLeft(find.text(l.actionOpenGame)).dy;
-    expect(bar < hint && hint < note && note < pool && pool < open, isTrue);
+    expect(
+      bar < hint && hint < note && note < pool && pool < lost && lost < open,
+      isTrue,
+    );
     await tester.tap(find.text(l.actionOpenGame));
     expect(platform.calls, ['launchGame $silverPalaceGooglePlayPackage']);
   });
@@ -588,7 +594,7 @@ void main() {
 
   // 每個畫面在三種視窗都不溢出，且最後一個元素捲得到、點得到。
   const waits =
-      <(String, WaitingForCapture, String Function(AppLocalizations))>[
+      <(String, WaitingForCapture, Finder Function(AppLocalizations))>[
         (
           'checking',
           WaitingForCapture(neededPools: _pools, checkingLogAccess: true),
@@ -652,7 +658,7 @@ void main() {
       testWidgets('$label fits $viewName without overflow', (tester) async {
         final l = await pump(tester, progress, size: size);
         expect(tester.takeException(), isNull);
-        final target = find.text(last(l));
+        final target = last(l);
         await tester.ensureVisible(target);
         await tester.pump();
         expect(target.hitTestable(), findsOneWidget, reason: label);
@@ -707,10 +713,34 @@ void main() {
           size: _landscape,
         );
         expect(tester.takeException(), isNull);
-        // 動作列的取消永遠碰得到。
-        expect(find.text(l.actionCancel).hitTestable(), findsOneWidget);
+        // 內文的主要按鈕要捲得到、點得到（動作列的取消固定在下方，不必驗）。
+        final primary = find.widgetWithText(FilledButton, switch (reason) {
+          LogAccessUnavailable.wirelessDebuggingOff =>
+            l.actionOpenWirelessDebugging,
+          LogAccessUnavailable.networkNotAllowed => l.actionRetry,
+          _ => l.actionRepair,
+        });
+        await tester.ensureVisible(primary);
+        await tester.pump();
+        expect(primary.hitTestable(), findsOneWidget);
       },
     );
+  }
+
+  for (final (reason, text) in [
+    (LogAccessUnavailable.noWifi, _noWifiText),
+    (LogAccessUnavailable.unsupported, _unsupportedText),
+  ]) {
+    testWidgets('${reason.name} has no gap below its text', (tester) async {
+      final l = await pump(
+        tester,
+        WaitingForCapture(neededPools: _pools, logAccessUnavailable: reason),
+      );
+      expect(
+        tester.getRect(find.byType(AndroidLogWaitBody)).bottom,
+        tester.getRect(find.text(text(l))).bottom,
+      );
+    });
   }
 
   for (final locale in [const Locale('en'), const Locale('de')]) {
@@ -961,23 +991,34 @@ void main() {
   });
 }
 
-/// 判斷讀取方式時最後一個元素：標題「正在準備擷取...」。
-String _checkingLast(AppLocalizations l) => l.progressCheckingLogAccess;
+/// 判斷讀取方式時內文唯一的元素：進度條（標題與動作列不在捲動區內，不算）。
+Finder _checkingLast(AppLocalizations l) => find.descendant(
+  of: find.byType(AndroidLogWaitBody),
+  matching: find.byType(LinearProgressIndicator),
+);
 
 /// 連線中斷（沒有遊戲套件）時最後一個元素：連線中斷警告。
-String _connectionLostLast(AppLocalizations l) => l.progressLogConnectionLost;
+Finder _connectionLostLast(AppLocalizations l) =>
+    find.text(l.progressLogConnectionLost);
 
 /// 等待畫面最後一個元素：「開啟白銀之城」。
-String _openGameLast(AppLocalizations l) => l.actionOpenGame;
+Finder _openGameLast(AppLocalizations l) => find.text(l.actionOpenGame);
 
 /// 找不到遊戲時最後一個元素：「前往 Google Play」。
-String _storeLast(AppLocalizations l) => l.updateOpenPlayStore;
+Finder _storeLast(AppLocalizations l) => find.text(l.updateOpenPlayStore);
 
 /// 尚未配對時最後一個元素：「設定自動擷取」。
-String _setupLast(AppLocalizations l) => l.actionSetupLogAccess;
+Finder _setupLast(AppLocalizations l) => find.text(l.actionSetupLogAccess);
 
 /// 無線偵錯關閉時最後一個元素：「前往無線偵錯」。
-String _wirelessLast(AppLocalizations l) => l.actionOpenWirelessDebugging;
+Finder _wirelessLast(AppLocalizations l) =>
+    find.text(l.actionOpenWirelessDebugging);
 
 /// 遊戲內提示詢問時最後一個元素：「略過」。
-String _overlaySkipLast(AppLocalizations l) => l.overlayPromptSkip;
+Finder _overlaySkipLast(AppLocalizations l) => find.text(l.overlayPromptSkip);
+
+/// 沒有 Wi‑Fi 時的說明文字。
+String _noWifiText(AppLocalizations l) => l.logUnavailableNoWifi;
+
+/// 不支援時的說明文字。
+String _unsupportedText(AppLocalizations l) => l.logUnavailableUnsupported;

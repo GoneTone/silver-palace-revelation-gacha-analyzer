@@ -184,6 +184,43 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
     }
 
     if (reason != null) {
+      final action = switch (reason) {
+        LogAccessUnavailable.notPaired => FilledButton(
+          onPressed: _openSetup,
+          child: Text(l.actionSetupLogAccess),
+        ),
+        LogAccessUnavailable.adbConnectFailed => FilledButton(
+          onPressed: _openSetup,
+          child: Text(l.actionRepair),
+        ),
+        LogAccessUnavailable.wirelessDebuggingOff => FilledButton(
+          onPressed: platform.openWirelessDebugging,
+          child: Text(l.actionOpenWirelessDebugging),
+        ),
+        LogAccessUnavailable.networkNotAllowed => FilledButton(
+          onPressed: ref.read(gachaRepositoryProvider.notifier).retryLogAccess,
+          child: Text(l.actionRetry),
+        ),
+        // 兩顆並排，橫向時才不會被擠出可見範圍；太窄時自動換行。
+        LogAccessUnavailable.gameNotInstalled => Wrap(
+          alignment: WrapAlignment.center,
+          spacing: AppSpacing.s,
+          runSpacing: AppSpacing.s,
+          children: [
+            FilledButton(
+              onPressed: ref
+                  .read(gachaRepositoryProvider.notifier)
+                  .retryLogAccess,
+              child: Text(l.actionRedetectGame),
+            ),
+            OutlinedButton(
+              onPressed: () => openExternalUrl(_playStoreGameUri),
+              child: Text(l.updateOpenPlayStore, textAlign: TextAlign.center),
+            ),
+          ],
+        ),
+        _ => null,
+      };
       return Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -205,49 +242,7 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
               style: warning,
             ),
           ],
-          const SizedBox(height: AppSpacing.s),
-          ?switch (reason) {
-            LogAccessUnavailable.notPaired => FilledButton(
-              onPressed: _openSetup,
-              child: Text(l.actionSetupLogAccess),
-            ),
-            LogAccessUnavailable.adbConnectFailed => FilledButton(
-              onPressed: _openSetup,
-              child: Text(l.actionRepair),
-            ),
-            LogAccessUnavailable.wirelessDebuggingOff => FilledButton(
-              onPressed: platform.openWirelessDebugging,
-              child: Text(l.actionOpenWirelessDebugging),
-            ),
-            LogAccessUnavailable.networkNotAllowed => FilledButton(
-              onPressed: ref
-                  .read(gachaRepositoryProvider.notifier)
-                  .retryLogAccess,
-              child: Text(l.actionRetry),
-            ),
-            // 兩顆並排，橫向時才不會被擠出可見範圍；太窄時自動換行。
-            LogAccessUnavailable.gameNotInstalled => Wrap(
-              alignment: WrapAlignment.center,
-              spacing: AppSpacing.s,
-              runSpacing: AppSpacing.s,
-              children: [
-                FilledButton(
-                  onPressed: ref
-                      .read(gachaRepositoryProvider.notifier)
-                      .retryLogAccess,
-                  child: Text(l.actionRedetectGame),
-                ),
-                OutlinedButton(
-                  onPressed: () => openExternalUrl(_playStoreGameUri),
-                  child: Text(
-                    l.updateOpenPlayStore,
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ],
-            ),
-            _ => null,
-          },
+          if (action != null) ...[const SizedBox(height: AppSpacing.s), action],
         ],
       );
     }
