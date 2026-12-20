@@ -1137,6 +1137,40 @@ void main() {
     );
 
     test(
+      'a deferred release still runs when the background teardown fails',
+      () async {
+        final held = _Ready();
+        final next = _Ready();
+        resolver.results
+          ..add(held.outcome)
+          ..add(next.outcome);
+        androidCapture
+          ..startError = const CaptureFailure(CaptureFailureKind.startFailed)
+          ..restorePending = true;
+        final (_, repo) = await setUpRepo();
+        await repo.update();
+        await repo.waitAndroidTeardown();
+        repo.clearProgress();
+
+        androidCapture
+          ..startError = null
+          ..restorePending = false
+          ..stopError = StateError('stop exploded');
+        final gate = androidCapture.startGate = Completer<void>();
+        final run = repo.update();
+        await waitUntil(() => androidCapture.starts == 2);
+        repo.releaseHeldShells();
+        await repo.cancelCapture();
+        await run;
+        gate.complete();
+        await repo.waitAndroidTeardown();
+        await pumpEventQueue();
+        await repo.waitAndroidTeardown();
+        expect(held.released, 1);
+      },
+    );
+
+    test(
       'a settled restore during an update leaves held shells to its teardown',
       () async {
         final held = _Ready();
