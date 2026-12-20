@@ -56,6 +56,14 @@ void main() {
     expect(en.match('Doctor', '')!.id, 11041003);
   });
 
+  test('a motive record never takes a character through a title', () {
+    // 武器紀錄的名稱剛好等於某個角色稱號時，不能拿到角色的圖。
+    expect(en.match('Cinderella', 'Motive'), isNull);
+    expect(en.match('Doctor', 'Motive'), isNull);
+    // 類型字串對不到任何武器類型（空字串、寫法不同）時照樣走稱號。
+    expect(en.match('Doctor', 'Motif')!.id, 11041003);
+  });
+
   test('uses typeName only to break ties', () {
     final c = LangCatalog(
       lang: 'en',

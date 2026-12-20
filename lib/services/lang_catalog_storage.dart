@@ -30,7 +30,11 @@ class LangCatalog {
     required this.fetchedAt,
     required this.byId,
     this.titleIds = const {},
-  }) : _idsByName = _idsByNameFrom(byId);
+  }) : _idsByName = _idsByNameFrom(byId),
+       _weaponTypeNames = {
+         for (final e in byId.values)
+           if (e.kind == kItemKindWeapon) e.typeName,
+       };
 
   /// App 語言碼。
   final String lang;
@@ -47,6 +51,9 @@ class LangCatalog {
   /// 名稱 → 所有同名的網站 `id`。
   final Map<String, List<int>> _idsByName;
 
+  /// 目錄裡武器的類型名稱；紀錄的類型是其中之一時不走角色稱號。
+  final Set<String> _weaponTypeNames;
+
   /// 由 [byId] 建立名稱 → 同名 `id` 清單。
   static Map<String, List<int>> _idsByNameFrom(Map<int, CatalogEntry> byId) {
     final out = <String, List<int>>{};
@@ -56,6 +63,9 @@ class LangCatalog {
 
   /// 把紀錄的 [name] 對到網站物品：先比名稱，同名多個時再用 [resourceType] 等於
   /// `typeName` 篩一次；名稱對不到才用角色稱號。仍有多個或都對不到時回 null，不猜。
+  ///
+  /// 稱號只對得到角色，所以 [resourceType] 明確是武器（等於目錄裡某個武器的類型名稱）時不走稱號；
+  /// 類型字串不一定與網站一致（空字串、寫法不同），對不到任何武器類型時照樣走稱號。
   CatalogMatch? match(String name, String resourceType) {
     final ids = _idsByName[name];
     if (ids != null) {
@@ -69,6 +79,7 @@ class LangCatalog {
       final id = candidates.single;
       return (id: id, kind: byId[id]!.kind, viaTitle: false);
     }
+    if (_weaponTypeNames.contains(resourceType)) return null;
     final titleId = titleIds[name];
     final entry = titleId == null ? null : byId[titleId];
     if (entry == null) return null;
