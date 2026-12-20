@@ -269,6 +269,22 @@ void main() {
       );
     });
 
+    testWidgets('the selected label is centred on the arrow', (tester) async {
+      await tester.pumpWidget(bar(900, const Locale('zh')));
+      final button = find.byType(DropdownButton<RarityFilter>);
+      final label = find.descendant(of: button, matching: find.text('只看 5★'));
+      final arrow = find.descendant(
+        of: button,
+        matching: find.byIcon(Icons.arrow_drop_down),
+      );
+      // 文字要維持一行的自然高度再置中；被撐成整個按鈕高時字會畫在頂端，比箭頭高。
+      expect(tester.getSize(label).height, lessThan(kMinInteractiveDimension));
+      expect(
+        tester.getCenter(label).dy,
+        closeTo(tester.getCenter(arrow).dy, 0.5),
+      );
+    });
+
     testWidgets('the open menu still lists the full labels', (tester) async {
       tester.platformDispatcher.textScaleFactorTestValue = 1.3;
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);

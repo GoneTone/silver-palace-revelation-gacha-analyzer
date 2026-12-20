@@ -165,9 +165,13 @@ class _SearchFilterBarState extends State<SearchFilterBar>
         isExpanded: true,
         value: value,
         onChanged: onChanged,
+        // 包 DropdownMenuItem 才會和原本一樣垂直置中；直接放 Text 會被撐成整個按鈕高、字貼在頂端。
         selectedItemBuilder: (context) => [
-          for (final (_, label) in options)
-            Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+          for (final (v, label) in options)
+            DropdownMenuItem<T>(
+              value: v,
+              child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
         ],
         items: [
           for (final (v, label) in options)
