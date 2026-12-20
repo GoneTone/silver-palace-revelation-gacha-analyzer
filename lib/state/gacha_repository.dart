@@ -268,6 +268,7 @@ class GachaRepository extends Notifier<GachaState> {
   }) async {
     if (_isUpdating) return; // 防止重入
     _isUpdating = true;
+    _runUpdateActive = true;
     _cancelTriggered = false;
     _updateRun++;
     _runCompleted = null;
@@ -336,6 +337,12 @@ class GachaRepository extends Notifier<GachaState> {
       _activeCancellable = null;
       _cancelTriggered = false;
       _isUpdating = false;
+      _runUpdateActive = false;
+      if (_heldReleaseDeferred) {
+        _heldReleaseDeferred = false;
+        // 這次的擷取還在背景收尾時由它 release 完後處理，免得先關掉它還原代理要用的無線偵錯。
+        if (_teardown.pending == null) _queueHeldShellsRelease();
+      }
     }
   }
 
@@ -1014,9 +1021,13 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 擷取結束後才補上的代理還原成功時（例如前景服務被停掉後執行器自己重試）呼叫：沒有更新在跑就 release 保留的 shell。
   ///
-  /// 更新進行中不動：保留的 shell release 時可能關掉無線偵錯，擷取用的連線會斷；那時由該次更新收尾時處理。
+  /// 「更新」進行中先不動（保留的 shell release 時可能關掉無線偵錯，擷取用的連線會斷），等它結束再處理；
+  /// 補圖、雲端同步匯入等不用 shell 的更新不影響。
   void releaseHeldShells() {
-    if (_isUpdating) return;
+    if (_runUpdateActive) {
+      _heldReleaseDeferred = true;
+      return;
+    }
     _queueHeldShellsRelease();
   }
 
@@ -1439,6 +1450,12 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 防 re-entrancy 旗標，update 進行中為 true。
   bool _isUpdating = false;
+
+  /// [_runUpdate]（會用到 Android 擷取 shell 的「更新」）進行中。
+  bool _runUpdateActive = false;
+
+  /// [_runUpdate] 進行中收到 [releaseHeldShells] 而延後；該次更新結束時補做。
+  bool _heldReleaseDeferred = false;
 
   /// 雲端同步合併時結果視窗還開著而延後的補圖；視窗關閉（[clearProgress]）時補跑一次。
   bool _imageFetchPending = false;

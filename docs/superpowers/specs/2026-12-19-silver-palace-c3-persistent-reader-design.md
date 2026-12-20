@@ -83,7 +83,7 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
 
 ## 五、讀取程式（Kotlin／Java，放在 `android/app`）
 
-- **入口**：`static main(String[] args)`，參數是連接埠、token、遊戲套件前綴。由 `app_process` 啟動，不是 Activity 或 Service，不碰 App 的 Context。
+- **入口**：`static main(String[] args)`，參數依序是連接埠、token、appToken、遊戲套件前綴。由 `app_process` 啟動，不是 Activity 或 Service，不碰 App 的 Context。
 - **主執行緒**：先呼叫 `Looper.prepareMainLooper()`，否則 `UiAutomation` 的回呼會拿到 null Looper 而閃退（試驗踩過）。
 - **連線**：
   - 用反射呼叫 `new UiAutomationConnection()`、`UiAutomation(Looper, IUiAutomationConnection)` 和 `connect(int)`，旗標是 `UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES`。
@@ -147,7 +147,7 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
 
 ## 八、log 命名
 
-- Dart：`capture.reader`。例如 `reader connected ms=…`、`reader fallback reason=timeout|error:<code>|disconnected`、`reader text received` 只計數，不記內容。
+- Dart：`capture.reader`。例如 `reader connected ms=…`、`reader fallback reason=timeout|closedBeforeReady|launchFailed|noApkPath|error:<code>|disconnected`（`<code>` 為 `reflect`、`connect` 或 `fatal`）、`reader text received` 只計數，不記內容。
 - Kotlin：`android.util.Log` tag `SpReader`。
 
 ## 九、錯誤與邊界

@@ -1067,6 +1067,76 @@ void main() {
     );
 
     test(
+      'a settled restore during a non-capture update still releases the held shell',
+      () async {
+        final held = _Ready();
+        resolver.results.add(held.outcome);
+        androidCapture
+          ..startError = const CaptureFailure(CaptureFailureKind.startFailed)
+          ..restorePending = true;
+        final (_, repo) = await setUpRepo();
+        await repo.update();
+        await repo.waitAndroidTeardown();
+        repo.clearProgress();
+
+        androidCapture.restorePending = false;
+        // 補圖不會用到擷取的 shell，所以不必等它結束。
+        final refreshing = repo.refreshAllItemDetails();
+        repo.releaseHeldShells();
+        await repo.waitAndroidTeardown();
+        expect(held.released, 1);
+        await refreshing;
+      },
+    );
+
+    test(
+      'a settled restore during a token-reuse update releases at its end',
+      () async {
+        final fetching = Completer<void>();
+        final fetchGate = Completer<void>();
+        var gated = false;
+        fetcher = FakeGachaFetcher((cred) async {
+          if (rejectedPools.contains(cred.poolId)) {
+            throw const GachaApiException(-1, 'invalid_ticket');
+          }
+          if (gated) {
+            if (!fetching.isCompleted) fetching.complete();
+            await fetchGate.future;
+          }
+          return FetchedPoolResult([_fresh(cred)]);
+        });
+        // 第一次：已存 token 被拒、擷取啟動失敗且代理待還原，shell 被保留。
+        await storeTokens();
+        rejectedPools = {..._allPools};
+        final held = _Ready();
+        resolver.results.add(held.outcome);
+        androidCapture
+          ..startError = const CaptureFailure(CaptureFailureKind.startFailed)
+          ..restorePending = true;
+        final (_, repo) = await setUpRepo();
+        await repo.update();
+        await repo.waitAndroidTeardown();
+        expect(held.released, 0);
+        repo.clearProgress();
+
+        // 第二次：token 可用、不必擷取；途中還原補成功。
+        rejectedPools = {};
+        gated = true;
+        androidCapture.restorePending = false;
+        final run = repo.update();
+        await fetching.future;
+        repo.releaseHeldShells();
+        await pumpEventQueue();
+        expect(held.released, 0, reason: 'deferred until the update ends');
+        fetchGate.complete();
+        await run;
+        await repo.waitAndroidTeardown();
+        expect(androidCapture.starts, 1, reason: 'the stored tokens are used');
+        expect(held.released, 1);
+      },
+    );
+
+    test(
       'a settled restore during an update leaves held shells to its teardown',
       () async {
         final held = _Ready();

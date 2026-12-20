@@ -487,10 +487,6 @@ class _RunningCapture {
       // 服務之後被系統或玩家停掉時，補還原並收尾。
       service.onServiceStopped = _onServiceStopped = () =>
           unawaited(retryRestore());
-      if (serviceStoppedDuringRestore) {
-        _log.info('service stopped during the restore, retrying it');
-        unawaited(retryRestore());
-      }
       // apply 失敗時還沒有看門狗；代理已不是本機代理的話看門狗會立刻結束，補啟動無害。
       if (!_watchdogAttempted) await _startWatchdog();
     }
@@ -510,6 +506,11 @@ class _RunningCapture {
     // 沒人監聽時 close() 的 future 不會完成，所以不等它。
     if (!out.isClosed) unawaited(out.close());
     _log.info('capture stopped restorePending=$_restorePending');
+    // 排在刪暫存檔之後：shell 依序執行，先補還原的話停止要多等一次還原。
+    if (_restorePending && serviceStoppedDuringRestore) {
+      _log.info('service stopped during the restore, retrying it');
+      unawaited(retryRestore());
+    }
   }
 
   /// 重試還原代理；成功（或不需要）時關本機代理、停服務並回 true。同時呼叫共用同一次嘗試。
@@ -537,7 +538,11 @@ class _RunningCapture {
     }
     _log.info('proxy restore retry succeeded port=${_proxy?.port}');
     await _release();
-    _r.onRestoreSettled?.call();
+    try {
+      _r.onRestoreSettled?.call();
+    } catch (e, st) {
+      _log.warning('restore settled callback failed', e, st);
+    }
     return true;
   }
 

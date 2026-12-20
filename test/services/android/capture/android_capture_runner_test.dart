@@ -1568,6 +1568,24 @@ void main() {
     expect(settled, 1);
   });
 
+  test('a throwing settled callback still reports the restore', () async {
+    final records = _records('capture.android');
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      // 例如 App 已在關閉，容器釋放後再讀 provider。
+      onRestoreSettled: () => throw StateError('disposed'),
+    );
+    final session = await t.start();
+    t.phone.ignorePut = true;
+    await session.stop();
+    t.phone.ignorePut = false;
+    expect(await t.runner.retryRestore(), isTrue);
+    expect(
+      records.map((r) => r.message),
+      contains('restore settled callback failed'),
+    );
+  });
+
   test('restore pending re-arms onServiceStopped', () async {
     final t = _Rig(client: MockClient((_) async => _ok()));
     final session = await t.start();
@@ -1603,6 +1621,12 @@ void main() {
     expect(t.runner.restorePending, isFalse);
     expect(t.proxies.single.closed, isTrue);
     expect(t.service.updates, isEmpty);
+    // 補還原排在刪暫存檔之後：shell 依序執行，先補還原會讓停止多等一次還原的時間。
+    final events = t.phone.events;
+    expect(
+      events.indexOf(removeDumpCommand),
+      lessThan(events.lastIndexOf(restoreProxyCommand(null))),
+    );
   });
 
   test('a block while the monitor sleeps wakes it at once', () async {
