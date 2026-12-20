@@ -5,6 +5,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/timeline_entries.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/up_stats.dart';
 
 /// OverviewPage 與 ShareCard 共用的破幕紀錄彙整結果（所有卡池合成一段）。
 ///
@@ -25,6 +26,7 @@ class OverviewSections {
     required this.fourStarAvg,
     required this.fiveStarUpAvg,
     required this.fourStarUpAvg,
+    required this.upStats,
   });
 
   /// 包含的卡池類型清單（全部 5 池）。
@@ -56,6 +58,9 @@ class OverviewSections {
 
   /// 限時池 UP 4★ 平均間隔抽數；沒有 UP 4★ 時為 null。
   final double? fourStarUpAvg;
+
+  /// 限時卡池的 UP 統計；限時卡池沒有任何紀錄時為 null（不顯示 UP 部分）。
+  final UpStats? upStats;
 }
 
 /// 從 [activeBanners]（key = cardPoolType 字串）建構 [OverviewSections]，供
@@ -109,5 +114,9 @@ OverviewSections buildOverviewSections(
       rank: 4,
       upOnly: true,
     ),
+    upStats: computeUpStats([
+      for (final t in gachaList)
+        if (upOnlyFor(t.key)) ...gachaBanners[t.key]!,
+    ]),
   );
 }

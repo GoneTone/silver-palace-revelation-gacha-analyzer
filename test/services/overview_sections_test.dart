@@ -116,4 +116,26 @@ void main() {
     }, const ItemImageIndex.empty());
     expect(sections.timelineNowPulls, 10);
   });
+
+  test('upStats counts limited banners only', () {
+    final s = buildOverviewSections({
+      '2001': recordsFromLevels([4, 2, 0, 0], pool: '2001'),
+      '3001': recordsFromLevels([3, 1], pool: '3001'),
+      // 固定池出現 level 4／2 也不算 UP。
+      '1001': recordsFromLevels([4, 2, 3, 0], pool: '1001'),
+    }, const ItemImageIndex.empty());
+    expect(s.upStats!.pulls, 6);
+    expect(s.upStats!.fiveStar.upCount, 1);
+    expect(s.upStats!.fiveStar.rankCount, 2);
+    expect(s.upStats!.fourStar.upCount, 1);
+    expect(s.upStats!.fourStar.rankCount, 2);
+    expect(s.stats.fiveStarCount, 4);
+  });
+
+  test('upStats is null without limited-banner records', () {
+    final s = buildOverviewSections({
+      '1001': recordsFromLevels([4, 2, 0], pool: '1001'),
+    }, const ItemImageIndex.empty());
+    expect(s.upStats, isNull);
+  });
 }
