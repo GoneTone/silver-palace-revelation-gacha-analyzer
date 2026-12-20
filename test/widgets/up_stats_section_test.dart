@@ -11,18 +11,19 @@ import '../helpers/gacha_record_helpers.dart';
 /// 由 [levels]（限時劇目紀錄的 level，由新到舊）算出的 UP 統計。
 UpStats _up(List<int> levels) => computeUpStats(recordsFromLevels(levels))!;
 
-/// 以深色主題、zh 語系、寬 [width]、方向 [dir] 呈現 [child]。
+/// 以深色主題、語系 [locale]（預設 zh）、寬 [width]、方向 [dir] 呈現 [child]。
 Future<void> _pump(
   WidgetTester tester,
   Widget child, {
   double width = 320,
   TextDirection dir = TextDirection.ltr,
+  Locale locale = const Locale('zh'),
 }) => tester.pumpWidget(
   MaterialApp(
     theme: buildDarkTheme(),
     localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
-    locale: const Locale('zh'),
+    locale: locale,
     home: Directionality(
       textDirection: dir,
       child: Scaffold(
@@ -129,4 +130,27 @@ void main() {
     );
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'the UP / non-UP key wraps at the largest text in a long locale',
+    (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2.0;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      // 字級 2.0 時整段比 600 高的測試畫面還高，包捲動區免得誤報底部溢出。
+      await _pump(
+        tester,
+        SingleChildScrollView(
+          child: IntrinsicHeight(
+            child: UpStatsSection(
+              upStats: _up([4, 3, 4, 2, 1, 1, 0, 0, 0, 0]),
+              showLimitedPoolNote: true,
+            ),
+          ),
+        ),
+        width: 240,
+        locale: const Locale('tr'),
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

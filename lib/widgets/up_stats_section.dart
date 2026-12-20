@@ -52,7 +52,7 @@ class UpStatsSection extends StatelessWidget {
           ),
         ),
         const SizedBox(width: AppSpacing.xs),
-        Text(label, style: muted),
+        Flexible(child: Text(label, style: muted)),
       ],
     );
 
@@ -83,11 +83,11 @@ class UpStatsSection extends StatelessWidget {
               ],
             ),
           ),
-          numbers: Row(
-            mainAxisSize: MainAxisSize.min,
+          numbers: Wrap(
+            alignment: WrapAlignment.end,
+            spacing: AppSpacing.s,
             children: [
               keyItem(tokens.textMuted, 'UP'),
-              const SizedBox(width: AppSpacing.s),
               keyItem(
                 tokens.textMuted.withValues(alpha: kNonUpAlpha),
                 l.statsNonUp,
