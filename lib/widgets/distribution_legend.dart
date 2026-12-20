@@ -165,7 +165,8 @@ class DistributionLegend extends StatelessWidget {
 /// 讓各列數字右緣對齊。不用 LayoutBuilder 是因為橫向圓餅卡外層有 IntrinsicHeight，
 /// 會向圖例查詢 intrinsic 尺寸；OverflowBar 換行時無法只讓數字靠右。
 /// 數字本身比整列還寬時（例如長的「計算中」字串）會在整列寬度內折行，不會溢出。
-/// 除了 [DistributionLegend]，設定頁「圖片快取用量」的「名稱｜大小」列也用它。
+/// 除了 [DistributionLegend]，稀有度卡的 UP 統計區（標題列與 5★／4★ 兩列）、
+/// 設定頁「圖片快取用量」的「名稱｜大小」列也用它。
 class CompactLegendRow extends MultiChildRenderObjectWidget {
   /// 建立 [CompactLegendRow]，[name] 與 [numbers] 依序成為兩個 child。
   CompactLegendRow({super.key, required Widget name, required Widget numbers})

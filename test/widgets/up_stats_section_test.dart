@@ -226,4 +226,29 @@ void main() {
       expect(box.getMinIntrinsicHeight(width), box.size.height);
     });
   }
+
+  // 中日文註記自帶全形括號不加空白，其他語言是半形括號、前面要隔一個空白；
+  // 新翻譯的開頭不是這兩種括號時，這裡會先擋下來。
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets('title and limited-pool note are joined correctly ($locale)', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        UpStatsSection(
+          upStats: _up([4, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+          showLimitedPoolNote: true,
+        ),
+        width: 600,
+        locale: locale,
+      );
+      final l = await AppLocalizations.delegate.load(locale);
+      final note = l.statsUpLimitedNote(10);
+      expect(note, anyOf(startsWith('（'), startsWith('(')));
+      final joined = note.startsWith('（')
+          ? '${l.statsUpStatsTitle}$note'
+          : '${l.statsUpStatsTitle} $note';
+      expect(find.text(joined), findsOneWidget);
+    });
+  }
 }
