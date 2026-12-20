@@ -3,6 +3,7 @@ package tw.reh.silverpalace.gacha.reader;
 import android.app.UiAutomation;
 import android.os.HandlerThread;
 import android.os.Looper;
+import android.os.SystemClock;
 import android.util.Log;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.accessibility.AccessibilityNodeInfo;
@@ -13,25 +14,35 @@ import java.io.OutputStream;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Method;
 import java.net.Socket;
+import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 import org.json.JSONObject;
 
 /**
  * 常駐讀取程式的 app_process 入口：自己開一條 UiAutomation 連線，把遊戲視窗內含抽卡網域的節點文字
- * 經回送 socket 逐行傳給 App。參數為 {@code <port> <token> <gamePackagePrefix>}；協定見實作計畫的 Global Constraints。
+ * 經回送 socket 逐行傳給 App。參數為 {@code <port> <token> <appToken> <gamePackagePrefix>}。
+ *
+ * <p>連上後先送 {@code hello <token>}，收到 App 回的 {@code ack <appToken>} 才繼續，之後送 {@code ready} 或
+ * {@code error <code>}（{@code reflect}、{@code connect}、{@code fatal}）與畫面文字。App 的連接埠被別的 App
+ * 搶走時對方給不出 appToken，讀取程式就直接結束，不送任何畫面文字。
  */
 public final class ScreenReader {
     /** logcat 標籤，只記狀態與錯誤碼，不記任何畫面文字。 */
     private static final String TAG = "SpReader";
-    /** 節點文字含此字串才回報。 */
+    /** 節點文字轉小寫後含此字串才回報（網域不分大小寫，與 App 端的判斷一致）。 */
     private static final String HOST_MARK = "-gacha.silverpalacegame.com";
     /** UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES，不關掉玩家的無障礙服務。 */
     private static final int FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES = 1;
     /** 沒有事件時重讀視窗的間隔。 */
     private static final long IDLE_REREAD_MS = 500;
+    /** 兩次重讀之間至少間隔的時間，畫面持續變動時才不會一直走訪節點樹。 */
+    private static final long MIN_REREAD_MS = 50;
+    /** 等 App 回 {@code ack} 的上限，與 App 端等 {@code ready} 的時間相同。 */
+    private static final int ACK_TIMEOUT_MS = 3000;
 
     /** 保護 {@link #dirty}、{@link #running} 並用來喚醒主迴圈。 */
     private static final Object LOCK = new Object();
@@ -47,33 +58,43 @@ public final class ScreenReader {
 
     /** app_process 入口。 */
     public static void main(String[] args) {
-        if (args.length < 3) {
+        if (args.length < 4) {
             Log.w(TAG, "bad args");
             System.exit(2);
             return;
         }
-        final String prefix = args[2];
+        final String prefix = args[3];
         Socket socket = null;
         HandlerThread thread = null;
         Object ua = null;
+        boolean acked = false;
+        boolean ready = false;
         try {
             socket = new Socket("127.0.0.1", Integer.parseInt(args[0]));
             out = socket.getOutputStream();
             send("hello " + args[1]);
-            startStopListener(socket);
+            BufferedReader in = new BufferedReader(
+                    new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
+            if (!awaitAck(socket, in, args[2])) return;
+            acked = true;
+            startStopListener(in);
 
             Looper.prepareMainLooper();
             thread = new HandlerThread("sp-reader-ua");
             thread.start();
+            final Method connect;
             try {
                 ua = newUiAutomation(thread.getLooper());
+                connect = UiAutomation.class.getDeclaredMethod("connect", int.class);
+                connect.setAccessible(true);
             } catch (ReflectiveOperationException | LinkageError | RuntimeException e) {
                 Log.w(TAG, "reflect failed " + e.getClass().getSimpleName());
                 send("error reflect");
+                ua = null;
                 return;
             }
             try {
-                invoke(ua, "connect", new Class<?>[] {int.class}, FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES);
+                connect.invoke(ua, FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES);
             } catch (ReflectiveOperationException | RuntimeException e) {
                 Log.w(TAG, "connect failed " + e.getClass().getSimpleName());
                 send("error connect");
@@ -81,10 +102,13 @@ public final class ScreenReader {
                 return;
             }
             send("ready");
+            ready = true;
             Log.i(TAG, "ready");
             loop((UiAutomation) ua, prefix);
         } catch (Throwable t) {
             Log.w(TAG, "fatal " + t.getClass().getSimpleName());
+            // 還沒 ready 就出錯時要告訴 App，否則 App 要等到逾時才退回備援。
+            if (acked && !ready) send("error fatal");
         } finally {
             if (ua != null) {
                 try {
@@ -97,11 +121,31 @@ public final class ScreenReader {
             try {
                 if (socket != null) socket.close();
             } catch (IOException ignored) {
-                // 同上
+                // 同上。
             }
             Log.i(TAG, "exit");
             System.exit(0);
         }
+    }
+
+    /**
+     * 等 App 回 {@code ack <appToken>}；逾時、連線結束或內容不符回 false（不記內容）。等到後取消讀取逾時。
+     */
+    private static boolean awaitAck(Socket socket, BufferedReader in, String appToken) throws IOException {
+        socket.setSoTimeout(ACK_TIMEOUT_MS);
+        String line;
+        try {
+            line = in.readLine();
+        } catch (SocketTimeoutException e) {
+            Log.w(TAG, "ack timed out");
+            return false;
+        }
+        if (line == null || !line.equals("ack " + appToken)) {
+            Log.w(TAG, "ack mismatch");
+            return false;
+        }
+        socket.setSoTimeout(0);
+        return true;
     }
 
     /** 反射建立 UiAutomation（隱藏建構子）。 */
@@ -136,6 +180,7 @@ public final class ScreenReader {
             }
         });
         Set<String> sent = new HashSet<>();
+        long lastRead = 0;
         while (true) {
             synchronized (LOCK) {
                 if (!running) return;
@@ -143,6 +188,9 @@ public final class ScreenReader {
                 if (!running) return;
                 dirty = false;
             }
+            long wait = lastRead + MIN_REREAD_MS - SystemClock.uptimeMillis();
+            if (wait > 0) Thread.sleep(wait);
+            lastRead = SystemClock.uptimeMillis();
             AccessibilityNodeInfo root = ua.getRootInActiveWindow();
             if (root == null || root.getPackageName() == null || !root.getPackageName().toString().startsWith(prefix)) {
                 continue;
@@ -161,7 +209,7 @@ public final class ScreenReader {
         while (!queue.isEmpty()) {
             AccessibilityNodeInfo node = queue.poll();
             for (CharSequence c : new CharSequence[] {node.getText(), node.getContentDescription()}) {
-                if (c != null && c.toString().contains(HOST_MARK)) found.add(c.toString());
+                if (c != null && c.toString().toLowerCase(Locale.ROOT).contains(HOST_MARK)) found.add(c.toString());
             }
             for (int i = 0; i < node.getChildCount(); i++) {
                 AccessibilityNodeInfo child = node.getChild(i);
@@ -171,14 +219,12 @@ public final class ScreenReader {
         return found;
     }
 
-    /** 背景執行緒讀 socket；收到 stop 或連線結束就讓主迴圈收工。 */
-    private static void startStopListener(final Socket socket) {
+    /** 背景執行緒讀 socket（沿用 {@link #awaitAck} 的同一個 reader）；收到 stop 或連線結束就讓主迴圈收工。 */
+    private static void startStopListener(final BufferedReader in) {
         Thread t = new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
-                    BufferedReader in = new BufferedReader(
-                            new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
                     String line;
                     while ((line = in.readLine()) != null) {
                         if (line.equals("stop")) break;

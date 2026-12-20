@@ -26,19 +26,22 @@ const readerKillCommand =
 /// `trap '' HUP` 與結尾的 `</dev/null >/dev/null 2>&1` 都不可省：前者擋 adbd 結束時的
 /// SIGHUP，後者避免背景行程握著 adb 的 stdout 使一次性 exec 串流無法結束。
 ///
+/// 讀取程式連上後先送 `hello <token>`，收到 App 回的 `ack <appToken>` 才送 `ready` 與畫面文字。
+///
 /// [apkPath] 含單引號或換行時丟 [ArgumentError]（真實的 `/data/app/~~xx==/pkg-yy==/base.apk`
 /// 的 `~`、`=`、`-` 在單引號內皆安全）。
 String readerLaunchCommand({
   required String apkPath,
   required int port,
   required String token,
+  required String appToken,
   required String gamePackagePrefix,
 }) {
   if (apkPath.contains("'") || apkPath.contains('\n')) {
     throw ArgumentError.value(apkPath, 'apkPath', 'unsafe apk path');
   }
   return "trap '' HUP; CLASSPATH='$apkPath' setsid app_process /system/bin "
-      '$screenReaderClass $port $token $gamePackagePrefix '
+      '$screenReaderClass $port $token $appToken $gamePackagePrefix '
       '</dev/null >/dev/null 2>&1 &';
 }
 
@@ -47,7 +50,7 @@ sealed class ReaderUnavailable implements Exception {
   /// 建立例外。
   const ReaderUnavailable();
 
-  /// 失敗原因：`timeout`、`launchFailed` 或 `error:<code>`。
+  /// 失敗原因：`timeout`、`launchFailed`、`closedBeforeReady` 或 `error:<code>`。
   String get reason;
 
   @override
@@ -72,6 +75,15 @@ class ReaderLaunchFailed extends ReaderUnavailable {
   String get reason => 'launchFailed';
 }
 
+/// 讀取程式通過驗證後、回報 `ready` 前就斷線。
+class ReaderClosedEarly extends ReaderUnavailable {
+  /// 建立例外。
+  const ReaderClosedEarly();
+
+  @override
+  String get reason => 'closedBeforeReady';
+}
+
 /// 讀取程式自己回報 `error <code>`。
 class ReaderReportedError extends ReaderUnavailable {
   /// 讀取程式回報的錯誤碼。
@@ -91,6 +103,9 @@ class ReaderLink {
 
   /// 已通過 token 驗證的讀取程式連線。
   Socket? _socket;
+
+  /// 還沒通過驗證的連線；讀取程式通過驗證或 [stop] 時全部關掉。
+  final _pending = <Socket>{};
 
   /// 解碼後的 `text` 行。
   final _texts = StreamController<String>();
@@ -116,20 +131,24 @@ class ReaderLink {
     Random? random,
   }) async {
     final rng = random ?? Random.secure();
-    final token = List.generate(
-      16,
-      (_) => rng.nextInt(256).toRadixString(16).padLeft(2, '0'),
-    ).join();
+    final token = _newToken(rng);
+    final appToken = _newToken(rng);
     final server = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
     final link = ReaderLink._(server);
     final ready = Completer<void>();
     final started = Stopwatch()..start();
-    server.listen((s) => link._accept(s, token, ready, started));
+    server.listen(
+      (s) => link._accept(s, token, appToken, ready, started),
+      onError: (Object e, StackTrace st) {
+        _log.warning('reader server error', e, st);
+      },
+    );
     try {
       final command = readerLaunchCommand(
         apkPath: apkPath,
         port: server.port,
         token: token,
+        appToken: appToken,
         gamePackagePrefix: gamePackagePrefix,
       );
       exec(command).then<void>(
@@ -155,13 +174,28 @@ class ReaderLink {
     }
   }
 
-  /// 處理一條進來的連線：第一行不是 `hello <token>` 就關掉並忽略。
+  /// 產生 32 個小寫十六進位字元的一次性 token。
+  static String _newToken(Random rng) => List.generate(
+    16,
+    (_) => rng.nextInt(256).toRadixString(16).padLeft(2, '0'),
+  ).join();
+
+  /// 處理一條進來的連線：第一行不是 `hello <token>` 就關掉並忽略；是的話回 `ack <appToken>`。
+  ///
+  /// 讀取程式收到 `ack` 才送畫面文字，所以 App 關掉連接埠後別的 App 搶到同一個埠也拿不到網址。
+  /// 通過驗證後不再接受新連線，其餘還沒驗證的連線一併關掉。
   void _accept(
     Socket socket,
     String token,
+    String appToken,
     Completer<void> ready,
     Stopwatch started,
   ) {
+    if (_socket != null || _closed.isCompleted) {
+      socket.destroy();
+      return;
+    }
+    _pending.add(socket);
     var authed = false;
     utf8.decoder
         .bind(socket)
@@ -169,9 +203,13 @@ class ReaderLink {
         .listen(
           (line) {
             if (!authed) {
+              _pending.remove(socket);
               if (_socket == null && line == 'hello $token') {
                 authed = true;
                 _socket = socket;
+                socket.write('ack $appToken\n');
+                _closePending();
+                unawaited(_server.close());
               } else {
                 _log.warning('rejected a connection with a bad first line');
                 socket.destroy();
@@ -179,8 +217,10 @@ class ReaderLink {
               return;
             }
             if (line == 'ready') {
-              _log.info('reader connected ms=${started.elapsedMilliseconds}');
-              if (!ready.isCompleted) ready.complete();
+              if (!ready.isCompleted) {
+                _log.info('reader connected ms=${started.elapsedMilliseconds}');
+                ready.complete();
+              }
             } else if (line.startsWith('error ')) {
               if (!ready.isCompleted) {
                 ready.completeError(ReaderReportedError(line.substring(6)));
@@ -193,7 +233,12 @@ class ReaderLink {
             _log.warning('reader socket error', e, st);
           },
           onDone: () {
-            if (authed) _finish();
+            _pending.remove(socket);
+            if (!authed) return;
+            if (!ready.isCompleted) {
+              ready.completeError(const ReaderClosedEarly());
+            }
+            _finish();
           },
           cancelOnError: false,
         );
@@ -216,8 +261,19 @@ class ReaderLink {
     if (!_closed.isCompleted) _closed.complete();
   }
 
+  /// 關掉所有還沒通過驗證的連線。
+  void _closePending() {
+    // destroy 會同步觸發 onDone 把連線移出集合，所以先複製。
+    final pending = [..._pending];
+    _pending.clear();
+    for (final s in pending) {
+      s.destroy();
+    }
+  }
+
   /// 通知讀取程式 `stop` 並關閉連線與伺服器；可重複呼叫。
   Future<void> stop() async {
+    _closePending();
     final socket = _socket;
     _socket = null;
     if (socket != null) {

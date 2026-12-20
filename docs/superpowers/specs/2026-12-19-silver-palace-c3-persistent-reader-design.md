@@ -65,12 +65,12 @@ C3 實機驗收（2026-12-19）的狀況：
 ```
 App（Dart，主 isolate）                         手機上的 shell（root 或無線偵錯 uid 2000）
 ──────────────────────────                     ─────────────────────────────────────────
-ReaderLink：ServerSocket 綁 127.0.0.1，系統配發連接埠，帶一次性 token
+ReaderLink：ServerSocket 綁 127.0.0.1，系統配發連接埠，帶兩個一次性 token
    │  ① 透過既有 ShellExec 下指令，背景啟動（setsid＋trap HUP，與看門狗相同）
    │ ───────────────────────────────────────▶  CLASSPATH=<App 的 base.apk> app_process /system/bin
-   │                                             tw.reh.silverpalace.gacha.reader.ScreenReader <port> <token> <遊戲套件前綴>
-   │  ② 讀取程式連回 127.0.0.1:<port>，先送 token
-   │ ◀───────────────────────────────────────    建 UiAutomation、connect(不暫停無障礙)
+   │                                             tw.reh.silverpalace.gacha.reader.ScreenReader <port> <token> <appToken> <遊戲套件前綴>
+   │  ② 讀取程式連回 127.0.0.1:<port>，先送 token；App 驗過後回 appToken
+   │ ◀──────────────────────────────────────▶    收到正確的 appToken 才建 UiAutomation、connect(不暫停無障礙)
    │  ③ 每讀到含抽卡網域的畫面文字就送一行
    │ ◀───────────────────────────────────────    （只看遊戲視窗；文字不寫 log）
 AndroidCaptureRunner：解析網址 → 兌換（既有）
@@ -79,6 +79,7 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
 - **送回結果走本機 socket，不走 `ShellExec`。** `ShellExec` 是「一條指令、拿回全部輸出」，root 與無線偵錯兩條路徑都用鎖讓指令依序執行（`RootShell`、`AdbShellClient`）。常駐程序如果佔住 shell，代理、看門狗和收尾的指令就全部卡住。改成讀取程式反向連回 App 開的 loopback 連接埠，shell 只用來啟動它，指令立刻返回。
 - **socket 就是讀取程式的生命線。** App 程序一結束（強制停止、被殺、閃退），kernel 會關掉 socket，讀取程式讀到 EOF 就斷開讀畫面連線並結束。不必另外寫看門狗，也不會留下殘留程序擋住下一次的 dump。
 - **token**：每次攝取隨機產生，讀取程式連上後第一行要送出。不符就關掉該連線，避免手機上其他 App 連進來送假網址。讀到的網址仍照舊經過〈七〉的網域判斷，並且只做原樣 GET。
+- **appToken（2026-12-20 補，使用者決定）**：另一個每次攝取隨機產生的 token，只放在啟動參數。App 驗過讀取程式的 token 後回 `ack <appToken>`，讀取程式收到正確的才送 `ready` 與畫面文字，等不到（3 秒）或不符就直接結束。App 關掉連接埠後別的 App 搶到同一個埠，也拿不到含 ticket 的網址。App 驗過讀取程式後就關掉 ServerSocket，其餘還沒驗證的連線一併關掉。
 
 ## 五、讀取程式（Kotlin／Java，放在 `android/app`）
 
@@ -86,10 +87,11 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
 - **主執行緒**：先呼叫 `Looper.prepareMainLooper()`，否則 `UiAutomation` 的回呼會拿到 null Looper 而閃退（試驗踩過）。
 - **連線**：
   - 用反射呼叫 `new UiAutomationConnection()`、`UiAutomation(Looper, IUiAutomationConnection)` 和 `connect(int)`，旗標是 `UiAutomation.FLAG_DONT_SUPPRESS_ACCESSIBILITY_SERVICES`。
-  - 連線失敗（反射找不到、讀畫面功能被佔用等）就寫一行錯誤碼到 socket 後結束，Dart 端收到後走備援。
+  - 連線失敗（反射找不到、讀畫面功能被佔用等）就寫一行錯誤碼到 socket 後結束，Dart 端收到後走備援。錯誤碼：找不到類別、建構子或 `connect` 方法是 `reflect`，`connect` 呼叫失敗是 `connect`，`ready` 前的其他例外是 `fatal`。驗證後、`ready` 前斷線，Dart 端立刻以 `closedBeforeReady` 退回，不等逾時。
 - **何時讀**：
   - 收到遊戲套件的無障礙事件就立刻讀一次。
   - 沒有事件時每 500 ms 讀一次，涵蓋事件沒觸發的情況。
+  - 兩次讀取之間至少間隔 50 ms（2026-12-20 補，使用者決定），畫面持續變動時才不會一直走訪節點樹；一次讀取只要 2～3 ms。
   - 只在 `getRootInActiveWindow()` 的套件名以遊戲前綴開頭時往下走訪。
 - **送什麼**：
   - 走訪節點的 `text` 與 `contentDescription`，含抽卡網域字串（`silverpalacegame.com` 且帶 `gacha`）的整段文字才送，一段一行。
@@ -140,7 +142,7 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
 ## 七、隱私與安全
 
 - 讀取程式只走訪遊戲套件的視窗，只送含抽卡網域的文字。其他 App 的畫面內容不離開讀取程式，也不寫入任何 log。
-- socket 只綁 `127.0.0.1`，有 token。讀到的網址照舊經過〈七〉網域判斷，且只做原樣 GET，不改參數、不重簽。
+- socket 只綁 `127.0.0.1`，雙向驗證（token 與 appToken，見〈四〉）。讀到的網址照舊經過〈七〉網域判斷，且只做原樣 GET，不改參數、不重簽。
 - log（Dart）只記：模式（常駐／備援）、連線耗時、退回原因、讀到網址的 pool_id。照既有規則經 `sanitizeUrl`／`sanitizeUid`。
 
 ## 八、log 命名
