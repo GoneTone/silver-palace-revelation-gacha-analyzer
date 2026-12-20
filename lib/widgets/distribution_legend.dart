@@ -284,26 +284,19 @@ class _RenderCompactLegendRow extends RenderBox
       _numbers.getMaxIntrinsicWidth(height);
 
   @override
-  double computeMinIntrinsicHeight(double width) =>
-      _intrinsicHeight(width, (child, w) => child.getMinIntrinsicHeight(w));
+  double computeMinIntrinsicHeight(double width) => _intrinsicHeight(width);
 
   @override
-  double computeMaxIntrinsicHeight(double width) =>
-      _intrinsicHeight(width, (child, w) => child.getMaxIntrinsicHeight(w));
+  double computeMaxIntrinsicHeight(double width) => _intrinsicHeight(width);
 
-  /// 以 [childHeight] 量寬度 [width] 下的列高，換行判斷與 [_arrange] 相同。
-  double _intrinsicHeight(
-    double width,
-    double Function(RenderBox child, double width) childHeight,
-  ) {
-    final numbersWidth = _numbers.getMaxIntrinsicWidth(double.infinity);
-    // 數字比整列寬時 layout 會讓它在整列寬內折行，高度也要用折行後的量。
-    final numbersHeight = childHeight(_numbers, math.min(numbersWidth, width));
-    final nameHeight = childHeight(_name, width);
-    return _fitsOneLine(width, numbersWidth)
-        ? math.max(nameHeight, numbersHeight)
-        : nameHeight + numbersHeight;
-  }
+  /// 寬度 [width] 下的列高：直接用 [_arrange] 的 dry layout，換行判斷與實際排版完全一致。
+  ///
+  /// 不用子元件的 intrinsic 寬度推算，因為 `Wrap` 回報的最大寬度不含 spacing，
+  /// 拿它判斷會以為數字要換行，估出比實際高的列，`IntrinsicHeight` 底下的卡片就多出空白。
+  double _intrinsicHeight(double width) => _arrange(
+    BoxConstraints(maxWidth: width),
+    ChildLayoutHelper.dryLayoutChild,
+  ).size.height;
 
   @override
   void paint(PaintingContext context, Offset offset) =>

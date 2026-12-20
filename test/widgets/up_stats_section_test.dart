@@ -207,4 +207,23 @@ void main() {
     final span = (title.textSpan! as TextSpan).children!.first as TextSpan;
     expect(span.style?.fontSize, 9);
   });
+
+  // 卡池頁、綜合頁的稀有度卡在 IntrinsicHeight 裡，估高比實際高時卡片底部會多出空白。
+  for (final width in [240.0, 320.0, 600.0]) {
+    testWidgets('intrinsic height matches the laid-out height at $width', (
+      tester,
+    ) async {
+      await _pump(
+        tester,
+        UpStatsSection(
+          upStats: _up([4, 3, 4, 2, 1, 1, 0, 0, 0, 0]),
+          showLimitedPoolNote: true,
+        ),
+        width: width,
+      );
+      final box = tester.renderObject<RenderBox>(find.byType(UpStatsSection));
+      expect(box.getMaxIntrinsicHeight(width), box.size.height);
+      expect(box.getMinIntrinsicHeight(width), box.size.height);
+    });
+  }
 }
