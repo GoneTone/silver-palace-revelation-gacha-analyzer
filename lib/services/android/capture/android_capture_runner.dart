@@ -99,6 +99,7 @@ class AndroidCaptureRunner {
     this.shellTimeout = const Duration(seconds: 15),
     this.restoreTimeout = const Duration(seconds: 45),
     this.onCancelRequested,
+    this.onRestoreSettled,
     Future<String?> Function()? apkPath,
     Future<ReaderLink> Function({
       required ShellExec exec,
@@ -141,6 +142,9 @@ class AndroidCaptureRunner {
 
   /// 玩家按下通知上的取消時呼叫。
   final void Function()? onCancelRequested;
+
+  /// 擷取停止時沒還原成功的代理，之後由 [retryRestore] 還原成功（並已關本機代理、停服務）時呼叫。
+  final void Function()? onRestoreSettled;
 
   /// 啟動本機代理的函式；參數是抽卡網域被擋下時的回呼。
   final Future<CaptureProxy> Function({void Function()? onGachaBlocked})
@@ -533,6 +537,7 @@ class _RunningCapture {
     }
     _log.info('proxy restore retry succeeded port=${_proxy?.port}');
     await _release();
+    _r.onRestoreSettled?.call();
     return true;
   }
 

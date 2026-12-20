@@ -51,6 +51,9 @@ final androidCaptureRunnerProvider = Provider<AndroidCaptureRunner>(
     httpClient: IOClient(HttpClient()..findProxy = (_) => 'DIRECT'),
     onCancelRequested: () =>
         ref.read(gachaRepositoryProvider.notifier).cancelCapture(),
+    // 例如前景服務被停掉後補還原成功：先前為了還原而保留的 shell 這時才能放掉。
+    onRestoreSettled: () =>
+        ref.read(gachaRepositoryProvider.notifier).releaseHeldShells(),
   ),
 );
 

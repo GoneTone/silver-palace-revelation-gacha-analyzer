@@ -183,12 +183,33 @@ void main() {
   testWidgets('later keeps the marker', (tester) async {
     await ProxyResidueStore.save(_residue);
     var called = false;
-    await _open(tester, (_) async => called = true);
+    // 還原成功會清標記（同真正的還原函式），所以標記還在才代表沒有還原。
+    await _open(tester, (_) async {
+      called = true;
+      await ProxyResidueStore.clear();
+      return true;
+    });
     await tester.tap(find.text('稍後'));
     await tester.pumpAndSettle();
     expect(find.text('上次擷取沒有正常結束'), findsNothing);
     expect(called, isFalse);
     expect(await ProxyResidueStore.load(), isNotNull);
+  });
+
+  testWidgets('a double tap on restore runs one restore', (tester) async {
+    var calls = 0;
+    final gate = Completer<bool>();
+    await _open(tester, (_) {
+      calls++;
+      return gate.future;
+    });
+    final restore = find.byType(FilledButton);
+    await tester.tap(restore);
+    await tester.tap(restore);
+    await tester.pump();
+    expect(calls, 1);
+    gate.complete(true);
+    await tester.pumpAndSettle();
   });
 
   for (final (name, size) in [

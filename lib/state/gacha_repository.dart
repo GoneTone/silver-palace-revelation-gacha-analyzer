@@ -29,6 +29,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_fetcher.d
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_storage.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/adb_pairing.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/android_capture.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_teardown.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/app_foreground.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/capture_collector.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_capture.dart';
@@ -172,6 +173,7 @@ class GachaRepository extends Notifier<GachaState> {
 
   @override
   GachaState build() {
+    _teardown = ref.read(androidTeardownQueueProvider);
     _bootstrapLoad();
     return const GachaState();
   }
@@ -738,7 +740,7 @@ class GachaRepository extends Notifier<GachaState> {
   /// 上一次還沒做完的背景收尾先等它做完。沒有自動讀取方式時改顯示原因，[retryLogAccess] 可以重新判斷。
   /// 拿到讀取方式後、開始擷取前，沒有遊戲內提示權限也還沒問過時先問一次（[overlayPromptSkip]、[overlayPromptReturned] 繼續）。
   /// 回傳的會話 `stop` 會先停擷取再 release（中斷連線、依規則關閉無線偵錯）；使用者取消或擷取中斷時停擷取照樣等它做完，
-  /// release 改在背景做、接到 [_androidTeardown]。沒啟動擷取就結束時整段收尾都在背景做，
+  /// release 改在背景做、接到 [AndroidTeardownQueue]。沒啟動擷取就結束時整段收尾都在背景做，
   /// 取消才不會卡在 root 授權視窗或第一輪啟動。
   Future<({CaptureSession session, String? game})?> _runAndroidWait({
     required Completer<bool> outcome,
@@ -755,7 +757,7 @@ class GachaRepository extends Notifier<GachaState> {
     var blockedLeftOn = false;
     StreamSubscription<bool>? healthSub;
     try {
-      final previous = _androidTeardown;
+      final previous = _teardown.pending;
       if (previous != null) {
         _androidLog.info('waiting for the previous android teardown');
         await Future.any<Object?>([previous, stop]);
@@ -774,7 +776,7 @@ class GachaRepository extends Notifier<GachaState> {
         if (first is! LogAccessOutcome) {
           _androidLog.info('log access resolve abandoned');
           // 晚到的結果也要 release，否則連線或打開的無線偵錯會留著。
-          _queueAndroidTeardown(
+          _teardown.add(
             resolving.then((late) async {
               if (late is LogAccessReady) await late.release();
             }),
@@ -935,23 +937,7 @@ class GachaRepository extends Notifier<GachaState> {
   /// 等背景還在做的 Android 收尾（停擷取、release）做完；沒有時立刻返回。
   ///
   /// 設定頁的設定與解除配對要先等它，否則晚到的 release 可能關掉剛為了配對打開的無線偵錯。
-  Future<void> waitAndroidTeardown() async => _androidTeardown;
-
-  /// 把背景收尾接到 [_androidTeardown] 後面（不取代還沒做完的前一段）；錯誤只記 warning，不讓下一次更新失敗。
-  void _queueAndroidTeardown(Future<void> teardown, String what) {
-    final chained = Future.wait<void>([
-      ?_androidTeardown,
-      teardown.catchError(
-        (Object e, StackTrace st) => _androidLog.warning('$what failed', e, st),
-      ),
-    ]);
-    _androidTeardown = chained;
-    unawaited(
-      chained.then((_) {
-        if (identical(_androidTeardown, chained)) _androidTeardown = null;
-      }),
-    );
-  }
+  Future<void> waitAndroidTeardown() async => _teardown.pending;
 
   /// 剛配對完、這次卻沒跑 Android 等待（已存 token 直接可用）時，關掉為了配對打開的無線偵錯；沒有權限關時讓完成畫面提示。
   ///
@@ -975,7 +961,7 @@ class GachaRepository extends Notifier<GachaState> {
     Future<bool> Function()? afterStop,
   }) {
     final run = _updateRun;
-    _queueAndroidTeardown(
+    _teardown.add(
       _stopWatchThenRelease(starting, ready, afterStop: afterStop).then((
         leftOn,
       ) {
@@ -1026,6 +1012,14 @@ class GachaRepository extends Notifier<GachaState> {
     return leftOn;
   }
 
+  /// 擷取結束後才補上的代理還原成功時（例如前景服務被停掉後執行器自己重試）呼叫：沒有更新在跑就 release 保留的 shell。
+  ///
+  /// 更新進行中不動：保留的 shell release 時可能關掉無線偵錯，擷取用的連線會斷；那時由該次更新收尾時處理。
+  void releaseHeldShells() {
+    if (_isUpdating) return;
+    _queueHeldShellsRelease();
+  }
+
   /// 已沒有待還原時把 [_heldShells] 的 release 排進背景收尾。
   ///
   /// 保留的 shell 多半已經斷線，release 可能卡住，所以不讓這次更新等它，每個最多等 [releaseBounded] 的上限。
@@ -1037,7 +1031,7 @@ class GachaRepository extends Notifier<GachaState> {
       'releasing shells held for a proxy restore count=${held.length}',
     );
     final run = _updateRun;
-    _queueAndroidTeardown(() async {
+    _teardown.add(() async {
       var leftOn = false;
       for (final r in held) {
         if (await releaseBounded(r)) leftOn = true;
@@ -1477,9 +1471,7 @@ class GachaRepository extends Notifier<GachaState> {
   bool _androidWaitRan = false;
 
   /// 還在背景做的 Android 收尾（停擷取、release）；下一次等待開始前先等它做完。
-  ///
-  /// root shell 與無線偵錯是共用的：下一次等待若搶先開始，晚到的 release 會關掉它剛拿到的 `su` 或剛打開的無線偵錯。
-  Future<void>? _androidTeardown;
+  late AndroidTeardownQueue _teardown;
 
   /// 代理還沒還原而先不 release 的 shell（下一次啟動擷取要靠它重試還原）。
   ///

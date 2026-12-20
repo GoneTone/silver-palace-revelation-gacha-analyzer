@@ -50,8 +50,9 @@ class _ProxyResidueDialogState extends ConsumerState<_ProxyResidueDialog> {
   /// 目前的畫面狀態。
   var _phase = _Phase.asking;
 
-  /// 用 shell 還原；成功就關閉，失敗改顯示提示與重試。
+  /// 用 shell 還原；成功就關閉，失敗改顯示提示與重試。還原中再次呼叫（同一幀內連點兩下，按鈕還沒停用）時忽略。
   Future<void> _restore() async {
+    if (_phase == _Phase.restoring) return;
     setState(() => _phase = _Phase.restoring);
     final ok = await ref.read(proxyResidueRestorerProvider)(widget.residue);
     if (!mounted) return;

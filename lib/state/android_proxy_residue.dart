@@ -5,6 +5,7 @@ import '../services/android/capture/capture_service_platform.dart';
 import '../services/android/capture/proxy_residue.dart';
 import '../services/android/capture/system_proxy.dart';
 import '../services/android/log_access_resolver.dart';
+import 'android_teardown.dart';
 import 'settings.dart';
 
 /// 啟動時檢查並還原代理殘留的記錄器。
@@ -66,6 +67,8 @@ Future<ProxyResidueCheck> checkProxyResidue(Ref ref) async {
         _log.info('proxy residue found port=${r.port} action=restored');
         return const ResidueRestored();
       }
+      // 不記讀回的值：可能是玩家自己設的代理位址。
+      _log.warning('proxy residue write did not take effect port=${r.port}');
     }
   } catch (e, st) {
     _log.warning('proxy residue check failed port=${r?.port}', e, st);
@@ -136,7 +139,20 @@ Future<bool> restoreProxyResidueWithShell(
     _log.warning('proxy residue restore failed port=${r.port}', e, st);
     return false;
   } finally {
-    // release 可能卡在斷線的無線偵錯上，對話框不能因此停在還原中。
-    if (ready != null) await releaseBounded(ready);
+    if (ready != null) {
+      // release 可能卡在斷線的無線偵錯上：對話框只等 releaseBounded 的上限，沒做完的照樣排在背景收尾裡，
+      // 下一次擷取與設定頁會先等它，晚到的 release 才不會關掉它們剛拿到的 shell。
+      final releasing = ready.release();
+      ref
+          .read(androidTeardownQueueProvider)
+          .add(releasing, 'proxy residue shell release');
+      await releaseBounded(
+        LogAccessReady(
+          exec: ready.exec,
+          method: ready.method,
+          release: () => releasing,
+        ),
+      );
+    }
   }
 }

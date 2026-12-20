@@ -319,6 +319,7 @@ class _Rig {
     Duration blockedBurst = const Duration(seconds: 5),
     Duration readingToastDelay = const Duration(milliseconds: 40),
     void Function()? onCancelRequested,
+    void Function()? onRestoreSettled,
     String? apkPath,
     Future<String?> Function()? apkPathFn,
     Future<ReaderLink> Function({
@@ -341,6 +342,7 @@ class _Rig {
       shellTimeout: shellTimeout,
       restoreTimeout: restoreTimeout,
       onCancelRequested: onCancelRequested,
+      onRestoreSettled: onRestoreSettled,
       apkPath: apkPathFn ?? () async => apkPath,
       openReader: openReader,
       startProxy: ({onGachaBlocked}) async {
@@ -1549,6 +1551,21 @@ void main() {
     await t.phone.monitorReached(3);
     await session.stop();
     expect(t.service.announces, isEmpty);
+  });
+
+  test('a pending restore that later succeeds reports it settled', () async {
+    var settled = 0;
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      onRestoreSettled: () => settled++,
+    );
+    final session = await t.start();
+    t.phone.ignorePut = true;
+    await session.stop();
+    expect(settled, 0);
+    t.phone.ignorePut = false;
+    expect(await t.runner.retryRestore(), isTrue);
+    expect(settled, 1);
   });
 
   test('restore pending re-arms onServiceStopped', () async {

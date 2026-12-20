@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logging/logging.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/flutter_adb_session.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/capture/capture_service_platform.dart';
@@ -13,6 +15,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_acc
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/log_access_resolver.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/android/root_shell.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/android_proxy_residue.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/state/android_teardown.dart';
 
 /// 回傳預先排好結果的 resolver 替身。
 class _FakeResolver extends LogAccessResolver {
@@ -69,16 +72,21 @@ void main() {
   /// 是否有 `WRITE_SECURE_SETTINGS`。
   var canWrite = true;
 
+  /// 為 true 時寫入回報成功卻沒有生效。
+  var writeIgnored = false;
+
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
     systemProxy = '127.0.0.1:40123';
     canWrite = true;
+    writeIgnored = false;
     messenger.setMockMethodCallHandler(channel, (call) async {
       switch (call.method) {
         case 'readGlobalProxy':
           return systemProxy;
         case 'writeGlobalProxy':
           if (!canWrite) return false;
+          if (writeIgnored) return true;
           systemProxy = (call.arguments as Map)['value'] as String?;
           return true;
       }
@@ -159,6 +167,34 @@ void main() {
     expect(await ProxyResidueStore.load(), isNotNull);
   });
 
+  test(
+    'a write that does not take effect is logged and asks for a shell',
+    () async {
+      final records = <LogRecord>[];
+      final level = Logger.root.level;
+      Logger.root.level = Level.ALL;
+      final sub = Logger.root.onRecord.listen(records.add);
+      addTearDown(() {
+        sub.cancel();
+        Logger.root.level = level;
+      });
+      await ProxyResidueStore.save(residue);
+      writeIgnored = true;
+      final c = container();
+      expect(
+        await c.read(proxyResidueCheckProvider.future),
+        isA<ResidueNeedsShell>(),
+      );
+      final messages = records.map((r) => r.message).toList();
+      expect(
+        messages,
+        contains('proxy residue write did not take effect port=40123'),
+      );
+      // 玩家自己設的代理位址不能寫進 log。
+      expect(messages.join('\n'), isNot(contains('1.2.3.4')));
+    },
+  );
+
   group('restore with a shell', () {
     /// 假手機 shell 與其收到的指令。
     final commands = <String>[];
@@ -194,6 +230,33 @@ void main() {
       expect(systemProxy, '1.2.3.4:8080');
       expect(await ProxyResidueStore.load(), isNull);
       expect(released, 1);
+    });
+
+    test('the shell release is queued into the android teardown', () async {
+      await ProxyResidueStore.save(residue);
+      final releasing = Completer<bool>();
+      final r = LogAccessReady(
+        exec: ready().exec,
+        method: LogAccessMethod.root,
+        release: () => releasing.future,
+      );
+      final c = container(
+        overrides: [
+          logAccessResolverProvider.overrideWithValue(_FakeResolver(r)),
+        ],
+      );
+      final restoring = c.read(proxyResidueRestorerProvider)(residue);
+      await pumpEventQueue();
+      final pending = c.read(androidTeardownQueueProvider).pending;
+      expect(pending, isNotNull);
+      var done = false;
+      unawaited(pending!.then((_) => done = true));
+      await pumpEventQueue();
+      expect(done, isFalse);
+      releasing.complete(false);
+      expect(await restoring, isTrue);
+      await pumpEventQueue();
+      expect(done, isTrue);
     });
 
     test('a throwing resolver returns false', () async {

@@ -830,10 +830,16 @@ void main() {
     });
 
     test('successful retry releases the shell and fetches', () async {
+      final fetch = fetcher;
+      fetcher = FakeGachaFetcher((cred) {
+        events.add('fetch');
+        return fetch.onFetch(cred);
+      });
       final (c, repo, ready, run) = await reachPending();
       await repo.retryRestore();
       await run;
-      expect(events, ['stop', 'retryRestore', 'release']);
+      expect(events.take(3), ['stop', 'retryRestore', 'release']);
+      expect(events.skip(3), [for (final _ in _allPools) 'fetch']);
       expect(ready.released, 1);
       expect(fetcher.fetchedPools, _allPools);
       expect(progressOf(c), isA<UpdateCompleted>());
@@ -1038,6 +1044,57 @@ void main() {
       expect(androidCapture.stops, 1);
       expect(ready.released, 0, reason: 'a later start needs a live shell');
     });
+
+    test(
+      'the held shell is released once the restore settles outside an update',
+      () async {
+        final held = _Ready();
+        resolver.results.add(held.outcome);
+        androidCapture
+          ..startError = const CaptureFailure(CaptureFailureKind.startFailed)
+          ..restorePending = true;
+        final (_, repo) = await setUpRepo();
+        await repo.update();
+        await repo.waitAndroidTeardown();
+        expect(held.released, 0);
+
+        // 例如前景服務被停掉後執行器自己重試還原成功。
+        androidCapture.restorePending = false;
+        repo.releaseHeldShells();
+        await repo.waitAndroidTeardown();
+        expect(held.released, 1);
+      },
+    );
+
+    test(
+      'a settled restore during an update leaves held shells to its teardown',
+      () async {
+        final held = _Ready();
+        final next = _Ready();
+        resolver.results
+          ..add(held.outcome)
+          ..add(next.outcome);
+        androidCapture
+          ..startError = const CaptureFailure(CaptureFailureKind.startFailed)
+          ..restorePending = true;
+        final (_, repo) = await setUpRepo();
+        await repo.update();
+        await repo.waitAndroidTeardown();
+        repo.clearProgress();
+        androidCapture
+          ..startError = null
+          ..restorePending = false;
+        final run = repo.update();
+        await waitUntil(() => androidCapture.starts == 2);
+        repo.releaseHeldShells();
+        await pumpEventQueue();
+        expect(held.released, 0, reason: 'the new capture is still running');
+        sendAllPools();
+        await run;
+        await repo.waitAndroidTeardown();
+        expect(held.released, 1);
+      },
+    );
 
     test('the held shell is released after a later successful start', () async {
       final held = _Ready(events: events);
