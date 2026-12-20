@@ -567,4 +567,4 @@ git commit -m "feat(share): show UP stats on the share image" -- lib/widgets/sha
    - 固定池畫面和改版前一樣。
 2. **Android 手機**（安裝、啟動前先問）：直向、橫向各看卡池頁、綜合頁、分享圖，確認不溢出、窄欄時比例換到下一行。結束後確認 `adb shell settings get global http_proxy` 是 `null`。
 3. 把 `kNonUpAlpha` 最後的值回填到下面這行，連同改動一起 commit（`docs(plan): record the final non-UP alpha`）：
-   - 非 UP 透明度最後的值：（待驗收後填）
+   - 非 UP 色最後的做法：不用透明度，改成同星級主題色往白色混 35%（`nonUpColor()`，`rank_palette.dart`）。Windows 驗收時 0.42 的半透明在深色卡底把金、紫都壓成灰褐，分不出星級；改深色會讓非 UP 看起來比 UP 重要，所以深淺主題都用「淡一階」。
