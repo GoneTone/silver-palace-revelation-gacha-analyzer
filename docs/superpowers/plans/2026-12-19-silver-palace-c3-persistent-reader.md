@@ -182,7 +182,7 @@
 **Files:**
 - Modify: `docs/superpowers/specs/2026-12-19-silver-palace-c3-persistent-reader-design.md` — append 「十三、實機驗收結果（日期）」.
 
-- [ ] **Step 1.** Ask the user, then build and install the debug apk on `SBAIOC583904X7L` and launch it.
+- [ ] **Step 1.** Ask the user, then build and install the debug apk on the phone (ASUS, Android 16) and launch it.
 - [ ] **Step 2.** Run spec 〈十一〉 items 1–8 with the user:
   - **Phone.** The user switches through all pools. Every 「已取得」 shows within 1 s. The App log has `reader connected`. Logcat has no `toast quota`.
   - **Emulator `wuwa_api33` with root.** Ask first.

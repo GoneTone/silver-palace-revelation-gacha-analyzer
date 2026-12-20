@@ -96,7 +96,7 @@ ASUS AI2501（Android 16）、國際服（`pd-release-asia-gacha.silverpalacegam
 
 ### C3 實機驗收（2026-12-19～20）
 
-手機 SBAIOC583904X7L（ASUS，Android 16），無線偵錯路徑，國際服。讀取速度與遊戲內提示的驗收另見 `2026-12-19-silver-palace-c3-persistent-reader-design.md` 第十三節與 `2026-12-19-silver-palace-c3-overlay-prompt-design.md` 第八節。
+手機（ASUS，Android 16），無線偵錯路徑，國際服。讀取速度與遊戲內提示的驗收另見 `2026-12-19-silver-palace-c3-persistent-reader-design.md` 第十三節與 `2026-12-19-silver-palace-c3-overlay-prompt-design.md` 第八節。
 
 | 項目 | 結果 |
 | --- | --- |

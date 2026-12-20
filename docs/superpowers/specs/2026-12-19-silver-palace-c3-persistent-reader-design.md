@@ -179,14 +179,14 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
 
 0. **可行性（計畫第一個任務，先於其他串接）**：
    - 用最小的讀取程式入口（連上讀畫面功能後回報、收到 stop 就結束），從 App 內實際啟動，手機與模擬器各一次：
-     - 手機 SBAIOC583904X7L 走無線偵錯；
+     - 手機（ASUS，Android 16）走無線偵錯；
      - 模擬器 `wuwa_api33` 走 root。
    - 確認三件事：
      - `CLASSPATH=<base.apk>` 找得到類別；
      - 連得回 App 的 loopback 連接埠；
      - 結束後 `ps` 看不到殘留程序。
    - debug 版通過即可往下做；release 版的 R8 keep 規則在第 7 項確認。
-1. **手機 SBAIOC583904X7L，無線偵錯路徑**：
+1. **手機（ASUS，Android 16），無線偵錯路徑**：
    - 5 個卡池依序切換，每個卡池「已取得」都在錯誤頁出現後 1 秒內跳出。
    - log 有 `reader connected`。
 2. **模擬器 `wuwa_api33`，root 路徑**：同上。也順便驗證 Android 13 上的反射介面。
