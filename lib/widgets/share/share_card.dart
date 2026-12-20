@@ -9,6 +9,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart
 import 'package:silver_palace_revelation_gacha_analyzer/models/share_image_options.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_pity.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/up_stats.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/five_star_collection.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/item_image_index.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/overview_sections.dart';
@@ -23,6 +24,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_leg
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/item_type_pie.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/rank_palette.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/rarity_pie.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_stats_section.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/five_star_overview.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/left_driven_equal_height.dart';
 
@@ -54,7 +56,11 @@ class _Section {
     required this.statLines,
     this.fiveStar = const [],
     this.timelineUpOnly = false,
+    this.upStats,
   });
+
+  /// 限時卡池的 UP 統計；非 null 時稀有度圓餅切段並在下方加 UP 統計區。
+  final UpStats? upStats;
 
   /// 時間軸目標稀有度的保底是否只在 UP 歸零（限時池），決定「現在」row 的文案。
   final bool timelineUpOnly;
@@ -178,6 +184,7 @@ class ShareCard extends StatelessWidget {
             ),
           ],
           fiveStar: buildFiveStarCollection(records, index: index),
+          upStats: upOnly ? computeUpStats(records) : null,
         ),
       ],
     );
@@ -210,6 +217,7 @@ class ShareCard extends StatelessWidget {
           timelineRank: s.timelineRank,
           timelineNowPulls: s.timelineNowPulls,
           isAcrossBanners: true,
+          upStats: s.upStats,
           statLines: [
             (l.statsTotal, '${s.stats.total}', null, _StatAccent.primary),
             (
@@ -501,6 +509,7 @@ class _SectionView extends StatelessWidget {
                   title: l.statsRarityDistribution,
                   pie: RarityPie(
                     stats: section.stats,
+                    upStats: section.upStats,
                     animationDuration: Duration.zero,
                   ),
                   legend: DistributionLegend(
@@ -508,8 +517,15 @@ class _SectionView extends StatelessWidget {
                       section.stats,
                       tokens,
                       l,
+                      upStats: section.upStats,
                     ),
                   ),
+                  footer: section.upStats == null
+                      ? null
+                      : UpStatsSection(
+                          upStats: section.upStats!,
+                          showLimitedPoolNote: section.isAcrossBanners,
+                        ),
                   tokens: tokens,
                 ),
                 const SizedBox(height: AppSpacing.m),
@@ -557,7 +573,11 @@ class _PieBox extends StatelessWidget {
     required this.pie,
     required this.legend,
     required this.tokens,
+    this.footer,
   });
+
+  /// 可選的底部內容（稀有度的 UP 統計區），接在圖例下方。
+  final Widget? footer;
 
   /// 卡片標題文字。
   final String title;
@@ -590,6 +610,7 @@ class _PieBox extends StatelessWidget {
           SizedBox(height: _kPieDiameterBox, child: pie),
           const SizedBox(height: AppSpacing.s),
           legend,
+          ?footer,
         ],
       ),
     );

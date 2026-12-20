@@ -18,6 +18,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_legend.dart
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/rarity_pie.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/left_driven_equal_height.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_card.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_stats_section.dart';
 import '../../helpers/gacha_record_helpers.dart';
 
 Future<ui.Image> _img() async {
@@ -156,7 +157,14 @@ void main() {
       );
       await _pump(t, card, container);
       expect(t.takeException(), isNull);
-      expect(find.text('UP'), findsNothing);
+      // 時間軸列不掛 UP 標籤；UP 統計區的圓環說明本來就有「UP」。
+      expect(
+        find.descendant(
+          of: find.byType(TimelineVertical),
+          matching: find.text('UP'),
+        ),
+        findsNothing,
+      );
       expect(
         find.textContaining(
           l.timelineNowSinceLast(l.rarityUpStar(l.rarityStar(5)), 5),
@@ -483,5 +491,74 @@ void main() {
         expect(widget.textDirection, TextDirection.ltr, reason: text);
       }
     }
+  });
+
+  group('UP stats', () {
+    /// 卡池模式分享圖；[upOnly] 為 true 表示限時池。
+    Future<ShareCard> bannerCard(
+      List<GachaRecord> records, {
+      bool upOnly = false,
+    }) async {
+      final l = await AppLocalizations.delegate.load(const Locale('zh'));
+      return ShareCard.banner(
+        l: l,
+        appVersion: '1.0.0',
+        appIcon: await _img(),
+        options: const ShareImageOptions(),
+        uid: '123456789',
+        updatedAt: DateTime(2026, 5, 18),
+        title: '限時劇目',
+        records: records,
+        targetRank: 5,
+        index: const ItemImageIndex.empty(),
+        upOnly: upOnly,
+      );
+    }
+
+    testWidgets('limited banner share shows UP stats without the pool note', (
+      t,
+    ) async {
+      await _pump(
+        t,
+        await bannerCard(recordsFromLevels([4, 2, 0, 3, 1, 0]), upOnly: true),
+        container,
+      );
+      expect(t.takeException(), isNull);
+      expect(find.byType(UpStatsSection), findsOneWidget);
+      expect(find.textContaining('只計限時卡池'), findsNothing);
+    });
+
+    testWidgets('standard banner share has no UP stats', (t) async {
+      await _pump(
+        t,
+        await bannerCard(recordsFromLevels([4, 2, 0, 3, 1, 0], pool: '1001')),
+        container,
+      );
+      expect(t.takeException(), isNull);
+      expect(find.byType(UpStatsSection), findsNothing);
+    });
+
+    testWidgets('overview share shows UP stats with the limited-pool note', (
+      t,
+    ) async {
+      final l = await AppLocalizations.delegate.load(const Locale('zh'));
+      final card = ShareCard.overview(
+        l: l,
+        appVersion: '1.0.0',
+        appIcon: await _img(),
+        options: const ShareImageOptions(),
+        uid: '123456789',
+        updatedAt: DateTime(2026, 5, 18),
+        banners: {
+          '2001': recordsFromLevels([4, 2, 0, 0]),
+          '1001': recordsFromLevels([3, 1], pool: '1001'),
+        },
+        index: const ItemImageIndex.empty(),
+      );
+      await _pump(t, card, container);
+      expect(t.takeException(), isNull);
+      expect(find.byType(UpStatsSection), findsOneWidget);
+      expect(find.textContaining('只計限時卡池，4 抽'), findsOneWidget);
+    });
   });
 }
