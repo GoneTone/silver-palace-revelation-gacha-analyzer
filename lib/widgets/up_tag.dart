@@ -5,11 +5,14 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/rank_palette.dar
 
 /// 名稱旁的「UP」膠囊標籤，標示當期 UP 的紀錄；顏色跟著該筆的稀有度。
 class UpTag extends StatelessWidget {
-  /// 建立 [UpTag]，[rank] 為該筆紀錄的星級。
-  const UpTag({super.key, required this.rank});
+  /// 建立 [UpTag]，[rank] 為該筆紀錄的星級，[label] 為標籤文字。
+  const UpTag({super.key, required this.rank, this.label = 'UP'});
 
   /// 該筆紀錄的星級，決定標籤顏色。
   final int rank;
+
+  /// 標籤文字；預設「UP」，UP 統計列用「5★ UP」這類星級加 UP。
+  final String label;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +24,7 @@ class UpTag extends StatelessWidget {
         borderRadius: BorderRadius.circular(99),
       ),
       child: Text(
-        'UP',
+        label,
         style: TextStyle(
           color: color,
           fontWeight: FontWeight.bold,

@@ -28,4 +28,16 @@ void main() {
     final (color, tokens) = await pumpTag(tester, 4);
     expect(color, tokens.fourStar);
   });
+
+  testWidgets('UP tag shows a custom label in the rank colour', (tester) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildDarkTheme(),
+        home: const Scaffold(body: UpTag(rank: 5, label: '5★ UP')),
+      ),
+    );
+    final text = tester.widget<Text>(find.text('5★ UP'));
+    final tokens = Theme.of(tester.element(find.byType(UpTag))).gacha;
+    expect(text.style?.color, tokens.fiveStar);
+  });
 }

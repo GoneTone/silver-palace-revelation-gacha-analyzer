@@ -297,7 +297,8 @@ class _RenderCompactLegendRow extends RenderBox
     double Function(RenderBox child, double width) childHeight,
   ) {
     final numbersWidth = _numbers.getMaxIntrinsicWidth(double.infinity);
-    final numbersHeight = childHeight(_numbers, numbersWidth);
+    // 數字比整列寬時 layout 會讓它在整列寬內折行，高度也要用折行後的量。
+    final numbersHeight = childHeight(_numbers, math.min(numbersWidth, width));
     final nameHeight = childHeight(_name, width);
     return _fitsOneLine(width, numbersWidth)
         ? math.max(nameHeight, numbersHeight)
