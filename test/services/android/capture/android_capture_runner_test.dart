@@ -1,7 +1,9 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -297,9 +299,6 @@ class _FakeReader implements ReaderLink {
     unawaited(controller.close());
     if (!closedCompleter.isCompleted) closedCompleter.complete();
   }
-
-  @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 /// 測試用的 APK 路徑。
@@ -1446,14 +1445,15 @@ void main() {
     final t = _Rig(
       client: MockClient((_) async => _ok()),
       pollInterval: const Duration(hours: 1),
-      readingToastDelay: const Duration(milliseconds: 200),
+      // 延遲留得夠長，忙碌的 CI 上讀取也一定落在延遲內。
+      readingToastDelay: const Duration(seconds: 1),
       rounds: [Uint8List(0), u],
     );
     final session = await t.start();
     await t.phone.monitorReached(1);
     t.blocked!();
     await session.credentials.first;
-    await Future<void>.delayed(const Duration(milliseconds: 300));
+    await Future<void>.delayed(const Duration(milliseconds: 1200));
     expect(t.service.announces, ['read:2001']);
     expect(t.service.announceVibrates, [true]);
     await session.stop();
@@ -1567,6 +1567,66 @@ void main() {
     expect(t.service.onServiceStopped, isNull);
   });
 
+  test('a service stop during a failing restore retries the restore', () async {
+    final t = _Rig(client: MockClient((_) async => _ok()));
+    final session = await t.start();
+    var restores = 0;
+    t.phone.intercept = (c) {
+      if (c == restoreProxyCommand(null)) {
+        restores++;
+        t.phone.ignorePut = restores == 1;
+        if (restores == 1) t.service.onServiceStopped?.call();
+      }
+      return null;
+    };
+    await session.stop();
+    await pumpEventQueue();
+    expect(restores, 2);
+    expect(t.phone.proxy, 'null');
+    expect(t.runner.restorePending, isFalse);
+    expect(t.proxies.single.closed, isTrue);
+    expect(t.service.updates, isEmpty);
+  });
+
+  test('a block while the monitor sleeps wakes it at once', () async {
+    final t = _Rig(
+      client: MockClient((_) async => _ok()),
+      pollInterval: const Duration(hours: 1),
+    );
+    final session = await t.start();
+    await t.phone.monitorReached(1);
+    // 等第一輪做完、迴圈進入睡眠，才走「叫醒睡眠中的迴圈」那條路。
+    await pumpEventQueue();
+    t.blocked!();
+    await t.phone.monitorReached(2).timeout(const Duration(seconds: 5));
+    await session.stop();
+  });
+
+  test('a redeem finishing after stop is logged as discarded', () async {
+    final records = _records('capture.monitor');
+    final requested = Completer<void>();
+    final release = Completer<http.Response>();
+    final t = _Rig(
+      client: MockClient((_) {
+        requested.complete();
+        return release.future;
+      }),
+      rounds: [
+        _dump([_url('t1')]),
+      ],
+    );
+    final session = await t.start();
+    await requested.future;
+    final stopping = session.stop();
+    await pumpEventQueue();
+    release.complete(_ok());
+    await stopping;
+    await pumpEventQueue();
+    final messages = records.map((r) => r.message);
+    expect(messages, contains('credential discarded after stop pool_id=2001'));
+    expect(messages, isNot(contains('credential captured pool_id=2001')));
+  });
+
   group('resident reader', () {
     /// 讓 runner 用 [reader] 當讀取程式的 rig。
     _Rig readerRig(
@@ -1629,7 +1689,7 @@ void main() {
           _dump([_url('t1')]),
         ],
       );
-      final records = _records('capture.android');
+      final records = _records('capture.reader');
       final killsAt = trackKills(t);
       final session = await t.start();
       await session.credentials.first;
@@ -1644,7 +1704,7 @@ void main() {
     });
 
     test('any launch exception falls back to the dump loop', () async {
-      final records = _records('capture.android');
+      final records = _records('capture.reader');
       final t = failingRig(
         StateError('bind failed'),
         rounds: [
@@ -1720,23 +1780,53 @@ void main() {
       await session.stop();
     });
 
-    test('reader mode gives up after the attempt cap', () async {
-      var gets = 0;
-      final reader = _FakeReader();
-      final t = readerRig(
-        reader,
-        client: MockClient((_) async {
-          gets++;
-          throw http.ClientException('network down');
-        }),
-      );
-      final session = await t.start();
-      reader.say(_url('t1'));
-      await Future<void>.delayed(const Duration(milliseconds: 200));
-      expect(gets, 3);
-      expect(t.service.announces, ['read:2001']);
-      await session.stop();
+    test('reader mode gives up after the attempt cap and stops retrying', () {
+      fakeAsync((async) {
+        var gets = 0;
+        final reader = _FakeReader();
+        final t = readerRig(
+          reader,
+          pollInterval: const Duration(seconds: 1),
+          client: MockClient((_) async {
+            gets++;
+            throw http.ClientException('network down');
+          }),
+        );
+        CaptureSession? session;
+        unawaited(t.start().then((s) => session = s));
+        async.flushMicrotasks();
+        reader.say(_url('t1'));
+        async.elapse(const Duration(seconds: 10));
+        expect(gets, 3);
+        expect(t.service.announces, ['read:2001']);
+        // 放棄後不能再排任何重試計時器（即使只是空轉）。
+        expect(async.pendingTimers, isEmpty);
+        unawaited(session!.stop());
+        async.flushMicrotasks();
+      });
     });
+
+    test(
+      'the same ticket in two texts is not attempted twice at once',
+      () async {
+        var gets = 0;
+        final reader = _FakeReader();
+        final t = readerRig(
+          reader,
+          pollInterval: const Duration(hours: 1),
+          client: MockClient((_) async {
+            gets++;
+            throw http.ClientException('network down');
+          }),
+        );
+        final session = await t.start();
+        reader.say(_url('t1'));
+        reader.say('另一段 ${_url('t1')}');
+        await pumpEventQueue(times: 50);
+        expect(gets, 1);
+        await session.stop();
+      },
+    );
 
     test('a redeem retry pending at halt is not executed', () async {
       var gets = 0;
@@ -1861,6 +1951,62 @@ void main() {
       expect(t.phone.events.where((e) => e == readerKillCommand), hasLength(2));
     });
 
+    test('stop during a hung reader startup does not wait for it', () async {
+      final entered = Completer<void>();
+      final t = _Rig(
+        client: MockClient((_) async => _ok()),
+        apkPath: _apk,
+        openReader: ({required exec, required apkPath}) {
+          entered.complete();
+          return Completer<ReaderLink>().future;
+        },
+      );
+      final session = await t.start();
+      await entered.future;
+      await session.stop().timeout(const Duration(seconds: 2));
+      expect(t.phone.monitorCalls, 0);
+      expect(t.phone.proxy, 'null');
+    });
+
+    test(
+      'a real reader link that connects but never gets ready falls back to dump',
+      () async {
+        final records = _records('capture.reader');
+        final t = _Rig(
+          client: MockClient((_) async => _ok()),
+          rounds: [
+            _dump([_url('t1')]),
+          ],
+          apkPath: _apk,
+          openReader: ({required exec, required apkPath}) => ReaderLink.open(
+            exec: exec,
+            apkPath: apkPath,
+            readyTimeout: const Duration(milliseconds: 300),
+          ),
+        );
+        t.phone.intercept = (c) {
+          if (!c.contains('CLASSPATH=')) return null;
+          final m = RegExp(r'ScreenReader (\d+) ([0-9a-f]+) ').firstMatch(c)!;
+          unawaited(() async {
+            final s = await Socket.connect(
+              InternetAddress.loopbackIPv4,
+              int.parse(m.group(1)!),
+            );
+            addTearDown(s.destroy);
+            s.write('hello ${m.group(2)}\n');
+          }());
+          return Uint8List(0);
+        };
+        final session = await t.start();
+        await session.credentials.first.timeout(const Duration(seconds: 5));
+        expect(
+          records.map((r) => r.message),
+          contains('reader fallback reason=timeout'),
+        );
+        await session.stop();
+      },
+    );
+
     test('the reader is stopped on capture stop', () async {
       final reader = _FakeReader();
       final t = readerRig(reader);
@@ -1873,7 +2019,7 @@ void main() {
     });
 
     test('apk path unavailable falls back to dump', () async {
-      final records = _records('capture.android');
+      final records = _records('capture.reader');
       final t = _Rig(
         client: MockClient((_) async => _ok()),
         rounds: [

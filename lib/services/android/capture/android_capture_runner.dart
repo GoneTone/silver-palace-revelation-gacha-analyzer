@@ -210,16 +210,21 @@ class AndroidCaptureRunner {
   }
 }
 
+/// 讓 [exec] 的每條指令最多等 [timeout]。
+ShellExec _withTimeout(ShellExec exec, Duration timeout) =>
+    (command) => exec(command).timeout(timeout);
+
+/// 退回 dump 前讓讀取程式先自己斷開讀畫面連線的時間；直接 pkill 的話，系統還沒收掉它的連線時第一次 dump 會失敗。
+const _readerKillGrace = Duration(milliseconds: 200);
+
 /// 一次進行中的擷取：持有要撤銷的資源與監看迴圈狀態。
 class _RunningCapture {
   /// 建立並綁定 [_r] 的設定與這次擷取用的 [exec]。
   _RunningCapture(this._r, ShellExec exec)
-    : _exec = ((command) => exec(command).timeout(_r.shellTimeout)),
-      _systemProxy = SystemProxyController(
-        (command) => exec(command).timeout(_r.shellTimeout),
-      ),
+    : _exec = _withTimeout(exec, _r.shellTimeout),
+      _systemProxy = SystemProxyController(_withTimeout(exec, _r.shellTimeout)),
       _restoreProxy = SystemProxyController(
-        (command) => exec(command).timeout(_r.restoreTimeout),
+        _withTimeout(exec, _r.restoreTimeout),
       );
 
   /// 套上 [AndroidCaptureRunner.shellTimeout] 的 shell 執行函式。
@@ -291,8 +296,8 @@ class _RunningCapture {
   /// 讀取程式是否仍在服務中；結束（斷線、停止）後不再排程或執行兌換重試。
   bool _readerActive = false;
 
-  /// 等待重新兌換的計時器；監看停止或退回 dump 時取消。
-  final _retryTimers = <Timer>{};
+  /// 等待重新兌換的計時器，key 為 ticket；監看停止或退回 dump 時取消。
+  final _retryTimers = <String, Timer>{};
 
   /// 喚醒迴圈睡眠的計時器與 completer。
   Timer? _sleepTimer;
@@ -312,7 +317,7 @@ class _RunningCapture {
   /// 等待顯示「讀取中」提示的計時器；null 表示沒有在等。
   Timer? _readingTimer;
 
-  /// 上一次顯示「讀取中」的時間與當時已提示的 ticket 數，用來避免同一個卡住的頁面重複提示。
+  /// 上一次顯示「讀取中」的時間，用來避免同一個卡住的頁面重複提示。
   DateTime? _readingShownAt;
 
   /// 上一次顯示「讀取中」時 [_announced] 的數量。
@@ -440,22 +445,35 @@ class _RunningCapture {
   Future<void> _stop() async {
     _halt();
     final service = _r.service;
+    // 較新的會話已接手服務時不動它的回呼。
+    final ownsService =
+        _serviceStarted &&
+        identical(service.onServiceStopped, _onServiceStopped);
     if (identical(service.onServiceStopped, _onServiceStopped)) {
       service.onServiceStopped = null;
     }
     if (identical(service.onCancelRequested, _onCancelRequested)) {
       service.onCancelRequested = null;
     }
+    // 還原最多要等 restoreTimeout；這段期間服務被系統或玩家停掉時先記下，還原失敗就立刻補還原。
+    var serviceStoppedDuringRestore = false;
+    if (ownsService) {
+      service.onServiceStopped = _onServiceStopped = () =>
+          serviceStoppedDuringRestore = true;
+    }
     // 不等進行中的兌換：它可能卡在網路上，代理要先還原。
     if (await _restore()) {
+      if (identical(service.onServiceStopped, _onServiceStopped)) {
+        service.onServiceStopped = null;
+      }
       await _release(keepNotice: _keepNotice);
     } else {
       _restorePending = true;
       _log.severe(
         'proxy restore failed, keeping local proxy and service running port=${_proxy?.port}',
       );
-      // 擷取已結束、取消也不會有作用：通知改成待還原並拿掉取消按鈕。
-      if (_serviceStarted) {
+      // 擷取已結束、取消也不會有作用：通知改成待還原並拿掉取消按鈕；服務已停掉就不必。
+      if (_serviceStarted && !serviceStoppedDuringRestore) {
         await service.update(
           title: _notice.restorePendingTitle,
           text: _notice.restorePendingText,
@@ -465,6 +483,10 @@ class _RunningCapture {
       // 服務之後被系統或玩家停掉時，補還原並收尾。
       service.onServiceStopped = _onServiceStopped = () =>
           unawaited(retryRestore());
+      if (serviceStoppedDuringRestore) {
+        _log.info('service stopped during the restore, retrying it');
+        unawaited(retryRestore());
+      }
       // apply 失敗時還沒有看門狗；代理已不是本機代理的話看門狗會立刻結束，補啟動無害。
       if (!_watchdogAttempted) await _startWatchdog();
     }
@@ -497,9 +519,7 @@ class _RunningCapture {
     if (!_restorePending) return true;
     final via = exec == null
         ? _restoreProxy
-        : SystemProxyController(
-            (command) => exec(command).timeout(_r.restoreTimeout),
-          );
+        : SystemProxyController(_withTimeout(exec, _r.restoreTimeout));
     if (!await _restore(via)) {
       _log.severe(
         'proxy restore retry failed port=${_proxy?.port} '
@@ -623,7 +643,7 @@ class _RunningCapture {
     await _killReader();
     if (_halted) return;
     final reason = await _readFromReader();
-    if (_halted) return;
+    if (reason == null || _halted) return;
     _readerLog.info('reader fallback reason=$reason');
     await _monitor();
   }
@@ -635,10 +655,11 @@ class _RunningCapture {
     } catch (_) {}
   }
 
-  /// 啟動讀取程式並處理它送來的文字，直到斷線或停止；回傳退回 dump 的原因。
+  /// 啟動讀取程式並處理它送來的文字，直到斷線或停止；回傳退回 dump 的原因，監看已停止時回 null。
   ///
   /// 讀取程式握著 UiAutomation 連線時 `uiautomator dump` 會失敗，所以離開前一定先關連線並 [_killReader]。
-  Future<String> _readFromReader() async {
+  /// 停止時讀取程式還在啟動也不等它（最多要等就緒逾時）；之後連上的話在背景關掉。
+  Future<String?> _readFromReader() async {
     final String? apkPath;
     try {
       apkPath = await _r._apkPath();
@@ -647,11 +668,19 @@ class _RunningCapture {
       return 'noApkPath';
     }
     if (apkPath == null) return 'noApkPath';
-    if (_halted) return 'halted';
+    if (_halted) return null;
     ReaderLink? link;
     try {
-      link = await _r._openReader(exec: _exec, apkPath: apkPath);
-      if (_halted) return 'halted';
+      final opening = _r._openReader(exec: _exec, apkPath: apkPath);
+      link = await Future.any<ReaderLink?>([
+        opening,
+        _haltSignal.future.then((_) => null),
+      ]);
+      if (link == null) {
+        unawaited(opening.then((l) => l.stop(), onError: (Object _) {}));
+        return null;
+      }
+      if (_halted) return null;
       return await _consume(link);
     } on ReaderUnavailable catch (e) {
       return e.reason;
@@ -661,6 +690,12 @@ class _RunningCapture {
       return 'launchFailed';
     } finally {
       await link?.stop();
+      if (!_halted) {
+        await Future.any([
+          Future<void>.delayed(_readerKillGrace),
+          _haltSignal.future,
+        ]);
+      }
       await _killReader();
     }
   }
@@ -690,7 +725,7 @@ class _RunningCapture {
 
   /// 取消所有等待中的兌換重試。
   void _cancelRetries() {
-    for (final timer in _retryTimers) {
+    for (final timer in _retryTimers.values) {
       timer.cancel();
     }
     _retryTimers.clear();
@@ -701,7 +736,13 @@ class _RunningCapture {
       _handleReaderUrls(redirectUrlsFromText(text));
 
   /// 兌換 [urls]；讀取程式每段文字只送一次，所以兌換失敗且未達上限的網址要自己排程重試（等同 dump 每輪重讀）。
+  ///
+  /// 已排了重試的 ticket 交給重試處理：同一個 ticket 出現在兩段文字（例如 text 與 contentDescription）時，不能連著兌換兩次。
   Future<void> _handleReaderUrls(List<String> urls) async {
+    urls = [
+      for (final url in urls)
+        if (!_retryTimers.containsKey(ticketOf(url))) url,
+    ];
     try {
       await _handleUrls(urls);
     } catch (e) {
@@ -713,15 +754,15 @@ class _RunningCapture {
       if (ticket == null || ticket.isEmpty || _redeemed.contains(ticket)) {
         continue;
       }
-      if ((_attempts[ticket] ?? 0) == 0) continue;
-      late final Timer timer;
-      timer = Timer(_r.pollInterval, () {
-        _retryTimers.remove(timer);
+      if ((_attempts[ticket] ?? 0) == 0 || _retryTimers.containsKey(ticket)) {
+        continue;
+      }
+      _retryTimers[ticket] = Timer(_r.pollInterval, () {
+        _retryTimers.remove(ticket);
         if (!_halted && _readerActive) {
           _enqueue(() => _handleReaderUrls([url]));
         }
       });
-      _retryTimers.add(timer);
     }
   }
 
@@ -754,7 +795,7 @@ class _RunningCapture {
 
   /// 在遊戲內提示讀到了 [poolId] 的網址；不在 [gachaTypes] 的卡池不提示。
   void _announce(String poolId) {
-    if (gachaTypes.every((t) => t.key != poolId)) return;
+    if (!gachaTypes.any((t) => t.key == poolId)) return;
     unawaited(_sendAnnounce(_notice.poolRead(poolId), poolId: poolId));
   }
 
@@ -857,8 +898,13 @@ class _RunningCapture {
       switch (result) {
         case Redeemed(:final credential):
           _redeemed.add(ticket);
-          _monitorLog.info('credential captured pool_id=$poolId');
-          if (!out.isClosed && !_halted) out.add(credential);
+          // 停止時不等進行中的兌換，晚到的結果不再交出去。
+          if (out.isClosed || _halted) {
+            _monitorLog.info('credential discarded after stop pool_id=$poolId');
+          } else {
+            _monitorLog.info('credential captured pool_id=$poolId');
+            out.add(credential);
+          }
         case RedeemRejected(:final status, :final resultCode):
           _redeemed.add(ticket);
           _monitorLog.warning(
