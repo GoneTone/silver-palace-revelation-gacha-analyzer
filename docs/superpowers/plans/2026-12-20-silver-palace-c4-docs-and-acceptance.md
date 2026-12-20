@@ -375,11 +375,16 @@ git commit -m "docs(privacy): describe the Android capture, its permissions and 
 
 > ## Play Console 一次性申報
 >
-> 第一次上傳含 Android 擷取功能的版本前，到 Play Console「應用程式內容 → 前景服務權限」申報 `specialUse`（`CaptureService`）：
+> target Android 14 以上的 App 用到哪些前景服務類型都要申報。配對用的 `shortService`（`AdbPairingService`）沒有自己的權限，鳴潮版、原神版也沒申報過；擷取用的 `specialUse`（`CaptureService`，權限 `FOREGROUND_SERVICE_SPECIAL_USE`）要申報。
 >
-> - 用途說明：照 manifest 的 `PROPERTY_SPECIAL_USE_FGS_SUBTYPE`（只在玩家按「更新資料」後執行，在本機轉送連線、不解密，讀取玩家自己的遊戲內破幕紀錄頁網址，結束後還原代理）。
-> - 示範影片：從按「更新資料」、切到遊戲依序切換卡池，到回到 App 抓取完成，全程錄影。影片不可露出 UID。
-> - 申報通過前，含擷取功能的版本可能無法送審或推出。
+> 第一次上傳含 Android 擷取功能的版本前，到 Play Console「監控與改善 → 應用程式內容」（新版介面是「監控與改善 → 政策和計畫 → 應用程式內容」）的「前景服務權限」申報 `specialUse`，要填：
+>
+> 1. 功能說明：照 manifest 的 `PROPERTY_SPECIAL_USE_FGS_SUBTYPE`（只在玩家按「更新資料」後執行，在本機轉送連線、不解密，讀取玩家自己的遊戲內破幕紀錄頁網址，結束後還原代理）。
+> 2. 工作被系統延後或中斷時對使用者的影響：擷取中斷時，玩家切到遊戲期間讀不到網址、抓不到紀錄，手機的系統代理也要等 App 還原。
+> 3. 示範影片連結：從按「更新資料」、切到遊戲依序切換卡池，到回到 App 抓取完成，全程錄影。影片不可露出 UID。
+> 4. 用途分類：選單裡沒有合適的就自己填。
+>
+> Play 會審查申報內容，影片或說明和實際行為對不上會被退回。
 
 - [ ] **Step 2: 驗證**
 
