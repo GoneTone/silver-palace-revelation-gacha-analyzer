@@ -64,6 +64,25 @@ void main() {
     expect(en.match('Doctor', 'Motif')!.id, 11041003);
   });
 
+  test('a motive without a type name does not block the title fallback', () {
+    // 網站某件動機缺類型時 typeName 是空字串，類型空白的紀錄仍要能靠稱號對到角色。
+    final c = LangCatalog(
+      lang: 'en',
+      fetchedAt: DateTime.utc(2026),
+      byId: {
+        1: (
+          name: 'Firtho',
+          kind: kItemKindCharacter,
+          typeName: 'Character',
+          iconUrl: '',
+        ),
+        2: (name: 'M', kind: kItemKindWeapon, typeName: '', iconUrl: ''),
+      },
+      titleIds: const {'Doctor': 1},
+    );
+    expect(c.match('Doctor', '')!.id, 1);
+  });
+
   test('uses typeName only to break ties', () {
     final c = LangCatalog(
       lang: 'en',

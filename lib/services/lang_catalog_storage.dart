@@ -33,7 +33,8 @@ class LangCatalog {
   }) : _idsByName = _idsByNameFrom(byId),
        _weaponTypeNames = {
          for (final e in byId.values)
-           if (e.kind == kItemKindWeapon) e.typeName,
+           // 網站缺類型的動機 typeName 是空字串，不能讓類型空白的紀錄因此全都不走稱號。
+           if (e.kind == kItemKindWeapon && e.typeName.isNotEmpty) e.typeName,
        };
 
   /// App 語言碼。
