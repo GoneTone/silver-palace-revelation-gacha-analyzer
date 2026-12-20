@@ -1,51 +1,46 @@
 # Android 移植筆記（踩雷與處理方式）
 
-鳴潮版移植 Android 時實際踩到的問題、原因和處理方式，給之後原神版（`genshin_impact_wish_gacha_analyzer`）實作時參考。兩個專案架構相同（Flutter＋FVM、Windows 原生、Rust 攔截 helper、Riverpod），大部分內容可以直接套用。
+白銀之城破幕卡池分析 Android 版實際踩到的問題、原因和處理方式。本專案從鳴潮版複製而來，建置、版面、雲端同步、Play、廣告等章節沿自鳴潮版移植 Android 時的紀錄；取得紀錄的章節（一、六、十五）是白銀之城自己的做法。
 
-- 總體設計：`docs/superpowers/specs/2026-11-05-android-support-roadmap-design.md`
-- 這份筆記會隨每個子專案完成持續更新。
-- 標示說明：**通用**＝兩個專案都會遇到；**鳴潮限定**＝和遊戲本身有關，原神要另外驗證。
+- 沿自鳴潮版的日期、機型與數據，標成「（鳴潮版實測，YYYY-MM-DD）」，不是在白銀之城量的。
+- 鳴潮版的設計文件只在鳴潮版 repo（`wuthering-waves-convene-gacha-analyzer` 的 `docs/superpowers/`），本 repo 沒有複製。
+- 白銀之城取得紀錄的設計：`docs/superpowers/specs/2026-12-18-silver-palace-c-android-capture-design.md`；實機調查：`docs/白銀之城抽卡紀錄調查.md`〈手機版（Android）〉。
 
 ---
 
 ## 一、取得紀錄（憑證）的方式
 
-### 1. 攔截在 Android 上不可行（通用）
+### 1. 攔截在 Android 上不可行
 
-遊戲的 WebView 不信任使用者自己安裝的 CA，沒有 root 就沒辦法 MITM。PC 版的攔截做法要整條換掉。
+遊戲的 WebView 不信任使用者自己安裝的 CA，沒有 root 就沒辦法 MITM。PC 版的攔截做法要整條換掉。白銀之城也一樣，而且手機版不會在 log 或 logcat 留下網址，VPN 也只看得到網域，見調查文件〈手機版〉。
 
-### 2. 讀 log 可行，關鍵在權限（通用）
+### 2. 選擇性代理＋讀錯誤頁網址
 
-Android 11 起，一般 App 不能讀其他 App 的 `Android/data`；Android 13 也封掉了透過系統檔案選擇器（SAF）授權的路。所以 App 要用更高的權限去讀：
+App 在手機上跑一個本機轉送代理，暫時把系統代理指向它。代理只拒絕連到抽卡網域（`*-gacha.silverpalacegame.com`）的 `CONNECT`，其他連線原樣轉送、不解密。遊戲的 WebView 因此顯示「網頁無法使用」，錯誤頁上帶著完整的 redirect 網址；ticket 因為請求被擋而沒被遊戲用掉，App 原樣兌換就能拿到 token（C 規格〈三〉〈五〉）。
 
-| 方式 | 適用情境 | 實作 |
-|---|---|---|
-| root | 有 root 的手機 | 整次更新只開一個常駐 `su`（`Process.start('su')`），指令從 stdin 送進去，用隨機結束標記切出輸出；**不要每條指令都 `su -c`**（見第 20 節「root」）。不用 Wi-Fi、不用配對 |
-| 無線偵錯自我配對 | Android 11 以上、有 Wi-Fi | `flutter_adb`（純 Dart、BSD-3）配對 `127.0.0.1` 後取得 `uid=2000(shell)` |
-| 直接讀 | Android 10 以下（權限流程已在 API 28／29 模擬器驗證；實際讀到遊戲 log 尚未驗證） | 宣告 `READ_EXTERNAL_STORAGE`（`maxSdkVersion="29"`）並加上 `requestLegacyExternalStorage`；永久拒絕的處理見第 20 節 |
-| 手動輸入 | 都不行的時候 | 兩個平台共用：貼上網址（可整段貼上，例如飛航模式複製的錯誤訊息）或選擇 `Client.log` 檔案（見第 19、20 節） |
+改系統代理與讀畫面都要比一般 App 高的權限，依序嘗試：
 
-實作上依序嘗試：上次成功的方式 → root → 直接讀（API ≤ 29）→ 無線偵錯（API ≥ 30），成功的方式記在設定（`logAccessMethod`）。讀檔統一透過 `ClientLogSource`（`LocalFileLogSource`／`ShellLogSource`），輪詢、解碼和比對網址的程式在電腦版、root、無線偵錯共用。
+| 方式 | 適用情境 | 怎麼拿到 shell | 代理的設定與還原 | 讀錯誤頁 |
+|---|---|---|---|---|
+| root | 有 root 的裝置 | 整次擷取只開一個常駐 `su`，指令從 stdin 送進去，用隨機結束標記切出輸出；**不要每條指令都 `su -c`**（見 #20「root」） | `su` 執行 `settings put global http_proxy` 設定與還原；App 被殺時由看門狗還原 | 常駐讀取程式以 root 身分執行 |
+| 無線偵錯自我配對 | Android 11 以上、有 Wi‑Fi | `flutter_adb`（純 Dart、BSD-3）配對 `127.0.0.1` 後取得 `uid=2000(shell)` | shell 執行 `settings put global http_proxy` 設定與還原；服務結束時代理若仍指向本機，Kotlin 以 `WRITE_SECURE_SETTINGS` 補還原；App 被殺時由看門狗還原 | 常駐讀取程式以 shell 身分執行 |
+
+- 判斷順序是 root → 無線偵錯（C 規格〈六〉）。Android 10 以下且沒有 root 的裝置不支援：沒有無線偵錯，鳴潮版的「直接讀檔」與手動輸入在白銀之城都不適用。
+- 常駐讀取程式用 `app_process` 啟動，以 UiAutomation 讀遊戲視窗，見 #51 之後的〈十五〉。
 
 **無線偵錯的實測重點（ASUS、Android 16）：**
-- 配對碼的視窗一離開設定頁就會關閉。第一次配對要用分割畫面，或做一個類似 Shizuku 的「在通知欄輸入配對碼」。**通知欄輸入已實測可行**，做法見第 19 節。
+- 配對碼的視窗一離開設定頁就會關閉。第一次配對要用分割畫面，或做一個類似 Shizuku 的「在通知欄輸入配對碼」。**通知欄輸入已實測可行**，做法見 #19。
 - Wi-Fi 一斷，無線偵錯會在 2 秒內被系統關掉；連回同一個 Wi-Fi 也**不會**自動恢復，而且連線埠會換。
 - 金鑰會保留，**不需要重新配對**，只要找到新的連線埠重新連線。
-- **一鍵恢復**：第一次拿到 shell 時，執行 `pm grant <自己的套件名> android.permission.WRITE_SECURE_SETTINGS`（manifest 要宣告這個權限，並加上 `tools:ignore="ProtectedPermissions"`）。之後 App 自己寫 `Settings.Global` 的 `adb_wifi_enabled=1` 打開無線偵錯，再用 `NsdManager` 找 `_adb-tls-connect._tcp` 的連線埠。實測從 Wi-Fi 斷線、App 冷啟動到拿到 shell 只要 1.2 秒。
+- **一鍵恢復**：第一次拿到 shell 時，執行 `pm grant <自己的套件名> android.permission.WRITE_SECURE_SETTINGS`（manifest 要宣告這個權限，並加上 `tools:ignore="ProtectedPermissions"`）。之後 App 自己寫 `Settings.Global` 的 `adb_wifi_enabled=1` 打開無線偵錯，再用 `NsdManager` 找 `_adb-tls-connect._tcp` 的連線埠。實測從 Wi-Fi 斷線、App 冷啟動到拿到 shell 只要 1.2 秒（鳴潮版實測，2026-11-06）。
 - NSD 可能會找到同一個 Wi-Fi 上**其他手機**的無線偵錯，要比對 IP 是不是本機。
 - 完全沒有 Wi-Fi 時做不到：系統會立刻把 `adb_wifi_enabled` 改回 0。
 - 參考實作 Ascent（4o3F/Ascent）是 AGPL，MIT 專案**不能抄它的程式碼**，只能參考公開的做法。
 
-**Google Play 的風險**：政策沒有明文規定。Play 上已經有同類的自我配對 ADB 工具在架，但讀取特定遊戲的 log 有可能被歸類為「存取其他 App」。要做好事前揭露，送審時也要附上審核說明。
-
-### 3. 鳴潮的 log 位置和格式（鳴潮限定）
-
-- 路徑：`/sdcard/Android/data/<套件>/files/UE4Game/Client/Client/Saved/Logs/Client.log`，會輪替成 `Client-backup-*.log`。套件依版本不同（Google Play 版 `com.kurogame.wutheringwaves.global`、Galaxy Store 版 `com.kurogame.wutheringwaves.samsung`），見 #52。
-- XOR 混淆**和 PC 版完全相同**（`b ^ ((b & 1) != 0 ? 0xA5 : 0xEF)`），解碼和解析的程式碼可以直接共用。
-- 喚取 URL 也會出現在 logcat（tag `KUROSDK`），格式和 PC 版一樣，只差 `platform=Android`。
-- **原神要另外查**：原神 Android 版的 log 或 WebView 快取位置、是否有混淆。
-- 要在 manifest 的 `<queries>` 宣告遊戲套件，Android 11 以上才查得到它是否已安裝、才能從 App 開啟遊戲。已知版本逐一宣告，另外宣告有桌面圖示的 App（MAIN／LAUNCHER intent）用開頭比對沒見過的版本，見 #52。原神版要換成原神的套件名稱。
-- 解析 log 的正規表示式若需要非 ASCII 或控制字元，一律寫成跳脫序列（例如 `[^\x00-\x7F]`），不要直接放原始位元組，否則 git 會把整個檔案當成二進位，無法 diff。原神版共用這段解碼程式時也要注意。
+**Google Play 的風險**：
+- 自我配對 ADB：政策沒有明文規定，Play 上已經有同類工具在架，但仍要做好事前揭露（設定頁的說明卡），送審時附上審核說明。
+- 擷取期間的前景服務是 `specialUse`，第一次上架含擷取的版本前要在 Play Console 申報並附示範影片，步驟見 `docs/release.md`〈Play Console 一次性申報〉。
+- 遊戲內提示要「顯示在其他應用程式上層」權限，玩家可以不開，不開時改用震動與快顯訊息。
 
 ---
 
@@ -191,11 +186,11 @@ encore API 回傳的圖片網址變成 `https://api-v2.encore.moe/api/resource/.
 
 ---
 
-## 六、取得紀錄的實作細節（子專案 2）
+## 六、無線偵錯與 shell 的實作細節
 
-設計：`docs/superpowers/specs/2026-11-06-android-credential-capture-design.md`。
+這一章的配對、shell 與 root 做法沿自鳴潮版（設計在鳴潮版 repo 的 `docs/superpowers/specs/2026-11-06-android-credential-capture-design.md`），白銀之城的擷取直接沿用；擷取本身的細節見〈十五〉。
 
-### 19. 無線偵錯配對與一鍵恢復的實測結果（通用，2026-11-06，ASUS Android 16）
+### 19. 無線偵錯配對與一鍵恢復的實測結果（鳴潮版實測，2026-11-06，ASUS Android 16）
 
 **直接跳到「無線偵錯」頁**
 - 系統設定沒有公開「無線偵錯」頁的 Activity。但快速設定磚長按的入口可以用：送 `android.service.quicksettings.action.QS_TILE_PREFERENCES`，**只指定套件 `com.android.settings`、不要寫死類別**（接這個 action 的 Activity 各版本名稱不同：Android 13 是 `Settings$DevelopmentSettingsDashboardActivity`，ASUS Android 16 是 `Settings$DevelopmentSettingsActivity`；系統介面處理磚長按時也是只指定套件），並帶 `Intent.EXTRA_COMPONENT_NAME = com.android.settings/.development.qstile.DevelopmentTiles$WirelessDebugging`，就會直接開「無線偵錯」頁。這不是公開保證的介面，其他廠牌要另外驗證。
@@ -216,29 +211,18 @@ encore API 回傳的圖片網址變成 `https://api-v2.encore.moe/api/resource/.
 - 首次連上 shell 後執行 `pm grant <套件> android.permission.WRITE_SECURE_SETTINGS`。**重開機後授權仍在**；無線偵錯會被系統關掉，但 App 可以自己再打開，約 2.2 秒拿到 shell。
 - **NSD 會回傳已關閉的舊連接埠**：無線偵錯重新開啟後連接埠會換，NSD 結果裡舊的記錄還在，而且常排在前面，連過去會 `Connection refused`。要收集約 2 秒內的所有結果，逐一嘗試連線。
 - **緊接著開下一個 shell 串流會失敗**：前一個串流剛結束就立刻開下一個，`flutter_adb` 偶爾回 `Stream open failed or refused by remote peer`，稍等再開就正常。指令要排隊執行，失敗時延遲重試一次。實機上連上後的第一條指令常卡滿 10 秒才失敗，所以每條指令前都補足 250 ms 間隔，比事後重試快得多。
-- 鳴潮的 `Client.log` 實測將近 10 MB（電腦版一次遊玩可到 20 MB），透過 shell 讀時要只讀需要的部分（`stat -c %s` 加 `head -c 48 | md5sum` 一條指令取長度與檔頭識別，`tail -c +N | head -c M` 取範圍）。讀檔本身很快（手機上讀 2 MB 只要 15～44 ms），慢的是經由無線偵錯傳回 App：每 2 MB 約 3.7 秒。所以一律由新到舊讀，網址在最後面時不用等全部讀完，見 #51。
-- **讀不到長度不能當成 0**：指令寫成 `s=$(stat -c %s '<路徑>' 2>/dev/null) && echo ... || echo 0`（完整指令見 #51），檔案不存在時由指令自己印 0；輸出是空的或看不懂時要當成這次輪詢失敗（`ShellLogSource.probe` 直接 `int.parse`）。若一律當成 0，會被判斷成 log 輪替，從頭重讀整個近 10 MB 的檔案。
 
-**飛航模式取得網址（鳴潮限定，原神要另外驗證）**
-- 這是 WuWa Tracker 教學提供的 Android 手動方式。開飛航模式後進「喚取記錄」，頁面只顯示載入失敗，但長按可以全選複製出看不見的文字，內容是整段錯誤訊息（「網頁無法使用...無法載入位於 <網址> 的網頁...」），裡面有完整網址。
-- 所以手動輸入欄位要能從整段文字裡找出網址，不能要求玩家只貼網址。
-
-**WuWa Tracker 的其他方式（參考）**
-- Android：上傳 `Client.log`（由網站解碼）、使用 Ascent App（原理同我們的無線偵錯）。
-- Windows：執行從 GitHub 下載腳本的 PowerShell 指令，或上傳 `Client.log`。我們的 App 能直接讀檔，不需要叫使用者執行外部腳本。
-
-### 20. 實作後在實機與模擬器才發現的問題（通用，2026-11-06）
+### 20. 實作後在實機與模擬器才發現的問題（鳴潮版實測，2026-11-06 起）
 
 **權限與系統限制**
 - **要宣告 `ACCESS_NETWORK_STATE`**：沒宣告時 `ConnectivityManager.getNetworkCapabilities` 會丟 SecurityException，判斷 Wi-Fi 的程式回 false，結果被誤判成「沒連 Wi-Fi」。
 - **背景 App 的網路會被擋（`APP_BACKGROUND`）**：玩家還在遊戲裡時 App 就讀到網址，此時立刻抓資料會直接 `Failed host lookup`。要等玩家切回本 App（`AppLifecycleListener` 的 resume）才開始抓，等待時畫面提示「請回到本 App」。
-- **儲存權限被「不要再詢問」後，再要求也不會跳視窗**（Android 10 以下的直接讀檔）：玩家按「重新授權」時被拒、且 `shouldShowRequestPermissionRationale` 為 false，就改開本 App 的系統設定頁（`ACTION_APPLICATION_DETAILS_SETTINGS`）。**回到 App 時的自動重試只能檢查權限、不能再要求**，否則永久拒絕時每次回來都會再被送去設定頁，玩家連「取消」都按不到。
 - **能自動開關的裝置被收回 `WRITE_SECURE_SETTINGS` 後，下次連上會自動補回**（連上 shell 時順便 `pm grant`）。設定頁的配對狀態要在每次讀取結束後重讀，否則開著的設定頁會一直顯示「需手動開啟」。
 - **解除配對只能刪掉本機金鑰**：系統「已配對的裝置」清單裡的紀錄 shell 刪不掉，會留著（不影響使用，重新配對也正常）。沒有公開的指令或 API 能刪；`service call adb <編號>` 依交易編號呼叫隱藏介面，編號會隨系統版本變，**不採用**。所以解除配對後改用對話框說明（保留原本「已收回權限／連不上、權限還沒收回」的訊息，再補一段「清單裡還留著這筆、點它即可刪除」），附「前往無線偵錯」按鈕，讓玩家自己刪（2026-11-09）。解除配對連不上時，權限還在，App 仍要把剛為了解除配對打開的無線偵錯關回去。
-- **開始設定前就開著的無線偵錯，設定完不要關**（2026-11-09 實機發現）：設定完成會自動跑一次更新，原本一律當成「App 打開的」用完就關，連玩家本來就開著的也被關掉。改成按「開始設定」（或「重試授權」）時先讀一次開關記下來，本來就開著的維持開啟，照引導才打開的照舊關掉。設定完自動進入「等待喚取記錄」是設計如此（完成後直接更新一次）。
-- **配對名稱不能有空格**：顯示在「已配對的裝置」的名稱，系統讀到空白就截斷。2026-11-09 從 `wuwa-gacha` 改成 `wuwa-convene-analyzer`；只影響之後的新配對（金鑰的儲存位置沒變，舊配對照樣能用，但清單裡仍顯示舊名，對話框寫的是新名，只有改名前配對過的內測機會對不上）。
+- **開始設定前就開著的無線偵錯，設定完不要關**（2026-11-09 實機發現）：設定完成會自動跑一次更新，原本一律當成「App 打開的」用完就關，連玩家本來就開著的也被關掉。改成按「開始設定」（或「重試授權」）時先讀一次開關記下來，本來就開著的維持開啟，照引導才打開的照舊關掉。設定完自動進入擷取的等待畫面是設計如此（完成後直接更新一次）。
+- **配對名稱不能有空格**：顯示在「已配對的裝置」的名稱，系統讀到空白就截斷。白銀之城用 `silver-palace-revelation-analyzer`（`flutter_adb_session.dart` 的 `keyName`）。改名只影響之後的新配對：金鑰的儲存位置沒變，舊配對照樣能用，但清單裡仍顯示舊名（鳴潮版 2026-11-09 改過一次名，改名前配對過的內測機清單與對話框對不上）。
 - **換到沒允許過的 Wi‑Fi，無線偵錯會被系統擋下**：App 寫入 `adb_wifi_enabled=1` 後，系統立刻改回 0，並跳出「要允許透過這個網路執行無線偵錯嗎？」。玩家按允許前什麼都連不上，所以打開後要約 0.5 秒讀回開關：變回 0 就是這個情況，要提示玩家按允許，而不是說「配對失效、請重新配對」。按允許後是**系統**把開關打開的，重試時不能當成玩家原本就開著，用完要關回去，否則之後每次都會留著。玩家按「取消」也會回到本 App；這時若自動重試，系統視窗會馬上再跳出來，變成關不掉的迴圈。所以只有在開關已經被打開（玩家按了允許）時才自動重試，另外提供「重試」按鈕。
-- **重開機後系統會自己恢復無線偵錯（ASUS Android 16 實測）**：重開機前是開的，開機完成時讀到 0，解鎖後幾秒內就自動變回 1，不必開 App。所以開機後第一次更新時 App 看到它已經開著，照「原本開著就保留」的規則處理是對的。
+- **重開機後系統會自己恢復無線偵錯（鳴潮版實測，ASUS Android 16）**：重開機前是開的，開機完成時讀到 0，解鎖後幾秒內就自動變回 1，不必開 App。所以開機後第一次更新時 App 看到它已經開著，照「原本開著就保留」的規則處理是對的。
 - **沒有 Wi‑Fi 時從通知欄打開 Wi‑Fi 也會自動繼續**：收起通知欄會觸發 Flutter 的 resume，自動重試就會接上，不一定要切出 App 再回來。
 - **取消後要等進行中的輪詢停下來才釋放**：先收掉監看再釋放的話，還在讀的輪詢失敗後會自己重連，把剛關掉的無線偵錯又打開，或在 root 時再開一個 `su`、再跳一次授權。改成等監看結束再釋放，已關閉的 shell 連線與 `su` session 也一律拒絕重連、重開（只有 `verify()` 可以開新的 `su`）。
 
@@ -246,8 +230,8 @@ encore API 回傳的圖片網址變成 `https://api-v2.encore.moe/api/resource/.
 - **root 時每條指令都 `su -c` 會讓 root 工具每秒跳一次授權提示**：改成整次更新只開一個常駐 `su`，指令從 stdin 送進去，以隨機結束標記切出每條指令的輸出。
 - **Google APIs 模擬器內建的 `su`（`4750 root:shell`）一般 App 用不了**：SELinux 連 `stat` 都擋，`File('/system/xbin/su').exists()` 回 false，所以會直接略過 root，不會白等授權逾時。要實測真正的 root 讀取，得用 Magisk root 過的裝置或模擬器（例如 rootAVD）。
 - **root 授權被拒要說出原因**：有 `su` 但 verify 失敗時（拒絕或倒數結束），結果要帶旗標，等待畫面多一行說明，請玩家到 root 工具的「超級使用者」頁允許本 App。實測：拒絕後出現說明，到 Magisk 改成允許、回到 App，自動重試就改用 root 讀到了。
-- **讀 `su` 輸出不能每批都從頭掃**：大檔會分成很多批送來，每批都把整個緩衝區合併再找結束標記會變成平方時間（8 MB 約 20 秒）。只在「上一批結尾＋這一批」裡找，找到完整標記行才合併一次。
-- **Magisk 實測（rootAVD 修補的 API 33 模擬器）**：整次更新只跳一次 Magisk 授權，監看沿用同一個 `su`，讀到命中後關閉 session，各卡池抓取正常。Magisk 授權提示約 10 秒倒數，逾時視同拒絕並記成 `policy=1`（拒絕），之後不會再問；要重測得先清掉授權（Magisk App 的「超級使用者」頁，或 `magisk --sqlite "DELETE FROM policies"`）。
+- **讀 `su` 輸出不能每批都從頭掃**：大量輸出會分成很多批送來，每批都把整個緩衝區合併再找結束標記會變成平方時間（8 MB 約 20 秒）。只在「上一批結尾＋這一批」裡找，找到完整標記行才合併一次。
+- **Magisk 實測（rootAVD 修補的 API 33 模擬器）**：整次更新只跳一次 Magisk 授權，同一個 `su` 用到底，結束後關閉 session（鳴潮版實測；白銀之城的 root 實測見 C 規格〈三〉）。Magisk 授權提示約 10 秒倒數，逾時視同拒絕並記成 `policy=1`（拒絕），之後不會再問；要重測得先清掉授權（Magisk App 的「超級使用者」頁，或 `magisk --sqlite "DELETE FROM policies"`）。
 
 **配對與輸入**
 - **注音輸入法會把組字中的注音一起送進 RemoteInput**：配對碼只保留數字（`filter { it.isDigit() }`）。
@@ -255,26 +239,24 @@ encore API 回傳的圖片網址變成 `https://api-v2.encore.moe/api/resource/.
 - **橫幅通知幾秒就收起**：玩家來不及點「配對」時要從通知欄拉下來找；教學文字寫「從螢幕頂端往下拉」是對的。
 - **配對結果通知：點了不消失、也不會彈出**（2026-11-09 發現）：成功通知原本是拿前景服務那則（同一個 ID）換內容，所以（1）它被系統標成前景服務通知，點擊不會自動收起；（2）實機上也沒有跳出橫幅（真正原因後來查明是勿擾，見下一點）。第一次只加 `setAutoCancel` 並在發出後立刻 `stopForeground(DETACH)`，實機仍不消失：發通知與脫離前景在系統裡是非同步處理的，順序不可靠。最後改成和逾時通知一樣：**先結束服務（`stopForeground(REMOVE)`＋`stopSelf`），再用另一個 ID 發結果通知**（`setContentIntent`＋`setAutoCancel(true)`），成功、App 已關閉、逾時三種結果共用 `finishWith()`；前景服務的 ID 只給進行中的通知。原本成功後多等 4 秒才結束服務，文件沒有原因，拿掉了。模擬器（API 36）實際配對驗證：結果通知旗標只有 `AUTO_CANCEL`、服務已結束，點擊後 App 到前景、通知數歸零。原則：會點開 App 的通知不能和前景服務共用 ID。
   - **改了 ID 之後成功通知還是不彈出：是勿擾模式，不是通知欄**（rc.7、rc.8 實機）。手機一直開著勿擾（只允許重要的打擾，政策含 `SUPPRESSED_EFFECT_PEEK`），`dumpsys notification` 的勿擾紀錄顯示配對碼（4201）與成功（4202）**兩則都被攔下**（`intercepted ... !priority`）。配對碼照樣跳出，是因為 SystemUI 的 `NotificationEntry.isExemptFromDndVisualSuppression()` 讓前景服務的通知（`isFgsOrUij()`）不受勿擾「不跳出」限制；成功通知不是前景服務，就只進清單。這是玩家自己選的勿擾行為，不改（掛回前景服務又會變回點了不消失）。中間曾誤判成「發出時通知欄還開著」而加了 1.5 秒延遲（rc.8），查明後已還原；判斷前要先看 `settings get global zen_mode` 與勿擾紀錄，別只看時間線。模擬器（API 36，沒開勿擾）錄影：送出配對碼後收起通知欄，成功通知會以橫幅跳出，約 2 秒後被系統「無線偵錯已連線」蓋掉；模擬器送出後通知欄**不會自己收起**，開著時結果只進清單，要用 `cmd statusbar collapse` 收起。
-- **輸入法的自動校正會改網址**：手動輸入欄位要設 `keyboardType: TextInputType.url`、`autocorrect: false`、`enableSuggestions: false`，否則 `&lang=` 會被改成 `&Lang=`，網址就失效了。
 
 **版面**
 - 手機橫向時對話框高度只剩約 390，等待畫面放不下，`AppDialog` 要開 `scrollable: true`。
-- 英文標題很長（「Can't read convene history automatically」），標題列 `Row` 裡的文字要包 `Flexible` 才會換行。
+- 英文標題很長，標題列 `Row` 裡的文字要包 `Flexible` 才會換行。
 
-**流程（2026-11-09 從 Play 全新安裝後發現）**
-- **判斷完讀取方式前，不要顯示「開啟鳴潮」**。原本按下更新就顯示等待畫面與「開啟鳴潮」，同時在背景判斷能不能自動讀取；全新安裝第一次讀加密儲存區（確認有沒有配對金鑰）要產生金鑰，約 2 秒，玩家已經按下按鈕進遊戲，畫面才換成「無法自動讀取，請設定」，要切回來設定再切回去。改成等待狀態多一個 `checkingLogAccess`：判斷中只顯示「正在準備讀取遊戲 log 檔...」（原本叫「正在確認讀取方式...」，但已設定好的玩家每次更新都會看到它，實際上只是在連線，2026-11-10 改名）、進度條與「取消」（不放說明文字和手動輸入，判斷完的兩個畫面都有手動輸入），判斷完才換成「開啟鳴潮」或原因＋「設定讀取方式」；按「重試」重新判斷時也先回到判斷中。代價是已配對的玩家要等連線完成（約 1～3 秒）才看到「開啟鳴潮」，但連線前本來就還沒開始讀記錄。
+**流程（鳴潮版 2026-11-09 從 Play 全新安裝後發現）**
+- **判斷完讀取方式前，不要顯示「開啟白銀之城」**。原本按下更新就顯示等待畫面與開啟遊戲的按鈕，同時在背景判斷能不能自動讀取；全新安裝第一次讀加密儲存區（確認有沒有配對金鑰）要產生金鑰，約 2 秒，玩家已經按下按鈕進遊戲，畫面才換成「尚未設定自動擷取」，要切回來設定再切回去。改成等待狀態多一個 `checkingLogAccess`：判斷中只顯示「正在準備擷取...」（`progressCheckingLogAccess`）、進度條與「取消」，判斷完才換成「開啟白銀之城」或原因＋「設定自動擷取」；按「重試」重新判斷時也先回到判斷中。代價是已配對的玩家要等連線完成（約 1～3 秒）才看到「開啟白銀之城」，但連線前本來就還沒開始擷取。
 
 ### 21. 用 adb 測試的小技巧（通用）
 
 - **Git Bash 會把 `/sdcard/...` 轉成 Windows 路徑**：送給 `adb shell`、`adb push` 的裝置路徑前要先 `export MSYS_NO_PATHCONV=1`。
-- **假的 `Client.log`**：鳴潮的混淆規則是明文位元組為偶數就 XOR `0xA5`、奇數就 XOR `0xEF`，用這個規則就能自己產生測試檔。推到 `/sdcard/Android/data/<遊戲套件>/files/UE4Game/Client/Client/Saved/Logs/Client.log`，再用 `cat hit.log >> Client.log` 模擬遊戲寫入新網址。
 - **`adb shell input text` 會受輸入法影響**：注音輸入法下數字會變成注音符號，要先切到數字鍵盤再點按鍵。`&` 在裝置 shell 的雙引號內不需要跳脫，加了 `\` 會被原樣輸入。
 - **ROG 手機閒置時可能自動進入「鎖定觸控模式」**，要雙指上滑才能解除，adb 做不到，需要人工操作。
 - **Android 13 模擬器要用 `-gpu host` 啟動**：用 `swiftshader_indirect`（即使加 `-feature -Vulkan`）時，一打開 Flutter App 模擬器就會 Segmentation fault；API 28／29 沒有這個問題。
 - **用 `settings put global development_settings_enabled 1` 開開發人員選項不完整**：設定 App 不會啟用開發人員選項相關的頁面，直接跳轉會找不到 Activity。測試時要用正規方式（連點版本號碼 7 次）。值和頁面不一致時，連點版本號碼只會提示「你已經是開發人員」、不會修正；要先 `settings put ... 0` 再連點 7 次才會恢復。
 - **測試「偵測不到開發人員選項」的流程**：`settings put global development_settings_enabled 0` 即可，設定 App 之後會把開發人員選項的頁面一併停用（跟真的關掉一樣）。
 
-**開發人員選項的偵測**（2026-11-19）
+**開發人員選項的偵測**（鳴潮版，2026-11-19）
 - 讀 `Settings.Global.DEVELOPMENT_SETTINGS_ENABLED` 的原始字串，跟 AOSP 設定 App 一樣「不是 0 就算開啟」，讀到的值會記進 log（`capture.android`）。
 - 有玩家回報 vivo X200 FE（OriginOS 7、Android 17）連點版本號碼後系統提示「已顯示開發人員選項入口，無需進行此操作」，App 卻一直停在步驟 1。**原因是開發人員選項最上方的總開關被關掉了，但入口還留在設定選單裡**：vivo 的入口和總開關是分開的，這時系統確實認定開發人員選項沒開（App 讀到的值是對的），連點版本號碼也只會說入口已顯示、不會打開總開關。玩家手動打開總開關後就能配對。原生 Android 關掉總開關時入口會一起消失，再連點 7 次就能恢復，所以原本的教學沒寫到這種情況。
 - 偵測照舊以系統的值為準（原生 Android 上會自動跳下一步）。玩家回到 App 仍偵測不到時，步驟 1 多一段提示：如果系統說已經是開發人員（或入口已顯示），代表總開關被關掉了，請到「開發人員選項」打開最上方的開關，並附「前往開發人員選項」按鈕。曾考慮過讓玩家略過檢查，但讀到的值是對的，略過只會在「前往無線偵錯」時被系統擋下（頁面打開就關掉），所以沒有採用。總開關關著時，vivo 上這顆按鈕能不能打開開發人員選項頁未驗證；打不開的話玩家也能照提示自己找到。
@@ -855,74 +837,62 @@ encore API 回傳的圖片網址變成 `https://api-v2.encore.moe/api/resource/.
 - **validator 對小型模板報「MediaView not used for main image or video asset」**：正式 ID 回了影片素材（測試 ID 的 Flood-It／Google Ads 不會）。Google 官方小型模板版面本來就沒有 MediaView（`gnt_small_template_view.xml` 只有 icon），AdMob 論壇的 Google 顧問回覆「MediaView is required to render the main video or image asset」、影片廣告不會投到小於 120dp 的 MediaView，並說 validator 只在測試廣告出現；沒提到政策處分，這個爭議在論壇上沒有結論。實際影響推測是位置 1 拿不到影片廣告、填充率較低。使用者決定維持小型模板（2026-11-10）。
 - **正式版關閉 validator**（2026-11-10，rc.13 起）：登記成 AdMob 測試裝置的內測手機，從 Play 安裝的正式版也拿到測試廣告，validator 會一直彈出、擋住觸控。官方做法是在 `<application>` 加 `<meta-data android:name="com.google.android.gms.ads.flag.NATIVE_AD_DEBUGGER_ENABLED" android:value="false" />`；放在 `android/app/src/release/AndroidManifest.xml`，只有正式版合併，除錯／profile 版保留以便開發時抓排版問題。validator 只出現在測試廣告，不影響一般玩家與投放。確認方式：`build/app/intermediates/merged_manifest/release/.../AndroidManifest.xml` 有這行、debug 的沒有；rc.13 參數的正式版在模擬器匯入資料後原生廣告照常載入、沒有彈出。
 
-## 十五、讀取喚取記錄網址
+## 十五、擷取的實作細節
 
-### 51. 遊戲更新後卡在等待開啟記錄頁：由新到舊讀、用檔案識別判斷換檔（通用，2026-11-10）
+白銀之城的擷取（〈一〉#2）在實作與實機驗收時踩到的坑。結論寫在這裡，完整過程見 C 規格〈三〉、常駐讀取器規格與懸浮提示規格。
 
-**症狀**：兩位內測玩家按更新後進遊戲，遊戲還要先下載更新；更新完開記錄頁、回到 App，畫面一直停在「等待在遊戲中開啟喚取記錄頁...」，沒有錯誤也沒有抓取。更新完再跑一次整個流程就正常。
+### 51. 只擋抽卡網域的 `CONNECT`，不能整台斷網
 
-**不是逾時，也不是 App 被關掉**：等待沒有上限；App 被關掉的話等待畫面會消失，不會停在原本的訊息。每條 shell 指令最多等 20 秒，失敗會重連，連不上畫面會改成「連線中斷」。
+2026-12-18 實測：系統代理指向不存在的連接埠時，錯誤頁一樣會出現、網址也讀得到，但兌換到的 token 是空字串，網址裡的 `ticket` 是空的。遊戲是向 `login.elementagames.com`（okhttp，會照系統代理走）申請 ticket，整台斷網時 ticket 根本拿不到。所以代理要照常轉送所有連線，只拒絕連到 `*-gacha.silverpalacegame.com` 的 `CONNECT`（C 規格〈三〉第 4 輪、〈七〉）。
 
-**模擬器重現**（Android 16 模擬器、除錯版、無線偵錯）：在遊戲 log 路徑放 10 MB 的舊檔（XOR 編碼，同 `encodeClientLog`），按更新後 App 記下起點 10 MB；按 Home 讓 App 到背景，把 log 換成 60 MB 的新檔、網址放在最後一行，再叫回 App。舊做法要 **96 秒**才抓到，中間畫面完全沒變化。原因：
+- 只比對網域，不解密，也不改動、不重簽 redirect 網址；兌換時原樣 `GET`、不跟隨跳轉。
+- 錯誤頁會把網址裡的 `&reg`、`&times` 顯示成 `®`、`×`，讀到後要還原。
 
-- **照順序讀完所有積壓才讀得到網址**：玩家在遊戲裡時 App 被凍結（Android 14 以後背景 App 很快會被凍結，見 #19），回來後從上次位置往後每秒讀 2 MB，網址在最後面。傳輸是瓶頸，每 2 MB 約 3.7 秒。
-- **新檔比舊檔長時沒發現換過檔**：只看「檔案變短」判斷換檔，新檔從舊長度往後讀，log 裡也沒有 `client log rotated`。這次網址在最後沒漏，但網址若落在新檔的前段就會漏掉。
+### 52. 看門狗要先 `trap '' HUP`
 
-**修法**（Android 與電腦版共用 `PollingClientLogWatch`，兩邊一起改）：
+App 擷取中被強制停止時，由 shell 啟動的看門狗負責把系統代理還原。App 走 ADB 舊版 `shell:` 服務，指令結束時 adbd 會對背景行程送 SIGHUP，只用 `setsid` 的看門狗一啟動就被收掉。指令外層先 `trap '' HUP` 才存活（C 規格〈三〉C1、〈九〉）。看門狗的指令內容由 `system_proxy.dart` 產生，有單元測試鎖住。
 
-1. **用檔案識別判斷換檔**：`ClientLogSource.probe()` 一次回傳長度與識別，識別是前 48 位元組的檔頭（遊戲每個新檔開頭都是精確到秒的 `Log file open, [2026.11.05-18.04.55]`，電腦版與 Android 實機的檔案都確認過）。本機檔案（電腦版、Android 10 以下直接讀）直接用檔頭；shell 來源在同一條指令裡取長度與檔頭的 MD5：`s=$(stat -c %s '<路徑>' 2>/dev/null) && echo "$s $(head -c 48 '<路徑>' | md5sum)" || echo 0`，不多連一次手機。識別讀不到或檔案短於 48 位元組時為 null，**代表無法判斷，不是換檔**，只退回用「變短」判斷。
-   - **不能用 inode**（第一版用 `stat -c '%s %i'`，2026-11-11 改掉）：模擬器上是自己用 `mv` 模擬換檔，inode 才會變。ASUS 實機（Android 16）讓遊戲自己換檔：重開遊戲前 `Client.log` inode 207725；重開後新的 `Client.log` **還是 207725**（開檔時間 20.19.59 → 09.56.52、7.4 MB → 3.0 MB），舊內容改名的 `Client-backup-*.log` 反而是新的 28378。推測遊戲是先複製成 backup、刪掉原檔、再開新檔，檔案系統把剛釋放的 inode 給了新檔。
-2. **一律由新到舊讀**（`scanClientLogBackward`，原本的「往後讀」寫法已合併掉）：每 2 MB 一段，先讀最後一段，找到最新的網址就停；沒找到才往前一段一段補讀，所以不會漏。平常每秒只多一點內容，一段就讀完；積壓超過一段時才會記 `backlog` log。只掃完整的行：區間結尾還沒換行的那行留給下一輪（可能還在寫，避免接受被截斷的網址），跨段的行會接起來再掃，有測試鎖住。
-3. **log**：`client log backlog bytes=... reading newest first`、`client log backlog scanned ms= hit=`、`client log rotated length= by=shrink|identity`。之後看玩家匯出的 log 就能知道是不是這類問題。
+### 53. 監看指令要丟掉 `dumpsys` 的 stderr
 
-**結果**（同一套模擬器步驟，當時用 inode 版）：回到 App 後 **2 秒**抓到網址（`rotated by=identity`，第一段就命中）。
+`dumpsys ... | grep -m1` 在 grep 找到後提早結束時，`dumpsys` 會印 `Broken pipe`。ADB 舊版 `shell:` 服務會把 stderr 混進輸出，讓錯誤頁解析失敗，所以要 `2>/dev/null`（調查文件〈手機版〉C1 結果）。
 
-**試過但拿掉的做法：按更新時先找 log 裡現成的網址**（3a49857 加入、2026-11-10 移除）：順序原本是「帳號存的網址 → log 裡最新的網址 → 請玩家開記錄頁」，log 裡的網址先抓第一個卡池確認能用才採用。模擬器實測可行（網址在最後一段時約 2.2 秒找到，不用進遊戲；最後 4 MB 沒有網址時「開啟鳴潮」會晚約 4.3 秒出現）。使用者決定拿掉，**一律請玩家開記錄頁，只有帳號存的網址還有效時例外**：log 裡的網址可能屬於遊戲目前登入的另一個帳號，不該在玩家沒操作的情況下更新別的帳號。帳號存的網址本來就依帳號分開（`<UID>.cred.json`），只拿目前選的帳號那份。
+### 54. 用常駐讀取程式讀錯誤頁，不用 `uiautomator dump`
 
-**限制**：兩位玩家的實際 log 還沒拿到，60 MB 是假設的更新 log 大小；實機只驗過「重開遊戲」的換檔，遊戲更新時的換檔方式要等下次更新確認；同一秒內換兩次檔檔頭會一樣，只能靠「變短」判斷。
+`uiautomator dump` 每次要 2～3 秒，玩家常常已經切到下一個卡池。改成用 `app_process` 啟動常駐的讀取程式（`ScreenReader.java`），以 UiAutomation 監看遊戲視窗（常駐讀取器規格第五節）：
 
-### 52. 不同商店的鳴潮版本：用套件名稱開頭偵測、可以選版本（通用，2026-11-11）
+- 收到遊戲套件的無障礙事件就讀一次，沒有事件時每 500 ms 讀一次，兩次讀取之間至少隔 50 ms（`MIN_REREAD_MS`）。從擋下連線到遊戲畫面跳出「已取得」約 0.05～0.15 秒。
+- 只走訪套件名稱以遊戲前綴開頭的視窗，只送出含抽卡網域的整段文字；其他 App 的畫面內容不離開讀取程式，畫面文字不寫 log。
+- App 與讀取程式連線時雙向驗證：讀取程式先送 `hello <token>`，App 回 `ack <appToken>`，讀取程式 3 秒內沒收到正確的 ack 就結束、不送任何畫面文字。手機上的其他 App 無法冒充任何一方送假網址。
+- 讀取程式無法使用時（啟動失敗、反射找不到、連線中斷等），退回 `uiautomator dump`，原因記在 `capture.reader` 的 `reader fallback reason=…`。
+- 要先呼叫 `Looper.prepareMainLooper()`，否則 `UiAutomation` 的回呼拿到 null Looper 會閃退。
+- `pkill` 的比對字串寫成 `'[t]w.reh.silverpalace.gacha.reader.ScreenReader'`：adbd 用 `sh -c "<指令>"` 執行，那個 shell 的命令列含有原字串，直接比對會連自己一起殺掉。
+- 讀取程式還在執行時 `uiautomator dump` 會失敗（`already registered`），退回前要先停掉讀取程式。
+- R8 要保住 `ScreenReader` 與 `main(String[])`，release 版才能用 `app_process` 找到它。
 
-**症狀**：一位玩家從 Galaxy Store 安裝鳴潮，等待畫面沒有「開啟鳴潮」，也一直抓不到網址。他的 log 每次都是 `client log watch started source=adb offset=0`：App 讀的是 Google Play 版的路徑，那個檔案不存在。無線偵錯本身正常。
+### 55. 遊戲內提示用懸浮視窗，不用快顯訊息
 
-**原因**：Galaxy Store 版是另一個 App，套件名稱是 `com.kurogame.wutheringwaves.samsung`，Google Play 版是 `com.kurogame.wutheringwaves.global`。App 原本只認 Google Play 版：manifest 的 `<queries>`、Kotlin 的 `GAME_PACKAGE`、Dart 的 log 路徑都寫死。
+讀到一個卡池原本用快顯訊息（Toast）提示「已取得」，但 Android 12 起，**背景 App** 的快顯訊息有數量上限（約 20 秒內 3 則、42 秒內 5 則），連讀 4 個卡池時第 4 則會被系統丟棄（`above allowed toast quota ... blocked and discarded`）。震動也不能單獨依靠：勿擾、震動關閉、遊戲模式下都不會震。所以改成 App 自己畫在遊戲上的懸浮提示（懸浮提示規格）：
 
-**查到的版本**（2026-11-11 網路查詢）：
+- 需要「顯示在其他應用程式上層」權限，放在設定流程的第 3 步，玩家可以略過；沒開時退回快顯訊息與震動。
+- 權限頁的名稱各廠牌不同（Google 版系統設定是「顯示在其他應用程式上層」，ASUS 是「重疊顯示於其他應用程式上方」），說明文字不寫名稱，只請玩家在打開的清單裡找到本 App。
+- 懸浮視窗不可取得焦點、點擊會穿透，讀取程式與 `uiautomator dump` 仍然看得到下面的遊戲視窗。
+- 勿擾模式下懸浮提示照常出現，只是不震動（C 規格〈三〉C3 表）。
 
-| 套件名稱 | 版本 | 支援 |
-|---|---|---|
-| `com.kurogame.wutheringwaves.global` | 國際服：Google Play、官網 APK、QooApp、APKPure 都是這個 | ✅ |
-| `com.kurogame.wutheringwaves.samsung` | 國際服：Galaxy Store | ✅ |
-| `com.kurogame.mingchao` | 國服 | ❌ 伺服器和網址網域不同 |
+### 56. 遊戲套件用開頭比對，不寫死
 
-Huawei AppGallery、OPPO、vivo、小米、OneStore 沒有查到國際服版本。
+`lib/services/android/silver_palace_game_package.dart` 是單一來源：套件名稱開頭 `com.elementagames.silverpalace`，已知版本只有 Google Play 版 `com.elementagames.silverpalace.google`。
 
-**做法**：
-1. **偵測**：`wuwa_game_package.dart` 是單一來源（開頭、已知版本、log 路徑、排序）。Kotlin `installedGames` 回傳「有桌面圖示且套件名稱是 `com.kurogame.wutheringwaves` 或以它加 `.` 開頭」的 App，加上已知版本裡有裝的。manifest 的 `<queries>` 逐一宣告已知版本，再加 MAIN／LAUNCHER intent。**不用 `QUERY_ALL_PACKAGES`**（Play 只准檔案管理、防毒這類 App 用）。Kotlin 只回傳比對到的套件，其他已安裝的 App 不會離開 Kotlin。
-2. **先找遊戲再決定讀取方式**（`LogAccessResolver._pickGame`）：沒裝就不跳 root 授權、也不打開無線偵錯。查詢失敗（channel 出錯，Dart 端回 null）**不能當成沒裝**，退回 Google Play 版照舊讀取。
-3. **多個版本**：只裝一個時直接用它，不管之前選過什麼；裝了多個時用記住的選擇（`AppSettings.gamePackage`，只存本機，不參與雲端同步），沒選過或選的已經移除就請玩家選。選版本、找不到遊戲都是 `LogAccessUnavailable` 的新值，沿用原本「重新判斷」的流程（回到前景會自動重新偵測）。選版本這一步還沒試過讀取方式，所以 `requestPermissions` 要留給選完後那一次，否則 Android 10 以下永遠不會問儲存權限。
-4. **等待畫面**：找不到遊戲時只說「這台裝置上找不到國際服鳴潮」，不列出商店（偵測是用套件名稱開頭，列出固定的商店反而會跟實際行為不一致），「重新偵測」「前往 Google Play」並排，再加手動輸入；選版本畫面把所有版本並排列出（沒見過的版本顯示套件名稱，太窄時換行）；裝了多個版本時，「開啟鳴潮」旁多一顆「⇄ 鳴潮版本：…」按鈕（tooltip「切換版本」），點了就切換。按鈕都並排是因為橫向時直排會把手動輸入擠出可見範圍（要捲動才看得到），版面測試用 `hitTestable` 鎖住手動輸入在橫向一定看得到。切換會清掉記住的選擇、結束這次更新再重新開始（`switchGameVersion` 等這次更新真的結束才重新開始；連線中斷時進行中的讀取要等逾時才停，只等固定秒數會被防重入擋掉而沒有重新開始）。
-5. **套件名稱會組進 shell 指令的路徑**：只接受 `^com\.kurogame\.wutheringwaves(\.[A-Za-z0-9_]+)*$`；Kotlin 的 `launchGame` 也只開這個開頭的套件。
-6. **路徑猜錯時自己留線索**：shell 來源建立時跑一次 `[ -e <log> ] || find <data>/files -maxdepth 6 -name '*.log' | head`，log 不在預期位置就記 `client log missing game=... found=...`（只有路徑）。Galaxy Store 版的 log 位置是照 Google Play 版推測的，下一份玩家 log 可以直接確認。
+- Kotlin 的 `installedGames` 回傳「有桌面圖示，且套件名稱等於開頭或以開頭加 `.` 開頭」的 App，加上已知版本裡有裝的；其他已安裝的 App 不離開 Kotlin。裝了多個版本時取排序後的第一個。
+- manifest 的 `<queries>` 宣告已知版本的 `<package>`，再加 MAIN／LAUNCHER `<intent>` 涵蓋沒見過的版本，不需要 `QUERY_ALL_PACKAGES`（Play 只准檔案管理、防毒這類 App 用）。
+- 套件名稱會組進 shell 指令與讀取程式的參數，只接受 `^com\.elementagames\.silverpalace(\.[A-Za-z0-9_]+)*$`。
 
-**模擬器驗證**（Android 16）：用 aapt2 做只有桌面圖示的空殼 APK（`android:hasCode="false"`、activity 用 `android.app.Activity`），套件名稱取 `.samsung` 和 `.other`。
-- 都不裝：顯示找不到鳴潮；裝好 `.samsung` 回到 App 會自動重新偵測。
-- 只裝 `.samsung`：連上後 `log access ready ... game=com.kurogame.wutheringwaves.samsung`；log 還不存在時記下 `client log missing ... No such file or directory`；在 `.samsung` 路徑放編碼過的 log 後讀到網址。
-- 裝兩個：顯示選版本；選了之後記住，下次直接用；等待畫面「開啟鳴潮」旁有「⇄ 鳴潮版本：Galaxy Store 版」，點了回到選版本。
-- 「前往 Google Play」實點會開 Play 商店（`com.android.vending`）。
-- 直向、橫向都截圖確認過；rc.18（1090018）的 release 版裝兩個空殼按更新，選版本畫面正常、無閃退（R8 下 Kotlin `installedGames` 也正常）。
+### 57. 配對成功後偶爾找不到連線埠
 
-**用詞**：字串一律寫「這台裝置」（各語言用自己的 device 一詞），不寫「手機」：Android 版也會裝在平板上。只有引用系統頁面名稱（例如「關於手機」）照抄。
+C1 實機（2026-12-18）配對成功後，App 一度用 mDNS 找不到無線偵錯的連線埠，把無線偵錯關掉再打開就恢復。NSD 本來就可能回傳已關閉的舊連接埠（#19），遇到「配對了卻連不上」時先請玩家重開無線偵錯。
 
-**實機確認**（2026-11-11）：回報問題的玩家用 rc.18、Galaxy Store 版鳴潮成功抓到資料，代表 Galaxy Store 版的 log 路徑（`/sdcard/Android/data/com.kurogame.wutheringwaves.samsung/files/UE4Game/Client/Client/Saved/Logs/Client.log`）和喚取記錄網址的網域都跟 Google Play 版一樣。
+### 58. 無線偵錯斷線後的 `Broken pipe` 與取消卡住（鳴潮版實測，2026-11-11）
 
-**限制**：
-- 「前往 Google Play」固定開 Google Play 的鳴潮頁面；沒有 Play 商店的裝置按了沒反應，只會記 `openExternalUrl: cannot launch`。
-- Play 的套件可見性政策頁（Console Help「QUERY_ALL_PACKAGES」）只規範這個權限，沒提到用 MAIN／LAUNCHER `<queries>` 取得可見性，只有「能用較窄的方式就要用」的通則。我們只比對 `com.kurogame.wutheringwaves` 開頭、清單不離開 Kotlin，但沒有政策明文保證；要保守的話可以拿掉 `<intent>` 和 `queryIntentActivities`，只留已知版本的 `<package>`（Google Play 版、Galaxy Store 版照常可用，新的商店版本就要改版才認得）。2026-11-13 決定保留 MAIN／LAUNCHER `<queries>` 送審；審核如果對此有疑慮，再改成只留已知版本的 `<package>`。
-
-### 53. 無線偵錯斷線後的 `Broken pipe` 與取消卡住（通用，2026-11-11）
-
-**症狀**：玩家的 log 有 `[app.error] Zone uncaught ... SocketException: Broken pipe`。模擬器重現：等待喚取記錄時關掉無線偵錯（`settings put global adb_wifi_enabled 0`），幾秒後就出現；之後按「切換版本」或取消，等待畫面一直關不掉。
+**症狀**：玩家的 log 有 `[app.error] Zone uncaught ... SocketException: Broken pipe`。模擬器重現：等待畫面開著時關掉無線偵錯（`settings put global adb_wifi_enabled 0`），幾秒後就出現；之後按取消，等待畫面一直關不掉。
 
 **原因**（看 `flutter_adb` 1.0.0 原始碼）：
 - `AdbConnection._sendRaw` 寫 socket 時只 `add` 不等結果（回 READY 等訊息不 flush），連線斷掉後寫入失敗的錯誤落在 socket 的 `done` future，沒人接就變成 zone 的未處理錯誤。
@@ -932,7 +902,7 @@ Huawei AppGallery、OPPO、vivo、小米、OneStore 沒有查到國際服版本�
 1. 建立連線包在 `guardAdbZone`（`runZonedGuarded`）裡：socket 在這個 zone 建立，之後的寫入錯誤只記 `adb socket error`。結果用 zone 外建立的 `Completer` 交回，因為 error zone 裡建立的 future 出錯時傳不到 zone 外，外面的 await 會永遠等不到。
 2. 每個等 `flutter_adb` 的地方都加逾時：`connect` 10 秒、`open` 跟指令同為 20 秒、`disconnect` 和逾時後的 `sendClose` 各 2 秒。
 
-**驗證**（模擬器）：等待中關掉無線偵錯 → `adb socket error error=SocketException`（不再是 Zone uncaught）→ 重試失敗 → `adb disconnect failed error=TimeoutException` → App 自己重新打開無線偵錯並 `adb connected`；之後「切換版本」能正常結束並重新開始。
+**驗證**（模擬器）：等待中關掉無線偵錯 → `adb socket error error=SocketException`（不再是 Zone uncaught）→ 重試失敗 → `adb disconnect failed error=TimeoutException` → App 自己重新打開無線偵錯並 `adb connected`；之後取消能正常結束。
 
 **順帶發現**：模擬器還原 App 資料備份時連 `FlutterSecureKeyStorage.xml` 一起還原，金鑰庫對不上，新配對的金鑰在連線時被 adbd 拒絕（logcat：`CERTIFICATE_VERIFY_FAILED`）。刪掉 `shared_prefs/FlutterSecureKeyStorage.xml` 後重新配對就好。之後還原備份不要包含 `FlutterSecure*.xml`。
 
