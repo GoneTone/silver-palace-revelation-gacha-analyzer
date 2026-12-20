@@ -10,6 +10,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/models/banner_storage.da
 import 'package:silver_palace_revelation_gacha_analyzer/models/gacha_record.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/overview_sections.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/up_stats.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/services/timeline_entries.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/ads.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/state/gacha_repository.dart';
@@ -188,6 +189,7 @@ class OverviewPage extends ConsumerWidget {
                 types: sec.types,
                 banners: sec.banners,
                 stats: sec.stats,
+                upStats: sec.upStats,
                 bannerColors: bannerColors,
                 statCards: statCards,
                 emptyTitle: l.emptyNoGachaRecords,
@@ -239,6 +241,7 @@ class _OverviewSection extends StatelessWidget {
     required this.types,
     required this.banners,
     required this.stats,
+    required this.upStats,
     required this.bannerColors,
     required this.statCards,
     required this.emptyTitle,
@@ -260,6 +263,9 @@ class _OverviewSection extends StatelessWidget {
 
   /// 此段落的聚合統計。
   final GachaStats stats;
+
+  /// 限時卡池的 UP 統計；限時卡池沒有紀錄時為 null。
+  final UpStats? upStats;
 
   /// 各卡池顏色對照。
   final BannerColors bannerColors;
@@ -369,6 +375,8 @@ class _OverviewSection extends StatelessWidget {
                 final layout = ChartCardLayout.of(context, c.maxWidth);
                 final rarityCard = RarityChartCard(
                   stats: stats,
+                  upStats: upStats,
+                  showLimitedPoolNote: true,
                   layout: layout,
                 );
                 final itemTypeCard = ItemTypeChartCard(

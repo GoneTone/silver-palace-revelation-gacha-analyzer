@@ -47,6 +47,7 @@ class ChartCard extends StatelessWidget {
     this.height = kChartCardHeight,
     this.icon,
     this.layout = ChartCardLayout.standard,
+    this.footer,
   });
 
   /// 卡片標題文字。
@@ -69,11 +70,15 @@ class ChartCard extends StatelessWidget {
   /// [ChartCardLayout.chartDiameter] 見方，圖例排在圖表右側。
   final ChartCardLayout layout;
 
+  /// 可選的卡片底部內容，三種版面都放在最下方、佔滿內容寬（稀有度卡的 UP 統計）。
+  /// 標準版有 footer 時卡片改依內容高度，圓餅固定 [ChartCardLayout.chartDiameter] 高。
+  final Widget? footer;
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = theme.gacha;
-    final fixedHeight = height != null;
+    final fixedHeight = height != null && footer == null;
     final titleText = icon == null
         ? Text(title, style: theme.textTheme.titleLarge)
         : InlineSectionTitle(icon: icon!, title: title);
@@ -89,11 +94,17 @@ class ChartCard extends StatelessWidget {
         children: [
           titleText,
           const SizedBox(height: AppSpacing.l),
-          if (fixedHeight) Expanded(child: chart) else chart,
+          if (fixedHeight)
+            Expanded(child: chart)
+          else if (footer != null)
+            SizedBox(height: layout.chartDiameter, child: chart)
+          else
+            chart,
           if (legend != null) ...[
             const SizedBox(height: AppSpacing.s),
             legend!,
           ],
+          if (footer != null) SizedBox(width: double.infinity, child: footer),
         ],
       ),
       ChartCardLayout.compact => Column(
@@ -110,30 +121,33 @@ class ChartCard extends StatelessWidget {
               Expanded(child: legend ?? const SizedBox.shrink()),
             ],
           ),
+          if (footer != null) SizedBox(width: double.infinity, child: footer),
         ],
       ),
-      ChartCardLayout.compactTitleBeside => Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          chartBox(),
-          const SizedBox(width: AppSpacing.m),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                titleText,
-                const SizedBox(height: AppSpacing.s),
-                legend ?? const SizedBox.shrink(),
-              ],
+      ChartCardLayout.compactTitleBeside => _withFooter(
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            chartBox(),
+            const SizedBox(width: AppSpacing.m),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  titleText,
+                  const SizedBox(height: AppSpacing.s),
+                  legend ?? const SizedBox.shrink(),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     };
 
     return Container(
-      height: layout.isCompact ? null : height,
+      height: layout.isCompact || footer != null ? null : height,
       padding: const EdgeInsets.all(AppSpacing.m),
       decoration: BoxDecoration(
         color: tokens.surfaceCard,
@@ -143,4 +157,13 @@ class ChartCard extends StatelessWidget {
       child: body,
     );
   }
+
+  /// 有 [footer] 時把 [body] 與 footer 疊成一欄，footer 佔滿內容寬。
+  Widget _withFooter(Widget body) => footer == null
+      ? body
+      : Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          mainAxisSize: MainAxisSize.min,
+          children: [body, footer!],
+        );
 }

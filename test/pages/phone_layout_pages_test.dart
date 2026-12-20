@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:fl_chart/fl_chart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/app_info.dart';
@@ -33,6 +34,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/pity_card.
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/section_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/item_type_pie.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/rarity_pie.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_stats_section.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/stat_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/five_star_overview.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
@@ -81,6 +83,21 @@ List<GachaRecord> _records() => [
       time: DateTime(2026, 5, 1).subtract(Duration(hours: i)),
     ),
 ];
+
+/// 限時劇目的測試紀錄：有 5★ UP、5★ 非 UP、4★ UP、4★ 非 UP，共 60 抽。
+List<GachaRecord> _upRecords({String pool = '2001'}) => recordsFromLevels([
+  4,
+  2,
+  0,
+  1,
+  0,
+  3,
+  2,
+  0,
+  0,
+  0,
+  ...List.filled(50, 0),
+], pool: pool);
 
 void main() {
   late Directory tempDir;
@@ -1052,4 +1069,135 @@ void main() {
       expect(chips.evaluate().length, lessThan(200));
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   }
+
+  group('UP stats', () {
+    for (final (name, page) in [
+      ('overview', const OverviewPage() as Widget),
+      ('banner', const BannerPage(cardPoolType: '2001')),
+    ]) {
+      for (final (form, size, platform) in const [
+        ('portrait phone', Size(360, 800), TargetPlatform.android),
+        ('landscape phone', Size(800, 360), TargetPlatform.android),
+        ('desktop', Size(1280, 800), TargetPlatform.windows),
+      ]) {
+        for (final scale in [1.0, 1.3]) {
+          testWidgets(
+            '$name shows UP stats without overflow ($form, text $scale)',
+            (tester) async {
+              tester.platformDispatcher.textScaleFactorTestValue = scale;
+              addTearDown(
+                tester.platformDispatcher.clearTextScaleFactorTestValue,
+              );
+              await pump(
+                tester,
+                size,
+                page,
+                pool: '2001',
+                records: _upRecords(),
+              );
+              expect(
+                find.byType(UpStatsSection, skipOffstage: false),
+                findsOneWidget,
+              );
+              expect(tester.takeException(), isNull);
+              await scrollToEnd(tester);
+              expect(tester.takeException(), isNull);
+            },
+            variant: TargetPlatformVariant.only(platform),
+          );
+        }
+      }
+    }
+
+    testWidgets('overview notes the limited-pool pull count', (tester) async {
+      await pump(
+        tester,
+        const Size(1280, 800),
+        const OverviewPage(),
+        pool: '2001',
+        records: _upRecords(),
+      );
+      expect(
+        find.textContaining('只計限時卡池，60 抽', skipOffstage: false),
+        findsOneWidget,
+      );
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('banner page has no limited-pool note', (tester) async {
+      await pump(
+        tester,
+        const Size(1280, 800),
+        const BannerPage(cardPoolType: '2001'),
+        pool: '2001',
+        records: _upRecords(),
+      );
+      expect(find.textContaining('只計限時卡池', skipOffstage: false), findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets('a standard banner with level 2/4 records shows no UP part', (
+      tester,
+    ) async {
+      await pump(
+        tester,
+        const Size(1280, 800),
+        const BannerPage(cardPoolType: '1001'),
+        pool: '1001',
+        records: _upRecords(pool: '1001'),
+      );
+      expect(find.byType(UpStatsSection, skipOffstage: false), findsNothing);
+      expect(
+        tester
+            .widget<PieChart>(
+              find.descendant(
+                of: find.byType(RarityChartCard),
+                matching: find.byType(PieChart),
+              ),
+            )
+            .data
+            .sections
+            .length,
+        3,
+      );
+    }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
+
+    testWidgets(
+      'desktop limited banner keeps the pie cards and timeline one height',
+      (tester) async {
+        await pump(
+          tester,
+          const Size(1280, 800),
+          const BannerPage(cardPoolType: '2001'),
+          pool: '2001',
+          records: _upRecords(),
+        );
+        final rarity = tester.getSize(find.byType(RarityChartCard)).height;
+        expect(rarity, greaterThan(kChartCardHeight));
+        expect(tester.getSize(find.byType(ItemTypeChartCard)).height, rarity);
+        final timeline = find.ancestor(
+          of: find.byType(TimelineHorizontal),
+          matching: find.byType(ChartCard),
+        );
+        expect(tester.getSize(timeline).height, rarity);
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.windows),
+    );
+
+    testWidgets(
+      'desktop overview keeps the two pie cards one height with UP stats',
+      (tester) async {
+        await pump(
+          tester,
+          const Size(1280, 800),
+          const OverviewPage(),
+          pool: '2001',
+          records: _upRecords(),
+        );
+        expect(
+          tester.getSize(find.byType(ItemTypeChartCard)).height,
+          tester.getSize(find.byType(RarityChartCard)).height,
+        );
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.windows),
+    );
+  });
 }

@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_legend.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_ring_pie.dart';
 
 void main() {
   testWidgets('renders title and chart child', (tester) async {
@@ -169,5 +171,85 @@ void main() {
       tester.getTopLeft(find.text('N3-0')).dy,
       tester.getTopLeft(find.text('N2-0')).dy,
     );
+  });
+
+  group('footer', () {
+    /// 在寬 [width] 的頁面頂端呈現 [card]。
+    Future<void> pumpCard(WidgetTester tester, Widget card, double width) =>
+        tester.pumpWidget(
+          MaterialApp(
+            theme: buildDarkTheme(),
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Align(
+                  alignment: Alignment.topLeft,
+                  child: SizedBox(width: width, child: card),
+                ),
+              ),
+            ),
+          ),
+        );
+
+    testWidgets('standard card with a footer grows and keeps the ring size', (
+      tester,
+    ) async {
+      await pumpCard(
+        tester,
+        const ChartCard(
+          title: 't',
+          chart: SizedBox.expand(key: Key('chart')),
+          legend: SizedBox(key: Key('legend'), height: 72),
+          footer: SizedBox(key: Key('footer'), height: 120),
+        ),
+        500,
+      );
+      expect(
+        tester.getSize(find.byKey(const Key('chart'))).height,
+        kDefaultRingDiameter,
+      );
+      expect(
+        tester.getSize(find.byType(ChartCard)).height,
+        greaterThan(kChartCardHeight),
+      );
+      expect(
+        tester.getTopLeft(find.byKey(const Key('footer'))).dy,
+        greaterThanOrEqualTo(
+          tester.getBottomLeft(find.byKey(const Key('legend'))).dy,
+        ),
+      );
+    });
+
+    for (final layout in [
+      ChartCardLayout.compact,
+      ChartCardLayout.compactTitleBeside,
+    ]) {
+      testWidgets(
+        '$layout card puts the footer under the chart at full width',
+        (tester) async {
+          await pumpCard(
+            tester,
+            ChartCard(
+              layout: layout,
+              title: 't',
+              chart: const SizedBox.expand(key: Key('chart')),
+              legend: const SizedBox(height: 40),
+              footer: const SizedBox(key: Key('footer'), height: 80),
+            ),
+            400,
+          );
+          expect(
+            tester.getSize(find.byKey(const Key('footer'))).width,
+            // 內容寬＝卡寬扣掉左右 padding 與 1px 邊框。
+            400 - AppSpacing.m * 2 - 2,
+          );
+          expect(
+            tester.getTopLeft(find.byKey(const Key('footer'))).dy,
+            greaterThanOrEqualTo(
+              tester.getBottomLeft(find.byKey(const Key('chart'))).dy,
+            ),
+          );
+        },
+      );
+    }
   });
 }
