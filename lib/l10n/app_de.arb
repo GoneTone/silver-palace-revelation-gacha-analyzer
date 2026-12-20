@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Seltenheitsverteilung",
+  "statsUpStatsTitle": "UP-Statistik",
+  "statsUpLimitedNote": "{pulls, plural, =1{(nur zeitlich begrenzte Banner, {pulls} Ziehung)} other{(nur zeitlich begrenzte Banner, {pulls} Ziehungen)}}",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Anteil {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Anteil Ziehungen",
+  "statsNonUp": "Nicht-UP",
   "statsItemTypeDistribution": "Typverteilung",
   "statsNoData": "Keine Daten",
   "kindUnknown": "Unbekannt",

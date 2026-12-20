@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Nadirlik Dağılımı",
+  "statsUpStatsTitle": "UP istatistikleri",
+  "statsUpLimitedNote": "(yalnızca Limited-Time bannerları, {pulls} çekiliş)",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "{star} içinde",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Çekilişler içinde",
+  "statsNonUp": "UP olmayan",
   "statsItemTypeDistribution": "Tür Dağılımı",
   "statsNoData": "Veri yok",
   "kindUnknown": "Bilinmiyor",

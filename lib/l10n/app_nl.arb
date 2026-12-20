@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Verdeling zeldzaamheid",
+  "statsUpStatsTitle": "UP-statistieken",
+  "statsUpLimitedNote": "{pulls, plural, =1{(alleen Limited-Time-banners, {pulls} pull)} other{(alleen Limited-Time-banners, {pulls} pulls)}}",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Aandeel {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Aandeel pulls",
+  "statsNonUp": "Niet-UP",
   "statsItemTypeDistribution": "Verdeling type",
   "statsNoData": "Geen gegevens",
   "kindUnknown": "Onbekend",

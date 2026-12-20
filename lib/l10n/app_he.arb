@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "התפלגות נדירות",
+  "statsUpStatsTitle": "סטטיסטיקת UP",
+  "statsUpLimitedNote": "(באנרים של Limited-Time בלבד, משיכות: {pulls})",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "אחוז מ-{star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "אחוז מהמשיכות",
+  "statsNonUp": "לא UP",
   "statsItemTypeDistribution": "התפלגות סוגים",
   "statsNoData": "אין נתונים",
   "kindUnknown": "לא ידוע",

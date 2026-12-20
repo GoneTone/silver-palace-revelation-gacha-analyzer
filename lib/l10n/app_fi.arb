@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Harvinaisuusjakauma",
+  "statsUpStatsTitle": "UP-tilastot",
+  "statsUpLimitedNote": "{pulls, plural, =1{(vain Limited-Time-bannerit, {pulls} veto)} other{(vain Limited-Time-bannerit, {pulls} vetoa)}}",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Osuus {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Osuus vedoista",
+  "statsNonUp": "Ei-UP",
   "statsItemTypeDistribution": "Tyyppijakauma",
   "statsNoData": "Ei tietoja",
   "kindUnknown": "Tuntematon",

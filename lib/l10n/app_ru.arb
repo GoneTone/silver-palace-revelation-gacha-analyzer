@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Распределение по редкости",
+  "statsUpStatsTitle": "Статистика UP",
+  "statsUpLimitedNote": "(только временные баннеры, круток: {pulls})",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Доля {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Доля круток",
+  "statsNonUp": "Не UP",
   "statsItemTypeDistribution": "Распределение по типу",
   "statsNoData": "Нет данных",
   "kindUnknown": "Неизвестно",

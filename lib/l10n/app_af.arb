@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Seldsaamheidsverspreiding",
+  "statsUpStatsTitle": "UP-statistiek",
+  "statsUpLimitedNote": "{pulls, plural, one{(slegs Limited-Time-baniere, {pulls} trek)} other{(slegs Limited-Time-baniere, {pulls} trekke)}}",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Deel van {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Deel van trekke",
+  "statsNonUp": "Nie-UP",
   "statsItemTypeDistribution": "Tipeverspreiding",
   "statsNoData": "Geen data nie",
   "kindUnknown": "Onbekend",

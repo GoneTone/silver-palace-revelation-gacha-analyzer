@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Fordeling etter sjeldenhet",
+  "statsUpStatsTitle": "UP-statistikk",
+  "statsUpLimitedNote": "(kun Limited-Time-bannere, trekk: {pulls})",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Andel av {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Andel av trekk",
+  "statsNonUp": "Ikke-UP",
   "statsItemTypeDistribution": "Fordeling etter type",
   "statsNoData": "Ingen data",
   "kindUnknown": "Ukjent",

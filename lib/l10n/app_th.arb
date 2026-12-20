@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "การกระจายตามความหายาก",
+  "statsUpStatsTitle": "สถิติ UP",
+  "statsUpLimitedNote": "(เฉพาะแบนเนอร์จำกัดเวลา {pulls} ครั้ง)",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "สัดส่วน {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "สัดส่วนต่อจำนวนครั้ง",
+  "statsNonUp": "ไม่ใช่ UP",
   "statsItemTypeDistribution": "การกระจายตามประเภท",
   "statsNoData": "ไม่มีข้อมูล",
   "kindUnknown": "ไม่ทราบ",

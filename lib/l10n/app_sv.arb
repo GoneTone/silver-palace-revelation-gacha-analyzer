@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Fördelning efter sällsynthet",
+  "statsUpStatsTitle": "UP-statistik",
+  "statsUpLimitedNote": "{pulls, plural, =1{(endast Limited-Time-banners, {pulls} pull)} other{(endast Limited-Time-banners, {pulls} pulls)}}",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Andel av {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Andel av pulls",
+  "statsNonUp": "Icke-UP",
   "statsItemTypeDistribution": "Fördelning efter typ",
   "statsNoData": "Inga data",
   "kindUnknown": "Okänd",

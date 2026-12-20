@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Rozkład rzadkości",
+  "statsUpStatsTitle": "Statystyki UP",
+  "statsUpLimitedNote": "(tylko banery Limited-Time, losowań: {pulls})",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Udział {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Udział losowań",
+  "statsNonUp": "Nie-UP",
   "statsItemTypeDistribution": "Rozkład typów",
   "statsNoData": "Brak danych",
   "kindUnknown": "Nieznany",

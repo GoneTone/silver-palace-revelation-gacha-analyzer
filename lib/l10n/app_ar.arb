@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "توزيع الندرة",
+  "statsUpStatsTitle": "إحصاءات UP",
+  "statsUpLimitedNote": "(بانرات Limited-Time فقط، عدد السحبات: {pulls})",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "نسبة {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "نسبة السحبات",
+  "statsNonUp": "غير UP",
   "statsItemTypeDistribution": "توزيع الأنواع",
   "statsNoData": "لا توجد بيانات",
   "kindUnknown": "غير معروف",

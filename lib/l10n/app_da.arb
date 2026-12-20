@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Fordeling efter sjældenhed",
+  "statsUpStatsTitle": "UP-statistik",
+  "statsUpLimitedNote": "{pulls, plural, =1{(kun Limited-Time-bannere, {pulls} pull)} other{(kun Limited-Time-bannere, {pulls} pulls)}}",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Andel af {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Andel af pulls",
+  "statsNonUp": "Ikke-UP",
   "statsItemTypeDistribution": "Fordeling efter type",
   "statsNoData": "Ingen data",
   "kindUnknown": "Ukendt",

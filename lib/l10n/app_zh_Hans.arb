@@ -125,6 +125,21 @@
     }
   },
   "statsRarityDistribution": "稀有度分布",
+  "statsUpStatsTitle": "UP 统计",
+  "statsUpLimitedNote": "（只计限时卡池，{pulls} 抽）",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "占 {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "占抽数",
+  "statsNonUp": "非 UP",
   "statsItemTypeDistribution": "类型分布",
   "statsNoData": "无数据",
   "kindUnknown": "未知",

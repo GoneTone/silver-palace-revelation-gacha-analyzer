@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Rozložení vzácnosti",
+  "statsUpStatsTitle": "Statistiky UP",
+  "statsUpLimitedNote": "(pouze bannery Limited-Time, tahů: {pulls})",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Podíl {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Podíl tahů",
+  "statsNonUp": "Ne-UP",
   "statsItemTypeDistribution": "Rozložení typů",
   "statsNoData": "Žádná data",
   "kindUnknown": "Neznámé",

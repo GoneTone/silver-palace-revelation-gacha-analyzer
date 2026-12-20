@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "등급 분포",
+  "statsUpStatsTitle": "UP 통계",
+  "statsUpLimitedNote": "(기간 한정 배너만, {pulls}회)",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "{star} 중",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "횟수 대비",
+  "statsNonUp": "UP 외",
   "statsItemTypeDistribution": "유형 분포",
   "statsNoData": "데이터 없음",
   "kindUnknown": "알 수 없음",

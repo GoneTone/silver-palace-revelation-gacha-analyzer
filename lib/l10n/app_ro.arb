@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Distribuția rarității",
+  "statsUpStatsTitle": "Statistici UP",
+  "statsUpLimitedNote": "(doar bannere Limited-Time, trageri: {pulls})",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Din {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Din trageri",
+  "statsNonUp": "Non-UP",
   "statsItemTypeDistribution": "Distribuția tipurilor",
   "statsNoData": "Nu există date",
   "kindUnknown": "Necunoscut",

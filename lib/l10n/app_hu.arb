@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Ritkaság szerinti eloszlás",
+  "statsUpStatsTitle": "UP-statisztika",
+  "statsUpLimitedNote": "(csak Limited-Time bannerek, {pulls} húzás)",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "{star} aránya",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Húzások aránya",
+  "statsNonUp": "Nem UP",
   "statsItemTypeDistribution": "Típus szerinti eloszlás",
   "statsNoData": "Nincs adat",
   "kindUnknown": "Ismeretlen",

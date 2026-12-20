@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Distribuzione per rarità",
+  "statsUpStatsTitle": "Statistiche UP",
+  "statsUpLimitedNote": "{pulls, plural, one{(solo banner Limited-Time, {pulls} tiro)} other{(solo banner Limited-Time, {pulls} tiri)}}",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Su {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Sui tiri",
+  "statsNonUp": "Non UP",
   "statsItemTypeDistribution": "Distribuzione per tipo",
   "statsNoData": "Nessun dato",
   "kindUnknown": "Sconosciuto",

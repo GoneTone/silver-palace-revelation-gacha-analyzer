@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "レアリティ分布",
+  "statsUpStatsTitle": "UP 統計",
+  "statsUpLimitedNote": "（期間限定のみ、{pulls} 回）",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "{star} 中",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "回数比",
+  "statsNonUp": "非 UP",
   "statsItemTypeDistribution": "タイプ分布",
   "statsNoData": "データがありません",
   "kindUnknown": "不明",

@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Phân bố độ hiếm",
+  "statsUpStatsTitle": "Thống kê UP",
+  "statsUpLimitedNote": "(chỉ banner Limited-Time, {pulls} lượt)",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Trên {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Trên số lượt",
+  "statsNonUp": "Không UP",
   "statsItemTypeDistribution": "Phân bố loại",
   "statsNoData": "Không có dữ liệu",
   "kindUnknown": "Không rõ",

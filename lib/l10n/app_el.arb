@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Κατανομή σπανιότητας",
+  "statsUpStatsTitle": "Στατιστικά UP",
+  "statsUpLimitedNote": "{pulls, plural, =1{(μόνο banner Limited-Time, {pulls} τράβηγμα)} other{(μόνο banner Limited-Time, {pulls} τραβήγματα)}}",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Ποσοστό {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Ποσοστό τραβηγμάτων",
+  "statsNonUp": "Μη UP",
   "statsItemTypeDistribution": "Κατανομή τύπων",
   "statsNoData": "Χωρίς δεδομένα",
   "kindUnknown": "Άγνωστο",

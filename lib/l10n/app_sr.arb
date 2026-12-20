@@ -129,6 +129,21 @@
     }
   },
   "statsRarityDistribution": "Расподела по реткости",
+  "statsUpStatsTitle": "UP статистика",
+  "statsUpLimitedNote": "(само Limited-Time банери, извлачења: {pulls})",
+  "@statsUpLimitedNote": {
+    "placeholders": { "pulls": { "type": "int" } }
+  },
+  "statsUpRowLabel": "{star} UP",
+  "@statsUpRowLabel": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfRank": "Удео {star}",
+  "@statsUpShareOfRank": {
+    "placeholders": { "star": { "type": "String" } }
+  },
+  "statsUpShareOfPulls": "Удео извлачења",
+  "statsNonUp": "Не-UP",
   "statsItemTypeDistribution": "Расподела по типу",
   "statsNoData": "Нема података",
   "kindUnknown": "Непознато",
