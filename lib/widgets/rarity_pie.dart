@@ -2,26 +2,35 @@ import 'package:material_ui/material_ui.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/l10n/generated/app_localizations.dart';
 
 import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_stats.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/services/up_stats.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_legend.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_ring_pie.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/rank_palette.dart';
 
-/// 將 [stats] 轉為稀有度 [DistributionEntry] 列表，供圖例或 Pie chart 使用。
+/// [color] 的非 UP 色。
+Color _nonUp(Color color) => color.withValues(alpha: kNonUpAlpha);
+
+/// 將 [stats] 轉為 5★／4★／3★ 三筆 [DistributionEntry]，供圖例使用；有 [upStats]
+/// 時 5★、4★ 帶非 UP 色，圖例畫成雙色色塊。
 List<DistributionEntry> rarityDistributionEntries(
   GachaStats stats,
   GachaTokens tokens,
-  AppLocalizations l,
-) {
+  AppLocalizations l, {
+  UpStats? upStats,
+}) {
   return [
     DistributionEntry(
       color: tokens.fiveStar,
+      secondaryColor: upStats == null ? null : _nonUp(tokens.fiveStar),
       name: l.rarityStar(5),
       count: stats.fiveStarCount,
       rate: stats.fiveStarRate,
     ),
     DistributionEntry(
       color: tokens.fourStar,
+      secondaryColor: upStats == null ? null : _nonUp(tokens.fourStar),
       name: l.rarityStar(4),
       count: stats.fourStarCount,
       rate: stats.fourStarRate,
@@ -35,15 +44,56 @@ List<DistributionEntry> rarityDistributionEntries(
   ];
 }
 
+/// 圓環用的稀有度分段：沒有 [upStats] 時同 [rarityDistributionEntries]；有時依序為
+/// 5★ UP、5★ 非 UP、4★ UP、4★ 非 UP、3★，非 UP＝[stats] 該星級件數減 UP 件數。
+List<DistributionEntry> rarityRingEntries(
+  GachaStats stats,
+  GachaTokens tokens,
+  AppLocalizations l, {
+  UpStats? upStats,
+}) {
+  final plain = rarityDistributionEntries(stats, tokens, l);
+  if (upStats == null) return plain;
+
+  /// [e] 拆成 UP、非 UP 兩段。
+  List<DistributionEntry> split(DistributionEntry e, RankUpStats up) {
+    final nonUp = e.count - up.upCount;
+    return [
+      DistributionEntry(
+        color: e.color,
+        name: e.name,
+        count: up.upCount,
+        rate: stats.total == 0 ? 0 : up.upCount / stats.total,
+      ),
+      DistributionEntry(
+        color: _nonUp(e.color),
+        name: e.name,
+        count: nonUp,
+        rate: stats.total == 0 ? 0 : nonUp / stats.total,
+      ),
+    ];
+  }
+
+  return [
+    ...split(plain[0], upStats.fiveStar),
+    ...split(plain[1], upStats.fourStar),
+    plain[2],
+  ];
+}
+
 /// 以圓環 Pie chart 呈現稀有度分佈的 widget。
 class RarityPie extends StatelessWidget {
   /// 建立 [RarityPie]。
   const RarityPie({
     super.key,
     required this.stats,
+    this.upStats,
     this.animationDuration = const Duration(milliseconds: 600),
     this.diameter = kDefaultRingDiameter,
   });
+
+  /// 限時卡池的 UP 統計；非 null 時 5★、4★ 各切成 UP／非 UP 兩段。
+  final UpStats? upStats;
 
   /// 圓環直徑。
   final double diameter;
@@ -59,7 +109,7 @@ class RarityPie extends StatelessWidget {
     final l = AppLocalizations.of(context)!;
     final tokens = Theme.of(context).gacha;
     return DistributionRingPie(
-      entries: rarityDistributionEntries(stats, tokens, l),
+      entries: rarityRingEntries(stats, tokens, l, upStats: upStats),
       total: stats.total,
       animationDuration: animationDuration,
       diameter: diameter,

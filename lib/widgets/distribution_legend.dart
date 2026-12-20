@@ -14,10 +14,14 @@ class DistributionEntry {
     required this.name,
     required this.count,
     required this.rate,
+    this.secondaryColor,
   });
 
   /// 色塊顏色。
   final Color color;
+
+  /// 非 null 時色塊起始側半格用 [color]、結束側半格用這個顏色（稀有度的 UP／非 UP）。
+  final Color? secondaryColor;
 
   /// 條目名稱。
   final String name;
@@ -78,7 +82,20 @@ class DistributionLegend extends StatelessWidget {
           width: 10,
           height: 10,
           decoration: BoxDecoration(
-            color: e.color,
+            color: e.secondaryColor == null ? e.color : null,
+            gradient: e.secondaryColor == null
+                ? null
+                : LinearGradient(
+                    begin: AlignmentDirectional.centerStart,
+                    end: AlignmentDirectional.centerEnd,
+                    colors: [
+                      e.color,
+                      e.color,
+                      e.secondaryColor!,
+                      e.secondaryColor!,
+                    ],
+                    stops: const [0, 0.5, 0.5, 1],
+                  ),
             borderRadius: BorderRadius.circular(2),
           ),
         ),

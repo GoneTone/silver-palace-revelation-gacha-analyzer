@@ -370,6 +370,64 @@ void main() {
       );
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   });
+
+  testWidgets(
+    'an entry with secondaryColor draws a two-tone swatch from the start side',
+    (tester) async {
+      const a = Color(0xFFD6A268), b = Color(0x6BD6A268);
+      await tester.pumpWidget(
+        wrap(
+          const DistributionLegend(
+            entries: [
+              DistributionEntry(
+                color: a,
+                secondaryColor: b,
+                name: '5★',
+                count: 1,
+                rate: 0.5,
+              ),
+            ],
+          ),
+        ),
+      );
+      final g = tester
+          .widgetList<Container>(find.byType(Container))
+          .map((c) => c.decoration)
+          .whereType<BoxDecoration>()
+          .map((d) => d.gradient)
+          .whereType<LinearGradient>()
+          .single;
+      expect(g.colors, [a, a, b, b]);
+      expect(g.stops, [0, 0.5, 0.5, 1]);
+      expect(g.begin, AlignmentDirectional.centerStart);
+      expect(g.end, AlignmentDirectional.centerEnd);
+    },
+  );
+
+  testWidgets('an entry without secondaryColor keeps a solid swatch', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      wrap(
+        const DistributionLegend(
+          entries: [
+            DistributionEntry(
+              color: Color(0xFFD6A268),
+              name: '5★',
+              count: 1,
+              rate: 0.5,
+            ),
+          ],
+        ),
+      ),
+    );
+    final gradients = tester
+        .widgetList<Container>(find.byType(Container))
+        .map((c) => c.decoration)
+        .whereType<BoxDecoration>()
+        .where((d) => d.gradient != null);
+    expect(gradients, isEmpty);
+  });
 }
 
 /// 模擬 Android 14 起的非線性字級：一般字放大 1.35 倍，20 以上的大字只放大 1.1 倍。
