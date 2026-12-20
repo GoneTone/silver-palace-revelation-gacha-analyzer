@@ -2,7 +2,7 @@
 
 適用於「白銀之城破幕卡池分析」（套件名稱 `tw.reh.silverpalace.gacha`）的 Android 版與 Windows 版。
 
-最後更新：2026-12-17
+最後更新：2026-12-20
 
 [繁體中文](#繁體中文) | [English](#english)
 
@@ -13,7 +13,7 @@
 ### 存在你裝置上的資料
 
 - 破幕紀錄、帳號 UID 與你設定的別名。
-- 查詢破幕紀錄用的參數（Windows 版從遊戲開啟破幕紀錄時送出的請求取得；Android 版從遊戲的 log 檔或你手動輸入的網址取得）。
+- 查詢破幕紀錄用的參數（Windows 版從遊戲開啟破幕紀錄時送出的請求取得；Android 版從遊戲破幕紀錄頁的連線被擋下時，錯誤頁上顯示的網址取得）。
 - App 設定與執行紀錄（log）。
 - Android 版：你在 Google 廣告同意視窗的選擇。
 
@@ -31,12 +31,16 @@
 - **Google AdMob**（只限 Android 版）：在部分頁面的內容之間顯示原生廣告，見下方「廣告」。
 - **Google 雲端硬碟**（只在你自己開啟雲端同步時）：把破幕紀錄寫入你自己的 Google 雲端硬碟中、只有本 App 能存取的隱藏資料夾（appDataFolder）。App 只會取得你的 Google 帳號 email 用來顯示「已連結哪個帳號」，以及存取這個資料夾的權限。你可以隨時在設定頁中斷連結，並到 Google 帳號的安全性設定移除授權。
 
-### Android 版讀取 log 檔的方式
+### Android 版取得查詢參數的方式
 
-Android 不允許 App 直接讀取其他 App 的檔案。本 App 會在你按下「更新資料」時，透過系統內建的「無線偵錯」（或你授權的 root）讀取鳴潮的 log 檔，從中找出喚取紀錄網址。
+按下「更新資料」後，App 會在你的手機上啟動一個本機轉送代理，並透過系統內建的「無線偵錯」（或你授權的 root）暫時把手機的系統代理指向它。這個代理只擋下白銀之城抽卡網域（`*-gacha.silverpalacegame.com`）的連線，遊戲因此顯示錯誤頁，頁面上有查詢破幕紀錄用的網址；App 讀取這個網址，不改動它，直接用來取得查詢參數。
 
-- 只讀取鳴潮的 log 檔，讀完立刻中斷連線；無線偵錯若是本 App 打開的，會一併關閉（你原本就開著的會維持開啟）。
-- `WRITE_SECURE_SETTINGS` 權限只用來開關無線偵錯，讓你不用每次手動設定。你可以隨時在設定頁解除。
+- 不解密任何連線；其他連線原樣轉送。
+- 讀取畫面時只看遊戲的視窗，只取出含抽卡網域的網址；其他 App 的畫面內容不會被取出，畫面文字也不會寫進執行紀錄。
+- 擷取只在更新期間進行。全部卡池都取得，或你按下完成或取消後，App 會立即停止擷取、還原系統代理並中斷連線；無線偵錯若是本 App 打開的，或是你為了配對剛打開的，會一併關閉，你原本就開著的會維持開啟。App 在擷取中被關閉時也會自動還原；萬一沒有還原（例如擷取中手機重新開機），下次開啟 App 時會還原。
+- 擷取期間會顯示一則通知，讓 App 在你切到遊戲時繼續運作。
+- `WRITE_SECURE_SETTINGS` 權限只用在兩件事：開關無線偵錯，以及擷取結束時還原系統代理。你可以隨時在設定頁解除。
+- 「顯示在其他應用程式上層」權限只用來在遊戲畫面上顯示「已取得」等提示，不讀取任何內容；不開啟也能擷取。
 
 ### 廣告（只限 Android 版）
 
@@ -86,7 +90,7 @@ This app is an unofficial fan-made tool and is not affiliated with the developer
 ### Data stored on your device
 
 - Revelation history, account UIDs and the aliases you set.
-- The parameters used to query your revelation history (on Windows, taken from the request the game sends when you open Revelation Records; on Android, taken from the game's log file or a URL you enter).
+- The parameters used to query your revelation history (on Windows, taken from the request the game sends when you open Revelation Records; on Android, taken from the URL shown on the error page when the connection from the game's Revelation Records page is blocked).
 - App settings and logs.
 - Android: your choices in Google's ad consent form.
 
@@ -104,12 +108,16 @@ This data is stored on your device. Deleting an account in the app removes that 
 - **Google AdMob** (Android only): to show native ads between the content of some pages; see "Ads" below.
 - **Google Drive** (only if you turn on cloud sync yourself): the app writes your revelation history to a hidden folder in your own Google Drive that only this app can access (appDataFolder). The app only gets your Google account email, to show which account is linked, and access to that folder. You can unlink at any time in Settings and remove the access in your Google Account security settings.
 
-### How the Android version reads the game's log
+### How the Android version gets the query parameters
 
-Android doesn't let apps read other apps' files. When you tap "Update", the app reads the game's log file through Android's built-in Wireless debugging (or root, if you grant it) to find the convene history URL.
+When you tap "Update", the app starts a local forwarding proxy on your phone and temporarily points the phone's system proxy at it through Android's built-in Wireless debugging (or root, if you grant it). The proxy blocks only connections to the Silver Palace gacha domains (`*-gacha.silverpalacegame.com`), so the game shows an error page that carries the URL for querying your revelation history. The app reads this URL and uses it as-is, without changing it, to get the query parameters.
 
-- It reads only the game's log file, then disconnects right away and turns wireless debugging off again if the app turned it on (if you already had it on, it stays on).
-- The `WRITE_SECURE_SETTINGS` permission is used only to turn wireless debugging on and off, so you don't have to set it up each time. You can remove it at any time in Settings.
+- No connection is decrypted; all other connections are forwarded as-is.
+- When reading the screen, it looks only at the game's window and takes out only URLs on the gacha domains. Nothing on other apps' screens is taken out, and screen text is never written to the logs.
+- Capturing runs only during an update. Once every pool has been obtained, or you tap Done or Cancel, the app stops capturing right away, restores the system proxy and disconnects; it turns wireless debugging off again if the app turned it on or you just turned it on to pair (if you already had it on, it stays on). If the app is closed while capturing, the proxy is still restored automatically; if that ever fails (for example, the phone restarts while capturing), it is restored the next time you open the app.
+- A notification is shown while capturing, so the app keeps working while you switch to the game.
+- The `WRITE_SECURE_SETTINGS` permission is used for two things only: turning wireless debugging on and off, and restoring the system proxy when capturing ends. You can remove it at any time in Settings.
+- The "Display over other apps" permission is used only to show prompts such as "Obtained" over the game screen and reads nothing; capturing works without it.
 
 ### Ads (Android only)
 
