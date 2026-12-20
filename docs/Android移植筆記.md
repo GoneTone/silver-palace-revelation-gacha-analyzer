@@ -1,8 +1,8 @@
 # Android 移植筆記（踩雷與處理方式）
 
-白銀之城破幕卡池分析 Android 版實際踩到的問題、原因和處理方式。本專案從鳴潮版複製而來，建置、版面、雲端同步、Play、廣告等章節沿自鳴潮版移植 Android 時的紀錄；取得紀錄的章節（一、六、十五）是白銀之城自己的做法。
+白銀之城破幕卡池分析 Android 版實際踩到的問題、原因和處理方式。本專案從鳴潮版複製而來，建置、版面、雲端同步、Play、廣告等章節沿自鳴潮版移植 Android 時的紀錄；〈一〉、〈十五〉是白銀之城自己的取得紀錄做法；〈六〉的配對與 shell 沿自鳴潮版，白銀之城直接沿用。
 
-- 沿自鳴潮版的日期、機型與數據，標成「（鳴潮版實測，YYYY-MM-DD）」，不是在白銀之城量的。
+- 除了〈一〉、〈十五〉，各章的日期、版號（rc.N、vX.Y.Z）、機型、量測數據、上架過程與玩家回報都是鳴潮版的，不是白銀之城做過或量過的；白銀之城沿用的是對應的程式與做法。有些條目另外標了「（鳴潮版實測，YYYY-MM-DD）」，沒標的也一樣是鳴潮版。
 - 鳴潮版的設計文件只在鳴潮版 repo（`wuthering-waves-convene-gacha-analyzer` 的 `docs/superpowers/`），本 repo 沒有複製。
 - 白銀之城取得紀錄的設計：`docs/superpowers/specs/2026-12-18-silver-palace-c-android-capture-design.md`；實機調查：`docs/白銀之城抽卡紀錄調查.md`〈手機版（Android）〉。
 
@@ -26,9 +26,9 @@ App 在手機上跑一個本機轉送代理，暫時把系統代理指向它。�
 | 無線偵錯自我配對 | Android 11 以上、有 Wi‑Fi | `flutter_adb`（純 Dart、BSD-3）配對 `127.0.0.1` 後取得 `uid=2000(shell)` | shell 執行 `settings put global http_proxy` 設定與還原；服務結束時代理若仍指向本機，Kotlin 以 `WRITE_SECURE_SETTINGS` 補還原；App 被殺時由看門狗還原 | 常駐讀取程式以 shell 身分執行 |
 
 - 判斷順序是 root → 無線偵錯（C 規格〈六〉）。Android 10 以下且沒有 root 的裝置不支援：沒有無線偵錯，鳴潮版的「直接讀檔」與手動輸入在白銀之城都不適用。
-- 常駐讀取程式用 `app_process` 啟動，以 UiAutomation 讀遊戲視窗，見 #48 之後的〈十五〉。
+- 常駐讀取程式用 `app_process` 啟動，以 UiAutomation 讀遊戲視窗，見 #51。
 
-**無線偵錯的實測重點（ASUS、Android 16）：**
+**無線偵錯的實測重點（鳴潮版實測，2026-11-06，ASUS、Android 16；白銀之城的配對沿用同一套做法）：**
 - 配對碼的視窗一離開設定頁就會關閉。第一次配對要用分割畫面，或做一個類似 Shizuku 的「在通知欄輸入配對碼」。**通知欄輸入已實測可行**，做法見 #16。
 - Wi-Fi 一斷，無線偵錯會在 2 秒內被系統關掉；連回同一個 Wi-Fi 也**不會**自動恢復，而且連線埠會換。
 - 金鑰會保留，**不需要重新配對**，只要找到新的連線埠重新連線。
@@ -122,6 +122,10 @@ Android 回報的語言帶 script code，格式是 `zh-Hant-TW`（Windows 是 `z
 桌面版的標題列（App 名稱、UID、更新按鈕排成一列）在約 400 dp 寬的手機上會溢出，側邊欄也會一直占掉寬度。處理見「七、手機版面」。
 
 ---
+
+## 四、（已刪除）
+
+鳴潮版這一章記的是內嵌網頁與立繪擷取，白銀之城沒有這些功能，整章刪除；章節編號保留，讓其他地方對〈五〉以後的引用不變。
 
 ## 五、外部資料來源
 
@@ -333,6 +337,8 @@ Android 回報的語言帶 script code，格式是 `zh-Hant-TW`（Windows 是 `z
 
 ## 十、Play 上架與更新
 
+本節的上架過程、rc 編號、日期與實測都是鳴潮版的。白銀之城還沒上架：第一次上架的流程、簽章指紋登記都要重新走一次，另見 `docs/release.md`〈Play Console 一次性申報〉。
+
 鳴潮版設計：`docs/superpowers/specs/2026-11-06-play-release-design.md`（在鳴潮版 repo）。
 
 上架步驟、商店頁文字、資料安全表單與審查說明不公開，放在本機不進版控的 `private/play-store/`；隱私權政策要給 Play 公開網址，留在 `docs/privacy-policy.md`。這一節只記技術決定與踩雷。
@@ -384,7 +390,7 @@ Android 回報的語言帶 script code，格式是 `zh-Hant-TW`（Windows 是 `z
 ### 33. 簽章指紋：每把金鑰各建一筆 Android 用戶端
 
 - 接續 #29：Google Cloud 的 Android OAuth 用戶端一筆只能填一個 SHA-1，所以 debug、上傳金鑰、Play 應用程式簽署金鑰各建一筆（套件名稱相同、同一個專案）。
-- **玩家從 Play 下載的版本是用 Play 應用程式簽署金鑰簽的**，SHA-1 要到 Play Console「應用程式完整性」頁複製，不是上傳金鑰的。沒登記時，Play 版的雲端同步會顯示授權失敗；登記後本專案幾分鐘內就生效。
+- **玩家從 Play 下載的版本是用 Play 應用程式簽署金鑰簽的**，SHA-1 要到 Play Console「應用程式完整性」頁複製，不是上傳金鑰的。沒登記時，Play 版的雲端同步會顯示授權失敗；登記後鳴潮版幾分鐘內就生效。
 - **Play 簽署金鑰不只一張憑證**（2026-11 新建的 App 實測）：Play 版 APK 除了 v2／v3 簽章（API 24 以上），還有一組只給 Android 17（API 37）以上用的混合後量子簽章（v3.2，區塊 ID `0x70e1c89f`），裡面是**另外兩張憑證**。Play Console「應用程式簽署」頁把它列在「先前的應用程式簽署金鑰」並標「支援量子金鑰（Beta 版）」，按「複製所有憑證指紋」會一次給出三個 SHA-1。三張都各建一筆 Android 用戶端（多登記沒有副作用）。
   - **Android 17 實測（2026-11-10，API 37 Google Play 模擬器，從 Play 安裝的 rc.15）**：`dumpsys package` 顯示 `apkSigningVersion=3`，目前憑證是 **60:78**，輪替紀錄依序為 8D:01 → BE:B5 → 60:78（dumpsys 只印 Java `Signature.hashCode()`，要拿 APK 裡每張憑證的 DER 算 `Arrays.hashCode` 才對得出是哪張）。雲端同步登入成功並完成第一次同步。Google 端比對到哪一筆用戶端從裝置看不出來，三筆都要留著，不要刪。
   - 取得 Play 簽署的 APK：服務帳戶現有權限就能呼叫 Android Publisher 的 `generatedApks.list`／`download`（版本代碼 → 通用 APK）。但 **用 adb 側載這份 APK，一啟動就會被 Play 導到「Get this app from Play」**（安裝來源不是 Play 時 Play 會擋），所以要先在裝置登入 Google 帳號，再按 Play 的「Update from Play」重新安裝（簽章不變，安裝來源變成 `com.android.vending`）。
@@ -561,7 +567,7 @@ Android 回報的語言帶 script code，格式是 `zh-Hant-TW`（Windows 是 `z
   - 新增時只需改核心四份 ARB：其他語系還沒翻譯前會退回範本語言（zh），一樣看得到圖示。現在 31 種語言都已有這個 key，翻譯時 `{icon}` 佔位符要保留（#46 的檢查腳本會擋）。
 - **精簡圓餅**：fl_chart 的半徑是絕對值，圓餅要縮成 112（直向）或 96（橫向、標題在旁）時，必須讓半徑跟著直徑等比例縮放，否則圓餅會超出框。圖例欄一律靠上對齊，3 列和 2 列的兩張卡標題才會在同一水平線。兩張精簡圓餅卡同一列時要包 `IntrinsicHeight`＋`CrossAxisAlignment.stretch`，否則高度跟著圖例列數走，3 列那張會比 2 列那張高（卡池頁原本用 `Wrap` 各自排就踩到）。手機橫向時卡池頁的保底卡列是 6:3:3，下面兩張圓餅卡若平分寬度，中間的縫會差半個間距；第一張要固定寬 `(maxWidth - 2 × 間距) / 2`，等於主保底卡的寬度（總覽頁電腦版早就這樣做）。`phone_layout_pages_test` 檢查稀有度卡右緣要對齊上面某張數值卡的右緣。電腦版卡池頁上面 6:3:3、下面三等分是刻意的不同格線，維持不動。
 - **卡片間距一律 `AppSpacing.m`（12dp）**：上下、左右相鄰的卡片（含原生廣告的外框）都用 m；卡片接到下一個區塊標題（「5★ 一覽」「紀錄列表」等）才用段落間距 `AppSpacing.xl`。原本數值卡列與圓餅卡列之間是 `l`（16dp）、卡池頁時間軸到中間廣告是 `xl`，設定頁與貢獻者頁的 `SectionCard` 之間也是 `xl`（手機上看起來太鬆），和其他卡片之間不一致（2026-11-10 使用者發現，已統一；讀取遊戲 log 檔的設定頁本來就是 m）。`phone_layout_pages_test` 在手機直向、橫向與電腦版鎖住數值卡列到圓餅卡列、設定頁與貢獻者頁前兩張卡的距離。
-- **頁面邊緣留白一律 `pagePaddingOf(context)`**（`lib/theme/layout.dart`）：手機排版 12dp、其他 16dp。原本只有綜合頁、卡池頁照這個規則，設定頁、貢獻者頁、讀取遊戲 log 檔的設定頁寫死 16dp，手機上內容比卡池頁往內縮 4dp（2026-11-10 使用者發現，已統一）。電腦版一般寬度本來就都是 16dp，不受影響；視窗拉到 600dp 以下切成手機排版時，所有頁面一起變 12dp。`phone_layout_pages_test` 在手機直向、橫向與電腦版鎖住設定頁、貢獻者頁的留白（內容上限 720dp，比它寬時卡片會再被置中）。
+- **頁面邊緣留白一律 `pagePaddingOf(context)`**（`lib/theme/layout.dart`）：手機排版 12dp、其他 16dp。原本只有綜合頁、卡池頁照這個規則，設定頁、貢獻者頁、鳴潮版讀取遊戲 log 檔的設定頁寫死 16dp，手機上內容比卡池頁往內縮 4dp（2026-11-10 使用者發現，已統一）。電腦版一般寬度本來就都是 16dp，不受影響；視窗拉到 600dp 以下切成手機排版時，所有頁面一起變 12dp。`phone_layout_pages_test` 在手機直向、橫向與電腦版鎖住設定頁、貢獻者頁的留白（內容上限 720dp，比它寬時卡片會再被置中）。
 - **物品詳情**：
   - 圖片區用 `GestureDetector` 的水平拖曳，放手後換圖（距離 ≥ 48 或速度 ≥ 300）。觸控、滑鼠拖曳、觸控板橫向滑動（PanZoom 事件）都會被同一個辨識器接到。不做跟手輪播，到頭不循環。
   - 有多張圖時顯示頁點；分頁列箭頭的點擊範圍至少 48dp。
@@ -648,7 +654,7 @@ Android 回報的語言帶 script code，格式是 `zh-Hant-TW`（Windows 是 `z
   - **Crowdin**：`crowdin.yml` 加一組，與 ARB 一樣以繁中 `values-zh-rTW/strings.xml` 為原文，輸出到 `values-%two_letters_code%`；用 `languages_mapping` 改 zh-CN／pt-BR／he，用 `translation_replace` 把 `values-en/` 換成 `values/`。不要用 `%android_code%`：它一律帶地區（例如 `de-rDE`），奧地利、瑞士等其他地區的德文使用者會對不到。同上一條，合併後若 Crowdin 同步把現有的原生字串翻譯蓋掉，再到那時處理。
   - **合併後實際情況**（2026-11-13～14）：ARB 的翻譯都還在（第一次 Crowdin PR 只多了各語言的 `@` metadata，英文有一句被 Crowdin 上的舊翻譯改回，到 Crowdin 改掉即可）。但 GitHub 整合**只新增了 `strings.xml` 的原文，沒有把 repo 裡現有的各語言翻譯匯入**，Crowdin 上是 0%；匯出時跳過未翻譯的檔案，所以 repo 沒被蓋掉，只多了一個空的 `values-en/strings.xml`（整合沒套用 `translation_replace`）。新增檔案時 Crowdin 還記了兩次「Add File: Invalid name given. Name must be unique」，是合併後 master 連續推送、同步重複新增同一個檔案，檔案實際上只有一份，可以忽略。
   - **補匯入既有翻譯**：用 Crowdin CLI 的 `upload translations`，另做一份只含 `strings.xml` 這組的臨時設定檔（避免動到 ARB），`npx @crowdin/cli upload translations -c <臨時設定> --base-path <repo> -i <專案 ID> -b master --import-eq-suggestions`，先加 `--dryrun` 看每個語言對到的檔案。整合把檔案放在 `master` 分支底下並保留完整路徑，所以要 `-b master`、設定檔要 `preserve_hierarchy: true`。`--import-eq-suggestions` 是因為日文、簡中的「停止」和繁中原文相同，不加會被跳過。CLI 有套用 `translation_replace`，英文會從 `values/strings.xml` 匯入。匯入後 30 種語言 100%，抽查下載回來和 repo 完全一致。
-  - **挪威文**：ARB 是 `no`，但 Android、Windows 回報的系統語言是書面挪威語 `nb`（或新挪威語 `nn`），原本對不上，系統語言是挪威文的使用者整個 App 都落到英文。處理：`localeListResolution` 把 `nb`／`nn` 對到 `no`；送給系統的代碼（`systemLocaleTagOf`）、`locales_config.xml` 與原生字串資料夾都改用 `nb`（`values-nb`），Crowdin 對應 `"no": nb`（YAML 的 `no` 不加引號會被當成布林值 false）；從系統讀回時 `nb` 與舊版送出的 `no` 都認。模擬器以 `cmd locale set-app-locales tw.reh.silverpalace.gacha --locales nb` 驗證介面為挪威文。
+  - **挪威文**：ARB 是 `no`，但 Android、Windows 回報的系統語言是書面挪威語 `nb`（或新挪威語 `nn`），原本對不上，系統語言是挪威文的使用者整個 App 都落到英文。處理：`localeListResolution` 把 `nb`／`nn` 對到 `no`；送給系統的代碼（`systemLocaleTagOf`）、`locales_config.xml` 與原生字串資料夾都改用 `nb`（`values-nb`），Crowdin 對應 `"no": nb`（YAML 的 `no` 不加引號會被當成布林值 false）；從系統讀回時 `nb` 與舊版送出的 `no` 都認。可在模擬器用 `cmd locale set-app-locales tw.reh.silverpalace.gacha --locales nb` 驗證介面是否為挪威文。
 - **複數**：範本（繁中）沒有複數，但只要範本把佔位符宣告成 `int`／`num`，其他語言檔可以自己寫 ICU plural，gen-l10n 會接受。英文原本的「1 pulls」「1 seconds ago」也一併改成 plural。斯拉夫語系、阿拉伯文需要 few／many 等類別；`pt` 的 `one` 包含 0，用 `=1{}` 才不會出現「0 registo」。型別是 `String` 的佔位符（例如平均間隔）不能用 plural。
   - **後來逐語言補查**（挪威文出現「For 1 dager siden」）：丹麥、希臘、芬蘭、荷蘭、挪威、瑞典文整批沒做（相對時間、抽數、紀錄數等 15 個字串）；其他語言則漏在「數量後面接名詞、形容詞或動詞」的句子，例如英文匯入確認「1 accounts (1 records total)」、法文「1 nouveaux」、西文「quedan 1」、德文「1 IDs」。共修 16 個檔案、127 個字串。
   - 判斷要不要改：數字後面的字會不會因為 1 而變。標籤寫法（「紀錄：3」）、單複數同形（挪威文 trekk、法文 mois、義大利文 record）不用改；分頁「共 N 筆」只在多於一頁時顯示，總數不會是 1。
@@ -815,7 +821,7 @@ App 擷取中被強制停止時，由 shell 啟動的看門狗負責把系統代
 
 ### 52. 遊戲內提示用懸浮視窗，不用快顯訊息
 
-讀到一個卡池原本用快顯訊息（Toast）提示「已取得」，但 Android 12 起，**背景 App** 的快顯訊息有數量上限（約 20 秒內 3 則、42 秒內 5 則），連讀 4 個卡池時第 4 則會被系統丟棄（`above allowed toast quota ... blocked and discarded`）。震動也不能單獨依靠：勿擾、震動關閉、遊戲模式下都不會震。所以改成 App 自己畫在遊戲上的懸浮提示（懸浮提示規格）：
+讀到一個卡池原本用快顯訊息（Toast）提示「已取得」，但新版 Android（確切起始版本未查證）中，**背景 App** 的快顯訊息有數量上限（約 20 秒內 3 則、42 秒內 5 則），連讀 4 個卡池時第 4 則會被系統丟棄（`above allowed toast quota ... blocked and discarded`）。震動也不能單獨依靠：勿擾、震動關閉、遊戲模式下都不會震。所以改成 App 自己畫在遊戲上的懸浮提示（懸浮提示規格）：
 
 - 需要「顯示在其他應用程式上層」權限，放在設定流程的第 3 步，玩家可以略過；沒開時退回快顯訊息與震動。
 - 權限頁的名稱各廠牌不同（Google 版系統設定是「顯示在其他應用程式上層」，ASUS 是「重疊顯示於其他應用程式上方」），說明文字不寫名稱，只請玩家在打開的清單裡找到本 App。
@@ -895,7 +901,7 @@ C1 實機（2026-12-18）配對成功後，App 一度用 mDNS 找不到無線偵
 
 ### 58. README 的文字要跟著改：很多段落原本只寫了電腦版（鳴潮版，2026-11-12）
 
-加了 Android 版之後，README 很多地方原本只寫了電腦版的做法，放到 Android 版會變成錯的。四種語言要一起改，用詞照該語言 ARB 的官方用語（例如「無線偵錯」「ワイヤレスデバッグ」「无线调试」）。
+加了 Android 版之後，README 很多地方原本只寫了電腦版的做法，放到 Android 版會變成錯的。四種語言要一起改，用詞照該語言 ARB 的官方用語（例如「無線偵錯」「ワイヤレス デバッグ」「无线调试」）。
 
 **一定要改的**：
 - **「請放心」段**：這段在講帳號安全，寫錯容易被質疑。兩個平台的做法不同，要分開寫：Windows 版只在擷取期間解密白銀之城抽卡網域的連線；Android 版只擋下白銀之城抽卡網域的連線、讀取遊戲錯誤頁上的網址，不解密任何連線。

@@ -37,9 +37,9 @@
 
 - 不解密任何連線；其他連線原樣轉送。
 - 讀取畫面時只看遊戲的視窗，只取出含抽卡網域的網址；其他 App 的畫面內容不會被取出，畫面文字也不會寫進執行紀錄。
-- 擷取只在更新期間進行。全部卡池都取得，或你按下完成或取消後，App 會立即停止擷取、還原系統代理並中斷連線；無線偵錯若是本 App 打開的，或是你為了配對剛打開的，會一併關閉，你原本就開著的會維持開啟。App 在擷取中被關閉時也會自動還原；萬一沒有還原（例如擷取中手機重新開機），下次開啟 App 時會還原。
+- 擷取只在更新期間進行。全部卡池都取得，或你按下完成或取消後，App 會立即停止擷取、還原系統代理並中斷連線；無線偵錯若是本 App 打開的，或是你為了配對剛打開的，會一併關閉（沒有權限關閉時，會提示你自己關），你原本就開著的會維持開啟。App 在擷取中被關閉時也會自動還原；萬一沒有還原（例如擷取中手機重新開機），下次開啟 App 時會還原（沒有 `WRITE_SECURE_SETTINGS` 權限時，例如使用 root，會先請你按「還原」）。
 - 擷取期間會顯示一則通知，讓 App 在你切到遊戲時繼續運作。
-- `WRITE_SECURE_SETTINGS` 權限只用在兩件事：開關無線偵錯，以及擷取結束時還原系統代理。你可以隨時在設定頁解除。
+- `WRITE_SECURE_SETTINGS` 權限只用在兩件事：開關無線偵錯，以及還原系統代理（擷取結束時，或下次開啟 App 時）。你可以隨時在設定頁解除。
 - 「顯示在其他應用程式上層」權限只用來在遊戲畫面上顯示「已取得」等提示，不讀取任何內容；不開啟也能擷取。
 
 ### 廣告（只限 Android 版）
@@ -114,9 +114,9 @@ When you tap "Update", the app starts a local forwarding proxy on your phone and
 
 - No connection is decrypted; all other connections are forwarded as-is.
 - When reading the screen, it looks only at the game's window and takes out only URLs on the gacha domains. Nothing on other apps' screens is taken out, and screen text is never written to the logs.
-- Capturing runs only during an update. Once every pool has been obtained, or you tap Done or Cancel, the app stops capturing right away, restores the system proxy and disconnects; it turns wireless debugging off again if the app turned it on or you just turned it on to pair (if you already had it on, it stays on). If the app is closed while capturing, the proxy is still restored automatically; if that ever fails (for example, the phone restarts while capturing), it is restored the next time you open the app.
+- Capturing runs only during an update. Once every pool has been obtained, or you tap Done or Cancel, the app stops capturing right away, restores the system proxy and disconnects; it turns wireless debugging off again if the app turned it on or you just turned it on to pair (if it has no permission to turn it off, it asks you to; if you already had it on, it stays on). If the app is closed while capturing, the proxy is still restored automatically; if that ever fails (for example, the phone restarts while capturing), it is restored the next time you open the app (without the `WRITE_SECURE_SETTINGS` permission, for example when using root, the app first asks you to tap "Restore").
 - A notification is shown while capturing, so the app keeps working while you switch to the game.
-- The `WRITE_SECURE_SETTINGS` permission is used for two things only: turning wireless debugging on and off, and restoring the system proxy when capturing ends. You can remove it at any time in Settings.
+- The `WRITE_SECURE_SETTINGS` permission is used for two things only: turning wireless debugging on and off, and restoring the system proxy (when capturing ends, or the next time you open the app). You can remove it at any time in Settings.
 - The "Display over other apps" permission is used only to show prompts such as "Obtained" over the game screen and reads nothing; capturing works without it.
 
 ### Ads (Android only)

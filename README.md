@@ -47,7 +47,7 @@ The Windows version may trigger anti-virus software during installation and exec
 
 ### Android
 
-1. The first time you press *Update*, rooted devices use root directly; on other devices the app walks you through setting up the system's built-in *Wireless debugging*: pair once by following the on-screen steps (requires Android 11 or later, Wi‑Fi, and notifications allowed), and from then on the app turns Wireless debugging on and off by itself. Devices on Android 10 or earlier without root are not supported.
+1. The first time you press *Update*, rooted devices use root directly; on other devices the app walks you through setting up the system's built-in *Wireless debugging*: pair once by following the on-screen steps (requires Android 11 or later, Wi‑Fi, and notifications allowed), and from then on the app turns Wireless debugging on and off by itself (a few devices don't let the app get this permission; the app then asks you to turn it on and off yourself). Android 8 or later is required, and devices on Android 10 or earlier must be rooted.
 2. After pressing *Update*, switch to the game, open Revelation Records, and switch through every pool in the "Revelation Type" dropdown, one at a time. The game will show "Webpage not available" — this is normal. After each switch, wait for the "Obtained" prompt or a short vibration before switching to the next.
 3. Once every pool has been obtained, the app starts fetching your data automatically when you return to it. If a pool isn't shown in the game (for example, Debut Performance disappears after you've made 50 pulls on it), return to the app and press *Done, start fetching*.
 

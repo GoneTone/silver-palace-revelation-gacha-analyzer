@@ -10,7 +10,7 @@
 
 ## Play Console 一次性申報
 
-target Android 14 以上的 App 用到哪些前景服務類型都要申報。配對用的 `shortService`（`AdbPairingService`）沒有自己的權限，鳴潮版、原神版也沒申報過；擷取用的 `specialUse`（`CaptureService`，權限 `FOREGROUND_SERVICE_SPECIAL_USE`）要申報。
+target Android 14 以上的 App，用到需要專屬權限（`FOREGROUND_SERVICE_*`）的前景服務類型都要申報。配對用的 `shortService`（`AdbPairingService`）沒有自己的權限，鳴潮版、原神版也沒申報過；擷取用的 `specialUse`（`CaptureService`，權限 `FOREGROUND_SERVICE_SPECIAL_USE`）要申報。
 
 第一次上傳含 Android 擷取功能的版本前，到 Play Console「監控與改善 → 應用程式內容」（新版介面是「監控與改善 → 政策和計畫 → 應用程式內容」）的「前景服務權限」申報 `specialUse`，要填：
 
