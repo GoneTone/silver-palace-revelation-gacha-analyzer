@@ -86,6 +86,9 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
   /// 單欄時裝說明最多佔圖片區的比例，矮視窗下仍留大部分高度給圖片。
   static const double _captionMaxFraction = 0.4;
 
+  /// 單欄時簡介框的高度（行數，含底部漸層蓋住的部分）；超過時簡介自帶捲動，把高度留給圖片。
+  static const int _introMaxLines = 4;
+
   /// 當前選中 chip 的 index；超出範圍由 `clampedIndex` 收斂。
   int _selectedIndex = 0;
 
@@ -715,7 +718,12 @@ class _GachaItemDetailDialogState extends ConsumerState<GachaItemDetailDialog> {
                   child: _detailHtmlBlock(
                     theme,
                     intro,
-                    maxHeight: 120,
+                    maxHeight:
+                        MediaQuery.textScalerOf(
+                          context,
+                        ).scale(theme.textTheme.bodyMedium!.fontSize!) *
+                        theme.textTheme.bodyMedium!.height! *
+                        _introMaxLines,
                     constrainHeight: !twoColumn,
                   ),
                 ),

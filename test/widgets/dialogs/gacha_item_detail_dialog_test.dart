@@ -899,6 +899,73 @@ void main() {
       }, variant: TargetPlatformVariant.only(platform));
     }
 
+    for (final (name, size, platform, capped) in [
+      ('phone portrait', const Size(360, 740), TargetPlatform.android, true),
+      ('narrow desktop', const Size(900, 800), TargetPlatform.windows, true),
+      ('phone landscape', const Size(740, 360), TargetPlatform.android, false),
+      ('desktop', const Size(1280, 800), TargetPlatform.windows, false),
+    ]) {
+      testWidgets(
+        'long intro is ${capped ? '' : 'not '}capped at four lines ($name)',
+        (tester) async {
+          tester.view.physicalSize = size;
+          tester.view.devicePixelRatio = 1.0;
+          addTearDown(tester.view.reset);
+          await openWith(
+            tester,
+            name: 'Char',
+            lang: 'zh-Hant',
+            detail: ItemDetailL10n(
+              title: '',
+              tags: const [],
+              intro: '<p>${'很長的簡介' * 60}</p>',
+              gallery: const [],
+            ),
+          );
+          expect(tester.takeException(), isNull);
+          final html = find.byType(Html);
+          final style = Theme.of(tester.element(html)).textTheme.bodyMedium!;
+          final fourLines = style.fontSize! * style.height! * 4;
+          final box = tester.getSize(
+            find.ancestor(of: html, matching: find.byType(Scrollbar)).first,
+          );
+          if (capped) {
+            expect(box.height, closeTo(fourLines, 0.5));
+          } else {
+            expect(tester.getSize(html).height, greaterThan(fourLines * 2));
+          }
+        },
+        variant: TargetPlatformVariant.only(platform),
+      );
+    }
+
+    testWidgets('short intro box shrinks to its text (phone portrait)', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 740);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+      await openWith(
+        tester,
+        name: 'Char',
+        lang: 'zh-Hant',
+        detail: const ItemDetailL10n(
+          title: '',
+          tags: [],
+          intro: '<p>短簡介</p>',
+          gallery: [],
+        ),
+      );
+      final html = find.byType(Html);
+      final style = Theme.of(tester.element(html)).textTheme.bodyMedium!;
+      final box = tester.getSize(
+        find.ancestor(of: html, matching: find.byType(Scrollbar)).first,
+      );
+      expect(box.height, tester.getSize(html).height);
+      expect(box.height, lessThan(style.fontSize! * style.height! * 2));
+      expect(find.byIcon(Icons.expand_more), findsNothing);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
     for (final (name, size, platform) in [
       ('phone portrait', const Size(360, 740), TargetPlatform.android),
       ('desktop', const Size(1280, 800), TargetPlatform.windows),
