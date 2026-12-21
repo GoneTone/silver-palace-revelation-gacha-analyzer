@@ -88,7 +88,8 @@ class CaptureService : Service() {
             Settings.Global.getString(context.contentResolver, HTTP_PROXY)
 
         /**
-         * 把全域代理寫成 [value]（null 表示清除：先設 `:0` 讓 App 立刻放掉代理再刪除）。
+         * 把全域代理寫成 [value]（null 表示清除：只寫 `:0`，不刪除。系統非同步讀當下的值、非空才更新
+         * `global_http_proxy_host`／`port`，緊接著刪除會讓它讀到空值而跳過，全域代理就殘留在本機代理上）。
          * 沒有 `WRITE_SECURE_SETTINGS` 或寫入被拒絕時記 warning 並回 false。
          */
         fun writeGlobalProxy(context: Context, value: String?): Boolean {
@@ -102,7 +103,6 @@ class CaptureService : Service() {
                     Settings.Global.putString(resolver, HTTP_PROXY, value)
                 } else {
                     Settings.Global.putString(resolver, HTTP_PROXY, ":0")
-                    Settings.Global.putString(resolver, HTTP_PROXY, null)
                 }
                 true
             } catch (e: SecurityException) {

@@ -25,8 +25,7 @@ class _FakeShell {
 }
 
 void main() {
-  const clearCmd =
-      'settings put global http_proxy :0 && settings delete global http_proxy';
+  const clearCmd = 'settings put global http_proxy :0';
 
   test('parseProxyValue treats null, empty and :0 as no proxy', () {
     expect(parseProxyValue('null\n'), isNull);
@@ -35,7 +34,7 @@ void main() {
     expect(parseProxyValue('10.0.0.2:8080\n'), '10.0.0.2:8080');
   });
 
-  test('restore of no proxy clears then deletes', () {
+  test('restore of no proxy writes :0 and does not delete it', () {
     expect(restoreProxyCommand(null), clearCmd);
   });
 
