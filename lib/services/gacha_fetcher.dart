@@ -78,8 +78,8 @@ class GachaFetcher {
   /// HTTP 429 沒帶 `Retry-After` 時等待的時間（實測伺服器給的是 3 秒）。
   static const _defaultRetryAfter = Duration(seconds: 3);
 
-  /// `Retry-After` 的上限，避免異常的值讓進度畫面卡很久。
-  static const _maxRetryAfter = Duration(seconds: 30);
+  /// `Retry-After` 的上限：等待中按取消要等到下一個請求才會停，異常的大值會讓「停止中」卡很久。
+  static const _maxRetryAfter = Duration(seconds: 10);
 
   /// 下一個請求最早可以送出的時刻；每送出一個請求就重設為 [rateLimit] 後完成。
   Future<void> _nextSlot = Future<void>.value();
@@ -177,7 +177,7 @@ class GachaFetcher {
     _nextSlot = Future<void>.delayed(rateLimit);
   }
 
-  /// HTTP 429 回應要等多久再重試：`Retry-After` 的秒數（限制在 1～30 秒），沒有或無法解析時 3 秒。
+  /// HTTP 429 回應要等多久再重試：`Retry-After` 的秒數（限制在 1～10 秒），沒有或無法解析時 3 秒。
   Duration _retryAfter(http.Response response) {
     final seconds = int.tryParse(response.headers['retry-after'] ?? '');
     if (seconds == null) return _defaultRetryAfter;

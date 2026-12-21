@@ -457,7 +457,7 @@ void main() {
       });
     });
 
-    test('caps a long Retry-After at 30 s', () {
+    test('caps a long Retry-After at 10 s', () {
       fakeAsync((async) {
         final starts = <int>[];
         final client = timedClient(
@@ -471,7 +471,7 @@ void main() {
         ).fetchPool(cred: testCredential(), client: client);
         async.elapse(const Duration(minutes: 2));
 
-        expect(starts, [0, 30000]);
+        expect(starts, [0, 10000]);
       });
     });
 

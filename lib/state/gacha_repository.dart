@@ -1247,6 +1247,8 @@ class GachaRepository extends Notifier<GachaState> {
     ];
     final fetchStartedAt = DateTime.now().toUtc();
     for (var i = 0; i < targets.length; i++) {
+      // 上一個卡池可能從 catch 分支結束，沒經過成功路徑的 mounted 檢查。
+      if (i > 0 && !ref.mounted) return;
       final t = targets[i];
       final cred = creds[t.key]!;
       final latest = acc.latestCred;
