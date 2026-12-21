@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "ไอคอนและรายละเอียดไอเทมมาจาก Silver Palace Wiki (sp.csxylic.com) ซึ่งเป็นเว็บไซต์แฟนคลับที่ไม่เป็นทางการ ลิขสิทธิ์เนื้อหาเกมเป็นของ HappyElements",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "กำลังเตรียมการดักจับ...",
   "progressLogUnavailableTitle": "ดักจับอัตโนมัติไม่ได้",
   "progressOpenGameHintAndroid": "เปิดประวัติเปิดม่านความจริงใน Silver Palace แล้วสลับทีละตู้ในเมนู \"ประเภทการเปิดม่านความจริง\" หลังสลับแต่ละตู้ ให้รอข้อความ \"ได้รับแล้ว\" หรือโทรศัพท์สั่นเบา ๆ ก่อนสลับไปตู้ถัดไป",
-  "progressCaptureNormalPageNote": "เกมจะแสดง \"ไม่สามารถใช้งานหน้าเว็บได้\" ซึ่งเป็นเรื่องปกติ โปรดอย่าปิดการแจ้งเตือนของแอปนี้จนกว่าการดักจับจะเสร็จสิ้น",
+  "progressCaptureNormalPageNote": "เกมจะแสดง \"หน้าเว็บไม่พร้อมใช้งาน\" ซึ่งเป็นเรื่องปกติ โปรดอย่าปิดการแจ้งเตือนของแอปนี้จนกว่าการดักจับจะเสร็จสิ้น",
   "progressCredentialReady": "ได้รับลิงก์ของแต่ละตู้แล้ว กำลังเตรียมดึงข้อมูลบันทึก...",
   "progressLogConnectionLost": "การเชื่อมต่อกับการแก้จุดบกพร่องแบบไร้สายขาดหาย กำลังเชื่อมต่อใหม่... หากยังไม่กลับมา ให้ตรวจสอบการเชื่อมต่อ Wi‑Fi",
   "progressRestorePendingTitle": "ยังไม่ได้คืนค่าพร็อกซีของโทรศัพท์",

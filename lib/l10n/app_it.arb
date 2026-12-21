@@ -340,7 +340,7 @@
   "settingsLanguage": "Lingua",
   "settingsLocaleSystem": "Lingua di sistema",
   "settingsDataLanguage": "Lingua dei dati",
-  "settingsDataLanguageDesc": "Uniforma la lingua di visualizzazione della cronologia gacha, indipendentemente dalla lingua dell'interfaccia dell'app. Una volta impostata, i dati aggiornati o importati vengono convertiti in questa lingua.",
+  "settingsDataLanguageDesc": "Uniforma la lingua di visualizzazione della cronologia di Revelation, indipendentemente dalla lingua dell'interfaccia dell'app. Una volta impostata, i dati aggiornati o importati vengono convertiti in questa lingua.",
   "settingsDataLanguageUnset": "Non impostata (nessuna conversione)",
   "settingsDataLanguageUnify": "Converti ora la lingua dei dati",
   "settingsDataLanguageUnifying": "Conversione...",
@@ -664,7 +664,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Nessun record gacha, niente da riscaricare",
+  "settingsRefetchItemImagesEmpty": "Nessun record di Revelation, niente da riscaricare",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Le icone e i dettagli degli oggetti provengono da Silver Palace Wiki (sp.csxylic.com), un sito di fan non ufficiale. Risorse di gioco © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -696,7 +696,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Nessun record gacha, niente da aggiornare",
+  "settingsRefreshItemDataEmpty": "Nessun record di Revelation, niente da aggiornare",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },

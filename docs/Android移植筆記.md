@@ -858,7 +858,7 @@ C1 實機（2026-12-18）配對成功後，App 一度用 mDNS 找不到無線偵
 
 ## 十六、商店與 README 截圖
 
-本節與 `tool/capture_store_screenshots.py` 仍是鳴潮版的拍法，發布前重拍截圖時一起改成白銀之城。
+本節與 `tool/capture_store_screenshots.py` 已改成白銀之城的拍法（2026-12-21 發布前重拍）。
 
 ### 56. Play 商店截圖：先查規格、用同一份資料、斷網拍（鳴潮版，2026-11-11）
 
@@ -873,14 +873,24 @@ C1 實機（2026-12-18）配對成功後，App 一度用 mDNS 找不到無線偵
 - 資料要和電腦版截圖一致：電腦版「匯出資料」→ 檔案推到模擬器 → 「匯入資料」→ 切到同一個帳號，先拍一張比對總抽數等數字再批次拍。四種語言要先在設定頁把資料語言轉成該語言，物品名稱才會是官方譯名。
 - 狀態列用展示模式固定成 12:00、電量滿、只有 Wi-Fi：先 `settings put global sysui_demo_allowed 1`，再送 `com.android.systemui.demo` 的 `enter`、`clock`、`battery`、`network`（`mobile hide`）、`notifications visible false`。換解析度或重開機後要重送；每張拍完都把狀態列裁下來拼在一起檢查，縮圖看不出少了圖示。
 - 通知橫幅會蓋住畫面：拍的時候 `settings put global heads_up_notifications_enabled 0`，拍完改回 1。
-- **廣告**：除錯版會載入測試廣告，斷網（`svc wifi disable`）後重開 App，原生廣告載入失敗會收起不佔位。立繪與物品詳情要先在連網時打開一次讓它快取，斷網後再拍。等待讀取喚取記錄的畫面需要網路（無線偵錯），只能連網拍，要挑畫面上看不到廣告的頁面當背景（寬畫面的角色活動頁圓餅圖下方就有廣告，改用設定頁）。
-- 除錯／profile 版的 AdMob 原生廣告驗證器提示會蓋在畫面上，每張拍之前都要關掉。它在平板上讀不到無障礙文字，改從截圖找它藍色的 Dismiss 按鈕（RGB 26,115,232）點掉。
-- **操作方式**：用 `uiautomator dump` 讀元件的文字與座標，依 ARB 的字串（例如 `navSettings`、`actionUpdate`）找按鈕點擊，換解析度、換語言都不用重量座標。例外：平板與 Chromebook 的側欄項目沒有無障礙文字，只能用座標點。捲動用慢速 `input swipe`，讓目標元件停在固定比例的位置；20px 以內的小幅拖曳會被當成點擊，不會捲動。
-- 等待畫面要是一般版本：存過的網址（`<UID>.cred.json`）過期時畫面會多一行「先前的擷取已失效」，拍之前先暫時移開。電腦版拍等待畫面會跳 UAC，要有人按。
+- **廣告**：除錯版會載入測試廣告，斷網（`svc wifi disable`）後重開 App，原生廣告載入失敗會收起不佔位。立繪與物品詳情要先在連網時打開一次讓它快取，斷網後再拍。等待擷取的畫面需要網路（無線偵錯），而連網時廣告會載入、經擷取代理時驗證器還會變成「網頁無法使用」頁：先斷網進頁面讓廣告載入失敗收起（同一頁內不重試），再連網按「更新資料」。背景和姊妹專案一致：手機與 7 吋平板用限時劇目頁，10 吋平板與 Chromebook 用設定頁。
+- 除錯／profile 版的 AdMob 原生廣告驗證器提示會蓋在畫面上，每張拍之前都要關掉。它在平板上讀不到無障礙文字，改從截圖找它藍色的 Dismiss 按鈕（RGB 26,115,232）點掉。同一頁有兩則廣告時會同時跳兩個提示框，一次只點最上面那個；同一列還有藍色的「What is this?」連結，要點像素最多的那塊實心按鈕，點到連結會開出說明頁。
+- **操作方式**：用 `uiautomator dump` 讀元件的文字與座標，依 ARB 的字串（例如 `navSettings`、`actionUpdate`）找按鈕點擊，換解析度、換語言都不用重量座標；平板與 Chromebook 的側欄也是點文字。捲動用慢速 `input swipe`，讓目標元件停在固定比例的位置；20px 以內的小幅拖曳會被當成點擊，不會捲動。
+- 物品詳情拍厄什栗「魔法一夜」的「服裝彩繪」（接近方形，矮手機上也夠大）。分頁文字來自遊戲資料、各語言不同，所以照位置點：只算同一排左右箭頭之間的按鈕，選第二個（寬版面左欄的標籤和分頁同高，不能只看高度）。
+- 換資料語言時，下拉選單會把目前選中的項目疊在欄位正上方，座標和欄位相同；欄位靠近畫面頂端時，排在前面的選項會被捲到選單外，要先把選單往上捲再找。
+- 等待畫面要是一般版本：存過的網址（`<UID>.cred.json`）過期時畫面會多一行「先前的擷取已失效」，拍之前先暫時移開。拍完確認 `http_proxy` 是 `:0` 或空、`global_http_proxy_host` 是空的（只寫 `:0` 才會真正清掉全域代理，見 `system_proxy.dart`）。
 
-**工具**：上面的步驟都寫在 `tool/capture_store_screenshots.py`（事前準備見檔頭：匯入資料、遮蔽 UID、配對無線偵錯、裝好遊戲空殼套件），例如 `python tool/capture_store_screenshots.py --langs en --devices phone tablet-10`，拍完會自動還原模擬器設定。平板與 Chromebook 的側欄座標是寫死的，側欄改版要重量。
+**工具**：上面的步驟都寫在 `tool/capture_store_screenshots.py`（事前準備見檔頭：匯入資料、遮蔽 UID、配對無線偵錯、裝好遊戲空殼套件），例如 `python tool/capture_store_screenshots.py --langs en --devices phone tablet-10`，拍完會自動還原模擬器設定。Windows 的終端機預設 cp950，輸出日文名稱會出錯，執行時加 `PYTHONIOENCODING=utf-8`。
 
-**成品**：`docs/images/play-store/screenshots/<語言>/<裝置>/1–8.png`（語言 `zh-TW`、`en`、`ja`、`zh-CN`，和主題圖片一致；裝置 `phone`、`tablet-7`、`tablet-10`、`chromebook`）。README 的 Android 段落直接引用其中的 `phone` 與 `tablet-10`，不再另存一套；Windows 截圖仍在 `docs/images/<語言>/windows/`。Windows 截圖的順序和商店截圖一致（綜合 → 角色活動 → 武器活動 → 物品詳情 → 分享圖設定 → 分享圖 → 等待開啟記錄頁 → 設定，檔名 1–8 就是顯示順序；Windows 沒有單獨的 5★ 時間軸，多一張分享圖）。重拍或新增截圖時兩邊要一起調整（2026-11-14 補調）。
+**Windows 截圖**（沒有腳本，2026-12-21 手動拍）：
+- 用 release 版並帶 `--dart-define-from-file=secrets/cloud_sync_defines.json` 建置，否則設定頁最下方會出現「此建置未設定 Google OAuth 憑證」。
+- 視窗 2297×1292（扣掉隱形邊框剛好是 2282×1285，和姊妹專案一樣），截圖用 `agent-desktop screenshot --window-id`，不必搶前景。
+- Flutter 的 Windows 版沒有提供無障礙元件，只能依截圖座標實體點擊，要先取得使用者同意。
+- 語言、資料語言、UID 遮蔽在 App 關閉時直接改 `%APPDATA%\tw.reh\silver_palace_revelation_gacha_analyzer\shared_preferences.json`（先備份，拍完還原）。拍攝期間暫時拿掉 `cloudAccountEmail`（設定頁會露出已連結的 email）並關掉自動同步；換語言後到設定頁按「立即轉換資料語言」，物品名稱才會是該語言。
+- 分享圖用「複製圖片」再從剪貼簿取出，不用開存檔對話框。
+- 等待擷取要從頂列帳號選單點「新增帳號」：用「更新資料」的話，遊戲若停在破幕紀錄頁，畫面會直接打勾並自動抓取，和 Android 那張不一致。拍完按取消，確認 `ProxyEnable` 為 0。
+
+**成品**：`docs/images/play-store/screenshots/<語言>/<裝置>/1–8.png`（語言 `zh-TW`、`en`、`ja`、`zh-CN`，和主題圖片一致；裝置 `phone`、`tablet-7`、`tablet-10`、`chromebook`），順序是綜合 → 限時劇目 → 限時劇目的 5★ 時間軸與 5★ 一覽 → 限時獨白 → 物品詳情 → 分享圖設定 → 等待擷取 → 設定。README 的 Android 段落直接引用其中的 `phone` 與 `tablet-10`，不再另存一套；Windows 截圖在 `docs/images/<語言>/windows/`（語言資料夾 `zh-Hant`、`en`、`ja-JP`、`zh-Hans`），順序是綜合 → 限時劇目 → 限時獨白 → 物品詳情 → 分享圖設定 → 分享圖 → 等待擷取 → 設定（檔名 1–8 就是顯示順序；Windows 沒有單獨的 5★ 時間軸，多一張分享圖）。重拍或新增截圖時 README 的圖說要一起調整。
 
 ## 十七、開放原始碼授權
 

@@ -8,9 +8,9 @@
 
 一套用来分析《白银之城》破幕历史记录的软件，支持 Windows 与 Android，一打开各种数据清清楚楚，不用再手动计算啦！
 
-Windows 版的原理是：按下「更新数据」后，会在本机启动一个只跑在您电脑上的捕获程序，并暂时把 Windows 的系统代理指向它。第一次使用时会生成一张只存在您电脑上的根证书，安装到当前用户的证书存储（Windows 会弹出确认窗口，请按「是」），不需要管理员权限。捕获程序只解密白银之城抽卡域名（`*-gacha.silverpalacegame.com`）的连接，从游戏打开破幕记录时发出的请求中取出查询破幕记录所需的参数，这些参数会用于官方破幕记录的 API；其他连接原样转发、不解密。所以要在按下更新后再到游戏内打开破幕记录才能捕获到。按下「完成，开始抓取」或取消后会立即停止捕获并还原系统代理。
+Windows 版的原理是：按下「更新数据」后，会在本机启动一个只跑在您电脑上的捕获程序，并暂时把 Windows 的系统代理指向它。第一次使用时会生成一张只存在您电脑上的根证书，安装到当前用户的证书存储（Windows 会弹出确认窗口，请按「是」），不需要管理员权限。捕获程序只解密白银之城抽卡域名（`*-gacha.silverpalacegame.com`）的连接，从游戏打开破幕记录时发出的请求中取出查询破幕记录所需的参数，这些参数会用于官方破幕记录的 API；其他连接原样转发、不解密。所以要在按下更新后再到游戏内打开破幕记录才能捕获到。全部卡池都捕获到、按下「完成，开始抓取」或取消后，会立即停止捕获并还原系统代理。
 
-Android 版的原理是：按下「更新数据」后，App 会在手机上启动一个本机转发代理，并通过 root 或系统内置的「无线调试」暂时把手机的系统代理指向它。这个代理只拦下白银之城抽卡域名（`*-gacha.silverpalacegame.com`）的连接，其他连接原样转发、不解密。连接被拦下后，游戏会显示「网页无法使用」的错误页，上面带着查询破幕记录用的网址；App 只读取游戏画面上的这个网址，不改动它，直接用来获取查询参数。捕获结束后会立即还原系统代理并断开连接，如果无线调试是本 App 打开的，也会一并关闭。
+Android 版的原理是：按下「更新数据」后，App 会在手机上启动一个本机转发代理，并通过 root 或系统内置的「无线调试」暂时把手机的系统代理指向它。这个代理只拦下白银之城抽卡域名（`*-gacha.silverpalacegame.com`）的连接，其他连接原样转发、不解密。连接被拦下后，游戏会显示「网页无法打开」的错误页，上面带着查询破幕记录用的网址；App 只读取游戏画面上的这个网址，不改动它，直接用来获取查询参数。捕获结束后会立即还原系统代理并断开连接，如果无线调试是本 App 打开的，也会一并关闭。
 
 第一次按下「更新数据」会加载您完整的破幕记录，这可能需要一些时间，完成后会将数据保存在您的设备上，这样下次打开软件就不用再花时间等待数据加载。之后想获取新数据按一下「更新数据」即可，软件会记住先前获取的查询参数，能用就直接用、不用每次重新获取；如果查询参数过期，软件会请您再到游戏打开一次破幕记录以重新获取。
 
@@ -43,12 +43,12 @@ Windows 版在安装或运行时有可能会被杀毒软件拦截。原因是本
 1. 启动白银之城，先别打开破幕记录。
 2. 打开本软件并按下「更新数据」，软件会启动本机捕获程序并暂时更改系统代理（第一次使用时 Windows 会弹出安装根证书的确认窗口，请按「是」）。
 3. 切回游戏打开破幕记录，把「破幕类型」下拉菜单的每个选项都切换一次；软件界面会勾选已捕获到的卡池。
-4. 按下「完成，开始抓取」，软件会停止捕获、还原系统代理并开始抓取数据；之后想再更新只要重复步骤 2，先前获取且仍有效的查询参数会直接沿用。
+4. 全部卡池都勾选后，软件会自动停止捕获、还原系统代理并开始抓取数据；有卡池在游戏里看不到时（例如首演剧目抽满 50 抽后游戏就不再显示），按下「完成，开始抓取」。之后想再更新只要重复步骤 2，先前获取且仍有效的查询参数会直接沿用。
 
 ### Android
 
-1. 第一次按下「更新数据」时，有 root 的设备会直接使用 root；其他设备 App 会引导你设置系统内置的「无线调试」，按画面提示配对一次（需要 Android 11 及以上、连上 Wi‑Fi、允许通知），之后 App 会自己开关无线调试（少数设备不允许 App 获取这项权限，会请你自己开关）。需要 Android 8 及以上；Android 10 及以下的设备必须有 root。
-2. 按下「更新数据」后切到游戏打开破幕记录，依次切换「破幕类型」下拉菜单的每个卡池。游戏里会显示「网页无法使用」，这是正常的。切到每个卡池后，看到「已获取」的提示或手机震动一下，再切下一个。
+1. 第一次按下「更新数据」时，有 root 的设备会直接使用 root；其他设备 App 会引导您设置系统内置的「无线调试」，按画面提示配对一次（需要 Android 11 及以上、连上 Wi‑Fi、允许通知），之后 App 会自己开关无线调试（少数设备不允许 App 获取这项权限，会请您自己开关）。需要 Android 8 及以上；Android 10 及以下的设备必须有 root。第一次使用时 App 也会请您开启「游戏内提示」，捕获时会在游戏画面上显示「已获取」等提示；跳过的话就以手机震动判断。
+2. 按下「更新数据」后切到游戏打开破幕记录，依次切换「破幕类型」下拉菜单的每个卡池。游戏里会显示「网页无法打开」，这是正常的。切到每个卡池后，看到「已获取」的提示或手机震动一下，再切下一个。
 3. 全部卡池都获取后，回到 App 就会自动开始抓取数据。有卡池在游戏里看不到时（例如首演剧目抽满 50 抽后游戏就不再显示），回到 App 按「完成，开始抓取」。
 
 ## 功能与特色
@@ -57,19 +57,20 @@ Windows 版在安装或运行时有可能会被杀毒软件拦截。原因是本
 - 自动获取查询参数，无需手动粘贴网址：Windows 版通过系统代理与本机根证书，只解密白银之城抽卡域名的连接；Android 版通过 root 或无线调试暂时设置系统代理，只拦下白银之城抽卡域名的连接、读取游戏错误页上的网址
 - 支持国际服（暂不支持国服）
 - 涵盖所有卡池：限时剧目、限时独白、固定剧目、固定独白、首演剧目
-- 多账号 (UID) 管理：自定义别名、拖动排序、一键切换
+- 多账号（UID）管理：自定义别名、拖动排序、一键切换
 - 自动合并新旧数据，不覆盖过往记录，不会因为官方历史记录过期而丢失
 - 总抽数及 5★ / 4★ / 3★ 数量与占比统计
 - 5★ 与 4★ 双保底进度条，并显示距离保底的剩余抽数
 - 5★ / 4★ 平均出货抽数统计（各卡池与整体）
 - 各卡池 5★ 时间轴
-- 5★ 总览：横向陈列抽到过的所有不重复 5★，每个附累计次数徽章、可点开详情；各卡池页、综合数据页与分享图都会显示
+- 限时卡池的 UP 统计：保底进度从上一个 UP 起算，另外显示距上一个 5★（含歪）的抽数与 UP 平均出货抽数；稀有度分布另列 UP 与非 UP 的数量及占比（只计限时卡池），各卡池页、综合数据页与分享图都会显示
+- 5★ 一览：横向陈列抽到过的所有不重复 5★，每个附累计次数徽章、可点开详情；各卡池页、综合数据页与分享图都会显示
 - 各卡池最高稀有度数量对比柱状图
 - 稀有度分布饼图
 - 类型分布饼图
 - 历史记录表格：多列排序、关键字搜索（按名称）、稀有度与物品类型筛选、分页
 - 自动补上物品图标（来源：[sp.csxylic.com](https://sp.csxylic.com/)，非官方粉丝站）：角色与动机均有图标，表格、时间轴与 5★ 一览都会显示对应图标
-- 点击物品打开详情：角色显示称号、属性、身份、定位、介绍与各套时装的立绘；动机显示适用身份、主属性、故事，以及初始与心谜揭示的图
+- 点击物品打开详情：角色显示称号、属性、身份、定位、介绍与各套时装的立绘；动机显示适用身份、主属性、故事，以及初始与心谜揭示的图；图片可复制或另存（Android 版也能直接分享），并可一键前往白银之城 Wiki 查看
 - 一键生成分享图（可选深色 / 浅色主题、UID 全显或只留前三码遮罩），可复制到剪贴板或另存为 PNG 文件，Android 版也能直接通过系统分享
 - 账号数据导出 / 导入 JSON
 - 云端同步：关联您自己的 Google 账号后，破幕记录自动备份到您的 Google 云端硬盘，并在多台设备间双向同步；删除账号时可勾选一并从云端移除
@@ -85,24 +86,24 @@ Windows 版在安装或运行时有可能会被杀毒软件拦截。原因是本
 ### Windows
 
 ![综合数据页](docs/images/zh-Hans/windows/1.png)
-![角色活动唤取页](docs/images/zh-Hans/windows/2.png)
-![武器活动唤取页](docs/images/zh-Hans/windows/3.png)
+![限时剧目页](docs/images/zh-Hans/windows/2.png)
+![限时独白页](docs/images/zh-Hans/windows/3.png)
 ![物品详情显示](docs/images/zh-Hans/windows/4.png)
 ![分享图生成设置](docs/images/zh-Hans/windows/5.png)
 ![分享图](docs/images/zh-Hans/windows/6.png)
-![等待在游戏中打开唤取记录页](docs/images/zh-Hans/windows/7.png)
+![等待在游戏中打开破幕记录](docs/images/zh-Hans/windows/7.png)
 ![设置页](docs/images/zh-Hans/windows/8.png)
 
 ### Android 手机
 
 <p>
 <img src="docs/images/play-store/screenshots/zh-CN/phone/1.png" alt="综合数据页" width="24%">
-<img src="docs/images/play-store/screenshots/zh-CN/phone/2.png" alt="角色活动唤取页" width="24%">
+<img src="docs/images/play-store/screenshots/zh-CN/phone/2.png" alt="限时剧目页" width="24%">
 <img src="docs/images/play-store/screenshots/zh-CN/phone/3.png" alt="5★ 时间轴与 5★ 一览" width="24%">
-<img src="docs/images/play-store/screenshots/zh-CN/phone/4.png" alt="武器活动唤取页" width="24%">
+<img src="docs/images/play-store/screenshots/zh-CN/phone/4.png" alt="限时独白页" width="24%">
 <img src="docs/images/play-store/screenshots/zh-CN/phone/5.png" alt="物品详情显示" width="24%">
 <img src="docs/images/play-store/screenshots/zh-CN/phone/6.png" alt="分享图生成设置" width="24%">
-<img src="docs/images/play-store/screenshots/zh-CN/phone/7.png" alt="等待在游戏中打开唤取记录页" width="24%">
+<img src="docs/images/play-store/screenshots/zh-CN/phone/7.png" alt="等待在游戏中打开破幕记录" width="24%">
 <img src="docs/images/play-store/screenshots/zh-CN/phone/8.png" alt="设置页" width="24%">
 </p>
 
@@ -110,12 +111,12 @@ Windows 版在安装或运行时有可能会被杀毒软件拦截。原因是本
 
 <p>
 <img src="docs/images/play-store/screenshots/zh-CN/tablet-10/1.png" alt="综合数据页" width="49%">
-<img src="docs/images/play-store/screenshots/zh-CN/tablet-10/2.png" alt="角色活动唤取页" width="49%">
+<img src="docs/images/play-store/screenshots/zh-CN/tablet-10/2.png" alt="限时剧目页" width="49%">
 <img src="docs/images/play-store/screenshots/zh-CN/tablet-10/3.png" alt="5★ 时间轴与 5★ 一览" width="49%">
-<img src="docs/images/play-store/screenshots/zh-CN/tablet-10/4.png" alt="武器活动唤取页" width="49%">
+<img src="docs/images/play-store/screenshots/zh-CN/tablet-10/4.png" alt="限时独白页" width="49%">
 <img src="docs/images/play-store/screenshots/zh-CN/tablet-10/5.png" alt="物品详情显示" width="49%">
 <img src="docs/images/play-store/screenshots/zh-CN/tablet-10/6.png" alt="分享图生成设置" width="49%">
-<img src="docs/images/play-store/screenshots/zh-CN/tablet-10/7.png" alt="等待在游戏中打开唤取记录页" width="49%">
+<img src="docs/images/play-store/screenshots/zh-CN/tablet-10/7.png" alt="等待在游戏中打开破幕记录" width="49%">
 <img src="docs/images/play-store/screenshots/zh-CN/tablet-10/8.png" alt="设置页" width="49%">
 </p>
 
@@ -156,8 +157,8 @@ flutter run -d <device id>    # Android 真机或模拟器（ID 用 flutter devi
 
    ```json
    {
-     "CLOUD_SYNC_CLIENT_ID": "你的 client id",
-     "CLOUD_SYNC_CLIENT_SECRET": "你的 client secret"
+     "CLOUD_SYNC_CLIENT_ID": "您的 client id",
+     "CLOUD_SYNC_CLIENT_SECRET": "您的 client secret"
    }
    ```
 

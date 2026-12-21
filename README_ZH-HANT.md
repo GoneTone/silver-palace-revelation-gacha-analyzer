@@ -8,7 +8,7 @@
 
 一套用來分析《白銀之城》破幕歷史紀錄的軟體，支援 Windows 與 Android，一開啟各種數據清清楚楚，不用再手動計算啦！
 
-Windows 版的原理是按下「更新資料」後，會在本機啟動一個只跑在您電腦上的擷取程式，並暫時把 Windows 的系統代理指向它。第一次使用時會產生一張只存在您電腦上的根憑證，安裝到目前使用者的憑證存放區（Windows 會跳出確認視窗，請按「是」），不需要系統管理員權限。擷取程式只解密白銀之城抽卡網域（`*-gacha.silverpalacegame.com`）的連線，從遊戲開啟破幕紀錄時送出的請求中取出查詢破幕紀錄所需的參數，這些參數會用於官方破幕紀錄的 API；其他連線原樣轉送、不解密。所以要在按下更新後再到遊戲內開啟破幕紀錄才能擷取到。按下「完成，開始抓取」或取消後會立即停止擷取並還原系統代理。
+Windows 版的原理是按下「更新資料」後，會在本機啟動一個只跑在您電腦上的擷取程式，並暫時把 Windows 的系統代理指向它。第一次使用時會產生一張只存在您電腦上的根憑證，安裝到目前使用者的憑證存放區（Windows 會跳出確認視窗，請按「是」），不需要系統管理員權限。擷取程式只解密白銀之城抽卡網域（`*-gacha.silverpalacegame.com`）的連線，從遊戲開啟破幕紀錄時送出的請求中取出查詢破幕紀錄所需的參數，這些參數會用於官方破幕紀錄的 API；其他連線原樣轉送、不解密。所以要在按下更新後再到遊戲內開啟破幕紀錄才能擷取到。全部卡池都擷取到、按下「完成，開始抓取」或取消後，會立即停止擷取並還原系統代理。
 
 Android 版的原理是按下「更新資料」後，App 會在手機上啟動一個本機轉送代理，並透過 root 或系統內建的「無線偵錯」暫時把手機的系統代理指向它。這個代理只擋下白銀之城抽卡網域（`*-gacha.silverpalacegame.com`）的連線，其他連線原樣轉送、不解密。連線被擋下後，遊戲會顯示「網頁無法使用」的錯誤頁，上面帶著查詢破幕紀錄用的網址；App 只讀取遊戲畫面上的這個網址，不改動它，直接用來取得查詢參數。擷取結束後會立即還原系統代理並中斷連線，如果無線偵錯是本 App 打開的，也會一併關閉。
 
@@ -43,11 +43,11 @@ Windows 版在安裝或執行時有可能會被防毒軟體阻擋。原因是本
 1. 啟動白銀之城，先別開啟破幕紀錄。
 2. 開啟本軟體並按下「更新資料」，軟體會啟動本機擷取程式並暫時更改系統代理（第一次使用時 Windows 會跳出安裝根憑證的確認視窗，請按「是」）。
 3. 切回遊戲開啟破幕紀錄，把「破幕類型」下拉選單的每個選項都切換一次；軟體畫面會勾選已擷取到的卡池。
-4. 按下「完成，開始抓取」，軟體會停止擷取、還原系統代理並開始抓取資料；之後想再更新只要重複步驟 2，先前取得且仍有效的查詢參數會直接沿用。
+4. 全部卡池都勾選後，軟體會自動停止擷取、還原系統代理並開始抓取資料；有卡池在遊戲裡看不到時（例如首演劇目抽滿 50 抽後遊戲就不再顯示），按下「完成，開始抓取」。之後想再更新只要重複步驟 2，先前取得且仍有效的查詢參數會直接沿用。
 
 ### Android
 
-1. 第一次按下「更新資料」時，有 root 的裝置會直接使用 root；其他裝置 App 會引導你設定系統內建的「無線偵錯」，依畫面指示配對一次（需要 Android 11 以上、連上 Wi‑Fi、允許通知），之後 App 會自己開關無線偵錯（少數裝置不允許 App 取得這項權限，會請你自己開關）。需要 Android 8 以上；Android 10 以下的裝置必須有 root。
+1. 第一次按下「更新資料」時，有 root 的裝置會直接使用 root；其他裝置 App 會引導您設定系統內建的「無線偵錯」，依畫面指示配對一次（需要 Android 11 以上、連上 Wi‑Fi、允許通知），之後 App 會自己開關無線偵錯（少數裝置不允許 App 取得這項權限，會請您自己開關）。需要 Android 8 以上；Android 10 以下的裝置必須有 root。第一次使用時 App 也會請您開啟「遊戲內提示」，擷取時會在遊戲畫面上顯示「已取得」等提示；略過的話就以手機震動判斷。
 2. 按下「更新資料」後切到遊戲開啟破幕紀錄，依序切換「破幕類型」下拉選單的每個卡池。遊戲裡會顯示「網頁無法使用」，這是正常的。切到每個卡池後，看到「已取得」的提示或手機震動一下，再切下一個。
 3. 全部卡池都取得後，回到 App 就會自動開始抓取資料。有卡池在遊戲裡看不到時（例如首演劇目抽滿 50 抽後遊戲就不再顯示），回到 App 按「完成，開始抓取」。
 
@@ -55,21 +55,22 @@ Windows 版在安裝或執行時有可能會被防毒軟體阻擋。原因是本
 
 - 支援 Windows 與 Android
 - 自動取得查詢參數，不需手動貼網址：Windows 版透過系統代理與本機根憑證，只解密白銀之城抽卡網域的連線；Android 版透過 root 或無線偵錯暫時設定系統代理，只擋下白銀之城抽卡網域的連線、讀取遊戲錯誤頁上的網址
-- 支援國際服 (暫不支援中國服)
+- 支援國際服 （暫不支援中國服）
 - 涵蓋所有卡池：限時劇目、限時獨白、固定劇目、固定獨白、首演劇目
-- 多帳號 (UID) 管理：自訂別名、拖曳排序、一鍵切換
+- 多帳號（UID）管理：自訂別名、拖曳排序、一鍵切換
 - 自動合併新舊資料，不覆蓋過去紀錄，不會因為官方歷史紀錄過時而消失
 - 總抽數及 5★ / 4★ / 3★ 件數與占比統計
 - 5★ 與 4★ 雙保底進度條，並顯示距離保底剩餘抽數
 - 5★ / 4★ 平均出貨抽數統計（各卡池與整體）
 - 各卡池 5★ 時間軸
-- 5★ 總覽：橫向陳列抽到過的所有不重複 5★，每個附累計次數徽章、可點開詳情；各卡池頁、綜合數據頁與分享圖皆會顯示
+- 限時卡池的 UP 統計：保底進度從上一個 UP 起算，另外顯示距上一個 5★（含歪）的抽數與 UP 平均出貨抽數；稀有度分布另列 UP 與非 UP 的件數及占比（只計限時卡池），各卡池頁、綜合數據頁與分享圖皆會顯示
+- 5★ 一覽：橫向陳列抽到過的所有不重複 5★，每個附累計次數徽章、可點開詳情；各卡池頁、綜合數據頁與分享圖皆會顯示
 - 各卡池最高稀有度件數比較長條圖
 - 稀有度分布圓餅圖
 - 類型分布圓餅圖
 - 歷史紀錄表格：多欄排序、關鍵字搜尋（依名稱）、稀有度與物品類型篩選、分頁
 - 自動補上物品圖示（來源：[sp.csxylic.com](https://sp.csxylic.com/)，非官方粉絲站）：角色與動機皆有圖示，表格、時間軸與 5★ 一覽皆顯示對應圖示
-- 點擊物品開啟詳情：角色顯示稱號、屬性、身份、定位、介紹與各套時裝的立繪；動機顯示適用身份、主屬性、故事，以及初始與心謎揭示的圖
+- 點擊物品開啟詳情：角色顯示稱號、屬性、身份、定位、介紹與各套時裝的立繪；動機顯示適用身份、主屬性、故事，以及初始與心謎揭示的圖；圖片可複製或另存（Android 版也能直接分享），並可一鍵前往白銀之城 Wiki 查看
 - 一鍵生成分享圖（可選深色 / 淺色主題、UID 全顯或只留前三碼遮罩），可複製到剪貼簿或另存為 PNG 檔，Android 版也能直接透過系統分享
 - 帳號資料匯出 / 匯入 JSON
 - 雲端同步：連結您自己的 Google 帳號後，破幕紀錄自動備份到您的 Google 雲端硬碟，並在多台裝置間雙向同步；刪除帳號時可勾選一併從雲端移除
@@ -85,24 +86,24 @@ Windows 版在安裝或執行時有可能會被防毒軟體阻擋。原因是本
 ### Windows
 
 ![綜合數據頁](docs/images/zh-Hant/windows/1.png)
-![角色活動喚取頁](docs/images/zh-Hant/windows/2.png)
-![武器活動喚取頁](docs/images/zh-Hant/windows/3.png)
+![限時劇目頁](docs/images/zh-Hant/windows/2.png)
+![限時獨白頁](docs/images/zh-Hant/windows/3.png)
 ![物品詳情顯示](docs/images/zh-Hant/windows/4.png)
 ![分享圖生成設定](docs/images/zh-Hant/windows/5.png)
 ![分享圖](docs/images/zh-Hant/windows/6.png)
-![等待在遊戲中開啟喚取記錄頁](docs/images/zh-Hant/windows/7.png)
+![等待在遊戲中開啟破幕紀錄](docs/images/zh-Hant/windows/7.png)
 ![設定頁](docs/images/zh-Hant/windows/8.png)
 
 ### Android 手機
 
 <p>
 <img src="docs/images/play-store/screenshots/zh-TW/phone/1.png" alt="綜合數據頁" width="24%">
-<img src="docs/images/play-store/screenshots/zh-TW/phone/2.png" alt="角色活動喚取頁" width="24%">
+<img src="docs/images/play-store/screenshots/zh-TW/phone/2.png" alt="限時劇目頁" width="24%">
 <img src="docs/images/play-store/screenshots/zh-TW/phone/3.png" alt="5★ 時間軸與 5★ 一覽" width="24%">
-<img src="docs/images/play-store/screenshots/zh-TW/phone/4.png" alt="武器活動喚取頁" width="24%">
+<img src="docs/images/play-store/screenshots/zh-TW/phone/4.png" alt="限時獨白頁" width="24%">
 <img src="docs/images/play-store/screenshots/zh-TW/phone/5.png" alt="物品詳情顯示" width="24%">
 <img src="docs/images/play-store/screenshots/zh-TW/phone/6.png" alt="分享圖生成設定" width="24%">
-<img src="docs/images/play-store/screenshots/zh-TW/phone/7.png" alt="等待在遊戲中開啟喚取記錄頁" width="24%">
+<img src="docs/images/play-store/screenshots/zh-TW/phone/7.png" alt="等待在遊戲中開啟破幕紀錄" width="24%">
 <img src="docs/images/play-store/screenshots/zh-TW/phone/8.png" alt="設定頁" width="24%">
 </p>
 
@@ -110,12 +111,12 @@ Windows 版在安裝或執行時有可能會被防毒軟體阻擋。原因是本
 
 <p>
 <img src="docs/images/play-store/screenshots/zh-TW/tablet-10/1.png" alt="綜合數據頁" width="49%">
-<img src="docs/images/play-store/screenshots/zh-TW/tablet-10/2.png" alt="角色活動喚取頁" width="49%">
+<img src="docs/images/play-store/screenshots/zh-TW/tablet-10/2.png" alt="限時劇目頁" width="49%">
 <img src="docs/images/play-store/screenshots/zh-TW/tablet-10/3.png" alt="5★ 時間軸與 5★ 一覽" width="49%">
-<img src="docs/images/play-store/screenshots/zh-TW/tablet-10/4.png" alt="武器活動喚取頁" width="49%">
+<img src="docs/images/play-store/screenshots/zh-TW/tablet-10/4.png" alt="限時獨白頁" width="49%">
 <img src="docs/images/play-store/screenshots/zh-TW/tablet-10/5.png" alt="物品詳情顯示" width="49%">
 <img src="docs/images/play-store/screenshots/zh-TW/tablet-10/6.png" alt="分享圖生成設定" width="49%">
-<img src="docs/images/play-store/screenshots/zh-TW/tablet-10/7.png" alt="等待在遊戲中開啟喚取記錄頁" width="49%">
+<img src="docs/images/play-store/screenshots/zh-TW/tablet-10/7.png" alt="等待在遊戲中開啟破幕紀錄" width="49%">
 <img src="docs/images/play-store/screenshots/zh-TW/tablet-10/8.png" alt="設定頁" width="49%">
 </p>
 
@@ -156,8 +157,8 @@ flutter run -d <device id>    # Android 實機或模擬器（ID 用 flutter devi
 
    ```json
    {
-     "CLOUD_SYNC_CLIENT_ID": "你的 client id",
-     "CLOUD_SYNC_CLIENT_SECRET": "你的 client secret"
+     "CLOUD_SYNC_CLIENT_ID": "您的 client id",
+     "CLOUD_SYNC_CLIENT_SECRET": "您的 client secret"
    }
    ```
 

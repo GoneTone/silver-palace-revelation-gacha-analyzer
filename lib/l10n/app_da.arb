@@ -340,7 +340,7 @@
   "settingsLanguage": "Sprog",
   "settingsLocaleSystem": "Følg systemet",
   "settingsDataLanguage": "Datasprog",
-  "settingsDataLanguageDesc": "Vis din gacha-historik på ét sprog, uafhængigt af appens sprog. Når det er angivet, konverteres data til dette sprog ved opdatering eller import.",
+  "settingsDataLanguageDesc": "Vis din Revelation-historik på ét sprog, uafhængigt af appens sprog. Når det er angivet, konverteres data til dette sprog ved opdatering eller import.",
   "settingsDataLanguageUnset": "Ikke angivet (ingen konvertering)",
   "settingsDataLanguageUnify": "Konvertér datasprog nu",
   "settingsDataLanguageUnifying": "Konverterer...",
@@ -664,7 +664,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Ingen gacha-poster endnu, intet at hente igen",
+  "settingsRefetchItemImagesEmpty": "Ingen Revelation-poster endnu, intet at hente igen",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Genstandsikoner og -detaljer kommer fra Silver Palace Wiki (sp.csxylic.com), et uofficielt fansite. Spilmaterialer © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -696,7 +696,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Ingen gacha-poster endnu, intet at opdatere",
+  "settingsRefreshItemDataEmpty": "Ingen Revelation-poster endnu, intet at opdatere",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },

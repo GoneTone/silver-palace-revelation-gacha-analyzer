@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Os ícones e detalhes dos itens vêm do Palácio de Prata Wiki (sp.csxylic.com), um site de fãs não oficial. Os recursos do jogo são © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "Preparando a captura...",
   "progressLogUnavailableTitle": "Não é possível capturar automaticamente",
   "progressOpenGameHintAndroid": "Abra o Histórico de Revelações em Palácio de Prata e troque, uma a uma, cada bandeira do menu \"Tipo da Revelação\". Depois de cada troca, aguarde o aviso de \"obtido\" ou uma vibração curta antes de passar para a próxima.",
-  "progressCaptureNormalPageNote": "O jogo vai mostrar \"Página da Web indisponível\". Isso é normal. Não feche a notificação deste app até a captura terminar.",
+  "progressCaptureNormalPageNote": "O jogo vai mostrar \"Página da Web não disponível\". Isso é normal. Não feche a notificação deste app até a captura terminar.",
   "progressCredentialReady": "Links das bandeiras obtidos. Preparando a busca dos registros...",
   "progressLogConnectionLost": "A conexão com a depuração sem fio caiu, reconectando... Se não voltar, verifique sua conexão Wi‑Fi.",
   "progressRestorePendingTitle": "O proxy do celular não foi restaurado",

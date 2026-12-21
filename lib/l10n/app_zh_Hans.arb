@@ -1486,7 +1486,7 @@
   "progressCheckingLogAccess": "正在准备捕获...",
   "progressLogUnavailableTitle": "无法自动捕获",
   "progressOpenGameHintAndroid": "请打开白银之城的破幕记录，依次切换「破幕类型」下拉菜单的每个卡池。切到每个卡池后，看到「已获取」的提示或手机震动一下，再切下一个。",
-  "progressCaptureNormalPageNote": "游戏里会显示「网页无法使用」，这是正常的。捕获完成前请不要关闭本 App 的通知。",
+  "progressCaptureNormalPageNote": "游戏里会显示「网页无法打开」，这是正常的。捕获完成前请不要关闭本 App 的通知。",
   "progressCredentialReady": "已获取卡池的链接，准备抓取记录...",
   "progressLogConnectionLost": "与无线调试的连接中断，正在重新连接...如果一直无法恢复，请确认 Wi‑Fi 是否连接。",
   "progressRestorePendingTitle": "手机的代理设置还没还原",

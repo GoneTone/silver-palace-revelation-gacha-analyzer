@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Значки и сведения о предметах взяты с «Серебряный дворец Wiki» (sp.csxylic.com) — неофициального фанатского сайта. Игровые материалы © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "Подготовка перехвата...",
   "progressLogUnavailableTitle": "Не удаётся перехватить автоматически",
   "progressOpenGameHintAndroid": "Откройте в игре Серебряный дворец «Историю откровений» и по одному переключите каждый баннер в списке «Тип откровения». После каждого переключения дождитесь уведомления «получено» или короткой вибрации, прежде чем переходить к следующему.",
-  "progressCaptureNormalPageNote": "В игре появится «Веб-страница недоступна» — это нормально. Не закрывайте уведомление этого приложения, пока перехват не завершится.",
+  "progressCaptureNormalPageNote": "В игре появится «Не удалось открыть веб-страницу» — это нормально. Не закрывайте уведомление этого приложения, пока перехват не завершится.",
   "progressCredentialReady": "Ссылки на баннеры получены. Подготовка к загрузке записей...",
   "progressLogConnectionLost": "Соединение с отладкой по Wi‑Fi потеряно, переподключение... Если оно не восстановится, проверьте подключение к Wi‑Fi.",
   "progressRestorePendingTitle": "Прокси телефона не восстановлен",

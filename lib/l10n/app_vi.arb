@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Biểu tượng và thông tin vật phẩm lấy từ Silver Palace Wiki (sp.csxylic.com), một trang web không chính thức của người hâm mộ. Tài nguyên trò chơi © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "Đang chuẩn bị bắt dữ liệu...",
   "progressLogUnavailableTitle": "Không thể bắt dữ liệu tự động",
   "progressOpenGameHintAndroid": "Hãy mở Revelation Records trong Silver Palace rồi lần lượt chuyển từng banner trong danh sách “Revelation Type”. Sau mỗi lần chuyển, hãy đợi thông báo “đã lấy” hoặc điện thoại rung nhẹ rồi mới chuyển sang banner tiếp theo.",
-  "progressCaptureNormalPageNote": "Game sẽ hiện “Không thể truy cập trang web”. Điều này là bình thường. Vui lòng không tắt thông báo của ứng dụng này cho đến khi bắt xong.",
+  "progressCaptureNormalPageNote": "Game sẽ hiện “Trang web hiện không khả dụng”. Điều này là bình thường. Vui lòng không tắt thông báo của ứng dụng này cho đến khi bắt xong.",
   "progressCredentialReady": "Đã lấy liên kết của các banner. Đang chuẩn bị tải các bản ghi...",
   "progressLogConnectionLost": "Mất kết nối với gỡ lỗi không dây, đang kết nối lại... Nếu không khôi phục được, hãy kiểm tra kết nối Wi‑Fi.",
   "progressRestorePendingTitle": "Proxy của điện thoại chưa được khôi phục",

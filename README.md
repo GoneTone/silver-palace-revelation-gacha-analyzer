@@ -8,7 +8,7 @@ English | [繁體中文](README_ZH-HANT.md) | [简体中文](README_ZH-HANS.md) 
 
 A Silver Palace revelation history analyzer for Windows and Android, with all data and numbers well-organized in a convenient manner.
 
-On Windows, when you press *Update*, the utility starts a local capture helper that runs only on your computer and temporarily points the Windows system proxy at it. The first time, it generates a root certificate that exists only on your computer and installs it into the current user's certificate store (Windows shows a confirmation prompt — click Yes); no administrator privileges are needed. The helper decrypts only connections to the Silver Palace gacha domains (`*-gacha.silverpalacegame.com`) and takes the parameters needed to query your revelation records from the request the game sends when you open Revelation Records; these parameters are then used to call the official revelation record API. All other connections are forwarded as-is without decryption. You therefore need to open Revelation Records in the game *after* pressing *Update*. As soon as you press *Done, start fetching* or cancel, capturing stops and the system proxy is restored.
+On Windows, when you press *Update*, the utility starts a local capture helper that runs only on your computer and temporarily points the Windows system proxy at it. The first time, it generates a root certificate that exists only on your computer and installs it into the current user's certificate store (Windows shows a confirmation prompt — click Yes); no administrator privileges are needed. The helper decrypts only connections to the Silver Palace gacha domains (`*-gacha.silverpalacegame.com`) and takes the parameters needed to query your revelation records from the request the game sends when you open Revelation Records; these parameters are then used to call the official revelation record API. All other connections are forwarded as-is without decryption. You therefore need to open Revelation Records in the game *after* pressing *Update*. As soon as every pool has been captured, or you press *Done, start fetching* or cancel, capturing stops and the system proxy is restored.
 
 On Android, when you press *Update*, the app starts a local forwarding proxy on your phone and, through root or the system's built-in *Wireless debugging*, temporarily points the phone's system proxy at it. The proxy blocks only connections to the Silver Palace gacha domains (`*-gacha.silverpalacegame.com`); all other connections are forwarded as-is without decryption. When the connection is blocked, the game shows a "Webpage not available" error page that carries the URL for querying your revelation records; the app only reads this URL from the game screen and uses it as-is, without changing it, to get the query parameters. As soon as capturing ends, the system proxy is restored and the connection is closed, and if the app turned Wireless debugging on, it turns it back off.
 
@@ -43,11 +43,11 @@ The Windows version may trigger anti-virus software during installation and exec
 1. Launch Silver Palace (don't open Revelation Records yet).
 2. Open this utility and press *Update*. The utility starts a local capture helper and temporarily changes the system proxy (the first time, Windows asks you to confirm installing the root certificate — click Yes).
 3. Switch back to the game, open Revelation Records, and switch through every option in the *Revelation Type* dropdown once; the utility ticks each pool once it's captured.
-4. Press *Done, start fetching*. The utility stops capturing, restores the system proxy, and starts fetching your data. To update again later, just repeat step 2 — previously captured parameters that are still valid are reused.
+4. Once every pool is ticked, the utility stops capturing, restores the system proxy, and starts fetching your data automatically. If a pool isn't shown in the game (for example, Debut Performance disappears after you've made 50 pulls on it), press *Done, start fetching*. To update again later, just repeat step 2 — previously captured parameters that are still valid are reused.
 
 ### Android
 
-1. The first time you press *Update*, rooted devices use root directly; on other devices the app walks you through setting up the system's built-in *Wireless debugging*: pair once by following the on-screen steps (requires Android 11 or later, Wi‑Fi, and notifications allowed), and from then on the app turns Wireless debugging on and off by itself (a few devices don't let the app get this permission; the app then asks you to turn it on and off yourself). Android 8 or later is required, and devices on Android 10 or earlier must be rooted.
+1. The first time you press *Update*, rooted devices use root directly; on other devices the app walks you through setting up the system's built-in *Wireless debugging*: pair once by following the on-screen steps (requires Android 11 or later, Wi‑Fi, and notifications allowed), and from then on the app turns Wireless debugging on and off by itself (a few devices don't let the app get this permission; the app then asks you to turn it on and off yourself). Android 8 or later is required, and devices on Android 10 or earlier must be rooted. The first time, the app also asks you to turn on *In-game prompts*, which show prompts such as "Obtained" over the game while capturing; if you skip it, watch for the vibration instead.
 2. After pressing *Update*, switch to the game, open Revelation Records, and switch through every pool in the "Revelation Type" dropdown, one at a time. The game will show "Webpage not available" — this is normal. After each switch, wait for the "Obtained" prompt or a short vibration before switching to the next.
 3. Once every pool has been obtained, the app starts fetching your data automatically when you return to it. If a pool isn't shown in the game (for example, Debut Performance disappears after you've made 50 pulls on it), return to the app and press *Done, start fetching*.
 
@@ -63,13 +63,14 @@ The Windows version may trigger anti-virus software during installation and exec
 - Dual pity progress (5★ and 4★) showing remaining pulls until pity
 - Average pulls per 5★ / 4★ hit (per-banner and overall)
 - Per-banner 5★ timeline
+- UP stats for limited-time banners: pity counts from your last UP item, alongside the pulls since your last 5★ (including non-UP) and the average pulls per UP item; the rarity distribution also breaks out UP and non-UP counts and shares (limited-time banners only), on each banner page, the overview page, and the share image
 - 5★ overview: every distinct 5★ you've pulled laid out in a row, each with a cumulative count badge and clickable for details — shown on each banner page, the overview page, and the share image
 - Bar chart comparing each banner's highest-rarity counts
 - Rarity distribution pie chart
 - Item type distribution pie chart
 - Revelation history table: multi-column sort, keyword search (by name), rarity and item-type filters, pagination
 - Auto-fetched item icons (from [sp.csxylic.com](https://sp.csxylic.com/), an unofficial fan site): characters and Motives all have icons, shown in the table, timelines, and the 5★ overview
-- Click any item for details: characters show their title, attribute, identity, role, introduction, and the art of each outfit; Motives show their identity, main stat, story, and the Initial and Enigma Resolution art
+- Click any item for details: characters show their title, attribute, identity, role, introduction, and the art of each outfit; Motives show their identity, main stat, story, and the Initial and Enigma Resolution art; images can be copied or saved (and shared directly on Android), with a one-click jump to Silver Palace Wiki
 - Generate a share image in one click (dark / light theme, full UID or first-3-digits mask), then copy it to the clipboard or save it as a PNG file; on Android you can also share it directly through the system share sheet
 - Export / Import accounts as JSON
 - Cloud sync: link your own Google account to automatically back up revelation records to your Google Drive and keep multiple devices in sync; deleting an account can optionally remove it from the cloud data too
@@ -85,24 +86,24 @@ The Windows version may trigger anti-virus software during installation and exec
 ### Windows
 
 ![Overview page](docs/images/en/windows/1.png)
-![Character Event Convene page](docs/images/en/windows/2.png)
-![Weapon Event Convene page](docs/images/en/windows/3.png)
+![Limited-Time Repertoire page](docs/images/en/windows/2.png)
+![Limited-Time Monologue page](docs/images/en/windows/3.png)
 ![Item details](docs/images/en/windows/4.png)
 ![Share image options](docs/images/en/windows/5.png)
 ![Share image](docs/images/en/windows/6.png)
-![Waiting for the Convene Records page](docs/images/en/windows/7.png)
+![Waiting for the Revelation Records page](docs/images/en/windows/7.png)
 ![Settings page](docs/images/en/windows/8.png)
 
 ### Android phone
 
 <p>
 <img src="docs/images/play-store/screenshots/en/phone/1.png" alt="Overview page" width="24%">
-<img src="docs/images/play-store/screenshots/en/phone/2.png" alt="Character Event Convene page" width="24%">
+<img src="docs/images/play-store/screenshots/en/phone/2.png" alt="Limited-Time Repertoire page" width="24%">
 <img src="docs/images/play-store/screenshots/en/phone/3.png" alt="5★ timeline and 5★ overview" width="24%">
-<img src="docs/images/play-store/screenshots/en/phone/4.png" alt="Weapon Event Convene page" width="24%">
+<img src="docs/images/play-store/screenshots/en/phone/4.png" alt="Limited-Time Monologue page" width="24%">
 <img src="docs/images/play-store/screenshots/en/phone/5.png" alt="Item details" width="24%">
 <img src="docs/images/play-store/screenshots/en/phone/6.png" alt="Share image options" width="24%">
-<img src="docs/images/play-store/screenshots/en/phone/7.png" alt="Waiting for the Convene Records page" width="24%">
+<img src="docs/images/play-store/screenshots/en/phone/7.png" alt="Waiting for the Revelation Records page" width="24%">
 <img src="docs/images/play-store/screenshots/en/phone/8.png" alt="Settings page" width="24%">
 </p>
 
@@ -110,12 +111,12 @@ The Windows version may trigger anti-virus software during installation and exec
 
 <p>
 <img src="docs/images/play-store/screenshots/en/tablet-10/1.png" alt="Overview page" width="49%">
-<img src="docs/images/play-store/screenshots/en/tablet-10/2.png" alt="Character Event Convene page" width="49%">
+<img src="docs/images/play-store/screenshots/en/tablet-10/2.png" alt="Limited-Time Repertoire page" width="49%">
 <img src="docs/images/play-store/screenshots/en/tablet-10/3.png" alt="5★ timeline and 5★ overview" width="49%">
-<img src="docs/images/play-store/screenshots/en/tablet-10/4.png" alt="Weapon Event Convene page" width="49%">
+<img src="docs/images/play-store/screenshots/en/tablet-10/4.png" alt="Limited-Time Monologue page" width="49%">
 <img src="docs/images/play-store/screenshots/en/tablet-10/5.png" alt="Item details" width="49%">
 <img src="docs/images/play-store/screenshots/en/tablet-10/6.png" alt="Share image options" width="49%">
-<img src="docs/images/play-store/screenshots/en/tablet-10/7.png" alt="Waiting for the Convene Records page" width="49%">
+<img src="docs/images/play-store/screenshots/en/tablet-10/7.png" alt="Waiting for the Revelation Records page" width="49%">
 <img src="docs/images/play-store/screenshots/en/tablet-10/8.png" alt="Settings page" width="49%">
 </p>
 
