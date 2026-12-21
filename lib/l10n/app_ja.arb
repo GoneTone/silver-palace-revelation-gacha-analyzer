@@ -108,7 +108,7 @@
       }
     }
   },
-  "emptyNoRecords": "この撃幕に記録がありません",
+  "emptyNoRecords": "このカードプールに記録がありません",
   "emptyNoFilterMatch": "条件に一致する記録がありません",
   "emptyNoGachaRecords": "撃幕の記録がまだありません",
   "statsTotal": "累計回数",
@@ -320,7 +320,7 @@
   "errorCaptureProxy": "システムプロキシを設定できませんでした。詳細はログをエクスポートして確認してください。",
   "errorCaptureStart": "キャプチャを開始できませんでした。詳細はログをエクスポートして確認してください。",
   "errorCaptureInterrupted": "キャプチャが予期せず中断されました。「データ更新」をもう一度押してください。",
-  "pageOverviewTitle": "総合データ（全撃幕合計）",
+  "pageOverviewTitle": "総合データ（全カードプール合計）",
   "pageOverviewGachaSection": "撃幕総合",
   "pageBannerRecordList": "記録一覧",
   "rarityOverviewTitle": "{star} 一覧",
@@ -340,7 +340,7 @@
   "settingsLanguage": "言語",
   "settingsLocaleSystem": "システムに合わせる",
   "settingsDataLanguage": "データ言語",
-  "settingsDataLanguageDesc": "アプリのインターフェース言語とは独立して、ガチャ履歴の表示言語を統一します。設定すると、データの更新やインポート時にこの言語へ変換されます。",
+  "settingsDataLanguageDesc": "アプリのインターフェース言語とは独立して、撃幕履歴の表示言語を統一します。設定すると、データの更新やインポート時にこの言語へ変換されます。",
   "settingsDataLanguageUnset": "未設定（変換しない）",
   "settingsDataLanguageUnify": "データ言語を今すぐ変換",
   "settingsDataLanguageUnifying": "変換中...",
@@ -928,7 +928,7 @@
       }
     }
   },
-  "bannerTopRarityCountTitle": "撃幕別の最高レアリティ件数",
+  "bannerTopRarityCountTitle": "カードプール別の最高レアリティ件数",
   "bannerTopRarityPullsSinceLast": "前回の {star} から {n} 回",
   "@bannerTopRarityPullsSinceLast": {
     "placeholders": {
@@ -1262,7 +1262,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "キャプチャ中、このアプリはゲーム画面の上に「取得しました」などの表示を出し、次の撃幕に切り替えるタイミングをお知らせします。「設定を開く」を押し、開いた一覧からこのアプリを探してオンにしてください。このアプリに戻ると続行します。",
+  "overlayPromptBody": "キャプチャ中、このアプリはゲーム画面の上に「取得しました」などの表示を出し、次のカードプールに切り替えるタイミングをお知らせします。「設定を開く」を押し、開いた一覧からこのアプリを探してオンにしてください。このアプリに戻ると続行します。",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1480,17 +1480,17 @@
   "proxyResidueFailed": "復元できませんでした。ワイヤレス デバッグをオンにするか、このアプリに root 権限を許可してから、もう一度お試しください。",
   "proxyResidueRestoredNotice": "前回のキャプチャが正常に終了していなかったため、プロキシ設定を元の値に戻しました。",
   "captureNotifyChannel": "キャプチャ",
-  "captureNotifyProgress": "キャプチャ中…{obtained}/{needed} 個の撃幕を取得済み",
-  "captureNotifyHint": "各撃幕に切り替えたら、「取得しました」の表示を確認してから次へ切り替えてください",
-  "captureNotifyAllTitle": "すべての撃幕を取得しました",
+  "captureNotifyProgress": "キャプチャ中…{obtained}/{needed} 個のカードプールを取得済み",
+  "captureNotifyHint": "各カードプールに切り替えたら、「取得しました」の表示を確認してから次へ切り替えてください",
+  "captureNotifyAllTitle": "すべてのカードプールを取得しました",
   "captureNotifyAllBody": "アプリに戻ってください",
   "capturePoolRead": "取得しました：{pool}。次へ切り替えられます",
-  "capturePoolReadAll": "すべての撃幕を取得しました。アプリに戻ってください",
+  "capturePoolReadAll": "すべてのカードプールを取得しました。アプリに戻ってください",
   "capturePoolReading": "読み取り中…まだカードプールを切り替えないでください",
   "progressCheckingLogAccess": "キャプチャの準備をしています...",
   "progressLogUnavailableTitle": "自動でキャプチャできません",
-  "progressOpenGameHintAndroid": "シルバーパレスの撃幕履歴を開き、「撃幕タイプ」のプルダウンで各カードプールを順番に切り替えてください。切り替えたら、「取得しました」の表示かスマホの振動を確認してから次へ切り替えてください。",
-  "progressCaptureNormalPageNote": "ゲーム内に「ウェブページを利用できません」と表示されますが、正常な動作です。キャプチャが終わるまで、このアプリの通知は閉じないでください。",
+  "progressOpenGameHintAndroid": "白銀の城の撃幕履歴を開き、「撃幕タイプ」のプルダウンで各カードプールを順番に切り替えてください。切り替えたら、「取得しました」の表示かスマホの振動を確認してから次へ切り替えてください。",
+  "progressCaptureNormalPageNote": "ゲーム内に「ウェブページへのアクセス不可」と表示されますが、正常な動作です。キャプチャが終わるまで、このアプリの通知は閉じないでください。",
   "progressCredentialReady": "カードプールのリンクを取得しました。履歴の取得を準備しています...",
   "progressLogConnectionLost": "ワイヤレス デバッグとの接続が切れました。再接続しています...復旧しない場合は Wi‑Fi の接続を確認してください。",
   "progressRestorePendingTitle": "スマホのプロキシ設定がまだ元に戻っていません",
@@ -1501,9 +1501,9 @@
   "logUnavailableNoWifi": "ワイヤレス デバッグは Wi‑Fi 接続時のみ使えます。Wi‑Fi に接続すると自動で続行します。",
   "logUnavailableAdbFailed": "ワイヤレス デバッグに接続できません。ペア設定が無効になった可能性があります。もう一度ペア設定してください。",
   "logUnavailableUnsupported": "このデバイスでは撃幕履歴を自動でキャプチャできません（Android 11 以降、または Android 8 以降で root が必要です）。PC 版でキャプチャし、クラウド同期でスマホから確認してください。",
-  "logUnavailableGameNotInstalled": "このデバイスにシルバーパレスが見つかりません。インストール後にここへ戻ると自動で再検出します。",
+  "logUnavailableGameNotInstalled": "このデバイスに白銀の城が見つかりません。インストール後にここへ戻ると自動で再検出します。",
   "logRootDeniedHint": "root を検出しましたが、このアプリには root 権限が許可されていません。root でキャプチャするには、root 管理アプリ（Magisk の「スーパーユーザー」など）でこのアプリを許可してから戻ってください。自動で再試行します。",
-  "actionOpenGame": "シルバーパレスを開く",
+  "actionOpenGame": "白銀の城を開く",
   "actionSetupLogAccess": "自動キャプチャを設定",
   "progressWirelessLeftOnHint": "ワイヤレス デバッグはオンのままです。システム設定でオフにできます。",
   "logUnavailableWirelessOff": "このデバイスでは、アプリがワイヤレス デバッグを自動でオンにできません。ワイヤレス デバッグの画面でオンにしてからアプリに戻ると、自動で続行します。",

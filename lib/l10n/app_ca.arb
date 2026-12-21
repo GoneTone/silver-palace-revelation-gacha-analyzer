@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Les icones i els detalls dels objectes provenen de Silver Palace Wiki (sp.csxylic.com), un lloc de fans no oficial. Els recursos del joc són © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "S'està preparant la captura...",
   "progressLogUnavailableTitle": "No es pot capturar automàticament",
   "progressOpenGameHintAndroid": "Obre Revelation Records a Silver Palace i canvia un per un cada grup del desplegable «Revelation Type». Després de cada canvi, espera l'avís «obtingut» o una vibració breu abans de canviar al següent.",
-  "progressCaptureNormalPageNote": "El joc mostrarà «Pàgina web no disponible». És normal. No tanquis la notificació d'aquesta aplicació fins que acabi la captura.",
+  "progressCaptureNormalPageNote": "El joc mostrarà «La pàgina web no està disponible». És normal. No tanquis la notificació d'aquesta aplicació fins que acabi la captura.",
   "progressCredentialReady": "S'han obtingut els enllaços dels grups. S'està preparant l'obtenció dels registres...",
   "progressLogConnectionLost": "S'ha perdut la connexió amb la depuració sense fil, es torna a connectar... Si no es recupera, comprova la connexió Wi‑Fi.",
   "progressRestorePendingTitle": "El servidor intermediari del telèfon no s'ha restaurat",

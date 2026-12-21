@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Esineiden kuvakkeet ja tiedot ovat peräisin sivustolta Silver Palace Wiki (sp.csxylic.com), joka on epävirallinen fanisivusto. Pelin materiaalit © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "Valmistellaan sieppausta...",
   "progressLogUnavailableTitle": "Automaattinen sieppaus ei onnistu",
   "progressOpenGameHintAndroid": "Avaa pelissä Silver Palace Revelation Records ja vaihda ”Revelation Type” -pudotusvalikosta yksi kerrallaan jokainen pooli. Odota jokaisen vaihdon jälkeen ”saatu”-ilmoitusta tai lyhyttä värinää, ennen kuin vaihdat seuraavaan.",
-  "progressCaptureNormalPageNote": "Peli näyttää ”Verkkosivu ei ole käytettävissä”. Se on normaalia. Älä sulje tämän sovelluksen ilmoitusta ennen kuin sieppaus on valmis.",
+  "progressCaptureNormalPageNote": "Peli näyttää ”Verkkosivu ei ole saatavilla”. Se on normaalia. Älä sulje tämän sovelluksen ilmoitusta ennen kuin sieppaus on valmis.",
   "progressCredentialReady": "Poolien linkit saatu. Valmistellaan tietueiden hakua...",
   "progressLogConnectionLost": "Yhteys langattomaan virheenkorjaukseen katkesi, yhdistetään uudelleen... Jos yhteys ei palaudu, tarkista Wi‑Fi-yhteys.",
   "progressRestorePendingTitle": "Puhelimen välityspalvelinta ei ole palautettu",

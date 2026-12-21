@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Itemikone en -besonderhede kom van Silver Palace Wiki (sp.csxylic.com), 'n nie-amptelike aanhangerwebwerf. Speelbates is © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "Berei vaslegging voor...",
   "progressLogUnavailableTitle": "Kan nie outomaties vaslê nie",
   "progressOpenGameHintAndroid": "Maak Revelation Records in Silver Palace oop en kies een vir een elke poel in die “Revelation Type”-aftreklys. Wag ná elke oorskakeling vir die “verkry”-boodskap of 'n kort vibrasie voordat jy na die volgende oorskakel.",
-  "progressCaptureNormalPageNote": "Die speletjie sal “Webblad nie beskikbaar nie” wys. Dit is normaal. Moenie hierdie program se kennisgewing toemaak voordat die vaslegging klaar is nie.",
+  "progressCaptureNormalPageNote": "Die speletjie sal “Webbladsy is nie beskikbaar nie” wys. Dit is normaal. Moenie hierdie program se kennisgewing toemaak voordat die vaslegging klaar is nie.",
   "progressCredentialReady": "Die poele se skakels is verkry. Berei voor om rekords te haal...",
   "progressLogConnectionLost": "Die verbinding met draadlose ontfouting is verbreek, koppel tans weer... As dit nie herstel nie, kontroleer jou Wi‑Fi.",
   "progressRestorePendingTitle": "Die foon se instaanbediener is nog nie teruggestel nie",

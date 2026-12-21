@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Eşya simgeleri ve ayrıntıları resmî olmayan bir hayran sitesi olan Silver Palace Wiki'den (sp.csxylic.com) alınır. Oyun içerikleri © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "Yakalama hazırlanıyor...",
   "progressLogUnavailableTitle": "Otomatik yakalama yapılamıyor",
   "progressOpenGameHintAndroid": "Silver Palace oyununda Revelation Records sayfasını açın ve “Revelation Type” açılır menüsündeki her afişe tek tek geçin. Her geçişten sonra, bir sonrakine geçmeden önce “alındı” bildirimini veya kısa bir titreşimi bekleyin.",
-  "progressCaptureNormalPageNote": "Oyun “Web sayfası kullanılamıyor” gösterecek. Bu normaldir. Yakalama bitene kadar bu uygulamanın bildirimini kapatmayın.",
+  "progressCaptureNormalPageNote": "Oyun “Web sayfası mevcut değil” gösterecek. Bu normaldir. Yakalama bitene kadar bu uygulamanın bildirimini kapatmayın.",
   "progressCredentialReady": "Afişlerin bağlantıları alındı. Kayıtları almaya hazırlanılıyor...",
   "progressLogConnectionLost": "Kablosuz hata ayıklama bağlantısı koptu, yeniden bağlanılıyor... Düzelmezse Wi‑Fi bağlantınızı kontrol edin.",
   "progressRestorePendingTitle": "Telefonun proxy ayarı geri yüklenmedi",

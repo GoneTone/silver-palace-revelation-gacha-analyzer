@@ -340,7 +340,7 @@
   "settingsLanguage": "Taal",
   "settingsLocaleSystem": "Systeem volgen",
   "settingsDataLanguage": "Taal van gegevens",
-  "settingsDataLanguageDesc": "Toon je gacha-geschiedenis in één taal, los van de taal van de app. Na het instellen worden bijgewerkte of geïmporteerde gegevens naar deze taal omgezet.",
+  "settingsDataLanguageDesc": "Toon je Revelation-geschiedenis in één taal, los van de taal van de app. Na het instellen worden bijgewerkte of geïmporteerde gegevens naar deze taal omgezet.",
   "settingsDataLanguageUnset": "Niet ingesteld (geen omzetting)",
   "settingsDataLanguageUnify": "Taal van gegevens nu omzetten",
   "settingsDataLanguageUnifying": "Omzetten...",
@@ -664,7 +664,7 @@
   "@settingsRefetchItemImagesTitle": {
     "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
   },
-  "settingsRefetchItemImagesEmpty": "Nog geen gacha-records, niets om opnieuw op te halen",
+  "settingsRefetchItemImagesEmpty": "Nog geen Revelation-records, niets om opnieuw op te halen",
   "@settingsRefetchItemImagesEmpty": {
     "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
   },
@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Itempictogrammen en -details komen van Silver Palace Wiki (sp.csxylic.com), een onofficiële fansite. Game-assets © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -696,7 +696,7 @@
   "@settingsRefreshItemDataTitle": {
     "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
   },
-  "settingsRefreshItemDataEmpty": "Nog geen gacha-records, niets om bij te werken",
+  "settingsRefreshItemDataEmpty": "Nog geen Revelation-records, niets om bij te werken",
   "@settingsRefreshItemDataEmpty": {
     "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
   },

@@ -688,7 +688,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Item icons and details come from Silver Palace Wiki (sp.csxylic.com), an unofficial fan site. Game assets are © HappyElements.",
+  "itemDataSourceNote": "Ikony a podrobnosti předmětů pocházejí ze Silver Palace Wiki (sp.csxylic.com), neoficiálního fanouškovského webu. Herní materiály © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -1490,7 +1490,7 @@
   "progressCheckingLogAccess": "Příprava zachycení...",
   "progressLogUnavailableTitle": "Automatické zachycení není možné",
   "progressOpenGameHintAndroid": "Otevřete ve hře Silver Palace Revelation Records a v rozbalovací nabídce „Revelation Type“ postupně přepněte každý baner. Po každém přepnutí počkejte na upozornění „získáno“ nebo krátké zavibrování, než přepnete na další.",
-  "progressCaptureNormalPageNote": "Hra zobrazí „Webová stránka není dostupná“. To je normální. Neodstraňujte oznámení této aplikace, dokud zachycení neskončí.",
+  "progressCaptureNormalPageNote": "Hra zobrazí „Webová stránka není k dispozici“. To je normální. Neodstraňujte oznámení této aplikace, dokud zachycení neskončí.",
   "progressCredentialReady": "Odkazy na bannery získány. Příprava načtení záznamů...",
   "progressLogConnectionLost": "Spojení s bezdrátovým laděním bylo přerušeno, připojuji znovu... Pokud se neobnoví, zkontrolujte připojení k síti Wi‑Fi.",
   "progressRestorePendingTitle": "Proxy telefonu nebyla obnovena",
