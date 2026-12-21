@@ -377,13 +377,16 @@ class _OverviewSection extends StatelessWidget {
                 final rarityCard = RarityChartCard(
                   stats: stats,
                   upStats: upStats,
+                  showLimitedPoolNote: true,
                   layout: layout,
                 );
                 final itemTypeCard = ItemTypeChartCard(
                   stats: stats,
                   layout: layout,
                 );
-                final upCard = upStats == null
+                // 單欄時 UP 統計放在稀有度卡底部（RarityChartCard 自己處理）。
+                final upCard =
+                    upStats == null || layout == ChartCardLayout.compact
                     ? null
                     : UpStatsCard(upStats: upStats!, showLimitedPoolNote: true);
 
@@ -430,15 +433,10 @@ class _OverviewSection extends StatelessWidget {
                     ),
                   );
                 }
-                // 單欄時 UP 統計緊接稀有度卡，兩者講的是同一批星級。
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     rarityCard,
-                    if (upCard != null) ...[
-                      const SizedBox(height: AppSpacing.m),
-                      upCard,
-                    ],
                     const SizedBox(height: AppSpacing.m),
                     itemTypeCard,
                   ],

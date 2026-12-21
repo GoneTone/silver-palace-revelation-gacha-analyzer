@@ -384,7 +384,9 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                               ad: midAd,
                               placement: NativeAdPlacement.bannerMid,
                             );
-                      final upCard = upStats == null
+                      // 單欄時 UP 統計放在稀有度卡底部（RarityChartCard 自己處理）。
+                      final upCard =
+                          upStats == null || layout == ChartCardLayout.compact
                           ? null
                           : UpStatsCard(upStats: upStats);
                       final row = Wrap(
@@ -393,9 +395,6 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                         children: [
                           if (col == 1) ...[
                             SizedBox(width: tileWidth, child: rarityCard),
-                            // 單欄時 UP 統計緊接稀有度卡，兩者講的是同一批星級。
-                            if (upCard != null)
-                              SizedBox(width: tileWidth, child: upCard),
                             SizedBox(width: tileWidth, child: itemTypeCard),
                           ] else
                             // 兩張圓餅卡同列時等高：精簡版高度跟著圖例列數走，不拉齊會一高一低。

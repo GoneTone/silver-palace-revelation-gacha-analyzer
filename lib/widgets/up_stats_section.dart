@@ -16,7 +16,7 @@ const String _kNoRate = '—';
 
 /// 「UP 統計」區：標題、綜合頁的限時卡池註記、5★／4★ 兩列，底部是圓環深淺說明。
 ///
-/// 分享圖放在稀有度方框裡，卡池頁、綜合頁包成 `UpStatsCard`。這裡不用 `LayoutBuilder`，
+/// 分享圖與單欄版面放在稀有度方框／卡片裡，其餘版面包成 `UpStatsCard`。這裡不用 `LayoutBuilder`，
 /// 兩列要不要並排由外層依寬度決定（[sideBySide]），窄欄換行一律交給 [CompactLegendRow]。
 class UpStatsSection extends StatelessWidget {
   /// 建立 [UpStatsSection]。
@@ -27,6 +27,7 @@ class UpStatsSection extends StatelessWidget {
     this.titleStyle,
     this.showTitle = true,
     this.sideBySide = false,
+    this.showDivider = false,
   });
 
   /// 限時卡池的 UP 統計。
@@ -44,6 +45,9 @@ class UpStatsSection extends StatelessWidget {
 
   /// 5★、4★ 兩列是否左右並排（寬卡片）；否則上下排。
   final bool sideBySide;
+
+  /// 是否在最上方加分隔線；放進稀有度卡或分享圖方框、接在圖例下方時為 true。
+  final bool showDivider;
 
   @override
   Widget build(BuildContext context) {
@@ -78,6 +82,11 @@ class UpStatsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
+        if (showDivider) ...[
+          const SizedBox(height: AppSpacing.m),
+          Divider(height: 1, thickness: 1, color: tokens.borderSubtle),
+          const SizedBox(height: AppSpacing.s),
+        ],
         if (showTitle)
           Text(
             l.statsUpStatsTitle,

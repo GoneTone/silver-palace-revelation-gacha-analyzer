@@ -47,7 +47,11 @@ class ChartCard extends StatelessWidget {
     this.height = kChartCardHeight,
     this.icon,
     this.layout = ChartCardLayout.standard,
-  });
+    this.footer,
+  }) : assert(
+         footer == null || layout == ChartCardLayout.compact,
+         'footer is only laid out in the compact layout',
+       );
 
   /// 卡片標題文字。
   final String title;
@@ -68,6 +72,10 @@ class ChartCard extends StatelessWidget {
   /// 卡片版面；非 [ChartCardLayout.standard] 時忽略 [height]，圖表固定為
   /// [ChartCardLayout.chartDiameter] 見方，圖例排在圖表右側。
   final ChartCardLayout layout;
+
+  /// 可選的卡片底部內容，佔滿內容寬；只有 [ChartCardLayout.compact]（單欄）會用到，
+  /// 其他版面同列有並排的卡片，加高會把旁邊的卡一起拉高。
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -110,6 +118,7 @@ class ChartCard extends StatelessWidget {
               Expanded(child: legend ?? const SizedBox.shrink()),
             ],
           ),
+          if (footer != null) SizedBox(width: double.infinity, child: footer),
         ],
       ),
       ChartCardLayout.compactTitleBeside => Row(

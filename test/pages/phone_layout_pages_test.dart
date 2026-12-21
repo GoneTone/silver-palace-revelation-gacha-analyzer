@@ -1231,26 +1231,68 @@ void main() {
       variant: TargetPlatformVariant.only(TargetPlatform.windows),
     );
 
+    // 單欄時旁邊沒有同列卡片會被拉高，UP 統計併回稀有度卡，緊貼它說明的圓環。
     for (final (name, page) in [
       ('overview', const OverviewPage() as Widget),
       ('banner', const BannerPage(cardPoolType: '2001')),
     ]) {
+      for (final (form, size, platform) in const [
+        ('portrait phone', Size(360, 800), TargetPlatform.android),
+        ('narrow desktop', Size(700, 800), TargetPlatform.windows),
+      ]) {
+        testWidgets(
+          'single-column $name ($form) puts UP stats inside the rarity card',
+          (tester) async {
+            await pump(tester, size, page, pool: '2001', records: _upRecords());
+            expect(find.byType(UpStatsCard, skipOffstage: false), findsNothing);
+            final section = find.descendant(
+              of: find.byType(RarityChartCard, skipOffstage: false),
+              matching: find.byType(UpStatsSection, skipOffstage: false),
+            );
+            expect(section, findsOneWidget);
+            expect(
+              tester.widget<UpStatsSection>(section).showLimitedPoolNote,
+              name == 'overview',
+            );
+            await tester.scrollUntilVisible(
+              find.byType(ItemTypeChartCard),
+              200,
+              scrollable: find.byType(Scrollable).first,
+            );
+            await tester.pump();
+            expect(
+              tester.getRect(find.byType(ItemTypeChartCard)).top,
+              greaterThan(tester.getRect(find.byType(UpStatsSection)).bottom),
+            );
+            expect(tester.takeException(), isNull);
+          },
+          variant: TargetPlatformVariant.only(platform),
+        );
+      }
+
       testWidgets(
-        'portrait $name puts UP stats between the rarity and type cards',
+        'landscape $name keeps UP stats in its own card under the pie row',
         (tester) async {
           await pump(
             tester,
-            const Size(360, 800),
+            const Size(800, 360),
             page,
             pool: '2001',
             records: _upRecords(),
+          );
+          expect(
+            find.descendant(
+              of: find.byType(RarityChartCard, skipOffstage: false),
+              matching: find.byType(UpStatsSection, skipOffstage: false),
+            ),
+            findsNothing,
           );
           final (up, cards) = await upCardAndCards(tester, [
             RarityChartCard,
             ItemTypeChartCard,
           ]);
+          expect(cards[ItemTypeChartCard]!.top, cards[RarityChartCard]!.top);
           expect(up.top, greaterThan(cards[RarityChartCard]!.bottom));
-          expect(cards[ItemTypeChartCard]!.top, greaterThan(up.bottom));
         },
         variant: TargetPlatformVariant.only(TargetPlatform.android),
       );

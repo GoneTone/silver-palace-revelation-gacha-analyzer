@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/app_theme.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_legend.dart';
 
@@ -170,4 +171,35 @@ void main() {
       tester.getTopLeft(find.text('N2-0')).dy,
     );
   });
+
+  testWidgets(
+    'compact puts the footer under the chart and legend, full width',
+    (tester) async {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildDarkTheme(),
+          home: const Scaffold(
+            body: Align(
+              alignment: Alignment.topLeft,
+              child: SizedBox(
+                width: 340,
+                child: ChartCard(
+                  title: 'Rarity',
+                  layout: ChartCardLayout.compact,
+                  chart: SizedBox.expand(key: Key('chart')),
+                  legend: Text('legend'),
+                  footer: SizedBox(key: Key('footer'), height: 20),
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      final footer = tester.getRect(find.byKey(const Key('footer')));
+      final chart = tester.getRect(find.byKey(const Key('chart')));
+      expect(footer.top, greaterThanOrEqualTo(chart.bottom));
+      expect(footer.left, chart.left);
+      expect(footer.width, 340 - AppSpacing.m * 2 - 2);
+    },
+  );
 }

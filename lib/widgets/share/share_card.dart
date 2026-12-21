@@ -522,23 +522,11 @@ class _SectionView extends StatelessWidget {
                   ),
                   footer: section.upStats == null
                       ? null
-                      : Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            const SizedBox(height: AppSpacing.m),
-                            Divider(
-                              height: 1,
-                              thickness: 1,
-                              color: tokens.borderSubtle,
-                            ),
-                            const SizedBox(height: AppSpacing.s),
-                            UpStatsSection(
-                              upStats: section.upStats!,
-                              showLimitedPoolNote: section.isAcrossBanners,
-                              titleStyle: theme.textTheme.labelSmall,
-                            ),
-                          ],
+                      : UpStatsSection(
+                          upStats: section.upStats!,
+                          showLimitedPoolNote: section.isAcrossBanners,
+                          titleStyle: theme.textTheme.labelSmall,
+                          showDivider: true,
                         ),
                   tokens: tokens,
                 ),

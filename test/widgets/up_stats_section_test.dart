@@ -93,6 +93,19 @@ void main() {
     });
   }
 
+  testWidgets('draws a divider above the section only when asked', (
+    tester,
+  ) async {
+    final up = _up([4, 3, 0]);
+    await _pump(tester, UpStatsSection(upStats: up));
+    expect(find.byType(Divider), findsNothing);
+    await _pump(tester, UpStatsSection(upStats: up, showDivider: true));
+    expect(
+      tester.getTopLeft(find.byType(Divider)).dy,
+      lessThan(tester.getTopLeft(find.text('UP 統計')).dy),
+    );
+  });
+
   testWidgets('a rarity with no records shows 0 / 0, dashes and a faint bar', (
     tester,
   ) async {
