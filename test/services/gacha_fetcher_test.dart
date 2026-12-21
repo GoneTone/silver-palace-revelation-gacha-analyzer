@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
@@ -342,5 +343,162 @@ void main() {
 
     expect(result.records.map((r) => r.cardPoolType), everyElement('3001'));
     expect(result.records.map((r) => r.languageCode), everyElement('ja'));
+  });
+
+  group('pacing and HTTP 429', () {
+    /// 回應前先等 [latency] 的假伺服器：第 n 個請求（1 起算）回 [respond] 的結果，並記下每個請求送出時的虛擬時間（毫秒）。
+    MockClient timedClient(
+      FakeAsync async,
+      List<int> startsMs,
+      http.Response Function(int call) respond, {
+      Duration latency = Duration.zero,
+    }) => MockClient((_) async {
+      startsMs.add(async.elapsed.inMilliseconds);
+      final call = startsMs.length;
+      await Future<void>.delayed(latency);
+      return respond(call);
+    });
+
+    /// 只有一頁、沒有下一頁的成功回應。
+    http.Response onePage() =>
+        _page(logs: _logs(10, 20, 2), next: '', total: 1);
+
+    /// 被限流的回應，[retryAfter] 為 null 時不帶 `Retry-After`。
+    http.Response limited([String? retryAfter]) =>
+        http.Response('', 429, headers: {'retry-after': ?retryAfter});
+
+    // 2026-12-21 實測：伺服器約每 10 秒放行 20 個請求，550 ms 連續 150 個都沒被擋。
+    test('ships with the measured 550 ms pacing', () {
+      expect(GachaFetcher().rateLimit, const Duration(milliseconds: 550));
+    });
+
+    test('request starts are rateLimit apart however slow a response is', () {
+      fakeAsync((async) {
+        final starts = <int>[];
+        final paced = GachaFetcher(
+          rateLimit: const Duration(milliseconds: 550),
+        );
+        final client = timedClient(
+          async,
+          starts,
+          (n) => _page(
+            logs: _logs(10, 20, 5),
+            next: n < 3 ? 'c$n' : '',
+            current: n,
+            total: 3,
+          ),
+          latency: const Duration(milliseconds: 300),
+        );
+
+        paced.fetchPool(cred: testCredential(), client: client);
+        async.elapse(const Duration(seconds: 5));
+
+        expect(starts, [0, 550, 1100]);
+      });
+    });
+
+    test('pools fetched back to back stay rateLimit apart', () {
+      fakeAsync((async) {
+        final starts = <int>[];
+        final paced = GachaFetcher(
+          rateLimit: const Duration(milliseconds: 550),
+        );
+        final client = timedClient(async, starts, (_) => onePage());
+
+        paced
+            .fetchPool(cred: testCredential(), client: client)
+            .then(
+              (_) => paced.fetchPool(
+                cred: testCredential(poolId: '3001'),
+                client: client,
+              ),
+            );
+        async.elapse(const Duration(seconds: 5));
+
+        expect(starts, [0, 550]);
+      });
+    });
+
+    test('waits Retry-After on HTTP 429, then carries on', () {
+      fakeAsync((async) {
+        final starts = <int>[];
+        FetchedPoolResult? result;
+        final client = timedClient(
+          async,
+          starts,
+          (n) => n == 1 ? limited('2') : onePage(),
+        );
+
+        GachaFetcher(rateLimit: Duration.zero)
+            .fetchPool(cred: testCredential(), client: client)
+            .then((r) => result = r);
+        async.elapse(const Duration(seconds: 10));
+
+        expect(starts, [0, 2000]);
+        expect(result?.records, hasLength(2));
+      });
+    });
+
+    test('waits 3 s on HTTP 429 without Retry-After', () {
+      fakeAsync((async) {
+        final starts = <int>[];
+        final client = timedClient(
+          async,
+          starts,
+          (n) => n == 1 ? limited() : onePage(),
+        );
+
+        GachaFetcher(
+          rateLimit: Duration.zero,
+        ).fetchPool(cred: testCredential(), client: client);
+        async.elapse(const Duration(seconds: 10));
+
+        expect(starts, [0, 3000]);
+      });
+    });
+
+    test('caps a long Retry-After at 30 s', () {
+      fakeAsync((async) {
+        final starts = <int>[];
+        final client = timedClient(
+          async,
+          starts,
+          (n) => n == 1 ? limited('600') : onePage(),
+        );
+
+        GachaFetcher(
+          rateLimit: Duration.zero,
+        ).fetchPool(cred: testCredential(), client: client);
+        async.elapse(const Duration(minutes: 2));
+
+        expect(starts, [0, 30000]);
+      });
+    });
+
+    test('gives up after three HTTP 429 retries', () {
+      fakeAsync((async) {
+        final starts = <int>[];
+        Object? error;
+        final client = timedClient(async, starts, (_) => limited('1'));
+
+        GachaFetcher(rateLimit: Duration.zero)
+            .fetchPool(cred: testCredential(), client: client)
+            .catchError((Object e) {
+              error = e;
+              return const FetchedPoolResult([]);
+            });
+        async.elapse(const Duration(seconds: 30));
+
+        expect(starts, hasLength(1 + GachaFetcher.maxBusyRetries));
+        expect(
+          error,
+          isA<GachaHttpStatusException>().having(
+            (e) => e.statusCode,
+            'statusCode',
+            429,
+          ),
+        );
+      });
+    });
   });
 }

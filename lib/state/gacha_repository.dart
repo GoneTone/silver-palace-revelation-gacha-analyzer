@@ -1249,10 +1249,6 @@ class GachaRepository extends Notifier<GachaState> {
     for (var i = 0; i < targets.length; i++) {
       final t = targets[i];
       final cred = creds[t.key]!;
-      if (i > 0) {
-        await Future<void>.delayed(fetcher.rateLimit);
-        if (!ref.mounted) return;
-      }
       final latest = acc.latestCred;
       if (latest == null || cred.capturedAt.isAfter(latest.capturedAt)) {
         acc.latestCred = cred;

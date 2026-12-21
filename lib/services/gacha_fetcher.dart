@@ -59,18 +59,30 @@ const _knownTokenErrors = {
 class GachaFetcher {
   /// 建立 [GachaFetcher]，可調整速率限制與逾時設定。
   GachaFetcher({
-    this.rateLimit = const Duration(milliseconds: 600),
+    this.rateLimit = const Duration(milliseconds: 550),
     this.timeout = const Duration(seconds: 15),
   });
 
-  /// 兩次請求之間的最短間隔（頁與頁、池與池之間）；`network_busy` 的退避也由它推算。
+  /// 兩個請求「送出時間」之間的最短間隔（頁與頁、池與池之間皆同），不受回應快慢影響；`network_busy` 的退避也由它推算。
+  ///
+  /// 2026-12-21 實測伺服器約每 10 秒放行 20 個請求、所有卡池共用，超過回 HTTP 429；
+  /// 550 ms 為每秒約 1.8 個，連續 150 個都沒被擋。
   final Duration rateLimit;
 
   /// 單次 HTTP 請求超時。
   final Duration timeout;
 
-  /// 遇到 `network_busy` 最多重試的次數。
+  /// 遇到 `network_busy` 或 HTTP 429 最多重試的次數。
   static const maxBusyRetries = 3;
+
+  /// HTTP 429 沒帶 `Retry-After` 時等待的時間（實測伺服器給的是 3 秒）。
+  static const _defaultRetryAfter = Duration(seconds: 3);
+
+  /// `Retry-After` 的上限，避免異常的值讓進度畫面卡很久。
+  static const _maxRetryAfter = Duration(seconds: 30);
+
+  /// 下一個請求最早可以送出的時刻；每送出一個請求就重設為 [rateLimit] 後完成。
+  Future<void> _nextSlot = Future<void>.value();
 
   /// 單一卡池最多翻幾頁（每頁 5 筆，遠大於半年內可能的紀錄數）；超過視為回應異常，避免伺服器一直給新 cursor 時無限翻頁。
   static const maxPages = 2000;
@@ -99,7 +111,6 @@ class GachaFetcher {
     // 第 2 頁起伺服器回的 total_page 固定是 1，只採信第 1 頁的值（官方前端同樣只讀第 1 頁）。
     int? total;
     for (var page = 1; ; page++) {
-      if (page > 1) await Future<void>.delayed(rateLimit);
       onPage?.call(page, fetched);
       final data = await _getPage(cred, client, page, cursor);
 
@@ -160,7 +171,20 @@ class GachaFetcher {
     return FetchedPoolResult(records);
   }
 
-  /// 抓第 [page] 頁並回傳 `data`；`network_busy` 時以 [rateLimit] 的 2、4、8 倍退避重試。
+  /// 等到距離上一個請求送出已過 [rateLimit]，並為下一個請求重新計時。
+  Future<void> _waitForSlot() async {
+    await _nextSlot;
+    _nextSlot = Future<void>.delayed(rateLimit);
+  }
+
+  /// HTTP 429 回應要等多久再重試：`Retry-After` 的秒數（限制在 1～30 秒），沒有或無法解析時 3 秒。
+  Duration _retryAfter(http.Response response) {
+    final seconds = int.tryParse(response.headers['retry-after'] ?? '');
+    if (seconds == null) return _defaultRetryAfter;
+    return Duration(seconds: seconds.clamp(1, _maxRetryAfter.inSeconds));
+  }
+
+  /// 抓第 [page] 頁並回傳 `data`；`network_busy` 時以 [rateLimit] 的 2、4、8 倍退避重試，HTTP 429 時等 `Retry-After` 後重試。
   Future<Map<String, dynamic>> _getPage(
     GachaCredential cred,
     http.Client client,
@@ -168,6 +192,7 @@ class GachaFetcher {
     String cursor,
   ) async {
     for (var attempt = 0; ; attempt++) {
+      await _waitForSlot();
       final uri = Uri.parse('${cred.origin}${cred.listPath}').replace(
         queryParameters: {
           'page': '$page',
@@ -178,6 +203,15 @@ class GachaFetcher {
       final response = await client
           .get(uri, headers: {'Authorization': 'Bearer ${cred.accessToken}'})
           .timeout(timeout);
+      if (response.statusCode == 429 && attempt < maxBusyRetries) {
+        final wait = _retryAfter(response);
+        _log.warning(
+          'rate limited pool_id=${cred.poolId} page=$page '
+          'retry=${attempt + 1} wait_s=${wait.inSeconds}',
+        );
+        await Future<void>.delayed(wait);
+        continue;
+      }
       if (response.statusCode != 200) {
         _log.warning(
           'record list http error pool_id=${cred.poolId} page=$page '
