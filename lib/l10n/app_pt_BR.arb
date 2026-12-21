@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Distribuição por raridade",
   "statsUpStatsTitle": "Estatísticas UP",
-  "statsUpLimitedNote": "{pulls, plural, =1{(só banners por tempo limitado, {pulls} tiro)} other{(só banners por tempo limitado, {pulls} tiros)}}",
+  "statsUpLimitedNote": "{pulls, plural, =1{Só banners por tempo limitado, {pulls} tiro} other{Só banners por tempo limitado, {pulls} tiros}}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

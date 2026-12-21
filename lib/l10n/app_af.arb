@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Seldsaamheidsverspreiding",
   "statsUpStatsTitle": "UP-statistiek",
-  "statsUpLimitedNote": "{pulls, plural, one{(slegs Limited-Time-baniere, {pulls} trek)} other{(slegs Limited-Time-baniere, {pulls} trekke)}}",
+  "statsUpLimitedNote": "{pulls, plural, one{Slegs Limited-Time-baniere, {pulls} trek} other{Slegs Limited-Time-baniere, {pulls} trekke}}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Fordeling etter sjeldenhet",
   "statsUpStatsTitle": "UP-statistikk",
-  "statsUpLimitedNote": "(kun Limited-Time-bannere, trekk: {pulls})",
+  "statsUpLimitedNote": "Kun Limited-Time-bannere, trekk: {pulls}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

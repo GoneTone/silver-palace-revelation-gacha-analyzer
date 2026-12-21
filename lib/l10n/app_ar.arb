@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "توزيع الندرة",
   "statsUpStatsTitle": "إحصاءات UP",
-  "statsUpLimitedNote": "(بانرات Limited-Time فقط، عدد السحبات: {pulls})",
+  "statsUpLimitedNote": "بانرات Limited-Time فقط، عدد السحبات: {pulls}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

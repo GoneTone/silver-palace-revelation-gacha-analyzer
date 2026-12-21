@@ -14,7 +14,7 @@ const double kUpStatsTagFontSize = 13;
 /// 沒有分母時比例的顯示文字。
 const String _kNoRate = '—';
 
-/// 「UP 統計」區：標題列（含圓環深淺說明）、5★／4★ 兩列。
+/// 「UP 統計」區：標題、綜合頁的限時卡池註記、5★／4★ 兩列，底部是圓環深淺說明。
 ///
 /// 分享圖放在稀有度方框裡，卡池頁、綜合頁包成 `UpStatsCard`。這裡不用 `LayoutBuilder`，
 /// 兩列要不要並排由外層依寬度決定（[sideBySide]），窄欄換行一律交給 [CompactLegendRow]。
@@ -32,14 +32,14 @@ class UpStatsSection extends StatelessWidget {
   /// 限時卡池的 UP 統計。
   final UpStats upStats;
 
-  /// 標題後是否註明「只計限時卡池（N 抽）」；綜合頁與綜合分享圖為 true。
+  /// 標題下是否另起一行註明「只計限時卡池，共 N 抽」；綜合頁與綜合分享圖為 true。
   final bool showLimitedPoolNote;
 
   /// 「UP 統計」標題的字型；預設 bodyMedium 粗體。分享圖的方框標題是 labelSmall，
   /// 要傳同一個字型，免得小節標題比方框標題還大。
   final TextStyle? titleStyle;
 
-  /// 標題列是否顯示「UP 統計」；外層卡片已有同名標題時為 false，標題列只剩註記與深淺說明。
+  /// 是否顯示「UP 統計」標題；外層卡片已有同名標題時為 false。
   final bool showTitle;
 
   /// 5★、4★ 兩列是否左右並排（寬卡片）；否則上下排。
@@ -78,39 +78,18 @@ class UpStatsSection extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        CompactLegendRow(
-          name: Text.rich(
-            TextSpan(
-              children: [
-                if (showTitle)
-                  TextSpan(
-                    text: l.statsUpStatsTitle,
-                    style:
-                        titleStyle ??
-                        theme.textTheme.bodyMedium?.copyWith(
-                          color: tokens.textPrimary,
-                          fontWeight: FontWeight.bold,
-                        ),
-                  ),
-                // 中日文註記自帶全形括號，其他語言要和標題隔一個空白。
-                if (note != null)
-                  TextSpan(
-                    text: !showTitle || note.startsWith('（') ? note : ' $note',
-                    style: muted,
-                  ),
-              ],
-            ),
+        if (showTitle)
+          Text(
+            l.statsUpStatsTitle,
+            style:
+                titleStyle ??
+                theme.textTheme.bodyMedium?.copyWith(
+                  color: tokens.textPrimary,
+                  fontWeight: FontWeight.bold,
+                ),
           ),
-          numbers: Wrap(
-            alignment: WrapAlignment.end,
-            spacing: AppSpacing.s,
-            children: [
-              keyItem(tokens.textMuted, 'UP'),
-              keyItem(nonUpColor(tokens.textMuted), l.statsNonUp),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppSpacing.s),
+        if (note != null) Text(note, style: muted),
+        if (showTitle || note != null) const SizedBox(height: AppSpacing.s),
         if (sideBySide)
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -128,6 +107,18 @@ class UpStatsSection extends StatelessWidget {
             if (i > 0) const SizedBox(height: AppSpacing.s),
             _UpRow(rank: rank, stats: stats),
           ],
+        const SizedBox(height: AppSpacing.s),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: Wrap(
+            alignment: WrapAlignment.end,
+            spacing: AppSpacing.s,
+            children: [
+              keyItem(tokens.textMuted, 'UP'),
+              keyItem(nonUpColor(tokens.textMuted), l.statsNonUp),
+            ],
+          ),
+        ),
       ],
     );
   }

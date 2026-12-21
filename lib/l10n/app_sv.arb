@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Fördelning efter sällsynthet",
   "statsUpStatsTitle": "UP-statistik",
-  "statsUpLimitedNote": "{pulls, plural, =1{(endast Limited-Time-banners, {pulls} pull)} other{(endast Limited-Time-banners, {pulls} pulls)}}",
+  "statsUpLimitedNote": "{pulls, plural, =1{Endast Limited-Time-banners, {pulls} pull} other{Endast Limited-Time-banners, {pulls} pulls}}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

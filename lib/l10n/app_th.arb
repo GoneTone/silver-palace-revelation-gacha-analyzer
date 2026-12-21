@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "การกระจายตามความหายาก",
   "statsUpStatsTitle": "สถิติ UP",
-  "statsUpLimitedNote": "(เฉพาะแบนเนอร์จำกัดเวลา {pulls} ครั้ง)",
+  "statsUpLimitedNote": "เฉพาะแบนเนอร์จำกัดเวลา {pulls} ครั้ง",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "התפלגות נדירות",
   "statsUpStatsTitle": "סטטיסטיקת UP",
-  "statsUpLimitedNote": "(באנרים של Limited-Time בלבד, משיכות: {pulls})",
+  "statsUpLimitedNote": "באנרים של Limited-Time בלבד, משיכות: {pulls}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

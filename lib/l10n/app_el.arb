@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Κατανομή σπανιότητας",
   "statsUpStatsTitle": "Στατιστικά UP",
-  "statsUpLimitedNote": "{pulls, plural, =1{(μόνο banner Limited-Time, {pulls} τράβηγμα)} other{(μόνο banner Limited-Time, {pulls} τραβήγματα)}}",
+  "statsUpLimitedNote": "{pulls, plural, =1{Μόνο banner Limited-Time, {pulls} τράβηγμα} other{Μόνο banner Limited-Time, {pulls} τραβήγματα}}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

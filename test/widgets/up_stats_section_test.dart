@@ -66,8 +66,32 @@ void main() {
         showLimitedPoolNote: true,
       ),
     );
-    expect(find.textContaining('（只計限時卡池，10 抽）'), findsOneWidget);
+    final note = find.text('只計限時卡池，共 10 抽');
+    expect(note, findsOneWidget);
+    expect(
+      tester.getTopLeft(note).dy,
+      greaterThanOrEqualTo(tester.getBottomLeft(find.text('UP 統計')).dy),
+    );
   });
+
+  for (final sideBySide in [false, true]) {
+    testWidgets('the UP / non-UP key sits below both rows (sideBySide: '
+        '$sideBySide)', (tester) async {
+      await _pump(
+        tester,
+        UpStatsSection(
+          upStats: _up([4, 3, 4, 2, 1, 1, 0, 0, 0, 0]),
+          sideBySide: sideBySide,
+        ),
+        width: 600,
+      );
+      final rowsBottom = [
+        for (final key in ['upStatsBar5Up', 'upStatsBar4Up'])
+          tester.getBottomLeft(find.byKey(Key(key))).dy,
+      ].reduce((a, b) => a > b ? a : b);
+      expect(tester.getTopLeft(find.text('非 UP')).dy, greaterThan(rowsBottom));
+    });
+  }
 
   testWidgets('a rarity with no records shows 0 / 0, dashes and a faint bar', (
     tester,
@@ -203,9 +227,7 @@ void main() {
         titleStyle: const TextStyle(fontSize: 9),
       ),
     );
-    final title = tester.widget<Text>(find.text('UP 統計'));
-    final span = (title.textSpan! as TextSpan).children!.first as TextSpan;
-    expect(span.style?.fontSize, 9);
+    expect(tester.widget<Text>(find.text('UP 統計')).style?.fontSize, 9);
   });
 
   // 卡池頁、綜合頁的稀有度卡在 IntrinsicHeight 裡，估高比實際高時卡片底部會多出空白。
@@ -227,12 +249,10 @@ void main() {
     });
   }
 
-  // 中日文註記自帶全形括號不加空白，其他語言是半形括號、前面要隔一個空白；
-  // 新翻譯的開頭不是這兩種括號時，這裡會先擋下來。
+  // 註記自己獨立一行，不再接在標題後面，所以任何語言都不該帶括號。
   for (final locale in AppLocalizations.supportedLocales) {
-    testWidgets('title and limited-pool note are joined correctly ($locale)', (
-      tester,
-    ) async {
+    testWidgets('the limited-pool note has its own line without brackets '
+        '($locale)', (tester) async {
       await _pump(
         tester,
         UpStatsSection(
@@ -244,11 +264,9 @@ void main() {
       );
       final l = await AppLocalizations.delegate.load(locale);
       final note = l.statsUpLimitedNote(10);
-      expect(note, anyOf(startsWith('（'), startsWith('(')));
-      final joined = note.startsWith('（')
-          ? '${l.statsUpStatsTitle}$note'
-          : '${l.statsUpStatsTitle} $note';
-      expect(find.text(joined), findsOneWidget);
+      expect(note, isNot(anyOf(startsWith('（'), startsWith('('))));
+      expect(note, isNot(anyOf(endsWith('）'), endsWith(')'))));
+      expect(find.text(note), findsOneWidget);
     });
   }
 }

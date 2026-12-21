@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Distribuția rarității",
   "statsUpStatsTitle": "Statistici UP",
-  "statsUpLimitedNote": "(doar bannere Limited-Time, trageri: {pulls})",
+  "statsUpLimitedNote": "Doar bannere Limited-Time, trageri: {pulls}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

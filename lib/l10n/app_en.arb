@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Rarity Distribution",
   "statsUpStatsTitle": "UP stats",
-  "statsUpLimitedNote": "{pulls, plural, =1{(limited-time banners only, {pulls} pull)} other{(limited-time banners only, {pulls} pulls)}}",
+  "statsUpLimitedNote": "{pulls, plural, =1{Limited-time banners only, {pulls} pull} other{Limited-time banners only, {pulls} pulls}}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Distribució per raresa",
   "statsUpStatsTitle": "Estadístiques UP",
-  "statsUpLimitedNote": "{pulls, plural, one{(només bàners Limited-Time, {pulls} tirada)} other{(només bàners Limited-Time, {pulls} tirades)}}",
+  "statsUpLimitedNote": "{pulls, plural, one{Només bàners Limited-Time, {pulls} tirada} other{Només bàners Limited-Time, {pulls} tirades}}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

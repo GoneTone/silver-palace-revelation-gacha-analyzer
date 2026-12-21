@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Розподіл за рідкістю",
   "statsUpStatsTitle": "Статистика UP",
-  "statsUpLimitedNote": "(лише банери Limited-Time, круток: {pulls})",
+  "statsUpLimitedNote": "Лише банери Limited-Time, круток: {pulls}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

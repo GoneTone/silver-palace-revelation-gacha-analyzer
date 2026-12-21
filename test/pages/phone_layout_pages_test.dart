@@ -1114,7 +1114,7 @@ void main() {
         records: _upRecords(),
       );
       expect(
-        find.textContaining('只計限時卡池，60 抽', skipOffstage: false),
+        find.textContaining('只計限時卡池，共 60 抽', skipOffstage: false),
         findsOneWidget,
       );
     }, variant: TargetPlatformVariant.only(TargetPlatform.windows));

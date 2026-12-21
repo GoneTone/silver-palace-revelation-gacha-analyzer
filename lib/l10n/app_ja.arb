@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "レアリティ分布",
   "statsUpStatsTitle": "UP 統計",
-  "statsUpLimitedNote": "（期間限定のみ、{pulls} 回）",
+  "statsUpLimitedNote": "期間限定のみ、計 {pulls} 回",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Nadirlik Dağılımı",
   "statsUpStatsTitle": "UP istatistikleri",
-  "statsUpLimitedNote": "(yalnızca Limited-Time bannerları, {pulls} çekiliş)",
+  "statsUpLimitedNote": "Yalnızca Limited-Time bannerları, {pulls} çekiliş",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

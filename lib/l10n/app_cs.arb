@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Rozložení vzácnosti",
   "statsUpStatsTitle": "Statistiky UP",
-  "statsUpLimitedNote": "(pouze bannery Limited-Time, tahů: {pulls})",
+  "statsUpLimitedNote": "Pouze bannery Limited-Time, tahů: {pulls}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

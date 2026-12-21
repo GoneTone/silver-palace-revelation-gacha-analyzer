@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Harvinaisuusjakauma",
   "statsUpStatsTitle": "UP-tilastot",
-  "statsUpLimitedNote": "{pulls, plural, =1{(vain Limited-Time-bannerit, {pulls} veto)} other{(vain Limited-Time-bannerit, {pulls} vetoa)}}",
+  "statsUpLimitedNote": "{pulls, plural, =1{Vain Limited-Time-bannerit, {pulls} veto} other{Vain Limited-Time-bannerit, {pulls} vetoa}}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

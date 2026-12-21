@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Verdeling zeldzaamheid",
   "statsUpStatsTitle": "UP-statistieken",
-  "statsUpLimitedNote": "{pulls, plural, =1{(alleen Limited-Time-banners, {pulls} pull)} other{(alleen Limited-Time-banners, {pulls} pulls)}}",
+  "statsUpLimitedNote": "{pulls, plural, =1{Alleen Limited-Time-banners, {pulls} pull} other{Alleen Limited-Time-banners, {pulls} pulls}}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

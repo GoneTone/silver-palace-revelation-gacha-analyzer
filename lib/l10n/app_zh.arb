@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "稀有度分布",
   "statsUpStatsTitle": "UP 統計",
-  "statsUpLimitedNote": "（只計限時卡池，{pulls} 抽）",
+  "statsUpLimitedNote": "只計限時卡池，共 {pulls} 抽",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Rozkład rzadkości",
   "statsUpStatsTitle": "Statystyki UP",
-  "statsUpLimitedNote": "(tylko banery Limited-Time, losowań: {pulls})",
+  "statsUpLimitedNote": "Tylko banery Limited-Time, losowań: {pulls}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

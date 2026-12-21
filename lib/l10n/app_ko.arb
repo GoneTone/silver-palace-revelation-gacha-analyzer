@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "등급 분포",
   "statsUpStatsTitle": "UP 통계",
-  "statsUpLimitedNote": "(기간 한정 배너만, {pulls}회)",
+  "statsUpLimitedNote": "기간 한정 배너만, {pulls}회",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

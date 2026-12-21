@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Расподела по реткости",
   "statsUpStatsTitle": "UP статистика",
-  "statsUpLimitedNote": "(само Limited-Time банери, извлачења: {pulls})",
+  "statsUpLimitedNote": "Само Limited-Time банери, извлачења: {pulls}",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },

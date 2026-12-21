@@ -130,7 +130,7 @@
   },
   "statsRarityDistribution": "Ritkaság szerinti eloszlás",
   "statsUpStatsTitle": "UP-statisztika",
-  "statsUpLimitedNote": "(csak Limited-Time bannerek, {pulls} húzás)",
+  "statsUpLimitedNote": "Csak Limited-Time bannerek, {pulls} húzás",
   "@statsUpLimitedNote": {
     "placeholders": { "pulls": { "type": "int" } }
   },
