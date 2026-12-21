@@ -26,6 +26,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/ads/native_ad.da
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/luck_legend.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_type_icons.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/up_stats_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/five_star_overview.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/pity_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/stat_card.dart';
@@ -383,88 +384,79 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                               ad: midAd,
                               placement: NativeAdPlacement.bannerMid,
                             );
-                      final timelineCard = ChartCard(
-                        height: wide ? kChartCardHeight : null,
-                        title: l.timelineTopRarityTitle(
-                          l.rarityStar(primary.rank),
-                          _countAtRank(stats, primary.rank),
-                        ),
-                        icon: Icons.timeline,
-                        legend: const LuckLegend(),
-                        chart: TimelineHorizontal(
-                          entries: buildTimelineEntries(
-                            records,
-                            targetRank: primary.rank,
-                            upOnly: primary.upOnly,
-                          ),
-                          targetRank: primary.rank,
-                          nowPulls: pullsSinceLastRanked(
-                            records,
-                            rank: primary.rank,
-                            upOnly: primary.upOnly,
-                          ),
-                        ),
-                      );
-                      // 電腦版三欄同列要等高：稀有度卡有 UP 統計時比 380 高，時間軸卡跟著拉高。
-                      final Widget row = wide
-                          ? IntrinsicHeight(
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Expanded(child: rarityCard),
-                                  const SizedBox(width: AppSpacing.m),
-                                  Expanded(child: itemTypeCard),
-                                  const SizedBox(width: AppSpacing.m),
-                                  Expanded(child: timelineCard),
-                                ],
-                              ),
-                            )
-                          : Wrap(
-                              spacing: AppSpacing.m,
-                              runSpacing: AppSpacing.m,
-                              children: [
-                                if (col == 1) ...[
-                                  SizedBox(width: tileWidth, child: rarityCard),
-                                  SizedBox(
-                                    width: tileWidth,
-                                    child: itemTypeCard,
-                                  ),
-                                ] else
-                                  // 兩張圓餅卡同列時等高：精簡版高度跟著圖例列數走，不拉齊會一高一低。
-                                  SizedBox(
-                                    width: tileWidth * 2 + AppSpacing.m,
-                                    child: IntrinsicHeight(
-                                      child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.stretch,
-                                        children: [
-                                          // 手機橫向的保底列是 6/3/3：第一張寬度要等於主保底卡，中間的縫才對齊（同總覽頁）。
-                                          if (col == 2 && landscape)
-                                            SizedBox(
-                                              width:
-                                                  (c.maxWidth -
-                                                      AppSpacing.m * 2) /
-                                                  2,
-                                              child: rarityCard,
-                                            )
-                                          else
-                                            Expanded(child: rarityCard),
-                                          const SizedBox(width: AppSpacing.m),
-                                          Expanded(child: itemTypeCard),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
-                                // 時間軸獨佔一列時，廣告放在它上方；三欄時廣告改放整列下方。
-                                if (adBlock != null)
-                                  SizedBox(width: c.maxWidth, child: adBlock),
-                                // 非三欄時時間軸獨佔一列：撐滿寬、高度依內容。
-                                SizedBox(
-                                  width: c.maxWidth,
-                                  child: timelineCard,
+                      final upCard = upStats == null
+                          ? null
+                          : UpStatsCard(upStats: upStats);
+                      final row = Wrap(
+                        spacing: AppSpacing.m,
+                        runSpacing: AppSpacing.m,
+                        children: [
+                          if (col == 1) ...[
+                            SizedBox(width: tileWidth, child: rarityCard),
+                            // 單欄時 UP 統計緊接稀有度卡，兩者講的是同一批星級。
+                            if (upCard != null)
+                              SizedBox(width: tileWidth, child: upCard),
+                            SizedBox(width: tileWidth, child: itemTypeCard),
+                          ] else
+                            // 兩張圓餅卡同列時等高：精簡版高度跟著圖例列數走，不拉齊會一高一低。
+                            SizedBox(
+                              width: tileWidth * 2 + AppSpacing.m,
+                              child: IntrinsicHeight(
+                                child: Row(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: [
+                                    // 手機橫向的保底列是 6/3/3：第一張寬度要等於主保底卡，中間的縫才對齊（同總覽頁）。
+                                    if (col == 2 && landscape)
+                                      SizedBox(
+                                        width:
+                                            (c.maxWidth - AppSpacing.m * 2) / 2,
+                                        child: rarityCard,
+                                      )
+                                    else
+                                      Expanded(child: rarityCard),
+                                    const SizedBox(width: AppSpacing.m),
+                                    Expanded(child: itemTypeCard),
+                                  ],
                                 ),
-                              ],
-                            );
+                              ),
+                            ),
+                          // 兩欄時 UP 統計佔滿一列、接在圓餅列下方；三欄時接在整列（含時間軸）下方。
+                          if (upCard != null && col == 2)
+                            SizedBox(width: c.maxWidth, child: upCard),
+                          // 時間軸獨佔一列時，廣告放在它上方；三欄時時間軸和圓餅同列，廣告改放整列下方。
+                          if (adBlock != null && !wide)
+                            SizedBox(width: c.maxWidth, child: adBlock),
+                          // 除了電腦版三欄同列需與圓餅卡等高，時間軸都獨佔一列：撐滿寬、高度依內容。
+                          SizedBox(
+                            width: wide ? tileWidth : c.maxWidth,
+                            child: ChartCard(
+                              height: wide ? kChartCardHeight : null,
+                              title: l.timelineTopRarityTitle(
+                                l.rarityStar(primary.rank),
+                                _countAtRank(stats, primary.rank),
+                              ),
+                              icon: Icons.timeline,
+                              legend: const LuckLegend(),
+                              chart: TimelineHorizontal(
+                                entries: buildTimelineEntries(
+                                  records,
+                                  targetRank: primary.rank,
+                                  upOnly: primary.upOnly,
+                                ),
+                                targetRank: primary.rank,
+                                nowPulls: pullsSinceLastRanked(
+                                  records,
+                                  rank: primary.rank,
+                                  upOnly: primary.upOnly,
+                                ),
+                              ),
+                            ),
+                          ),
+                          if (upCard != null && wide)
+                            SizedBox(width: c.maxWidth, child: upCard),
+                        ],
+                      );
                       if (adBlock == null || !wide) return row;
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,

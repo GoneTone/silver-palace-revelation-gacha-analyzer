@@ -8,7 +8,6 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_legend.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/distribution_ring_pie.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/rank_palette.dart';
-import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_stats_section.dart';
 
 /// 將 [stats] 轉為 5★／4★／3★ 三筆 [DistributionEntry]，供圖例使用；有 [upStats]
 /// 時 5★、4★ 帶非 UP 色，圖例畫成雙色色塊。
@@ -122,18 +121,14 @@ class RarityChartCard extends StatelessWidget {
     super.key,
     required this.stats,
     this.upStats,
-    this.showLimitedPoolNote = false,
     this.layout = ChartCardLayout.standard,
   });
 
   /// 稀有度統計資料。
   final GachaStats stats;
 
-  /// 限時卡池的 UP 統計；非 null 時圓環切段、圖例雙色，卡片下方加 [UpStatsSection]。
+  /// 限時卡池的 UP 統計；非 null 時圓環切段、圖例雙色（件數與比例另見 `UpStatsCard`）。
   final UpStats? upStats;
-
-  /// UP 統計區是否註明只計限時卡池（綜合頁）。
-  final bool showLimitedPoolNote;
 
   /// 卡片版面。
   final ChartCardLayout layout;
@@ -155,12 +150,6 @@ class RarityChartCard extends StatelessWidget {
         compact: layout.isCompact,
         entries: rarityDistributionEntries(stats, tokens, l, upStats: upStats),
       ),
-      footer: upStats == null
-          ? null
-          : UpStatsSection(
-              upStats: upStats!,
-              showLimitedPoolNote: showLimitedPoolNote,
-            ),
     );
   }
 }

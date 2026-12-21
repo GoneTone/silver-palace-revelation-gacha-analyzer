@@ -14,10 +14,10 @@ const double kUpStatsTagFontSize = 13;
 /// 沒有分母時比例的顯示文字。
 const String _kNoRate = '—';
 
-/// 稀有度卡下方的「UP 統計」區：分隔線、標題列（含圓環深淺說明）、5★／4★ 兩列。
+/// 「UP 統計」區：標題列（含圓環深淺說明）、5★／4★ 兩列。
 ///
-/// 卡池頁、綜合頁的稀有度卡在 `IntrinsicHeight` 底下，所以這裡不用 `LayoutBuilder`，
-/// 窄欄換行一律交給 [CompactLegendRow]。
+/// 分享圖放在稀有度方框裡，卡池頁、綜合頁包成 `UpStatsCard`。這裡不用 `LayoutBuilder`，
+/// 兩列要不要並排由外層依寬度決定（[sideBySide]），窄欄換行一律交給 [CompactLegendRow]。
 class UpStatsSection extends StatelessWidget {
   /// 建立 [UpStatsSection]。
   const UpStatsSection({
@@ -25,6 +25,8 @@ class UpStatsSection extends StatelessWidget {
     required this.upStats,
     this.showLimitedPoolNote = false,
     this.titleStyle,
+    this.showTitle = true,
+    this.sideBySide = false,
   });
 
   /// 限時卡池的 UP 統計。
@@ -36,6 +38,12 @@ class UpStatsSection extends StatelessWidget {
   /// 「UP 統計」標題的字型；預設 bodyMedium 粗體。分享圖的方框標題是 labelSmall，
   /// 要傳同一個字型，免得小節標題比方框標題還大。
   final TextStyle? titleStyle;
+
+  /// 標題列是否顯示「UP 統計」；外層卡片已有同名標題時為 false，標題列只剩註記與深淺說明。
+  final bool showTitle;
+
+  /// 5★、4★ 兩列是否左右並排（寬卡片）；否則上下排。
+  final bool sideBySide;
 
   @override
   Widget build(BuildContext context) {
@@ -64,30 +72,30 @@ class UpStatsSection extends StatelessWidget {
       ],
     );
 
+    final rows = [(5, upStats.fiveStar), (4, upStats.fourStar)];
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       mainAxisSize: MainAxisSize.min,
       children: [
-        const SizedBox(height: AppSpacing.m),
-        Divider(height: 1, thickness: 1, color: tokens.borderSubtle),
-        const SizedBox(height: AppSpacing.s),
         CompactLegendRow(
           name: Text.rich(
             TextSpan(
               children: [
-                TextSpan(
-                  text: l.statsUpStatsTitle,
-                  style:
-                      titleStyle ??
-                      theme.textTheme.bodyMedium?.copyWith(
-                        color: tokens.textPrimary,
-                        fontWeight: FontWeight.bold,
-                      ),
-                ),
+                if (showTitle)
+                  TextSpan(
+                    text: l.statsUpStatsTitle,
+                    style:
+                        titleStyle ??
+                        theme.textTheme.bodyMedium?.copyWith(
+                          color: tokens.textPrimary,
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
                 // 中日文註記自帶全形括號，其他語言要和標題隔一個空白。
                 if (note != null)
                   TextSpan(
-                    text: note.startsWith('（') ? note : ' $note',
+                    text: !showTitle || note.startsWith('（') ? note : ' $note',
                     style: muted,
                   ),
               ],
@@ -102,13 +110,24 @@ class UpStatsSection extends StatelessWidget {
             ],
           ),
         ),
-        for (final (rank, stats) in [
-          (5, upStats.fiveStar),
-          (4, upStats.fourStar),
-        ]) ...[
-          const SizedBox(height: AppSpacing.s),
-          _UpRow(rank: rank, stats: stats),
-        ],
+        const SizedBox(height: AppSpacing.s),
+        if (sideBySide)
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (i, (rank, stats)) in rows.indexed) ...[
+                if (i > 0) const SizedBox(width: AppSpacing.l),
+                Expanded(
+                  child: _UpRow(rank: rank, stats: stats),
+                ),
+              ],
+            ],
+          )
+        else
+          for (final (i, (rank, stats)) in rows.indexed) ...[
+            if (i > 0) const SizedBox(height: AppSpacing.s),
+            _UpRow(rank: rank, stats: stats),
+          ],
       ],
     );
   }

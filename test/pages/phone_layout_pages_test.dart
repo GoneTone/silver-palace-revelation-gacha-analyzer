@@ -44,6 +44,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/last_updated_lab
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/page_header.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_action_button.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/timeline_horizontal.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/up_stats_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/timeline_vertical.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/sortable_table.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/inline_section_title.dart';
@@ -1155,8 +1156,33 @@ void main() {
       );
     }, variant: TargetPlatformVariant.only(TargetPlatform.windows));
 
+    /// 捲到 UP 統計卡後，回傳 [types] 各卡片與 UP 統計卡的位置。
+    Future<(Rect, Map<Type, Rect>)> upCardAndCards(
+      WidgetTester tester,
+      List<Type> types,
+    ) async {
+      await tester.scrollUntilVisible(
+        find.byType(UpStatsCard),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pump();
+      return (
+        tester.getRect(find.byType(UpStatsCard)),
+        {for (final t in types) t: tester.getRect(find.byType(t))},
+      );
+    }
+
+    /// 卡池頁的時間軸卡位置。
+    Rect timelineRect(WidgetTester tester) => tester.getRect(
+      find.ancestor(
+        of: find.byType(TimelineHorizontal),
+        matching: find.byType(ChartCard),
+      ),
+    );
+
     testWidgets(
-      'desktop limited banner keeps the pie cards and timeline one height',
+      'desktop banner keeps the three chart cards fixed with UP stats below',
       (tester) async {
         await pump(
           tester,
@@ -1165,20 +1191,73 @@ void main() {
           pool: '2001',
           records: _upRecords(),
         );
-        final rarity = tester.getSize(find.byType(RarityChartCard)).height;
-        expect(rarity, greaterThan(kChartCardHeight));
-        expect(tester.getSize(find.byType(ItemTypeChartCard)).height, rarity);
-        final timeline = find.ancestor(
-          of: find.byType(TimelineHorizontal),
-          matching: find.byType(ChartCard),
-        );
-        expect(tester.getSize(timeline).height, rarity);
+        final (up, cards) = await upCardAndCards(tester, [
+          RarityChartCard,
+          ItemTypeChartCard,
+        ]);
+        final rarity = cards[RarityChartCard]!;
+        final timeline = timelineRect(tester);
+        for (final r in [rarity, cards[ItemTypeChartCard]!, timeline]) {
+          expect(r.height, kChartCardHeight);
+        }
+        expect(up.top, greaterThan(timeline.bottom));
+        expect(up.left, rarity.left);
+        expect(up.right, closeTo(timeline.right, 0.01));
       },
       variant: TargetPlatformVariant.only(TargetPlatform.windows),
     );
 
     testWidgets(
-      'desktop overview keeps the two pie cards one height with UP stats',
+      'two-column banner puts UP stats under the pie row, above the timeline',
+      (tester) async {
+        await pump(
+          tester,
+          const Size(1000, 800),
+          const BannerPage(cardPoolType: '2001'),
+          pool: '2001',
+          records: _upRecords(),
+        );
+        final (up, cards) = await upCardAndCards(tester, [
+          RarityChartCard,
+          ItemTypeChartCard,
+        ]);
+        final rarity = cards[RarityChartCard]!;
+        final itemType = cards[ItemTypeChartCard]!;
+        expect(itemType.top, rarity.top);
+        expect(up.top, greaterThan(rarity.bottom));
+        expect(up.right, closeTo(itemType.right, 0.01));
+        expect(timelineRect(tester).top, greaterThan(up.bottom));
+      },
+      variant: TargetPlatformVariant.only(TargetPlatform.windows),
+    );
+
+    for (final (name, page) in [
+      ('overview', const OverviewPage() as Widget),
+      ('banner', const BannerPage(cardPoolType: '2001')),
+    ]) {
+      testWidgets(
+        'portrait $name puts UP stats between the rarity and type cards',
+        (tester) async {
+          await pump(
+            tester,
+            const Size(360, 800),
+            page,
+            pool: '2001',
+            records: _upRecords(),
+          );
+          final (up, cards) = await upCardAndCards(tester, [
+            RarityChartCard,
+            ItemTypeChartCard,
+          ]);
+          expect(up.top, greaterThan(cards[RarityChartCard]!.bottom));
+          expect(cards[ItemTypeChartCard]!.top, greaterThan(up.bottom));
+        },
+        variant: TargetPlatformVariant.only(TargetPlatform.android),
+      );
+    }
+
+    testWidgets(
+      'desktop overview keeps the pie cards fixed with UP stats below',
       (tester) async {
         await pump(
           tester,
@@ -1187,10 +1266,17 @@ void main() {
           pool: '2001',
           records: _upRecords(),
         );
-        expect(
-          tester.getSize(find.byType(ItemTypeChartCard)).height,
-          tester.getSize(find.byType(RarityChartCard)).height,
-        );
+        final (up, cards) = await upCardAndCards(tester, [
+          RarityChartCard,
+          ItemTypeChartCard,
+        ]);
+        final rarity = cards[RarityChartCard]!;
+        final itemType = cards[ItemTypeChartCard]!;
+        expect(rarity.height, kChartCardHeight);
+        expect(itemType.height, kChartCardHeight);
+        expect(up.top, greaterThan(rarity.bottom));
+        expect(up.left, rarity.left);
+        expect(up.right, closeTo(itemType.right, 0.01));
       },
       variant: TargetPlatformVariant.only(TargetPlatform.windows),
     );

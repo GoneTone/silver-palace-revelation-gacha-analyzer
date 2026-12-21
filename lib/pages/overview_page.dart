@@ -24,6 +24,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/ads/native_ad.da
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/banner_colors.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/banner_top_rarity_bars.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/chart_card.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/up_stats_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/stat_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/five_star_overview.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/cards/timeline_vertical.dart';
@@ -376,45 +377,68 @@ class _OverviewSection extends StatelessWidget {
                 final rarityCard = RarityChartCard(
                   stats: stats,
                   upStats: upStats,
-                  showLimitedPoolNote: true,
                   layout: layout,
                 );
                 final itemTypeCard = ItemTypeChartCard(
                   stats: stats,
                   layout: layout,
                 );
+                final upCard = upStats == null
+                    ? null
+                    : UpStatsCard(upStats: upStats!, showLimitedPoolNote: true);
+
+                /// 圓餅列下方接上佔滿整列的 UP 統計卡（沒有 UP 統計時就是圓餅列本身）。
+                Widget withUpCard(Widget pieRow) => upCard == null
+                    ? pieRow
+                    : Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          pieRow,
+                          const SizedBox(height: AppSpacing.m),
+                          upCard,
+                        ],
+                      );
 
                 if (wide) {
                   // 對齊 Stat row（flex 6/3/3 + 兩個 m gap）：
                   // 第 1 卡寬 = (maxWidth - 24) / 2 = Stat row「總抽數」寬度。
                   final card1Width = (c.maxWidth - AppSpacing.m * 2) / 2;
-                  return IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        SizedBox(width: card1Width, child: rarityCard),
-                        const SizedBox(width: AppSpacing.m),
-                        Expanded(child: itemTypeCard),
-                      ],
+                  return withUpCard(
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          SizedBox(width: card1Width, child: rarityCard),
+                          const SizedBox(width: AppSpacing.m),
+                          Expanded(child: itemTypeCard),
+                        ],
+                      ),
                     ),
                   );
                 }
                 if (mid || layout == ChartCardLayout.compactTitleBeside) {
-                  return IntrinsicHeight(
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Expanded(child: rarityCard),
-                        const SizedBox(width: AppSpacing.m),
-                        Expanded(child: itemTypeCard),
-                      ],
+                  return withUpCard(
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(child: rarityCard),
+                          const SizedBox(width: AppSpacing.m),
+                          Expanded(child: itemTypeCard),
+                        ],
+                      ),
                     ),
                   );
                 }
+                // 單欄時 UP 統計緊接稀有度卡，兩者講的是同一批星級。
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     rarityCard,
+                    if (upCard != null) ...[
+                      const SizedBox(height: AppSpacing.m),
+                      upCard,
+                    ],
                     const SizedBox(height: AppSpacing.m),
                     itemTypeCard,
                   ],

@@ -94,7 +94,7 @@ UP 統計（只計限時卡池，460 抽）      ■ UP ■ 非 UP
 
 ### 5.5 三個地方
 
-- **卡池頁、綜合頁**：`RarityChartCard`（`lib/widgets/rarity_pie.dart`），兩頁共用。綜合頁的稀有度卡與物品類型卡並排時用 `IntrinsicHeight` 等高，稀有度卡變高時物品類型卡會跟著拉高，這是預期行為。
+- **卡池頁、綜合頁**：`RarityChartCard`（`lib/widgets/rarity_pie.dart`），兩頁共用。綜合頁的稀有度卡與物品類型卡並排時用 `IntrinsicHeight` 等高，稀有度卡變高時物品類型卡會跟著拉高，這是預期行為。**【2026-12-21 依使用者決定改版】**卡池頁、綜合頁的 UP 統計改成獨立的 `UpStatsCard`（`lib/widgets/cards/up_stats_card.dart`），不再放在稀有度卡裡：稀有度卡變高會讓同列的物品類型卡、時間軸卡底部出現留白。UP 統計卡佔滿整列寬，電腦版三欄時接在整列下方、兩欄時接在圓餅列下方、單欄時緊接稀有度卡；卡片寬達 800 時 5★、4★ 兩列左右並排。稀有度卡的圓環切段與圖例雙色塊不變，三張圖表卡恢復固定高度。分享圖是固定排版、沒有拉高問題，維持放在稀有度方框裡。
 - **分享圖**：`lib/widgets/share/share_card.dart` 的 `_PieBox`（稀有度那個），卡池段與綜合段都要。左欄變高時右欄時間軸由 `LeftDrivenEqualHeight` 跟著等高，這也是預期行為。分享圖不做動畫（`animationDuration: Duration.zero`，和現在一樣）。
 - 三處的圓環、圖例、UP 統計區用同一套元件，只差版面參數，不要複製三份。
 

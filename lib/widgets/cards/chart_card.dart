@@ -47,7 +47,6 @@ class ChartCard extends StatelessWidget {
     this.height = kChartCardHeight,
     this.icon,
     this.layout = ChartCardLayout.standard,
-    this.footer,
   });
 
   /// 卡片標題文字。
@@ -70,17 +69,11 @@ class ChartCard extends StatelessWidget {
   /// [ChartCardLayout.chartDiameter] 見方，圖例排在圖表右側。
   final ChartCardLayout layout;
 
-  /// 可選的卡片底部內容，三種版面都放在最下方、佔滿內容寬（稀有度卡的 UP 統計）。
-  /// 標準版有 [height] 時，footer 接在固定高的「標題＋圖表＋圖例」區塊下方，
-  /// 卡片只多出 footer 的高度。
-  final Widget? footer;
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final tokens = theme.gacha;
-    const padding = EdgeInsets.all(AppSpacing.m);
-    final border = Border.all(color: tokens.borderSubtle);
+    final fixedHeight = height != null;
     final titleText = icon == null
         ? Text(title, style: theme.textTheme.titleLarge)
         : InlineSectionTitle(icon: icon!, title: title);
@@ -89,44 +82,18 @@ class ChartCard extends StatelessWidget {
     Widget chartBox() =>
         SizedBox.square(dimension: layout.chartDiameter, child: chart);
 
-    /// 標準版圖表下方的圖例（含間距）。
-    final legendBelow = [
-      if (legend != null) ...[const SizedBox(height: AppSpacing.s), legend!],
-    ];
-
     final Widget body = switch (layout) {
-      // 有 height 時標題、圖表、圖例固定在卡片頂端同樣的高度裡：同列卡片被
-      // IntrinsicHeight 撐高（例如旁邊那張多了 footer）時，多出來的空間落在下方，
-      // 各卡的圓餅與圖例仍然對齊。
       ChartCardLayout.standard => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: fixedHeight ? MainAxisSize.max : MainAxisSize.min,
         children: [
-          if (height == null)
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                titleText,
-                const SizedBox(height: AppSpacing.l),
-                chart,
-                ...legendBelow,
-              ],
-            )
-          else
-            SizedBox(
-              height: height! - padding.vertical - border.dimensions.vertical,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  titleText,
-                  const SizedBox(height: AppSpacing.l),
-                  Expanded(child: chart),
-                  ...legendBelow,
-                ],
-              ),
-            ),
-          ?footer,
+          titleText,
+          const SizedBox(height: AppSpacing.l),
+          if (fixedHeight) Expanded(child: chart) else chart,
+          if (legend != null) ...[
+            const SizedBox(height: AppSpacing.s),
+            legend!,
+          ],
         ],
       ),
       ChartCardLayout.compact => Column(
@@ -143,48 +110,37 @@ class ChartCard extends StatelessWidget {
               Expanded(child: legend ?? const SizedBox.shrink()),
             ],
           ),
-          if (footer != null) SizedBox(width: double.infinity, child: footer),
         ],
       ),
-      ChartCardLayout.compactTitleBeside => _withFooter(
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            chartBox(),
-            const SizedBox(width: AppSpacing.m),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  titleText,
-                  const SizedBox(height: AppSpacing.s),
-                  legend ?? const SizedBox.shrink(),
-                ],
-              ),
+      ChartCardLayout.compactTitleBeside => Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          chartBox(),
+          const SizedBox(width: AppSpacing.m),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                titleText,
+                const SizedBox(height: AppSpacing.s),
+                legend ?? const SizedBox.shrink(),
+              ],
             ),
-          ],
-        ),
+          ),
+        ],
       ),
     };
 
     return Container(
-      padding: padding,
+      height: layout.isCompact ? null : height,
+      padding: const EdgeInsets.all(AppSpacing.m),
       decoration: BoxDecoration(
         color: tokens.surfaceCard,
-        border: border,
+        border: Border.all(color: tokens.borderSubtle),
         borderRadius: BorderRadius.circular(AppRadius.md),
       ),
       child: body,
     );
   }
-
-  /// 有 [footer] 時把 [body] 與 footer 疊成一欄，footer 佔滿內容寬。
-  Widget _withFooter(Widget body) => footer == null
-      ? body
-      : Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [body, footer!],
-        );
 }
