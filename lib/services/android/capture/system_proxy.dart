@@ -8,9 +8,11 @@ final _log = Logger('capture.system_proxy');
 /// 讀取全域代理設定的指令。
 const getProxyCommand = 'settings get global http_proxy';
 
-/// 清除全域代理的指令（先設 `:0` 讓 App 立刻放掉代理，再刪除設定）。
-const _clearProxyCommand =
-    'settings put global http_proxy :0 && settings delete global http_proxy';
+/// 清除全域代理的指令：只寫 `:0`，不刪除。
+///
+/// 系統監看 `http_proxy` 後非同步讀當下的值，非空才更新 `global_http_proxy_host`／`port`；
+/// 緊接著刪除會讓它讀到空值而跳過，真正生效的全域代理就殘留在本機代理上。
+const _clearProxyCommand = 'settings put global http_proxy :0';
 
 /// 可安全嵌入 shell 指令的代理值格式。
 final _safeProxyValue = RegExp(r'^[A-Za-z0-9._\-\[\]:]{1,255}$');

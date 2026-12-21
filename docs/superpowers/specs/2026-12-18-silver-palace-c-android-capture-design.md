@@ -217,7 +217,7 @@ Kotlin `Service`，`foregroundServiceType="specialUse"`，manifest 加 `FOREGROU
   - App 的程序不在了（`pidof <套件名>`）：把代理還原成原值（原值以參數帶入），迴圈結束。
   - 這讓 App 被強制停止或被系統殺掉時也能立刻還原，不必等玩家重開 App。
   - 實測結果（〈三〉C1 實機驗證）：兩條路徑都能存活並還原，都不需要退回「清殘留保底＋提醒」。指令外層的 `trap '' HUP` 不可省：ADB 舊版 `shell:` 服務會對背景行程送 SIGHUP。
-- 還原：寫回原值；原值是空的就先寫 `:0`（讓系統真正取消代理）再刪除，與實測做法相同。還原後清掉殘留標記。
+- 還原：寫回原值；原值是空的就寫 `:0`（讓系統真正取消代理），不再刪除：系統非同步讀當下的值、非空才更新實際生效的全域代理，緊接著刪除會讓它讀到空值而殘留本機代理（2026-12-21 Android 17 模擬器實測）。還原後清掉殘留標記。
 - 保底一：服務的 `onDestroy` 與工作被移除時，Kotlin 端若有 `WRITE_SECURE_SETTINGS` 就直接寫 `Settings.Global` 還原（不依賴 Dart 還活著）。
 - 保底二，啟動時清殘留：`main.dart` 在 Android 啟動時檢查殘留標記，若 `http_proxy` 仍指向 `127.0.0.1:<記錄的連接埠>` 就還原；玩家已經自己改掉就只清標記。對應 Windows 的 `cleanup_stale_proxy`。主要情境是擷取中途手機重開機（看門狗跟著消失）。
   - 有 `WRITE_SECURE_SETTINGS`：直接寫 `Settings.Global`。
