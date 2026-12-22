@@ -307,6 +307,8 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "轉換失敗，資料未變更。請檢查網路後重試。",
+  "settingsDataLanguageUnifyPartialFailed": "{failed} 個帳號轉換失敗，資料未變更。請檢查網路後重試。",
+  "@settingsDataLanguageUnifyPartialFailed": {"description": "Appended to the unify result when some accounts failed; {failed} is the number of accounts.", "placeholders": {"failed": {"type": "int"}}},
   "settingsDataManagement": "資料管理",
   "settingsCloudSync": "雲端同步",
   "cloudSyncIntro": "連結 Google 帳號後，破幕紀錄會自動備份到你的 Google 雲端硬碟，並在多台裝置間同步。",
@@ -556,7 +558,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "這會清除所有本機物品圖片快取並重新下載角色 icon。詳情圖會在下次開啟物品詳情時依需求下載。依物品數量，可能花費數分鐘的流量與時間。",
+  "confirmRefetchItemImagesBody": "這會清除所有本機物品圖片快取並重新下載物品 icon。詳情圖會在下次開啟物品詳情時依需求下載。依物品數量，可能花費數分鐘的流量與時間。",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1161,7 +1163,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "之後按「更新資料」都會自動讀取，不用再設定。",
+  "setupDoneBody": "之後按「更新資料」都會自動擷取，不用再設定。",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },

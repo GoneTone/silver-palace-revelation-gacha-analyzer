@@ -44,7 +44,7 @@ const int _kShareTimelineMaxEntries = 10;
 /// factory 階段拿不到 tokens，故先記語意，於 [_SectionView.build] 再映射為 Color。
 enum _StatAccent { primary, rank5, rank4 }
 
-/// 一段內容描述（卡池模式 1 段；綜合模式 2 段）。
+/// 一段內容描述（卡池模式與綜合模式都是 1 段）。
 class _Section {
   const _Section({
     required this.title,
@@ -190,7 +190,7 @@ class ShareCard extends StatelessWidget {
     );
   }
 
-  /// 綜合頁分享（8 卡池聚合單段）。
+  /// 綜合頁分享（全部卡池聚合單段）。
   factory ShareCard.overview({
     required AppLocalizations l,
     required String appVersion,
@@ -441,7 +441,7 @@ class _SectionView extends StatelessWidget {
   /// 進到卡片 border 內。最多取 [_kShareTimelineMaxEntries] 筆（避免出現
   /// 「載入更多」按鈕），以**自然高度**繪製；超出右欄區域（= 左欄兩 _PieBox
   /// 疊高）的部分由外層 Stack(Clip.hardEdge) 直接裁掉，不報 overflow、不反拉
-  /// 左欄。不再傳 footerNote / fillHeight（已移除「還有 N 筆」與撐齊邏輯）。
+  /// 左欄。
   Widget _timeline() {
     final rank = section.timelineRank;
     final n = section.timeline.length < _kShareTimelineMaxEntries

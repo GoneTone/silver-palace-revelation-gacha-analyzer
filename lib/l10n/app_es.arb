@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Se necesita un certificado raíz para capturar. Vuelve a intentarlo y elige «Sí» en el aviso de Windows.",
   "errorCaptureProxy": "No se pudo configurar el proxy del sistema. Exporta los registros para ver los detalles.",
   "errorCaptureStart": "No se pudo iniciar la captura. Exporta los registros para ver los detalles.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Actualizar\" to try again.",
+  "errorCaptureInterrupted": "La captura se detuvo inesperadamente. Pulsa «Actualizar» para volver a intentarlo.",
   "pageOverviewTitle": "Resumen (todos los banners)",
   "pageOverviewGachaSection": "Resumen de Revelaciones",
   "pageBannerRecordList": "Lista de registros",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Error en la conversión; los datos no han cambiado. Comprueba tu conexión e inténtalo de nuevo.",
+  "settingsDataLanguageUnifyPartialFailed": "Cuentas que no se pudieron convertir: {failed}. Sus datos no han cambiado. Comprueba tu conexión e inténtalo de nuevo.",
   "settingsDataManagement": "Gestión de datos",
   "settingsCloudSync": "Sincronización en la nube",
   "cloudSyncIntro": "Vincula tu cuenta de Google para hacer copias de seguridad automáticas de tus registros de Revelaciones en Google Drive y mantener varios dispositivos sincronizados.",
@@ -577,7 +578,7 @@
       }
     }
   },
-  "timelineNowSinceCrossPool": "{n, plural, =1{1 tirada desde el último {star} entre banners} other{{n} tiradas desde el último {star} entre banners}}",
+  "timelineNowSinceCrossPool": "{n, plural, =1{1 tirada desde el último {star}, sumando todos los banners} other{{n} tiradas desde el último {star}, sumando todos los banners}}",
   "@timelineNowSinceCrossPool": {
     "placeholders": {
       "star": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Se borrará toda la caché local de imágenes de objetos y se volverán a descargar los iconos de Personajes. Las imágenes de detalle se descargarán cuando abras los detalles del objeto. Según la cantidad de objetos, puede tardar unos minutos y consumir datos.",
+  "confirmRefetchItemImagesBody": "Se borrará toda la caché local de imágenes de objetos y se volverán a descargar los iconos de los objetos. Las imágenes de detalle se descargarán cuando abras los detalles del objeto. Según la cantidad de objetos, puede tardar unos minutos y consumir datos.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1210,7 +1211,7 @@
   "@setupStepDevOptions": {
     "description": "Pairing guide step 1 title"
   },
-  "setupStepDevOptionsBody": "1. Abre la página de información en los Ajustes del sistema (por ejemplo, \"Información del teléfono\" o \"Información del tablet\")\n2. Busca \"Número de compilación\" y tócalo 7 veces\n3. Cuando veas \"Ahora eres desarrollador\", vuelve a esta app",
+  "setupStepDevOptionsBody": "1. Abre la página de información en los Ajustes del sistema (por ejemplo, \"Información del teléfono\" o \"Información del tablet\")\n2. Busca \"Número de compilación\" y tócalo 7 veces\n3. Cuando el sistema indique que ya eres desarrollador o que las opciones para desarrolladores están activadas, vuelve a esta app",
   "@setupStepDevOptionsBody": {
     "description": "Pairing guide step 1 instructions. Keep the line breaks."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Durante la captura, esta app muestra avisos como «obtenida» sobre el juego para que sepas cuándo puedes pasar a la siguiente banda. Pulsa «Ir a ajustes», busca esta app en la lista que se abre y actívala. Al volver a esta app, continuará.",
+  "overlayPromptBody": "Durante la captura, esta app muestra avisos como «obtenido» sobre el juego para que sepas cuándo puedes pasar al siguiente banner. Pulsa «Ir a ajustes», busca esta app en la lista que se abre y actívala. Al volver a esta app, continuará.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "A partir de ahora, Actualizar leerá el registro automáticamente. No hace falta configurar nada más.",
+  "setupDoneBody": "A partir de ahora, \"Actualizar\" hará la captura automáticamente. No hace falta configurar nada más.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1449,7 +1450,7 @@
   "@settingsUnpairUnreachableRevokeHint": {
     "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
   },
-  "settingsUnpairLeftover": "La lista Depuración inalámbrica → Dispositivos vinculados del sistema seguirá mostrando «{name}». Ya no puede conectarse, así que puedes dejarlo; para quitarlo, tócalo y elimínalo.",
+  "settingsUnpairLeftover": "La lista Depuración inalámbrica → Dispositivos emparejados del sistema seguirá mostrando «{name}». Ya no puede conectarse, así que puedes dejarlo; para quitarlo, tócalo y elimínalo.",
   "@settingsUnpairLeftover": {
     "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
     "placeholders": {
@@ -1458,7 +1459,7 @@
       }
     }
   },
-  "settingsUnpairLeftoverAlso": "La lista Depuración inalámbrica → Dispositivos vinculados del sistema también sigue mostrando «{name}»; tócalo para eliminarlo.",
+  "settingsUnpairLeftoverAlso": "La lista Depuración inalámbrica → Dispositivos emparejados del sistema también sigue mostrando «{name}»; tócalo para eliminarlo.",
   "@settingsUnpairLeftoverAlso": {
     "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
     "placeholders": {
@@ -1480,26 +1481,26 @@
   "proxyResidueFailed": "No se pudo restaurar. Activa la depuración inalámbrica o permite que esta app use root, e inténtalo de nuevo.",
   "proxyResidueRestoredNotice": "La última captura no terminó correctamente, así que se devolvió el proxy a su valor original.",
   "captureNotifyChannel": "Captura",
-  "captureNotifyProgress": "Capturando… {obtained}/{needed} bandas obtenidas",
-  "captureNotifyHint": "Tras cambiar a cada banda, espera el aviso de «obtenida» antes de pasar a la siguiente",
-  "captureNotifyAllTitle": "Todas las bandas obtenidas",
+  "captureNotifyProgress": "Capturando… {obtained}/{needed} banners obtenidos",
+  "captureNotifyHint": "Tras cambiar a cada banner, espera el aviso de «obtenido» antes de pasar al siguiente",
+  "captureNotifyAllTitle": "Todos los banners obtenidos",
   "captureNotifyAllBody": "Vuelve a la aplicación",
-  "capturePoolRead": "Obtenida: {pool}. Puedes pasar a la siguiente",
-  "capturePoolReadAll": "Todas las bandas obtenidas. Vuelve a la aplicación",
+  "capturePoolRead": "Obtenido: {pool}. Puedes pasar al siguiente",
+  "capturePoolReadAll": "Todos los banners obtenidos. Vuelve a la aplicación",
   "capturePoolReading": "Leyendo… no cambies de banner todavía",
   "progressCheckingLogAccess": "Preparando la captura...",
   "progressLogUnavailableTitle": "No se puede capturar automáticamente",
-  "progressOpenGameHintAndroid": "Abre Registros de Revelaciones en Palacio Argenta y cambia una por una cada banda del desplegable «Tipo de Revelación». Tras cada cambio, espera el aviso de «obtenida» o una vibración breve antes de pasar a la siguiente.",
+  "progressOpenGameHintAndroid": "Abre Registros de Revelaciones en Palacio Argenta y selecciona uno por uno cada banner del desplegable «Tipo de Revelación». Tras cada cambio, espera el aviso de «obtenido» o una vibración breve antes de pasar al siguiente.",
   "progressCaptureNormalPageNote": "El juego mostrará «Página web no disponible». Es normal. No cierres la notificación de esta app hasta que termine la captura.",
-  "progressCredentialReady": "Enlaces de las bandas obtenidos. Preparando la obtención de los registros...",
+  "progressCredentialReady": "Enlaces de los banners obtenidos. Preparando la obtención de los registros...",
   "progressLogConnectionLost": "Se perdió la conexión con la depuración inalámbrica, reconectando... Si no se recupera, comprueba tu conexión Wi‑Fi.",
   "progressRestorePendingTitle": "El proxy del teléfono no se ha restaurado",
   "progressRestorePendingBody": "La captura ha terminado, pero no se pudo devolver el proxy del teléfono a su valor original. La red sigue pasando por esta app: las demás apps pueden seguir en línea.\n\nComprueba que la depuración inalámbrica sigue activada (o que el acceso root sigue concedido) y pulsa «Reintentar restauración». Si sigue sin funcionar, pulsa «Cerrar»: la app lo volverá a intentar al cerrarse y lo comprobará la próxima vez que la abras.",
   "progressRestoreRetry": "Reintentar restauración",
   "progressRestoreRetryFailed": "Sigue sin poder restaurarse. Comprueba que la depuración inalámbrica sigue activada (o que el acceso root sigue concedido) y vuelve a intentarlo, o pulsa «Cerrar».",
-  "logUnavailableNotPaired": "La captura automática aún no está configurada. Tras una configuración única, cada actualización se captura automáticamente.",
-  "logUnavailableNoWifi": "La depuración inalámbrica solo funciona con Wi‑Fi. La app continúa automáticamente cuando te conectes a Wi‑Fi.",
-  "logUnavailableAdbFailed": "No se pudo conectar con la depuración inalámbrica. Puede que el emparejamiento haya caducado; vuelve a emparejar.",
+  "logUnavailableNotPaired": "La captura automática aún no está configurada. Tras una configuración única, la captura será automática en cada actualización.",
+  "logUnavailableNoWifi": "La depuración inalámbrica solo funciona con Wi‑Fi. La app continuará automáticamente cuando te conectes a Wi‑Fi.",
+  "logUnavailableAdbFailed": "No se pudo conectar con la depuración inalámbrica. Puede que la vinculación haya caducado; vuelve a vincular.",
   "logUnavailableUnsupported": "Este dispositivo no puede capturar Registros de Revelaciones automáticamente (requiere Android 11 o posterior, o Android 8 o posterior con root). Captura en la versión de escritorio y consulta los registros en el teléfono mediante la sincronización en la nube.",
   "logUnavailableGameNotInstalled": "Palacio Argenta no está instalado en este dispositivo. Cuando lo instales, vuelve aquí y se detectará automáticamente.",
   "logRootDeniedHint": "Se detectó root, pero esta app no tiene acceso root. Para capturar con root, permite la app en tu gestor de root (por ejemplo, la lista Superusuario de Magisk) y vuelve; la app reintenta automáticamente.",

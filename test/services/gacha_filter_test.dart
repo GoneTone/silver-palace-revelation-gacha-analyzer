@@ -22,12 +22,7 @@ GachaRecord _r({
 ItemImageIndex _idx(Map<int, String> kinds) => ItemImageIndex(
   items: {
     for (final e in kinds.entries)
-      e.key: ItemImageEntry(
-        iconUrl: 'u',
-        noImage: false,
-        permanentNoImage: false,
-        kind: e.value,
-      ),
+      e.key: ItemImageEntry(iconUrl: 'u', noImage: false, kind: e.value),
   },
 );
 
@@ -152,6 +147,34 @@ void main() {
         const TableSort(column: SortColumn.time, direction: SortDirection.asc),
       );
       expect(asc.map((r) => r.record.name), ['若水', '煙緋', '黑纓槍', '匣裡龍吟', '夜蘭']);
+    });
+
+    test('同一時間的紀錄超過 32 筆時仍依抽取順序排列', () {
+      final many = buildRecordRows([
+        for (var i = 0; i < 100; i++)
+          _r(
+            rank: 3,
+            resourceType: '武器',
+            name: '黑纓槍',
+            time: DateTime(2025, 1, 1),
+          ),
+      ], _recordIdx(const []));
+      final newestFirst = [for (var i = 100; i > 0; i--) i];
+      for (final column in SortColumn.values) {
+        if (column == SortColumn.totalIndex || column == SortColumn.mainPity) {
+          continue;
+        }
+        final desc = sortRecordRows(
+          many,
+          TableSort(column: column, direction: SortDirection.desc),
+        );
+        expect(desc.map((r) => r.totalIndex), newestFirst, reason: '$column');
+      }
+      final timeAsc = sortRecordRows(
+        many,
+        const TableSort(column: SortColumn.time, direction: SortDirection.asc),
+      );
+      expect(timeAsc.map((r) => r.totalIndex), newestFirst.reversed);
     });
 
     test('rarity desc：5★ 在前，二級鍵以 time desc', () {

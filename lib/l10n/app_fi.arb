@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Sieppaukseen tarvitaan juurivarmenne. Yritä uudelleen ja valitse Windowsin kehotteessa ”Kyllä”.",
   "errorCaptureProxy": "Järjestelmän välityspalvelinta ei voitu asettaa. Vie lokit nähdäksesi lisätiedot.",
   "errorCaptureStart": "Sieppausta ei voitu aloittaa. Vie lokit nähdäksesi lisätiedot.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Päivitä\" to try again.",
+  "errorCaptureInterrupted": "Sieppaus keskeytyi odottamatta. Yritä uudelleen painamalla ”Päivitä”.",
   "pageOverviewTitle": "Yleiskatsaus (kaikki bannerit)",
   "pageOverviewGachaSection": "Revelation-yleiskatsaus",
   "pageBannerRecordList": "Tapahtumaluettelo",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Muunnos epäonnistui, tietoja ei muutettu. Tarkista yhteys ja yritä uudelleen.",
+  "settingsDataLanguageUnifyPartialFailed": "Tilit, joiden muunnos epäonnistui: {failed}. Niiden tietoja ei muutettu. Tarkista yhteys ja yritä uudelleen.",
   "settingsDataManagement": "Tietojen hallinta",
   "settingsCloudSync": "Pilvisynkronointi",
   "cloudSyncIntro": "Yhdistä Google-tilisi, niin Revelation-historia varmuuskopioidaan automaattisesti Google Driveen ja pidetään synkronoituna useilla laitteilla.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Tämä tyhjentää koko paikallisen esinekuvien välimuistin ja lataa hahmojen kuvakkeet uudelleen. Yksityiskohtakuvat ladataan tarvittaessa, kun avaat esineen tiedot seuraavan kerran. Esineiden määrästä riippuen tämä voi kestää muutaman minuutin ja kuluttaa dataa.",
+  "confirmRefetchItemImagesBody": "Tämä tyhjentää koko paikallisen esinekuvien välimuistin ja lataa esineiden kuvakkeet uudelleen. Yksityiskohtakuvat ladataan tarvittaessa, kun avaat esineen tiedot seuraavan kerran. Esineiden määrästä riippuen tämä voi kestää muutaman minuutin ja kuluttaa dataa.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1170,7 +1171,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Automaattinen kaappaus",
+  "setupTitle": "Automaattinen sieppaus",
   "@setupTitle": {
     "description": "App bar title of the auto capture setup disclosure page"
   },
@@ -1178,7 +1179,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Tämä sovellus käyttää sisäänrakennettua langatonta virheenkorjausta lukeakseen pelin Revelation Records-sivulla näkyvän URL-osoitteen ja hakee sen avulla tietueesi.",
+  "setupWhyBody": "Tämä sovellus käyttää sisäänrakennettua langatonta virheenkorjausta lukeakseen pelin Revelation Records -sivulla näkyvän URL-osoitteen ja hakee sen avulla tapahtumasi.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1186,7 +1187,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Asettaa puhelimeen väliaikaisen välityspalvelimen kaappauksen ajaksi; vain yhteydet Revelation Records-sivulle estetään, kaikki muu välitetään normaalisti eikä mitään pura salausta\n• Palauttaa välityspalvelimen ja katkaisee yhteyden heti kaappauksen päätyttyä, ja poistaa langattoman virheenkorjauksen käytöstä, jos tämä sovellus otti sen käyttöön\n• Myöntää itselleen oikeuden ottaa langaton virheenkorjaus käyttöön ja poistaa se käytöstä, joten määritystä ei tarvitse tehdä uudelleen\n• Voit poistaa tämän milloin tahansa Asetuksissa",
+  "setupWhatBody": "• Asettaa puhelimeen väliaikaisen välityspalvelimen sieppauksen ajaksi; vain yhteydet Revelation Records -sivulle estetään, kaikki muu välitetään normaalisti eikä mitään salausta pureta\n• Palauttaa välityspalvelimen ja katkaisee yhteyden heti sieppauksen päätyttyä, ja poistaa langattoman virheenkorjauksen käytöstä, jos tämä sovellus otti sen käyttöön\n• Myöntää itselleen oikeuden ottaa langaton virheenkorjaus käyttöön ja poistaa se käytöstä, joten määritystä ei tarvitse tehdä uudelleen\n• Voit poistaa tämän milloin tahansa Asetuksissa",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1246,23 +1247,23 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepOverlay": "3. Ota pelinsisäiset ilmoitukset käyttöön",
+  "setupStepOverlay": "3. Ota pelin päällä näkyvät viestit käyttöön",
   "@setupStepOverlay": {
     "description": "Pairing guide step 3 title (in-game prompts)"
   },
-  "setupStepOverlayDone": "3. Pelinsisäiset ilmoitukset ovat käytössä",
+  "setupStepOverlayDone": "3. Pelin päällä näkyvät viestit ovat käytössä",
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlayOff": "3. Pelinsisäiset ilmoitukset eivät ole käytössä",
+  "setupStepOverlayOff": "3. Pelin päällä näkyvät viestit eivät ole käytössä",
   "@setupStepOverlayOff": {
     "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
-  "overlayPromptTitle": "Ota pelinsisäiset ilmoitukset käyttöön",
+  "overlayPromptTitle": "Ota pelin päällä näkyvät viestit käyttöön",
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Tallennuksen aikana tämä sovellus näyttää pelin päällä ilmoituksia, kuten \"saatu\", jotta tiedät, milloin voit vaihtaa seuraavaan pooliin. Napauta \"Avaa asetukset\", etsi tämä sovellus avautuvasta luettelosta ja ota se käyttöön. Kun palaat tähän sovellukseen, toiminta jatkuu.",
+  "overlayPromptBody": "Sieppauksen aikana tämä sovellus näyttää pelin päällä viestejä, kuten ”saatu”, jotta tiedät, milloin voit vaihtaa seuraavaan banneriin. Napauta ”Avaa asetukset”, etsi tämä sovellus avautuvasta luettelosta ja ota se käyttöön. Kun palaat tähän sovellukseen, toiminta jatkuu.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1274,7 +1275,7 @@
   "@overlayPromptSkip": {
     "description": "Button that skips turning on in-game prompts"
   },
-  "settingsOverlay": "Pelinsisäiset ilmoitukset",
+  "settingsOverlay": "Pelin päällä näkyvät viestit",
   "@settingsOverlay": {
     "description": "Settings row label: in-game prompts"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Tästä lähtien Päivitä lukee lokin automaattisesti. Muita määrityksiä ei tarvita.",
+  "setupDoneBody": "Tästä lähtien ”Päivitä” käynnistää sieppauksen automaattisesti. Muita määrityksiä ei tarvita.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1377,11 +1378,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Automaattinen kaappaus",
+  "settingsLogAccess": "Automaattinen sieppaus",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Kaappaustapa",
+  "settingsLogAccessMethod": "Sieppaustapa",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1473,34 +1474,34 @@
   "dialogOpenTitle": "Avaa",
   "actionSave": "Tallenna",
   "settingsLogsShare": "Jaa lokit",
-  "proxyResidueTitle": "Edellinen tallennus ei päättynyt oikein",
+  "proxyResidueTitle": "Edellinen sieppaus ei päättynyt oikein",
   "proxyResidueBody": "Puhelimen välityspalvelinasetusta ei ole palautettu, joten muut sovellukset eivät välttämättä saa yhteyttä. ”Palauta” muuttaa sen takaisin alkuperäiseen arvoon rootin tai langattoman virheenkorjauksen avulla.",
   "proxyResidueRestore": "Palauta",
   "proxyResidueLater": "Myöhemmin",
   "proxyResidueFailed": "Palautus epäonnistui. Ota langaton virheenkorjaus käyttöön tai salli tälle sovellukselle root-oikeudet ja yritä uudelleen.",
-  "proxyResidueRestoredNotice": "Edellinen tallennus ei päättynyt oikein, joten välityspalvelinasetus palautettiin alkuperäiseen arvoonsa.",
-  "captureNotifyChannel": "Tallennus",
-  "captureNotifyProgress": "Tallennetaan… {obtained}/{needed} poolia saatu",
-  "captureNotifyHint": "Kun olet vaihtanut poolin, odota \"saatu\"-ilmoitusta ennen seuraavaan vaihtamista",
-  "captureNotifyAllTitle": "Kaikki poolit saatu",
+  "proxyResidueRestoredNotice": "Edellinen sieppaus ei päättynyt oikein, joten välityspalvelinasetus palautettiin alkuperäiseen arvoonsa.",
+  "captureNotifyChannel": "Sieppaus",
+  "captureNotifyProgress": "Siepataan… {obtained}/{needed} banneria saatu",
+  "captureNotifyHint": "Kun olet vaihtanut banneria, odota ”saatu”-viestiä, ennen kuin vaihdat seuraavaan",
+  "captureNotifyAllTitle": "Kaikki bannerit saatu",
   "captureNotifyAllBody": "Palaa sovellukseen",
   "capturePoolRead": "Saatu: {pool}. Voit vaihtaa seuraavaan",
-  "capturePoolReadAll": "Kaikki poolit saatu. Palaa sovellukseen",
-  "capturePoolReading": "Luetaan… älä vaihda bannerta vielä",
+  "capturePoolReadAll": "Kaikki bannerit saatu. Palaa sovellukseen",
+  "capturePoolReading": "Luetaan… älä vaihda banneria vielä",
   "progressCheckingLogAccess": "Valmistellaan sieppausta...",
   "progressLogUnavailableTitle": "Automaattinen sieppaus ei onnistu",
-  "progressOpenGameHintAndroid": "Avaa pelissä Silver Palace Revelation Records ja vaihda ”Revelation Type” -pudotusvalikosta yksi kerrallaan jokainen pooli. Odota jokaisen vaihdon jälkeen ”saatu”-ilmoitusta tai lyhyttä värinää, ennen kuin vaihdat seuraavaan.",
+  "progressOpenGameHintAndroid": "Avaa Revelation Records Silver Palace -pelissä ja käy ”Revelation Type” -pudotusvalikon bannerit läpi yksi kerrallaan. Odota jokaisen vaihdon jälkeen ”saatu”-viestiä tai lyhyttä värinää, ennen kuin vaihdat seuraavaan.",
   "progressCaptureNormalPageNote": "Peli näyttää ”Verkkosivu ei ole saatavilla”. Se on normaalia. Älä sulje tämän sovelluksen ilmoitusta ennen kuin sieppaus on valmis.",
-  "progressCredentialReady": "Poolien linkit saatu. Valmistellaan tietueiden hakua...",
+  "progressCredentialReady": "Bannerien linkit saatu. Valmistellaan tapahtumien hakua...",
   "progressLogConnectionLost": "Yhteys langattomaan virheenkorjaukseen katkesi, yhdistetään uudelleen... Jos yhteys ei palaudu, tarkista Wi‑Fi-yhteys.",
   "progressRestorePendingTitle": "Puhelimen välityspalvelinta ei ole palautettu",
   "progressRestorePendingBody": "Sieppaus on päättynyt, mutta puhelimen välityspalvelinasetusta ei saatu palautettua. Verkkoliikenne kulkee yhä tämän sovelluksen kautta: muut sovellukset pääsevät edelleen verkkoon.\n\nVarmista, että langaton virheenkorjaus on yhä päällä (tai root-oikeus on yhä myönnetty), ja napauta ”Yritä palautusta uudelleen”. Jos se ei vieläkään onnistu, napauta ”Sulje”: sovellus yrittää uudelleen sulkeutuessaan ja tarkistaa asian, kun avaat sen seuraavan kerran.",
   "progressRestoreRetry": "Yritä palautusta uudelleen",
   "progressRestoreRetryFailed": "Palautus ei vieläkään onnistunut. Varmista, että langaton virheenkorjaus on yhä päällä (tai että root-oikeus on yhä voimassa), ja yritä uudelleen tai napauta ”Sulje”.",
-  "logUnavailableNotPaired": "Automaattista sieppausta ei ole vielä määritetty. Kertaluonteisen määrityksen jälkeen jokainen päivitys siepataan automaattisesti.",
+  "logUnavailableNotPaired": "Automaattista sieppausta ei ole vielä määritetty. Kertaluonteisen määrityksen jälkeen sieppaus tapahtuu automaattisesti jokaisella päivityksellä.",
   "logUnavailableNoWifi": "Langaton virheenkorjaus toimii vain Wi‑Fi-yhteydellä. Sovellus jatkaa automaattisesti, kun yhdistät Wi‑Fi-verkkoon.",
   "logUnavailableAdbFailed": "Yhteyttä langattomaan virheenkorjaukseen ei saatu. Laitepari on voinut vanhentua; muodosta laitepari uudelleen.",
-  "logUnavailableUnsupported": "Tämä laite ei voi siepata Revelation Records automaattisesti (vaatii Android 11:n tai uudemman, tai Android 8:n tai uudemman ja rootin). Sieppaa tietokoneversiossa ja katso tietueet puhelimella pilvisynkronoinnin kautta.",
+  "logUnavailableUnsupported": "Tämä laite ei voi siepata Revelation Records automaattisesti (vaatii Android 11:n tai uudemman, tai Android 8:n tai uudemman ja rootin). Sieppaa tietokoneversiossa ja katso tapahtumat puhelimella pilvisynkronoinnin kautta.",
   "logUnavailableGameNotInstalled": "Silver Palace ei ole asennettuna tähän laitteeseen. Kun se on asennettu, palaa tänne, niin se tunnistetaan automaattisesti.",
   "logRootDeniedHint": "Root havaittiin, mutta tälle sovellukselle ei ole myönnetty root-oikeutta. Jos haluat siepata rootilla, salli sovellus root-hallinnassa (esimerkiksi Magiskin Superuser-luettelossa) ja palaa takaisin; sovellus yrittää automaattisesti uudelleen.",
   "actionOpenGame": "Avaa Silver Palace",

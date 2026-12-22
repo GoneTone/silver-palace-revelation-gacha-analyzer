@@ -19,7 +19,7 @@ enum OverlayPermission {
   unsupported,
 }
 
-/// Android 讀取遊戲記錄所需的系統功能（Kotlin `LogAccessChannel`）的 Dart 包裝。
+/// Android 自動擷取所需的系統功能（Kotlin `LogAccessChannel`）的 Dart 包裝。
 ///
 /// 所有方法遇到平台錯誤或非 Android（沒有 plugin）都記 warning 並回保守值，不往外丟。
 class LogAccessPlatform {

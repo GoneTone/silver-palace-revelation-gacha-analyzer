@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Για την καταγραφή απαιτείται πιστοποιητικό ρίζας. Δοκιμάστε ξανά και επιλέξτε «Ναι» στο παράθυρο των Windows.",
   "errorCaptureProxy": "Δεν ήταν δυνατή η ρύθμιση του διακομιστή μεσολάβησης του συστήματος. Εξαγάγετε τα αρχεία καταγραφής για λεπτομέρειες.",
   "errorCaptureStart": "Δεν ήταν δυνατή η έναρξη της καταγραφής. Εξαγάγετε τα αρχεία καταγραφής για λεπτομέρειες.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Ενημέρωση\" to try again.",
+  "errorCaptureInterrupted": "Η καταγραφή διακόπηκε απροσδόκητα. Πατήστε «Ενημέρωση» για να δοκιμάσετε ξανά.",
   "pageOverviewTitle": "Επισκόπηση (όλα τα banner)",
   "pageOverviewGachaSection": "Επισκόπηση Revelation",
   "pageBannerRecordList": "Λίστα εγγραφών",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Η μετατροπή απέτυχε. Τα δεδομένα δεν άλλαξαν. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
+  "settingsDataLanguageUnifyPartialFailed": "Λογαριασμοί που δεν μετατράπηκαν: {failed}. Τα δεδομένα τους δεν άλλαξαν. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "settingsDataManagement": "Διαχείριση δεδομένων",
   "settingsCloudSync": "Συγχρονισμός στο cloud",
   "cloudSyncIntro": "Συνδέστε τον λογαριασμό σας Google για αυτόματη δημιουργία αντιγράφων ασφαλείας του ιστορικού Revelation στο Google Drive και συγχρονισμό μεταξύ πολλών συσκευών.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Θα διαγραφεί όλη η τοπική κρυφή μνήμη εικόνων αντικειμένων και θα γίνει νέα λήψη των εικονιδίων χαρακτήρων. Οι εικόνες λεπτομερειών θα ληφθούν όταν χρειαστεί, την επόμενη φορά που θα ανοίξετε τις λεπτομέρειες ενός αντικειμένου. Ανάλογα με το πλήθος των αντικειμένων, αυτό μπορεί να διαρκέσει μερικά λεπτά και να καταναλώσει δεδομένα.",
+  "confirmRefetchItemImagesBody": "Θα διαγραφεί όλη η τοπική κρυφή μνήμη εικόνων αντικειμένων και θα γίνει νέα λήψη των εικονιδίων των αντικειμένων. Οι εικόνες λεπτομερειών θα ληφθούν όταν χρειαστεί, την επόμενη φορά που θα ανοίξετε τις λεπτομέρειες ενός αντικειμένου. Ανάλογα με το πλήθος των αντικειμένων, αυτό μπορεί να διαρκέσει μερικά λεπτά και να καταναλώσει δεδομένα.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1246,23 +1247,23 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepOverlay": "3. Ενεργοποίηση ειδοποιήσεων στο παιχνίδι",
+  "setupStepOverlay": "3. Ενεργοποίηση μηνυμάτων πάνω από το παιχνίδι",
   "@setupStepOverlay": {
     "description": "Pairing guide step 3 title (in-game prompts)"
   },
-  "setupStepOverlayDone": "3. Οι ειδοποιήσεις στο παιχνίδι ενεργοποιήθηκαν",
+  "setupStepOverlayDone": "3. Τα μηνύματα πάνω από το παιχνίδι είναι ενεργοποιημένα",
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlayOff": "3. Οι ειδοποιήσεις στο παιχνίδι είναι απενεργοποιημένες",
+  "setupStepOverlayOff": "3. Τα μηνύματα πάνω από το παιχνίδι είναι απενεργοποιημένα",
   "@setupStepOverlayOff": {
     "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
-  "overlayPromptTitle": "Ενεργοποίηση ειδοποιήσεων στο παιχνίδι",
+  "overlayPromptTitle": "Ενεργοποίηση μηνυμάτων πάνω από το παιχνίδι",
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Κατά την καταγραφή, αυτή η εφαρμογή εμφανίζει πάνω από το παιχνίδι μηνύματα όπως «ελήφθη», ώστε να ξέρετε πότε μπορείτε να περάσετε στην επόμενη δεξαμενή. Πατήστε «Μετάβαση στις ρυθμίσεις», βρείτε αυτήν την εφαρμογή στη λίστα που θα ανοίξει και ενεργοποιήστε την. Όταν επιστρέψετε σε αυτήν την εφαρμογή, θα συνεχίσει.",
+  "overlayPromptBody": "Κατά την καταγραφή, αυτή η εφαρμογή εμφανίζει πάνω από το παιχνίδι μηνύματα όπως «ελήφθη», ώστε να ξέρετε πότε μπορείτε να περάσετε στο επόμενο banner. Πατήστε «Μετάβαση στις ρυθμίσεις», βρείτε αυτήν την εφαρμογή στη λίστα που θα ανοίξει και ενεργοποιήστε την. Όταν επιστρέψετε σε αυτήν την εφαρμογή, θα συνεχίσει.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1274,7 +1275,7 @@
   "@overlayPromptSkip": {
     "description": "Button that skips turning on in-game prompts"
   },
-  "settingsOverlay": "Ειδοποιήσεις στο παιχνίδι",
+  "settingsOverlay": "Μηνύματα πάνω από το παιχνίδι",
   "@settingsOverlay": {
     "description": "Settings row label: in-game prompts"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Από εδώ και πέρα, η Ενημέρωση διαβάζει αυτόματα το αρχείο καταγραφής. Δεν χρειάζεται άλλη ρύθμιση.",
+  "setupDoneBody": "Από εδώ και πέρα, η «Ενημέρωση» κάνει αυτόματα την καταγραφή. Δεν χρειάζεται άλλη ρύθμιση.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1474,30 +1475,30 @@
   "actionSave": "Αποθήκευση",
   "settingsLogsShare": "Κοινοποίηση αρχείων καταγραφής",
   "proxyResidueTitle": "Η τελευταία καταγραφή δεν ολοκληρώθηκε σωστά",
-  "proxyResidueBody": "Η ρύθμιση διαμεσολαβητή (proxy) του τηλεφώνου δεν έχει επαναφερθεί, οπότε άλλες εφαρμογές ίσως δεν συνδέονται. Η «Επαναφορά» την επιστρέφει στην αρχική τιμή μέσω root ή ασύρματου εντοπισμού σφαλμάτων.",
+  "proxyResidueBody": "Η ρύθμιση διακομιστή μεσολάβησης (proxy) του τηλεφώνου δεν έχει επαναφερθεί, οπότε άλλες εφαρμογές ίσως δεν συνδέονται. Η «Επαναφορά» την επιστρέφει στην αρχική τιμή μέσω root ή ασύρματου εντοπισμού σφαλμάτων.",
   "proxyResidueRestore": "Επαναφορά",
   "proxyResidueLater": "Αργότερα",
   "proxyResidueFailed": "Η επαναφορά απέτυχε. Ενεργοποιήστε τον ασύρματο εντοπισμό σφαλμάτων ή επιτρέψτε σε αυτή την εφαρμογή πρόσβαση root και δοκιμάστε ξανά.",
   "proxyResidueRestoredNotice": "Η τελευταία καταγραφή δεν ολοκληρώθηκε σωστά, οπότε η ρύθμιση proxy επανήλθε στην αρχική της τιμή.",
-  "captureNotifyChannel": "Λήψη",
-  "captureNotifyProgress": "Λήψη… {obtained}/{needed} δεξαμενές ελήφθησαν",
-  "captureNotifyHint": "Μετά την εναλλαγή σε κάθε δεξαμενή, περιμένετε το μήνυμα «ελήφθη» πριν περάσετε στην επόμενη",
-  "captureNotifyAllTitle": "Ελήφθησαν όλες οι δεξαμενές",
+  "captureNotifyChannel": "Καταγραφή",
+  "captureNotifyProgress": "Καταγραφή… {obtained}/{needed} banner ελήφθησαν",
+  "captureNotifyHint": "Μετά την εναλλαγή σε κάθε banner, περιμένετε το μήνυμα «ελήφθη» πριν περάσετε στο επόμενο",
+  "captureNotifyAllTitle": "Ελήφθησαν όλα τα banner",
   "captureNotifyAllBody": "Επιστρέψτε στην εφαρμογή",
-  "capturePoolRead": "Ελήφθη: {pool}. Μπορείτε να περάσετε στην επόμενη",
-  "capturePoolReadAll": "Ελήφθησαν όλες οι δεξαμενές. Επιστρέψτε στην εφαρμογή",
+  "capturePoolRead": "Ελήφθη: {pool}. Μπορείτε να περάσετε στο επόμενο",
+  "capturePoolReadAll": "Ελήφθησαν όλα τα banner. Επιστρέψτε στην εφαρμογή",
   "capturePoolReading": "Ανάγνωση… μην αλλάξετε ακόμη banner",
   "progressCheckingLogAccess": "Προετοιμασία καταγραφής...",
   "progressLogUnavailableTitle": "Δεν είναι δυνατή η αυτόματη καταγραφή",
-  "progressOpenGameHintAndroid": "Ανοίξτε το Revelation Records στο Silver Palace και εναλλάξτε μία-μία κάθε δεξαμενή στο αναπτυσσόμενο μενού «Revelation Type». Μετά από κάθε εναλλαγή, περιμένετε το μήνυμα «ελήφθη» ή μια σύντομη δόνηση πριν περάσετε στην επόμενη.",
+  "progressOpenGameHintAndroid": "Ανοίξτε το Revelation Records στο Silver Palace και επιλέξτε ένα-ένα όλα τα banner στο αναπτυσσόμενο μενού «Revelation Type». Μετά από κάθε εναλλαγή, περιμένετε το μήνυμα «ελήφθη» ή μια σύντομη δόνηση πριν περάσετε στο επόμενο.",
   "progressCaptureNormalPageNote": "Το παιχνίδι θα εμφανίσει «Η ιστοσελίδα δεν είναι διαθέσιμη». Είναι φυσιολογικό. Μην κλείσετε την ειδοποίηση αυτής της εφαρμογής μέχρι να ολοκληρωθεί η καταγραφή.",
-  "progressCredentialReady": "Λήφθηκαν οι σύνδεσμοι των δεξαμενών. Προετοιμασία για τη λήψη των εγγραφών...",
+  "progressCredentialReady": "Λήφθηκαν οι σύνδεσμοι των banner. Προετοιμασία για τη λήψη των εγγραφών...",
   "progressLogConnectionLost": "Η σύνδεση με τον ασύρματο εντοπισμό σφαλμάτων διακόπηκε, γίνεται επανασύνδεση... Αν δεν αποκατασταθεί, ελέγξτε τη σύνδεση Wi‑Fi.",
-  "progressRestorePendingTitle": "Ο διαμεσολαβητής (proxy) του τηλεφώνου δεν έχει αποκατασταθεί",
+  "progressRestorePendingTitle": "Ο διακομιστής μεσολάβησης (proxy) του τηλεφώνου δεν έχει αποκατασταθεί",
   "progressRestorePendingBody": "Η καταγραφή ολοκληρώθηκε, αλλά δεν ήταν δυνατή η επαναφορά της ρύθμισης proxy του τηλεφώνου. Το δίκτυο εξακολουθεί να περνά μέσω αυτής της εφαρμογής: οι άλλες εφαρμογές μπορούν να συνδέονται.\n\nΒεβαιωθείτε ότι ο ασύρματος εντοπισμός σφαλμάτων είναι ακόμη ενεργός (ή ότι η πρόσβαση root ισχύει ακόμη) και πατήστε «Επανάληψη αποκατάστασης». Αν εξακολουθεί να μην λειτουργεί, πατήστε «Κλείσιμο»: η εφαρμογή θα δοκιμάσει ξανά όταν τερματιστεί και θα ελέγξει ξανά την επόμενη φορά που θα την ανοίξετε.",
   "progressRestoreRetry": "Επανάληψη αποκατάστασης",
   "progressRestoreRetryFailed": "Η αποκατάσταση απέτυχε ξανά. Βεβαιωθείτε ότι ο ασύρματος εντοπισμός σφαλμάτων είναι ακόμη ενεργός (ή ότι η πρόσβαση root εξακολουθεί να ισχύει) και δοκιμάστε ξανά ή πατήστε «Κλείσιμο».",
-  "logUnavailableNotPaired": "Η αυτόματη καταγραφή δεν έχει ρυθμιστεί ακόμη. Μετά από μία μόνο ρύθμιση, κάθε ενημέρωση καταγράφεται αυτόματα.",
+  "logUnavailableNotPaired": "Η αυτόματη καταγραφή δεν έχει ρυθμιστεί ακόμη. Μετά από μία μόνο ρύθμιση, η καταγραφή γίνεται αυτόματα σε κάθε ενημέρωση.",
   "logUnavailableNoWifi": "Ο ασύρματος εντοπισμός σφαλμάτων λειτουργεί μόνο μέσω Wi‑Fi. Η εφαρμογή συνεχίζει αυτόματα μόλις συνδεθείτε στο Wi‑Fi.",
   "logUnavailableAdbFailed": "Δεν ήταν δυνατή η σύνδεση με τον ασύρματο εντοπισμό σφαλμάτων. Η σύζευξη μπορεί να έχει λήξει· κάντε ξανά σύζευξη.",
   "logUnavailableUnsupported": "Αυτή η συσκευή δεν μπορεί να καταγράψει αυτόματα το Revelation Records (απαιτεί Android 11 ή νεότερο, ή Android 8 ή νεότερο με root). Κάντε την καταγραφή στην έκδοση για υπολογιστή και δείτε τις εγγραφές στο τηλέφωνό σας μέσω συγχρονισμού cloud.",

@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Un certificat racine est nécessaire pour la capture. Réessayez et choisissez « Oui » dans la fenêtre de Windows.",
   "errorCaptureProxy": "Impossible de configurer le proxy système. Exportez les journaux pour plus de détails.",
   "errorCaptureStart": "Impossible de démarrer la capture. Exportez les journaux pour plus de détails.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Mettre à jour\" to try again.",
+  "errorCaptureInterrupted": "La capture s'est arrêtée de façon inattendue. Appuyez sur « Mettre à jour » pour réessayer.",
   "pageOverviewTitle": "Aperçu (toutes les bannières)",
   "pageOverviewGachaSection": "Aperçu des révélations",
   "pageBannerRecordList": "Liste des enregistrements",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Échec de la conversion, données inchangées. Vérifiez votre connexion et réessayez.",
+  "settingsDataLanguageUnifyPartialFailed": "Comptes dont la conversion a échoué : {failed}. Leurs données sont inchangées. Vérifiez votre connexion et réessayez.",
   "settingsDataManagement": "Gestion des données",
   "settingsCloudSync": "Synchronisation cloud",
   "cloudSyncIntro": "Associez votre compte Google pour sauvegarder automatiquement votre historique des révélations sur Google Drive et le synchroniser entre plusieurs appareils.",
@@ -375,7 +376,7 @@
     }
   },
   "cloudSyncAutoToggle": "Synchronisation automatique",
-  "cloudSyncAutoToggleHint": "Synchronise automatiquement au démarrage de l'application et après chaque modification des données. Une fois désactivée, la synchronisation manuelle reste disponible.",
+  "cloudSyncAutoToggleHint": "Synchronise automatiquement au démarrage de l'application et après chaque modification des données. Si cette option est désactivée, la synchronisation manuelle reste disponible.",
   "cloudSyncNow": "Synchroniser",
   "cloudSyncUnlink": "Dissocier",
   "cloudSyncUnlinkConfirmTitle": "Dissocier",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Tout le cache local des images d'items sera vidé et les icônes des personnages seront retéléchargées. Les images détaillées seront téléchargées à la demande lors de la prochaine ouverture des détails d'un item. Selon le nombre d'items, cela peut prendre quelques minutes et consommer de la bande passante.",
+  "confirmRefetchItemImagesBody": "Tout le cache local des images d'items sera vidé et les icônes des items seront retéléchargées. Les images détaillées seront téléchargées à la demande lors de la prochaine ouverture des détails d'un item. Selon le nombre d'items, cela peut prendre quelques minutes et consommer de la bande passante.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -928,7 +929,7 @@
       }
     }
   },
-  "bannerTopRarityCountTitle": "Rareté maximale par bannière",
+  "bannerTopRarityCountTitle": "Nombre d'items de la rareté maximale par bannière",
   "bannerTopRarityPullsSinceLast": "{n, plural, one{{n} tirage depuis le dernier {star}} other{{n} tirages depuis le dernier {star}}}",
   "@bannerTopRarityPullsSinceLast": {
     "placeholders": {
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Désormais, Mettre à jour lit le journal automatiquement. Aucune autre configuration n'est nécessaire.",
+  "setupDoneBody": "Désormais, « Mettre à jour » lance la capture automatiquement. Aucune autre configuration n'est nécessaire.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1499,7 +1500,7 @@
   "progressRestoreRetryFailed": "La restauration a encore échoué. Vérifiez que le débogage sans fil est toujours activé (ou que l'accès root est toujours accordé), puis réessayez, ou appuyez sur « Fermer ».",
   "logUnavailableNotPaired": "La capture automatique n’est pas encore configurée. Après une configuration unique, chaque mise à jour capture automatiquement.",
   "logUnavailableNoWifi": "Le débogage sans fil ne fonctionne qu’en Wi‑Fi. L’application reprend automatiquement une fois connectée en Wi‑Fi.",
-  "logUnavailableAdbFailed": "Connexion au débogage sans fil impossible. L’appairage a peut-être expiré ; appairez à nouveau.",
+  "logUnavailableAdbFailed": "Connexion au débogage sans fil impossible. L’association a peut-être expiré ; associez à nouveau l’appareil.",
   "logUnavailableUnsupported": "Cet appareil ne peut pas capturer l'Historique des révélations automatiquement (Android 11 ou version ultérieure, ou Android 8 ou version ultérieure avec root requis). Capturez depuis l’application de bureau, puis consultez les enregistrements sur votre téléphone via la synchronisation cloud.",
   "logUnavailableGameNotInstalled": "Silver Palace n’est pas installé sur cet appareil. Une fois installé, revenez ici : il sera détecté automatiquement.",
   "logRootDeniedHint": "Le root a été détecté, mais cette application n’a pas reçu l’accès root. Pour capturer avec le root, autorisez l’application dans votre gestionnaire root (par exemple la liste Superuser de Magisk), puis revenez ; l’application réessaie automatiquement.",

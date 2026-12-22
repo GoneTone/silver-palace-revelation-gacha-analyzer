@@ -637,17 +637,7 @@ class GachaRepository extends Notifier<GachaState> {
       _collector = null;
       _captureOutcome = null;
       _prefetched = const {};
-      final waiting = state.progress;
-      if (ref.mounted && session != null && waiting is WaitingForCapture) {
-        state = state.copyWith(
-          progress: WaitingForCapture(
-            neededPools: waiting.neededPools,
-            obtainedPools: waiting.obtainedPools,
-            stopping: true,
-            gamePackage: waiting.gamePackage,
-          ),
-        );
-      }
+      if (ref.mounted && session != null) _showStopping();
       await sub?.cancel();
       await session?.stop();
     }
@@ -1022,10 +1012,20 @@ class GachaRepository extends Notifier<GachaState> {
   /// 擷取結束後才補上的代理還原成功時（例如前景服務被停掉後執行器自己重試）呼叫：沒有更新在跑就 release 保留的 shell。
   ///
   /// 「更新」進行中先不動（保留的 shell release 時可能關掉無線偵錯，擷取用的連線會斷），等它結束再處理；
-  /// 補圖、雲端同步匯入等不用 shell 的更新不影響。
+  /// 補圖、雲端同步匯入等不用 shell 的更新不影響。正停在待還原畫面時代表代理已自動還原，直接繼續往下。
   void releaseHeldShells() {
     if (_runUpdateActive) {
       _heldReleaseDeferred = true;
+      final pending = _restoreDone;
+      // 玩家按的重試由 [retryRestore] 自己收尾。
+      if (pending != null &&
+          !pending.isCompleted &&
+          !_restoreRetrying &&
+          !_androidRestorePending()) {
+        _androidLog.info('proxy restored automatically, leaving pending state');
+        _showStopping();
+        pending.complete();
+      }
       return;
     }
     _queueHeldShellsRelease();
@@ -1106,17 +1106,7 @@ class GachaRepository extends Notifier<GachaState> {
     _restoreRetrying = false;
     _androidLog.info('proxy restore retry ok=$ok');
     if (ok) {
-      final shown = state.progress;
-      if (ref.mounted && shown is WaitingForCapture) {
-        state = state.copyWith(
-          progress: WaitingForCapture(
-            neededPools: shown.neededPools,
-            obtainedPools: shown.obtainedPools,
-            stopping: true,
-            gamePackage: shown.gamePackage,
-          ),
-        );
-      }
+      if (ref.mounted) _showStopping();
       done.complete();
     } else if (ref.mounted) {
       _showRestorePending(failed: true);
@@ -1139,6 +1129,14 @@ class GachaRepository extends Notifier<GachaState> {
     _androidLog.warning(
       'proxy restore pending closed by user, releasing the shell and continuing',
     );
+    _showStopping();
+    done.complete();
+  }
+
+  /// 把等待畫面換成「停止中」（保留卡池打勾與遊戲套件）；已不在等待畫面時不動。
+  void _showStopping() {
+    final shown = state.progress;
+    if (shown is! WaitingForCapture) return;
     state = state.copyWith(
       progress: WaitingForCapture(
         neededPools: shown.neededPools,
@@ -1147,7 +1145,6 @@ class GachaRepository extends Notifier<GachaState> {
         gamePackage: shown.gamePackage,
       ),
     );
-    done.complete();
   }
 
   /// 把等待畫面換成待還原狀態（保留卡池打勾與遊戲套件）；[retrying]、[failed] 對應重試中與重試失敗。
@@ -1901,7 +1898,12 @@ class GachaRepository extends Notifier<GachaState> {
             failedUids: failed,
           );
         }
-      } catch (_) {
+      } catch (e, st) {
+        Logger('accounts.io').warning(
+          'import account failed playerId=${sanitizeUid(incoming.playerId)}',
+          e,
+          st,
+        );
         failed.add(incoming.playerId);
       }
     }
@@ -2062,67 +2064,88 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 將所有已知帳號的資料統一成目前設定的資料語言，存檔並刷新 state 與圖片。
   ///
-  /// 未設定資料語言時直接回零結果（呼叫端按鈕應已禁用）。逐帳號轉換，單一帳號
+  /// 未設定資料語言時直接回零結果（呼叫端按鈕應已禁用），正在更新或匯入時丟 [StateError]。逐帳號轉換，單一帳號
   /// 轉換失敗（吞例外）回原樣、不中斷其他帳號；最後 best-effort 補抓目標語言的
   /// icon／詳情。
   Future<LangConvertResult> unifyDataLanguage() async {
     final target = ref.read(dataLanguageProvider);
     if (target == null) return const LangConvertResult();
+    if (_isUpdating) {
+      Logger(
+        'gacha.langconvert',
+      ).info('unify rejected: another update running');
+      throw StateError('another update is running');
+    }
+    _isUpdating = true;
+    _cancelTriggered = false;
 
     // 立刻設 Preparing：讓 app_shell 的進度 dialog 即時彈出，覆蓋「轉換 + 補圖
     // catalog 抓取」這段在第一個 FetchingItemImages emit 之前的空窗（否則點按鈕後
     // 要等數秒 dialog 才出現）。結尾統一 clearProgress 收尾。
     state = state.copyWith(progress: const Preparing());
-
-    final storage = ref.read(gachaStorageProvider);
-    final converter = ref.read(gachaLanguageConverterProvider);
-    var agg = const LangConvertResult();
-    final newByUid = Map<String, BannerStorage>.from(state.byUid);
-    for (final entry in state.byUid.entries) {
-      try {
-        final out = await converter.convert(entry.value, target);
-        // 沒有任何紀錄需要轉換時不重寫檔案：寫檔的 JSON 編碼在主 isolate 實機量到數十毫秒。
-        if (!out.data.sameContentAs(entry.value)) {
-          await storage.save(out.data);
-          newByUid[entry.key] = out.data;
+    try {
+      final storage = ref.read(gachaStorageProvider);
+      final converter = ref.read(gachaLanguageConverterProvider);
+      var agg = const LangConvertResult();
+      final newByUid = Map<String, BannerStorage>.from(state.byUid);
+      for (final entry in state.byUid.entries) {
+        if (_cancelTriggered) break;
+        agg = agg + const LangConvertResult(accounts: 1);
+        try {
+          final out = await converter.convert(entry.value, target);
+          // 沒有任何紀錄需要轉換時不重寫檔案：寫檔的 JSON 編碼在主 isolate 實機量到數十毫秒。
+          if (!out.data.sameContentAs(entry.value)) {
+            await storage.save(out.data);
+            newByUid[entry.key] = out.data;
+          }
+          agg = agg + out.result;
+        } catch (e, st) {
+          agg = agg + const LangConvertResult(failedAccounts: 1);
+          Logger('gacha.langconvert').warning(
+            'unify skip playerId=${sanitizeUid(entry.key)} target=$target',
+            e,
+            st,
+          );
         }
-        agg = agg + out.result;
-      } catch (e, st) {
-        Logger('gacha.langconvert').warning(
-          'unify skip playerId=${sanitizeUid(entry.key)} target=$target',
-          e,
-          st,
-        );
+        if (!ref.mounted) return agg;
+      }
+      if (newByUid.entries.any(
+        (e) => !identical(state.byUid[e.key], e.value),
+      )) {
+        state = state.copyWith(byUid: newByUid);
       }
       if (!ref.mounted) return agg;
-    }
-    if (newByUid.entries.any((e) => !identical(state.byUid[e.key], e.value))) {
-      state = state.copyWith(byUid: newByUid);
-    }
-    if (!ref.mounted) return agg;
 
-    // best-effort 補抓目標語言 icon／詳情（backfill 的真實 id 也順帶補圖）。
-    _cancelTriggered = false;
-    final cancellable = ref.read(cancellableHttpClientFactoryProvider)();
-    try {
-      await _fetchItemImages(cancellable.client);
-    } catch (e, st) {
-      Logger('gacha.langconvert').warning('unify image fetch failed', e, st);
+      // best-effort 補抓目標語言 icon／詳情；全部失敗（多半是沒有網路）或已取消就不用抓。
+      if (!agg.allFailed && !_cancelTriggered) {
+        final cancellable = ref.read(cancellableHttpClientFactoryProvider)();
+        _activeCancellable = cancellable;
+        try {
+          await _fetchItemImages(cancellable.client);
+        } catch (e, st) {
+          Logger(
+            'gacha.langconvert',
+          ).warning('unify image fetch failed', e, st);
+        } finally {
+          _activeCancellable = null;
+          cancellable.client.close();
+        }
+      }
+
+      _log.info(
+        'unifyDataLanguage target=$target total=${agg.total} '
+        'converted=${agg.converted} fromTitle=${agg.fromTitle} '
+        'unresolved=${agg.unresolved} accounts=${agg.accounts} '
+        'failedAccounts=${agg.failedAccounts}',
+      );
+      return agg;
     } finally {
-      cancellable.client.close();
+      _isUpdating = false;
+      _cancelTriggered = false;
+      // unify 不是 update，沒有 UpdateCompleted 終止狀態；不清空的話 app_shell 的進度 dialog
+      // 會卡在非終止的狀態，結果改由設定頁的 dialog 回報。
+      if (ref.mounted) state = state.copyWith(clearProgress: true);
     }
-    // 清掉 _fetchItemImages 期間 emit 的進度：unify 不是 update，沒有 UpdateCompleted
-    // 終止狀態，若不清空 app_shell 監聽的 progress 會卡在非終止的 FetchingItemImages
-    // （該 dialog 無關閉鈕、barrierDismissible:false），unify 結果改由設定頁的結果
-    // dialog 回報。
-    if (ref.mounted) state = state.copyWith(clearProgress: true);
-
-    _log.info(
-      'unifyDataLanguage target=$target total=${agg.total} '
-      'converted=${agg.converted} fromTitle=${agg.fromTitle} '
-      'unresolved=${agg.unresolved}',
-    );
-    return agg;
   }
 
   /// 若已設定資料語言，將 [data] 轉成該語言後回傳；未設定或轉換失敗則回原樣。
@@ -2346,7 +2369,6 @@ class GachaRepository extends Notifier<GachaState> {
             kind: found.match.kind,
             sourceId: found.match.id,
             noImage: false,
-            permanentNoImage: false,
           );
           if (found.iconUrl.isNotEmpty) toDownload.add((id, found.iconUrl));
         } else if (existing!.kind != found.match.kind ||
@@ -2357,7 +2379,6 @@ class GachaRepository extends Notifier<GachaState> {
             kind: found.match.kind,
             sourceId: found.match.id,
             noImage: existing.noImage,
-            permanentNoImage: existing.permanentNoImage,
           );
         }
       } else if (iconNeeded) {
@@ -2365,7 +2386,6 @@ class GachaRepository extends Notifier<GachaState> {
           resourceId: id,
           iconUrl: null,
           noImage: true,
-          permanentNoImage: false,
         );
       }
     }

@@ -185,7 +185,7 @@
   "@tableSortSheetTitle": {
     "description": "Title of the bottom sheet that picks the sort column"
   },
-  "tableMainPityTooltip": "משיכות מאז {star} האחרון",
+  "tableMainPityTooltip": "משיכות מאז ה-{star} האחרון",
   "@tableMainPityTooltip": {
     "placeholders": {
       "star": {
@@ -317,9 +317,9 @@
   "errorNetwork": "החיבור לרשת נכשל. בדקו את החיבור ונסו שוב.",
   "errorUnexpected": "אירעה שגיאה לא צפויה. נסו שוב מאוחר יותר.",
   "errorCaptureCertInstall": "נדרש אישור בסיס לצורך הלכידה. נסו שוב ובחרו \"כן\" בחלון של Windows.",
-  "errorCaptureProxy": "לא ניתן היה להגדיר את שרת ה-Proxy של המערכת. ייצאו את היומנים לפרטים.",
+  "errorCaptureProxy": "לא ניתן היה להגדיר את הפרוקסי של המערכת. ייצאו את היומנים לפרטים.",
   "errorCaptureStart": "לא ניתן היה להתחיל את הלכידה. ייצאו את היומנים לפרטים.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"עדכון\" to try again.",
+  "errorCaptureInterrupted": "הלכידה נעצרה באופן לא צפוי. לחצו על \"עדכון\" כדי לנסות שוב.",
   "pageOverviewTitle": "סקירה כללית (כל הבאנרים)",
   "pageOverviewGachaSection": "סקירת Revelation",
   "pageBannerRecordList": "רשימת רשומות",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "ההמרה נכשלה והנתונים לא השתנו. בדקו את החיבור ונסו שוב.",
+  "settingsDataLanguageUnifyPartialFailed": "חשבונות שהמרתם נכשלה: {failed}. הנתונים שלהם לא השתנו. בדקו את החיבור ונסו שוב.",
   "settingsDataManagement": "ניהול נתונים",
   "settingsCloudSync": "סנכרון בענן",
   "cloudSyncIntro": "קשרו את חשבון Google שלכם כדי לגבות אוטומטית את רשומות Revelation ל-Google Drive ולשמור על סנכרון בין כמה מכשירים.",
@@ -566,7 +567,7 @@
       }
     }
   },
-  "timelineNowSinceLast": "{n, plural, one{משיכה אחת מאז {star} האחרון} other{{n} משיכות מאז {star} האחרון}}",
+  "timelineNowSinceLast": "{n, plural, one{משיכה אחת מאז ה-{star} האחרון} other{{n} משיכות מאז ה-{star} האחרון}}",
   "@timelineNowSinceLast": {
     "placeholders": {
       "star": {
@@ -577,7 +578,7 @@
       }
     }
   },
-  "timelineNowSinceCrossPool": "{n, plural, one{משיכה אחת מאז {star} האחרון בכל הבאנרים} other{{n} משיכות מאז {star} האחרון בכל הבאנרים}}",
+  "timelineNowSinceCrossPool": "{n, plural, one{משיכה אחת מאז ה-{star} האחרון בכל הבאנרים} other{{n} משיכות מאז ה-{star} האחרון בכל הבאנרים}}",
   "@timelineNowSinceCrossPool": {
     "placeholders": {
       "star": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "פעולה זו תנקה את כל מטמון תמונות הפריטים המקומי ותוריד מחדש את סמלי הדמויות. תמונות מפורטות יורדו לפי הצורך בפעם הבאה שתפתחו את פרטי הפריט. בהתאם למספר הפריטים, זה עשוי לקחת כמה דקות ולצרוך נפח גלישה.",
+  "confirmRefetchItemImagesBody": "פעולה זו תנקה את כל מטמון תמונות הפריטים המקומי ותוריד מחדש את סמלי הפריטים. תמונות מפורטות יורדו לפי הצורך בפעם הבאה שתפתחו את פרטי הפריט. בהתאם למספר הפריטים, זה עשוי לקחת כמה דקות ולצרוך נפח גלישה.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -929,7 +930,7 @@
     }
   },
   "bannerTopRarityCountTitle": "מספר הפריטים בנדירות הגבוהה ביותר בכל באנר",
-  "bannerTopRarityPullsSinceLast": "{n, plural, one{משיכה אחת מאז {star} האחרון} other{{n} משיכות מאז {star} האחרון}}",
+  "bannerTopRarityPullsSinceLast": "{n, plural, one{משיכה אחת מאז ה-{star} האחרון} other{{n} משיכות מאז ה-{star} האחרון}}",
   "@bannerTopRarityPullsSinceLast": {
     "placeholders": {
       "star": {
@@ -1178,7 +1179,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "האפליקציה משתמשת בניפוי באגים אלחוטי המובנה כדי לקרוא את כתובת ה-URL המוצגת בדף Revelation Records של המשחק, ומשתמשת בה כדי להשיג את הרשומות שלכם.",
+  "setupWhyBody": "האפליקציה משתמשת בניפוי הבאגים האלחוטי המובנה כדי לקרוא את כתובת ה-URL המוצגת בדף Revelation Records של המשחק, ומשתמשת בה כדי להשיג את הרשומות שלכם.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1246,23 +1247,23 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepOverlay": "3. הפעלת התראות במשחק",
+  "setupStepOverlay": "3. הפעלת הנחיות במשחק",
   "@setupStepOverlay": {
     "description": "Pairing guide step 3 title (in-game prompts)"
   },
-  "setupStepOverlayDone": "3. התראות במשחק מופעלות",
+  "setupStepOverlayDone": "3. הנחיות במשחק מופעלות",
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlayOff": "3. התראות במשחק כבויות",
+  "setupStepOverlayOff": "3. הנחיות במשחק כבויות",
   "@setupStepOverlayOff": {
     "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
-  "overlayPromptTitle": "הפעלת התראות במשחק",
+  "overlayPromptTitle": "הפעלת הנחיות במשחק",
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "במהלך הלכידה, האפליקציה מציגה מעל המשחק הודעות כמו \"התקבל\", כדי שתדעו מתי אפשר לעבור למאגר הבא. הקישו על \"מעבר להגדרות\", חפשו את האפליקציה ברשימה שתיפתח והפעילו אותה. כשתחזרו לאפליקציה, התהליך יימשך.",
+  "overlayPromptBody": "במהלך הלכידה, האפליקציה מציגה מעל המשחק הודעות כמו \"התקבל\", כדי שתדעו מתי אפשר לעבור לבאנר הבא. הקישו על \"מעבר להגדרות\", חפשו את האפליקציה ברשימה שתיפתח והפעילו אותה. כשתחזרו לאפליקציה, התהליך יימשך.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1274,7 +1275,7 @@
   "@overlayPromptSkip": {
     "description": "Button that skips turning on in-game prompts"
   },
-  "settingsOverlay": "התראות במשחק",
+  "settingsOverlay": "הנחיות במשחק",
   "@settingsOverlay": {
     "description": "Settings row label: in-game prompts"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "מעכשיו, \"עדכון\" יקרא את היומן אוטומטית. אין צורך בהגדרות נוספות.",
+  "setupDoneBody": "מעכשיו, בלחיצה על \"עדכון\" הלכידה תתבצע אוטומטית. אין צורך בהגדרות נוספות.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1480,26 +1481,26 @@
   "proxyResidueFailed": "השחזור נכשל. הפעילו ניפוי באגים אלחוטי, או אפשרו לאפליקציה הזו גישת root, ונסו שוב.",
   "proxyResidueRestoredNotice": "הלכידה האחרונה לא הסתיימה כראוי, ולכן הגדרת הפרוקסי הוחזרה לערך המקורי.",
   "captureNotifyChannel": "לכידה",
-  "captureNotifyProgress": "לוכד… התקבלו {obtained}/{needed} מאגרים",
-  "captureNotifyHint": "לאחר המעבר לכל מאגר, המתינו להודעה \"התקבל\" לפני המעבר לבא",
-  "captureNotifyAllTitle": "כל המאגרים התקבלו",
+  "captureNotifyProgress": "לוכד… התקבלו {obtained}/{needed} באנרים",
+  "captureNotifyHint": "לאחר המעבר לכל באנר, המתינו להודעה \"התקבל\" לפני המעבר לבא",
+  "captureNotifyAllTitle": "כל הבאנרים התקבלו",
   "captureNotifyAllBody": "אנא חזרו לאפליקציה",
   "capturePoolRead": "התקבל: {pool}. אפשר לעבור לבא",
-  "capturePoolReadAll": "כל המאגרים התקבלו. אנא חזרו לאפליקציה",
+  "capturePoolReadAll": "כל הבאנרים התקבלו. אנא חזרו לאפליקציה",
   "capturePoolReading": "קורא… נא לא לעבור עדיין לבאנר אחר",
   "progressCheckingLogAccess": "מתכוננים ללכידה...",
   "progressLogUnavailableTitle": "לא ניתן ללכוד אוטומטית",
-  "progressOpenGameHintAndroid": "פתחו את Revelation Records ב-Silver Palace והחליפו בזה אחר זה כל מאגר בתפריט הנפתח \"Revelation Type\". לאחר כל החלפה, המתינו להודעה \"התקבל\" או לרטט קצר לפני המעבר לבא.",
+  "progressOpenGameHintAndroid": "פתחו את Revelation Records ב-Silver Palace והחליפו בזה אחר זה כל באנר בתפריט הנפתח \"Revelation Type\". לאחר כל החלפה, המתינו להודעה \"התקבל\" או לרטט קצר לפני המעבר לבא.",
   "progressCaptureNormalPageNote": "המשחק יציג \"דף האינטרנט אינו זמין\". זה תקין. אל תסגרו את ההתראה של האפליקציה עד שהלכידה תסתיים.",
-  "progressCredentialReady": "קישורי המאגרים התקבלו. מתכוננים לאחזר את הרשומות...",
+  "progressCredentialReady": "קישורי הבאנרים התקבלו. מתכוננים לאחזר את הרשומות...",
   "progressLogConnectionLost": "החיבור לניפוי באגים אלחוטי נותק, מתחברים מחדש... אם החיבור לא חוזר, בדקו את חיבור ה-Wi‑Fi.",
-  "progressRestorePendingTitle": "הגדרת ה-proxy של הטלפון לא שוחזרה",
-  "progressRestorePendingBody": "הלכידה הסתיימה, אך לא ניתן היה להחזיר את הגדרת ה-proxy של הטלפון לערכה המקורי. הרשת עדיין עוברת דרך האפליקציה: אפליקציות אחרות יכולות להתחבר לאינטרנט.\n\nוודאו שניפוי הבאגים האלחוטי עדיין פועל (או שהרשאת root עדיין בתוקף) ולחצו על \"ניסיון חוזר לשחזור\". אם זה עדיין לא עובד, לחצו על \"סגירה\": האפליקציה תנסה שוב כשהיא תיסגר ותבדוק שוב בפעם הבאה שתפתחו אותה.",
+  "progressRestorePendingTitle": "הגדרת הפרוקסי של הטלפון לא שוחזרה",
+  "progressRestorePendingBody": "הלכידה הסתיימה, אך לא ניתן היה להחזיר את הגדרת הפרוקסי של הטלפון לערכה המקורי. הרשת עדיין עוברת דרך האפליקציה: אפליקציות אחרות יכולות להתחבר לאינטרנט.\n\nוודאו שניפוי הבאגים האלחוטי עדיין פועל (או שהרשאת root עדיין בתוקף) ולחצו על \"ניסיון חוזר לשחזור\". אם זה עדיין לא עובד, לחצו על \"סגירה\": האפליקציה תנסה שוב כשהיא תיסגר ותבדוק שוב בפעם הבאה שתפתחו אותה.",
   "progressRestoreRetry": "ניסיון חוזר לשחזור",
   "progressRestoreRetryFailed": "השחזור עדיין נכשל. וודאו שניפוי הבאגים האלחוטי עדיין פועל (או שהרשאת root עדיין בתוקף) ונסו שוב, או לחצו על \"סגירה\".",
-  "logUnavailableNotPaired": "הלכידה האוטומטית עדיין לא הוגדרה. לאחר הגדרה חד-פעמית, כל עדכון ילכד אוטומטית.",
+  "logUnavailableNotPaired": "הלכידה האוטומטית עדיין לא הוגדרה. לאחר הגדרה חד-פעמית, הלכידה תתבצע אוטומטית בכל עדכון.",
   "logUnavailableNoWifi": "ניפוי באגים אלחוטי פועל רק דרך Wi‑Fi. האפליקציה תמשיך אוטומטית לאחר ההתחברות ל-Wi‑Fi.",
-  "logUnavailableAdbFailed": "לא ניתן להתחבר לניפוי הבאגים האלחוטי. ייתכן שהצימוד פג תוקף; בצעו צימוד מחדש.",
+  "logUnavailableAdbFailed": "לא ניתן להתחבר לניפוי הבאגים האלחוטי. ייתכן שתוקף ההתאמה פג; בצעו התאמה מחדש.",
   "logUnavailableUnsupported": "המכשיר הזה לא יכול ללכוד את Revelation Records אוטומטית (נדרש Android 11 ומעלה, או Android 8 ומעלה עם root). לכדו בגרסת המחשב וצפו ברשומות בטלפון דרך סנכרון הענן.",
   "logUnavailableGameNotInstalled": "Silver Palace אינו מותקן במכשיר הזה. לאחר ההתקנה, חזרו לכאן והוא יזוהה אוטומטית.",
   "logRootDeniedHint": "זוהה root, אך לאפליקציה לא ניתנה הרשאת root. כדי ללכוד באמצעות root, אשרו את האפליקציה במנהל ה-root (למשל ברשימת Superuser של Magisk) וחזרו; האפליקציה תנסה שוב אוטומטית.",

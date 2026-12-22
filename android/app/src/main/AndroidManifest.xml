@@ -1,7 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET"/>
-    <!-- 讀取遊戲記錄（子專案 2）：由無線偵錯的 shell 授權給自己，用來自動開關無線偵錯。 -->
+    <!-- 自動擷取：由無線偵錯的 shell 授權給自己，用來自動開關無線偵錯。 -->
     <uses-permission
         android:name="android.permission.WRITE_SECURE_SETTINGS"
         tools:ignore="ProtectedPermissions"/>
@@ -46,7 +46,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity>
-        <!-- 無線偵錯配對期間的前景服務（子專案 2）。 -->
+        <!-- 無線偵錯配對期間的前景服務。 -->
         <service
             android:name=".AdbPairingService"
             android:exported="false"

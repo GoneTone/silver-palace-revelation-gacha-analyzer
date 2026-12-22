@@ -39,6 +39,7 @@ class _ThrowingResolver extends LogAccessResolver {
     LogAccessMethod? preferred,
     bool forceDisableAfterUse = false,
     Future<void>? abort,
+    bool requireGame = true,
   }) async => throw StateError('resolve failed');
 }
 
@@ -55,6 +56,7 @@ class _ReadyResolver extends _ThrowingResolver {
     LogAccessMethod? preferred,
     bool forceDisableAfterUse = false,
     Future<void>? abort,
+    bool requireGame = true,
   }) async => ready;
 }
 

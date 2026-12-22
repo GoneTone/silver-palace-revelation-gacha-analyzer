@@ -7,6 +7,7 @@
 - `master` 已是要發版的 commit
 - Tag 名遵循 semver：`vX.Y.Z` 或 `vX.Y.Z-rc.N`
 - 你有 repo 的 release 建立權限
+- Play Console 上已有這個 App，而且**第一個 AAB 已手動上傳過**（Google Play 的 API 不能替還沒上傳過的套件名稱建立 App，CI 的上傳步驟會失敗）
 
 ## Play Console 一次性申報
 
@@ -42,7 +43,7 @@ Play 會審查申報內容，影片或說明和實際行為對不上會被退回
 
 4. **Publish**
    - 草稿頁面點 **"Publish release"**
-   - GitHub 把 tag 打在 master 當下 tip（含 CI push 的 pubspec bump commit）
+   - GitHub 把 tag 打在草稿釘住的 commit（CI push 的 pubspec bump commit），不受之後推上 master 的 commit 影響
 
 ## 失敗排查
 

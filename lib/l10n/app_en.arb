@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Conversion failed; data unchanged. Check your connection and try again.",
+  "settingsDataLanguageUnifyPartialFailed": "Accounts that failed to convert: {failed}. Their data is unchanged. Check your connection and try again.",
   "settingsDataManagement": "Data management",
   "settingsCloudSync": "Cloud sync",
   "cloudSyncIntro": "Link your Google account to automatically back up Revelation records to your Google Drive and keep multiple devices in sync.",
@@ -462,7 +463,7 @@
   },
   "contributorsTitle": "Contributors",
   "contributorsSubtitle": "Special thanks to the following partners who have contributed to the development of this software!",
-  "contributorsProjectLeader": "Project moderator",
+  "contributorsProjectLeader": "Project lead",
   "contributorsTesters": "Testers",
   "contributorsGithubContributors": "GitHub Contributors",
   "contributorsTranslationReviewer": "Translation proofreaders",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "This will clear all local item image cache and re-download Character icons. Detail images will be downloaded on demand next time you open the item detail. Depending on item count, this may take a few minutes of bandwidth and time.",
+  "confirmRefetchItemImagesBody": "This will clear all local item image cache and re-download item icons. Detail images will be downloaded on demand next time you open the item detail. Depending on item count, this may take a few minutes of bandwidth and time.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "From now on, Update reads the log automatically. No more setup needed.",
+  "setupDoneBody": "From now on, Update captures automatically. No more setup needed.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },

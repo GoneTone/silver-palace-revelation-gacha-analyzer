@@ -25,7 +25,6 @@ ItemImageIndex _indexWith(Map<int, String> kinds) => ItemImageIndex(
       resourceIdForItem(e.key): ItemImageEntry(
         iconUrl: 'u',
         noImage: false,
-        permanentNoImage: false,
         kind: e.value,
       ),
   },
@@ -57,7 +56,6 @@ void main() {
           resourceIdForItem(1211): const ItemImageEntry(
             iconUrl: null,
             noImage: true,
-            permanentNoImage: false,
           ),
         },
       );

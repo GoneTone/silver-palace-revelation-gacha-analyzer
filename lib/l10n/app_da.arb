@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Der kræves et rodcertifikat for at opsnappe. Prøv igen, og vælg “Ja” i Windows-dialogen.",
   "errorCaptureProxy": "Systemproxyen kunne ikke indstilles. Eksportér logs for at se detaljer.",
   "errorCaptureStart": "Opsnapningen kunne ikke startes. Eksportér logs for at se detaljer.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Opdater\" to try again.",
+  "errorCaptureInterrupted": "Opsnapningen stoppede uventet. Tryk på “Opdater” for at prøve igen.",
   "pageOverviewTitle": "Oversigt (alle bannere)",
   "pageOverviewGachaSection": "Revelation-oversigt",
   "pageBannerRecordList": "Postliste",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Konverteringen mislykkedes; data er uændrede. Tjek din forbindelse, og prøv igen.",
+  "settingsDataLanguageUnifyPartialFailed": "Konti, der ikke kunne konverteres: {failed}. Deres data er uændrede. Tjek din forbindelse, og prøv igen.",
   "settingsDataManagement": "Datahåndtering",
   "settingsCloudSync": "Cloudsynkronisering",
   "cloudSyncIntro": "Tilknyt din Google-konto for automatisk at sikkerhedskopiere Revelation-poster til dit Google Drive og holde flere enheder synkroniseret.",
@@ -489,7 +490,7 @@
       }
     }
   },
-  "pityDistance": "{n, plural, =1{1 pull til garanteret} other{{n} pulls til garanteret}}",
+  "pityDistance": "{n, plural, =1{1 pull til garanti} other{{n} pulls til garanti}}",
   "@pityDistance": {
     "placeholders": {
       "n": {
@@ -497,7 +498,7 @@
       }
     }
   },
-  "pityClose": "{n, plural, =1{Tæt på garanteret! 1 pull tilbage} other{Tæt på garanteret! {n} pulls tilbage}}",
+  "pityClose": "{n, plural, =1{Tæt på garanti! 1 pull tilbage} other{Tæt på garanti! {n} pulls tilbage}}",
   "@pityClose": {
     "placeholders": {
       "n": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Dette rydder hele den lokale cache med genstandsbilleder og downloader karakterikoner igen. Detaljebilleder downloades efter behov, næste gang du åbner en genstands detaljer. Afhængigt af antallet af genstande kan det tage et par minutter og bruge en del data.",
+  "confirmRefetchItemImagesBody": "Dette rydder hele den lokale cache med genstandsbilleder og downloader genstandsikoner igen. Detaljebilleder downloades efter behov, næste gang du åbner en genstands detaljer. Afhængigt af antallet af genstande kan det tage et par minutter og bruge en del data.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1170,7 +1171,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Automatisk indfangning",
+  "setupTitle": "Automatisk opsnapning",
   "@setupTitle": {
     "description": "App bar title of the auto capture setup disclosure page"
   },
@@ -1178,7 +1179,7 @@
   "@setupWhyTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhyBody": "Denne app bruger den indbyggede trådløse fejlretning til at læse den URL, der vises på spillets Revelation Records-side, og bruger den til at hente dine optegnelser.",
+  "setupWhyBody": "Denne app bruger den indbyggede trådløse fejlretning til at læse den URL, der vises på spillets Revelation Records-side, og bruger den til at hente dine poster.",
   "@setupWhyBody": {
     "description": "Disclosure page: why the app needs wireless debugging"
   },
@@ -1186,7 +1187,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Opsætter midlertidigt en proxy på din telefon under indfangning; kun forbindelser til Revelation Records-siden blokeres, alt andet videresendes som normalt, og intet dekrypteres\n• Gendanner proxyen og afbryder forbindelsen, så snart indfangningen slutter, og slår trådløs fejlretning fra, hvis det var denne app, der slog den til\n• Giver sig selv tilladelse til at slå trådløs fejlretning til og fra, så du ikke skal konfigurere det igen\n• Du kan til enhver tid fjerne dette under Indstillinger",
+  "setupWhatBody": "• Opsætter midlertidigt en proxy på din telefon under opsnapning; kun forbindelser til Revelation Records-siden blokeres, alt andet videresendes som normalt, og intet dekrypteres\n• Gendanner proxyen og afbryder forbindelsen, så snart opsnapningen slutter, og slår trådløs fejlretning fra, hvis det var denne app, der slog den til\n• Giver sig selv tilladelse til at slå trådløs fejlretning til og fra, så du ikke skal konfigurere det igen\n• Du kan til enhver tid fjerne dette under Indstillinger",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Under indfangning viser appen beskeder som \"hentet\" oven på spillet, så du ved, hvornår du kan skifte til næste pulje. Tryk på \"Gå til indstillinger\", find appen på listen, der åbnes, og slå den til. Når du vender tilbage til appen, fortsætter den.",
+  "overlayPromptBody": "Under opsnapning viser appen beskeder som \"hentet\" oven på spillet, så du ved, hvornår du kan skifte til næste pulje. Tryk på \"Gå til indstillinger\", find appen på listen, der åbnes, og slå den til. Når du vender tilbage til appen, fortsætter den.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Fra nu af læser Opdater loggen automatisk. Der kræves ikke mere opsætning.",
+  "setupDoneBody": "Fra nu af sker opsnapningen automatisk, når du trykker på Opdater. Der kræves ikke mere opsætning.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1377,11 +1378,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Automatisk indfangning",
+  "settingsLogAccess": "Automatisk opsnapning",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Indfangningsmetode",
+  "settingsLogAccessMethod": "Opsnapningsmetode",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1473,34 +1474,34 @@
   "dialogOpenTitle": "Åbn",
   "actionSave": "Gem",
   "settingsLogsShare": "Del logs",
-  "proxyResidueTitle": "Den sidste optagelse blev ikke afsluttet korrekt",
-  "proxyResidueBody": "Telefonens proxyindstilling er ikke blevet gendannet, så andre apps kan muligvis ikke oprette forbindelse. „Gendan“ ændrer den tilbage til den oprindelige værdi via root eller trådløs fejlfinding.",
+  "proxyResidueTitle": "Den sidste opsnapning blev ikke afsluttet korrekt",
+  "proxyResidueBody": "Telefonens proxyindstilling er ikke blevet gendannet, så andre apps kan muligvis ikke oprette forbindelse. “Gendan” ændrer den tilbage til den oprindelige værdi via root eller trådløs fejlretning.",
   "proxyResidueRestore": "Gendan",
   "proxyResidueLater": "Senere",
-  "proxyResidueFailed": "Kunne ikke gendanne. Slå trådløs fejlfinding til, eller giv denne app root-adgang, og prøv igen.",
-  "proxyResidueRestoredNotice": "Den sidste optagelse blev ikke afsluttet korrekt, så proxyindstillingen er sat tilbage til den oprindelige værdi.",
-  "captureNotifyChannel": "Optagelse",
-  "captureNotifyProgress": "Optager… {obtained}/{needed} puljer hentet",
+  "proxyResidueFailed": "Kunne ikke gendanne. Slå trådløs fejlretning til, eller giv denne app root-adgang, og prøv igen.",
+  "proxyResidueRestoredNotice": "Den sidste opsnapning blev ikke afsluttet korrekt, så proxyindstillingen er sat tilbage til den oprindelige værdi.",
+  "captureNotifyChannel": "Opsnapning",
+  "captureNotifyProgress": "Opsnapper… {obtained}/{needed} puljer hentet",
   "captureNotifyHint": "Efter skift til hver pulje skal du vente på beskeden \"hentet\", før du skifter til den næste",
   "captureNotifyAllTitle": "Alle puljer hentet",
   "captureNotifyAllBody": "Gå tilbage til appen",
   "capturePoolRead": "Hentet: {pool}. Du kan skifte til den næste",
   "capturePoolReadAll": "Alle puljer hentet. Gå tilbage til appen",
-  "capturePoolReading": "Læser… skift ikke banner endnu",
+  "capturePoolReading": "Læser… skift ikke pulje endnu",
   "progressCheckingLogAccess": "Gør klar til opsnapning...",
   "progressLogUnavailableTitle": "Kan ikke opsnappe automatisk",
   "progressOpenGameHintAndroid": "Åbn Revelation Records i Silver Palace, og skift gennem hver pulje i rullemenuen “Revelation Type” én ad gangen. Vent efter hvert skift på beskeden “hentet” eller en kort vibration, før du skifter til den næste.",
   "progressCaptureNormalPageNote": "Spillet viser “Websiden er ikke tilgængelig”. Det er normalt. Luk ikke denne apps notifikation, før opsnapningen er færdig.",
-  "progressCredentialReady": "Linkene til puljerne er hentet. Gør klar til at hente optegnelser...",
-  "progressLogConnectionLost": "Forbindelsen til trådløs fejlfinding blev afbrudt, opretter forbindelse igen... Hvis den ikke vender tilbage, så tjek din Wi‑Fi-forbindelse.",
+  "progressCredentialReady": "Linkene til puljerne er hentet. Gør klar til at hente poster...",
+  "progressLogConnectionLost": "Forbindelsen til trådløs fejlretning blev afbrudt, opretter forbindelse igen... Hvis den ikke vender tilbage, så tjek din Wi‑Fi-forbindelse.",
   "progressRestorePendingTitle": "Telefonens proxy er ikke blevet gendannet",
-  "progressRestorePendingBody": "Opsnapningen er slut, men telefonens proxyindstilling kunne ikke sættes tilbage. Netværket går stadig gennem denne app: andre apps kan stadig komme online.\n\nSørg for, at trådløs fejlfinding stadig er slået til (eller at root-adgang stadig er givet), og tryk derefter på “Prøv gendannelse igen”. Hvis det stadig ikke virker, kan du trykke på “Luk”: appen prøver igen, når den lukker, og tjekker igen, næste gang du åbner den.",
+  "progressRestorePendingBody": "Opsnapningen er slut, men telefonens proxyindstilling kunne ikke sættes tilbage. Netværket går stadig gennem denne app: andre apps kan stadig komme online.\n\nSørg for, at trådløs fejlretning stadig er slået til (eller at root-adgang stadig er givet), og tryk derefter på “Prøv gendannelse igen”. Hvis det stadig ikke virker, kan du trykke på “Luk”: appen prøver igen, når den lukker, og tjekker igen, næste gang du åbner den.",
   "progressRestoreRetry": "Prøv gendannelse igen",
-  "progressRestoreRetryFailed": "Kunne stadig ikke gendanne. Sørg for, at trådløs fejlfinding stadig er slået til (eller at root-adgangen stadig er givet), og prøv igen, eller tryk på “Luk”.",
-  "logUnavailableNotPaired": "Automatisk opsnapning er ikke sat op endnu. Efter en engangsopsætning opsnappes hver opdatering automatisk.",
-  "logUnavailableNoWifi": "Trådløs fejlfinding virker kun på Wi‑Fi. Appen fortsætter automatisk, når du har forbindelse til Wi‑Fi.",
-  "logUnavailableAdbFailed": "Kunne ikke oprette forbindelse til trådløs fejlfinding. Parringen kan være udløbet; par igen.",
-  "logUnavailableUnsupported": "Denne enhed kan ikke opsnappe Revelation Records automatisk (kræver Android 11 eller nyere, eller Android 8 eller nyere med root). Opsnap i computerversionen, og se optegnelserne på din telefon via cloud-synkronisering.",
+  "progressRestoreRetryFailed": "Kunne stadig ikke gendanne. Sørg for, at trådløs fejlretning stadig er slået til (eller at root-adgangen stadig er givet), og prøv igen, eller tryk på “Luk”.",
+  "logUnavailableNotPaired": "Automatisk opsnapning er ikke sat op endnu. Efter en engangsopsætning sker opsnapningen automatisk ved hver opdatering.",
+  "logUnavailableNoWifi": "Trådløs fejlretning virker kun på Wi‑Fi. Appen fortsætter automatisk, når du har forbindelse til Wi‑Fi.",
+  "logUnavailableAdbFailed": "Kunne ikke oprette forbindelse til trådløs fejlretning. Parringen kan være udløbet; par igen.",
+  "logUnavailableUnsupported": "Denne enhed kan ikke opsnappe Revelation Records automatisk (kræver Android 11 eller nyere, eller Android 8 eller nyere med root). Opsnap i computerversionen, og se posterne på din telefon via cloud-synkronisering.",
   "logUnavailableGameNotInstalled": "Silver Palace er ikke installeret på denne enhed. Når det er installeret, så vend tilbage hertil, så registreres det automatisk.",
   "logRootDeniedHint": "Root blev fundet, men denne app har ikke fået root-adgang. For at opsnappe med root skal du tillade appen i din root-manager (f.eks. Magisks Superuser-liste) og derefter vende tilbage; appen prøver automatisk igen.",
   "actionOpenGame": "Åbn Silver Palace",

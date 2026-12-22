@@ -86,22 +86,32 @@ class _AndroidLogWaitBodyState extends ConsumerState<AndroidLogWaitBody> {
   Future<void> _openSetup() async {
     final nav = Navigator.of(context, rootNavigator: true);
     final container = ProviderScope.containerOf(context);
-    await ref.read(gachaRepositoryProvider.notifier).cancelCapture();
+    final repo = ref.read(gachaRepositoryProvider.notifier);
+    await repo.cancelCapture();
     await _untilIdle(container);
+    // 第一輪已抓過資料時，取消後會停在結果畫面；玩家要的是設定頁，直接收掉。
+    // 等到逾時還在存檔或補圖時不能清，否則下一次進度會再開一個視窗蓋住設定頁。
+    if (_isIdle(container.read(gachaRepositoryProvider).progress)) {
+      repo.clearProgress();
+    }
     // 等待對話框是在 progress 變成 null 時由它自己的 listener 關閉，晚一個事件迴圈再推頁面，
     // 以免被它的 popUntil 一起關掉。
     await Future<void>.delayed(Duration.zero);
     if (nav.mounted) unawaited(openLogAccessSetup(nav.context));
   }
 
+  /// 更新是否已結束（沒有進度，或停在完成／失敗的結果）。
+  static bool _isIdle(UpdateProgress? p) =>
+      p == null || p is UpdateCompleted || p is UpdateFailed;
+
   /// 等到沒有進行中的更新（最多 5 秒）。
   static Future<void> _untilIdle(ProviderContainer container) async {
-    if (container.read(gachaRepositoryProvider).progress == null) return;
+    if (_isIdle(container.read(gachaRepositoryProvider).progress)) return;
     final idle = Completer<void>();
     final sub = container.listen(
       gachaRepositoryProvider.select((s) => s.progress),
       (_, next) {
-        if (next == null && !idle.isCompleted) idle.complete();
+        if (_isIdle(next) && !idle.isCompleted) idle.complete();
       },
     );
     try {

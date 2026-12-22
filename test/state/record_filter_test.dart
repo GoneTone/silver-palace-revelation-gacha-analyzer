@@ -4,6 +4,23 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/gacha_filter.da
 import 'package:silver_palace_revelation_gacha_analyzer/state/record_filter.dart';
 
 void main() {
+  test('withAvailableItemTypes：清單裡沒有的類型視為不限，其餘條件不變', () {
+    const s = RecordFilterState(
+      filter: RecordFilter(
+        rarity: RarityFilter.fiveStar,
+        itemType: 'kind:character',
+        query: 'a',
+      ),
+      sort: TableSort(column: SortColumn.time, direction: SortDirection.asc),
+    );
+    expect(identical(s.withAvailableItemTypes(['kind:character']), s), isTrue);
+    final cleared = s.withAvailableItemTypes(['kind:weapon']);
+    expect(cleared.filter.itemType, isNull);
+    expect(cleared.filter.rarity, RarityFilter.fiveStar);
+    expect(cleared.filter.query, 'a');
+    expect(cleared.sort, s.sort);
+  });
+
   test('預設值為空篩選 + sort=null', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);

@@ -152,7 +152,6 @@ void main() {
               resourceId: syntheticResourceIdForName('X'),
               iconUrl: '',
               noImage: true,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -168,7 +167,6 @@ void main() {
               resourceId: syntheticResourceIdForName('X'),
               iconUrl: 'https://cdn.example.com/x_icon.png',
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -185,7 +183,6 @@ void main() {
               resourceId: syntheticResourceIdForName('X'),
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -241,7 +238,6 @@ void main() {
               resourceId: syntheticResourceIdForName('X'),
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -311,7 +307,6 @@ void main() {
           resourceId: syntheticResourceIdForName('LongIntro'),
           iconUrl: iconUrl,
           noImage: false,
-          permanentNoImage: false,
           sourceId: 11051501,
           kind: kItemKindCharacter,
         );
@@ -363,7 +358,6 @@ void main() {
               resourceId: syntheticResourceIdForName('WeaponX'),
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -397,7 +391,6 @@ void main() {
               resourceId: syntheticResourceIdForName('Char'),
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -461,7 +454,6 @@ void main() {
               resourceId: resourceId,
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kind,
             );
@@ -804,7 +796,6 @@ void main() {
               resourceId: syntheticResourceIdForName('Char'),
               iconUrl: 'https://cdn.example.com/c_icon.png',
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
             );
       });
@@ -844,7 +835,6 @@ void main() {
               resourceId: syntheticResourceIdForName('Char'),
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -1033,7 +1023,6 @@ void main() {
           resourceId: syntheticResourceIdForName('NameX'),
           iconUrl: 'https://x/i.png',
           noImage: false,
-          permanentNoImage: false,
           sourceId: 11051501,
           kind: kItemKindCharacter,
         );
@@ -1096,7 +1085,6 @@ void main() {
               resourceId: syntheticResourceIdForName('X'),
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -1201,7 +1189,6 @@ void main() {
                 resourceId: syntheticResourceIdForName('Char'),
                 iconUrl: iconUrl,
                 noImage: false,
-                permanentNoImage: false,
                 sourceId: 11051501,
                 kind: kItemKindCharacter,
               );
@@ -1261,7 +1248,6 @@ void main() {
               resourceId: syntheticResourceIdForName('Char'),
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );
@@ -1362,7 +1348,6 @@ void main() {
           resourceId: syntheticResourceIdForName(name),
           iconUrl: iconUrl,
           noImage: false,
-          permanentNoImage: false,
           sourceId: 11051501,
           kind: kItemKindCharacter,
         );
@@ -1588,7 +1573,6 @@ void main() {
                 resourceId: syntheticResourceIdForName('WeaponX'),
                 iconUrl: iconUrl,
                 noImage: false,
-                permanentNoImage: false,
                 sourceId: 11051501,
                 kind: kItemKindCharacter,
               );
@@ -2057,7 +2041,6 @@ void main() {
                 resourceId: syntheticResourceIdForName('Weapon'),
                 iconUrl: iconUrl,
                 noImage: false,
-                permanentNoImage: false,
                 sourceId: 11051501,
                 kind: kItemKindCharacter,
               );
@@ -2320,7 +2303,6 @@ void main() {
               resourceId: syntheticResourceIdForName('WeaponX'),
               iconUrl: iconUrl,
               noImage: false,
-              permanentNoImage: false,
               sourceId: 11051501,
               kind: kItemKindCharacter,
             );

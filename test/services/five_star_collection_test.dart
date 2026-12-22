@@ -127,7 +127,6 @@ void main() {
           r.resourceId: const ItemImageEntry(
             iconUrl: null,
             noImage: false,
-            permanentNoImage: false,
             sourceId: 11051501,
           ),
       },

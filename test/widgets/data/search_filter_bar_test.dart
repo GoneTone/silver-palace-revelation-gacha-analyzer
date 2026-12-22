@@ -17,6 +17,52 @@ Widget _wrap(Widget child) => MaterialApp(
 );
 
 void main() {
+  testWidgets('clearing cancels text that has not been applied yet', (
+    tester,
+  ) async {
+    final applied = <RecordFilter>[];
+    await tester.pumpWidget(
+      _wrap(
+        SearchFilterBar(
+          state: const RecordFilterState(
+            filter: RecordFilter(rarity: RarityFilter.fiveStar),
+            sort: null,
+          ),
+          availableItemTypes: const [],
+          onFilterChanged: applied.add,
+          onClear: () {},
+        ),
+      ),
+    );
+    await tester.enterText(find.byType(TextField), 'abc');
+    await tester.tap(find.widgetWithIcon(TextButton, Icons.clear));
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(applied, isEmpty);
+    expect(find.text('abc'), findsNothing);
+  });
+
+  testWidgets('a rebuild while typing keeps the typed text', (tester) async {
+    final applied = <RecordFilter>[];
+    Widget bar(RarityFilter rarity) => _wrap(
+      SearchFilterBar(
+        state: RecordFilterState(
+          filter: RecordFilter(rarity: rarity),
+          sort: null,
+        ),
+        availableItemTypes: const [],
+        onFilterChanged: applied.add,
+        onClear: () {},
+      ),
+    );
+    await tester.pumpWidget(bar(RarityFilter.all));
+    await tester.enterText(find.byType(TextField), 'abc');
+    await tester.pumpWidget(bar(RarityFilter.fiveStar));
+    expect(find.text('abc'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(applied.single.query, 'abc');
+    expect(applied.single.rarity, RarityFilter.fiveStar);
+  });
+
   testWidgets('clear button hidden when no active filter', (tester) async {
     await tester.pumpWidget(
       _wrap(

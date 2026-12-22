@@ -198,10 +198,12 @@ class LogAccessResolver {
   ///
   /// [abort] 完成時（玩家取消或按完成）結束 root 授權等待，之後的方式都不再嘗試。
   /// Android 8 以下一律不支援。讀取方式之前先找白銀之城：沒裝就不跳 root 授權或打開無線偵錯；查詢失敗不能當成沒裝，照常判斷。
+  /// 還原代理殘留不需要遊戲，[requireGame] 傳 false 就不會因為沒裝而停下。
   Future<LogAccessOutcome> resolve({
     LogAccessMethod? preferred,
     bool forceDisableAfterUse = false,
     Future<void>? abort,
+    bool requireGame = true,
   }) async {
     final sdk = await platform.sdkInt();
     if (sdk < _minCaptureSdk) {
@@ -226,12 +228,14 @@ class LogAccessResolver {
         _log.warning('game detection failed, resolving without a game');
       } else {
         _log.info('games installed=${games.join(',')}');
-        if (games.isEmpty) {
+        if (games.isEmpty && requireGame) {
           return const LogAccessBlocked(LogAccessUnavailable.gameNotInstalled);
         }
       }
       return await _resolve(
-        game: games == null ? null : sortSilverPalacePackages(games).first,
+        game: games == null
+            ? null
+            : sortSilverPalacePackages(games).firstOrNull,
         preferred: preferred,
         forceDisableAfterUse: forceDisableAfterUse,
         isAborted: () => aborted,

@@ -23,7 +23,6 @@ ItemImageIndex _idx(Map<int, String> kinds) => ItemImageIndex(
       resourceIdForItem(e.key): ItemImageEntry(
         iconUrl: 'u',
         noImage: false,
-        permanentNoImage: false,
         kind: e.value,
       ),
   },

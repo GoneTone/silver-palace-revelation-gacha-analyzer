@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "É preciso um certificado raiz para capturar. Tente de novo e escolha \"Sim\" no aviso do Windows.",
   "errorCaptureProxy": "Não foi possível configurar o proxy do sistema. Exporte os logs para ver os detalhes.",
   "errorCaptureStart": "Não foi possível iniciar a captura. Exporte os logs para ver os detalhes.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Atualizar\" to try again.",
+  "errorCaptureInterrupted": "A captura parou inesperadamente. Clique em \"Atualizar\" para tentar de novo.",
   "pageOverviewTitle": "Visão geral (todos os banners)",
   "pageOverviewGachaSection": "Visão geral das Revelações",
   "pageBannerRecordList": "Lista de registros",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "A conversão falhou; os dados não foram alterados. Verifique sua conexão e tente de novo.",
+  "settingsDataLanguageUnifyPartialFailed": "Contas que não foi possível converter: {failed}. Os dados delas não foram alterados. Verifique sua conexão e tente de novo.",
   "settingsDataManagement": "Gerenciamento de dados",
   "settingsCloudSync": "Sincronização na nuvem",
   "cloudSyncIntro": "Vincule sua Conta do Google para fazer backup automático dos registros de Revelação no seu Google Drive e manter vários dispositivos sincronizados.",
@@ -577,7 +578,7 @@
       }
     }
   },
-  "timelineNowSinceCrossPool": "{n, plural, =1{{n} tiro desde o último {star} entre banners} other{{n} tiros desde o último {star} entre banners}}",
+  "timelineNowSinceCrossPool": "{n, plural, =1{{n} tiro desde o último {star}, somando todos os banners} other{{n} tiros desde o último {star}, somando todos os banners}}",
   "@timelineNowSinceCrossPool": {
     "placeholders": {
       "star": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Todo o cache local de imagens de itens será apagado e os ícones dos Personagens serão baixados de novo. As imagens de detalhes serão baixadas quando você abrir os detalhes do item. Dependendo da quantidade de itens, isso pode levar alguns minutos e consumir dados.",
+  "confirmRefetchItemImagesBody": "Todo o cache local de imagens de itens será apagado e os ícones dos itens serão baixados de novo. As imagens de detalhes serão baixadas quando você abrir os detalhes do item. Dependendo da quantidade de itens, isso pode levar alguns minutos e consumir dados.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "A partir de agora, Atualizar lê o log automaticamente. Nenhuma configuração extra é necessária.",
+  "setupDoneBody": "A partir de agora, \"Atualizar\" faz a captura automaticamente. Nenhuma configuração extra é necessária.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1474,10 +1475,10 @@
   "actionSave": "Salvar",
   "settingsLogsShare": "Compartilhar logs",
   "proxyResidueTitle": "A última captura não terminou corretamente",
-  "proxyResidueBody": "A configuração de proxy do celular não foi restaurada, então outros apps podem não conseguir se conectar. «Restaurar» a devolve ao valor original usando root ou a depuração sem fio.",
+  "proxyResidueBody": "A configuração de proxy do celular não foi restaurada, então outros apps podem não conseguir se conectar. \"Restaurar\" a devolve ao valor original usando root ou a depuração por Wi‑Fi.",
   "proxyResidueRestore": "Restaurar",
   "proxyResidueLater": "Depois",
-  "proxyResidueFailed": "Não foi possível restaurar. Ative a depuração sem fio ou permita que este app use root e tente de novo.",
+  "proxyResidueFailed": "Não foi possível restaurar. Ative a depuração por Wi‑Fi ou permita que este app use root e tente de novo.",
   "proxyResidueRestoredNotice": "A última captura não terminou corretamente, então a configuração de proxy voltou ao valor original.",
   "captureNotifyChannel": "Captura",
   "captureNotifyProgress": "Capturando… {obtained}/{needed} banners obtidos",
@@ -1489,17 +1490,17 @@
   "capturePoolReading": "Lendo… não troque de banner ainda",
   "progressCheckingLogAccess": "Preparando a captura...",
   "progressLogUnavailableTitle": "Não é possível capturar automaticamente",
-  "progressOpenGameHintAndroid": "Abra o Histórico de Revelações em Palácio de Prata e troque, uma a uma, cada bandeira do menu \"Tipo da Revelação\". Depois de cada troca, aguarde o aviso de \"obtido\" ou uma vibração curta antes de passar para a próxima.",
+  "progressOpenGameHintAndroid": "Abra o Histórico de Revelações em Palácio de Prata e selecione, um a um, cada banner do menu \"Tipo da Revelação\". Depois de cada troca, aguarde o aviso de \"obtido\" ou uma vibração curta antes de passar para o próximo.",
   "progressCaptureNormalPageNote": "O jogo vai mostrar \"Página da Web não disponível\". Isso é normal. Não feche a notificação deste app até a captura terminar.",
-  "progressCredentialReady": "Links das bandeiras obtidos. Preparando a busca dos registros...",
-  "progressLogConnectionLost": "A conexão com a depuração sem fio caiu, reconectando... Se não voltar, verifique sua conexão Wi‑Fi.",
+  "progressCredentialReady": "Links dos banners obtidos. Preparando a busca dos registros...",
+  "progressLogConnectionLost": "A conexão com a depuração por Wi‑Fi caiu, reconectando... Se não voltar, verifique sua conexão Wi‑Fi.",
   "progressRestorePendingTitle": "O proxy do celular não foi restaurado",
-  "progressRestorePendingBody": "A captura terminou, mas não foi possível devolver a configuração de proxy do celular ao valor original. A rede continua passando por este app: os outros apps continuam online.\n\nConfirme que a depuração sem fio continua ativada (ou que o acesso root continua concedido) e toque em \"Tentar restaurar de novo\". Se ainda não funcionar, toque em \"Fechar\": o app tenta de novo ao ser encerrado e verifica de novo na próxima vez que você abri-lo.",
+  "progressRestorePendingBody": "A captura terminou, mas não foi possível devolver a configuração de proxy do celular ao valor original. A rede continua passando por este app: os outros apps continuam online.\n\nConfirme que a depuração por Wi‑Fi continua ativada (ou que o acesso root continua concedido) e toque em \"Tentar restaurar de novo\". Se ainda não funcionar, toque em \"Fechar\": o app tenta de novo ao ser encerrado e verifica de novo na próxima vez que você o abrir.",
   "progressRestoreRetry": "Tentar restaurar de novo",
-  "progressRestoreRetryFailed": "Ainda não foi possível restaurar. Confirme que a depuração sem fio continua ativada (ou que o acesso root continua concedido) e tente de novo, ou toque em \"Fechar\".",
-  "logUnavailableNotPaired": "A captura automática ainda não foi configurada. Depois de uma configuração única, cada atualização é capturada automaticamente.",
-  "logUnavailableNoWifi": "A depuração sem fio só funciona com Wi‑Fi. O app continua automaticamente quando você se conectar a Wi‑Fi.",
-  "logUnavailableAdbFailed": "Não foi possível conectar à depuração sem fio. O pareamento pode ter expirado; pareie de novo.",
+  "progressRestoreRetryFailed": "Ainda não foi possível restaurar. Confirme que a depuração por Wi‑Fi continua ativada (ou que o acesso root continua concedido) e tente de novo, ou toque em \"Fechar\".",
+  "logUnavailableNotPaired": "A captura automática ainda não foi configurada. Depois de uma configuração única, a captura será automática a cada atualização.",
+  "logUnavailableNoWifi": "A depuração por Wi‑Fi só funciona com o Wi‑Fi conectado. O app continua automaticamente quando você se conectar a uma rede Wi‑Fi.",
+  "logUnavailableAdbFailed": "Não foi possível conectar à depuração por Wi‑Fi. O pareamento pode ter expirado; pareie de novo.",
   "logUnavailableUnsupported": "Este dispositivo não consegue capturar o Histórico de Revelações automaticamente (requer Android 11 ou superior, ou Android 8 ou superior com root). Capture na versão para computador e veja os registros no celular pela sincronização na nuvem.",
   "logUnavailableGameNotInstalled": "Palácio de Prata não está instalado neste dispositivo. Depois de instalar, volte aqui e ele será detectado automaticamente.",
   "logRootDeniedHint": "Root foi detectado, mas este app não tem acesso root. Para capturar com root, autorize o app no seu gerenciador de root (por exemplo, a lista Superusuário do Magisk) e volte; o app tenta de novo automaticamente.",

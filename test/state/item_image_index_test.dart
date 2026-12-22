@@ -72,7 +72,6 @@ void main() {
           resourceId: 111,
           iconUrl: 'https://x/111.png',
           noImage: false,
-          permanentNoImage: false,
         );
     seeder.dispose();
 
@@ -91,7 +90,6 @@ void main() {
           resourceId: 222,
           iconUrl: 'https://x/222.png',
           noImage: false,
-          permanentNoImage: false,
         );
     await Future<void>.delayed(Duration.zero);
     gated.gate.complete();
@@ -113,7 +111,6 @@ void main() {
       resourceId: 1211,
       iconUrl: 'https://x/card.png',
       noImage: false,
-      permanentNoImage: false,
     );
     final before = container.read(itemImageIndexProvider);
     notifier.bumpCacheRevision();
@@ -131,7 +128,6 @@ void main() {
           resourceId: i,
           iconUrl: 'https://x/$i.png',
           noImage: false,
-          permanentNoImage: false,
         ),
       ),
     );
@@ -148,7 +144,6 @@ void main() {
       resourceId: 1503,
       iconUrl: 'https://x/role.webp',
       noImage: false,
-      permanentNoImage: false,
     );
     await notifier.mergeItemDetail(
       resourceId: 1503,
@@ -171,34 +166,15 @@ void main() {
       resourceId: 21010024,
       iconUrl: null,
       noImage: true,
-      permanentNoImage: false,
     );
     final e = container.read(itemImageIndexProvider).lookupImage(21010024)!;
     expect(e.noImage, isTrue);
-    expect(e.permanentNoImage, isFalse);
     expect(e.hasIcon, isFalse);
 
     // 確認持久化：reload 後仍為負取
     final reloaded = await ItemImageIndexStorage(tempDir).load();
     final persisted = reloaded.lookupImage(21010024)!;
     expect(persisted.noImage, isTrue);
-    expect(persisted.permanentNoImage, isFalse);
-  });
-
-  test('永久負取：mergeIcon permanentNoImage=true 寫入後標記永久負取', () async {
-    final notifier = container.read(itemImageIndexProvider.notifier);
-    await notifier.mergeIcon(
-      resourceId: 21040084,
-      iconUrl: null,
-      noImage: true,
-      permanentNoImage: true,
-    );
-    final e = container.read(itemImageIndexProvider).lookupImage(21040084)!;
-    expect(e.permanentNoImage, isTrue);
-
-    // 確認持久化
-    final reloaded = await ItemImageIndexStorage(tempDir).load();
-    expect(reloaded.lookupImage(21040084)!.permanentNoImage, isTrue);
   });
 
   test('由負取覆蓋為正取：第二次 mergeIcon 帶 iconUrl 後 hasIcon=true', () async {
@@ -206,12 +182,7 @@ void main() {
     final notifier = container.read(itemImageIndexProvider.notifier);
 
     // 第一次：負取
-    await notifier.mergeIcon(
-      resourceId: rid,
-      iconUrl: null,
-      noImage: true,
-      permanentNoImage: false,
-    );
+    await notifier.mergeIcon(resourceId: rid, iconUrl: null, noImage: true);
     expect(
       container.read(itemImageIndexProvider).lookupImage(rid)!.noImage,
       isTrue,
@@ -222,7 +193,6 @@ void main() {
       resourceId: rid,
       iconUrl: 'https://x/card.png',
       noImage: false,
-      permanentNoImage: false,
     );
     final e = container.read(itemImageIndexProvider).lookupImage(rid)!;
     expect(e.noImage, isFalse);
@@ -268,7 +238,6 @@ void main() {
       resourceId: 1211,
       iconUrl: 'u',
       noImage: false,
-      permanentNoImage: false,
       kind: 'kind:character',
     );
     expect(
@@ -297,15 +266,9 @@ void main() {
       resourceId: 1211,
       iconUrl: 'u',
       noImage: false,
-      permanentNoImage: false,
       kind: 'kind:character',
     );
-    await notifier.mergeIcon(
-      resourceId: 1211,
-      iconUrl: 'u2',
-      noImage: false,
-      permanentNoImage: false,
-    );
+    await notifier.mergeIcon(resourceId: 1211, iconUrl: 'u2', noImage: false);
     expect(
       container.read(itemImageIndexProvider).lookupImage(1211)!.kind,
       'kind:character',
@@ -318,16 +281,10 @@ void main() {
       resourceId: -1501,
       iconUrl: 'u1',
       noImage: false,
-      permanentNoImage: false,
       kind: 'kind:character',
       sourceId: 11051501,
     );
-    await notifier.mergeIcon(
-      resourceId: -1501,
-      iconUrl: 'u2',
-      noImage: false,
-      permanentNoImage: false,
-    );
+    await notifier.mergeIcon(resourceId: -1501, iconUrl: 'u2', noImage: false);
     await notifier.mergeItemDetail(
       resourceId: -1501,
       lang: 'en',
@@ -368,11 +325,7 @@ void main() {
       await storage.save(
         const ItemImageIndex(
           items: {
-            1211: ItemImageEntry(
-              iconUrl: 'https://x/card.png',
-              noImage: false,
-              permanentNoImage: false,
-            ),
+            1211: ItemImageEntry(iconUrl: 'https://x/card.png', noImage: false),
           },
         ),
       );
@@ -405,7 +358,6 @@ void main() {
         resourceId: 1503,
         iconUrl: 'https://x/role.webp',
         noImage: false,
-        permanentNoImage: false,
         kind: 'kind:character',
       );
       await notifier.mergeItemDetail(
@@ -490,11 +442,7 @@ void main() {
     await storage.save(
       const ItemImageIndex(
         items: {
-          1211: ItemImageEntry(
-            iconUrl: 'https://x/card.png',
-            noImage: false,
-            permanentNoImage: false,
-          ),
+          1211: ItemImageEntry(iconUrl: 'https://x/card.png', noImage: false),
         },
       ),
     );

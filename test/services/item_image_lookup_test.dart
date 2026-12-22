@@ -20,7 +20,6 @@ void main() {
           resourceIdForItem(1211): const ItemImageEntry(
             iconUrl: 'https://x/card.png',
             noImage: false,
-            permanentNoImage: false,
           ),
         },
       );
@@ -33,7 +32,6 @@ void main() {
           resourceIdForItem(21010024): const ItemImageEntry(
             iconUrl: null,
             noImage: true,
-            permanentNoImage: false,
           ),
         },
       );

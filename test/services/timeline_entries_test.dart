@@ -55,6 +55,17 @@ void main() {
   });
 
   group('buildTimelineEntriesAcrossBanners', () {
+    test('同一時間的多筆維持同池的抽取順序', () {
+      final t = DateTime(2025, 1, 1);
+      final entries = buildTimelineEntriesAcrossBanners({
+        '1': [
+          for (var i = 0; i < 50; i++)
+            _r(cpt: '1', rank: 5, name: '$i', time: t),
+        ],
+      }, rankFor: (_) => 5);
+      expect(entries.map((e) => e.name), [for (var i = 0; i < 50; i++) '$i']);
+    });
+
     test('merges multiple banners and sorts by time desc', () {
       final banners = {
         '1': [

@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Ett rotcertifikat krävs för avlyssningen. Försök igen och välj ”Ja” i Windows-dialogen.",
   "errorCaptureProxy": "Det gick inte att ställa in systemproxyn. Exportera loggarna för mer information.",
   "errorCaptureStart": "Det gick inte att starta avlyssningen. Exportera loggarna för mer information.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Uppdatera\" to try again.",
+  "errorCaptureInterrupted": "Avlyssningen avbröts oväntat. Tryck på ”Uppdatera” för att försöka igen.",
   "pageOverviewTitle": "Översikt (alla banners)",
   "pageOverviewGachaSection": "Revelation-översikt",
   "pageBannerRecordList": "Postlista",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Konverteringen misslyckades; data har inte ändrats. Kontrollera anslutningen och försök igen.",
+  "settingsDataLanguageUnifyPartialFailed": "Konton som inte kunde konverteras: {failed}. Deras data har inte ändrats. Kontrollera anslutningen och försök igen.",
   "settingsDataManagement": "Datahantering",
   "settingsCloudSync": "Molnsynkronisering",
   "cloudSyncIntro": "Länka ditt Google-konto för att automatiskt säkerhetskopiera Revelation-poster till din Google Drive och hålla flera enheter synkroniserade.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Detta rensar hela den lokala cachen med föremålsbilder och laddar ned karaktärsikoner igen. Detaljbilder laddas ned vid behov nästa gång du öppnar ett föremåls detaljer. Beroende på antalet föremål kan det ta några minuter och förbruka en del data.",
+  "confirmRefetchItemImagesBody": "Detta rensar hela den lokala cachen med föremålsbilder och laddar ned föremålsikoner igen. Detaljbilder laddas ned vid behov nästa gång du öppnar ett föremåls detaljer. Beroende på antalet föremål kan det ta några minuter och förbruka en del data.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1210,11 +1211,11 @@
   "@setupStepDevOptions": {
     "description": "Pairing guide step 1 title"
   },
-  "setupStepDevOptionsBody": "1. Öppna sidan Om i systemets Inställningar (till exempel \"Om telefonen\" eller \"Om surfplattan\")\n2. Leta upp \"Versionsnummer\" och tryck på det 7 gånger\n3. När du ser \"Nu är du en utvecklare\" går du tillbaka till den här appen",
+  "setupStepDevOptionsBody": "1. Öppna sidan Om i systemets Inställningar (till exempel \"Om telefonen\" eller \"Om surfplattan\")\n2. Leta upp \"Version\" (på vissa enheter \"Versionsnummer\") och tryck på det 7 gånger\n3. När du ser \"Nu är du en utvecklare\" går du tillbaka till den här appen",
   "@setupStepDevOptionsBody": {
     "description": "Pairing guide step 1 instructions. Keep the line breaks."
   },
-  "setupDevOptionsUndetected": "Utvecklaralternativ är fortfarande avstängda. Om systemet sa att inget mer behövdes när du tryckte på \"Versionsnummer\" (till exempel \"Du är redan utvecklare\") är huvudreglaget för Utvecklaralternativ avstängt. Öppna Utvecklaralternativ, aktivera reglaget högst upp och gå sedan tillbaka till den här appen.",
+  "setupDevOptionsUndetected": "Utvecklaralternativ är fortfarande avstängda. Om systemet sa att inget mer behövdes när du tryckte på \"Version\" eller \"Versionsnummer\" (till exempel \"Du är redan utvecklare\") är huvudreglaget för Utvecklaralternativ avstängt. Öppna Utvecklaralternativ, aktivera reglaget högst upp och gå sedan tillbaka till den här appen.",
   "@setupDevOptionsUndetected": {
     "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Under inhämtningen visar appen aviseringar som \"hämtad\" ovanpå spelet så att du vet när du kan byta till nästa banner. Tryck på \"Öppna inställningar\", hitta appen i listan som öppnas och aktivera den. När du kommer tillbaka till appen fortsätter det.",
+  "overlayPromptBody": "Under avlyssningen visar appen aviseringar som \"hämtad\" ovanpå spelet så att du vet när du kan byta till nästa banner. Tryck på \"Öppna inställningar\", hitta appen i listan som öppnas och aktivera den. När du kommer tillbaka till appen fortsätter det.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Från och med nu läser Uppdatera loggen automatiskt. Ingen mer konfiguration behövs.",
+  "setupDoneBody": "Från och med nu sker avlyssningen automatiskt när du trycker på Uppdatera. Ingen mer konfiguration behövs.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1425,7 +1426,7 @@
   "@settingsUnpairConfirmTitle": {
     "description": "Confirm dialog title for removing the pairing"
   },
-  "settingsUnpairConfirmBody": "Detta tar bort appens kopplingsnyckel och appens behörighet att slå på och av trådlös felsökning. Du måste parkoppla igen för att använda trådlös felsökning senare.",
+  "settingsUnpairConfirmBody": "Detta tar bort appens parkopplingsnyckel och appens behörighet att slå på och av trådlös felsökning. Du måste parkoppla igen för att använda trådlös felsökning senare.",
   "@settingsUnpairConfirmBody": {
     "description": "Confirm dialog body for removing the pairing"
   },
@@ -1473,14 +1474,14 @@
   "dialogOpenTitle": "Öppna",
   "actionSave": "Spara",
   "settingsLogsShare": "Dela loggar",
-  "proxyResidueTitle": "Den senaste inspelningen avslutades inte korrekt",
+  "proxyResidueTitle": "Den senaste avlyssningen avslutades inte korrekt",
   "proxyResidueBody": "Telefonens proxyinställning har inte återställts, så andra appar kanske inte kan ansluta. ”Återställ” ändrar tillbaka den till det ursprungliga värdet via root eller trådlös felsökning.",
   "proxyResidueRestore": "Återställ",
   "proxyResidueLater": "Senare",
   "proxyResidueFailed": "Det gick inte att återställa. Slå på trådlös felsökning eller ge den här appen root-åtkomst och försök igen.",
-  "proxyResidueRestoredNotice": "Den senaste inspelningen avslutades inte korrekt, så proxyinställningen har återställts till det ursprungliga värdet.",
-  "captureNotifyChannel": "Inspelning",
-  "captureNotifyProgress": "Spelar in… {obtained}/{needed} banners hämtade",
+  "proxyResidueRestoredNotice": "Den senaste avlyssningen avslutades inte korrekt, så proxyinställningen har återställts till det ursprungliga värdet.",
+  "captureNotifyChannel": "Avlyssning",
+  "captureNotifyProgress": "Avlyssnar… {obtained}/{needed} banners hämtade",
   "captureNotifyHint": "När du har bytt till en banner, vänta på meddelandet \"hämtad\" innan du byter till nästa",
   "captureNotifyAllTitle": "Alla banners hämtade",
   "captureNotifyAllBody": "Gå tillbaka till appen",
@@ -1491,13 +1492,13 @@
   "progressLogUnavailableTitle": "Det går inte att avlyssna automatiskt",
   "progressOpenGameHintAndroid": "Öppna Revelation Records i Silver Palace och byt en i taget mellan alla banners i rullgardinsmenyn ”Revelation Type”. Efter varje byte väntar du på meddelandet ”hämtad” eller en kort vibration innan du byter till nästa.",
   "progressCaptureNormalPageNote": "Spelet visar ”Webbsidan är inte tillgänglig”. Det är normalt. Stäng inte den här appens avisering innan avlyssningen är klar.",
-  "progressCredentialReady": "Länkarna till bannersna är hämtade. Förbereder hämtning av poster...",
+  "progressCredentialReady": "Länkarna till alla banners är hämtade. Förbereder hämtning av poster...",
   "progressLogConnectionLost": "Anslutningen till trådlös felsökning bröts, återansluter... Om den inte kommer tillbaka, kontrollera din Wi‑Fi-anslutning.",
   "progressRestorePendingTitle": "Telefonens proxy har inte återställts",
   "progressRestorePendingBody": "Avlyssningen är klar, men telefonens proxyinställning kunde inte återställas. Nätverket går fortfarande via den här appen: andra appar kan fortfarande vara online.\n\nKontrollera att trådlös felsökning fortfarande är på (eller att root-åtkomst fortfarande är beviljad) och tryck på ”Försök återställa igen”. Om det fortfarande inte fungerar trycker du på ”Stäng”: appen försöker igen när den avslutas och kontrollerar igen nästa gång du öppnar den.",
   "progressRestoreRetry": "Försök återställa igen",
   "progressRestoreRetryFailed": "Kunde fortfarande inte återställa. Kontrollera att trådlös felsökning fortfarande är på (eller att root-åtkomsten fortfarande är beviljad) och försök igen, eller tryck på ”Stäng”.",
-  "logUnavailableNotPaired": "Automatisk avlyssning är inte konfigurerad ännu. Efter en engångsinställning avlyssnas varje uppdatering automatiskt.",
+  "logUnavailableNotPaired": "Automatisk avlyssning är inte konfigurerad ännu. Efter en engångsinställning sker avlyssningen automatiskt vid varje uppdatering.",
   "logUnavailableNoWifi": "Trådlös felsökning fungerar bara via Wi‑Fi. Appen fortsätter automatiskt när du är ansluten till Wi‑Fi.",
   "logUnavailableAdbFailed": "Det gick inte att ansluta till trådlös felsökning. Parkopplingen kan ha upphört; parkoppla igen.",
   "logUnavailableUnsupported": "Den här enheten kan inte avlyssna Revelation Records automatiskt (kräver Android 11 eller senare, eller Android 8 eller senare med root). Avlyssna i datorversionen och se posterna på telefonen via molnsynkronisering.",

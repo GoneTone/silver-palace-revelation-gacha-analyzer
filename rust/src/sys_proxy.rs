@@ -116,6 +116,7 @@ fn read_backup_text(path: &Path) -> Option<String> {
 }
 
 /// 讀取備份檔；不存在或格式不符都回 `None`。
+#[cfg(test)]
 fn read_backup(path: &Path) -> Option<ProxyBackup> {
     decode_backup(&read_backup_text(path)?)
 }
@@ -461,8 +462,8 @@ fn read_string(hkey: windows::Win32::System::Registry::HKEY, name: &str) -> Resu
     // - from_raw_parts 的指標對齊需求：u8 對齊 ≤ u16；透過複製至新 Vec<u16> 避免對齊問題。
     let wide_len = buf.len() / 2;
     let mut wide = vec![0u16; wide_len];
-    for (i, chunk) in buf.chunks_exact(2).enumerate() {
-        wide[i] = u16::from_le_bytes([chunk[0], chunk[1]]);
+    for (i, chunk) in buf.as_chunks::<2>().0.iter().enumerate() {
+        wide[i] = u16::from_le_bytes(*chunk);
     }
     // 去除尾部 null 字元
     while wide.last() == Some(&0) {

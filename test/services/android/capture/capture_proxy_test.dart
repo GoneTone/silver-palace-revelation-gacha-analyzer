@@ -117,8 +117,24 @@ class _ResetSocket extends Stream<Uint8List> implements Socket {
     cancelOnError: cancelOnError,
   );
 
+  /// 對方已斷線、收不了資料。
+  final _broken = Completer<void>();
+
+  /// 模擬對方斷線：真實的 socket 之後 `flush` 不會完成，`addStream` 則沒收完來源就提早完成。
+  void breakPipe() => _broken.complete();
+
   @override
   void add(List<int> data) {}
+
+  @override
+  Future<void> flush() => _broken.future;
+
+  @override
+  Future<void> addStream(Stream<List<int>> stream) async {
+    final sub = stream.listen(add);
+    await Future.any([sub.asFuture<void>(), _broken.future]);
+    await sub.cancel();
+  }
 
   @override
   Future<Socket> close() =>
@@ -135,6 +151,32 @@ class _ResetSocket extends Stream<Uint8List> implements Socket {
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+/// 送出後一直卡住的上游，直到 [release]；用來確認代理會等對方收完才繼續讀。
+class _StalledSocket extends _ResetSocket {
+  /// 代理交給這個 socket 的位元組數。
+  int received = 0;
+
+  /// 卡住接收的閘門。
+  final _gate = Completer<void>();
+
+  /// 放行卡住的接收。
+  void release() => _gate.complete();
+
+  @override
+  void add(List<int> data) => received += data.length;
+
+  @override
+  Future<void> flush() => _gate.future;
+
+  @override
+  Future<void> addStream(Stream<List<int>> stream) async {
+    await for (final data in stream) {
+      add(data);
+      await _gate.future;
+    }
+  }
 }
 
 void main() {
@@ -217,6 +259,41 @@ void main() {
     expect(await up.waitFor((t) => t == 'pingmore'), 'pingmore');
     expect(connectCalls, [('login.example.com', 443)]);
     expect(proxy.blockedCount, 0);
+  });
+
+  test('a slow receiver stops the proxy from reading the sender', () async {
+    final slow = _StalledSocket();
+    await proxy.close();
+    proxy = await CaptureProxy.start(connect: (_, _) async => slow);
+    final c = await openClient();
+    c.write('CONNECT login.example.com:443 HTTP/1.1\r\nHost: x\r\n\r\n');
+    await c.waitFor((t) => t.contains('200'));
+    for (var i = 0; i < 10; i++) {
+      c.socket.add(Uint8List(1024 * 1024));
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 300));
+    final whileStalled = slow.received;
+    expect(whileStalled, greaterThan(0));
+    expect(whileStalled, lessThan(1024 * 1024));
+
+    slow.release();
+    await Future.doWhile(() async {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      return slow.received < 10 * 1024 * 1024;
+    }).timeout(const Duration(seconds: 10));
+  });
+
+  test('a receiver that breaks mid-transfer closes the sender too', () async {
+    final broken = _ResetSocket();
+    await proxy.close();
+    proxy = await CaptureProxy.start(connect: (_, _) async => broken);
+    final c = await openClient();
+    c.write('CONNECT login.example.com:443 HTTP/1.1\r\nHost: x\r\n\r\n');
+    await c.waitFor((t) => t.contains('200'));
+    c.write('data');
+    await Future<void>.delayed(const Duration(milliseconds: 100));
+    broken.breakPipe();
+    await c.closed.timeout(const Duration(seconds: 2));
   });
 
   test('spoofed gacha host is tunnelled', () async {

@@ -281,24 +281,32 @@ void main() {
     expect(find.text(l.settingsLogsShare), findsNothing);
   }, variant: windows);
 
-  testWidgets('sharing logs sends wwcga_logs_<stamp>.log as text/plain', (
-    tester,
-  ) async {
-    final l = await pump(tester, android: true);
-    await tester.tap(find.text(l.settingsLogsShare));
-    await tester.pumpAndSettle();
-    expect(shares, hasLength(1));
-    expect(shares.single.name, matches(r'^wwcga_logs_.+\.log$'));
-    expect(shares.single.mime, 'text/plain');
-    expect(utf8.decode(shares.single.bytes), 'fake log bundle');
-  }, variant: android);
+  testWidgets(
+    'sharing logs sends silver_palace_revelation_logs_<stamp>.log as text/plain',
+    (tester) async {
+      final l = await pump(tester, android: true);
+      await tester.tap(find.text(l.settingsLogsShare));
+      await tester.pumpAndSettle();
+      expect(shares, hasLength(1));
+      expect(
+        shares.single.name,
+        matches(r'^silver_palace_revelation_logs_.+\.log$'),
+      );
+      expect(shares.single.mime, 'text/plain');
+      expect(utf8.decode(shares.single.bytes), 'fake log bundle');
+    },
+    variant: android,
+  );
 
   testWidgets('exporting logs saves them as text/plain', (tester) async {
     saveResult = '/document/primary:Download/logs.log';
     final l = await pump(tester, android: true);
     await tester.tap(find.text(l.settingsLogsExport));
     await tester.pumpAndSettle();
-    expect(saves.single.name, matches(r'^wwcga_logs_.+\.log$'));
+    expect(
+      saves.single.name,
+      matches(r'^silver_palace_revelation_logs_.+\.log$'),
+    );
     expect(saves.single.ext, 'log');
     expect(saves.single.mime, 'text/plain');
     expect(find.textContaining('logs.log'), findsOneWidget);

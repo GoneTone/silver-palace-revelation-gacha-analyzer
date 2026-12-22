@@ -286,16 +286,39 @@ class CaptureProxy {
       upstream.destroy();
     }
 
-    sub
-      ..onData(upstream.add)
-      ..onError(fail)
-      ..onDone(() => upstream.close().ignore());
-    upstream.listen(
-      client.add,
-      onError: fail,
-      onDone: () => client.close().ignore(),
-      cancelOnError: true,
+    // 用 addStream 轉送：對方收完才繼續讀，否則下載大檔時整份內容會堆在記憶體裡。
+    void pump(Stream<Uint8List> from, Socket to) {
+      var ended = false;
+      final watched = from.transform(
+        StreamTransformer<Uint8List, Uint8List>.fromHandlers(
+          handleDone: (sink) {
+            ended = true;
+            sink.close();
+          },
+        ),
+      );
+      to.addStream(watched).then((_) {
+        if (ended) {
+          to.close().ignore();
+        } else {
+          // 來源還沒結束 addStream 就完成，代表 [to] 已斷線（不一定有錯誤）；不關掉來源會漏 socket。
+          client.destroy();
+          upstream.destroy();
+        }
+      }, onError: fail);
+    }
+
+    final fromClient = StreamController<Uint8List>(
+      sync: true,
+      onPause: sub.pause,
+      onResume: sub.resume,
     );
+    sub
+      ..onData(fromClient.add)
+      ..onError(fail)
+      ..onDone(fromClient.close);
+    pump(fromClient.stream, upstream);
+    pump(upstream, client);
     sub.resume();
   }
 }

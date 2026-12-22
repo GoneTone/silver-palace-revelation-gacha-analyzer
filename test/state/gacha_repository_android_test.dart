@@ -66,6 +66,7 @@ class _FakeResolver extends LogAccessResolver {
     LogAccessMethod? preferred,
     bool forceDisableAfterUse = false,
     Future<void>? abort,
+    bool requireGame = true,
   }) async {
     aborts.add(abort);
     calls.add((preferred: preferred, force: forceDisableAfterUse));
@@ -799,6 +800,16 @@ void main() {
       androidCapture.retryResults.add(true);
       await c.read(gachaRepositoryProvider.notifier).retryRestore();
       await run;
+    });
+
+    test('an automatic restore leaves the pending screen', () async {
+      final (c, repo, ready, run) = await reachPending();
+      androidCapture.restorePending = false;
+      repo.releaseHeldShells();
+      await run;
+      expect(androidCapture.retries, 0);
+      expect(ready.released, 1);
+      expect(progressOf(c), isA<UpdateCompleted>());
     });
 
     test('retry restore twice runs one attempt', () async {

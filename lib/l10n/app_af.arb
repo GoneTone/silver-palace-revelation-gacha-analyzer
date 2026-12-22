@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "’n Wortelsertifikaat is nodig vir vaslegging. Probeer weer en kies “Ja” in die Windows-boodskap.",
   "errorCaptureProxy": "Kon nie die stelsel-instaanbediener instel nie. Voer die logs uit vir besonderhede.",
   "errorCaptureStart": "Kon nie die vaslegging begin nie. Voer die logs uit vir besonderhede.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Werk by\" to try again.",
+  "errorCaptureInterrupted": "Die vaslegging het onverwags gestop. Druk “Werk by” om weer te probeer.",
   "pageOverviewTitle": "Oorsig (alle baniere)",
   "pageOverviewGachaSection": "Revelation-oorsig",
   "pageBannerRecordList": "Rekordlys",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Omskakeling het misluk; data is onveranderd. Gaan jou verbinding na en probeer weer.",
+  "settingsDataLanguageUnifyPartialFailed": "Rekeninge wat nie omgeskakel kon word nie: {failed}. Hul data is onveranderd. Gaan jou verbinding na en probeer weer.",
   "settingsDataManagement": "Databestuur",
   "settingsCloudSync": "Wolksinkronisering",
   "cloudSyncIntro": "Koppel jou Google-rekening om Revelation-rekords outomaties na jou Google Drive te rugsteun en verskeie toestelle gesinkroniseer te hou.",
@@ -462,7 +463,7 @@
   },
   "contributorsTitle": "Bydraers",
   "contributorsSubtitle": "Spesiale dank aan die volgende vennote wat tot die ontwikkeling van hierdie sagteware bygedra het!",
-  "contributorsProjectLeader": "Projekmoderator",
+  "contributorsProjectLeader": "Projekleier",
   "contributorsTesters": "Toetsers",
   "contributorsGithubContributors": "GitHub-bydraers",
   "contributorsTranslationReviewer": "Vertalingproeflesers",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Dit vee die hele plaaslike itembeeldkas uit en laai karakterikone weer af. Detailbeelde word op aanvraag afgelaai wanneer jy volgende keer die itemdetails oopmaak. Afhangend van die aantal items kan dit ’n paar minute en data kos.",
+  "confirmRefetchItemImagesBody": "Dit vee die hele plaaslike itembeeldkas uit en laai itemikone weer af. Detailbeelde word op aanvraag afgelaai wanneer jy volgende keer die itemdetails oopmaak. Afhangend van die aantal items kan dit ’n paar minute en data kos.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Van nou af lees Werk by die log outomaties. Geen verdere opstelling nodig nie.",
+  "setupDoneBody": "Van nou af gebeur die vaslegging outomaties wanneer jy op Werk by tik. Geen verdere opstelling nodig nie.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1445,7 +1446,7 @@
   "@settingsUnpairUnreachableBody": {
     "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
   },
-  "settingsUnpairUnreachableRevokeHint": "Hierdie app gebruik nie daardie toestemming terwyl dit nie saamgebind is nie. Om dit heeltemal te verwyder, koppel aan Wi‑Fi, bind weer saam en ontkoppel dan weer.",
+  "settingsUnpairUnreachableRevokeHint": "Hierdie app gebruik nie daardie toestemming terwyl dit nie saamgebind is nie. Om dit heeltemal te verwyder, koppel aan Wi‑Fi, bind weer saam en verwyder dan weer die saambinding.",
   "@settingsUnpairUnreachableRevokeHint": {
     "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
   },
@@ -1474,35 +1475,35 @@
   "actionSave": "Stoor",
   "settingsLogsShare": "Deel logs",
   "proxyResidueTitle": "Die laaste vaslegging het nie behoorlik geëindig nie",
-  "proxyResidueBody": "Die foon se proxy-instelling is nie herstel nie, so ander toepassings kan dalk nie koppel nie. «Herstel» verander dit terug na die oorspronklike waarde met root of draadlose ontfouting.",
+  "proxyResidueBody": "Die foon se instaanbediener-instelling is nie herstel nie, so ander apps kan dalk nie koppel nie. “Herstel” verander dit terug na die oorspronklike waarde met root of draadlose ontfouting.",
   "proxyResidueRestore": "Herstel",
   "proxyResidueLater": "Later",
   "proxyResidueFailed": "Kon nie herstel nie. Skakel draadlose ontfouting aan, of gee hierdie app root-toegang, en probeer weer.",
-  "proxyResidueRestoredNotice": "Die laaste vaslegging het nie behoorlik geëindig nie, so die proxy-instelling is na sy oorspronklike waarde teruggestel.",
+  "proxyResidueRestoredNotice": "Die laaste vaslegging het nie behoorlik geëindig nie, so die instaanbediener-instelling is na sy oorspronklike waarde teruggestel.",
   "captureNotifyChannel": "Vaslegging",
   "captureNotifyProgress": "Vasleg… {obtained}/{needed} poele verkry",
   "captureNotifyHint": "Wag ná die oorskakeling na elke poel vir die \"verkry\"-boodskap voordat jy na die volgende oorskakel",
   "captureNotifyAllTitle": "Alle poele verkry",
-  "captureNotifyAllBody": "Gaan asseblief terug na die toepassing",
+  "captureNotifyAllBody": "Gaan asseblief terug na die app",
   "capturePoolRead": "Verkry: {pool}. Jy kan na die volgende oorskakel",
-  "capturePoolReadAll": "Alle poele verkry. Gaan asseblief terug na die toepassing",
-  "capturePoolReading": "Besig om te lees… moet asseblief nog nie van banier wissel nie",
+  "capturePoolReadAll": "Alle poele verkry. Gaan asseblief terug na die app",
+  "capturePoolReading": "Besig om te lees… moet asseblief nog nie van poel wissel nie",
   "progressCheckingLogAccess": "Berei vaslegging voor...",
   "progressLogUnavailableTitle": "Kan nie outomaties vaslê nie",
   "progressOpenGameHintAndroid": "Maak Revelation Records in Silver Palace oop en kies een vir een elke poel in die “Revelation Type”-aftreklys. Wag ná elke oorskakeling vir die “verkry”-boodskap of 'n kort vibrasie voordat jy na die volgende oorskakel.",
-  "progressCaptureNormalPageNote": "Die speletjie sal “Webbladsy is nie beskikbaar nie” wys. Dit is normaal. Moenie hierdie program se kennisgewing toemaak voordat die vaslegging klaar is nie.",
+  "progressCaptureNormalPageNote": "Die speletjie sal “Webbladsy is nie beskikbaar nie” wys. Dit is normaal. Moenie hierdie app se kennisgewing toemaak voordat die vaslegging klaar is nie.",
   "progressCredentialReady": "Die poele se skakels is verkry. Berei voor om rekords te haal...",
   "progressLogConnectionLost": "Die verbinding met draadlose ontfouting is verbreek, koppel tans weer... As dit nie herstel nie, kontroleer jou Wi‑Fi.",
   "progressRestorePendingTitle": "Die foon se instaanbediener is nog nie teruggestel nie",
-  "progressRestorePendingBody": "Die vaslegging het geëindig, maar die foon se instaanbediener-instelling kon nie teruggestel word nie. Die netwerk gaan nog deur hierdie program: ander programme kan steeds aanlyn gaan.\n\nMaak seker draadlose ontfouting is nog aan (of root-toegang is nog toegestaan), en tik dan “Probeer herstel weer”. As dit steeds nie werk nie, tik “Maak toe”: hierdie program probeer weer wanneer dit afsluit en kyk weer die volgende keer dat jy dit oopmaak.",
+  "progressRestorePendingBody": "Die vaslegging het geëindig, maar die foon se instaanbediener-instelling kon nie teruggestel word nie. Die netwerk gaan nog deur hierdie app: ander apps kan steeds aanlyn gaan.\n\nMaak seker draadlose ontfouting is nog aan (of root-toegang is nog toegestaan), en tik dan “Probeer herstel weer”. As dit steeds nie werk nie, tik “Maak toe”: hierdie app probeer weer wanneer dit afsluit en kyk weer die volgende keer dat jy dit oopmaak.",
   "progressRestoreRetry": "Probeer herstel weer",
   "progressRestoreRetryFailed": "Kon steeds nie herstel nie. Maak seker draadlose ontfouting is nog aan (of root-toegang is nog toegestaan) en probeer weer, of tik “Maak toe”.",
-  "logUnavailableNotPaired": "Outomatiese vaslegging is nog nie opgestel nie. Ná 'n eenmalige opstelling word elke opdatering outomaties vasgelê.",
-  "logUnavailableNoWifi": "Draadlose ontfouting werk net op Wi‑Fi. Die program gaan outomaties voort sodra jy aan Wi‑Fi koppel.",
-  "logUnavailableAdbFailed": "Kon nie aan draadlose ontfouting koppel nie. Die koppeling het dalk verval; koppel asseblief weer.",
+  "logUnavailableNotPaired": "Outomatiese vaslegging is nog nie opgestel nie. Ná 'n eenmalige opstelling gebeur die vaslegging outomaties by elke bywerking.",
+  "logUnavailableNoWifi": "Draadlose ontfouting werk net op Wi‑Fi. Die app gaan outomaties voort sodra jy aan Wi‑Fi koppel.",
+  "logUnavailableAdbFailed": "Kon nie aan draadlose ontfouting koppel nie. Die saambinding het dalk verval; bind asseblief weer saam.",
   "logUnavailableUnsupported": "Hierdie toestel kan nie Revelation Records outomaties vaslê nie (vereis Android 11 of later, of Android 8 of later met root). Lê vas op die rekenaarweergawe en bekyk die rekords op jou foon via wolksinkronisering.",
   "logUnavailableGameNotInstalled": "Silver Palace is nie op hierdie toestel geïnstalleer nie. Sodra dit geïnstalleer is, kom terug hierheen en dit word outomaties opgespoor.",
-  "logRootDeniedHint": "Root is gevind, maar hierdie program is nie root-toegang gegee nie. Om met root vas te lê, laat hierdie program toe in jou root-bestuurder (byvoorbeeld Magisk se Superuser-lys) en kom dan terug; die program probeer outomaties weer.",
+  "logRootDeniedHint": "Root is gevind, maar hierdie app is nie root-toegang gegee nie. Om met root vas te lê, laat hierdie app toe in jou root-bestuurder (byvoorbeeld Magisk se Superuser-lys) en kom dan terug; die app probeer outomaties weer.",
   "actionOpenGame": "Maak Silver Palace oop",
   "actionSetupLogAccess": "Stel outomatiese vaslegging op",
   "progressWirelessLeftOnHint": "Draadlose ontfouting is nog aan. Jy kan dit in die stelselinstellings afskakel.",

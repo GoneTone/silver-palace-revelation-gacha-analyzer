@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "За пресретање је потребан основни сертификат. Покушајте поново и изаберите „Да“ у Windows упиту.",
   "errorCaptureProxy": "Подешавање системског проксија није успело. Извезите евиденције за детаље.",
   "errorCaptureStart": "Пресретање није могло да почне. Извезите евиденције за детаље.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Ажурирај\" to try again.",
+  "errorCaptureInterrupted": "Пресретање је неочекивано прекинуто. Притисните „Ажурирај“ да бисте покушали поново.",
   "pageOverviewTitle": "Преглед (сви банери)",
   "pageOverviewGachaSection": "Преглед Revelation",
   "pageBannerRecordList": "Листа записа",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Претварање није успело, подаци нису промењени. Проверите везу и покушајте поново.",
+  "settingsDataLanguageUnifyPartialFailed": "Налози који нису претворени: {failed}. Њихови подаци нису промењени. Проверите везу и покушајте поново.",
   "settingsDataManagement": "Управљање подацима",
   "settingsCloudSync": "Синхронизација у облаку",
   "cloudSyncIntro": "Повежите Google налог да би се записи Revelation аутоматски чували на вашем Google Drive-у и синхронизовали између уређаја.",
@@ -377,8 +378,8 @@
   "cloudSyncAutoToggle": "Аутоматска синхронизација",
   "cloudSyncAutoToggleHint": "Синхронизује се аутоматски при покретању апликације и након промене података; када је искључено, ручна синхронизација остаје доступна.",
   "cloudSyncNow": "Синхронизуј сада",
-  "cloudSyncUnlink": "Прекини повезивање",
-  "cloudSyncUnlinkConfirmTitle": "Прекини повезивање",
+  "cloudSyncUnlink": "Прекини везу",
+  "cloudSyncUnlinkConfirmTitle": "Прекини везу",
   "cloudSyncUnlinkConfirmBody": "Синхронизација ће престати. Локални подаци и резервна копија у облаку се задржавају.",
   "cloudSyncLastSynced": "Последња синхронизација: {time}",
   "@cloudSyncLastSynced": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Ово ће обрисати сав локални кеш слика предмета и поново преузети иконе ликова. Детаљне слике ће се преузети по потреби када следећи пут отворите детаље предмета. У зависности од броја предмета, ово може потрајати неколико минута и потрошити протока.",
+  "confirmRefetchItemImagesBody": "Ово ће обрисати сав локални кеш слика предмета и поново преузети иконе предмета. Детаљне слике ће се преузети по потреби када следећи пут отворите детаље предмета. У зависности од броја предмета, ово може потрајати неколико минута и потрошити доста протока.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1170,7 +1171,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Аутоматско хватање",
+  "setupTitle": "Аутоматско пресретање",
   "@setupTitle": {
     "description": "App bar title of the auto capture setup disclosure page"
   },
@@ -1186,7 +1187,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Током хватања привремено подешава прокси на телефону; блокирају се само везе ка страници Revelation Records, све остало се прослеђује као обично и ништа се не дешифрује\n• Одмах по завршетку хватања враћа прокси и прекида везу, а бежично отклањање грешака искључује ако га је ова апликација укључила\n• Сама себи даје дозволу да укључује и искључује бежично отклањање грешака, па не морате поново да га подешавате\n• Ово можете да уклоните у било ком тренутку у подешавањима",
+  "setupWhatBody": "• Током пресретања привремено подешава прокси на телефону; блокирају се само везе ка страници Revelation Records, све остало се прослеђује као обично и ништа се не дешифрује\n• Одмах по завршетку пресретања враћа прокси и прекида везу, а бежично отклањање грешака искључује ако га је ова апликација укључила\n• Сама себи даје дозволу да укључује и искључује бежично отклањање грешака, па не морате поново да га подешавате\n• Ово можете да уклоните у било ком тренутку у подешавањима",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1246,23 +1247,23 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepOverlay": "3. Укључите обавештења у игри",
+  "setupStepOverlay": "3. Укључите поруке у игри",
   "@setupStepOverlay": {
     "description": "Pairing guide step 3 title (in-game prompts)"
   },
-  "setupStepOverlayDone": "3. Обавештења у игри су укључена",
+  "setupStepOverlayDone": "3. Поруке у игри су укључене",
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlayOff": "3. Обавештења у игри су искључена",
+  "setupStepOverlayOff": "3. Поруке у игри су искључене",
   "@setupStepOverlayOff": {
     "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
-  "overlayPromptTitle": "Укључите обавештења у игри",
+  "overlayPromptTitle": "Укључите поруке у игри",
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Током снимања ова апликација приказује преко игре обавештења као што је „добијено“, да бисте знали када можете да пређете на следећи банер. Додирните „Иди на подешавања“, пронађите ову апликацију на листи која се отвори и укључите је. Када се вратите у ову апликацију, наставиће се.",
+  "overlayPromptBody": "Током пресретања ова апликација приказује преко игре поруке као што је „добијено“, да бисте знали када можете да пређете на следећи банер. Додирните „Иди на подешавања“, пронађите ову апликацију на листи која се отвори и укључите је. Када се вратите у ову апликацију, наставиће се.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1274,15 +1275,15 @@
   "@overlayPromptSkip": {
     "description": "Button that skips turning on in-game prompts"
   },
-  "settingsOverlay": "Обавештења у игри",
+  "settingsOverlay": "Поруке у игри",
   "@settingsOverlay": {
     "description": "Settings row label: in-game prompts"
   },
-  "settingsOverlayOn": "Укључено",
+  "settingsOverlayOn": "Укључене",
   "@settingsOverlayOn": {
     "description": "Settings row value: in-game prompts are on"
   },
-  "settingsOverlayOff": "Искључено",
+  "settingsOverlayOff": "Искључене",
   "@settingsOverlayOff": {
     "description": "Settings row value: in-game prompts are off"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Од сада „Ажурирај“ аутоматски чита лог. Додатно подешавање више није потребно.",
+  "setupDoneBody": "Од сада се после додира на „Ажурирај“ пресретање обавља аутоматски. Додатно подешавање више није потребно.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1377,11 +1378,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Аутоматско хватање",
+  "settingsLogAccess": "Аутоматско пресретање",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Начин хватања",
+  "settingsLogAccessMethod": "Начин пресретања",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1473,15 +1474,15 @@
   "dialogOpenTitle": "Отвори",
   "actionSave": "Сачувај",
   "settingsLogsShare": "Дели евиденције",
-  "proxyResidueTitle": "Претходно снимање није исправно завршено",
+  "proxyResidueTitle": "Претходно пресретање није исправно завршено",
   "proxyResidueBody": "Подешавање проксија на телефону није враћено, па се друге апликације можда неће повезивати. „Врати“ враћа првобитну вредност преко root-а или бежичног отклањања грешака.",
   "proxyResidueRestore": "Врати",
   "proxyResidueLater": "Касније",
   "proxyResidueFailed": "Враћање није успело. Укључите бежично отклањање грешака или дозволите овој апликацији root приступ, па покушајте поново.",
-  "proxyResidueRestoredNotice": "Претходно снимање није исправно завршено, па је подешавање проксија враћено на првобитну вредност.",
-  "captureNotifyChannel": "Хватање",
-  "captureNotifyProgress": "Хватање… добијено банера: {obtained}/{needed}",
-  "captureNotifyHint": "Након пребацивања на сваки банер сачекајте обавештење „добијено“ пре него што пређете на следећи",
+  "proxyResidueRestoredNotice": "Претходно пресретање није исправно завршено, па је подешавање проксија враћено на првобитну вредност.",
+  "captureNotifyChannel": "Пресретање",
+  "captureNotifyProgress": "Пресретање… добијено банера: {obtained}/{needed}",
+  "captureNotifyHint": "Након пребацивања на сваки банер сачекајте поруку „добијено“ пре него што пређете на следећи",
   "captureNotifyAllTitle": "Сви банери су добијени",
   "captureNotifyAllBody": "Вратите се у апликацију",
   "capturePoolRead": "Добијено: {pool}. Можете прећи на следећи",
@@ -1489,7 +1490,7 @@
   "capturePoolReading": "Читање… још не мењајте банер",
   "progressCheckingLogAccess": "Припрема пресретања...",
   "progressLogUnavailableTitle": "Аутоматско пресретање није могуће",
-  "progressOpenGameHintAndroid": "У игри Silver Palace отворите Revelation Records и у падајућем менију „Revelation Type“ један по један пребацујте сваки банер. После сваког пребацивања сачекајте обавештење „добијено“ или кратку вибрацију пре него што пређете на следећи.",
+  "progressOpenGameHintAndroid": "У игри Silver Palace отворите Revelation Records и у падајућем менију „Revelation Type“ редом изаберите сваки банер. После сваког пребацивања сачекајте поруку „добијено“ или кратку вибрацију пре него што пређете на следећи.",
   "progressCaptureNormalPageNote": "Игра ће приказати „Веб-страница није доступна“. То је уобичајено. Не затварајте обавештење ове апликације док се пресретање не заврши.",
   "progressCredentialReady": "Везе до банера су добијене. Припрема преузимања записа...",
   "progressLogConnectionLost": "Веза са бежичним отклањањем грешака је прекинута, поново се повезује... Ако се не врати, проверите Wi‑Fi везу.",
@@ -1497,7 +1498,7 @@
   "progressRestorePendingBody": "Пресретање је завршено, али поставка проксија на телефону није могла да се врати на првобитну вредност. Мрежа и даље пролази кроз ову апликацију: остале апликације могу да раде онлајн.\n\nПроверите да ли је бежично отклањање грешака и даље укључено (или је root приступ и даље одобрен), па додирните „Покушај враћање поново“. Ако и даље не успе, додирните „Затвори“: апликација ће покушати поново при затварању и проверити поново када је следећи пут отворите.",
   "progressRestoreRetry": "Покушај враћање поново",
   "progressRestoreRetryFailed": "Враћање опет није успело. Проверите да ли је бежично отклањање грешака и даље укључено (или да root приступ и даље важи) и покушајте поново или додирните „Затвори“.",
-  "logUnavailableNotPaired": "Аутоматско пресретање још није подешено. После једнократног подешавања свако ажурирање се пресреће аутоматски.",
+  "logUnavailableNotPaired": "Аутоматско пресретање још није подешено. После једнократног подешавања пресретање ће се обављати аутоматски при сваком ажурирању.",
   "logUnavailableNoWifi": "Бежично отклањање грешака ради само преко Wi‑Fi. Апликација наставља аутоматски чим се повежете на Wi‑Fi.",
   "logUnavailableAdbFailed": "Није могуће повезивање са бежичним отклањањем грешака. Упаривање је можда истекло; упарите поново.",
   "logUnavailableUnsupported": "Овај уређај не може аутоматски да пресретне Revelation Records (потребан је Android 11 или новији, или Android 8 или новији са root приступом). Пресретните у верзији за рачунар и прегледајте записе на телефону преко синхронизације у облаку.",

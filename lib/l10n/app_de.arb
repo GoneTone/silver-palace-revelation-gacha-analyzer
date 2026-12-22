@@ -204,7 +204,7 @@
   "progressFailed": "Fehlgeschlagen",
   "progressOpenGameHint": "Öffne im Spiel das Enthüllungsprotokoll und wähle im Dropdown „Enthüllungstyp“ jede Option einmal aus.",
   "progressCaptureFinish": "Fertig, Abruf starten",
-  "progressCapturePremiereNote": "{pool}: wird im Spiel nach {count} Zügen ausgeblendet. Wenn du es nicht siehst, klicke auf „Fertig“.",
+  "progressCapturePremiereNote": "{pool}: wird im Spiel nach {count} Ziehungen ausgeblendet. Wenn du es nicht siehst, klicke auf „Fertig“.",
   "@progressCapturePremiereNote": {
     "placeholders": {
       "pool": { "type": "String" },
@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Für die Erfassung ist ein Stammzertifikat nötig. Versuche es erneut und wähle in der Windows-Abfrage „Ja“.",
   "errorCaptureProxy": "Der System-Proxy konnte nicht eingerichtet werden. Exportiere die Logs für Details.",
   "errorCaptureStart": "Die Erfassung konnte nicht gestartet werden. Exportiere die Logs für Details.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Aktualisieren\" to try again.",
+  "errorCaptureInterrupted": "Die Erfassung wurde unerwartet beendet. Drücke auf „Aktualisieren“, um es erneut zu versuchen.",
   "pageOverviewTitle": "Übersicht (alle Banner)",
   "pageOverviewGachaSection": "Enthüllungsübersicht",
   "pageBannerRecordList": "Einträge",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Umwandlung fehlgeschlagen, Daten unverändert. Prüfe deine Verbindung und versuche es erneut.",
+  "settingsDataLanguageUnifyPartialFailed": "Konten mit fehlgeschlagener Umwandlung: {failed}. Ihre Daten sind unverändert. Prüfe deine Verbindung und versuche es erneut.",
   "settingsDataManagement": "Datenverwaltung",
   "settingsCloudSync": "Cloud-Synchronisierung",
   "cloudSyncIntro": "Verknüpfe dein Google-Konto, um Enthüllungseinträge automatisch in deinem Google Drive zu sichern und mehrere Geräte synchron zu halten.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Der gesamte lokale Bildercache für Gegenstände wird geleert und die Charakter-Icons werden neu heruntergeladen. Detailbilder werden beim nächsten Öffnen der Gegenstandsdetails bei Bedarf geladen. Je nach Anzahl der Gegenstände kann das einige Minuten dauern und entsprechend Datenvolumen verbrauchen.",
+  "confirmRefetchItemImagesBody": "Der gesamte lokale Bildercache für Gegenstände wird geleert und die Gegenstandssymbole werden neu heruntergeladen. Detailbilder werden beim nächsten Öffnen der Gegenstandsdetails bei Bedarf geladen. Je nach Anzahl der Gegenstände kann das einige Minuten dauern und entsprechend Datenvolumen verbrauchen.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Ab jetzt liest „Aktualisieren“ das Log automatisch. Keine weitere Einrichtung nötig.",
+  "setupDoneBody": "Ab jetzt wird beim Tippen auf „Aktualisieren“ automatisch erfasst. Keine weitere Einrichtung nötig.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1474,10 +1475,10 @@
   "actionSave": "Speichern",
   "settingsLogsShare": "Logs teilen",
   "proxyResidueTitle": "Die letzte Erfassung wurde nicht ordnungsgemäß beendet",
-  "proxyResidueBody": "Die Proxy-Einstellung des Telefons wurde nicht zurückgesetzt, daher können andere Apps möglicherweise keine Verbindung herstellen. „Wiederherstellen“ setzt sie per Root oder Wireless-Debugging auf den ursprünglichen Wert zurück.",
+  "proxyResidueBody": "Die Proxy-Einstellung des Telefons wurde nicht zurückgesetzt, daher können andere Apps möglicherweise keine Verbindung herstellen. „Wiederherstellen“ setzt sie per Root oder Debugging über WLAN auf den ursprünglichen Wert zurück.",
   "proxyResidueRestore": "Wiederherstellen",
   "proxyResidueLater": "Später",
-  "proxyResidueFailed": "Wiederherstellung nicht möglich. Aktiviere Wireless-Debugging oder erlaube dieser App Root-Zugriff und versuche es erneut.",
+  "proxyResidueFailed": "Wiederherstellung nicht möglich. Aktiviere Debugging über WLAN oder erlaube dieser App Root-Zugriff und versuche es erneut.",
   "proxyResidueRestoredNotice": "Die letzte Erfassung wurde nicht ordnungsgemäß beendet, daher wurde die Proxy-Einstellung auf den ursprünglichen Wert zurückgesetzt.",
   "captureNotifyChannel": "Erfassung",
   "captureNotifyProgress": "Erfasse… {obtained}/{needed} Banner erhalten",
@@ -1486,20 +1487,20 @@
   "captureNotifyAllBody": "Bitte kehre zur App zurück",
   "capturePoolRead": "Erhalten: {pool}. Du kannst zum nächsten wechseln",
   "capturePoolReadAll": "Alle Banner erhalten. Bitte kehre zur App zurück",
-  "capturePoolReading": "Wird gelesen… bitte noch nicht den Banner wechseln",
+  "capturePoolReading": "Wird gelesen… bitte noch nicht das Banner wechseln",
   "progressCheckingLogAccess": "Erfassung wird vorbereitet...",
   "progressLogUnavailableTitle": "Automatische Erfassung nicht möglich",
   "progressOpenGameHintAndroid": "Öffne in Silver Palace das Enthüllungsprotokoll und wähle im Dropdown „Enthüllungstyp“ nacheinander jedes Banner aus. Warte nach jedem Wechsel auf den Hinweis „erhalten“ oder eine kurze Vibration, bevor du zum nächsten wechselst.",
   "progressCaptureNormalPageNote": "Im Spiel erscheint „Webseite nicht verfügbar“. Das ist normal. Schließe die Benachrichtigung dieser App bitte nicht, bevor die Erfassung abgeschlossen ist.",
   "progressCredentialReady": "Banner-Links erhalten. Der Abruf der Einträge wird vorbereitet...",
-  "progressLogConnectionLost": "Die Verbindung zum drahtlosen Debugging ist abgebrochen, es wird neu verbunden... Falls das nicht klappt, prüfe deine Wi‑Fi-Verbindung.",
+  "progressLogConnectionLost": "Die Verbindung zu Debugging über WLAN ist abgebrochen, es wird neu verbunden... Falls das nicht klappt, prüfe deine WLAN-Verbindung.",
   "progressRestorePendingTitle": "Der Proxy deines Telefons wurde noch nicht zurückgesetzt",
-  "progressRestorePendingBody": "Die Erfassung ist beendet, aber die Proxy-Einstellung des Telefons konnte nicht zurückgesetzt werden. Das Netzwerk läuft weiterhin über diese App: Andere Apps haben weiter Internet.\n\nStelle sicher, dass das drahtlose Debugging noch aktiv ist (oder der Root-Zugriff noch gewährt ist), und tippe dann auf „Wiederherstellung wiederholen“. Wenn es weiterhin nicht klappt, tippe auf „Schließen“: Die App versucht es beim Beenden erneut und prüft es beim nächsten Öffnen noch einmal.",
+  "progressRestorePendingBody": "Die Erfassung ist beendet, aber die Proxy-Einstellung des Telefons konnte nicht zurückgesetzt werden. Das Netzwerk läuft weiterhin über diese App: Andere Apps haben weiter Internet.\n\nStelle sicher, dass Debugging über WLAN noch aktiv ist (oder der Root-Zugriff noch gewährt ist), und tippe dann auf „Wiederherstellung wiederholen“. Wenn es weiterhin nicht klappt, tippe auf „Schließen“: Die App versucht es beim Beenden erneut und prüft es beim nächsten Öffnen noch einmal.",
   "progressRestoreRetry": "Wiederherstellung wiederholen",
-  "progressRestoreRetryFailed": "Die Wiederherstellung hat wieder nicht geklappt. Stelle sicher, dass das drahtlose Debugging noch aktiv ist (oder der Root-Zugriff noch erteilt ist), und versuche es erneut, oder tippe auf „Schließen“.",
+  "progressRestoreRetryFailed": "Die Wiederherstellung hat wieder nicht geklappt. Stelle sicher, dass Debugging über WLAN noch aktiv ist (oder der Root-Zugriff noch erteilt ist), und versuche es erneut, oder tippe auf „Schließen“.",
   "logUnavailableNotPaired": "Die automatische Erfassung ist noch nicht eingerichtet. Nach einer einmaligen Einrichtung wird bei jeder Aktualisierung automatisch erfasst.",
-  "logUnavailableNoWifi": "Drahtloses Debugging funktioniert nur im Wi‑Fi. Sobald du mit dem Wi‑Fi verbunden bist, geht es automatisch weiter.",
-  "logUnavailableAdbFailed": "Verbindung zum drahtlosen Debugging nicht möglich. Die Kopplung ist vielleicht abgelaufen; bitte koppele erneut.",
+  "logUnavailableNoWifi": "Debugging über WLAN funktioniert nur im WLAN. Sobald du mit dem WLAN verbunden bist, geht es automatisch weiter.",
+  "logUnavailableAdbFailed": "Verbindung zu Debugging über WLAN nicht möglich. Die Kopplung ist vielleicht abgelaufen; bitte koppele erneut.",
   "logUnavailableUnsupported": "Dieses Gerät kann das Enthüllungsprotokoll nicht automatisch erfassen (erfordert Android 11 oder neuer oder Android 8 oder neuer mit Root). Erfasse in der Desktop-App und sieh dir die Einträge per Cloud-Sync auf dem Telefon an.",
   "logUnavailableGameNotInstalled": "Silver Palace ist auf diesem Gerät nicht installiert. Sobald es installiert ist, kehre hierher zurück; es wird automatisch erkannt.",
   "logRootDeniedHint": "Root wurde erkannt, aber dieser App wurde kein Root-Zugriff gewährt. Um mit Root zu erfassen, erlaube die App in deiner Root-Verwaltung (z. B. in der Magisk-Superuser-Liste) und kehre dann zurück; die App versucht es automatisch erneut.",
@@ -1507,7 +1508,7 @@
   "actionSetupLogAccess": "Automatische Erfassung einrichten",
   "progressWirelessLeftOnHint": "Debugging über WLAN ist noch aktiviert. Du kannst es in den Systemeinstellungen deaktivieren.",
   "logUnavailableWirelessOff": "Dein Gerät erlaubt dieser App nicht, Debugging über WLAN zu aktivieren. Aktiviere es auf der Seite „Debugging über WLAN“ und kehre zurück; die App macht automatisch weiter.",
-  "logUnavailableNetworkNotAllowed": "Dieses WLAN ist für Debugging über WLAN noch nicht zugelassen. Tippe in der Systemabfrage auf „Zulassen“ (setze das Häkchen bei „In diesem Netzwerk immer zulassen“, damit nicht erneut gefragt wird) und die App macht automatisch weiter. Falls du die Abfrage geschlossen hast, tippe auf „Erneut versuchen“.",
+  "logUnavailableNetworkNotAllowed": "Dieses WLAN ist für Debugging über WLAN noch nicht zugelassen. Tippe in der Systemabfrage auf „Zulassen“ (setze das Häkchen bei „Immer in diesem Netzwerk zulassen“, damit nicht erneut gefragt wird) und die App macht automatisch weiter. Falls du die Abfrage geschlossen hast, tippe auf „Erneut versuchen“.",
   "logSamsungAutoBlockerHint": "Auf Samsung-Geräten: Wenn sich Debugging über WLAN nicht einschalten lässt, öffne „Einstellungen“ → „Sicherheit und Datenschutz“ → „Automatische Sperre“ und deaktiviere sie.",
   "actionRedetectGame": "Erneut suchen",
   "actionRepair": "Erneut koppeln"

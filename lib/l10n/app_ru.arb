@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Для перехвата нужен корневой сертификат. Повторите попытку и выберите «Да» в запросе Windows.",
   "errorCaptureProxy": "Не удалось настроить системный прокси. Экспортируйте журналы, чтобы узнать подробности.",
   "errorCaptureStart": "Не удалось начать перехват. Экспортируйте журналы, чтобы узнать подробности.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Обновить\" to try again.",
+  "errorCaptureInterrupted": "Перехват неожиданно прервался. Нажмите «Обновить», чтобы попробовать снова.",
   "pageOverviewTitle": "Обзор (все баннеры)",
   "pageOverviewGachaSection": "Обзор откровений",
   "pageBannerRecordList": "Список записей",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Не удалось преобразовать, данные не изменены. Проверьте подключение и попробуйте снова.",
+  "settingsDataLanguageUnifyPartialFailed": "Не удалось преобразовать аккаунтов: {failed}. Их данные не изменены. Проверьте подключение и попробуйте снова.",
   "settingsDataManagement": "Управление данными",
   "settingsCloudSync": "Облачная синхронизация",
   "cloudSyncIntro": "Привяжите аккаунт Google, чтобы записи откровений автоматически сохранялись на Google Drive и синхронизировались между устройствами.",
@@ -526,7 +527,7 @@
   "@pityAverageIntervalUp": {
     "placeholders": { "n": { "type": "String" } }
   },
-  "pityAverageIntervalAll": "В среднем всего {n} крутки",
+  "pityAverageIntervalAll": "В среднем по всем: {n} крутки",
   "@pityAverageIntervalAll": {
     "placeholders": { "n": { "type": "String" } }
   },
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Весь локальный кэш изображений предметов будет очищен, а значки персонажей будут загружены заново. Подробные изображения загрузятся при следующем открытии сведений о предмете. В зависимости от количества предметов это может занять несколько минут и потребовать трафика.",
+  "confirmRefetchItemImagesBody": "Весь локальный кэш изображений предметов будет очищен, а значки предметов будут загружены заново. Подробные изображения загрузятся при следующем открытии сведений о предмете. В зависимости от количества предметов это может занять несколько минут и потребовать трафика.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -688,7 +689,7 @@
   "@settingsRefreshItemDataDesc": {
     "description": "Description under the item data section explaining the non-destructive metadata refresh."
   },
-  "itemDataSourceNote": "Значки и сведения о предметах взяты с «Серебряный дворец Wiki» (sp.csxylic.com) — неофициального фанатского сайта. Игровые материалы © HappyElements.",
+  "itemDataSourceNote": "Значки и сведения о предметах взяты с сайта «Серебряный дворец Wiki» (sp.csxylic.com) — неофициального фанатского сайта. Игровые материалы © HappyElements.",
   "@itemDataSourceNote": {
     "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
   },
@@ -928,7 +929,7 @@
       }
     }
   },
-  "bannerTopRarityCountTitle": "Максимальная редкость по баннерам",
+  "bannerTopRarityCountTitle": "Кол-во высшей редкости по баннерам",
   "bannerTopRarityPullsSinceLast": "{n, plural, one{{n} крутка с последнего {star}} few{{n} крутки с последнего {star}} many{{n} круток с последнего {star}} other{{n} крутки с последнего {star}}}",
   "@bannerTopRarityPullsSinceLast": {
     "placeholders": {
@@ -1162,7 +1163,7 @@
   "@actionZoomOut": {
     "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
   },
-  "actionViewOnSite": "Открыть в «Серебряный дворец Wiki»",
+  "actionViewOnSite": "Открыть на сайте «Серебряный дворец Wiki»",
   "@actionViewOnSite": {
     "description": "Item detail dialog actions: external link button to open the item's page on the site, an unofficial fan site. Uses the site's own name in that language (zh-Hant 白銀之城 Wiki, zh-Hans 白银之城 Wiki, en/de/fr/th Silver Palace Wiki, ja シルバーパレス Wiki, ko 실버 팰리스 Wiki, es Palacio Argenta Wiki, pt Palácio de Prata Wiki, ru Серебряный дворец Wiki); other languages use Silver Palace Wiki."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Во время захвата это приложение показывает поверх игры подсказки вроде «получено», чтобы вы знали, когда можно переключиться на следующий баннер. Нажмите «Перейти в настройки», найдите это приложение в открывшемся списке и включите его. Когда вы вернётесь в приложение, процесс продолжится.",
+  "overlayPromptBody": "Во время перехвата это приложение показывает поверх игры подсказки вроде «получено», чтобы вы знали, когда можно переключиться на следующий баннер. Нажмите «Перейти в настройки», найдите это приложение в открывшемся списке и включите его. Когда вы вернётесь в приложение, процесс продолжится.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Теперь при обновлении лог будет читаться автоматически. Больше ничего настраивать не нужно.",
+  "setupDoneBody": "Теперь после нажатия «Обновить» перехват будет выполняться автоматически. Больше ничего настраивать не нужно.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1474,14 +1475,14 @@
   "actionSave": "Сохранить",
   "settingsLogsShare": "Поделиться журналами",
   "proxyResidueTitle": "Прошлый перехват завершился некорректно",
-  "proxyResidueBody": "Настройка прокси на телефоне не восстановлена, поэтому другие приложения могут не подключаться. «Восстановить» вернёт исходное значение через root или беспроводную отладку.",
+  "proxyResidueBody": "Настройка прокси на телефоне не восстановлена, поэтому другие приложения могут не подключаться. «Восстановить» вернёт исходное значение через root или отладку по Wi‑Fi.",
   "proxyResidueRestore": "Восстановить",
   "proxyResidueLater": "Позже",
-  "proxyResidueFailed": "Не удалось восстановить. Включите беспроводную отладку или разрешите этому приложению root-доступ и повторите попытку.",
+  "proxyResidueFailed": "Не удалось восстановить. Включите отладку по Wi‑Fi или разрешите этому приложению root-доступ и повторите попытку.",
   "proxyResidueRestoredNotice": "Прошлый перехват завершился некорректно, поэтому настройка прокси возвращена к исходному значению.",
-  "captureNotifyChannel": "Захват",
-  "captureNotifyProgress": "Захват… получено баннеров: {obtained}/{needed}",
-  "captureNotifyHint": "После переключения на каждый баннер дождитесь уведомления «получено», прежде чем переходить к следующему",
+  "captureNotifyChannel": "Перехват",
+  "captureNotifyProgress": "Перехват… получено баннеров: {obtained}/{needed}",
+  "captureNotifyHint": "После переключения на каждый баннер дождитесь подсказки «получено», прежде чем переходить к следующему",
   "captureNotifyAllTitle": "Все баннеры получены",
   "captureNotifyAllBody": "Вернитесь в приложение",
   "capturePoolRead": "Получено: {pool}. Можно переключиться на следующий",
@@ -1489,7 +1490,7 @@
   "capturePoolReading": "Чтение… пока не переключайте баннер",
   "progressCheckingLogAccess": "Подготовка перехвата...",
   "progressLogUnavailableTitle": "Не удаётся перехватить автоматически",
-  "progressOpenGameHintAndroid": "Откройте в игре Серебряный дворец «Историю откровений» и по одному переключите каждый баннер в списке «Тип откровения». После каждого переключения дождитесь уведомления «получено» или короткой вибрации, прежде чем переходить к следующему.",
+  "progressOpenGameHintAndroid": "Откройте в игре «Серебряный дворец» «Историю откровений» и по очереди выберите каждый баннер в списке «Тип откровения». После каждого переключения дождитесь подсказки «получено» или короткой вибрации, прежде чем переходить к следующему.",
   "progressCaptureNormalPageNote": "В игре появится «Не удалось открыть веб-страницу» — это нормально. Не закрывайте уведомление этого приложения, пока перехват не завершится.",
   "progressCredentialReady": "Ссылки на баннеры получены. Подготовка к загрузке записей...",
   "progressLogConnectionLost": "Соединение с отладкой по Wi‑Fi потеряно, переподключение... Если оно не восстановится, проверьте подключение к Wi‑Fi.",
@@ -1497,11 +1498,11 @@
   "progressRestorePendingBody": "Перехват завершён, но не удалось вернуть прежнюю настройку прокси телефона. Сеть по-прежнему идёт через это приложение: другие приложения продолжают работать.\n\nУбедитесь, что отладка по Wi‑Fi всё ещё включена (или root-доступ всё ещё выдан), и нажмите «Повторить восстановление». Если не получается, нажмите «Закрыть»: приложение попробует ещё раз при закрытии и проверит снова при следующем запуске.",
   "progressRestoreRetry": "Повторить восстановление",
   "progressRestoreRetryFailed": "Восстановить снова не удалось. Убедитесь, что отладка по Wi‑Fi всё ещё включена (или root-доступ всё ещё предоставлен), и повторите попытку или нажмите «Закрыть».",
-  "logUnavailableNotPaired": "Автоматический перехват ещё не настроен. После однократной настройки каждое обновление перехватывается автоматически.",
+  "logUnavailableNotPaired": "Автоматический перехват ещё не настроен. После однократной настройки перехват будет выполняться автоматически при каждом обновлении.",
   "logUnavailableNoWifi": "Отладка по Wi‑Fi работает только при подключении к Wi‑Fi. Как только вы подключитесь к Wi‑Fi, приложение продолжит автоматически.",
   "logUnavailableAdbFailed": "Не удалось подключиться к отладке по Wi‑Fi. Возможно, сопряжение истекло; выполните его заново.",
   "logUnavailableUnsupported": "Это устройство не может автоматически перехватить «Историю откровений» (нужен Android 11 или новее либо Android 8 или новее с root). Выполните перехват в настольной версии и просматривайте записи на телефоне через облачную синхронизацию.",
-  "logUnavailableGameNotInstalled": "Игра Серебряный дворец не установлена на этом устройстве. После установки вернитесь сюда — она будет обнаружена автоматически.",
+  "logUnavailableGameNotInstalled": "Игра «Серебряный дворец» не установлена на этом устройстве. После установки вернитесь сюда — она будет обнаружена автоматически.",
   "logRootDeniedHint": "Root обнаружен, но этому приложению не выдан root-доступ. Чтобы перехватывать через root, разрешите приложение в менеджере root (например, в списке суперпользователя Magisk) и вернитесь; приложение повторит попытку автоматически.",
   "actionOpenGame": "Открыть Серебряный дворец",
   "actionSetupLogAccess": "Настроить автоматический перехват",

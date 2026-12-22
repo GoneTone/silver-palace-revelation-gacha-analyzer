@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "يلزم تثبيت شهادة جذر للالتقاط. أعد المحاولة واختر «نعم» في نافذة Windows.",
   "errorCaptureProxy": "تعذّر ضبط وكيل النظام. صدّر السجلات للاطلاع على التفاصيل.",
   "errorCaptureStart": "تعذّر بدء الالتقاط. صدّر السجلات للاطلاع على التفاصيل.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"تحديث\" to try again.",
+  "errorCaptureInterrupted": "توقّف الالتقاط بشكل غير متوقع. اضغط «تحديث» للمحاولة مرة أخرى.",
   "pageOverviewTitle": "نظرة عامة (كل البانرات)",
   "pageOverviewGachaSection": "نظرة عامة على Revelation",
   "pageBannerRecordList": "قائمة السجلات",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "فشل التحويل ولم تتغير البيانات. تحقّق من اتصالك وحاول مجددًا.",
+  "settingsDataLanguageUnifyPartialFailed": "عدد الحسابات التي فشل تحويلها: {failed}. لم تتغير بياناتها. تحقّق من اتصالك وحاول مجددًا.",
   "settingsDataManagement": "إدارة البيانات",
   "settingsCloudSync": "المزامنة السحابية",
   "cloudSyncIntro": "اربط حسابك على Google لنسخ سجلات Revelation احتياطيًا إلى Google Drive تلقائيًا ومزامنتها بين أجهزتك.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "سيؤدي هذا إلى مسح ذاكرة التخزين المؤقت المحلية لكل صور العناصر وإعادة تنزيل أيقونات الشخصيات. ستُنزَّل الصور التفصيلية عند الحاجة في المرة التالية التي تفتح فيها تفاصيل العنصر. حسب عدد العناصر، قد يستغرق ذلك بضع دقائق ويستهلك بعض البيانات.",
+  "confirmRefetchItemImagesBody": "سيؤدي هذا إلى مسح ذاكرة التخزين المؤقت المحلية لكل صور العناصر وإعادة تنزيل أيقونات العناصر. ستُنزَّل الصور التفصيلية عند الحاجة في المرة التالية التي تفتح فيها تفاصيل العنصر. حسب عدد العناصر، قد يستغرق ذلك بضع دقائق ويستهلك بعض البيانات.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "أثناء الالتقاط، يعرض هذا التطبيق تنبيهات مثل \"تم الحصول\" فوق اللعبة لتعرف متى يمكنك التبديل إلى المجموعة التالية. اضغط \"الانتقال إلى الإعدادات\" ثم ابحث عن هذا التطبيق في القائمة التي تظهر وفعّله، وعند عودتك إلى هذا التطبيق سيتابع تلقائيًا.",
+  "overlayPromptBody": "أثناء الالتقاط، يعرض هذا التطبيق تنبيهات مثل \"تم الحصول على\" فوق اللعبة لتعرف متى يمكنك التبديل إلى البانر التالي. اضغط \"الانتقال إلى الإعدادات\" ثم ابحث عن هذا التطبيق في القائمة التي تظهر وفعّله، وعند عودتك إلى هذا التطبيق سيتابع تلقائيًا.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "من الآن فصاعدًا، سيقرأ «تحديث» السجل تلقائيًا. لا حاجة إلى أي إعداد آخر.",
+  "setupDoneBody": "من الآن فصاعدًا، عند الضغط على «تحديث» سيتم الالتقاط تلقائيًا. لا حاجة إلى أي إعداد آخر.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1474,35 +1475,35 @@
   "actionSave": "حفظ",
   "settingsLogsShare": "مشاركة السجلات",
   "proxyResidueTitle": "لم تنتهِ آخر عملية التقاط بشكل صحيح",
-  "proxyResidueBody": "لم تتم استعادة إعداد الوكيل (Proxy) في الهاتف، لذا قد لا تتمكن التطبيقات الأخرى من الاتصال. سيعيده «استعادة» إلى قيمته الأصلية باستخدام root أو تصحيح الأخطاء اللاسلكي.",
+  "proxyResidueBody": "لم تتم استعادة إعداد الوكيل (Proxy) في الهاتف، لذا قد لا تتمكن التطبيقات الأخرى من الاتصال. سيؤدي الضغط على «استعادة» إلى إعادته إلى قيمته الأصلية باستخدام root أو تصحيح الأخطاء اللاسلكي.",
   "proxyResidueRestore": "استعادة",
   "proxyResidueLater": "لاحقًا",
   "proxyResidueFailed": "تعذّرت الاستعادة. فعّل تصحيح الأخطاء اللاسلكي، أو اسمح لهذا التطبيق باستخدام root، ثم حاول مرة أخرى.",
   "proxyResidueRestoredNotice": "لم تنتهِ آخر عملية التقاط بشكل صحيح، لذا أُعيد إعداد الوكيل إلى قيمته الأصلية.",
   "captureNotifyChannel": "الالتقاط",
-  "captureNotifyProgress": "جارٍ الالتقاط… تم الحصول على {obtained}/{needed} من المجموعات",
-  "captureNotifyHint": "بعد التبديل إلى كل مجموعة، انتظر رسالة \"تم الحصول\" قبل التبديل إلى التالية",
-  "captureNotifyAllTitle": "تم الحصول على جميع المجموعات",
+  "captureNotifyProgress": "جارٍ الالتقاط… تم الحصول على {obtained}/{needed} من البانرات",
+  "captureNotifyHint": "بعد التبديل إلى كل بانر، انتظر رسالة \"تم الحصول على\" قبل التبديل إلى التالي",
+  "captureNotifyAllTitle": "تم الحصول على جميع البانرات",
   "captureNotifyAllBody": "يرجى العودة إلى التطبيق",
-  "capturePoolRead": "تم الحصول على: {pool}. يمكنك التبديل إلى التالية",
-  "capturePoolReadAll": "تم الحصول على جميع المجموعات. يرجى العودة إلى التطبيق",
+  "capturePoolRead": "تم الحصول على: {pool}. يمكنك التبديل إلى التالي",
+  "capturePoolReadAll": "تم الحصول على جميع البانرات. يرجى العودة إلى التطبيق",
   "capturePoolReading": "جارٍ القراءة… يرجى عدم تبديل البانر بعد",
   "progressCheckingLogAccess": "جارٍ التحضير للالتقاط...",
   "progressLogUnavailableTitle": "تعذّر الالتقاط التلقائي",
-  "progressOpenGameHintAndroid": "افتح Revelation Records في Silver Palace وبدّل بين كل مجموعة في القائمة المنسدلة «Revelation Type» واحدة تلو الأخرى. بعد كل تبديل، انتظر رسالة \"تم الحصول\" أو اهتزازًا قصيرًا قبل التبديل إلى التالية.",
+  "progressOpenGameHintAndroid": "افتح Revelation Records في Silver Palace وبدّل بين كل بانر في القائمة المنسدلة «Revelation Type» واحدًا تلو الآخر. بعد كل تبديل، انتظر رسالة \"تم الحصول على\" أو اهتزازًا قصيرًا قبل التبديل إلى التالي.",
   "progressCaptureNormalPageNote": "ستعرض اللعبة \"صفحة الويب غير متاحة\". هذا طبيعي. يُرجى عدم إغلاق إشعار هذا التطبيق قبل اكتمال الالتقاط.",
-  "progressCredentialReady": "تم الحصول على روابط المجموعات. جارٍ التحضير لجلب السجلات...",
-  "progressLogConnectionLost": "انقطع الاتصال بالتصحيح اللاسلكي، جارٍ إعادة الاتصال... إذا لم يعد، فتحقق من اتصال Wi‑Fi.",
-  "progressRestorePendingTitle": "لم تتم استعادة إعدادات البروكسي في هاتفك",
-  "progressRestorePendingBody": "انتهى الالتقاط، لكن تعذّرت إعادة إعداد البروكسي في الهاتف إلى قيمته الأصلية. لا تزال الشبكة تمر عبر هذا التطبيق: يمكن للتطبيقات الأخرى الاتصال بالإنترنت.\n\nتأكد من أن التصحيح اللاسلكي لا يزال قيد التشغيل (أو أن صلاحية root لا تزال ممنوحة)، ثم اضغط «إعادة محاولة الاستعادة». إذا لم ينجح ذلك، اضغط «إغلاق»: سيحاول التطبيق مرة أخرى عند إغلاقه، وسيتحقق مجددًا في المرة القادمة التي تفتحه فيها.",
+  "progressCredentialReady": "تم الحصول على روابط البانرات. جارٍ التحضير لجلب السجلات...",
+  "progressLogConnectionLost": "انقطع الاتصال بتصحيح الأخطاء اللاسلكي، جارٍ إعادة الاتصال... إذا لم يعد، فتحقق من اتصال Wi‑Fi.",
+  "progressRestorePendingTitle": "لم تتم استعادة إعدادات الوكيل في هاتفك",
+  "progressRestorePendingBody": "انتهى الالتقاط، لكن تعذّرت إعادة إعداد الوكيل في الهاتف إلى قيمته الأصلية. لا تزال الشبكة تمر عبر هذا التطبيق: يمكن للتطبيقات الأخرى الاتصال بالإنترنت.\n\nتأكد من أن تصحيح الأخطاء اللاسلكي لا يزال قيد التشغيل (أو أن صلاحية root لا تزال ممنوحة)، ثم اضغط «إعادة محاولة الاستعادة». إذا لم ينجح ذلك، اضغط «إغلاق»: سيحاول التطبيق مرة أخرى عند إغلاقه، وسيتحقق مجددًا في المرة القادمة التي تفتحه فيها.",
   "progressRestoreRetry": "إعادة محاولة الاستعادة",
-  "progressRestoreRetryFailed": "تعذّرت الاستعادة مرة أخرى. تأكد من أن التصحيح اللاسلكي لا يزال قيد التشغيل (أو أن صلاحية root لا تزال ممنوحة) ثم حاول مجددًا، أو اضغط «إغلاق».",
+  "progressRestoreRetryFailed": "تعذّرت الاستعادة مرة أخرى. تأكد من أن تصحيح الأخطاء اللاسلكي لا يزال قيد التشغيل (أو أن صلاحية root لا تزال ممنوحة) ثم حاول مجددًا، أو اضغط «إغلاق».",
   "logUnavailableNotPaired": "لم يتم إعداد الالتقاط التلقائي بعد. بعد إعداد لمرة واحدة، يتم الالتقاط تلقائيًا في كل تحديث.",
-  "logUnavailableNoWifi": "يعمل التصحيح اللاسلكي فقط عبر Wi‑Fi. سيتابع التطبيق تلقائيًا بمجرد الاتصال بـ Wi‑Fi.",
-  "logUnavailableAdbFailed": "تعذّر الاتصال بالتصحيح اللاسلكي. قد يكون الاقتران قد انتهت صلاحيته؛ يُرجى الاقتران مجددًا.",
+  "logUnavailableNoWifi": "يعمل تصحيح الأخطاء اللاسلكي فقط عبر Wi‑Fi. سيتابع التطبيق تلقائيًا بمجرد الاتصال بـ Wi‑Fi.",
+  "logUnavailableAdbFailed": "تعذّر الاتصال بتصحيح الأخطاء اللاسلكي. ربما انتهت صلاحية الإقران؛ يُرجى الإقران مجددًا.",
   "logUnavailableUnsupported": "لا يستطيع هذا الجهاز التقاط Revelation Records تلقائيًا (يتطلب Android 11 أو أحدث، أو Android 8 أو أحدث مع root). التقط من نسخة سطح المكتب ثم اعرض السجلات على هاتفك عبر المزامنة السحابية.",
   "logUnavailableGameNotInstalled": "Silver Palace غير مثبتة على هذا الجهاز. بعد تثبيتها، عد إلى هنا وسيتم اكتشافها تلقائيًا.",
-  "logRootDeniedHint": "تم اكتشاف root، لكن لم تُمنح هذا التطبيق صلاحية root. للالتقاط عبر root، اسمح لهذا التطبيق في مدير root (مثل قائمة Superuser في Magisk) ثم عد؛ سيعيد التطبيق المحاولة تلقائيًا.",
+  "logRootDeniedHint": "تم اكتشاف root، لكن لم يُمنح هذا التطبيق صلاحية root. للالتقاط عبر root، اسمح لهذا التطبيق في مدير root (مثل قائمة Superuser في Magisk) ثم عد؛ سيعيد التطبيق المحاولة تلقائيًا.",
   "actionOpenGame": "فتح Silver Palace",
   "actionSetupLogAccess": "إعداد الالتقاط التلقائي",
   "progressWirelessLeftOnHint": "لا يزال تصحيح الأخطاء اللاسلكي قيد التشغيل. يمكنك إيقافه من إعدادات النظام.",

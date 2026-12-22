@@ -83,7 +83,8 @@ List<TimelineEntry> buildTimelineEntriesAcrossBanners(
       ),
     );
   }
-  out.sort((a, b) => b.time.compareTo(a.time));
+  // 同一次十連的時間都相同，要用穩定排序才會維持抽取順序。
+  mergeSort(out, compare: (a, b) => b.time.compareTo(a.time));
   return out;
 }
 

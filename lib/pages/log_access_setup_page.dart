@@ -71,8 +71,10 @@ class _LogAccessSetupPageState extends ConsumerState<LogAccessSetupPage> {
     final repo = ref.read(gachaRepositoryProvider.notifier);
     final wasOn = ref.read(adbPairingProvider.notifier).wirelessWasOnAtStart;
     Future<void>.delayed(_doneDelay, () {
-      if (!mounted) return;
-      Navigator.of(context).pop();
+      // 玩家可能已經自己按返回；頁面不在最上層時不能再 pop，更新仍要開始。
+      if (mounted && (ModalRoute.of(context)?.isCurrent ?? false)) {
+        Navigator.of(context).pop();
+      }
       unawaited(repo.update(afterPairing: !wasOn));
     });
   }

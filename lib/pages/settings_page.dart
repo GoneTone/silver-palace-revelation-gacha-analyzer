@@ -322,11 +322,19 @@ class _DataLanguageSectionState extends ConsumerState<_DataLanguageSection> {
       await _showResultDialog(
         context,
         title: l.settingsDataLanguageUnify,
-        body: l.settingsDataLanguageUnifyDone(
-          result.converted,
-          result.fromTitle,
-          result.unresolved,
-        ),
+        body: result.allFailed
+            ? l.settingsDataLanguageUnifyFailed
+            : [
+                l.settingsDataLanguageUnifyDone(
+                  result.converted,
+                  result.fromTitle,
+                  result.unresolved,
+                ),
+                if (result.failedAccounts > 0)
+                  l.settingsDataLanguageUnifyPartialFailed(
+                    result.failedAccounts,
+                  ),
+              ].join('\n'),
       );
     } catch (_) {
       if (!mounted) return;
@@ -944,7 +952,7 @@ class _DataManagement extends ConsumerWidget {
       );
     } catch (e, st) {
       Logger(
-        'wish.import.platform',
+        'accounts.io',
       ).warning('platform import: unable to read file', e, st);
       if (!ctx.mounted) return;
       _showSnack(ctx, l.settingsImportFailed(l.importReasonUnreadable));
@@ -1449,7 +1457,8 @@ class _LogsSection extends ConsumerWidget {
         );
     return (
       bytes: utf8.encode(bundle),
-      fileName: 'wwcga_logs_${fileTimestamp(DateTime.now())}.log',
+      fileName:
+          'silver_palace_revelation_logs_${fileTimestamp(DateTime.now())}.log',
     );
   }
 

@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Do przechwytywania potrzebny jest certyfikat główny. Spróbuj ponownie i wybierz „Tak” w oknie systemu Windows.",
   "errorCaptureProxy": "Nie udało się ustawić systemowego serwera proxy. Wyeksportuj logi, aby zobaczyć szczegóły.",
   "errorCaptureStart": "Nie udało się rozpocząć przechwytywania. Wyeksportuj logi, aby zobaczyć szczegóły.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Aktualizuj\" to try again.",
+  "errorCaptureInterrupted": "Przechwytywanie nieoczekiwanie się zatrzymało. Naciśnij „Aktualizuj”, aby spróbować ponownie.",
   "pageOverviewTitle": "Przegląd (wszystkie banery)",
   "pageOverviewGachaSection": "Przegląd Revelation",
   "pageBannerRecordList": "Lista rekordów",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Konwersja nie powiodła się; dane nie zostały zmienione. Sprawdź połączenie i spróbuj ponownie.",
+  "settingsDataLanguageUnifyPartialFailed": "Konta, których nie udało się przekonwertować: {failed}. Ich dane nie zostały zmienione. Sprawdź połączenie i spróbuj ponownie.",
   "settingsDataManagement": "Zarządzanie danymi",
   "settingsCloudSync": "Synchronizacja w chmurze",
   "cloudSyncIntro": "Połącz konto Google, aby automatycznie tworzyć kopię zapasową historii Revelation na Google Drive i synchronizować ją między urządzeniami.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Cała lokalna pamięć podręczna obrazów przedmiotów zostanie wyczyszczona, a ikony postaci pobrane ponownie. Obrazy szczegółowe zostaną pobrane przy następnym otwarciu szczegółów przedmiotu. W zależności od liczby przedmiotów może to potrwać kilka minut i zużyć sporo transferu.",
+  "confirmRefetchItemImagesBody": "Cała lokalna pamięć podręczna obrazów przedmiotów zostanie wyczyszczona, a ikony przedmiotów pobrane ponownie. Obrazy szczegółowe zostaną pobrane przy następnym otwarciu szczegółów przedmiotu. W zależności od liczby przedmiotów może to potrwać kilka minut i zużyć sporo transferu.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Od teraz Aktualizuj odczytuje log automatycznie. Dalsza konfiguracja nie jest potrzebna.",
+  "setupDoneBody": "Od teraz po naciśnięciu „Aktualizuj” przechwytywanie odbywa się automatycznie. Dalsza konfiguracja nie jest potrzebna.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1482,14 +1483,14 @@
   "captureNotifyChannel": "Przechwytywanie",
   "captureNotifyProgress": "Przechwytywanie… pobrano {obtained}/{needed} banerów",
   "captureNotifyHint": "Po przełączeniu na każdy baner poczekaj na komunikat „pobrano”, zanim przełączysz na następny",
-  "captureNotifyAllTitle": "Pobrano wszystkie bannery",
+  "captureNotifyAllTitle": "Pobrano wszystkie banery",
   "captureNotifyAllBody": "Wróć do aplikacji",
   "capturePoolRead": "Pobrano: {pool}. Możesz przełączyć na następny",
-  "capturePoolReadAll": "Pobrano wszystkie bannery. Wróć do aplikacji",
+  "capturePoolReadAll": "Pobrano wszystkie banery. Wróć do aplikacji",
   "capturePoolReading": "Odczytywanie… nie przełączaj jeszcze banera",
   "progressCheckingLogAccess": "Przygotowywanie przechwytywania...",
   "progressLogUnavailableTitle": "Nie można przechwycić automatycznie",
-  "progressOpenGameHintAndroid": "Otwórz w grze Silver Palace Revelation Records i na rozwijanej liście „Revelation Type” przełączaj po kolei każdy baner. Po każdym przełączeniu poczekaj na komunikat „pobrano” lub krótką wibrację, zanim przełączysz na następny.",
+  "progressOpenGameHintAndroid": "Otwórz w grze Silver Palace Revelation Records i na rozwijanej liście „Revelation Type” wybieraj po kolei każdy baner. Po każdym przełączeniu poczekaj na komunikat „pobrano” lub krótką wibrację, zanim przełączysz na następny.",
   "progressCaptureNormalPageNote": "Gra wyświetli „Strona internetowa jest niedostępna”. To normalne. Nie zamykaj powiadomienia tej aplikacji, dopóki przechwytywanie się nie zakończy.",
   "progressCredentialReady": "Pobrano linki do banerów. Przygotowywanie pobierania rekordów...",
   "progressLogConnectionLost": "Połączenie z debugowaniem bezprzewodowym zostało przerwane, trwa ponowne łączenie... Jeśli nie wróci, sprawdź połączenie Wi‑Fi.",

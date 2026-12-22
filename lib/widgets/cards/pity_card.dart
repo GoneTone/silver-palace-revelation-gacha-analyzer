@@ -253,7 +253,7 @@ enum PityPhase {
 /// 依 [Pity] 狀態判斷目前顯示階段。
 PityPhase pityPhaseOf(Pity p) {
   if (p.progress >= 1.0 || p.distance == 0) return PityPhase.guaranteed;
-  // 5★ 池（threshold 80 以上）：剩餘 20 抽以內顯示「快保底」。
+  // 保底超過 20 抽（5★）：剩餘 20 抽以內顯示「快保底」。
   // 4★ 等較小的保底用 30% 作為比例門檻。
   final closeAt = p.threshold > 20 ? 20 : (p.threshold * 0.3).ceil();
   if (p.distance <= closeAt) return PityPhase.close;

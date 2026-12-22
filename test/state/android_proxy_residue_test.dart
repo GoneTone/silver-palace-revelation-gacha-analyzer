@@ -34,13 +34,18 @@ class _FakeResolver extends LogAccessResolver {
   /// 每次 resolve 收到的 forceDisableAfterUse。
   final forceDisables = <bool>[];
 
+  /// 每次 resolve 收到的 requireGame。
+  final requireGames = <bool>[];
+
   @override
   Future<LogAccessOutcome> resolve({
     LogAccessMethod? preferred,
     bool forceDisableAfterUse = false,
     Future<void>? abort,
+    bool requireGame = true,
   }) async {
     forceDisables.add(forceDisableAfterUse);
+    requireGames.add(requireGame);
     return outcome;
   }
 }
@@ -56,6 +61,7 @@ class _ThrowingResolver extends _FakeResolver {
     LogAccessMethod? preferred,
     bool forceDisableAfterUse = false,
     Future<void>? abort,
+    bool requireGame = true,
   }) async => throw StateError('resolve failed');
 }
 
@@ -292,6 +298,8 @@ void main() {
         systemProxy = '127.0.0.1:40123';
         expect(await restore(residue), isTrue);
         expect(resolver.forceDisables, [false, true, true, false]);
+        // 遊戲已解除安裝也要能還原代理。
+        expect(resolver.requireGames, everyElement(isFalse));
       },
     );
 

@@ -16,12 +16,7 @@ GachaRecord _r(String cpt, int rank, String name, DateTime t) => GachaRecord(
 ItemImageIndex _idx(Map<int, String> kinds) => ItemImageIndex(
   items: {
     for (final e in kinds.entries)
-      e.key: ItemImageEntry(
-        iconUrl: 'u',
-        noImage: false,
-        permanentNoImage: false,
-        kind: e.value,
-      ),
+      e.key: ItemImageEntry(iconUrl: 'u', noImage: false, kind: e.value),
   },
 );
 
