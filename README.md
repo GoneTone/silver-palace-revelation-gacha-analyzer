@@ -69,7 +69,7 @@ The Windows version may trigger anti-virus software during installation and exec
 - Rarity distribution pie chart
 - Item type distribution pie chart
 - Revelation history table: multi-column sort, keyword search (by name), rarity and item-type filters, pagination
-- Auto-fetched item icons (from [sp.csxylic.com](https://sp.csxylic.com/), an unofficial fan site): characters and Motives all have icons, shown in the table, timelines, and the 5★ overview
+- Auto-fetched item icons (from [Silver Palace Wiki](https://sp.csxylic.com/), an unofficial fan site): characters and Motives all have icons, shown in the table, timelines, and the 5★ overview
 - Click any item for details: characters show their title, attribute, identity, role, introduction, and the art of each outfit; Motives show their identity, main stat, story, and the Initial and Enigma Resolution art; images can be copied or saved (and shared directly on Android), with a one-click jump to Silver Palace Wiki
 - Generate a share image in one click (dark / light theme, full UID or first-3-digits mask), then copy it to the clipboard or save it as a PNG file; on Android you can also share it directly through the system share sheet
 - Export / Import accounts as JSON
