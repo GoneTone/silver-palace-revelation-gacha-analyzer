@@ -488,6 +488,24 @@ void main() {
     expect(find.text(l.progressDoneSummary(3)), findsNothing);
   });
 
+  testWidgets('keeps the progress when the cancelled update is still busy', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.notPaired,
+      ),
+    );
+    repo.progressAfterCancel = const Preparing();
+    await tester.tap(find.text(l.actionSetupLogAccess));
+    await tester.pump(const Duration(seconds: 6));
+    await tester.pump(const Duration(seconds: 1));
+    expect(find.byType(LogAccessSetupPage), findsOneWidget);
+    expect(repo.state.progress, isA<Preparing>());
+  });
+
   testWidgets('wireless debugging off offers to open it', (tester) async {
     final l = await pump(
       tester,

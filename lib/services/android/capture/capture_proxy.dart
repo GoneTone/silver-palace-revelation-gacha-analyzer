@@ -286,26 +286,39 @@ class CaptureProxy {
       upstream.destroy();
     }
 
-    // 對方收完才繼續讀，否則下載大檔時整份內容會堆在記憶體裡。
-    void Function(Uint8List) forward(
-      Socket to,
-      StreamSubscription<Uint8List> Function() from,
-    ) => (data) {
-      to.add(data);
-      from().pause(to.flush().catchError((Object _) {}));
-    };
+    // 用 addStream 轉送：對方收完才繼續讀，否則下載大檔時整份內容會堆在記憶體裡。
+    void pump(Stream<Uint8List> from, Socket to) {
+      var ended = false;
+      final watched = from.transform(
+        StreamTransformer<Uint8List, Uint8List>.fromHandlers(
+          handleDone: (sink) {
+            ended = true;
+            sink.close();
+          },
+        ),
+      );
+      to.addStream(watched).then((_) {
+        if (ended) {
+          to.close().ignore();
+        } else {
+          // 來源還沒結束 addStream 就完成，代表 [to] 已斷線（不一定有錯誤）；不關掉來源會漏 socket。
+          client.destroy();
+          upstream.destroy();
+        }
+      }, onError: fail);
+    }
 
-    sub
-      ..onData(forward(upstream, () => sub))
-      ..onError(fail)
-      ..onDone(() => upstream.close().ignore());
-    late final StreamSubscription<Uint8List> down;
-    down = upstream.listen(
-      forward(client, () => down),
-      onError: fail,
-      onDone: () => client.close().ignore(),
-      cancelOnError: true,
+    final fromClient = StreamController<Uint8List>(
+      sync: true,
+      onPause: sub.pause,
+      onResume: sub.resume,
     );
+    sub
+      ..onData(fromClient.add)
+      ..onError(fail)
+      ..onDone(fromClient.close);
+    pump(fromClient.stream, upstream);
+    pump(upstream, client);
     sub.resume();
   }
 }

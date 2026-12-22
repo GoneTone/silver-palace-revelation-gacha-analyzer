@@ -2064,12 +2064,18 @@ class GachaRepository extends Notifier<GachaState> {
 
   /// 將所有已知帳號的資料統一成目前設定的資料語言，存檔並刷新 state 與圖片。
   ///
-  /// 未設定資料語言時直接回零結果（呼叫端按鈕應已禁用）。逐帳號轉換，單一帳號
+  /// 未設定資料語言時直接回零結果（呼叫端按鈕應已禁用），正在更新或匯入時丟 [StateError]。逐帳號轉換，單一帳號
   /// 轉換失敗（吞例外）回原樣、不中斷其他帳號；最後 best-effort 補抓目標語言的
   /// icon／詳情。
   Future<LangConvertResult> unifyDataLanguage() async {
     final target = ref.read(dataLanguageProvider);
-    if (target == null || _isUpdating) return const LangConvertResult();
+    if (target == null) return const LangConvertResult();
+    if (_isUpdating) {
+      Logger(
+        'gacha.langconvert',
+      ).info('unify rejected: another update running');
+      throw StateError('another update is running');
+    }
     _isUpdating = true;
     _cancelTriggered = false;
 

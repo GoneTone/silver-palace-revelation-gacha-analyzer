@@ -494,7 +494,7 @@ void main() {
     await notifier.waitForBootstrap();
 
     final first = notifier.unifyDataLanguage();
-    expect((await notifier.unifyDataLanguage()).accounts, 0);
+    await expectLater(notifier.unifyDataLanguage(), throwsStateError);
     notifier.cancelPreparing();
     expect((await first).accounts, 1);
     expect(container.read(gachaRepositoryProvider).progress, isNull);
