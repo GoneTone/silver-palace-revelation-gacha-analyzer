@@ -158,6 +158,9 @@ class _StalledSocket extends _ResetSocket {
   /// 代理交給這個 socket 的位元組數。
   int received = 0;
 
+  /// 代理交過來的次數。
+  int chunks = 0;
+
   /// 卡住接收的閘門。
   final _gate = Completer<void>();
 
@@ -165,7 +168,10 @@ class _StalledSocket extends _ResetSocket {
   void release() => _gate.complete();
 
   @override
-  void add(List<int> data) => received += data.length;
+  void add(List<int> data) {
+    received += data.length;
+    chunks++;
+  }
 
   @override
   Future<void> flush() => _gate.future;
@@ -272,9 +278,8 @@ void main() {
       c.socket.add(Uint8List(1024 * 1024));
     }
     await Future<void>.delayed(const Duration(milliseconds: 300));
-    final whileStalled = slow.received;
-    expect(whileStalled, greaterThan(0));
-    expect(whileStalled, lessThan(1024 * 1024));
+    // 一次讀到多少由系統的接收緩衝決定（Linux 可達數 MB），所以看次數、不看大小。
+    expect(slow.chunks, 1);
 
     slow.release();
     await Future.doWhile(() async {
