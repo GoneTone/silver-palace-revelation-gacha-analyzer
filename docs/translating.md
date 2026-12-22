@@ -38,9 +38,9 @@ For in-game terms, use the official wording listed in the [glossary](術語表.m
 2. Set `@@locale` to the same code as the file name, and `localeNativeName` to the name of the language in that language.
 3. Delete the entries whose key starts with a single `@`. Keep `@@locale`.
 4. Translate the texts. Every key must be there, so leave the English text for anything you have not translated yet.
-5. Open a pull request. We will take care of the remaining settings; the automatic checks stay red until that is done, which is fine.
+5. Open a pull request. A new language also needs some settings on our side, so it is normal for the automatic checks to fail until we add them.
 
-Optional: to translate the Android app name and pairing notifications as well, copy [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) to `values-<Android code>/strings.xml` and translate it.
+To translate the Android app name and pairing notifications as well, copy [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) to `values-<Android code>/strings.xml` and translate it.
 
 Android folder codes are not always the same as the ARB file codes. Most languages use the same code, but regions are written with `-r`, and a few languages use a different code:
 
@@ -103,10 +103,10 @@ After you open the pull request, automatic checks look for missing texts and pla
 1. 把 `app_en.arb` 的全部內容複製到新檔案 `lib/l10n/app_<語言>.arb`，例如日文是 `app_ja.arb`。
 2. 把 `@@locale` 改成和檔名相同的代碼，`localeNativeName` 改成該語言自己的名稱。
 3. 刪除名稱以單一個 `@` 開頭的項目，保留 `@@locale`。
-4. 翻譯文字。每個項目都要在，還沒翻譯的先保留英文。
-5. 開 PR。其餘設定由我們處理；處理完之前自動檢查會顯示失敗，不用在意。
+4. 翻譯文字。其餘項目請不要刪除，還沒翻譯的先保留英文。
+5. 開 PR。新語言還有一些設定要由我們完成，在那之前自動檢查會顯示失敗，這是正常的。
 
-選填：Android 的 App 名稱與配對通知也可以一併翻譯，把 [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) 複製成 `values-<Android 代碼>/strings.xml`，再翻譯裡面的文字。
+如果也想翻譯 Android 的 App 名稱與配對通知，請把 [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) 複製成 `values-<Android 代碼>/strings.xml`，再翻譯裡面的文字。
 
 Android 資料夾的語言代碼不一定和 ARB 檔名相同。多數語言一樣，但地區要用 `-r` 表示，少數語言的代碼也不同：
 
