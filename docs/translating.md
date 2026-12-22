@@ -13,7 +13,7 @@ Use **Traditional Chinese first and English second**: Traditional Chinese is the
 | Content | Traditional Chinese (original) | English | Other languages |
 |---|---|---|---|
 | Text in the app | [`lib/l10n/app_zh.arb`](../lib/l10n/app_zh.arb) | [`lib/l10n/app_en.arb`](../lib/l10n/app_en.arb) | `lib/l10n/app_<language>.arb` |
-| Android app name and pairing notifications | [`values-zh-rTW/strings.xml`](../android/app/src/main/res/values-zh-rTW/strings.xml) | [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) | `values-<language>/strings.xml` in [`android/app/src/main/res`](../android/app/src/main/res) |
+| Android app name and pairing notifications | [`values-zh-rTW/strings.xml`](../android/app/src/main/res/values-zh-rTW/strings.xml) | [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) | `values-<Android code>/strings.xml` in [`android/app/src/main/res`](../android/app/src/main/res) |
 
 Notes on where a text is used are the `description` entries in `app_zh.arb` and `app_en.arb`. The other files contain only translations.
 
@@ -34,13 +34,23 @@ For in-game terms, use the official wording listed in the [glossary](術語表.m
 
 ## Add a new language
 
-1. Copy all of `app_en.arb` into a new file, `lib/l10n/app_<language>.arb`, for example `app_id.arb` for Indonesian.
+1. Copy all of `app_en.arb` into a new file, `lib/l10n/app_<language>.arb`, for example `app_ja.arb` for Japanese.
 2. Set `@@locale` to the same code as the file name, and `localeNativeName` to the name of the language in that language.
 3. Delete the entries whose key starts with a single `@`. Keep `@@locale`.
 4. Translate the texts. Every key must be there, so leave the English text for anything you have not translated yet.
 5. Open a pull request. We can add the Android files and settings for you; the automatic checks stay red until that is done, which is fine.
 
-If you want to do the Android part as well: add `values-<language>/strings.xml`, add the language to [`locales_config.xml`](../android/app/src/main/res/xml/locales_config.xml), and update the number of languages in [`arb_terms_test.dart`](../test/l10n/arb_terms_test.dart).
+If you want to do the Android part as well: add `values-<Android code>/strings.xml`, add the language to [`locales_config.xml`](../android/app/src/main/res/xml/locales_config.xml), and update the number of languages in [`arb_terms_test.dart`](../test/l10n/arb_terms_test.dart).
+
+Android folder codes are not always the same as the ARB file codes. Most languages use the same code, but regions are written with `-r`, and a few languages use a different code:
+
+| Language | `lib/l10n` | `res` | `locales_config.xml` |
+|---|---|---|---|
+| Japanese (same code) | `app_ja.arb` | `values-ja` | `ja` |
+| Portuguese (Brazil) | `app_pt_BR.arb` | `values-pt-rBR` | `pt-BR` |
+| Simplified Chinese | `app_zh_Hans.arb` | `values-zh-rCN` | `zh-Hans` |
+| Hebrew | `app_he.arb` | `values-iw` | `he` |
+| Norwegian | `app_no.arb` | `values-nb` | `nb` |
 
 ## Your name in the app
 
@@ -69,7 +79,7 @@ After you open the pull request, automatic checks look for missing texts and pla
 | 內容 | 繁體中文（原文） | 英文 | 其他語言 |
 |---|---|---|---|
 | App 內的文字 | [`lib/l10n/app_zh.arb`](../lib/l10n/app_zh.arb) | [`lib/l10n/app_en.arb`](../lib/l10n/app_en.arb) | `lib/l10n/app_<語言>.arb` |
-| Android 的 App 名稱與配對通知 | [`values-zh-rTW/strings.xml`](../android/app/src/main/res/values-zh-rTW/strings.xml) | [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) | [`android/app/src/main/res`](../android/app/src/main/res) 裡的 `values-<語言>/strings.xml` |
+| Android 的 App 名稱與配對通知 | [`values-zh-rTW/strings.xml`](../android/app/src/main/res/values-zh-rTW/strings.xml) | [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) | [`android/app/src/main/res`](../android/app/src/main/res) 裡的 `values-<Android 代碼>/strings.xml` |
 
 文字用在哪裡的說明，寫在 `app_zh.arb` 和 `app_en.arb` 的 `description`；其他語言的檔案只有翻譯。
 
@@ -90,13 +100,23 @@ After you open the pull request, automatic checks look for missing texts and pla
 
 ## 新增語言
 
-1. 把 `app_en.arb` 的全部內容複製到新檔案 `lib/l10n/app_<語言>.arb`，例如印尼文是 `app_id.arb`。
+1. 把 `app_en.arb` 的全部內容複製到新檔案 `lib/l10n/app_<語言>.arb`，例如日文是 `app_ja.arb`。
 2. 把 `@@locale` 改成和檔名相同的代碼，`localeNativeName` 改成該語言自己的名稱。
 3. 刪除名稱以單一個 `@` 開頭的項目，保留 `@@locale`。
 4. 翻譯文字。每個項目都要在，還沒翻譯的先保留英文。
 5. 開 PR。Android 的檔案和設定可以由我們補上；補上之前自動檢查會顯示失敗，不用在意。
 
-想一併處理 Android 的話：新增 `values-<語言>/strings.xml`、把語言加進 [`locales_config.xml`](../android/app/src/main/res/xml/locales_config.xml)，並更新 [`arb_terms_test.dart`](../test/l10n/arb_terms_test.dart) 裡的語言數量。
+想一併處理 Android 的話：新增 `values-<Android 代碼>/strings.xml`、把語言加進 [`locales_config.xml`](../android/app/src/main/res/xml/locales_config.xml)，並更新 [`arb_terms_test.dart`](../test/l10n/arb_terms_test.dart) 裡的語言數量。
+
+Android 資料夾的語言代碼不一定和 ARB 檔名相同。多數語言一樣，但地區要用 `-r` 表示，少數語言的代碼也不同：
+
+| 語言 | `lib/l10n` | `res` | `locales_config.xml` |
+|---|---|---|---|
+| 日文（代碼相同） | `app_ja.arb` | `values-ja` | `ja` |
+| 葡萄牙文（巴西） | `app_pt_BR.arb` | `values-pt-rBR` | `pt-BR` |
+| 簡體中文 | `app_zh_Hans.arb` | `values-zh-rCN` | `zh-Hans` |
+| 希伯來文 | `app_he.arb` | `values-iw` | `he` |
+| 挪威文 | `app_no.arb` | `values-nb` | `nb` |
 
 ## 在 App 內列出您的名字
 
