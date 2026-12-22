@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Yine geri yüklenemedi. Kablosuz hata ayıklamanın hâlâ açık olduğundan (veya root erişiminin hâlâ verili olduğundan) emin olup tekrar deneyin veya “Kapat”a dokunun.",
   "logUnavailableNotPaired": "Otomatik yakalama henüz ayarlanmadı. Bir kez ayarladıktan sonra her güncellemede yakalama otomatik olarak yapılır.",
   "logUnavailableNoWifi": "Kablosuz hata ayıklama yalnızca Wi‑Fi ile çalışır. Wi‑Fi bağlantısı kurulunca uygulama otomatik olarak devam eder.",
-  "logUnavailableAdbFailed": "Kablosuz hata ayıklamaya bağlanılamadı. Eşlemenin süresi dolmuş olabilir; lütfen yeniden eşleyin.",
+  "logUnavailableAdbFailed": "Kablosuz hata ayıklamaya bağlanılamadı. İptal edip yeniden güncelleyin. Bağlantı sürekli başarısız olursa eşlemenin süresi dolmuş olabilir; lütfen yeniden eşleyin.",
   "logUnavailableUnsupported": "Bu cihaz Revelation Records sayfasını otomatik yakalayamıyor (Android 11 veya üstü ya da root'lu Android 8 veya üstü gerekir). Masaüstü sürümünde yakalayın, ardından kayıtları bulut eşitlemesiyle telefonunuzda görüntüleyin.",
   "logUnavailableGameNotInstalled": "Silver Palace bu cihazda yüklü değil. Yükledikten sonra buraya dönün; otomatik olarak algılanacak.",
   "logRootDeniedHint": "Root algılandı, ancak bu uygulamaya root erişimi verilmedi. Root ile yakalamak için uygulamaya root yöneticinizde (örneğin Magisk’in Superuser listesinde) izin verin ve geri dönün; uygulama otomatik olarak yeniden dener.",

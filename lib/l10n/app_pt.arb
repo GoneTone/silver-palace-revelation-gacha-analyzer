@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Continua sem ser possível restaurar. Confirme que a depuração sem fios continua ativa (ou que o acesso root continua concedido) e tente de novo, ou toque em «Fechar».",
   "logUnavailableNotPaired": "A captura automática ainda não está configurada. Depois de uma configuração única, a captura será automática em cada atualização.",
   "logUnavailableNoWifi": "A depuração sem fios só funciona com Wi‑Fi. A aplicação continua automaticamente quando se ligar a Wi‑Fi.",
-  "logUnavailableAdbFailed": "Não foi possível ligar à depuração sem fios. O emparelhamento pode ter expirado; emparelhe de novo.",
+  "logUnavailableAdbFailed": "Não foi possível ligar à depuração sem fios. Cancele e atualize de novo. Se continuar a falhar, o emparelhamento pode ter expirado; emparelhe de novo.",
   "logUnavailableUnsupported": "Este dispositivo não consegue capturar o Histórico de Revelações automaticamente (requer Android 11 ou posterior, ou Android 8 ou posterior com root). Capture na versão de computador e veja os registos no telemóvel através da sincronização na nuvem.",
   "logUnavailableGameNotInstalled": "Palácio de Prata não está instalado neste dispositivo. Depois de o instalar, volte aqui e será detetado automaticamente.",
   "logRootDeniedHint": "Foi detetado root, mas esta aplicação não tem acesso root. Para capturar com root, autorize a aplicação no seu gestor de root (por exemplo, a lista Superutilizador do Magisk) e volte; a aplicação tenta de novo automaticamente.",

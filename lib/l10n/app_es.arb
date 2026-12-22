@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Sigue sin poder restaurarse. Comprueba que la depuración inalámbrica sigue activada (o que el acceso root sigue concedido) y vuelve a intentarlo, o pulsa «Cerrar».",
   "logUnavailableNotPaired": "La captura automática aún no está configurada. Tras una configuración única, la captura será automática en cada actualización.",
   "logUnavailableNoWifi": "La depuración inalámbrica solo funciona con Wi‑Fi. La app continuará automáticamente cuando te conectes a Wi‑Fi.",
-  "logUnavailableAdbFailed": "No se pudo conectar con la depuración inalámbrica. Puede que la vinculación haya caducado; vuelve a vincular.",
+  "logUnavailableAdbFailed": "No se pudo conectar con la depuración inalámbrica. Cancela y vuelve a actualizar. Si sigue fallando, puede que la vinculación haya caducado; vuelve a vincular.",
   "logUnavailableUnsupported": "Este dispositivo no puede capturar Registros de Revelaciones automáticamente (requiere Android 11 o posterior, o Android 8 o posterior con root). Captura en la versión de escritorio y consulta los registros en el teléfono mediante la sincronización en la nube.",
   "logUnavailableGameNotInstalled": "Palacio Argenta no está instalado en este dispositivo. Cuando lo instales, vuelve aquí y se detectará automáticamente.",
   "logRootDeniedHint": "Se detectó root, pero esta app no tiene acceso root. Para capturar con root, permite la app en tu gestor de root (por ejemplo, la lista Superusuario de Magisk) y vuelve; la app reintenta automáticamente.",

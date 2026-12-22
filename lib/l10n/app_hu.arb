@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "A visszaállítás még mindig nem sikerült. Győződj meg róla, hogy a vezeték nélküli hibakeresés még be van kapcsolva (vagy a root-hozzáférés még érvényes), és próbáld újra, vagy koppints a „Bezárás” gombra.",
   "logUnavailableNotPaired": "Az automatikus rögzítés még nincs beállítva. Egyszeri beállítás után minden frissítésnél automatikusan rögzít.",
   "logUnavailableNoWifi": "A vezeték nélküli hibakeresés csak Wi‑Fi-n működik. Az alkalmazás automatikusan folytatja, amint csatlakozol a Wi‑Fi-hez.",
-  "logUnavailableAdbFailed": "Nem sikerült csatlakozni a vezeték nélküli hibakereséshez. A párosítás lejárhatott; párosíts újra.",
+  "logUnavailableAdbFailed": "Nem sikerült csatlakozni a vezeték nélküli hibakereséshez. Nyomd meg a Mégse gombot, majd frissíts újra. Ha többszöri próbálkozásra sem sikerül, a párosítás lejárhatott; párosíts újra.",
   "logUnavailableUnsupported": "Ez az eszköz nem tudja automatikusan rögzíteni a Revelation Records adatait (Android 11 vagy újabb, illetve Android 8 vagy újabb roottal szükséges). Rögzíts az asztali verzióban, majd a felhőszinkronizáláson át nézd meg a rekordokat a telefonodon.",
   "logUnavailableGameNotInstalled": "A Silver Palace nincs telepítve ezen az eszközön. A telepítés után térj vissza ide, automatikusan felismerjük.",
   "logRootDeniedHint": "Root észlelve, de az alkalmazás nem kapott root-hozzáférést. A root használatához engedélyezd az alkalmazást a root-kezelőben (például a Magisk Superuser listájában), majd térj vissza; az alkalmazás automatikusan újrapróbálkozik.",

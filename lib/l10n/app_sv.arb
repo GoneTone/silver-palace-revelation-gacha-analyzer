@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Kunde fortfarande inte återställa. Kontrollera att trådlös felsökning fortfarande är på (eller att root-åtkomsten fortfarande är beviljad) och försök igen, eller tryck på ”Stäng”.",
   "logUnavailableNotPaired": "Automatisk avlyssning är inte konfigurerad ännu. Efter en engångsinställning sker avlyssningen automatiskt vid varje uppdatering.",
   "logUnavailableNoWifi": "Trådlös felsökning fungerar bara via Wi‑Fi. Appen fortsätter automatiskt när du är ansluten till Wi‑Fi.",
-  "logUnavailableAdbFailed": "Det gick inte att ansluta till trådlös felsökning. Parkopplingen kan ha upphört; parkoppla igen.",
+  "logUnavailableAdbFailed": "Det gick inte att ansluta till trådlös felsökning. Avbryt och uppdatera igen. Om det fortsätter att misslyckas kan parkopplingen ha upphört; parkoppla igen.",
   "logUnavailableUnsupported": "Den här enheten kan inte avlyssna Revelation Records automatiskt (kräver Android 11 eller senare, eller Android 8 eller senare med root). Avlyssna i datorversionen och se posterna på telefonen via molnsynkronisering.",
   "logUnavailableGameNotInstalled": "Silver Palace är inte installerat på den här enheten. När det är installerat, gå tillbaka hit så identifieras det automatiskt.",
   "logRootDeniedHint": "Root hittades, men den här appen har inte fått root-åtkomst. För att avlyssna med root, tillåt appen i din root-hanterare (till exempel Magisks Superuser-lista) och gå tillbaka; appen försöker automatiskt igen.",

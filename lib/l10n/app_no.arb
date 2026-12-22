@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Klarte fortsatt ikke å gjenopprette. Sørg for at trådløs feilsøking fortsatt er på (eller at root-tilgangen fortsatt er gitt), og prøv igjen, eller trykk «Lukk».",
   "logUnavailableNotPaired": "Automatisk registrering er ikke satt opp ennå. Etter et engangsoppsett skjer registreringen automatisk ved hver oppdatering.",
   "logUnavailableNoWifi": "Trådløs feilsøking fungerer bare på Wi‑Fi. Appen fortsetter automatisk når du er koblet til Wi‑Fi.",
-  "logUnavailableAdbFailed": "Kunne ikke koble til trådløs feilsøking. Sammenkoblingen kan ha utløpt; koble sammen på nytt.",
+  "logUnavailableAdbFailed": "Kunne ikke koble til trådløs feilsøking. Avbryt og oppdater på nytt. Hvis det fortsetter å mislykkes, kan sammenkoblingen ha utløpt; koble sammen på nytt.",
   "logUnavailableUnsupported": "Denne enheten kan ikke registrere Revelation Records automatisk (krever Android 11 eller nyere, eller Android 8 eller nyere med root). Registrer i datamaskinversjonen, og se oppføringene på telefonen via skysynkronisering.",
   "logUnavailableGameNotInstalled": "Silver Palace er ikke installert på denne enheten. Når det er installert, kom tilbake hit, så oppdages det automatisk.",
   "logRootDeniedHint": "Root ble funnet, men denne appen har ikke fått root-tilgang. For å registrere med root må du tillate appen i root-behandleren din (for eksempel Magisks Superuser-liste) og komme tilbake; appen prøver automatisk igjen.",

@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Die Wiederherstellung hat wieder nicht geklappt. Stelle sicher, dass Debugging über WLAN noch aktiv ist (oder der Root-Zugriff noch erteilt ist), und versuche es erneut, oder tippe auf „Schließen“.",
   "logUnavailableNotPaired": "Die automatische Erfassung ist noch nicht eingerichtet. Nach einer einmaligen Einrichtung wird bei jeder Aktualisierung automatisch erfasst.",
   "logUnavailableNoWifi": "Debugging über WLAN funktioniert nur im WLAN. Sobald du mit dem WLAN verbunden bist, geht es automatisch weiter.",
-  "logUnavailableAdbFailed": "Verbindung zu Debugging über WLAN nicht möglich. Die Kopplung ist vielleicht abgelaufen; bitte koppele erneut.",
+  "logUnavailableAdbFailed": "Verbindung zu Debugging über WLAN nicht möglich. Brich ab und aktualisiere erneut. Wenn es weiterhin fehlschlägt, ist die Kopplung vielleicht abgelaufen; bitte koppele erneut.",
   "logUnavailableUnsupported": "Dieses Gerät kann das Enthüllungsprotokoll nicht automatisch erfassen (erfordert Android 11 oder neuer oder Android 8 oder neuer mit Root). Erfasse in der Desktop-App und sieh dir die Einträge per Cloud-Sync auf dem Telefon an.",
   "logUnavailableGameNotInstalled": "Silver Palace ist auf diesem Gerät nicht installiert. Sobald es installiert ist, kehre hierher zurück; es wird automatisch erkannt.",
   "logRootDeniedHint": "Root wurde erkannt, aber dieser App wurde kein Root-Zugriff gewährt. Um mit Root zu erfassen, erlaube die App in deiner Root-Verwaltung (z. B. in der Magisk-Superuser-Liste) und kehre dann zurück; die App versucht es automatisch erneut.",
