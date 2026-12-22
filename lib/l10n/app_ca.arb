@@ -3,20 +3,6 @@
   "localeNativeName": "Català",
   "localeTranslator": "<a href=\"https://claude.com/claude-code\">Claude Code</a>",
   "localeTranslatorLabel": "Traducció: {translator}",
-  "@localeNativeName": {
-    "description": "Native name of this locale, shown in language picker."
-  },
-  "@localeTranslator": {
-    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
-  },
-  "@localeTranslatorLabel": {
-    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
-    "placeholders": {
-      "translator": {
-        "type": "String"
-      }
-    }
-  },
   "appName": "Silver Palace Revelation Gacha Analyzer",
   "actionUpdate": "Actualitza",
   "actionCancel": "Cancel·la",
@@ -40,108 +26,29 @@
   "navSectionGacha": "Revelation",
   "footerNotSynced": "Sense sincronitzar",
   "footerLastUpdated": "Última actualització: {time}",
-  "@footerLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "relativeNow": "Ara mateix",
   "relativeSecondsAgo": "{count, plural, one{fa {count} segon} other{fa {count} segons}}",
-  "@relativeSecondsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMinutesAgo": "{count, plural, one{fa {count} minut} other{fa {count} minuts}}",
-  "@relativeMinutesAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeHoursAgo": "{count, plural, one{fa {count} hora} other{fa {count} hores}}",
-  "@relativeHoursAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeDaysAgo": "{count, plural, one{fa {count} dia} other{fa {count} dies}}",
-  "@relativeDaysAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMonthsAgo": "{count, plural, one{fa {count} mes} other{fa {count} mesos}}",
-  "@relativeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeYearsAgo": "{count, plural, one{fa {count} any} other{fa {count} anys}}",
-  "@relativeYearsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "uidSwitchTooltip": "Canvia de compte",
   "uidNotSynced": "Sense sincronitzar",
   "uidActiveSuffix": " (actiu)",
   "emptyNoSyncTitle": "Encara no s'han sincronitzat dades",
   "emptyNoSyncMessage": "Toca {icon} a la part superior dreta per començar",
-  "@emptyNoSyncMessage": {
-    "placeholders": {
-      "icon": {
-        "type": "String"
-      }
-    }
-  },
   "emptyNoRecords": "No hi ha registres en aquest bàner",
   "emptyNoFilterMatch": "Cap registre no coincideix amb el filtre actual",
   "emptyNoGachaRecords": "Encara no hi ha registres de Revelation",
   "statsTotal": "Total de tirades",
   "statsRankCount": "Nombre de {star}",
-  "@statsRankCount": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "statsShareOfTotal": "{rate}% del total",
-  "@statsShareOfTotal": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
   "statsRarityDistribution": "Distribució per raresa",
   "statsUpStatsTitle": "Estadístiques UP",
   "statsUpLimitedNote": "{pulls, plural, one{Només bàners Limited-Time, {pulls} tirada} other{Només bàners Limited-Time, {pulls} tirades}}",
-  "@statsUpLimitedNote": {
-    "placeholders": { "pulls": { "type": "int" } }
-  },
   "statsUpRowLabel": "{star} UP",
-  "@statsUpRowLabel": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfRank": "Sobre {star}",
-  "@statsUpShareOfRank": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfPulls": "Sobre tirades",
   "statsNonUp": "No UP",
   "statsItemTypeDistribution": "Distribució per tipus",
@@ -154,45 +61,13 @@
   "tableKind": "Tipus",
   "tableRarity": "Raresa",
   "rarityStar": "{rank}★",
-  "@rarityStar": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "rarityUpStar": "UP {star}",
-  "@rarityUpStar": {
-    "description": "Rarity label for a rate-up item in a limited pool, used where the pity count resets only on a rate-up (e.g. \"UP 5\u2605\"). {star} is the rarityStar text.",
-    "placeholders": { "star": { "type": "String" } }
-  },
   "tableTotalIndex": "Total",
   "tableMainPity": "Pity",
   "tableSortButton": "Ordre: {column}",
-  "@tableSortButton": {
-    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
-    "placeholders": {
-      "column": {
-        "type": "String"
-      }
-    }
-  },
   "tableSortDefault": "Ordre: predeterminat",
-  "@tableSortDefault": {
-    "description": "Sort button text when the records are in their default order"
-  },
   "tableSortSheetTitle": "Ordena per",
-  "@tableSortSheetTitle": {
-    "description": "Title of the bottom sheet that picks the sort column"
-  },
   "tableMainPityTooltip": "Tirades des de l'últim {star}",
-  "@tableMainPityTooltip": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "sortDirectionDesc": "Descendent",
   "sortDirectionAsc": "Ascendent",
   "sortHintClickToSort": "Fes clic per ordenar",
@@ -205,113 +80,16 @@
   "progressOpenGameHint": "Al joc, obre Revelation Records i selecciona una vegada cada opció del desplegable «Revelation Type».",
   "progressCaptureFinish": "Fet, comença a obtenir",
   "progressCapturePremiereNote": "{pool}: deixa de mostrar-se al joc després de {count} tirades. Si no el veus, prem «Fet».",
-  "@progressCapturePremiereNote": {
-    "placeholders": {
-      "pool": { "type": "String" },
-      "count": { "type": "int" }
-    }
-  },
   "progressFetchingBanner": "S'està obtenint: {name}",
-  "@progressFetchingBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "progressPoolStatus": "Bàner {index} / {total}, pàgina {page}, {count} nous",
-  "@progressPoolStatus": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "page": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneSummary": "{count, plural, one{S'ha afegit {count} registre nou} other{S'han afegit {count} registres nous}}",
-  "@progressDoneSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneImagesSummary": "{count, plural, one{S'ha baixat {count} imatge d'objecte} other{S'han baixat {count} imatges d'objectes}}",
-  "@progressDoneImagesSummary": {
-    "description": "Completion summary additional line: how many official guide-server character images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialFailed": "⚠ Error parcial: {names}",
-  "@progressPartialFailed": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressRetentionGapHint": "⚠ Registres de Revelation sense obtenir des de fa més de 6 mesos: {names}. El joc només conserva els registres dels últims 6 mesos, així que poden faltar registres del període intermedi.",
-  "@progressRetentionGapHint": {
-    "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
-    "placeholders": { "names": { "type": "String" } }
-  },
   "progressDoneImportSummary": "{accounts, plural, one{S'ha importat {accounts} compte} other{S'han importat {accounts} comptes}}: nous: {added}, ja existents: {duplicate}",
-  "@progressDoneImportSummary": {
-    "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "duplicate": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialImportFailed": "⚠ Error parcial d'importació: {uids}",
-  "@progressPartialImportFailed": {
-    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "updateProgressItemDownloading": "S'estan baixant les imatges dels objectes {done}/{total}",
-  "@updateProgressItemDownloading": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressItemFetchingData": "S'estan obtenint les dades dels objectes {done}/{total}",
-  "@updateProgressItemFetchingData": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "errorGachaFailed": "Tot i tornar a capturar, no s'han pogut obtenir els registres. És possible que el servidor no estigui disponible temporalment. Torna-ho a provar més tard.",
   "errorNoRecords": "Aquest compte encara no té registres de Revelation",
   "errorNetwork": "Ha fallat la connexió de xarxa. Comprova la connexió i torna-ho a provar.",
@@ -324,14 +102,6 @@
   "pageOverviewGachaSection": "Resum de Revelation",
   "pageBannerRecordList": "Llista de registres",
   "rarityOverviewTitle": "Resum de {star}",
-  "@rarityOverviewTitle": {
-    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "settingsTitle": "Configuració",
   "settingsAppearance": "Aparença",
   "settingsThemeSystem": "Segons el sistema",
@@ -345,19 +115,6 @@
   "settingsDataLanguageUnify": "Converteix ara l'idioma de les dades",
   "settingsDataLanguageUnifying": "S'està convertint...",
   "settingsDataLanguageUnifyDone": "Convertits: {converted}{fromTitle, plural, =0{} other{ (dels quals {fromTitle} del títol al nom real)}}, no convertibles: {unresolved}.",
-  "@settingsDataLanguageUnifyDone": {
-    "placeholders": {
-      "converted": {
-        "type": "int"
-      },
-      "fromTitle": {
-        "type": "int"
-      },
-      "unresolved": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataLanguageUnifyFailed": "Ha fallat la conversió; les dades no han canviat. Comprova la connexió i torna-ho a provar.",
   "settingsDataLanguageUnifyPartialFailed": "Comptes que no s'han pogut convertir: {failed}. Les seves dades no han canviat. Comprova la connexió i torna-ho a provar.",
   "settingsDataManagement": "Gestió de dades",
@@ -368,13 +125,6 @@
   "cloudSyncAwaitingConsent": "S'ha obert el navegador. Completa l'autorització al navegador...",
   "cloudSyncAwaitingConsentAndroid": "Completa l'autorització a la finestra de Google...",
   "cloudSyncLinkedAs": "Vinculat: {email}",
-  "@cloudSyncLinkedAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncAutoToggle": "Sincronització automàtica",
   "cloudSyncAutoToggleHint": "Es sincronitza automàticament en obrir l'aplicació i després de canvis a les dades; si està desactivada, pots continuar sincronitzant manualment.",
   "cloudSyncNow": "Sincronitza ara",
@@ -382,13 +132,6 @@
   "cloudSyncUnlinkConfirmTitle": "Desvinculació",
   "cloudSyncUnlinkConfirmBody": "La sincronització s'aturarà. Es conserven tant les dades locals com la còpia de seguretat al núvol.",
   "cloudSyncLastSynced": "Última sincronització: {time}",
-  "@cloudSyncLastSynced": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncNeverSynced": "Encara no s'ha sincronitzat",
   "cloudSyncErrorNetwork": "Ha fallat la sincronització: problema de xarxa. Es tornarà a provar automàticament.",
   "cloudSyncErrorBusy": "Sincronització ajornada: hi ha una actualització o importació en curs. Es tornarà a provar automàticament.",
@@ -406,65 +149,25 @@
   "settingsMaskUidInUi": "Amaga l'UID a la interfície",
   "settingsMaskUidInUiHint": "Si està activat, els UID de la interfície i de la llista de comptes mostren els 3 primers dígits i amaguen la resta (p. ex. 123•••••). Útil per fer streaming o compartir la pantalla. No afecta les imatges per compartir, els fitxers exportats ni el diàleg de confirmació de supressió.",
   "settingsAdPrivacyOptions": "Opcions de privadesa dels anuncis",
-  "@settingsAdPrivacyOptions": {
-    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
-  },
   "settingsAdPrivacyOptionsHint": "Canvia si consents a veure anuncis personalitzats.",
-  "@settingsAdPrivacyOptionsHint": {
-    "description": "One-line explanation shown above the ad privacy options button."
-  },
   "settingsPrivacyPolicy": "Política de privadesa",
-  "@settingsPrivacyPolicy": {
-    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
-  },
   "settingsAbout": "Quant a",
   "gameNameWuwa": "Analitzador de convocacions de Wuthering Waves",
-  "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameGenshin": "Analitzador de Wish Gacha de Genshin Impact",
-  "@gameNameGenshin": {
-    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameSilverPalace": "Silver Palace Revelation Gacha Analyzer",
-  "@gameNameSilverPalace": {
-    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
-  },
   "gameVersionsTitle": "Totes les versions de jocs",
   "gameVersionsSubtitle": "Eines d'anàlisi de gacha per a diversos jocs, del mateix desenvolupador. Cada app desa les seves pròpies dades.",
   "gameVersionsCurrent": "En ús actualment",
-  "@gameVersionsCurrent": {
-    "description": "Section heading above the card of the app the user is running."
-  },
   "gameVersionsInUse": "En ús",
-  "@gameVersionsInUse": {
-    "description": "Status chip on the current app's card."
-  },
   "gameVersionsOthers": "Altres versions",
   "gameVersionsDeviceNote": "Estat d'instal·lació en aquest dispositiu",
-  "@gameVersionsDeviceNote": {
-    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
-  },
   "gameVersionsInstalled": "Instal·lada",
   "gameVersionsNotInstalled": "No instal·lada",
   "gameVersionsOpen": "Obre",
   "gameVersionsOpenFailed": "No s'ha pogut obrir. Potser s'ha desinstal·lat.",
-  "@gameVersionsOpenFailed": {
-    "description": "Snackbar when launching another installed version fails."
-  },
   "gameVersionsSettingsHint": "Consulta les nostres versions per a altres jocs: baixa-les o obre-les directament.",
-  "@gameVersionsSettingsHint": {
-    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
-  },
   "gameVersionsFuture": "En el futur potser s'admetran més jocs...",
   "settingsAboutVersion": "Versió {version}",
-  "@settingsAboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "contributorsTitle": "Col·laboradors",
   "contributorsSubtitle": "Moltes gràcies a tots els col·laboradors que han contribuït al desenvolupament d'aquest programari!",
   "contributorsProjectLeader": "Responsable del projecte",
@@ -473,156 +176,35 @@
   "contributorsTranslationReviewer": "Revisors de la traducció",
   "contributorsTranslatedLanguages": "Idiomes disponibles",
   "contributorsHelpTranslate": "No està disponible en el teu idioma? Ajuda'ns a traduir-lo!",
+  "contributorsTranslationGuide": "Guia de traducció",
   "contributorsProjectLicense": "Llicència del projecte",
   "contributorsOpenSourceLicenses": "Llicències de codi obert",
   "pityRank": "Pity de {star}",
-  "@pityRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityCurrent": "{current} / {threshold}",
-  "@pityCurrent": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "threshold": {
-        "type": "int"
-      }
-    }
-  },
   "pityDistance": "{n, plural, one{{n} tirada fins a la garantia} other{{n} tirades fins a la garantia}}",
-  "@pityDistance": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityClose": "Gairebé garantit! {n, plural, one{Queda {n} tirada} other{Queden {n} tirades}}",
-  "@pityClose": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityGuaranteed": "Garantit aviat",
   "pityNoMainRarity": "Encara cap {star}",
-  "@pityNoMainRarity": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageInterval": "Mitjana: {n} tirades",
-  "@pityAverageInterval": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageIntervalUp": "Mitjana UP: {n} tirades",
-  "@pityAverageIntervalUp": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pityAverageIntervalAll": "Mitjana global: {n} tirades",
-  "@pityAverageIntervalAll": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pitySinceLastAny": "{n, plural, one{{n} tirada des de l'últim {star} (incl. no UP)} other{{n} tirades des de l'últim {star} (incl. no UP)}}",
-  "@pitySinceLastAny": {
-    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
-  },
   "pityRankOrAbove": "Pity de {star}+",
-  "@pityRankOrAbove": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "timelineNoRecordsForRank": "No hi ha registres de {star}",
-  "@timelineNoRecordsForRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "timelineSinceLast": "{n, plural, one{{n} tirada} other{{n} tirades}}",
-  "@timelineSinceLast": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "luckTierLucky": "Amb sort",
   "luckTierAverage": "Normal",
   "luckTierUnlucky": "Sense sort",
   "timelineNowLabel": "Ara",
   "timelineNowPulls": "{n, plural, one{{n} tirada} other{{n} tirades}}",
-  "@timelineNowPulls": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceLast": "{n, plural, one{{n} tirada des de l'últim {star}} other{{n} tirades des de l'últim {star}}}",
-  "@timelineNowSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceCrossPool": "{n, plural, one{{n} tirada des de l'últim {star}, sumant tots els bàners} other{{n} tirades des de l'últim {star}, sumant tots els bàners}}",
-  "@timelineNowSinceCrossPool": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineMonthLabel": "{month} / {year}",
-  "@timelineMonthLabel": {
-    "placeholders": {
-      "year": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "timelineScrollLeft": "Desplaça a l'esquerra",
   "timelineScrollRight": "Desplaça a la dreta",
   "timelineLoadMore": "{n, plural, =1{Carrega'n més (en queda 1)} other{Carrega'n més (en queden {n})}}",
-  "@timelineLoadMore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "filterRarityAll": "Totes les rareses",
   "filterRarityRankOnly": "Només {star}",
-  "@filterRarityRankOnly": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "filterKindAll": "Tots els tipus",
   "filterSearchHint": "Cerca per nom...",
   "filterClear": "Esborra els filtres",
@@ -630,154 +212,36 @@
   "pagerLast": "Última",
   "pagerJumpTitle": "Ves a la pàgina",
   "pagerJumpLabel": "Pàgina ({min}–{max})",
-  "@pagerJumpLabel": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpCurrent": "Pàgina actual: {page} · Registres: {total}",
-  "@pagerJumpCurrent": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpGo": "Ves-hi",
   "pagerJumpInvalid": "Introdueix una pàgina entre {min} i {max}",
-  "@pagerJumpInvalid": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsClearActive": "Esborra les dades del compte actual",
   "settingsClearAll": "Esborra totes les dades",
   "settingsRefetchItemImagesTitle": "Força la nova baixada de les imatges dels objectes",
-  "@settingsRefetchItemImagesTitle": {
-    "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
-  },
   "settingsRefetchItemImagesEmpty": "Encara no hi ha registres de Revelation; no hi ha res per tornar a baixar",
-  "@settingsRefetchItemImagesEmpty": {
-    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
-  },
   "confirmRefetchItemImagesTitle": "Força la nova baixada de les imatges dels objectes",
-  "@confirmRefetchItemImagesTitle": {
-    "description": "Title of the AlertDialog confirming the refetch action."
-  },
   "confirmRefetchItemImagesBody": "S'esborrarà tota la memòria cau local d'imatges dels objectes i es tornaran a baixar les icones dels objectes. Les imatges de detall es baixaran quan les necessitis, la propera vegada que obris el detall d'un objecte. Segons el nombre d'objectes, això pot consumir uns minuts i dades.",
-  "@confirmRefetchItemImagesBody": {
-    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
-  },
   "confirmRefetchItemImagesConfirm": "Comença a baixar",
-  "@confirmRefetchItemImagesConfirm": {
-    "description": "Confirm button label in the refetch AlertDialog."
-  },
   "settingsItemData": "Dades dels objectes",
-  "@settingsItemData": {
-    "description": "Settings page section title for item metadata controls (non-destructive update)."
-  },
   "settingsRefreshItemDataDesc": "Torna a obtenir els detalls més recents de tots els objectes (descripció, llista d'imatges, etc.) i conserva les imatges ja baixades; les imatges noves es baixen quan obres el detall de l'objecte.",
-  "@settingsRefreshItemDataDesc": {
-    "description": "Description under the item data section explaining the non-destructive metadata refresh."
-  },
   "itemDataSourceNote": "Les icones i els detalls dels objectes provenen de Silver Palace Wiki (sp.csxylic.com), un lloc de fans no oficial. Els recursos del joc són © HappyElements.",
-  "@itemDataSourceNote": {
-    "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
-  },
   "settingsRefreshItemDataTitle": "Actualitza les dades dels objectes",
-  "@settingsRefreshItemDataTitle": {
-    "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
-  },
   "settingsRefreshItemDataEmpty": "Encara no hi ha registres de Revelation; no hi ha res per actualitzar",
-  "@settingsRefreshItemDataEmpty": {
-    "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
-  },
   "confirmRefreshItemDataTitle": "Vols actualitzar les dades dels objectes?",
-  "@confirmRefreshItemDataTitle": {
-    "description": "Title of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataBody": "Es tornaran a obtenir els detalls de tots els objectes i es conservaran les imatges ja baixades; les imatges noves es baixen quan obres el detall. Vols actualitzar-les ara?",
-  "@confirmRefreshItemDataBody": {
-    "description": "Body of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataConfirm": "Comença a actualitzar",
-  "@confirmRefreshItemDataConfirm": {
-    "description": "Confirm button label in the item data update dialog."
-  },
   "progressDoneItemDataSummary": "{count, plural, one{S'han actualitzat les dades de {count} objecte} other{S'han actualitzat les dades de {count} objectes}}",
-  "@progressDoneItemDataSummary": {
-    "description": "Completion summary main line for the update item data flow: number of items whose metadata was refreshed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataImagesSummary": "{count, plural, one{S'ha baixat {count} imatge d'objecte} other{S'han baixat {count} imatges d'objectes}}",
-  "@progressDoneItemDataImagesSummary": {
-    "description": "Completion line shown only when count > 0: item images back-filled during the update item data flow.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataPrunedSummary": "{count, plural, one{S'han netejat les dades d'idiomes obsolets de {count} objecte} other{S'han netejat les dades d'idiomes obsolets de {count} objectes}}",
-  "@progressDoneItemDataPrunedSummary": {
-    "description": "Completion line shown only when count > 0: items whose stale-language metadata was pruned.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImageCache": "Memòria cau d'imatges",
-  "@settingsImageCache": {
-    "description": "Settings page section title for image cache controls."
-  },
   "settingsImageCacheTotal": "Total",
-  "@settingsImageCacheTotal": {
-    "description": "Label for total cache size (icon + gallery)."
-  },
   "settingsImageCacheIcons": "Icones",
-  "@settingsImageCacheIcons": {
-    "description": "Label for icon cache size (small thumbnails shown in record list)."
-  },
   "settingsImageCacheGallery": "Imatges de detall",
-  "@settingsImageCacheGallery": {
-    "description": "Label for gallery cache size (large detail images shown in item dialog)."
-  },
   "settingsImageCacheCalculating": "S'està calculant...",
-  "@settingsImageCacheCalculating": {
-    "description": "Loading placeholder while scanning cache size."
-  },
   "settingsImageCacheFailed": "No s'ha pogut llegir la mida de la memòria cau",
-  "@settingsImageCacheFailed": {
-    "description": "Shown when scanning cache size fails (e.g. permission denied)."
-  },
   "settingsImageCacheClearGallery": "Esborra les imatges de detall",
   "confirmClearGalleryCacheTitle": "Vols esborrar les imatges de detall?",
   "confirmClearGalleryCacheBody": "S'eliminaran uns {size} d'imatges de detall dels objectes; es conserva la memòria cau d'icones. Es tornaran a baixar la propera vegada que obris el detall d'un objecte.",
-  "@confirmClearGalleryCacheBody": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearGalleryCacheConfirm": "Esborra",
   "settingsImageCacheClearGalleryFailed": "No s'han pogut esborrar les imatges de detall",
   "settingsExportData": "Exporta les dades",
@@ -794,22 +258,8 @@
   "shareImageShowFullUid": "Mostra l'UID complet a la imatge",
   "shareImageShowFullUidHint": "Si està desactivat, només es mostren els 3 primers dígits i la resta s'amaga amb •",
   "shareImageUpdatedAt": "Actualitzat: {time}",
-  "@shareImageUpdatedAt": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopiedOnly": "S'ha copiat al porta-retalls",
   "shareImageSaved": "S'ha desat: {path}",
-  "@shareImageSaved": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopyFailed": "No s'ha pogut copiar al porta-retalls",
   "shareImageFailed": "No s'ha pogut generar la imatge per compartir",
   "shareImagePreviewGenerating": "S'està generant la previsualització...",
@@ -818,85 +268,26 @@
   "exportDialogSuccessTitle": "Exportació completada",
   "exportDialogFailedTitle": "Error d'exportació",
   "settingsExportFailed": "Ha fallat l'exportació: {error}",
-  "@settingsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSuccess": "S'ha exportat a {path}",
-  "@settingsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportConfirmTitle": "Confirmació d'importació",
   "settingsImportConfirmIntro": "{accounts, plural, one{S'importarà {accounts} compte} other{S'importaran {accounts} comptes}} (registres en total: {records}):",
-  "@settingsImportConfirmIntro": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportConfirmMergeHeader": "Els comptes següents es combinaran amb les dades locals; no s'eliminarà cap registre existent:",
   "settingsImportConfirmNoConflict": "No hi ha conflictes de dades.",
   "settingsImportConfirmPreserveFooter": "Es conservaran els altres comptes existents ({uids}).",
-  "@settingsImportConfirmPreserveFooter": {
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonInvalidFormat": "El format del fitxer no és vàlid o el fitxer està malmès",
   "importReasonIncompatibleVersion": "La versió de les dades d'aquesta còpia de seguretat no és compatible amb l'aplicació actual i no es pot importar",
   "importReasonUnreadable": "No s'ha pogut llegir el fitxer",
   "importReasonForeignApp": "Aquest fitxer no l'ha exportat aquesta aplicació",
   "importReasonNotPlatformFile": "Aquest fitxer no és una exportació vàlida de {platform}",
-  "@importReasonNotPlatformFile": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "exportReasonWriteFailed": "No s'ha pogut escriure el fitxer. Comprova la ubicació i els permisos",
   "settingsImportFailed": "Ha fallat la importació: {reason}",
-  "@settingsImportFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSelectTitle": "Tria els comptes que vols exportar",
   "settingsImportSelectTitle": "Tria els comptes que vols importar",
   "settingsImportMergeBadge": "Combinació",
   "accountsPickerSelectAll": "Selecciona-ho tot",
   "accountRecordCount": "{n, plural, one{{n} registre} other{{n} registres}}",
-  "@accountRecordCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "confirmTitle": "Confirmació",
   "confirmClearActiveBody": "S'eliminaran permanentment tots els registres de Revelation de l'UID {uid}. Escriu l'UID per confirmar-ho:",
-  "@confirmClearActiveBody": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearAllBody": "S'eliminaran permanentment els registres de Revelation de tots els comptes. Escriu DELETE per confirmar-ho:",
   "confirmDelete": "Suprimeix",
   "confirmImport": "Importa",
@@ -904,13 +295,6 @@
   "confirmContinue": "Continua",
   "accountListEmpty": "Encara no hi ha comptes",
   "accountLastUpdated": "Última actualització: {time}",
-  "@accountLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "accountActiveTag": "Actiu",
   "accountSetActive": "Defineix com a actiu",
   "accountRemove": "Elimina",
@@ -923,555 +307,140 @@
   "accountDragHandleTooltip": "Arrossega per reordenar",
   "loadingBootstrap": "S'està carregant...",
   "timelineTopRarityTitle": "Cronologia de {star} ({n})",
-  "@timelineTopRarityTitle": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "bannerTopRarityCountTitle": "Recompte de la raresa més alta per bàner",
   "bannerTopRarityPullsSinceLast": "{n, plural, one{{n} tirada des de l'últim {star}} other{{n} tirades des de l'últim {star}}}",
-  "@bannerTopRarityPullsSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "updateTitle": "Nova versió disponible: {version}",
-  "@updateTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateReleasedAt": "Publicada el {date}",
-  "@updateReleasedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "updateButtonDownload": "Baixa",
   "updateButtonUpdate": "Actualitza",
   "updateNotesUnavailable": "Les notes de la versió no estan disponibles ara mateix. Consulta Google Play per a més detalls.",
   "updateDownloadingMessage": "S'està baixant l'actualització...",
-  "@updateDownloadingMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
-  },
   "updateDownloadedMessage": "S'ha baixat l'actualització",
-  "@updateDownloadedMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
-  },
   "updateDownloadingVersionMessage": "S'està baixant l'actualització {version}...",
-  "@updateDownloadingVersionMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateDownloadedVersionMessage": "S'ha baixat l'actualització {version}",
-  "@updateDownloadedVersionMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateRestartAction": "Reinicia",
   "updateInAppUnavailable": "Ara mateix no es pot actualitzar des de l'aplicació. Actualitza-la des de Google Play.",
   "updateOpenPlayStore": "Obre Google Play",
   "updateInstallRestartAction": "Instal·la i reinicia",
-  "@updateInstallRestartAction": {
-    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
-  },
   "updateInAppUnavailableWindows": "Ara mateix no es pot actualitzar des de l'aplicació. Baixa la versió nova des de GitHub.",
-  "@updateInAppUnavailableWindows": {
-    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
-  },
   "updateOpenGitHub": "Obre GitHub",
-  "@updateOpenGitHub": {
-    "description": "Windows bottom status bar action that opens the latest GitHub release page"
-  },
   "updateButtonSkip": "Omet aquesta versió",
   "updateButtonLater": "Més tard",
   "updateCheckButton": "Cerca actualitzacions",
   "updateChecking": "S'està comprovant...",
   "updateAlreadyLatest": "Tens la versió més recent",
   "updateCheckFailed": "Ha fallat la comprovació d'actualitzacions: {reason}",
-  "@updateCheckFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorNetwork": "No s'ha pogut connectar. Comprova la xarxa",
   "updateErrorTimeout": "S'ha esgotat el temps de la sol·licitud",
   "updateErrorRateLimited": "S'ha esgotat la quota de l'API de GitHub. Torna-ho a provar més tard",
   "updateErrorServer": "Error del servidor (HTTP {status})",
-  "@updateErrorServer": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorFormat": "Format de resposta inesperat",
   "updateErrorPlay": "No s'ha pogut accedir a Google Play, o aquesta còpia no s'ha instal·lat des de Google Play",
   "currentReleaseTitle": "Notes de la versió actual",
-  "@currentReleaseTitle": {
-    "description": "Title of the dialog showing release notes for the currently installed version."
-  },
   "currentReleaseNotFound": "No s'han trobat les notes de la versió {version}",
-  "@currentReleaseNotFound": {
-    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "currentReleaseOpenOnGithub": "Mostra a GitHub",
-  "@currentReleaseOpenOnGithub": {
-    "description": "Action button: open this release page on github.com in the external browser."
-  },
   "currentReleaseOpenReleasesPage": "Ves a la pàgina de GitHub Releases",
-  "@currentReleaseOpenReleasesPage": {
-    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
-  },
   "aboutViewReleaseNotes": "Mostra les notes de la versió",
-  "@aboutViewReleaseNotes": {
-    "description": "Settings > About: button next to the version label that opens the current-release dialog."
-  },
   "aboutRateOnPlay": "Valora a Google Play",
-  "@aboutRateOnPlay": {
-    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
-  },
   "updateErrorWipeItemImageCache": "No s'ha pogut esborrar la memòria cau d'imatges dels objectes: {detail}",
-  "@updateErrorWipeItemImageCache": {
-    "description": "Force-refetch flow: failed to clear the local item-image index or cache directory. {detail} is the sanitized exception message.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogs": "Registres de depuració",
-  "@settingsLogs": {},
   "settingsLogsHint": "Si tens problemes, exporta els registres per ajudar els desenvolupadors a investigar-los.",
-  "@settingsLogsHint": {},
   "settingsLogsReport": "Informa d'un problema",
-  "@settingsLogsReport": {},
   "settingsLogsExport": "Exporta els registres",
-  "@settingsLogsExport": {},
   "settingsLogsOpenFolder": "Obre la carpeta de registres",
-  "@settingsLogsOpenFolder": {},
   "settingsLogsClear": "Esborra tots els registres",
-  "@settingsLogsClear": {},
   "settingsLogsExportSuccess": "S'han exportat els registres: {path}",
-  "@settingsLogsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsExportFailed": "Ha fallat l'exportació dels registres: {error}",
-  "@settingsLogsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsClearConfirmBody": "S'eliminaran permanentment tots els fitxers de logs/. Exporta'ls primer si els necessites per informar d'errors. Escriu CLEAR per confirmar-ho.",
   "galleryIconLabel": "Icona",
-  "@galleryIconLabel": {
-    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
-  },
   "galleryPrevTab": "Anterior",
-  "@galleryPrevTab": {
-    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll - it switches the selected gallery page."
-  },
   "galleryNextTab": "Següent",
-  "@galleryNextTab": {
-    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
-  },
   "detailScrollDown": "Desplaça avall",
-  "@detailScrollDown": {
-    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
-  },
   "galleryLazyLoadFailed": "No s'ha pogut carregar la imatge",
-  "@galleryLazyLoadFailed": {
-    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
-  },
   "actionRetry": "Torna-ho a provar",
-  "@actionRetry": {
-    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
-  },
   "actionCopyImage": "Copia la imatge",
-  "@actionCopyImage": {
-    "description": "Menu item in item detail image overflow menu: copy the current image to clipboard."
-  },
   "actionSaveImage": "Desa la imatge",
-  "@actionSaveImage": {
-    "description": "Menu item in item detail image overflow menu: save the current image to a file."
-  },
   "actionRefetchImage": "Torna a baixar la imatge",
-  "@actionRefetchImage": {
-    "description": "Menu item in item detail image overflow menu: re-fetch the current image."
-  },
   "itemImageSavedTo": "S'ha desat la imatge a {path}",
-  "@itemImageSavedTo": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    },
-    "description": "Snackbar after saving an item detail image to the given path."
-  },
   "itemImageSaveFailed": "No s'ha pogut desar la imatge",
-  "@itemImageSaveFailed": {
-    "description": "Snackbar when saving an item detail image fails."
-  },
   "itemImageCopied": "S'ha copiat la imatge al porta-retalls",
-  "@itemImageCopied": {
-    "description": "Snackbar after copying an item detail image to clipboard."
-  },
   "itemImageCopyFailed": "No s'ha pogut copiar la imatge",
-  "@itemImageCopyFailed": {
-    "description": "Snackbar when copying an item detail image to clipboard fails."
-  },
   "actionCloseImagePreview": "Tanca la previsualització de la imatge",
-  "@actionCloseImagePreview": {
-    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
-  },
   "actionZoomIn": "Amplia",
-  "@actionZoomIn": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is at fit (a click will zoom in)."
-  },
   "actionZoomOut": "Redueix",
-  "@actionZoomOut": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
-  },
   "actionViewOnSite": "Mostra a Silver Palace Wiki",
-  "@actionViewOnSite": {
-    "description": "Item detail dialog actions: external link button to open the item's page on the site, an unofficial fan site. Uses the site's own name in that language (zh-Hant 白銀之城 Wiki, zh-Hans 白银之城 Wiki, en/de/fr/th Silver Palace Wiki, ja シルバーパレス Wiki, ko 실버 팰리스 Wiki, es Palacio Argenta Wiki, pt Palácio de Prata Wiki, ru Серебряный дворец Wiki); other languages use Silver Palace Wiki."
-  },
   "actionOpenWirelessDebugging": "Obre Depuració sense fil",
-  "@actionOpenWirelessDebugging": {
-    "description": "Button that opens the system Wireless debugging settings page"
-  },
   "setupTitle": "Captura automàtica",
-  "@setupTitle": {
-    "description": "App bar title of the auto capture setup disclosure page"
-  },
   "setupWhyTitle": "Per què cal?",
-  "@setupWhyTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhyBody": "Aquesta aplicació fa servir la depuració sense fil integrada per llegir l'URL que es mostra a la pàgina Revelation Records del joc i l'utilitza per obtenir els teus registres.",
-  "@setupWhyBody": {
-    "description": "Disclosure page: why the app needs wireless debugging"
-  },
   "setupWhatTitle": "Què fa aquesta aplicació",
-  "@setupWhatTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhatBody": "• Configura temporalment un servidor intermediari al telèfon durant la captura; només es bloquegen les connexions a la pàgina Revelation Records, la resta es reenvia amb normalitat i no es desxifra res\n• Restaura el servidor intermediari i es desconnecta just en acabar la captura, i desactiva la depuració sense fil si aquesta aplicació l'havia activada\n• Es concedeix permís per activar i desactivar la depuració sense fil, perquè no l'hagis de tornar a configurar\n• Pots retirar-ho en qualsevol moment a Configuració",
-  "@setupWhatBody": {
-    "description": "Disclosure page bullet list. Keep the line breaks."
-  },
   "setupNeedTitle": "Requisits",
-  "@setupNeedTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupNeedBody": "Android 11 o posterior, Wi‑Fi i notificacions permeses",
-  "@setupNeedBody": {
-    "description": "Disclosure page requirements"
-  },
   "setupStart": "Comença la configuració",
-  "@setupStart": {
-    "description": "Disclosure page primary button"
-  },
   "setupPairTitle": "Vincula la depuració sense fil",
-  "@setupPairTitle": {
-    "description": "App bar title of the pairing guide page"
-  },
   "setupStepDevOptions": "1. Activa les opcions per a desenvolupadors",
-  "@setupStepDevOptions": {
-    "description": "Pairing guide step 1 title"
-  },
   "setupStepDevOptionsBody": "1. Obre la pàgina d'informació a la Configuració del sistema (per exemple, «Informació del telèfon» o «Informació de la tauleta»)\n2. Cerca «Número de compilació» i toca'l 7 vegades\n3. Quan vegis «Ara ets desenvolupador», torna a aquesta aplicació",
-  "@setupStepDevOptionsBody": {
-    "description": "Pairing guide step 1 instructions. Keep the line breaks."
-  },
   "setupDevOptionsUndetected": "Les opcions per a desenvolupadors encara estan desactivades. Si en tocar «Número de compilació» el sistema t'ha dit que no calia fer res més (per exemple, «Ja ets desenvolupador»), l'interruptor principal de les opcions per a desenvolupadors està desactivat. Obre les opcions per a desenvolupadors, activa l'interruptor de la part superior i torna a aquesta aplicació.",
-  "@setupDevOptionsUndetected": {
-    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
-  },
   "setupOpenAbout": "Obre la pàgina d'informació",
-  "@setupOpenAbout": {
-    "description": "Button that opens the system About page"
-  },
   "setupStepDevOptionsDone": "1. Les opcions per a desenvolupadors estan activades",
-  "@setupStepDevOptionsDone": {
-    "description": "Pairing guide step 1 done"
-  },
   "setupStepNotifications": "2. Permet les notificacions",
-  "@setupStepNotifications": {
-    "description": "Pairing guide step 2 title"
-  },
   "setupStepNotificationsBody": "Introduiràs el codi de vinculació en una notificació, així que permet que aquesta aplicació mostri notificacions.",
-  "@setupStepNotificationsBody": {
-    "description": "Pairing guide step 2 explanation"
-  },
   "setupAllowNotifications": "Permet les notificacions",
-  "@setupAllowNotifications": {
-    "description": "Button that requests notification permission"
-  },
   "setupOpenNotificationSettings": "Obre la configuració de notificacions",
-  "@setupOpenNotificationSettings": {
-    "description": "Button that opens the app's notification settings after the permission was denied"
-  },
   "setupStepNotificationsDone": "2. Notificacions permeses",
-  "@setupStepNotificationsDone": {
-    "description": "Pairing guide step 2 done"
-  },
   "setupStepOverlay": "3. Activa els avisos dins del joc",
-  "@setupStepOverlay": {
-    "description": "Pairing guide step 3 title (in-game prompts)"
-  },
   "setupStepOverlayDone": "3. Avisos dins del joc activats",
-  "@setupStepOverlayDone": {
-    "description": "Pairing guide step 3 done"
-  },
   "setupStepOverlayOff": "3. Avisos dins del joc desactivats",
-  "@setupStepOverlayOff": {
-    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
-  },
   "overlayPromptTitle": "Activa els avisos dins del joc",
-  "@overlayPromptTitle": {
-    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
-  },
   "overlayPromptBody": "Durant la captura, aquesta aplicació mostra avisos com \"obtingut\" sobre el joc perquè sàpigues quan pots canviar al bàner següent. Toca \"Ves a la configuració\", cerca aquesta aplicació a la llista que s'obre i activa-la; en tornar a aquesta aplicació continuarà.",
-  "@overlayPromptBody": {
-    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
-  },
   "overlayPromptOpenSettings": "Ves a la configuració",
-  "@overlayPromptOpenSettings": {
-    "description": "Button that opens the overlay permission list in system settings"
-  },
   "overlayPromptSkip": "Omet",
-  "@overlayPromptSkip": {
-    "description": "Button that skips turning on in-game prompts"
-  },
   "settingsOverlay": "Avisos dins del joc",
-  "@settingsOverlay": {
-    "description": "Settings row label: in-game prompts"
-  },
   "settingsOverlayOn": "Activat",
-  "@settingsOverlayOn": {
-    "description": "Settings row value: in-game prompts are on"
-  },
   "settingsOverlayOff": "Desactivat",
-  "@settingsOverlayOff": {
-    "description": "Settings row value: in-game prompts are off"
-  },
   "setupStepPair": "{step}. Vincula",
-  "@setupStepPair": {
-    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
-    "placeholders": {
-      "step": { "type": "int" }
-    }
-  },
   "setupStepPairBody": "1. Toca el botó de sota per obrir Depuració sense fil\n2. Activa «Depuració sense fil» i toca «Vincula el dispositiu amb un codi de vinculació»\n3. Llisca cap avall des de la part superior de la pantalla i, a la notificació d'aquesta aplicació, introdueix el codi de vinculació de 6 dígits que es mostra a la pantalla de vinculació de Depuració sense fil",
-  "@setupStepPairBody": {
-    "description": "Pairing guide step 3 instructions. Keep the line breaks."
-  },
   "setupSamsungAutoBlockerHint": "Dispositius Samsung: si l'interruptor de «Depuració sense fil» és gris i no respon, ves a «Ajustos» → «Seguretat i privadesa» → «Bloquejador automàtic» i desactiva'l.",
-  "@setupSamsungAutoBlockerHint": {
-    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
-  },
   "setupNoWifi": "La depuració sense fil només funciona amb Wi‑Fi. Connecta't primer a una xarxa Wi‑Fi i després toca «Obre Depuració sense fil».",
-  "@setupNoWifi": {
-    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
-  },
   "setupWaitingCode": "S'està esperant que introdueixis el codi de vinculació a la notificació...\nIntrodueix-lo mentre la pantalla de vinculació de Depuració sense fil encara estigui oberta.",
-  "@setupWaitingCode": {
-    "description": "Pairing guide while waiting for the code. Keep the line break."
-  },
   "setupOpenWirelessAgain": "Torna a obrir Depuració sense fil",
-  "@setupOpenWirelessAgain": {
-    "description": "Button to open Wireless debugging again while waiting"
-  },
   "setupPairing": "S'està vinculant...",
-  "@setupPairing": {
-    "description": "Shown while pairing and granting permission"
-  },
   "setupConnectFailedTitle": "Vinculat, però no es pot connectar a la depuració sense fil",
-  "@setupConnectFailedTitle": {
-    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedBody": "Aquesta aplicació està vinculada amb el dispositiu, però no es pot connectar a la depuració sense fil. En alguns dispositius, el sistema impedeix que les aplicacions es connectin a la depuració sense fil des del mateix dispositiu.",
-  "@setupConnectFailedBody": {
-    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
-  },
   "setupConnectFailedHowTitle": "Què pots provar",
-  "@setupConnectFailedHowTitle": {
-    "description": "Card title for things to try when the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedHowBody": "1. A la pàgina Depuració sense fil, desactiva-la i torna-la a activar\n2. Torna a l'aplicació i toca Torna-ho a provar",
-  "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
-  },
   "setupGrantFailedTitle": "Vinculat; falta un pas",
-  "@setupGrantFailedTitle": {
-    "description": "Card title when pairing worked but the permission grant failed"
-  },
   "setupGrantFailedBody": "El dispositiu té una restricció de seguretat addicional. Activa una opció més perquè aquesta aplicació pugui activar i desactivar automàticament la depuració sense fil.",
-  "@setupGrantFailedBody": {
-    "description": "Explanation when the permission grant failed"
-  },
   "setupGrantHowTitle": "Com s'activa",
-  "@setupGrantHowTitle": {
-    "description": "Card title for how to enable the extra option"
-  },
   "setupGrantHowBody": "1. Obre les opcions per a desenvolupadors\n2. Activa l'interruptor corresponent a la marca del dispositiu:\n• Xiaomi: «Depuració per USB (Configuració de seguretat)»\n• OPPO / realme: «Desactiva la supervisió de permisos»\nNota: has d'activar l'interruptor de la llista, no «Depuració per USB».\n3. Comprova que la depuració sense fil estigui activada, torna i toca Torna-ho a provar\n\nNo trobes l'interruptor? Toca Omet a sota i activa tu mateix la depuració sense fil a cada actualització.",
-  "@setupGrantHowBody": {
-    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
-  },
   "setupOpenDeveloperOptions": "Obre les opcions per a desenvolupadors",
-  "@setupOpenDeveloperOptions": {
-    "description": "Button that opens Developer options"
-  },
   "setupRetry": "Torna-ho a provar",
-  "@setupRetry": {
-    "description": "Button to retry granting the permission"
-  },
   "setupSkipGrant": "Omet (activa tu mateix la depuració sense fil a cada actualització)",
-  "@setupSkipGrant": {
-    "description": "Link to skip the grant and use manual toggle mode"
-  },
   "setupDoneTitle": "Tot a punt",
-  "@setupDoneTitle": {
-    "description": "Title when setup finished"
-  },
   "setupDoneBody": "A partir d'ara, «Actualitza» farà la captura automàticament. No cal cap més configuració.",
-  "@setupDoneBody": {
-    "description": "Body when setup finished"
-  },
   "setupDoneManualBody": "Quan toquis Actualitza, activa la depuració sense fil quan se't demani.",
-  "@setupDoneManualBody": {
-    "description": "Body when setup finished in manual toggle mode"
-  },
   "setupDoneReturning": "S'està tornant i s'inicia l'actualització...",
-  "@setupDoneReturning": {
-    "description": "Shown just before returning and starting the update"
-  },
   "settingsLogAccess": "Captura automàtica",
-  "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
-  },
   "settingsLogAccessMethod": "Mètode de captura",
-  "@settingsLogAccessMethod": {
-    "description": "Settings row label: the current log access method"
-  },
   "logAccessMethodRoot": "Root",
-  "@logAccessMethodRoot": {
-    "description": "Log access method name: root. 'root' is a technical term, keep it."
-  },
   "logAccessMethodWireless": "Depuració sense fil",
-  "@logAccessMethodWireless": {
-    "description": "Log access method name: wireless debugging"
-  },
   "logAccessMethodNone": "Sense configurar",
-  "@logAccessMethodNone": {
-    "description": "Log access method not set up yet"
-  },
   "settingsPairingStatus": "Vinculació",
-  "@settingsPairingStatus": {
-    "description": "Settings row label: wireless debugging pairing status"
-  },
   "settingsPaired": "Vinculat",
-  "@settingsPaired": {
-    "description": "Pairing status: paired and the app can toggle wireless debugging"
-  },
   "settingsPairedManual": "Vinculat (activa manualment la depuració sense fil)",
-  "@settingsPairedManual": {
-    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
-  },
   "settingsRetryGrant": "Torna a provar el permís",
-  "@settingsRetryGrant": {
-    "description": "Settings button to retry granting the permission to toggle wireless debugging"
-  },
   "settingsSetupLogAccess": "Configura",
-  "@settingsSetupLogAccess": {
-    "description": "Settings button that opens the log access setup page"
-  },
   "settingsUnpair": "Elimina la vinculació",
-  "@settingsUnpair": {
-    "description": "Settings button to remove the wireless debugging pairing"
-  },
   "settingsUnpairConfirmTitle": "Vols eliminar la vinculació?",
-  "@settingsUnpairConfirmTitle": {
-    "description": "Confirm dialog title for removing the pairing"
-  },
   "settingsUnpairConfirmBody": "S'esborrarà la clau de vinculació d'aquesta aplicació i es retirarà el permís d'aquesta aplicació per activar o desactivar la depuració sense fil. Hauràs de tornar a vincular-lo per fer servir la depuració sense fil més endavant.",
-  "@settingsUnpairConfirmBody": {
-    "description": "Confirm dialog body for removing the pairing"
-  },
   "settingsUnpairDone": "S'ha eliminat la vinculació",
-  "@settingsUnpairDone": {
-    "description": "Title of the dialog after the pairing was removed"
-  },
   "settingsUnpairDoneBody": "S'ha esborrat la clau de vinculació d'aquesta aplicació i s'ha retirat el permís per activar i desactivar la depuració sense fil.",
-  "@settingsUnpairDoneBody": {
-    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
-  },
   "settingsUnpairUnreachableTitle": "S'ha esborrat la clau de vinculació",
-  "@settingsUnpairUnreachableTitle": {
-    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
-  },
   "settingsUnpairUnreachableBody": "S'ha esborrat la clau de vinculació d'aquesta aplicació, però aquesta vegada no s'ha pogut connectar a la depuració sense fil, així que el permís per activar-la i desactivar-la no s'ha retirat.",
-  "@settingsUnpairUnreachableBody": {
-    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
-  },
   "settingsUnpairUnreachableRevokeHint": "Aquesta aplicació no fa servir aquest permís mentre no està vinculada. Per retirar-lo del tot, connecta't a una xarxa Wi‑Fi, torna a vincular-la i desvincula-la una altra vegada.",
-  "@settingsUnpairUnreachableRevokeHint": {
-    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
-  },
   "settingsUnpairLeftover": "La llista Depuració sense fil → Dispositius vinculats del sistema continuarà mostrant «{name}». Ja no es pot connectar, així que el pots deixar; per eliminar-lo, toca'l i esborra'l.",
-  "@settingsUnpairLeftover": {
-    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsUnpairLeftoverAlso": "La llista Depuració sense fil → Dispositius vinculats del sistema també mostra «{name}»; toca'l per esborrar-lo.",
-  "@settingsUnpairLeftoverAlso": {
-    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "actionShare": "Comparteix",
   "shareFailed": "No s'ha pogut compartir",
   "dialogSaveAsTitle": "Desa com a",

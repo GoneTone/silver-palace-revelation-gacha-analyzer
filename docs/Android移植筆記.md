@@ -647,7 +647,7 @@ Android 回報的語言帶 script code，格式是 `zh-Hant-TW`（Windows 是 `z
   - 說明頁原本寫「讀完立刻關閉無線偵錯」，但設定前就開著的無線偵錯不會被關，改成「無線偵錯若是本 App 打開的，會一併關閉」。說明頁、商店說明、隱私權政策這類描述行為的文字，改行為時要一起檢查。
   - 改既有字串的意思時，31 種語言要一起改；只改核心四語的話，其他語言會繼續顯示舊的錯誤內容。
   - 中日文與英數字之間要空一格（「電腦上的 log 檔」「件の ID を」）。用腳本批次替換時，替換字串要自己帶空格，替換完再掃一次。
-- **Crowdin**：這 27 種語言由 Crowdin 管理，翻譯先直接寫進 repo。合併後若 Crowdin 同步把現有翻譯蓋掉（例如蓋回空白），再到那時處理。
+- **Crowdin**（2026-12-22 起停用，翻譯改由 PR 貢獻，見 [translating.md](translating.md)；本節提到的 Crowdin 設定都已移除，只保留當時的紀錄）：這 27 種語言由 Crowdin 管理，翻譯先直接寫進 repo。合併後若 Crowdin 同步把現有翻譯蓋掉（例如蓋回空白），再到那時處理。
 - **不支援的語言會掉到南非語**：系統語言清單完全對不上 App 的語言時，Flutter 預設取 `supportedLocales` 的第一個；gen-l10n 依字母排序，加了 27 種語言後第一個變成 `af`（南非語），印尼文、印地文等使用者會看到整個 App 是南非語。`localeListResolution` 在整份清單都對不上（或清單為空）時改回傳英文，`locale_metadata_test` 用實際語言清單鎖住。模擬器上不容易重現：Android 會把系統語言接在 App 語言後面，只切 App 語言時 Flutter 還是會拿到系統的英文。
 - **Android 原生字串也要翻**：啟動器上的 App 名稱與無線偵錯配對通知走 `res/values-*/strings.xml`，不在 ARB 裡；補 ARB 時漏了這邊，選其他語言時這 16 個字串會顯示英文。補齊時 App 名稱沿用各語言 ARB 的 `appName`；「無線偵錯」「使用配對碼配對裝置」等系統用語沿用 ARB 引導頁已對過的 Android 官方譯名與引號樣式；單、雙引號要加反斜線跳脫。`android_locales_config_test` 檢查 `locales_config.xml` 列出的每種語言都有字串檔，且字串名稱與英文版一致。
   - **資料夾代碼**：希伯來文要用 `values-iw`，不能用 `values-he`（Android 比對資源時會把語言代碼轉成舊式寫法 `he` → `iw`，aapt2 卻照原樣編成 `he`，結果對不到）。挪威文 `values-nb`（見下）、巴西葡文 `values-pt-rBR`、繁中 `values-zh-rTW`、簡中 `values-zh-rCN`，英文寫在預設的 `values/`。

@@ -3,20 +3,6 @@
   "localeNativeName": "Suomi",
   "localeTranslator": "<a href=\"https://claude.com/claude-code\">Claude Code</a>",
   "localeTranslatorLabel": "Kääntäjä: {translator}",
-  "@localeNativeName": {
-    "description": "Native name of this locale, shown in language picker."
-  },
-  "@localeTranslator": {
-    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
-  },
-  "@localeTranslatorLabel": {
-    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
-    "placeholders": {
-      "translator": {
-        "type": "String"
-      }
-    }
-  },
   "appName": "Silver Palace Revelation Gacha Analyzer",
   "actionUpdate": "Päivitä",
   "actionCancel": "Peruuta",
@@ -40,108 +26,29 @@
   "navSectionGacha": "Revelation",
   "footerNotSynced": "Ei synkronoitu",
   "footerLastUpdated": "Päivitetty viimeksi: {time}",
-  "@footerLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "relativeNow": "Juuri nyt",
   "relativeSecondsAgo": "{count, plural, =1{1 sekunti sitten} other{{count} sekuntia sitten}}",
-  "@relativeSecondsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMinutesAgo": "{count, plural, =1{1 minuutti sitten} other{{count} minuuttia sitten}}",
-  "@relativeMinutesAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeHoursAgo": "{count, plural, =1{1 tunti sitten} other{{count} tuntia sitten}}",
-  "@relativeHoursAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeDaysAgo": "{count, plural, =1{1 päivä sitten} other{{count} päivää sitten}}",
-  "@relativeDaysAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMonthsAgo": "{count, plural, =1{1 kuukausi sitten} other{{count} kuukautta sitten}}",
-  "@relativeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeYearsAgo": "{count, plural, =1{1 vuosi sitten} other{{count} vuotta sitten}}",
-  "@relativeYearsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "uidSwitchTooltip": "Vaihda tiliä",
   "uidNotSynced": "Ei synkronoitu",
   "uidActiveSuffix": " (aktiivinen)",
   "emptyNoSyncTitle": "Tietoja ei ole vielä synkronoitu",
   "emptyNoSyncMessage": "Aloita napauttamalla {icon} oikeassa yläkulmassa",
-  "@emptyNoSyncMessage": {
-    "placeholders": {
-      "icon": {
-        "type": "String"
-      }
-    }
-  },
   "emptyNoRecords": "Tällä bannerilla ei ole tapahtumia",
   "emptyNoFilterMatch": "Suodatinta vastaavia tapahtumia ei ole",
   "emptyNoGachaRecords": "Revelation-historiaa ei vielä ole",
   "statsTotal": "Vetoja yhteensä",
   "statsRankCount": "{star}-määrä",
-  "@statsRankCount": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "statsShareOfTotal": "{rate} % kaikista",
-  "@statsShareOfTotal": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
   "statsRarityDistribution": "Harvinaisuusjakauma",
   "statsUpStatsTitle": "UP-tilastot",
   "statsUpLimitedNote": "{pulls, plural, =1{Vain Limited-Time-bannerit, {pulls} veto} other{Vain Limited-Time-bannerit, {pulls} vetoa}}",
-  "@statsUpLimitedNote": {
-    "placeholders": { "pulls": { "type": "int" } }
-  },
   "statsUpRowLabel": "{star} UP",
-  "@statsUpRowLabel": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfRank": "Osuus {star}",
-  "@statsUpShareOfRank": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfPulls": "Osuus vedoista",
   "statsNonUp": "Ei-UP",
   "statsItemTypeDistribution": "Tyyppijakauma",
@@ -154,45 +61,13 @@
   "tableKind": "Tyyppi",
   "tableRarity": "Harvinaisuus",
   "rarityStar": "{rank}★",
-  "@rarityStar": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "rarityUpStar": "UP {star}",
-  "@rarityUpStar": {
-    "description": "Rarity label for a rate-up item in a limited pool, used where the pity count resets only on a rate-up (e.g. \"UP 5\u2605\"). {star} is the rarityStar text.",
-    "placeholders": { "star": { "type": "String" } }
-  },
   "tableTotalIndex": "Yht.",
   "tableMainPity": "Pity",
   "tableSortButton": "Lajittelu: {column}",
-  "@tableSortButton": {
-    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
-    "placeholders": {
-      "column": {
-        "type": "String"
-      }
-    }
-  },
   "tableSortDefault": "Lajittelu: oletus",
-  "@tableSortDefault": {
-    "description": "Sort button text when the records are in their default order"
-  },
   "tableSortSheetTitle": "Lajitteluperuste",
-  "@tableSortSheetTitle": {
-    "description": "Title of the bottom sheet that picks the sort column"
-  },
   "tableMainPityTooltip": "Vedot edellisen {star} jälkeen",
-  "@tableMainPityTooltip": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "sortDirectionDesc": "Laskeva",
   "sortDirectionAsc": "Nouseva",
   "sortHintClickToSort": "Lajittele napsauttamalla",
@@ -205,113 +80,16 @@
   "progressOpenGameHint": "Avaa pelissä Revelation Records ja valitse kerran jokainen vaihtoehto ”Revelation Type” -pudotusvalikosta.",
   "progressCaptureFinish": "Valmis, aloita haku",
   "progressCapturePremiereNote": "{pool}: piilotetaan pelissä {count} vedon jälkeen. Jos et näe sitä, paina Valmis.",
-  "@progressCapturePremiereNote": {
-    "placeholders": {
-      "pool": { "type": "String" },
-      "count": { "type": "int" }
-    }
-  },
   "progressFetchingBanner": "Haetaan: {name}",
-  "@progressFetchingBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "progressPoolStatus": "Banneri {index} / {total}, sivu {page}, uusia {count}",
-  "@progressPoolStatus": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "page": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneSummary": "{count, plural, =1{Lisättiin 1 uusi tapahtuma} other{Lisättiin {count} uutta tapahtumaa}}",
-  "@progressDoneSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneImagesSummary": "{count, plural, =1{Ladattiin {count} esinekuva} other{Ladattiin {count} esinekuvaa}}",
-  "@progressDoneImagesSummary": {
-    "description": "Completion summary additional line: how many official guide-server character images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialFailed": "⚠ Osittain epäonnistui: {names}",
-  "@progressPartialFailed": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressRetentionGapHint": "⚠ Revelation-historiaa ei ole haettu yli 6 kuukauteen: {names}. Peli säilyttää vain viimeisten 6 kuukauden tapahtumat, joten väliltä voi puuttua tapahtumia.",
-  "@progressRetentionGapHint": {
-    "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
-    "placeholders": { "names": { "type": "String" } }
-  },
   "progressDoneImportSummary": "{accounts, plural, =1{Tuotiin 1 tili} other{Tuotiin {accounts} tiliä}}: {added, plural, =1{1 uusi} other{{added} uutta}}, {duplicate} oli jo olemassa",
-  "@progressDoneImportSummary": {
-    "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "duplicate": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialImportFailed": "⚠ Tuonti epäonnistui osittain: {uids}",
-  "@progressPartialImportFailed": {
-    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "updateProgressItemDownloading": "Ladataan esineiden kuvia {done}/{total}",
-  "@updateProgressItemDownloading": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressItemFetchingData": "Haetaan esineiden tietoja {done}/{total}",
-  "@updateProgressItemFetchingData": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "errorGachaFailed": "Tapahtumia ei saatu haettua uudelleensieppauksenkaan jälkeen. Palvelin voi olla tilapäisesti poissa käytöstä – yritä myöhemmin uudelleen.",
   "errorNoRecords": "Tällä tilillä ei ole vielä Revelation-historiaa",
   "errorNetwork": "Verkkoyhteys epäonnistui. Tarkista yhteys ja yritä uudelleen.",
@@ -324,14 +102,6 @@
   "pageOverviewGachaSection": "Revelation-yleiskatsaus",
   "pageBannerRecordList": "Tapahtumaluettelo",
   "rarityOverviewTitle": "{star} – yleiskatsaus",
-  "@rarityOverviewTitle": {
-    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "settingsTitle": "Asetukset",
   "settingsAppearance": "Ulkoasu",
   "settingsThemeSystem": "Järjestelmän mukaan",
@@ -345,19 +115,6 @@
   "settingsDataLanguageUnify": "Muunna tietojen kieli nyt",
   "settingsDataLanguageUnifying": "Muunnetaan...",
   "settingsDataLanguageUnifyDone": "Muunnettiin {converted}{fromTitle, plural, =0{} other{ (joista {fromTitle} tittelistä oikeaan nimeen)}}, {unresolved} ei voitu muuntaa.",
-  "@settingsDataLanguageUnifyDone": {
-    "placeholders": {
-      "converted": {
-        "type": "int"
-      },
-      "fromTitle": {
-        "type": "int"
-      },
-      "unresolved": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataLanguageUnifyFailed": "Muunnos epäonnistui, tietoja ei muutettu. Tarkista yhteys ja yritä uudelleen.",
   "settingsDataLanguageUnifyPartialFailed": "Tilit, joiden muunnos epäonnistui: {failed}. Niiden tietoja ei muutettu. Tarkista yhteys ja yritä uudelleen.",
   "settingsDataManagement": "Tietojen hallinta",
@@ -368,13 +125,6 @@
   "cloudSyncAwaitingConsent": "Selain avattiin. Viimeistele valtuutus selaimessa...",
   "cloudSyncAwaitingConsentAndroid": "Viimeistele valtuutus Googlen ikkunassa...",
   "cloudSyncLinkedAs": "Yhdistetty: {email}",
-  "@cloudSyncLinkedAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncAutoToggle": "Automaattinen synkronointi",
   "cloudSyncAutoToggleHint": "Synkronoi automaattisesti, kun sovellus käynnistyy ja tiedot muuttuvat. Manuaalinen synkronointi on käytettävissä myös, kun tämä on pois päältä.",
   "cloudSyncNow": "Synkronoi nyt",
@@ -382,13 +132,6 @@
   "cloudSyncUnlinkConfirmTitle": "Poista yhdistäminen",
   "cloudSyncUnlinkConfirmBody": "Synkronointi lopetetaan. Sekä paikalliset tiedot että pilvivarmuuskopio säilytetään.",
   "cloudSyncLastSynced": "Synkronoitu viimeksi: {time}",
-  "@cloudSyncLastSynced": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncNeverSynced": "Ei vielä synkronoitu",
   "cloudSyncErrorNetwork": "Synkronointi epäonnistui verkko-ongelman vuoksi. Yritetään automaattisesti uudelleen.",
   "cloudSyncErrorBusy": "Synkronointia lykättiin, koska päivitys tai tuonti on käynnissä. Yritetään automaattisesti uudelleen.",
@@ -406,65 +149,25 @@
   "settingsMaskUidInUi": "Peitä UID käyttöliittymässä",
   "settingsMaskUidInUiHint": "Kun asetus on päällä, käyttöliittymän ja tililuettelon UID-tunnuksista näytetään vain kolme ensimmäistä numeroa ja loput peitetään (esim. 123•••••). Hyödyllinen striimatessa tai näyttöä jaettaessa. Ei vaikuta jakokuviin, vietyihin tiedostoihin eikä poiston vahvistusikkunaan.",
   "settingsAdPrivacyOptions": "Mainosten yksityisyysasetukset",
-  "@settingsAdPrivacyOptions": {
-    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
-  },
   "settingsAdPrivacyOptionsHint": "Muuta, suostutko henkilökohtaisten mainosten näyttämiseen.",
-  "@settingsAdPrivacyOptionsHint": {
-    "description": "One-line explanation shown above the ad privacy options button."
-  },
   "settingsPrivacyPolicy": "Tietosuojakäytäntö",
-  "@settingsPrivacyPolicy": {
-    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
-  },
   "settingsAbout": "Tietoja",
   "gameNameWuwa": "Wuthering Waves Convene -analysaattori",
-  "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
-  "@gameNameGenshin": {
-    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameSilverPalace": "Silver Palace Revelation Gacha Analyzer",
-  "@gameNameSilverPalace": {
-    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
-  },
   "gameVersionsTitle": "Kaikki peliversiot",
   "gameVersionsSubtitle": "Saman kehittäjän gacha-analyysityökalut eri peleille. Jokaisella sovelluksella on omat tietonsa.",
   "gameVersionsCurrent": "Nyt käytössä",
-  "@gameVersionsCurrent": {
-    "description": "Section heading above the card of the app the user is running."
-  },
   "gameVersionsInUse": "Käytössä",
-  "@gameVersionsInUse": {
-    "description": "Status chip on the current app's card."
-  },
   "gameVersionsOthers": "Muut versiot",
   "gameVersionsDeviceNote": "Asennustila koskee tätä laitetta",
-  "@gameVersionsDeviceNote": {
-    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
-  },
   "gameVersionsInstalled": "Asennettu",
   "gameVersionsNotInstalled": "Ei asennettu",
   "gameVersionsOpen": "Avaa",
   "gameVersionsOpenFailed": "Avaaminen epäonnistui. Sovellus on ehkä poistettu.",
-  "@gameVersionsOpenFailed": {
-    "description": "Snackbar when launching another installed version fails."
-  },
   "gameVersionsSettingsHint": "Katso versiomme muille peleille: lataa tai avaa suoraan.",
-  "@gameVersionsSettingsHint": {
-    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
-  },
   "gameVersionsFuture": "Muita pelejä saatetaan tukea tulevaisuudessa...",
   "settingsAboutVersion": "Versio {version}",
-  "@settingsAboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "contributorsTitle": "Tekijät",
   "contributorsSubtitle": "Erityiskiitos kaikille, jotka ovat osallistuneet tämän ohjelman kehitykseen!",
   "contributorsProjectLeader": "Projektin ylläpitäjä",
@@ -473,156 +176,35 @@
   "contributorsTranslationReviewer": "Käännösten oikolukijat",
   "contributorsTranslatedLanguages": "Saatavilla olevat kielet",
   "contributorsHelpTranslate": "Eikö kieltäsi löydy? Auta meitä kääntämään!",
+  "contributorsTranslationGuide": "Käännösohje",
   "contributorsProjectLicense": "Projektin lisenssi",
   "contributorsOpenSourceLicenses": "Avoimen lähdekoodin lisenssit",
   "pityRank": "{star}-pity",
-  "@pityRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityCurrent": "{current} / {threshold}",
-  "@pityCurrent": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "threshold": {
-        "type": "int"
-      }
-    }
-  },
   "pityDistance": "{n, plural, =1{1 veto takuuseen} other{{n} vetoa takuuseen}}",
-  "@pityDistance": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityClose": "{n, plural, =1{Takuu lähellä! 1 veto jäljellä} other{Takuu lähellä! {n} vetoa jäljellä}}",
-  "@pityClose": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityGuaranteed": "Takuu pian",
   "pityNoMainRarity": "Ei vielä {star}",
-  "@pityNoMainRarity": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageInterval": "Keskim. {n} vetoa",
-  "@pityAverageInterval": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageIntervalUp": "UP keskim. {n} vetoa",
-  "@pityAverageIntervalUp": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pityAverageIntervalAll": "Kokonaiskeskim. {n} vetoa",
-  "@pityAverageIntervalAll": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pitySinceLastAny": "{n, plural, =1{{n} veto edellisestä {star}-osumasta (myös ei-UP)} other{{n} vetoa edellisestä {star}-osumasta (myös ei-UP)}}",
-  "@pitySinceLastAny": {
-    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
-  },
   "pityRankOrAbove": "{star}+-pity",
-  "@pityRankOrAbove": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "timelineNoRecordsForRank": "Ei {star}-tapahtumia",
-  "@timelineNoRecordsForRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "timelineSinceLast": "{n, plural, =1{1 veto} other{{n} vetoa}}",
-  "@timelineSinceLast": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "luckTierLucky": "Onnekas",
   "luckTierAverage": "Keskiverto",
   "luckTierUnlucky": "Epäonninen",
   "timelineNowLabel": "Nyt",
   "timelineNowPulls": "{n, plural, =1{1 veto} other{{n} vetoa}}",
-  "@timelineNowPulls": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceLast": "{n, plural, =1{1 veto edellisestä {star}} other{{n} vetoa edellisestä {star}}}",
-  "@timelineNowSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceCrossPool": "{n, plural, =1{1 veto edellisestä {star} kaikilla bannereilla} other{{n} vetoa edellisestä {star} kaikilla bannereilla}}",
-  "@timelineNowSinceCrossPool": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineMonthLabel": "{month} / {year}",
-  "@timelineMonthLabel": {
-    "placeholders": {
-      "year": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "timelineScrollLeft": "Vieritä vasemmalle",
   "timelineScrollRight": "Vieritä oikealle",
   "timelineLoadMore": "Lataa lisää ({n} jäljellä)",
-  "@timelineLoadMore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "filterRarityAll": "Kaikki harvinaisuudet",
   "filterRarityRankOnly": "Vain {star}",
-  "@filterRarityRankOnly": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "filterKindAll": "Kaikki tyypit",
   "filterSearchHint": "Hae nimellä...",
   "filterClear": "Tyhjennä suodattimet",
@@ -630,154 +212,36 @@
   "pagerLast": "Viimeinen",
   "pagerJumpTitle": "Siirry sivulle",
   "pagerJumpLabel": "Sivu ({min}–{max})",
-  "@pagerJumpLabel": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpCurrent": "Sivu {page} · {total} tapahtumaa",
-  "@pagerJumpCurrent": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpGo": "Siirry",
   "pagerJumpInvalid": "Anna sivu väliltä {min}–{max}",
-  "@pagerJumpInvalid": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsClearActive": "Tyhjennä nykyisen tilin tiedot",
   "settingsClearAll": "Tyhjennä kaikki tiedot",
   "settingsRefetchItemImagesTitle": "Hae esineiden kuvat uudelleen",
-  "@settingsRefetchItemImagesTitle": {
-    "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
-  },
   "settingsRefetchItemImagesEmpty": "Revelation-historiaa ei vielä ole, ei mitään haettavaa",
-  "@settingsRefetchItemImagesEmpty": {
-    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
-  },
   "confirmRefetchItemImagesTitle": "Hae esineiden kuvat uudelleen",
-  "@confirmRefetchItemImagesTitle": {
-    "description": "Title of the AlertDialog confirming the refetch action."
-  },
   "confirmRefetchItemImagesBody": "Tämä tyhjentää koko paikallisen esinekuvien välimuistin ja lataa esineiden kuvakkeet uudelleen. Yksityiskohtakuvat ladataan tarvittaessa, kun avaat esineen tiedot seuraavan kerran. Esineiden määrästä riippuen tämä voi kestää muutaman minuutin ja kuluttaa dataa.",
-  "@confirmRefetchItemImagesBody": {
-    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
-  },
   "confirmRefetchItemImagesConfirm": "Aloita uudelleenhaku",
-  "@confirmRefetchItemImagesConfirm": {
-    "description": "Confirm button label in the refetch AlertDialog."
-  },
   "settingsItemData": "Esineiden tiedot",
-  "@settingsItemData": {
-    "description": "Settings page section title for item metadata controls (non-destructive update)."
-  },
   "settingsRefreshItemDataDesc": "Hakee uusimmat tiedot kaikille esineille (kuvaus, kuvaluettelo jne.) ja säilyttää jo ladatut kuvat. Uudet kuvat ladataan, kun avaat kyseisen esineen tiedot.",
-  "@settingsRefreshItemDataDesc": {
-    "description": "Description under the item data section explaining the non-destructive metadata refresh."
-  },
   "itemDataSourceNote": "Esineiden kuvakkeet ja tiedot ovat peräisin sivustolta Silver Palace Wiki (sp.csxylic.com), joka on epävirallinen fanisivusto. Pelin materiaalit © HappyElements.",
-  "@itemDataSourceNote": {
-    "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
-  },
   "settingsRefreshItemDataTitle": "Päivitä esineiden tiedot",
-  "@settingsRefreshItemDataTitle": {
-    "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
-  },
   "settingsRefreshItemDataEmpty": "Revelation-historiaa ei vielä ole, ei mitään päivitettävää",
-  "@settingsRefreshItemDataEmpty": {
-    "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
-  },
   "confirmRefreshItemDataTitle": "Päivitetäänkö esineiden tiedot?",
-  "@confirmRefreshItemDataTitle": {
-    "description": "Title of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataBody": "Tämä hakee kaikkien esineiden tiedot uudelleen ja säilyttää jo ladatut kuvat. Uudet kuvat ladataan, kun avaat tiedot. Päivitetäänkö nyt?",
-  "@confirmRefreshItemDataBody": {
-    "description": "Body of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataConfirm": "Aloita päivitys",
-  "@confirmRefreshItemDataConfirm": {
-    "description": "Confirm button label in the item data update dialog."
-  },
   "progressDoneItemDataSummary": "{count, plural, =1{Päivitettiin {count} esineen tiedot} other{Päivitettiin {count} esineen tiedot}}",
-  "@progressDoneItemDataSummary": {
-    "description": "Completion summary main line for the update item data flow: number of items whose metadata was refreshed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataImagesSummary": "{count, plural, =1{Ladattiin {count} esinekuva} other{Ladattiin {count} esinekuvaa}}",
-  "@progressDoneItemDataImagesSummary": {
-    "description": "Completion line shown only when count > 0: item images back-filled during the update item data flow.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataPrunedSummary": "{count, plural, =1{Siivottiin vanhentuneen kielen tiedot {count} esineeltä} other{Siivottiin vanhentuneen kielen tiedot {count} esineeltä}}",
-  "@progressDoneItemDataPrunedSummary": {
-    "description": "Completion line shown only when count > 0: items whose stale-language metadata was pruned.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImageCache": "Kuvavälimuisti",
-  "@settingsImageCache": {
-    "description": "Settings page section title for image cache controls."
-  },
   "settingsImageCacheTotal": "Yhteensä",
-  "@settingsImageCacheTotal": {
-    "description": "Label for total cache size (icon + gallery)."
-  },
   "settingsImageCacheIcons": "Kuvakkeet",
-  "@settingsImageCacheIcons": {
-    "description": "Label for icon cache size (small thumbnails shown in record list)."
-  },
   "settingsImageCacheGallery": "Yksityiskohtakuvat",
-  "@settingsImageCacheGallery": {
-    "description": "Label for gallery cache size (large detail images shown in item dialog)."
-  },
   "settingsImageCacheCalculating": "Lasketaan...",
-  "@settingsImageCacheCalculating": {
-    "description": "Loading placeholder while scanning cache size."
-  },
   "settingsImageCacheFailed": "Välimuistin kokoa ei voitu lukea",
-  "@settingsImageCacheFailed": {
-    "description": "Shown when scanning cache size fails (e.g. permission denied)."
-  },
   "settingsImageCacheClearGallery": "Tyhjennä yksityiskohtakuvat",
   "confirmClearGalleryCacheTitle": "Tyhjennetäänkö yksityiskohtakuvat?",
   "confirmClearGalleryCacheBody": "Noin {size} esineiden yksityiskohtakuvia poistetaan. Kuvakevälimuisti säilytetään. Kuvat ladataan uudelleen, kun avaat esineen tiedot seuraavan kerran.",
-  "@confirmClearGalleryCacheBody": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearGalleryCacheConfirm": "Tyhjennä",
   "settingsImageCacheClearGalleryFailed": "Yksityiskohtakuvien tyhjentäminen epäonnistui",
   "settingsExportData": "Vie tiedot",
@@ -794,22 +258,8 @@
   "shareImageShowFullUid": "Näytä koko UID kuvassa",
   "shareImageShowFullUidHint": "Kun asetus on pois päältä, näytetään vain kolme ensimmäistä numeroa ja loput peitetään merkillä •",
   "shareImageUpdatedAt": "Päivitetty {time}",
-  "@shareImageUpdatedAt": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopiedOnly": "Kopioitu leikepöydälle",
   "shareImageSaved": "Tallennettu: {path}",
-  "@shareImageSaved": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopyFailed": "Leikepöydälle kopioiminen epäonnistui",
   "shareImageFailed": "Jakokuvan luominen epäonnistui",
   "shareImagePreviewGenerating": "Luodaan esikatselua...",
@@ -818,85 +268,26 @@
   "exportDialogSuccessTitle": "Vienti onnistui",
   "exportDialogFailedTitle": "Vienti epäonnistui",
   "settingsExportFailed": "Vienti epäonnistui: {error}",
-  "@settingsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSuccess": "Viety kohteeseen {path}",
-  "@settingsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportConfirmTitle": "Vahvista tuonti",
   "settingsImportConfirmIntro": "{accounts, plural, =1{Tuodaan 1 tili} other{Tuodaan {accounts} tiliä}} (yhteensä {records, plural, =1{1 tapahtuma} other{{records} tapahtumaa}}):",
-  "@settingsImportConfirmIntro": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportConfirmMergeHeader": "Seuraavat tilit yhdistetään paikallisiin tietoihin. Olemassa olevia tapahtumia ei poisteta:",
   "settingsImportConfirmNoConflict": "Ei tietoristiriitoja.",
   "settingsImportConfirmPreserveFooter": "Muut olemassa olevat tilit ({uids}) säilytetään.",
-  "@settingsImportConfirmPreserveFooter": {
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonInvalidFormat": "Tiedostomuoto on virheellinen tai tiedosto on vioittunut",
   "importReasonIncompatibleVersion": "Tämän varmuuskopion tietoversio ei ole yhteensopiva sovelluksen kanssa, eikä sitä voi tuoda",
   "importReasonUnreadable": "Tiedostoa ei voitu lukea",
   "importReasonForeignApp": "Tätä tiedostoa ei ole viety tällä sovelluksella",
   "importReasonNotPlatformFile": "Tämä tiedosto ei ole kelvollinen {platform} -vientitiedosto",
-  "@importReasonNotPlatformFile": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "exportReasonWriteFailed": "Tiedostoa ei voitu kirjoittaa. Tarkista tallennussijainti ja käyttöoikeudet",
   "settingsImportFailed": "Tuonti epäonnistui: {reason}",
-  "@settingsImportFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSelectTitle": "Valitse vietävät tilit",
   "settingsImportSelectTitle": "Valitse tuotavat tilit",
   "settingsImportMergeBadge": "Yhdistä",
   "accountsPickerSelectAll": "Valitse kaikki",
   "accountRecordCount": "{n, plural, =1{1 tapahtuma} other{{n} tapahtumaa}}",
-  "@accountRecordCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "confirmTitle": "Vahvista",
   "confirmClearActiveBody": "Tämä poistaa pysyvästi kaiken Revelation-historian UID:ltä {uid}. Vahvista kirjoittamalla UID:",
-  "@confirmClearActiveBody": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearAllBody": "Tämä poistaa pysyvästi kaikkien tilien Revelation-historian. Vahvista kirjoittamalla DELETE:",
   "confirmDelete": "Poista",
   "confirmImport": "Tuo",
@@ -904,13 +295,6 @@
   "confirmContinue": "Jatka",
   "accountListEmpty": "Ei vielä tilejä",
   "accountLastUpdated": "Päivitetty viimeksi {time}",
-  "@accountLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "accountActiveTag": "Aktiivinen",
   "accountSetActive": "Aseta aktiiviseksi",
   "accountRemove": "Poista",
@@ -923,555 +307,140 @@
   "accountDragHandleTooltip": "Järjestä vetämällä",
   "loadingBootstrap": "Ladataan...",
   "timelineTopRarityTitle": "{star}-aikajana ({n})",
-  "@timelineTopRarityTitle": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "bannerTopRarityCountTitle": "Korkeimman harvinaisuuden määrä bannereittain",
   "bannerTopRarityPullsSinceLast": "{n, plural, =1{1 veto edellisestä {star}} other{{n} vetoa edellisestä {star}}}",
-  "@bannerTopRarityPullsSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "updateTitle": "Uusi versio {version} on saatavilla",
-  "@updateTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateReleasedAt": "Julkaistu {date}",
-  "@updateReleasedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "updateButtonDownload": "Lataa",
   "updateButtonUpdate": "Päivitä",
   "updateNotesUnavailable": "Julkaisutiedot eivät ole juuri nyt saatavilla. Katso lisätiedot Google Playsta.",
   "updateDownloadingMessage": "Ladataan päivitystä...",
-  "@updateDownloadingMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
-  },
   "updateDownloadedMessage": "Päivitys on ladattu",
-  "@updateDownloadedMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
-  },
   "updateDownloadingVersionMessage": "Ladataan päivitystä {version}...",
-  "@updateDownloadingVersionMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateDownloadedVersionMessage": "Päivitys {version} on ladattu",
-  "@updateDownloadedVersionMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateRestartAction": "Käynnistä uudelleen",
   "updateInAppUnavailable": "Sovelluksen sisäinen päivitys ei ole juuri nyt mahdollinen. Päivitä Google Playn kautta.",
   "updateOpenPlayStore": "Avaa Google Play",
   "updateInstallRestartAction": "Asenna ja käynnistä uudelleen",
-  "@updateInstallRestartAction": {
-    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
-  },
   "updateInAppUnavailableWindows": "Sovelluksen sisäinen päivitys ei ole juuri nyt mahdollinen. Lataa uusi versio GitHubista.",
-  "@updateInAppUnavailableWindows": {
-    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
-  },
   "updateOpenGitHub": "Avaa GitHub",
-  "@updateOpenGitHub": {
-    "description": "Windows bottom status bar action that opens the latest GitHub release page"
-  },
   "updateButtonSkip": "Ohita tämä versio",
   "updateButtonLater": "Myöhemmin",
   "updateCheckButton": "Tarkista päivitykset",
   "updateChecking": "Tarkistetaan...",
   "updateAlreadyLatest": "Käytössäsi on uusin versio",
   "updateCheckFailed": "Päivitysten tarkistus epäonnistui: {reason}",
-  "@updateCheckFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorNetwork": "Yhteyttä ei voitu muodostaa. Tarkista verkkoyhteys",
   "updateErrorTimeout": "Pyyntö aikakatkaistiin",
   "updateErrorRateLimited": "GitHub API -kiintiö on käytetty loppuun. Yritä myöhemmin uudelleen",
   "updateErrorServer": "Palvelinvirhe (HTTP {status})",
-  "@updateErrorServer": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorFormat": "Odottamaton vastausmuoto",
   "updateErrorPlay": "Google Playhin ei saatu yhteyttä, tai tätä kopiota ei ole asennettu Google Playsta",
   "currentReleaseTitle": "Nykyisen version julkaisutiedot",
-  "@currentReleaseTitle": {
-    "description": "Title of the dialog showing release notes for the currently installed version."
-  },
   "currentReleaseNotFound": "Version {version} julkaisutietoja ei löytynyt",
-  "@currentReleaseNotFound": {
-    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "currentReleaseOpenOnGithub": "Näytä GitHubissa",
-  "@currentReleaseOpenOnGithub": {
-    "description": "Action button: open this release page on github.com in the external browser."
-  },
   "currentReleaseOpenReleasesPage": "Siirry GitHub Releases -sivulle",
-  "@currentReleaseOpenReleasesPage": {
-    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
-  },
   "aboutViewReleaseNotes": "Näytä julkaisutiedot",
-  "@aboutViewReleaseNotes": {
-    "description": "Settings > About: button next to the version label that opens the current-release dialog."
-  },
   "aboutRateOnPlay": "Arvioi Google Playssa",
-  "@aboutRateOnPlay": {
-    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
-  },
   "updateErrorWipeItemImageCache": "Esinekuvien välimuistin tyhjentäminen epäonnistui: {detail}",
-  "@updateErrorWipeItemImageCache": {
-    "description": "Force-refetch flow: failed to clear the local item-image index or cache directory. {detail} is the sanitized exception message.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogs": "Vianmäärityslokit",
-  "@settingsLogs": {},
   "settingsLogsHint": "Jos kohtaat ongelmia, vie lokit ja auta kehittäjiä selvittämään vika.",
-  "@settingsLogsHint": {},
   "settingsLogsReport": "Ilmoita ongelmasta",
-  "@settingsLogsReport": {},
   "settingsLogsExport": "Vie lokit",
-  "@settingsLogsExport": {},
   "settingsLogsOpenFolder": "Avaa lokikansio",
-  "@settingsLogsOpenFolder": {},
   "settingsLogsClear": "Tyhjennä kaikki lokit",
-  "@settingsLogsClear": {},
   "settingsLogsExportSuccess": "Lokit viety: {path}",
-  "@settingsLogsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsExportFailed": "Lokien vienti epäonnistui: {error}",
-  "@settingsLogsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsClearConfirmBody": "Tämä poistaa pysyvästi kaikki logs/-kansion tiedostot. Vie ne ensin, jos tarvitset niitä vikailmoituksiin. Vahvista kirjoittamalla CLEAR.",
   "galleryIconLabel": "Kuvake",
-  "@galleryIconLabel": {
-    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
-  },
   "galleryPrevTab": "Edellinen",
-  "@galleryPrevTab": {
-    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll - it switches the selected gallery page."
-  },
   "galleryNextTab": "Seuraava",
-  "@galleryNextTab": {
-    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
-  },
   "detailScrollDown": "Vieritä alas",
-  "@detailScrollDown": {
-    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
-  },
   "galleryLazyLoadFailed": "Kuvan lataaminen epäonnistui",
-  "@galleryLazyLoadFailed": {
-    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
-  },
   "actionRetry": "Yritä uudelleen",
-  "@actionRetry": {
-    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
-  },
   "actionCopyImage": "Kopioi kuva",
-  "@actionCopyImage": {
-    "description": "Menu item in item detail image overflow menu: copy the current image to clipboard."
-  },
   "actionSaveImage": "Tallenna kuva",
-  "@actionSaveImage": {
-    "description": "Menu item in item detail image overflow menu: save the current image to a file."
-  },
   "actionRefetchImage": "Hae kuva uudelleen",
-  "@actionRefetchImage": {
-    "description": "Menu item in item detail image overflow menu: re-fetch the current image."
-  },
   "itemImageSavedTo": "Kuva tallennettu kohteeseen {path}",
-  "@itemImageSavedTo": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    },
-    "description": "Snackbar after saving an item detail image to the given path."
-  },
   "itemImageSaveFailed": "Kuvan tallentaminen epäonnistui",
-  "@itemImageSaveFailed": {
-    "description": "Snackbar when saving an item detail image fails."
-  },
   "itemImageCopied": "Kuva kopioitu leikepöydälle",
-  "@itemImageCopied": {
-    "description": "Snackbar after copying an item detail image to clipboard."
-  },
   "itemImageCopyFailed": "Kuvan kopioiminen epäonnistui",
-  "@itemImageCopyFailed": {
-    "description": "Snackbar when copying an item detail image to clipboard fails."
-  },
   "actionCloseImagePreview": "Sulje kuvan esikatselu",
-  "@actionCloseImagePreview": {
-    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
-  },
   "actionZoomIn": "Lähennä",
-  "@actionZoomIn": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is at fit (a click will zoom in)."
-  },
   "actionZoomOut": "Loitonna",
-  "@actionZoomOut": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
-  },
   "actionViewOnSite": "Näytä sivustolla Silver Palace Wiki",
-  "@actionViewOnSite": {
-    "description": "Item detail dialog actions: external link button to open the item's page on the site, an unofficial fan site. Uses the site's own name in that language (zh-Hant 白銀之城 Wiki, zh-Hans 白银之城 Wiki, en/de/fr/th Silver Palace Wiki, ja シルバーパレス Wiki, ko 실버 팰리스 Wiki, es Palacio Argenta Wiki, pt Palácio de Prata Wiki, ru Серебряный дворец Wiki); other languages use Silver Palace Wiki."
-  },
   "actionOpenWirelessDebugging": "Avaa Langaton virheenkorjaus",
-  "@actionOpenWirelessDebugging": {
-    "description": "Button that opens the system Wireless debugging settings page"
-  },
   "setupTitle": "Automaattinen sieppaus",
-  "@setupTitle": {
-    "description": "App bar title of the auto capture setup disclosure page"
-  },
   "setupWhyTitle": "Miksi tätä tarvitaan?",
-  "@setupWhyTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhyBody": "Tämä sovellus käyttää sisäänrakennettua langatonta virheenkorjausta lukeakseen pelin Revelation Records -sivulla näkyvän URL-osoitteen ja hakee sen avulla tapahtumasi.",
-  "@setupWhyBody": {
-    "description": "Disclosure page: why the app needs wireless debugging"
-  },
   "setupWhatTitle": "Mitä sovellus tekee",
-  "@setupWhatTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhatBody": "• Asettaa puhelimeen väliaikaisen välityspalvelimen sieppauksen ajaksi; vain yhteydet Revelation Records -sivulle estetään, kaikki muu välitetään normaalisti eikä mitään salausta pureta\n• Palauttaa välityspalvelimen ja katkaisee yhteyden heti sieppauksen päätyttyä, ja poistaa langattoman virheenkorjauksen käytöstä, jos tämä sovellus otti sen käyttöön\n• Myöntää itselleen oikeuden ottaa langaton virheenkorjaus käyttöön ja poistaa se käytöstä, joten määritystä ei tarvitse tehdä uudelleen\n• Voit poistaa tämän milloin tahansa Asetuksissa",
-  "@setupWhatBody": {
-    "description": "Disclosure page bullet list. Keep the line breaks."
-  },
   "setupNeedTitle": "Vaatimukset",
-  "@setupNeedTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupNeedBody": "Android 11 tai uudempi, Wi‑Fi, ilmoitukset sallittu",
-  "@setupNeedBody": {
-    "description": "Disclosure page requirements"
-  },
   "setupStart": "Aloita määritys",
-  "@setupStart": {
-    "description": "Disclosure page primary button"
-  },
   "setupPairTitle": "Langattoman virheenkorjauksen laitepari",
-  "@setupPairTitle": {
-    "description": "App bar title of the pairing guide page"
-  },
   "setupStepDevOptions": "1. Ota kehittäjäasetukset käyttöön",
-  "@setupStepDevOptions": {
-    "description": "Pairing guide step 1 title"
-  },
   "setupStepDevOptionsBody": "1. Avaa järjestelmän asetuksista Tietoja-sivu (esimerkiksi ”Tietoja puhelimesta” tai ”Tietoja tabletista”)\n2. Etsi ”Koontiversion numero” ja napauta sitä 7 kertaa\n3. Kun näet ilmoituksen ”Olet nyt kehittäjä!”, palaa tähän sovellukseen",
-  "@setupStepDevOptionsBody": {
-    "description": "Pairing guide step 1 instructions. Keep the line breaks."
-  },
   "setupDevOptionsUndetected": "Kehittäjäasetukset ovat yhä pois käytöstä. Jos järjestelmä ilmoitti ”Koontiversion numeroa” napauttaessasi, ettei mitään tarvitse enää tehdä (esimerkiksi ”Olet jo kehittäjä”), kehittäjäasetusten pääkytkin on pois päältä. Avaa kehittäjäasetukset, laita ylimmäinen kytkin päälle ja palaa sitten tähän sovellukseen.",
-  "@setupDevOptionsUndetected": {
-    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
-  },
   "setupOpenAbout": "Avaa Tietoja-sivu",
-  "@setupOpenAbout": {
-    "description": "Button that opens the system About page"
-  },
   "setupStepDevOptionsDone": "1. Kehittäjäasetukset ovat käytössä",
-  "@setupStepDevOptionsDone": {
-    "description": "Pairing guide step 1 done"
-  },
   "setupStepNotifications": "2. Salli ilmoitukset",
-  "@setupStepNotifications": {
-    "description": "Pairing guide step 2 title"
-  },
   "setupStepNotificationsBody": "Syötät laiteparikoodin ilmoitukseen, joten salli tämän sovelluksen näyttää ilmoituksia.",
-  "@setupStepNotificationsBody": {
-    "description": "Pairing guide step 2 explanation"
-  },
   "setupAllowNotifications": "Salli ilmoitukset",
-  "@setupAllowNotifications": {
-    "description": "Button that requests notification permission"
-  },
   "setupOpenNotificationSettings": "Avaa ilmoitusasetukset",
-  "@setupOpenNotificationSettings": {
-    "description": "Button that opens the app's notification settings after the permission was denied"
-  },
   "setupStepNotificationsDone": "2. Ilmoitukset sallittu",
-  "@setupStepNotificationsDone": {
-    "description": "Pairing guide step 2 done"
-  },
   "setupStepOverlay": "3. Ota pelin päällä näkyvät viestit käyttöön",
-  "@setupStepOverlay": {
-    "description": "Pairing guide step 3 title (in-game prompts)"
-  },
   "setupStepOverlayDone": "3. Pelin päällä näkyvät viestit ovat käytössä",
-  "@setupStepOverlayDone": {
-    "description": "Pairing guide step 3 done"
-  },
   "setupStepOverlayOff": "3. Pelin päällä näkyvät viestit eivät ole käytössä",
-  "@setupStepOverlayOff": {
-    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
-  },
   "overlayPromptTitle": "Ota pelin päällä näkyvät viestit käyttöön",
-  "@overlayPromptTitle": {
-    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
-  },
   "overlayPromptBody": "Sieppauksen aikana tämä sovellus näyttää pelin päällä viestejä, kuten ”saatu”, jotta tiedät, milloin voit vaihtaa seuraavaan banneriin. Napauta ”Avaa asetukset”, etsi tämä sovellus avautuvasta luettelosta ja ota se käyttöön. Kun palaat tähän sovellukseen, toiminta jatkuu.",
-  "@overlayPromptBody": {
-    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
-  },
   "overlayPromptOpenSettings": "Avaa asetukset",
-  "@overlayPromptOpenSettings": {
-    "description": "Button that opens the overlay permission list in system settings"
-  },
   "overlayPromptSkip": "Ohita",
-  "@overlayPromptSkip": {
-    "description": "Button that skips turning on in-game prompts"
-  },
   "settingsOverlay": "Pelin päällä näkyvät viestit",
-  "@settingsOverlay": {
-    "description": "Settings row label: in-game prompts"
-  },
   "settingsOverlayOn": "Käytössä",
-  "@settingsOverlayOn": {
-    "description": "Settings row value: in-game prompts are on"
-  },
   "settingsOverlayOff": "Ei käytössä",
-  "@settingsOverlayOff": {
-    "description": "Settings row value: in-game prompts are off"
-  },
   "setupStepPair": "{step}. Muodosta laitepari",
-  "@setupStepPair": {
-    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
-    "placeholders": {
-      "step": { "type": "int" }
-    }
-  },
   "setupStepPairBody": "1. Avaa Langaton virheenkorjaus alla olevalla painikkeella\n2. Ota käyttöön ”Langaton virheenkorjaus” ja napauta ”Yhdistä laite laiteparikoodilla”\n3. Pyyhkäise alas näytön yläreunasta ja syötä tämän sovelluksen ilmoitukseen 6-numeroinen laiteparikoodi, joka näkyy langattoman virheenkorjauksen laiteparinäytöllä",
-  "@setupStepPairBody": {
-    "description": "Pairing guide step 3 instructions. Keep the line breaks."
-  },
   "setupSamsungAutoBlockerHint": "Samsung-laitteet: Jos ”Langaton virheenkorjaus” -kytkin on harmaa eikä reagoi, siirry kohtaan ”Asetukset” → ”Tietoturva ja tietosuoja” → ”Automaattinen esto” ja poista se käytöstä.",
-  "@setupSamsungAutoBlockerHint": {
-    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
-  },
   "setupNoWifi": "Langaton virheenkorjaus toimii vain Wi‑Fi-verkossa. Yhdistä ensin Wi‑Fi-verkkoon ja napauta sitten ”Avaa Langaton virheenkorjaus”.",
-  "@setupNoWifi": {
-    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
-  },
   "setupWaitingCode": "Odotetaan, että syötät laiteparikoodin ilmoitukseen...\nSyötä se, kun langattoman virheenkorjauksen laiteparinäkymä on vielä auki.",
-  "@setupWaitingCode": {
-    "description": "Pairing guide while waiting for the code. Keep the line break."
-  },
   "setupOpenWirelessAgain": "Avaa Langaton virheenkorjaus uudelleen",
-  "@setupOpenWirelessAgain": {
-    "description": "Button to open Wireless debugging again while waiting"
-  },
   "setupPairing": "Muodostetaan laiteparia...",
-  "@setupPairing": {
-    "description": "Shown while pairing and granting permission"
-  },
   "setupConnectFailedTitle": "Laitepari muodostettu, mutta langattomaan virheenkorjaukseen ei saada yhteyttä",
-  "@setupConnectFailedTitle": {
-    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedBody": "Sovellus on muodostanut laiteparin laitteesi kanssa, mutta ei saa yhteyttä langattomaan virheenkorjaukseen. Joissakin laitteissa järjestelmä estää sovelluksia muodostamasta yhteyttä langattomaan virheenkorjaukseen itse laitteessa.",
-  "@setupConnectFailedBody": {
-    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
-  },
   "setupConnectFailedHowTitle": "Kokeile näitä",
-  "@setupConnectFailedHowTitle": {
-    "description": "Card title for things to try when the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedHowBody": "1. Poista langaton virheenkorjaus käytöstä ja ota se uudelleen käyttöön Langaton virheenkorjaus -sivulla\n2. Palaa sovellukseen ja napauta Yritä uudelleen",
-  "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
-  },
   "setupGrantFailedTitle": "Laitepari muodostettu – vielä yksi vaihe",
-  "@setupGrantFailedTitle": {
-    "description": "Card title when pairing worked but the permission grant failed"
-  },
   "setupGrantFailedBody": "Laitteessasi on ylimääräinen suojausrajoitus. Ota käyttöön vielä yksi asetus, jotta sovellus voi ottaa langattoman virheenkorjauksen automaattisesti käyttöön ja poistaa sen käytöstä.",
-  "@setupGrantFailedBody": {
-    "description": "Explanation when the permission grant failed"
-  },
   "setupGrantHowTitle": "Näin otat sen käyttöön",
-  "@setupGrantHowTitle": {
-    "description": "Card title for how to enable the extra option"
-  },
   "setupGrantHowBody": "1. Avaa kehittäjäasetukset\n2. Ota käyttöön laitteesi merkin mukainen kytkin:\n• Xiaomi: ”USB-virheenkorjaus (suojausasetukset)”\n• OPPO / realme: ”Poista käyttöoikeuksien valvonta käytöstä”\nHuom.: ota käyttöön yllä mainittu kytkin, ei ”USB-virheenkorjaus”.\n3. Varmista, että langaton virheenkorjaus on käytössä, palaa ja napauta Yritä uudelleen\n\nEtkö löydä kytkintä? Napauta alla Ohita ja ota langaton virheenkorjaus itse käyttöön jokaisella päivityksellä.",
-  "@setupGrantHowBody": {
-    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
-  },
   "setupOpenDeveloperOptions": "Avaa kehittäjäasetukset",
-  "@setupOpenDeveloperOptions": {
-    "description": "Button that opens Developer options"
-  },
   "setupRetry": "Yritä uudelleen",
-  "@setupRetry": {
-    "description": "Button to retry granting the permission"
-  },
   "setupSkipGrant": "Ohita (ota langaton virheenkorjaus itse käyttöön jokaisella päivityksellä)",
-  "@setupSkipGrant": {
-    "description": "Link to skip the grant and use manual toggle mode"
-  },
   "setupDoneTitle": "Valmista",
-  "@setupDoneTitle": {
-    "description": "Title when setup finished"
-  },
   "setupDoneBody": "Tästä lähtien ”Päivitä” käynnistää sieppauksen automaattisesti. Muita määrityksiä ei tarvita.",
-  "@setupDoneBody": {
-    "description": "Body when setup finished"
-  },
   "setupDoneManualBody": "Kun napautat Päivitä, ota langaton virheenkorjaus käyttöön pyydettäessä.",
-  "@setupDoneManualBody": {
-    "description": "Body when setup finished in manual toggle mode"
-  },
   "setupDoneReturning": "Palataan ja aloitetaan päivitys...",
-  "@setupDoneReturning": {
-    "description": "Shown just before returning and starting the update"
-  },
   "settingsLogAccess": "Automaattinen sieppaus",
-  "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
-  },
   "settingsLogAccessMethod": "Sieppaustapa",
-  "@settingsLogAccessMethod": {
-    "description": "Settings row label: the current log access method"
-  },
   "logAccessMethodRoot": "Root",
-  "@logAccessMethodRoot": {
-    "description": "Log access method name: root. 'root' is a technical term, keep it."
-  },
   "logAccessMethodWireless": "Langaton virheenkorjaus",
-  "@logAccessMethodWireless": {
-    "description": "Log access method name: wireless debugging"
-  },
   "logAccessMethodNone": "Ei määritetty",
-  "@logAccessMethodNone": {
-    "description": "Log access method not set up yet"
-  },
   "settingsPairingStatus": "Laitepari",
-  "@settingsPairingStatus": {
-    "description": "Settings row label: wireless debugging pairing status"
-  },
   "settingsPaired": "Laitepari muodostettu",
-  "@settingsPaired": {
-    "description": "Pairing status: paired and the app can toggle wireless debugging"
-  },
   "settingsPairedManual": "Laitepari muodostettu (ota langaton virheenkorjaus käyttöön manuaalisesti)",
-  "@settingsPairedManual": {
-    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
-  },
   "settingsRetryGrant": "Yritä käyttöoikeutta uudelleen",
-  "@settingsRetryGrant": {
-    "description": "Settings button to retry granting the permission to toggle wireless debugging"
-  },
   "settingsSetupLogAccess": "Määritä",
-  "@settingsSetupLogAccess": {
-    "description": "Settings button that opens the log access setup page"
-  },
   "settingsUnpair": "Poista laitepari",
-  "@settingsUnpair": {
-    "description": "Settings button to remove the wireless debugging pairing"
-  },
   "settingsUnpairConfirmTitle": "Poistetaanko laitepari?",
-  "@settingsUnpairConfirmTitle": {
-    "description": "Confirm dialog title for removing the pairing"
-  },
   "settingsUnpairConfirmBody": "Tämä poistaa tämän sovelluksen laitepariavaimen ja peruu sovelluksen oikeuden ottaa langaton virheenkorjaus käyttöön ja poistaa se käytöstä. Langattoman virheenkorjauksen myöhempi käyttö vaatii uuden laiteparin.",
-  "@settingsUnpairConfirmBody": {
-    "description": "Confirm dialog body for removing the pairing"
-  },
   "settingsUnpairDone": "Laitepari poistettu",
-  "@settingsUnpairDone": {
-    "description": "Title of the dialog after the pairing was removed"
-  },
   "settingsUnpairDoneBody": "Sovelluksen laiteparin avain poistettiin ja sen oikeus ottaa langaton virheenkorjaus käyttöön ja poistaa se käytöstä peruttiin.",
-  "@settingsUnpairDoneBody": {
-    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
-  },
   "settingsUnpairUnreachableTitle": "Laiteparin avain poistettu",
-  "@settingsUnpairUnreachableTitle": {
-    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
-  },
   "settingsUnpairUnreachableBody": "Sovelluksen laiteparin avain poistettiin, mutta langattomaan virheenkorjaukseen ei tällä kertaa saatu yhteyttä, joten oikeutta ottaa se käyttöön ja poistaa käytöstä ei peruttu.",
-  "@settingsUnpairUnreachableBody": {
-    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
-  },
   "settingsUnpairUnreachableRevokeHint": "Sovellus ei käytä tätä oikeutta, kun laiteparia ei ole. Jos haluat perua sen kokonaan, yhdistä Wi‑Fi-verkkoon, muodosta laitepari uudelleen ja poista se sitten taas.",
-  "@settingsUnpairUnreachableRevokeHint": {
-    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
-  },
   "settingsUnpairLeftover": "Järjestelmän luettelossa Langaton virheenkorjaus → Pariliitetyt laitteet näkyy edelleen ”{name}”. Se ei voi enää muodostaa yhteyttä, joten voit jättää sen; jos haluat poistaa sen, napauta sitä ja poista se.",
-  "@settingsUnpairLeftover": {
-    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsUnpairLeftoverAlso": "Järjestelmän luettelossa Langaton virheenkorjaus → Pariliitetyt laitteet näkyy myös edelleen ”{name}”; voit poistaa sen napauttamalla sitä.",
-  "@settingsUnpairLeftoverAlso": {
-    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "actionShare": "Jaa",
   "shareFailed": "Jakaminen epäonnistui",
   "dialogSaveAsTitle": "Tallenna nimellä",

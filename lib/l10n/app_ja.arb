@@ -3,20 +3,6 @@
   "localeNativeName": "日本語",
   "localeTranslator": "<a href=\"https://home.gamer.com.tw/homeindex.php?owner=XMoiswnX\">世界へいわ</a>、<a href=\"https://claude.com/claude-code\">Claude Code</a>",
   "localeTranslatorLabel": "翻訳者：{translator}",
-  "@localeNativeName": {
-    "description": "Native name of this locale, shown in language picker."
-  },
-  "@localeTranslator": {
-    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
-  },
-  "@localeTranslatorLabel": {
-    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
-    "placeholders": {
-      "translator": {
-        "type": "String"
-      }
-    }
-  },
   "appName": "白銀の城撃幕分析ツール",
   "actionUpdate": "データ更新",
   "actionCancel": "キャンセル",
@@ -40,108 +26,29 @@
   "navSectionGacha": "撃幕",
   "footerNotSynced": "未同期",
   "footerLastUpdated": "最終更新：{time}",
-  "@footerLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "relativeNow": "たった今",
   "relativeSecondsAgo": "{count} 秒前",
-  "@relativeSecondsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMinutesAgo": "{count} 分前",
-  "@relativeMinutesAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeHoursAgo": "{count} 時間前",
-  "@relativeHoursAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeDaysAgo": "{count} 日前",
-  "@relativeDaysAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMonthsAgo": "{count} か月前",
-  "@relativeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeYearsAgo": "{count} 年前",
-  "@relativeYearsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "uidSwitchTooltip": "アカウント切り替え",
   "uidNotSynced": "未同期",
   "uidActiveSuffix": "（使用中）",
   "emptyNoSyncTitle": "まだデータが同期されていません",
   "emptyNoSyncMessage": "右上の {icon} から開始してください",
-  "@emptyNoSyncMessage": {
-    "placeholders": {
-      "icon": {
-        "type": "String"
-      }
-    }
-  },
   "emptyNoRecords": "このカードプールに記録がありません",
   "emptyNoFilterMatch": "条件に一致する記録がありません",
   "emptyNoGachaRecords": "撃幕の記録がまだありません",
   "statsTotal": "累計回数",
   "statsRankCount": "{star} 件数",
-  "@statsRankCount": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "statsShareOfTotal": "全体の {rate}%",
-  "@statsShareOfTotal": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
   "statsRarityDistribution": "レアリティ分布",
   "statsUpStatsTitle": "UP 統計",
   "statsUpLimitedNote": "期間限定のみ、計 {pulls} 回",
-  "@statsUpLimitedNote": {
-    "placeholders": { "pulls": { "type": "int" } }
-  },
   "statsUpRowLabel": "{star} UP",
-  "@statsUpRowLabel": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfRank": "{star} 中",
-  "@statsUpShareOfRank": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfPulls": "回数比",
   "statsNonUp": "非 UP",
   "statsItemTypeDistribution": "タイプ分布",
@@ -154,45 +61,13 @@
   "tableKind": "タイプ",
   "tableRarity": "レアリティ",
   "rarityStar": "★{rank}",
-  "@rarityStar": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "rarityUpStar": "UP {star}",
-  "@rarityUpStar": {
-    "description": "Rarity label for a rate-up item in a limited pool, used where the pity count resets only on a rate-up (e.g. \"UP 5\u2605\"). {star} is the rarityStar text.",
-    "placeholders": { "star": { "type": "String" } }
-  },
   "tableTotalIndex": "累計回数",
   "tableMainPity": "天井カウント",
   "tableSortButton": "並べ替え：{column}",
-  "@tableSortButton": {
-    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
-    "placeholders": {
-      "column": {
-        "type": "String"
-      }
-    }
-  },
   "tableSortDefault": "並べ替え：既定",
-  "@tableSortDefault": {
-    "description": "Sort button text when the records are in their default order"
-  },
   "tableSortSheetTitle": "並べ替え",
-  "@tableSortSheetTitle": {
-    "description": "Title of the bottom sheet that picks the sort column"
-  },
   "tableMainPityTooltip": "前回の {star} からの回数",
-  "@tableMainPityTooltip": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "sortDirectionDesc": "降順",
   "sortDirectionAsc": "昇順",
   "sortHintClickToSort": "クリックで並べ替え",
@@ -205,113 +80,16 @@
   "progressOpenGameHint": "ゲーム内で撃幕履歴を開き、「撃幕タイプ」のプルダウンの各項目を一度ずつ切り替えてください。",
   "progressCaptureFinish": "完了して取得開始",
   "progressCapturePremiereNote": "{pool}：{count} 回引くとゲームに表示されなくなります。見当たらない場合は「完了」を押してください。",
-  "@progressCapturePremiereNote": {
-    "placeholders": {
-      "pool": { "type": "String" },
-      "count": { "type": "int" }
-    }
-  },
   "progressFetchingBanner": "取得中：{name}",
-  "@progressFetchingBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "progressPoolStatus": "{total} 件中 {index} 件目のカードプール、{page} ページ目、{count} 件追加",
-  "@progressPoolStatus": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "page": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneSummary": "{count} 件の記録を追加しました",
-  "@progressDoneSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneImagesSummary": "アイテム画像を {count} 件ダウンロード",
-  "@progressDoneImagesSummary": {
-    "description": "Completion summary additional line: how many official guide-server character images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialFailed": "⚠ 一部失敗：{names}",
-  "@progressPartialFailed": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressRetentionGapHint": "⚠ {names}は 6 か月以上撃幕履歴を取得していません。公式には直近 6 か月分の記録しか残らないため、その間の記録が欠けている可能性があります。",
-  "@progressRetentionGapHint": {
-    "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
-    "placeholders": { "names": { "type": "String" } }
-  },
   "progressDoneImportSummary": "{accounts} 個のアカウントをインポートしました：新規 {added} 件、既存 {duplicate} 件",
-  "@progressDoneImportSummary": {
-    "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "duplicate": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialImportFailed": "⚠ 一部のインポートに失敗：{uids}",
-  "@progressPartialImportFailed": {
-    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "updateProgressItemDownloading": "アイテム画像をダウンロード中 {done}/{total}",
-  "@updateProgressItemDownloading": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressItemFetchingData": "アイテムデータを取得中 {done}/{total}",
-  "@updateProgressItemFetchingData": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "errorGachaFailed": "再取得しても記録を取得できませんでした。サーバーが一時的に不安定な可能性があります。しばらくしてから再試行してください。",
   "errorNoRecords": "このアカウントには撃幕の記録がまだありません",
   "errorNetwork": "ネットの接続に失敗、設定を確認しもう一度お試しください",
@@ -324,14 +102,6 @@
   "pageOverviewGachaSection": "撃幕総合",
   "pageBannerRecordList": "記録一覧",
   "rarityOverviewTitle": "{star} 一覧",
-  "@rarityOverviewTitle": {
-    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "settingsTitle": "設定",
   "settingsAppearance": "外観",
   "settingsThemeSystem": "システムに合わせる",
@@ -345,19 +115,6 @@
   "settingsDataLanguageUnify": "データ言語を今すぐ変換",
   "settingsDataLanguageUnifying": "変換中...",
   "settingsDataLanguageUnifyDone": "{converted} 件を変換{fromTitle, plural, =0{} other{（うち {fromTitle} 件は称号から本名に変更）}}、{unresolved} 件は変換できませんでした。",
-  "@settingsDataLanguageUnifyDone": {
-    "placeholders": {
-      "converted": {
-        "type": "int"
-      },
-      "fromTitle": {
-        "type": "int"
-      },
-      "unresolved": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataLanguageUnifyFailed": "変換に失敗しました。データは変更されていません。接続を確認して再試行してください。",
   "settingsDataLanguageUnifyPartialFailed": "{failed} 件のアカウントの変換に失敗しました（データは変更されていません）。ネットワーク接続を確認して、もう一度お試しください。",
   "settingsDataManagement": "データ管理",
@@ -368,13 +125,6 @@
   "cloudSyncAwaitingConsent": "ブラウザを開きました。ブラウザで認可を完了してください...",
   "cloudSyncAwaitingConsentAndroid": "Google の画面で認可を完了してください...",
   "cloudSyncLinkedAs": "連携中：{email}",
-  "@cloudSyncLinkedAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncAutoToggle": "自動同期",
   "cloudSyncAutoToggleHint": "アプリ起動時とデータ変更後に自動同期します。オフでも手動同期は可能です。",
   "cloudSyncNow": "今すぐ同期",
@@ -382,13 +132,6 @@
   "cloudSyncUnlinkConfirmTitle": "連携を解除",
   "cloudSyncUnlinkConfirmBody": "解除すると同期は停止します。ローカルとクラウドのデータはどちらも保持されます。",
   "cloudSyncLastSynced": "前回の同期：{time}",
-  "@cloudSyncLastSynced": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncNeverSynced": "まだ同期していません",
   "cloudSyncErrorNetwork": "同期に失敗しました：ネットワークの問題です。後で自動的に再試行します。",
   "cloudSyncErrorBusy": "同期を保留しました：更新またはインポートが進行中です。後で自動的に再試行します。",
@@ -406,65 +149,25 @@
   "settingsMaskUidInUi": "画面上の UID をマスク",
   "settingsMaskUidInUiHint": "オンにすると、画面とアカウント一覧の UID が先頭 3 桁と残りを • でマスクして表示されます（例：123•••••）。配信や画面共有時に便利です。共有画像、エクスポートファイル、削除確認ダイアログは影響を受けません。",
   "settingsAdPrivacyOptions": "広告のプライバシーオプション",
-  "@settingsAdPrivacyOptions": {
-    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
-  },
   "settingsAdPrivacyOptionsHint": "パーソナライズ広告の表示に同意するかどうかを変更します。",
-  "@settingsAdPrivacyOptionsHint": {
-    "description": "One-line explanation shown above the ad privacy options button."
-  },
   "settingsPrivacyPolicy": "プライバシーポリシー",
-  "@settingsPrivacyPolicy": {
-    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
-  },
   "settingsAbout": "このツールについて",
   "gameNameWuwa": "鳴潮集音分析ツール",
-  "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameGenshin": "原神祈願分析ツール",
-  "@gameNameGenshin": {
-    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameSilverPalace": "白銀の城撃幕分析ツール",
-  "@gameNameSilverPalace": {
-    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
-  },
   "gameVersionsTitle": "すべてのゲームバージョン",
   "gameVersionsSubtitle": "同じ開発者が制作した各ゲームのガチャ分析ツールです。データはそれぞれ独立しています。",
   "gameVersionsCurrent": "使用中のアプリ",
-  "@gameVersionsCurrent": {
-    "description": "Section heading above the card of the app the user is running."
-  },
   "gameVersionsInUse": "使用中",
-  "@gameVersionsInUse": {
-    "description": "Status chip on the current app's card."
-  },
   "gameVersionsOthers": "その他のバージョン",
   "gameVersionsDeviceNote": "インストール状況はこのデバイスでの状態です",
-  "@gameVersionsDeviceNote": {
-    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
-  },
   "gameVersionsInstalled": "インストール済み",
   "gameVersionsNotInstalled": "未インストール",
   "gameVersionsOpen": "開く",
   "gameVersionsOpenFailed": "開けませんでした。アンインストールされた可能性があります。",
-  "@gameVersionsOpenFailed": {
-    "description": "Snackbar when launching another installed version fails."
-  },
   "gameVersionsSettingsHint": "他のゲーム向けバージョンを確認し、ダウンロードまたは直接開けます。",
-  "@gameVersionsSettingsHint": {
-    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
-  },
   "gameVersionsFuture": "今後、対応ゲームが増える可能性があります...",
   "settingsAboutVersion": "バージョン {version}",
-  "@settingsAboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "contributorsTitle": "貢献者一覧",
   "contributorsSubtitle": "このソフトウェアに貢献してくださった皆様に感謝します！",
   "contributorsProjectLeader": "プロジェクトマネージャー",
@@ -473,156 +176,35 @@
   "contributorsTranslationReviewer": "翻訳レビュアー",
   "contributorsTranslatedLanguages": "翻訳済み言語",
   "contributorsHelpTranslate": "あなたの言語がありませんか？翻訳にご協力ください！",
+  "contributorsTranslationGuide": "翻訳ガイド",
   "contributorsProjectLicense": "プロジェクトライセンス",
   "contributorsOpenSourceLicenses": "オープンソースライセンス",
   "pityRank": "{star} 天井",
-  "@pityRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityCurrent": "{current} / {threshold}",
-  "@pityCurrent": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "threshold": {
-        "type": "int"
-      }
-    }
-  },
   "pityDistance": "次の天井まであと {n} 回",
-  "@pityDistance": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityClose": "もうすぐ天井！あと {n} 回",
-  "@pityClose": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityGuaranteed": "天井確定",
   "pityNoMainRarity": "{star} はまだありません",
-  "@pityNoMainRarity": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageInterval": "平均 {n} 回で出現",
-  "@pityAverageInterval": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageIntervalUp": "UP 平均 {n} 回で出現",
-  "@pityAverageIntervalUp": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pityAverageIntervalAll": "全体平均 {n} 回で出現",
-  "@pityAverageIntervalAll": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pitySinceLastAny": "前回の {star}（すり抜け含む）から {n} 回",
-  "@pitySinceLastAny": {
-    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
-  },
   "pityRankOrAbove": "{star}以上の天井",
-  "@pityRankOrAbove": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "timelineNoRecordsForRank": "{star} の記録はまだありません",
-  "@timelineNoRecordsForRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "timelineSinceLast": "{n} 回",
-  "@timelineSinceLast": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "luckTierLucky": "強運",
   "luckTierAverage": "普通",
   "luckTierUnlucky": "不運",
   "timelineNowLabel": "現在",
   "timelineNowPulls": "{n} 回経過",
-  "@timelineNowPulls": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceLast": "前回の {star} から {n} 回",
-  "@timelineNowSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceCrossPool": "前回の {star} から現在まで {n} 回",
-  "@timelineNowSinceCrossPool": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineMonthLabel": "{year} / {month}",
-  "@timelineMonthLabel": {
-    "placeholders": {
-      "year": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "timelineScrollLeft": "左へスクロール",
   "timelineScrollRight": "右へスクロール",
   "timelineLoadMore": "さらに読み込む（残り {n} 件）",
-  "@timelineLoadMore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "filterRarityAll": "全レアリティ",
   "filterRarityRankOnly": "{star} のみ",
-  "@filterRarityRankOnly": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "filterKindAll": "全タイプ",
   "filterSearchHint": "名称を検索...",
   "filterClear": "フィルターをクリア",
@@ -630,154 +212,36 @@
   "pagerLast": "最後のページ",
   "pagerJumpTitle": "ページへ移動",
   "pagerJumpLabel": "ページ番号（{min}–{max}）",
-  "@pagerJumpLabel": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpCurrent": "現在 {page} ページ目（全 {total} 件）",
-  "@pagerJumpCurrent": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpGo": "移動",
   "pagerJumpInvalid": "{min}–{max} のページ番号を入力してください",
-  "@pagerJumpInvalid": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsClearActive": "現在のアカウントのデータを削除",
   "settingsClearAll": "すべてのデータを削除",
   "settingsRefetchItemImagesTitle": "アイテム画像を強制再取得",
-  "@settingsRefetchItemImagesTitle": {
-    "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
-  },
   "settingsRefetchItemImagesEmpty": "撃幕履歴がありません、再取得対象がありません",
-  "@settingsRefetchItemImagesEmpty": {
-    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
-  },
   "confirmRefetchItemImagesTitle": "アイテム画像を強制再取得",
-  "@confirmRefetchItemImagesTitle": {
-    "description": "Title of the AlertDialog confirming the refetch action."
-  },
   "confirmRefetchItemImagesBody": "ローカルのアイテム画像キャッシュをすべて削除し、アイテムアイコンを再ダウンロードします。詳細画像は次回アイテム詳細を開いたときに必要に応じてダウンロードされます。アイテム数によっては数分の通信量と時間がかかる場合があります。",
-  "@confirmRefetchItemImagesBody": {
-    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
-  },
   "confirmRefetchItemImagesConfirm": "再取得を開始",
-  "@confirmRefetchItemImagesConfirm": {
-    "description": "Confirm button label in the refetch AlertDialog."
-  },
   "settingsItemData": "アイテムデータ",
-  "@settingsItemData": {
-    "description": "Settings page section title for item metadata controls (non-destructive update)."
-  },
   "settingsRefreshItemDataDesc": "すべてのアイテムの最新の詳細データ（紹介、画像リストなど）を再取得します。ダウンロード済みの画像は保持され、新しく追加された画像はそのアイテムの詳細を開いたときにダウンロードされます。",
-  "@settingsRefreshItemDataDesc": {
-    "description": "Description under the item data section explaining the non-destructive metadata refresh."
-  },
   "itemDataSourceNote": "アイテムのアイコンと詳細はシルバーパレス Wiki（sp.csxylic.com、非公式ファンサイト）から取得しています。ゲーム素材の著作権は HappyElements に帰属します。",
-  "@itemDataSourceNote": {
-    "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
-  },
   "settingsRefreshItemDataTitle": "アイテムデータを更新",
-  "@settingsRefreshItemDataTitle": {
-    "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
-  },
   "settingsRefreshItemDataEmpty": "撃幕履歴がないため、アイテムデータを更新できません",
-  "@settingsRefreshItemDataEmpty": {
-    "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
-  },
   "confirmRefreshItemDataTitle": "アイテムデータを更新しますか？",
-  "@confirmRefreshItemDataTitle": {
-    "description": "Title of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataBody": "すべてのアイテムの詳細データを再取得します。ダウンロード済みの画像は保持され、新しく追加された画像は詳細を開いたときにダウンロードされます。更新しますか？",
-  "@confirmRefreshItemDataBody": {
-    "description": "Body of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataConfirm": "更新を開始",
-  "@confirmRefreshItemDataConfirm": {
-    "description": "Confirm button label in the item data update dialog."
-  },
   "progressDoneItemDataSummary": "{count} 件のアイテムのデータを更新しました",
-  "@progressDoneItemDataSummary": {
-    "description": "Completion summary main line for the update item data flow: number of items whose metadata was refreshed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataImagesSummary": "アイテム画像を {count} 件ダウンロード",
-  "@progressDoneItemDataImagesSummary": {
-    "description": "Completion line shown only when count > 0: item images back-filled during the update item data flow.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataPrunedSummary": "{count} 件のアイテムの残存言語データを整理しました",
-  "@progressDoneItemDataPrunedSummary": {
-    "description": "Completion line shown only when count > 0: items whose stale-language metadata was pruned.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImageCache": "画像キャッシュ",
-  "@settingsImageCache": {
-    "description": "Settings page section title for image cache controls."
-  },
   "settingsImageCacheTotal": "合計",
-  "@settingsImageCacheTotal": {
-    "description": "Label for total cache size (icon + gallery)."
-  },
   "settingsImageCacheIcons": "アイコン",
-  "@settingsImageCacheIcons": {
-    "description": "Label for icon cache size (small thumbnails shown in record list)."
-  },
   "settingsImageCacheGallery": "詳細画像",
-  "@settingsImageCacheGallery": {
-    "description": "Label for gallery cache size (large detail images shown in item dialog)."
-  },
   "settingsImageCacheCalculating": "計算中...",
-  "@settingsImageCacheCalculating": {
-    "description": "Loading placeholder while scanning cache size."
-  },
   "settingsImageCacheFailed": "キャッシュサイズを読み取れません",
-  "@settingsImageCacheFailed": {
-    "description": "Shown when scanning cache size fails (e.g. permission denied)."
-  },
   "settingsImageCacheClearGallery": "詳細画像をクリア",
   "confirmClearGalleryCacheTitle": "詳細画像をクリアしますか？",
   "confirmClearGalleryCacheBody": "アイテム詳細画像 約 {size} を削除します。小アイコンキャッシュは保持されます。次回アイテム詳細を開いたときに再ダウンロードされます。",
-  "@confirmClearGalleryCacheBody": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearGalleryCacheConfirm": "削除",
   "settingsImageCacheClearGalleryFailed": "詳細画像のクリアに失敗しました",
   "settingsExportData": "データをエクスポート",
@@ -794,22 +258,8 @@
   "shareImageShowFullUid": "画像に UID をすべて表示",
   "shareImageShowFullUidHint": "オフにすると先頭 3 桁のみ表示し、残りは • でマスクします",
   "shareImageUpdatedAt": "データ更新 {time}",
-  "@shareImageUpdatedAt": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopiedOnly": "クリップボードにコピーしました",
   "shareImageSaved": "保存しました：{path}",
-  "@shareImageSaved": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopyFailed": "クリップボードへのコピーに失敗しました",
   "shareImageFailed": "シェア画像の生成に失敗しました",
   "shareImagePreviewGenerating": "プレビューを生成中...",
@@ -818,85 +268,26 @@
   "exportDialogSuccessTitle": "エクスポート成功",
   "exportDialogFailedTitle": "エクスポート失敗",
   "settingsExportFailed": "エクスポートに失敗しました：{error}",
-  "@settingsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSuccess": "{path} にエクスポートしました",
-  "@settingsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportConfirmTitle": "インポートの確認",
   "settingsImportConfirmIntro": "{accounts} 個のアカウント（計 {records} 件の記録）をインポートします：",
-  "@settingsImportConfirmIntro": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportConfirmMergeHeader": "以下のアカウントはローカルデータと結合されます。既存の記録は削除されません：",
   "settingsImportConfirmNoConflict": "データの競合はありません。",
   "settingsImportConfirmPreserveFooter": "その他の既存アカウント（{uids}）は保持されます。",
-  "@settingsImportConfirmPreserveFooter": {
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonInvalidFormat": "ファイル形式が正しくないか、ファイルが破損しています",
   "importReasonIncompatibleVersion": "このバックアップのデータバージョンは現在のアプリと互換性がないため、インポートできません",
   "importReasonUnreadable": "ファイルを読み込めません",
   "importReasonForeignApp": "このファイルは本ツールでエクスポートされたバックアップではありません",
   "importReasonNotPlatformFile": "このファイルは有効な {platform} のエクスポートではありません",
-  "@importReasonNotPlatformFile": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "exportReasonWriteFailed": "ファイルを書き込めません。保存先と権限を確認してください",
   "settingsImportFailed": "インポートに失敗しました：{reason}",
-  "@settingsImportFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSelectTitle": "エクスポートするアカウントを選択",
   "settingsImportSelectTitle": "インポートするアカウントを選択",
   "settingsImportMergeBadge": "結合",
   "accountsPickerSelectAll": "すべて選択",
   "accountRecordCount": "{n} 件の記録",
-  "@accountRecordCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "confirmTitle": "操作の確認",
   "confirmClearActiveBody": "UID {uid} のすべての撃幕履歴を完全に削除します。確認のため UID を入力してください：",
-  "@confirmClearActiveBody": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearAllBody": "すべてのアカウントの撃幕履歴を完全に削除します。確認のため DELETE と入力してください：",
   "confirmDelete": "削除",
   "confirmImport": "インポート",
@@ -904,13 +295,6 @@
   "confirmContinue": "続行",
   "accountListEmpty": "アカウントがまだありません",
   "accountLastUpdated": "最終更新 {time}",
-  "@accountLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "accountActiveTag": "使用中",
   "accountSetActive": "使用中にする",
   "accountRemove": "削除",
@@ -923,555 +307,140 @@
   "accountDragHandleTooltip": "ドラッグで並べ替え",
   "loadingBootstrap": "読み込み中...",
   "timelineTopRarityTitle": "{star} タイムライン（{n}）",
-  "@timelineTopRarityTitle": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "bannerTopRarityCountTitle": "カードプール別の最高レアリティ件数",
   "bannerTopRarityPullsSinceLast": "前回の {star} から {n} 回",
-  "@bannerTopRarityPullsSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "updateTitle": "新しいバージョン {version} が利用可能です",
-  "@updateTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateReleasedAt": "{date} にリリース",
-  "@updateReleasedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "updateButtonDownload": "ダウンロードへ",
   "updateButtonUpdate": "アップデート",
   "updateNotesUnavailable": "現在アップデート内容を取得できません。詳しくは Google Play をご覧ください。",
   "updateDownloadingMessage": "アップデートをダウンロードしています...",
-  "@updateDownloadingMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
-  },
   "updateDownloadedMessage": "アップデートのダウンロードが完了しました",
-  "@updateDownloadedMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
-  },
   "updateDownloadingVersionMessage": "アップデート {version} をダウンロードしています...",
-  "@updateDownloadingVersionMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateDownloadedVersionMessage": "アップデート {version} のダウンロードが完了しました",
-  "@updateDownloadedVersionMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateRestartAction": "再起動",
   "updateInAppUnavailable": "現在アプリ内でアップデートできません。Google Play からアップデートしてください。",
   "updateOpenPlayStore": "Google Play を開く",
   "updateInstallRestartAction": "インストールして再起動",
-  "@updateInstallRestartAction": {
-    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
-  },
   "updateInAppUnavailableWindows": "現在ツール内でアップデートできません。GitHub から新しいバージョンをダウンロードしてください。",
-  "@updateInAppUnavailableWindows": {
-    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
-  },
   "updateOpenGitHub": "GitHub を開く",
-  "@updateOpenGitHub": {
-    "description": "Windows bottom status bar action that opens the latest GitHub release page"
-  },
   "updateButtonSkip": "このバージョンをスキップ",
   "updateButtonLater": "後で",
   "updateCheckButton": "更新を確認",
   "updateChecking": "確認中...",
   "updateAlreadyLatest": "すでに最新バージョンです",
   "updateCheckFailed": "更新の確認に失敗しました：{reason}",
-  "@updateCheckFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorNetwork": "接続できません。ネットワークを確認してください",
   "updateErrorTimeout": "リクエストがタイムアウトしました",
   "updateErrorRateLimited": "GitHub API のリクエスト上限に達しました。しばらくしてから再試行してください",
   "updateErrorServer": "サーバーエラー (HTTP {status})",
-  "@updateErrorServer": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorFormat": "応答フォーマットが異常です",
   "updateErrorPlay": "Google Play に接続できないか、このアプリは Google Play からインストールされていません",
   "currentReleaseTitle": "現在のバージョンの更新内容",
-  "@currentReleaseTitle": {
-    "description": "Title of the dialog showing release notes for the currently installed version."
-  },
   "currentReleaseNotFound": "{version} に対応する更新内容が見つかりません",
-  "@currentReleaseNotFound": {
-    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "currentReleaseOpenOnGithub": "GitHub で表示",
-  "@currentReleaseOpenOnGithub": {
-    "description": "Action button: open this release page on github.com in the external browser."
-  },
   "currentReleaseOpenReleasesPage": "GitHub の Releases ページを開く",
-  "@currentReleaseOpenReleasesPage": {
-    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
-  },
   "aboutViewReleaseNotes": "更新内容を表示",
-  "@aboutViewReleaseNotes": {
-    "description": "Settings > About: button next to the version label that opens the current-release dialog."
-  },
   "aboutRateOnPlay": "Google Play で評価",
-  "@aboutRateOnPlay": {
-    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
-  },
   "updateErrorWipeItemImageCache": "アイテム画像キャッシュのクリアに失敗：{detail}",
-  "@updateErrorWipeItemImageCache": {
-    "description": "Force-refetch flow: failed to clear the local item-image index or cache directory. {detail} is the sanitized exception message.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogs": "デバッグログ",
-  "@settingsLogs": {},
   "settingsLogsHint": "問題が発生した際は、ログをエクスポートして開発者の調査にご協力ください。",
-  "@settingsLogsHint": {},
   "settingsLogsReport": "問題を報告",
-  "@settingsLogsReport": {},
   "settingsLogsExport": "ログをエクスポート",
-  "@settingsLogsExport": {},
   "settingsLogsOpenFolder": "ログフォルダを開く",
-  "@settingsLogsOpenFolder": {},
   "settingsLogsClear": "すべてのログを削除",
-  "@settingsLogsClear": {},
   "settingsLogsExportSuccess": "ログをエクスポートしました：{path}",
-  "@settingsLogsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsExportFailed": "ログのエクスポートに失敗しました：{error}",
-  "@settingsLogsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsClearConfirmBody": "logs/ 内のすべてのファイルを完全に削除します。問題報告の前にログが必要な場合は、先にエクスポートしてください。確認のため CLEAR と入力してください。",
   "galleryIconLabel": "アイコン",
-  "@galleryIconLabel": {
-    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
-  },
   "galleryPrevTab": "前へ",
-  "@galleryPrevTab": {
-    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll - it switches the selected gallery page."
-  },
   "galleryNextTab": "次へ",
-  "@galleryNextTab": {
-    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
-  },
   "detailScrollDown": "下へスクロール",
-  "@detailScrollDown": {
-    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
-  },
   "galleryLazyLoadFailed": "画像の読み込みに失敗しました",
-  "@galleryLazyLoadFailed": {
-    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
-  },
   "actionRetry": "再試行",
-  "@actionRetry": {
-    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
-  },
   "actionCopyImage": "画像をコピー",
-  "@actionCopyImage": {
-    "description": "Menu item in item detail image overflow menu: copy the current image to clipboard."
-  },
   "actionSaveImage": "画像を保存",
-  "@actionSaveImage": {
-    "description": "Menu item in item detail image overflow menu: save the current image to a file."
-  },
   "actionRefetchImage": "画像を再取得",
-  "@actionRefetchImage": {
-    "description": "Menu item in item detail image overflow menu: re-fetch the current image."
-  },
   "itemImageSavedTo": "画像を保存しました：{path}",
-  "@itemImageSavedTo": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    },
-    "description": "Snackbar after saving an item detail image to the given path."
-  },
   "itemImageSaveFailed": "画像の保存に失敗しました",
-  "@itemImageSaveFailed": {
-    "description": "Snackbar when saving an item detail image fails."
-  },
   "itemImageCopied": "画像をクリップボードにコピーしました",
-  "@itemImageCopied": {
-    "description": "Snackbar after copying an item detail image to clipboard."
-  },
   "itemImageCopyFailed": "画像のコピーに失敗しました",
-  "@itemImageCopyFailed": {
-    "description": "Snackbar when copying an item detail image to clipboard fails."
-  },
   "actionCloseImagePreview": "画像プレビューを閉じる",
-  "@actionCloseImagePreview": {
-    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
-  },
   "actionZoomIn": "拡大",
-  "@actionZoomIn": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is at fit (a click will zoom in)."
-  },
   "actionZoomOut": "縮小",
-  "@actionZoomOut": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
-  },
   "actionViewOnSite": "シルバーパレス Wiki で見る",
-  "@actionViewOnSite": {
-    "description": "Item detail dialog actions: external link button to open the item's page on the site, an unofficial fan site. Uses the site's own name in that language (zh-Hant 白銀之城 Wiki, zh-Hans 白银之城 Wiki, en/de/fr/th Silver Palace Wiki, ja シルバーパレス Wiki, ko 실버 팰리스 Wiki, es Palacio Argenta Wiki, pt Palácio de Prata Wiki, ru Серебряный дворец Wiki); other languages use Silver Palace Wiki."
-  },
   "actionOpenWirelessDebugging": "ワイヤレス デバッグを開く",
-  "@actionOpenWirelessDebugging": {
-    "description": "Button that opens the system Wireless debugging settings page"
-  },
   "setupTitle": "自動キャプチャ",
-  "@setupTitle": {
-    "description": "App bar title of the auto capture setup disclosure page"
-  },
   "setupWhyTitle": "この設定が必要な理由",
-  "@setupWhyTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhyBody": "このアプリはシステム標準の「ワイヤレス デバッグ」を使って、ゲーム内の撃幕履歴ページに表示される URL を読み取り、履歴の取得に使います。",
-  "@setupWhyBody": {
-    "description": "Disclosure page: why the app needs wireless debugging"
-  },
   "setupWhatTitle": "このアプリが行うこと",
-  "@setupWhatTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhatBody": "・キャプチャ中だけスマートフォンのプロキシを一時的に設定し、撃幕履歴ページへの通信だけを遮断します。それ以外の通信はそのまま転送し、復号もしません\n・キャプチャ終了後すぐにプロキシを元に戻して切断します（ワイヤレス デバッグをこのアプリがオンにした場合はオフに戻します）\n・ワイヤレス デバッグのオン／オフを自分で行う権限を付与し、次回からは設定不要です\n・設定画面からいつでも解除できます",
-  "@setupWhatBody": {
-    "description": "Disclosure page bullet list. Keep the line breaks."
-  },
   "setupNeedTitle": "利用条件",
-  "@setupNeedTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupNeedBody": "Android 11 以上、Wi‑Fi 接続、通知の許可",
-  "@setupNeedBody": {
-    "description": "Disclosure page requirements"
-  },
   "setupStart": "設定を開始",
-  "@setupStart": {
-    "description": "Disclosure page primary button"
-  },
   "setupPairTitle": "ワイヤレス デバッグのペア設定",
-  "@setupPairTitle": {
-    "description": "App bar title of the pairing guide page"
-  },
   "setupStepDevOptions": "1. 開発者向けオプションをオンにする",
-  "@setupStepDevOptions": {
-    "description": "Pairing guide step 1 title"
-  },
   "setupStepDevOptionsBody": "1. システムの「設定」で「デバイス情報」などのページを開く\n2. 「ビルド番号」を 7 回タップ\n3. 「これでデベロッパーになりました」と表示されたらアプリに戻る",
-  "@setupStepDevOptionsBody": {
-    "description": "Pairing guide step 1 instructions. Keep the line breaks."
-  },
   "setupDevOptionsUndetected": "開発者向けオプションはまだオフです。「ビルド番号」をタップしたときに、これ以上の操作は不要と表示された場合（例：「すでにデベロッパーです」）、開発者向けオプションのメインスイッチがオフになっています。「開発者向けオプション」を開いて一番上のスイッチをオンにしてから、このアプリに戻ってください。",
-  "@setupDevOptionsUndetected": {
-    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
-  },
   "setupOpenAbout": "「デバイス情報」を開く",
-  "@setupOpenAbout": {
-    "description": "Button that opens the system About page"
-  },
   "setupStepDevOptionsDone": "1. 開発者向けオプションはオンです",
-  "@setupStepDevOptionsDone": {
-    "description": "Pairing guide step 1 done"
-  },
   "setupStepNotifications": "2. 通知を許可",
-  "@setupStepNotifications": {
-    "description": "Pairing guide step 2 title"
-  },
   "setupStepNotificationsBody": "ペア設定コードは通知から入力するため、このアプリの通知を許可してください。",
-  "@setupStepNotificationsBody": {
-    "description": "Pairing guide step 2 explanation"
-  },
   "setupAllowNotifications": "通知を許可",
-  "@setupAllowNotifications": {
-    "description": "Button that requests notification permission"
-  },
   "setupOpenNotificationSettings": "通知設定を開く",
-  "@setupOpenNotificationSettings": {
-    "description": "Button that opens the app's notification settings after the permission was denied"
-  },
   "setupStepNotificationsDone": "2. 通知は許可されています",
-  "@setupStepNotificationsDone": {
-    "description": "Pairing guide step 2 done"
-  },
   "setupStepOverlay": "3. ゲーム内表示をオンにする",
-  "@setupStepOverlay": {
-    "description": "Pairing guide step 3 title (in-game prompts)"
-  },
   "setupStepOverlayDone": "3. ゲーム内表示がオンです",
-  "@setupStepOverlayDone": {
-    "description": "Pairing guide step 3 done"
-  },
   "setupStepOverlayOff": "3. ゲーム内表示はオフです",
-  "@setupStepOverlayOff": {
-    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
-  },
   "overlayPromptTitle": "ゲーム内表示をオンにする",
-  "@overlayPromptTitle": {
-    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
-  },
   "overlayPromptBody": "キャプチャ中、このアプリはゲーム画面の上に「取得しました」などの表示を出し、次のカードプールに切り替えるタイミングをお知らせします。「設定を開く」を押し、開いた一覧からこのアプリを探してオンにしてください。このアプリに戻ると続行します。",
-  "@overlayPromptBody": {
-    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
-  },
   "overlayPromptOpenSettings": "設定を開く",
-  "@overlayPromptOpenSettings": {
-    "description": "Button that opens the overlay permission list in system settings"
-  },
   "overlayPromptSkip": "スキップ",
-  "@overlayPromptSkip": {
-    "description": "Button that skips turning on in-game prompts"
-  },
   "settingsOverlay": "ゲーム内表示",
-  "@settingsOverlay": {
-    "description": "Settings row label: in-game prompts"
-  },
   "settingsOverlayOn": "オン",
-  "@settingsOverlayOn": {
-    "description": "Settings row value: in-game prompts are on"
-  },
   "settingsOverlayOff": "オフ",
-  "@settingsOverlayOff": {
-    "description": "Settings row value: in-game prompts are off"
-  },
   "setupStepPair": "{step}. ペア設定",
-  "@setupStepPair": {
-    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
-    "placeholders": {
-      "step": { "type": "int" }
-    }
-  },
   "setupStepPairBody": "1. 下のボタンで「ワイヤレス デバッグ」を開く\n2. 「ワイヤレス デバッグ」をオンにして「ペア設定コードによるデバイスのペア設定」をタップ\n3. 画面上部から下にスワイプし、このアプリの通知に、「ワイヤレス デバッグ」のペア設定画面に表示された 6 桁のペア設定コードを入力",
-  "@setupStepPairBody": {
-    "description": "Pairing guide step 3 instructions. Keep the line breaks."
-  },
   "setupSamsungAutoBlockerHint": "Samsung 端末：「ワイヤレス デバッグ」のスイッチがグレーで反応しない場合は、「設定」→「セキュリティおよびプライバシー」→「自動ブロッカー」をオフにしてください。",
-  "@setupSamsungAutoBlockerHint": {
-    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
-  },
   "setupNoWifi": "ワイヤレス デバッグは Wi‑Fi 接続時のみ使えます。先に Wi‑Fi に接続してから、「ワイヤレス デバッグを開く」をタップしてください。",
-  "@setupNoWifi": {
-    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
-  },
   "setupWaitingCode": "通知からペア設定コードを入力してください...\nワイヤレス デバッグのペア設定画面を開いたまま入力してください。",
-  "@setupWaitingCode": {
-    "description": "Pairing guide while waiting for the code. Keep the line break."
-  },
   "setupOpenWirelessAgain": "もう一度ワイヤレス デバッグを開く",
-  "@setupOpenWirelessAgain": {
-    "description": "Button to open Wireless debugging again while waiting"
-  },
   "setupPairing": "ペア設定中...",
-  "@setupPairing": {
-    "description": "Shown while pairing and granting permission"
-  },
   "setupConnectFailedTitle": "ペア設定は完了しましたが、ワイヤレス デバッグに接続できません",
-  "@setupConnectFailedTitle": {
-    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedBody": "アプリはデバイスとペア設定済みですが、ワイヤレス デバッグに接続できません。一部のデバイスでは、システムがデバイス内のアプリからワイヤレス デバッグへの接続を制限しています。",
-  "@setupConnectFailedBody": {
-    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
-  },
   "setupConnectFailedHowTitle": "試せること",
-  "@setupConnectFailedHowTitle": {
-    "description": "Card title for things to try when the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedHowBody": "1. 「ワイヤレス デバッグ」画面でスイッチをオフにしてから再びオンにする\n2. アプリに戻って「再試行」をタップ",
-  "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
-  },
   "setupGrantFailedTitle": "ペア設定は成功、あと 1 ステップ",
-  "@setupGrantFailedTitle": {
-    "description": "Card title when pairing worked but the permission grant failed"
-  },
   "setupGrantFailedBody": "このデバイスには追加のセキュリティ制限があります。アプリがワイヤレス デバッグを自動でオン／オフできるよう、もう 1 つオプションをオンにしてください。",
-  "@setupGrantFailedBody": {
-    "description": "Explanation when the permission grant failed"
-  },
   "setupGrantHowTitle": "オンにする方法",
-  "@setupGrantHowTitle": {
-    "description": "Card title for how to enable the extra option"
-  },
   "setupGrantHowBody": "1. 「開発者向けオプション」を開く\n2. デバイスのメーカーに応じて、次のスイッチをオンにする：\n・Xiaomi：「USB デバッグ（セキュリティ設定）」\n・OPPO／realme：「権限の監視を無効にする」\n注意：オンにするのは「USB デバッグ」ではなく、上記のスイッチです。\n3. ワイヤレス デバッグがオンであることを確認し、アプリに戻って「再試行」をタップ\n\n上記のスイッチが見つからない場合は、下の「スキップ」をタップし、更新のたびに手動でワイヤレス デバッグをオンにしてください。",
-  "@setupGrantHowBody": {
-    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
-  },
   "setupOpenDeveloperOptions": "開発者向けオプションを開く",
-  "@setupOpenDeveloperOptions": {
-    "description": "Button that opens Developer options"
-  },
   "setupRetry": "再試行",
-  "@setupRetry": {
-    "description": "Button to retry granting the permission"
-  },
   "setupSkipGrant": "スキップ（更新のたびに手動でワイヤレス デバッグをオン）",
-  "@setupSkipGrant": {
-    "description": "Link to skip the grant and use manual toggle mode"
-  },
   "setupDoneTitle": "設定完了",
-  "@setupDoneTitle": {
-    "description": "Title when setup finished"
-  },
   "setupDoneBody": "今後は「データ更新」を押すだけで自動的にキャプチャします。再設定は不要です。",
-  "@setupDoneBody": {
-    "description": "Body when setup finished"
-  },
   "setupDoneManualBody": "「データ更新」を押したら、案内に従ってワイヤレス デバッグをオンにしてください。",
-  "@setupDoneManualBody": {
-    "description": "Body when setup finished in manual toggle mode"
-  },
   "setupDoneReturning": "戻って更新を開始します...",
-  "@setupDoneReturning": {
-    "description": "Shown just before returning and starting the update"
-  },
   "settingsLogAccess": "自動キャプチャ",
-  "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
-  },
   "settingsLogAccessMethod": "キャプチャ方法",
-  "@settingsLogAccessMethod": {
-    "description": "Settings row label: the current log access method"
-  },
   "logAccessMethodRoot": "root",
-  "@logAccessMethodRoot": {
-    "description": "Log access method name: root. 'root' is a technical term, keep it."
-  },
   "logAccessMethodWireless": "ワイヤレス デバッグ",
-  "@logAccessMethodWireless": {
-    "description": "Log access method name: wireless debugging"
-  },
   "logAccessMethodNone": "未設定",
-  "@logAccessMethodNone": {
-    "description": "Log access method not set up yet"
-  },
   "settingsPairingStatus": "ペア設定",
-  "@settingsPairingStatus": {
-    "description": "Settings row label: wireless debugging pairing status"
-  },
   "settingsPaired": "ペア設定済み",
-  "@settingsPaired": {
-    "description": "Pairing status: paired and the app can toggle wireless debugging"
-  },
   "settingsPairedManual": "ペア設定済み（ワイヤレス デバッグは手動でオン）",
-  "@settingsPairedManual": {
-    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
-  },
   "settingsRetryGrant": "権限を再試行",
-  "@settingsRetryGrant": {
-    "description": "Settings button to retry granting the permission to toggle wireless debugging"
-  },
   "settingsSetupLogAccess": "設定",
-  "@settingsSetupLogAccess": {
-    "description": "Settings button that opens the log access setup page"
-  },
   "settingsUnpair": "ペア設定を解除",
-  "@settingsUnpair": {
-    "description": "Settings button to remove the wireless debugging pairing"
-  },
   "settingsUnpairConfirmTitle": "ペア設定を解除しますか？",
-  "@settingsUnpairConfirmTitle": {
-    "description": "Confirm dialog title for removing the pairing"
-  },
   "settingsUnpairConfirmBody": "このアプリのペア設定キーを削除し、アプリのワイヤレス デバッグ切り替え権限を取り消します。再び使うにはもう一度ペア設定が必要です。",
-  "@settingsUnpairConfirmBody": {
-    "description": "Confirm dialog body for removing the pairing"
-  },
   "settingsUnpairDone": "ペア設定を解除しました",
-  "@settingsUnpairDone": {
-    "description": "Title of the dialog after the pairing was removed"
-  },
   "settingsUnpairDoneBody": "このアプリのペア設定キーを削除し、ワイヤレス デバッグの切り替え権限を取り消しました。",
-  "@settingsUnpairDoneBody": {
-    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
-  },
   "settingsUnpairUnreachableTitle": "ペア設定キーを削除しました",
-  "@settingsUnpairUnreachableTitle": {
-    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
-  },
   "settingsUnpairUnreachableBody": "このアプリのペア設定キーを削除しましたが、今回はワイヤレス デバッグに接続できず、ワイヤレス デバッグの切り替え権限は取り消せませんでした。",
-  "@settingsUnpairUnreachableBody": {
-    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
-  },
   "settingsUnpairUnreachableRevokeHint": "ペア設定していない間、このアプリはこの権限を使いません。完全に取り消すには、Wi‑Fi に接続してもう一度ペア設定し、再度解除してください。",
-  "@settingsUnpairUnreachableRevokeHint": {
-    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
-  },
   "settingsUnpairLeftover": "システムの「ワイヤレス デバッグ → ペア設定済みのデバイス」には「{name}」が残ります。このペア設定はもう接続できないため、そのままでも問題ありません。削除する場合はタップして削除してください。",
-  "@settingsUnpairLeftover": {
-    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsUnpairLeftoverAlso": "システムの「ワイヤレス デバッグ → ペア設定済みのデバイス」にも「{name}」が残っています。タップすると削除できます。",
-  "@settingsUnpairLeftoverAlso": {
-    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "actionShare": "共有",
   "shareFailed": "共有できませんでした",
   "dialogSaveAsTitle": "名前を付けて保存",

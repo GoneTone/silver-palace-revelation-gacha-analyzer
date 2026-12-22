@@ -3,20 +3,6 @@
   "localeNativeName": "Ελληνικά",
   "localeTranslator": "<a href=\"https://claude.com/claude-code\">Claude Code</a>",
   "localeTranslatorLabel": "Μετάφραση: {translator}",
-  "@localeNativeName": {
-    "description": "Native name of this locale, shown in language picker."
-  },
-  "@localeTranslator": {
-    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
-  },
-  "@localeTranslatorLabel": {
-    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
-    "placeholders": {
-      "translator": {
-        "type": "String"
-      }
-    }
-  },
   "appName": "Silver Palace Revelation Gacha Analyzer",
   "actionUpdate": "Ενημέρωση",
   "actionCancel": "Ακύρωση",
@@ -40,108 +26,29 @@
   "navSectionGacha": "Revelation",
   "footerNotSynced": "Δεν έχει συγχρονιστεί",
   "footerLastUpdated": "Τελευταία ενημέρωση: {time}",
-  "@footerLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "relativeNow": "Μόλις τώρα",
   "relativeSecondsAgo": "{count, plural, =1{Πριν από 1 δευτερόλεπτο} other{Πριν από {count} δευτερόλεπτα}}",
-  "@relativeSecondsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMinutesAgo": "{count, plural, =1{Πριν από 1 λεπτό} other{Πριν από {count} λεπτά}}",
-  "@relativeMinutesAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeHoursAgo": "{count, plural, =1{Πριν από 1 ώρα} other{Πριν από {count} ώρες}}",
-  "@relativeHoursAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeDaysAgo": "{count, plural, =1{Πριν από 1 ημέρα} other{Πριν από {count} ημέρες}}",
-  "@relativeDaysAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMonthsAgo": "{count, plural, =1{Πριν από 1 μήνα} other{Πριν από {count} μήνες}}",
-  "@relativeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeYearsAgo": "{count, plural, =1{Πριν από 1 χρόνο} other{Πριν από {count} χρόνια}}",
-  "@relativeYearsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "uidSwitchTooltip": "Εναλλαγή λογαριασμού",
   "uidNotSynced": "Δεν έχει συγχρονιστεί",
   "uidActiveSuffix": " (ενεργός)",
   "emptyNoSyncTitle": "Δεν έχουν συγχρονιστεί δεδομένα ακόμα",
   "emptyNoSyncMessage": "Πατήστε {icon} επάνω δεξιά για να ξεκινήσετε",
-  "@emptyNoSyncMessage": {
-    "placeholders": {
-      "icon": {
-        "type": "String"
-      }
-    }
-  },
   "emptyNoRecords": "Δεν υπάρχουν εγγραφές για αυτό το banner",
   "emptyNoFilterMatch": "Καμία εγγραφή δεν ταιριάζει με το φίλτρο",
   "emptyNoGachaRecords": "Δεν υπάρχει ακόμα ιστορικό Revelation",
   "statsTotal": "Σύνολο τραβηγμάτων",
   "statsRankCount": "Πλήθος {star}",
-  "@statsRankCount": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "statsShareOfTotal": "{rate}% του συνόλου",
-  "@statsShareOfTotal": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
   "statsRarityDistribution": "Κατανομή σπανιότητας",
   "statsUpStatsTitle": "Στατιστικά UP",
   "statsUpLimitedNote": "{pulls, plural, =1{Μόνο banner Limited-Time, {pulls} τράβηγμα} other{Μόνο banner Limited-Time, {pulls} τραβήγματα}}",
-  "@statsUpLimitedNote": {
-    "placeholders": { "pulls": { "type": "int" } }
-  },
   "statsUpRowLabel": "{star} UP",
-  "@statsUpRowLabel": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfRank": "Ποσοστό {star}",
-  "@statsUpShareOfRank": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfPulls": "Ποσοστό τραβηγμάτων",
   "statsNonUp": "Μη UP",
   "statsItemTypeDistribution": "Κατανομή τύπων",
@@ -154,45 +61,13 @@
   "tableKind": "Τύπος",
   "tableRarity": "Σπανιότητα",
   "rarityStar": "{rank}★",
-  "@rarityStar": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "rarityUpStar": "UP {star}",
-  "@rarityUpStar": {
-    "description": "Rarity label for a rate-up item in a limited pool, used where the pity count resets only on a rate-up (e.g. \"UP 5\u2605\"). {star} is the rarityStar text.",
-    "placeholders": { "star": { "type": "String" } }
-  },
   "tableTotalIndex": "Σύνολο",
   "tableMainPity": "Pity",
   "tableSortButton": "Ταξινόμηση: {column}",
-  "@tableSortButton": {
-    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
-    "placeholders": {
-      "column": {
-        "type": "String"
-      }
-    }
-  },
   "tableSortDefault": "Ταξινόμηση: προεπιλογή",
-  "@tableSortDefault": {
-    "description": "Sort button text when the records are in their default order"
-  },
   "tableSortSheetTitle": "Ταξινόμηση κατά",
-  "@tableSortSheetTitle": {
-    "description": "Title of the bottom sheet that picks the sort column"
-  },
   "tableMainPityTooltip": "Τραβήγματα από το τελευταίο {star}",
-  "@tableMainPityTooltip": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "sortDirectionDesc": "Φθίνουσα",
   "sortDirectionAsc": "Αύξουσα",
   "sortHintClickToSort": "Κάντε κλικ για ταξινόμηση",
@@ -205,113 +80,16 @@
   "progressOpenGameHint": "Στο παιχνίδι, ανοίξτε το Revelation Records και επιλέξτε μία φορά κάθε επιλογή στο αναπτυσσόμενο μενού «Revelation Type».",
   "progressCaptureFinish": "Τέλος, έναρξη λήψης",
   "progressCapturePremiereNote": "{pool}: δεν εμφανίζεται πια στο παιχνίδι μετά από {count} τραβήγματα. Αν δεν το βλέπετε, πατήστε «Τέλος».",
-  "@progressCapturePremiereNote": {
-    "placeholders": {
-      "pool": { "type": "String" },
-      "count": { "type": "int" }
-    }
-  },
   "progressFetchingBanner": "Λήψη: {name}",
-  "@progressFetchingBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "progressPoolStatus": "Banner {index} / {total}, σελίδα {page}, νέα: {count}",
-  "@progressPoolStatus": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "page": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneSummary": "{count, plural, =1{Προστέθηκε 1 νέα εγγραφή} other{Προστέθηκαν {count} νέες εγγραφές}}",
-  "@progressDoneSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneImagesSummary": "{count, plural, =1{Λήφθηκε {count} εικόνα αντικειμένου} other{Λήφθηκαν {count} εικόνες αντικειμένων}}",
-  "@progressDoneImagesSummary": {
-    "description": "Completion summary additional line: how many official guide-server character images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialFailed": "⚠ Μερική αποτυχία: {names}",
-  "@progressPartialFailed": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressRetentionGapHint": "⚠ Το ιστορικό Revelation δεν έχει ληφθεί για πάνω από 6 μήνες: {names}. Το παιχνίδι κρατά μόνο τις εγγραφές των τελευταίων 6 μηνών, οπότε ίσως λείπουν εγγραφές από το ενδιάμεσο διάστημα.",
-  "@progressRetentionGapHint": {
-    "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
-    "placeholders": { "names": { "type": "String" } }
-  },
   "progressDoneImportSummary": "{accounts, plural, =1{Εισήχθη 1 λογαριασμός} other{Εισήχθησαν {accounts} λογαριασμοί}}: {added, plural, =1{1 νέα} other{{added} νέες}}, {duplicate, plural, =1{1 υπήρχε ήδη} other{{duplicate} υπήρχαν ήδη}}",
-  "@progressDoneImportSummary": {
-    "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "duplicate": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialImportFailed": "⚠ Μερική αποτυχία εισαγωγής: {uids}",
-  "@progressPartialImportFailed": {
-    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "updateProgressItemDownloading": "Λήψη εικόνων αντικειμένων {done}/{total}",
-  "@updateProgressItemDownloading": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressItemFetchingData": "Λήψη δεδομένων αντικειμένων {done}/{total}",
-  "@updateProgressItemFetchingData": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "errorGachaFailed": "Δεν ήταν δυνατή η λήψη των εγγραφών ούτε μετά από νέα καταγραφή. Ο διακομιστής ίσως δεν είναι προσωρινά διαθέσιμος. Δοκιμάστε ξανά αργότερα.",
   "errorNoRecords": "Αυτός ο λογαριασμός δεν έχει ακόμα ιστορικό Revelation",
   "errorNetwork": "Η σύνδεση δικτύου απέτυχε. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
@@ -324,14 +102,6 @@
   "pageOverviewGachaSection": "Επισκόπηση Revelation",
   "pageBannerRecordList": "Λίστα εγγραφών",
   "rarityOverviewTitle": "Επισκόπηση {star}",
-  "@rarityOverviewTitle": {
-    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "settingsTitle": "Ρυθμίσεις",
   "settingsAppearance": "Εμφάνιση",
   "settingsThemeSystem": "Σύμφωνα με το σύστημα",
@@ -345,19 +115,6 @@
   "settingsDataLanguageUnify": "Μετατροπή γλώσσας δεδομένων τώρα",
   "settingsDataLanguageUnifying": "Μετατροπή...",
   "settingsDataLanguageUnifyDone": "{converted, plural, =1{Μετατράπηκε 1} other{Μετατράπηκαν {converted}}}{fromTitle, plural, =0{} other{ (από αυτά {fromTitle} από τίτλο σε πραγματικό όνομα)}}, {unresolved, plural, =1{1 δεν ήταν δυνατό να μετατραπεί} other{{unresolved} δεν ήταν δυνατό να μετατραπούν}}.",
-  "@settingsDataLanguageUnifyDone": {
-    "placeholders": {
-      "converted": {
-        "type": "int"
-      },
-      "fromTitle": {
-        "type": "int"
-      },
-      "unresolved": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataLanguageUnifyFailed": "Η μετατροπή απέτυχε. Τα δεδομένα δεν άλλαξαν. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "settingsDataLanguageUnifyPartialFailed": "Λογαριασμοί που δεν μετατράπηκαν: {failed}. Τα δεδομένα τους δεν άλλαξαν. Ελέγξτε τη σύνδεσή σας και δοκιμάστε ξανά.",
   "settingsDataManagement": "Διαχείριση δεδομένων",
@@ -368,13 +125,6 @@
   "cloudSyncAwaitingConsent": "Το πρόγραμμα περιήγησης άνοιξε. Ολοκληρώστε την εξουσιοδότηση στο πρόγραμμα περιήγησης...",
   "cloudSyncAwaitingConsentAndroid": "Ολοκληρώστε την εξουσιοδότηση στο παράθυρο της Google...",
   "cloudSyncLinkedAs": "Σύνδεση: {email}",
-  "@cloudSyncLinkedAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncAutoToggle": "Αυτόματος συγχρονισμός",
   "cloudSyncAutoToggleHint": "Συγχρονίζει αυτόματα κατά την εκκίνηση της εφαρμογής και μετά από αλλαγές στα δεδομένα. Ο χειροκίνητος συγχρονισμός παραμένει διαθέσιμος όταν είναι απενεργοποιημένος.",
   "cloudSyncNow": "Συγχρονισμός τώρα",
@@ -382,13 +132,6 @@
   "cloudSyncUnlinkConfirmTitle": "Αποσύνδεση",
   "cloudSyncUnlinkConfirmBody": "Ο συγχρονισμός θα σταματήσει. Τόσο τα τοπικά δεδομένα όσο και το αντίγραφο ασφαλείας στο cloud διατηρούνται.",
   "cloudSyncLastSynced": "Τελευταίος συγχρονισμός: {time}",
-  "@cloudSyncLastSynced": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncNeverSynced": "Δεν έχει συγχρονιστεί ακόμα",
   "cloudSyncErrorNetwork": "Ο συγχρονισμός απέτυχε λόγω προβλήματος δικτύου. Θα γίνει αυτόματα νέα προσπάθεια.",
   "cloudSyncErrorBusy": "Ο συγχρονισμός αναβλήθηκε επειδή εκτελείται ενημέρωση ή εισαγωγή. Θα γίνει αυτόματα νέα προσπάθεια.",
@@ -406,65 +149,25 @@
   "settingsMaskUidInUi": "Απόκρυψη UID στη διεπαφή",
   "settingsMaskUidInUiHint": "Όταν είναι ενεργό, τα UID στη διεπαφή και στη λίστα λογαριασμών εμφανίζουν μόνο τα 3 πρώτα ψηφία και τα υπόλοιπα κρύβονται (π.χ. 123•••••). Χρήσιμο σε streaming ή κοινή χρήση οθόνης. Δεν επηρεάζει τις εικόνες κοινοποίησης, τα αρχεία εξαγωγής και το παράθυρο επιβεβαίωσης διαγραφής.",
   "settingsAdPrivacyOptions": "Επιλογές απορρήτου διαφημίσεων",
-  "@settingsAdPrivacyOptions": {
-    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
-  },
   "settingsAdPrivacyOptionsHint": "Αλλάξτε εάν συναινείτε στην εμφάνιση εξατομικευμένων διαφημίσεων.",
-  "@settingsAdPrivacyOptionsHint": {
-    "description": "One-line explanation shown above the ad privacy options button."
-  },
   "settingsPrivacyPolicy": "Πολιτική απορρήτου",
-  "@settingsPrivacyPolicy": {
-    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
-  },
   "settingsAbout": "Σχετικά",
   "gameNameWuwa": "Αναλυτής Convene για Wuthering Waves",
-  "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Revelation Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameGenshin": "Genshin Impact Wish Gacha Analyzer",
-  "@gameNameGenshin": {
-    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameSilverPalace": "Silver Palace Revelation Gacha Analyzer",
-  "@gameNameSilverPalace": {
-    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
-  },
   "gameVersionsTitle": "Όλες οι εκδόσεις παιχνιδιών",
   "gameVersionsSubtitle": "Εργαλεία ανάλυσης gacha για διάφορα παιχνίδια από τον ίδιο προγραμματιστή. Κάθε εφαρμογή κρατά τα δικά της δεδομένα.",
   "gameVersionsCurrent": "Σε χρήση τώρα",
-  "@gameVersionsCurrent": {
-    "description": "Section heading above the card of the app the user is running."
-  },
   "gameVersionsInUse": "Σε χρήση",
-  "@gameVersionsInUse": {
-    "description": "Status chip on the current app's card."
-  },
   "gameVersionsOthers": "Άλλες εκδόσεις",
   "gameVersionsDeviceNote": "Η κατάσταση εγκατάστασης αφορά αυτή τη συσκευή",
-  "@gameVersionsDeviceNote": {
-    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
-  },
   "gameVersionsInstalled": "Εγκατεστημένη",
   "gameVersionsNotInstalled": "Μη εγκατεστημένη",
   "gameVersionsOpen": "Άνοιγμα",
   "gameVersionsOpenFailed": "Δεν ήταν δυνατό το άνοιγμα. Ίσως έχει απεγκατασταθεί.",
-  "@gameVersionsOpenFailed": {
-    "description": "Snackbar when launching another installed version fails."
-  },
   "gameVersionsSettingsHint": "Δείτε τις εκδόσεις μας για άλλα παιχνίδια: κατεβάστε τες ή ανοίξτε τες απευθείας.",
-  "@gameVersionsSettingsHint": {
-    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
-  },
   "gameVersionsFuture": "Ίσως υποστηριχθούν περισσότερα παιχνίδια στο μέλλον...",
   "settingsAboutVersion": "Έκδοση {version}",
-  "@settingsAboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "contributorsTitle": "Συντελεστές",
   "contributorsSubtitle": "Ευχαριστούμε θερμά όλους όσοι συνέβαλαν στην ανάπτυξη αυτού του λογισμικού!",
   "contributorsProjectLeader": "Υπεύθυνος έργου",
@@ -473,156 +176,35 @@
   "contributorsTranslationReviewer": "Επιμελητές μετάφρασης",
   "contributorsTranslatedLanguages": "Διαθέσιμες γλώσσες",
   "contributorsHelpTranslate": "Δεν βρίσκετε τη γλώσσα σας; Βοηθήστε μας να μεταφράσουμε!",
+  "contributorsTranslationGuide": "Οδηγός μετάφρασης",
   "contributorsProjectLicense": "Άδεια χρήσης έργου",
   "contributorsOpenSourceLicenses": "Άδειες χρήσης ανοιχτού κώδικα",
   "pityRank": "Pity {star}",
-  "@pityRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityCurrent": "{current} / {threshold}",
-  "@pityCurrent": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "threshold": {
-        "type": "int"
-      }
-    }
-  },
   "pityDistance": "{n, plural, =1{1 τράβηγμα ως το εγγυημένο} other{{n} τραβήγματα ως το εγγυημένο}}",
-  "@pityDistance": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityClose": "{n, plural, =1{Κοντά στο εγγυημένο! Απομένει 1 τράβηγμα} other{Κοντά στο εγγυημένο! Απομένουν {n} τραβήγματα}}",
-  "@pityClose": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityGuaranteed": "Εγγυημένο σύντομα",
   "pityNoMainRarity": "Κανένα {star} ακόμα",
-  "@pityNoMainRarity": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageInterval": "Μ.ό. {n} τραβήγματα",
-  "@pityAverageInterval": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageIntervalUp": "Μ.ό. UP {n} τραβήγματα",
-  "@pityAverageIntervalUp": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pityAverageIntervalAll": "Συνολικός μ.ό. {n} τραβήγματα",
-  "@pityAverageIntervalAll": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pitySinceLastAny": "{n, plural, =1{{n} τράβηγμα από το τελευταίο {star} (μαζί με μη UP)} other{{n} τραβήγματα από το τελευταίο {star} (μαζί με μη UP)}}",
-  "@pitySinceLastAny": {
-    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
-  },
   "pityRankOrAbove": "Pity {star}+",
-  "@pityRankOrAbove": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "timelineNoRecordsForRank": "Καμία εγγραφή {star}",
-  "@timelineNoRecordsForRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "timelineSinceLast": "{n, plural, =1{1 τράβηγμα} other{{n} τραβήγματα}}",
-  "@timelineSinceLast": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "luckTierLucky": "Τυχερό",
   "luckTierAverage": "Μέτριο",
   "luckTierUnlucky": "Άτυχο",
   "timelineNowLabel": "Τώρα",
   "timelineNowPulls": "{n, plural, =1{1 τράβηγμα} other{{n} τραβήγματα}}",
-  "@timelineNowPulls": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceLast": "{n, plural, =1{1 τράβηγμα από το τελευταίο {star}} other{{n} τραβήγματα από το τελευταίο {star}}}",
-  "@timelineNowSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceCrossPool": "{n, plural, =1{1 τράβηγμα από το τελευταίο {star} σε όλα τα banner} other{{n} τραβήγματα από το τελευταίο {star} σε όλα τα banner}}",
-  "@timelineNowSinceCrossPool": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineMonthLabel": "{month} / {year}",
-  "@timelineMonthLabel": {
-    "placeholders": {
-      "year": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "timelineScrollLeft": "Κύλιση αριστερά",
   "timelineScrollRight": "Κύλιση δεξιά",
   "timelineLoadMore": "{n, plural, =1{Φόρτωση περισσότερων (απομένει 1)} other{Φόρτωση περισσότερων (απομένουν {n})}}",
-  "@timelineLoadMore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "filterRarityAll": "Όλες οι σπανιότητες",
   "filterRarityRankOnly": "Μόνο {star}",
-  "@filterRarityRankOnly": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "filterKindAll": "Όλοι οι τύποι",
   "filterSearchHint": "Αναζήτηση ονόματος...",
   "filterClear": "Απαλοιφή φίλτρων",
@@ -630,154 +212,36 @@
   "pagerLast": "Τελευταία",
   "pagerJumpTitle": "Μετάβαση σε σελίδα",
   "pagerJumpLabel": "Σελίδα ({min}–{max})",
-  "@pagerJumpLabel": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpCurrent": "Τρέχουσα σελίδα {page} · {total} εγγραφές",
-  "@pagerJumpCurrent": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpGo": "Μετάβαση",
   "pagerJumpInvalid": "Εισαγάγετε σελίδα από {min} έως {max}",
-  "@pagerJumpInvalid": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsClearActive": "Διαγραφή δεδομένων τρέχοντος λογαριασμού",
   "settingsClearAll": "Διαγραφή όλων των δεδομένων",
   "settingsRefetchItemImagesTitle": "Αναγκαστική εκ νέου λήψη εικόνων",
-  "@settingsRefetchItemImagesTitle": {
-    "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
-  },
   "settingsRefetchItemImagesEmpty": "Δεν υπάρχει ακόμα ιστορικό Revelation, δεν υπάρχει τίποτα για λήψη",
-  "@settingsRefetchItemImagesEmpty": {
-    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
-  },
   "confirmRefetchItemImagesTitle": "Αναγκαστική εκ νέου λήψη εικόνων",
-  "@confirmRefetchItemImagesTitle": {
-    "description": "Title of the AlertDialog confirming the refetch action."
-  },
   "confirmRefetchItemImagesBody": "Θα διαγραφεί όλη η τοπική κρυφή μνήμη εικόνων αντικειμένων και θα γίνει νέα λήψη των εικονιδίων των αντικειμένων. Οι εικόνες λεπτομερειών θα ληφθούν όταν χρειαστεί, την επόμενη φορά που θα ανοίξετε τις λεπτομέρειες ενός αντικειμένου. Ανάλογα με το πλήθος των αντικειμένων, αυτό μπορεί να διαρκέσει μερικά λεπτά και να καταναλώσει δεδομένα.",
-  "@confirmRefetchItemImagesBody": {
-    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
-  },
   "confirmRefetchItemImagesConfirm": "Έναρξη νέας λήψης",
-  "@confirmRefetchItemImagesConfirm": {
-    "description": "Confirm button label in the refetch AlertDialog."
-  },
   "settingsItemData": "Δεδομένα αντικειμένων",
-  "@settingsItemData": {
-    "description": "Settings page section title for item metadata controls (non-destructive update)."
-  },
   "settingsRefreshItemDataDesc": "Λαμβάνει ξανά τις πιο πρόσφατες λεπτομέρειες όλων των αντικειμένων (περιγραφή, λίστα εικόνων κ.λπ.) και διατηρεί τις εικόνες που έχουν ήδη ληφθεί. Οι νέες εικόνες λαμβάνονται όταν ανοίγετε τις λεπτομέρειες του αντικειμένου.",
-  "@settingsRefreshItemDataDesc": {
-    "description": "Description under the item data section explaining the non-destructive metadata refresh."
-  },
   "itemDataSourceNote": "Τα εικονίδια και οι λεπτομέρειες των αντικειμένων προέρχονται από το Silver Palace Wiki (sp.csxylic.com), έναν ανεπίσημο ιστότοπο θαυμαστών. Το υλικό του παιχνιδιού είναι © HappyElements.",
-  "@itemDataSourceNote": {
-    "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
-  },
   "settingsRefreshItemDataTitle": "Ενημέρωση δεδομένων αντικειμένων",
-  "@settingsRefreshItemDataTitle": {
-    "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
-  },
   "settingsRefreshItemDataEmpty": "Δεν υπάρχει ακόμα ιστορικό Revelation, δεν υπάρχει τίποτα για ενημέρωση",
-  "@settingsRefreshItemDataEmpty": {
-    "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
-  },
   "confirmRefreshItemDataTitle": "Ενημέρωση δεδομένων αντικειμένων;",
-  "@confirmRefreshItemDataTitle": {
-    "description": "Title of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataBody": "Θα γίνει νέα λήψη των λεπτομερειών όλων των αντικειμένων, με διατήρηση των εικόνων που έχουν ήδη ληφθεί. Οι νέες εικόνες λαμβάνονται όταν ανοίγετε τις λεπτομέρειες. Ενημέρωση τώρα;",
-  "@confirmRefreshItemDataBody": {
-    "description": "Body of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataConfirm": "Έναρξη ενημέρωσης",
-  "@confirmRefreshItemDataConfirm": {
-    "description": "Confirm button label in the item data update dialog."
-  },
   "progressDoneItemDataSummary": "{count, plural, =1{Ενημερώθηκαν τα δεδομένα {count} αντικειμένου} other{Ενημερώθηκαν τα δεδομένα {count} αντικειμένων}}",
-  "@progressDoneItemDataSummary": {
-    "description": "Completion summary main line for the update item data flow: number of items whose metadata was refreshed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataImagesSummary": "{count, plural, =1{Λήφθηκε {count} εικόνα αντικειμένου} other{Λήφθηκαν {count} εικόνες αντικειμένων}}",
-  "@progressDoneItemDataImagesSummary": {
-    "description": "Completion line shown only when count > 0: item images back-filled during the update item data flow.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataPrunedSummary": "{count, plural, =1{Καθαρίστηκαν δεδομένα παλιάς γλώσσας για {count} αντικείμενο} other{Καθαρίστηκαν δεδομένα παλιάς γλώσσας για {count} αντικείμενα}}",
-  "@progressDoneItemDataPrunedSummary": {
-    "description": "Completion line shown only when count > 0: items whose stale-language metadata was pruned.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImageCache": "Κρυφή μνήμη εικόνων",
-  "@settingsImageCache": {
-    "description": "Settings page section title for image cache controls."
-  },
   "settingsImageCacheTotal": "Σύνολο",
-  "@settingsImageCacheTotal": {
-    "description": "Label for total cache size (icon + gallery)."
-  },
   "settingsImageCacheIcons": "Εικονίδια",
-  "@settingsImageCacheIcons": {
-    "description": "Label for icon cache size (small thumbnails shown in record list)."
-  },
   "settingsImageCacheGallery": "Εικόνες λεπτομερειών",
-  "@settingsImageCacheGallery": {
-    "description": "Label for gallery cache size (large detail images shown in item dialog)."
-  },
   "settingsImageCacheCalculating": "Υπολογισμός...",
-  "@settingsImageCacheCalculating": {
-    "description": "Loading placeholder while scanning cache size."
-  },
   "settingsImageCacheFailed": "Δεν είναι δυνατή η ανάγνωση του μεγέθους της κρυφής μνήμης",
-  "@settingsImageCacheFailed": {
-    "description": "Shown when scanning cache size fails (e.g. permission denied)."
-  },
   "settingsImageCacheClearGallery": "Διαγραφή εικόνων λεπτομερειών",
   "confirmClearGalleryCacheTitle": "Διαγραφή εικόνων λεπτομερειών;",
   "confirmClearGalleryCacheBody": "Θα διαγραφούν περίπου {size} εικόνων λεπτομερειών αντικειμένων. Η κρυφή μνήμη εικονιδίων διατηρείται. Θα ληφθούν ξανά την επόμενη φορά που θα ανοίξετε τις λεπτομέρειες του αντικειμένου.",
-  "@confirmClearGalleryCacheBody": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearGalleryCacheConfirm": "Διαγραφή",
   "settingsImageCacheClearGalleryFailed": "Η διαγραφή των εικόνων λεπτομερειών απέτυχε",
   "settingsExportData": "Εξαγωγή δεδομένων",
@@ -794,22 +258,8 @@
   "shareImageShowFullUid": "Εμφάνιση πλήρους UID στην εικόνα",
   "shareImageShowFullUidHint": "Όταν είναι απενεργοποιημένο, εμφανίζονται μόνο τα 3 πρώτα ψηφία και τα υπόλοιπα κρύβονται με •",
   "shareImageUpdatedAt": "Ενημέρωση {time}",
-  "@shareImageUpdatedAt": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopiedOnly": "Αντιγράφηκε στο πρόχειρο",
   "shareImageSaved": "Αποθηκεύτηκε: {path}",
-  "@shareImageSaved": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopyFailed": "Η αντιγραφή στο πρόχειρο απέτυχε",
   "shareImageFailed": "Η δημιουργία εικόνας κοινοποίησης απέτυχε",
   "shareImagePreviewGenerating": "Δημιουργία προεπισκόπησης...",
@@ -818,85 +268,26 @@
   "exportDialogSuccessTitle": "Η εξαγωγή ολοκληρώθηκε",
   "exportDialogFailedTitle": "Η εξαγωγή απέτυχε",
   "settingsExportFailed": "Η εξαγωγή απέτυχε: {error}",
-  "@settingsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSuccess": "Έγινε εξαγωγή στο {path}",
-  "@settingsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportConfirmTitle": "Επιβεβαίωση εισαγωγής",
   "settingsImportConfirmIntro": "{accounts, plural, =1{Πρόκειται να εισαχθεί 1 λογαριασμός} other{Πρόκειται να εισαχθούν {accounts} λογαριασμοί}} ({records, plural, =1{1 εγγραφή} other{{records} εγγραφές}} συνολικά):",
-  "@settingsImportConfirmIntro": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportConfirmMergeHeader": "Οι παρακάτω λογαριασμοί θα συγχωνευτούν με τα τοπικά δεδομένα. Οι υπάρχουσες εγγραφές δεν θα διαγραφούν:",
   "settingsImportConfirmNoConflict": "Δεν υπάρχουν διενέξεις δεδομένων.",
   "settingsImportConfirmPreserveFooter": "Οι άλλοι υπάρχοντες λογαριασμοί ({uids}) θα διατηρηθούν.",
-  "@settingsImportConfirmPreserveFooter": {
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonInvalidFormat": "Η μορφή του αρχείου δεν είναι έγκυρη ή το αρχείο είναι κατεστραμμένο",
   "importReasonIncompatibleVersion": "Η έκδοση δεδομένων αυτού του αντιγράφου ασφαλείας δεν είναι συμβατή με την εφαρμογή και δεν μπορεί να εισαχθεί",
   "importReasonUnreadable": "Δεν είναι δυνατή η ανάγνωση του αρχείου",
   "importReasonForeignApp": "Αυτό το αρχείο δεν εξήχθη από αυτή την εφαρμογή",
   "importReasonNotPlatformFile": "Αυτό το αρχείο δεν είναι έγκυρη εξαγωγή του {platform}",
-  "@importReasonNotPlatformFile": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "exportReasonWriteFailed": "Δεν είναι δυνατή η εγγραφή του αρχείου. Ελέγξτε τη θέση αποθήκευσης και τα δικαιώματα",
   "settingsImportFailed": "Η εισαγωγή απέτυχε: {reason}",
-  "@settingsImportFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSelectTitle": "Επιλέξτε λογαριασμούς για εξαγωγή",
   "settingsImportSelectTitle": "Επιλέξτε λογαριασμούς για εισαγωγή",
   "settingsImportMergeBadge": "Συγχώνευση",
   "accountsPickerSelectAll": "Επιλογή όλων",
   "accountRecordCount": "{n, plural, =1{1 εγγραφή} other{{n} εγγραφές}}",
-  "@accountRecordCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "confirmTitle": "Επιβεβαίωση",
   "confirmClearActiveBody": "Θα διαγραφεί οριστικά όλο το ιστορικό Revelation για το UID {uid}. Πληκτρολογήστε το UID για επιβεβαίωση:",
-  "@confirmClearActiveBody": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearAllBody": "Θα διαγραφεί οριστικά το ιστορικό Revelation όλων των λογαριασμών. Πληκτρολογήστε DELETE για επιβεβαίωση:",
   "confirmDelete": "Διαγραφή",
   "confirmImport": "Εισαγωγή",
@@ -904,13 +295,6 @@
   "confirmContinue": "Συνέχεια",
   "accountListEmpty": "Δεν υπάρχουν ακόμα λογαριασμοί",
   "accountLastUpdated": "Τελευταία ενημέρωση {time}",
-  "@accountLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "accountActiveTag": "Ενεργός",
   "accountSetActive": "Ορισμός ως ενεργού",
   "accountRemove": "Κατάργηση",
@@ -923,555 +307,140 @@
   "accountDragHandleTooltip": "Σύρετε για αλλαγή σειράς",
   "loadingBootstrap": "Φόρτωση...",
   "timelineTopRarityTitle": "Χρονολόγιο {star} ({n})",
-  "@timelineTopRarityTitle": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "bannerTopRarityCountTitle": "Πλήθος υψηλότερης σπανιότητας ανά banner",
   "bannerTopRarityPullsSinceLast": "{n, plural, =1{1 τράβηγμα από το τελευταίο {star}} other{{n} τραβήγματα από το τελευταίο {star}}}",
-  "@bannerTopRarityPullsSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "updateTitle": "Διαθέσιμη νέα έκδοση {version}",
-  "@updateTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateReleasedAt": "Κυκλοφόρησε στις {date}",
-  "@updateReleasedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "updateButtonDownload": "Λήψη",
   "updateButtonUpdate": "Ενημέρωση",
   "updateNotesUnavailable": "Οι σημειώσεις έκδοσης δεν είναι διαθέσιμες αυτή τη στιγμή. Δείτε λεπτομέρειες στο Google Play.",
   "updateDownloadingMessage": "Λήψη ενημέρωσης...",
-  "@updateDownloadingMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
-  },
   "updateDownloadedMessage": "Η ενημέρωση λήφθηκε",
-  "@updateDownloadedMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
-  },
   "updateDownloadingVersionMessage": "Λήψη ενημέρωσης {version}...",
-  "@updateDownloadingVersionMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateDownloadedVersionMessage": "Η ενημέρωση {version} λήφθηκε",
-  "@updateDownloadedVersionMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateRestartAction": "Επανεκκίνηση",
   "updateInAppUnavailable": "Δεν είναι δυνατή η ενημέρωση μέσα από την εφαρμογή αυτή τη στιγμή. Ενημερώστε από το Google Play.",
   "updateOpenPlayStore": "Άνοιγμα Google Play",
   "updateInstallRestartAction": "Εγκατάσταση και επανεκκίνηση",
-  "@updateInstallRestartAction": {
-    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
-  },
   "updateInAppUnavailableWindows": "Δεν είναι δυνατή η ενημέρωση μέσα από την εφαρμογή αυτή τη στιγμή. Κατεβάστε τη νέα έκδοση από το GitHub.",
-  "@updateInAppUnavailableWindows": {
-    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
-  },
   "updateOpenGitHub": "Άνοιγμα GitHub",
-  "@updateOpenGitHub": {
-    "description": "Windows bottom status bar action that opens the latest GitHub release page"
-  },
   "updateButtonSkip": "Παράλειψη αυτής της έκδοσης",
   "updateButtonLater": "Αργότερα",
   "updateCheckButton": "Έλεγχος για ενημερώσεις",
   "updateChecking": "Έλεγχος...",
   "updateAlreadyLatest": "Έχετε την πιο πρόσφατη έκδοση",
   "updateCheckFailed": "Ο έλεγχος για ενημερώσεις απέτυχε: {reason}",
-  "@updateCheckFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorNetwork": "Δεν είναι δυνατή η σύνδεση. Ελέγξτε το δίκτυό σας",
   "updateErrorTimeout": "Λήξη χρονικού ορίου αιτήματος",
   "updateErrorRateLimited": "Το όριο του GitHub API εξαντλήθηκε. Δοκιμάστε ξανά αργότερα",
   "updateErrorServer": "Σφάλμα διακομιστή (HTTP {status})",
-  "@updateErrorServer": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorFormat": "Μη αναμενόμενη μορφή απόκρισης",
   "updateErrorPlay": "Δεν ήταν δυνατή η σύνδεση με το Google Play ή αυτό το αντίγραφο δεν εγκαταστάθηκε από το Google Play",
   "currentReleaseTitle": "Σημειώσεις τρέχουσας έκδοσης",
-  "@currentReleaseTitle": {
-    "description": "Title of the dialog showing release notes for the currently installed version."
-  },
   "currentReleaseNotFound": "Δεν βρέθηκαν σημειώσεις έκδοσης για την {version}",
-  "@currentReleaseNotFound": {
-    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "currentReleaseOpenOnGithub": "Προβολή στο GitHub",
-  "@currentReleaseOpenOnGithub": {
-    "description": "Action button: open this release page on github.com in the external browser."
-  },
   "currentReleaseOpenReleasesPage": "Μετάβαση στη σελίδα GitHub Releases",
-  "@currentReleaseOpenReleasesPage": {
-    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
-  },
   "aboutViewReleaseNotes": "Προβολή σημειώσεων έκδοσης",
-  "@aboutViewReleaseNotes": {
-    "description": "Settings > About: button next to the version label that opens the current-release dialog."
-  },
   "aboutRateOnPlay": "Αξιολόγηση στο Google Play",
-  "@aboutRateOnPlay": {
-    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
-  },
   "updateErrorWipeItemImageCache": "Η διαγραφή της κρυφής μνήμης εικόνων αντικειμένων απέτυχε: {detail}",
-  "@updateErrorWipeItemImageCache": {
-    "description": "Force-refetch flow: failed to clear the local item-image index or cache directory. {detail} is the sanitized exception message.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogs": "Αρχεία καταγραφής εντοπισμού σφαλμάτων",
-  "@settingsLogs": {},
   "settingsLogsHint": "Αν αντιμετωπίσετε προβλήματα, εξαγάγετε τα αρχεία καταγραφής για να βοηθήσετε τους προγραμματιστές να τα διερευνήσουν.",
-  "@settingsLogsHint": {},
   "settingsLogsReport": "Αναφορά προβλήματος",
-  "@settingsLogsReport": {},
   "settingsLogsExport": "Εξαγωγή αρχείων καταγραφής",
-  "@settingsLogsExport": {},
   "settingsLogsOpenFolder": "Άνοιγμα φακέλου αρχείων καταγραφής",
-  "@settingsLogsOpenFolder": {},
   "settingsLogsClear": "Διαγραφή όλων των αρχείων καταγραφής",
-  "@settingsLogsClear": {},
   "settingsLogsExportSuccess": "Τα αρχεία καταγραφής εξήχθησαν: {path}",
-  "@settingsLogsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsExportFailed": "Η εξαγωγή αρχείων καταγραφής απέτυχε: {error}",
-  "@settingsLogsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsClearConfirmBody": "Θα διαγραφούν οριστικά όλα τα αρχεία στο logs/. Εξαγάγετέ τα πρώτα αν τα χρειάζεστε για αναφορές σφαλμάτων. Πληκτρολογήστε CLEAR για επιβεβαίωση.",
   "galleryIconLabel": "Εικονίδιο",
-  "@galleryIconLabel": {
-    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
-  },
   "galleryPrevTab": "Προηγούμενο",
-  "@galleryPrevTab": {
-    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll - it switches the selected gallery page."
-  },
   "galleryNextTab": "Επόμενο",
-  "@galleryNextTab": {
-    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
-  },
   "detailScrollDown": "Κύλιση προς τα κάτω",
-  "@detailScrollDown": {
-    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
-  },
   "galleryLazyLoadFailed": "Η φόρτωση της εικόνας απέτυχε",
-  "@galleryLazyLoadFailed": {
-    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
-  },
   "actionRetry": "Επανάληψη",
-  "@actionRetry": {
-    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
-  },
   "actionCopyImage": "Αντιγραφή εικόνας",
-  "@actionCopyImage": {
-    "description": "Menu item in item detail image overflow menu: copy the current image to clipboard."
-  },
   "actionSaveImage": "Αποθήκευση εικόνας",
-  "@actionSaveImage": {
-    "description": "Menu item in item detail image overflow menu: save the current image to a file."
-  },
   "actionRefetchImage": "Νέα λήψη εικόνας",
-  "@actionRefetchImage": {
-    "description": "Menu item in item detail image overflow menu: re-fetch the current image."
-  },
   "itemImageSavedTo": "Η εικόνα αποθηκεύτηκε στο {path}",
-  "@itemImageSavedTo": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    },
-    "description": "Snackbar after saving an item detail image to the given path."
-  },
   "itemImageSaveFailed": "Η αποθήκευση της εικόνας απέτυχε",
-  "@itemImageSaveFailed": {
-    "description": "Snackbar when saving an item detail image fails."
-  },
   "itemImageCopied": "Η εικόνα αντιγράφηκε στο πρόχειρο",
-  "@itemImageCopied": {
-    "description": "Snackbar after copying an item detail image to clipboard."
-  },
   "itemImageCopyFailed": "Η αντιγραφή της εικόνας απέτυχε",
-  "@itemImageCopyFailed": {
-    "description": "Snackbar when copying an item detail image to clipboard fails."
-  },
   "actionCloseImagePreview": "Κλείσιμο προεπισκόπησης εικόνας",
-  "@actionCloseImagePreview": {
-    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
-  },
   "actionZoomIn": "Μεγέθυνση",
-  "@actionZoomIn": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is at fit (a click will zoom in)."
-  },
   "actionZoomOut": "Σμίκρυνση",
-  "@actionZoomOut": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
-  },
   "actionViewOnSite": "Προβολή στο Silver Palace Wiki",
-  "@actionViewOnSite": {
-    "description": "Item detail dialog actions: external link button to open the item's page on the site, an unofficial fan site. Uses the site's own name in that language (zh-Hant 白銀之城 Wiki, zh-Hans 白银之城 Wiki, en/de/fr/th Silver Palace Wiki, ja シルバーパレス Wiki, ko 실버 팰리스 Wiki, es Palacio Argenta Wiki, pt Palácio de Prata Wiki, ru Серебряный дворец Wiki); other languages use Silver Palace Wiki."
-  },
   "actionOpenWirelessDebugging": "Άνοιγμα ασύρματου εντοπισμού σφαλμάτων",
-  "@actionOpenWirelessDebugging": {
-    "description": "Button that opens the system Wireless debugging settings page"
-  },
   "setupTitle": "Αυτόματη καταγραφή",
-  "@setupTitle": {
-    "description": "App bar title of the auto capture setup disclosure page"
-  },
   "setupWhyTitle": "Γιατί χρειάζεται;",
-  "@setupWhyTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhyBody": "Αυτή η εφαρμογή χρησιμοποιεί την ενσωματωμένη λειτουργία ασύρματου εντοπισμού σφαλμάτων για να διαβάσει τη διεύθυνση URL που εμφανίζεται στη σελίδα Revelation Records του παιχνιδιού και τη χρησιμοποιεί για να λάβει τις εγγραφές σας.",
-  "@setupWhyBody": {
-    "description": "Disclosure page: why the app needs wireless debugging"
-  },
   "setupWhatTitle": "Τι κάνει η εφαρμογή",
-  "@setupWhatTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhatBody": "• Ορίζει προσωρινά έναν διακομιστή μεσολάβησης (proxy) στο τηλέφωνό σας κατά την καταγραφή· αποκλείονται μόνο οι συνδέσεις προς τη σελίδα Revelation Records, όλα τα υπόλοιπα προωθούνται κανονικά και τίποτα δεν αποκρυπτογραφείται\n• Επαναφέρει το proxy και αποσυνδέεται αμέσως μόλις τελειώσει η καταγραφή, και απενεργοποιεί τον ασύρματο εντοπισμό σφαλμάτων αν τον είχε ενεργοποιήσει αυτή η εφαρμογή\n• Παραχωρεί στον εαυτό της άδεια να ενεργοποιεί και να απενεργοποιεί τον ασύρματο εντοπισμό σφαλμάτων, ώστε να μη χρειαστεί να τον ρυθμίσετε ξανά\n• Μπορείτε να το αφαιρέσετε οποιαδήποτε στιγμή από τις Ρυθμίσεις",
-  "@setupWhatBody": {
-    "description": "Disclosure page bullet list. Keep the line breaks."
-  },
   "setupNeedTitle": "Απαιτήσεις",
-  "@setupNeedTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupNeedBody": "Android 11 ή νεότερο, Wi‑Fi, ενεργές ειδοποιήσεις",
-  "@setupNeedBody": {
-    "description": "Disclosure page requirements"
-  },
   "setupStart": "Έναρξη ρύθμισης",
-  "@setupStart": {
-    "description": "Disclosure page primary button"
-  },
   "setupPairTitle": "Σύζευξη ασύρματου εντοπισμού σφαλμάτων",
-  "@setupPairTitle": {
-    "description": "App bar title of the pairing guide page"
-  },
   "setupStepDevOptions": "1. Ενεργοποίηση επιλογών για προγραμματιστές",
-  "@setupStepDevOptions": {
-    "description": "Pairing guide step 1 title"
-  },
   "setupStepDevOptionsBody": "1. Ανοίξτε τη σελίδα «Σχετικά» στις Ρυθμίσεις του συστήματος (π.χ. «Σχετικά με το τηλέφωνο» ή «Σχετικά με το tablet»)\n2. Βρείτε τον «Αριθμό έκδοσης» και πατήστε τον 7 φορές\n3. Όταν δείτε «Είστε πλέον προγραμματιστής!», επιστρέψτε σε αυτή την εφαρμογή",
-  "@setupStepDevOptionsBody": {
-    "description": "Pairing guide step 1 instructions. Keep the line breaks."
-  },
   "setupDevOptionsUndetected": "Οι επιλογές για προγραμματιστές είναι ακόμη απενεργοποιημένες. Αν το σύστημα ανέφερε ότι δεν χρειάζεται κάτι άλλο όταν πατήσατε τον «Αριθμό έκδοσης» (π.χ. «Είστε ήδη προγραμματιστής»), ο κύριος διακόπτης των επιλογών για προγραμματιστές είναι απενεργοποιημένος. Ανοίξτε τις Επιλογές για προγραμματιστές, ενεργοποιήστε τον διακόπτη στο επάνω μέρος και επιστρέψτε σε αυτή την εφαρμογή.",
-  "@setupDevOptionsUndetected": {
-    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
-  },
   "setupOpenAbout": "Άνοιγμα σελίδας «Σχετικά»",
-  "@setupOpenAbout": {
-    "description": "Button that opens the system About page"
-  },
   "setupStepDevOptionsDone": "1. Οι επιλογές για προγραμματιστές είναι ενεργές",
-  "@setupStepDevOptionsDone": {
-    "description": "Pairing guide step 1 done"
-  },
   "setupStepNotifications": "2. Να επιτρέπονται οι ειδοποιήσεις",
-  "@setupStepNotifications": {
-    "description": "Pairing guide step 2 title"
-  },
   "setupStepNotificationsBody": "Θα εισαγάγετε τον κωδικό σύζευξης σε μια ειδοποίηση, γι' αυτό επιτρέψτε σε αυτή την εφαρμογή να εμφανίζει ειδοποιήσεις.",
-  "@setupStepNotificationsBody": {
-    "description": "Pairing guide step 2 explanation"
-  },
   "setupAllowNotifications": "Να επιτρέπονται οι ειδοποιήσεις",
-  "@setupAllowNotifications": {
-    "description": "Button that requests notification permission"
-  },
   "setupOpenNotificationSettings": "Άνοιγμα ρυθμίσεων ειδοποιήσεων",
-  "@setupOpenNotificationSettings": {
-    "description": "Button that opens the app's notification settings after the permission was denied"
-  },
   "setupStepNotificationsDone": "2. Οι ειδοποιήσεις επιτρέπονται",
-  "@setupStepNotificationsDone": {
-    "description": "Pairing guide step 2 done"
-  },
   "setupStepOverlay": "3. Ενεργοποίηση μηνυμάτων πάνω από το παιχνίδι",
-  "@setupStepOverlay": {
-    "description": "Pairing guide step 3 title (in-game prompts)"
-  },
   "setupStepOverlayDone": "3. Τα μηνύματα πάνω από το παιχνίδι είναι ενεργοποιημένα",
-  "@setupStepOverlayDone": {
-    "description": "Pairing guide step 3 done"
-  },
   "setupStepOverlayOff": "3. Τα μηνύματα πάνω από το παιχνίδι είναι απενεργοποιημένα",
-  "@setupStepOverlayOff": {
-    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
-  },
   "overlayPromptTitle": "Ενεργοποίηση μηνυμάτων πάνω από το παιχνίδι",
-  "@overlayPromptTitle": {
-    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
-  },
   "overlayPromptBody": "Κατά την καταγραφή, αυτή η εφαρμογή εμφανίζει πάνω από το παιχνίδι μηνύματα όπως «ελήφθη», ώστε να ξέρετε πότε μπορείτε να περάσετε στο επόμενο banner. Πατήστε «Μετάβαση στις ρυθμίσεις», βρείτε αυτήν την εφαρμογή στη λίστα που θα ανοίξει και ενεργοποιήστε την. Όταν επιστρέψετε σε αυτήν την εφαρμογή, θα συνεχίσει.",
-  "@overlayPromptBody": {
-    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
-  },
   "overlayPromptOpenSettings": "Μετάβαση στις ρυθμίσεις",
-  "@overlayPromptOpenSettings": {
-    "description": "Button that opens the overlay permission list in system settings"
-  },
   "overlayPromptSkip": "Παράλειψη",
-  "@overlayPromptSkip": {
-    "description": "Button that skips turning on in-game prompts"
-  },
   "settingsOverlay": "Μηνύματα πάνω από το παιχνίδι",
-  "@settingsOverlay": {
-    "description": "Settings row label: in-game prompts"
-  },
   "settingsOverlayOn": "Ενεργοποιημένο",
-  "@settingsOverlayOn": {
-    "description": "Settings row value: in-game prompts are on"
-  },
   "settingsOverlayOff": "Απενεργοποιημένο",
-  "@settingsOverlayOff": {
-    "description": "Settings row value: in-game prompts are off"
-  },
   "setupStepPair": "{step}. Σύζευξη",
-  "@setupStepPair": {
-    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
-    "placeholders": {
-      "step": { "type": "int" }
-    }
-  },
   "setupStepPairBody": "1. Πατήστε το παρακάτω κουμπί για να ανοίξετε τον Ασύρματο εντοπισμό σφαλμάτων\n2. Ενεργοποιήστε τον «Ασύρματο εντοπισμό σφαλμάτων» και πατήστε «Σύζευξη συσκευής με κωδικό σύζευξης»\n3. Σύρετε προς τα κάτω από το επάνω μέρος της οθόνης και, στην ειδοποίηση αυτής της εφαρμογής, εισαγάγετε τον 6ψήφιο κωδικό σύζευξης που εμφανίζεται στην οθόνη σύζευξης του Ασύρματου εντοπισμού σφαλμάτων",
-  "@setupStepPairBody": {
-    "description": "Pairing guide step 3 instructions. Keep the line breaks."
-  },
   "setupSamsungAutoBlockerHint": "Συσκευές Samsung: Αν ο διακόπτης «Ασύρματος εντοπισμός σφαλμάτων» είναι γκρι και δεν αντιδρά, μεταβείτε στις «Ρυθμίσεις» → «Ασφάλεια και απόρρητο» → «Εργαλείο αυτόματου αποκλεισμού» και απενεργοποιήστε το.",
-  "@setupSamsungAutoBlockerHint": {
-    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
-  },
   "setupNoWifi": "Ο ασύρματος εντοπισμός σφαλμάτων λειτουργεί μόνο μέσω Wi‑Fi. Συνδεθείτε πρώτα σε Wi‑Fi και, στη συνέχεια, πατήστε «Άνοιγμα ασύρματου εντοπισμού σφαλμάτων».",
-  "@setupNoWifi": {
-    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
-  },
   "setupWaitingCode": "Αναμονή για εισαγωγή του κωδικού σύζευξης στην ειδοποίηση...\nΕισαγάγετέ τον ενώ η οθόνη σύζευξης του ασύρματου εντοπισμού σφαλμάτων είναι ακόμα ανοιχτή.",
-  "@setupWaitingCode": {
-    "description": "Pairing guide while waiting for the code. Keep the line break."
-  },
   "setupOpenWirelessAgain": "Άνοιγμα ασύρματου εντοπισμού σφαλμάτων ξανά",
-  "@setupOpenWirelessAgain": {
-    "description": "Button to open Wireless debugging again while waiting"
-  },
   "setupPairing": "Σύζευξη...",
-  "@setupPairing": {
-    "description": "Shown while pairing and granting permission"
-  },
   "setupConnectFailedTitle": "Η σύζευξη έγινε, αλλά δεν είναι δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων",
-  "@setupConnectFailedTitle": {
-    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedBody": "Η εφαρμογή έχει συζευχθεί με τη συσκευή σας, αλλά δεν μπορεί να συνδεθεί στον ασύρματο εντοπισμό σφαλμάτων. Σε ορισμένες συσκευές το σύστημα δεν επιτρέπει στις εφαρμογές να συνδέονται στον ασύρματο εντοπισμό σφαλμάτων από την ίδια τη συσκευή.",
-  "@setupConnectFailedBody": {
-    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
-  },
   "setupConnectFailedHowTitle": "Τι μπορείτε να δοκιμάσετε",
-  "@setupConnectFailedHowTitle": {
-    "description": "Card title for things to try when the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedHowBody": "1. Στη σελίδα ασύρματου εντοπισμού σφαλμάτων, απενεργοποιήστε τον και ενεργοποιήστε τον ξανά\n2. Επιστρέψτε στην εφαρμογή και πατήστε Επανάληψη",
-  "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
-  },
   "setupGrantFailedTitle": "Η σύζευξη έγινε, απομένει ένα βήμα",
-  "@setupGrantFailedTitle": {
-    "description": "Card title when pairing worked but the permission grant failed"
-  },
   "setupGrantFailedBody": "Η συσκευή σας έχει έναν επιπλέον περιορισμό ασφαλείας. Ενεργοποιήστε μία ακόμα επιλογή, ώστε η εφαρμογή να μπορεί να ενεργοποιεί και να απενεργοποιεί αυτόματα τον ασύρματο εντοπισμό σφαλμάτων.",
-  "@setupGrantFailedBody": {
-    "description": "Explanation when the permission grant failed"
-  },
   "setupGrantHowTitle": "Πώς να το ενεργοποιήσετε",
-  "@setupGrantHowTitle": {
-    "description": "Card title for how to enable the extra option"
-  },
   "setupGrantHowBody": "1. Ανοίξτε τις Επιλογές για προγραμματιστές\n2. Ενεργοποιήστε τον διακόπτη για τη μάρκα της συσκευής σας:\n• Xiaomi: «Εντοπισμός σφαλμάτων USB (Ρυθμίσεις ασφαλείας)»\n• OPPO / realme: «Απενεργοποίηση παρακολούθησης αδειών»\nΣημείωση: ενεργοποιήστε τον διακόπτη που αναφέρεται παραπάνω, όχι τον διακόπτη «Εντοπισμός σφαλμάτων USB».\n3. Βεβαιωθείτε ότι ο ασύρματος εντοπισμός σφαλμάτων είναι ενεργός, επιστρέψτε και πατήστε Επανάληψη\n\nΔεν βρίσκετε τον διακόπτη; Πατήστε Παράλειψη παρακάτω και ενεργοποιείτε μόνοι σας τον ασύρματο εντοπισμό σφαλμάτων σε κάθε ενημέρωση.",
-  "@setupGrantHowBody": {
-    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
-  },
   "setupOpenDeveloperOptions": "Άνοιγμα επιλογών για προγραμματιστές",
-  "@setupOpenDeveloperOptions": {
-    "description": "Button that opens Developer options"
-  },
   "setupRetry": "Επανάληψη",
-  "@setupRetry": {
-    "description": "Button to retry granting the permission"
-  },
   "setupSkipGrant": "Παράλειψη (ενεργοποιείτε μόνοι σας τον ασύρματο εντοπισμό σφαλμάτων σε κάθε ενημέρωση)",
-  "@setupSkipGrant": {
-    "description": "Link to skip the grant and use manual toggle mode"
-  },
   "setupDoneTitle": "Όλα έτοιμα",
-  "@setupDoneTitle": {
-    "description": "Title when setup finished"
-  },
   "setupDoneBody": "Από εδώ και πέρα, η «Ενημέρωση» κάνει αυτόματα την καταγραφή. Δεν χρειάζεται άλλη ρύθμιση.",
-  "@setupDoneBody": {
-    "description": "Body when setup finished"
-  },
   "setupDoneManualBody": "Όταν πατάτε Ενημέρωση, ενεργοποιήστε τον ασύρματο εντοπισμό σφαλμάτων όταν σας ζητηθεί.",
-  "@setupDoneManualBody": {
-    "description": "Body when setup finished in manual toggle mode"
-  },
   "setupDoneReturning": "Επιστροφή και έναρξη ενημέρωσης...",
-  "@setupDoneReturning": {
-    "description": "Shown just before returning and starting the update"
-  },
   "settingsLogAccess": "Αυτόματη καταγραφή",
-  "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
-  },
   "settingsLogAccessMethod": "Μέθοδος καταγραφής",
-  "@settingsLogAccessMethod": {
-    "description": "Settings row label: the current log access method"
-  },
   "logAccessMethodRoot": "Root",
-  "@logAccessMethodRoot": {
-    "description": "Log access method name: root. 'root' is a technical term, keep it."
-  },
   "logAccessMethodWireless": "Ασύρματος εντοπισμός σφαλμάτων",
-  "@logAccessMethodWireless": {
-    "description": "Log access method name: wireless debugging"
-  },
   "logAccessMethodNone": "Δεν έχει ρυθμιστεί",
-  "@logAccessMethodNone": {
-    "description": "Log access method not set up yet"
-  },
   "settingsPairingStatus": "Σύζευξη",
-  "@settingsPairingStatus": {
-    "description": "Settings row label: wireless debugging pairing status"
-  },
   "settingsPaired": "Σε σύζευξη",
-  "@settingsPaired": {
-    "description": "Pairing status: paired and the app can toggle wireless debugging"
-  },
   "settingsPairedManual": "Σε σύζευξη (ενεργοποιήστε χειροκίνητα τον ασύρματο εντοπισμό σφαλμάτων)",
-  "@settingsPairedManual": {
-    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
-  },
   "settingsRetryGrant": "Νέα προσπάθεια άδειας",
-  "@settingsRetryGrant": {
-    "description": "Settings button to retry granting the permission to toggle wireless debugging"
-  },
   "settingsSetupLogAccess": "Ρύθμιση",
-  "@settingsSetupLogAccess": {
-    "description": "Settings button that opens the log access setup page"
-  },
   "settingsUnpair": "Κατάργηση σύζευξης",
-  "@settingsUnpair": {
-    "description": "Settings button to remove the wireless debugging pairing"
-  },
   "settingsUnpairConfirmTitle": "Κατάργηση σύζευξης;",
-  "@settingsUnpairConfirmTitle": {
-    "description": "Confirm dialog title for removing the pairing"
-  },
   "settingsUnpairConfirmBody": "Θα διαγραφεί το κλειδί σύζευξης αυτής της εφαρμογής και θα καταργηθεί η άδεια της εφαρμογής να ενεργοποιεί και να απενεργοποιεί τον ασύρματο εντοπισμό σφαλμάτων. Θα χρειαστεί νέα σύζευξη για να τον χρησιμοποιήσετε αργότερα.",
-  "@settingsUnpairConfirmBody": {
-    "description": "Confirm dialog body for removing the pairing"
-  },
   "settingsUnpairDone": "Η σύζευξη καταργήθηκε",
-  "@settingsUnpairDone": {
-    "description": "Title of the dialog after the pairing was removed"
-  },
   "settingsUnpairDoneBody": "Το κλειδί σύζευξης της εφαρμογής διαγράφηκε και καταργήθηκε η άδειά της να ενεργοποιεί και να απενεργοποιεί τον ασύρματο εντοπισμό σφαλμάτων.",
-  "@settingsUnpairDoneBody": {
-    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
-  },
   "settingsUnpairUnreachableTitle": "Το κλειδί σύζευξης διαγράφηκε",
-  "@settingsUnpairUnreachableTitle": {
-    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
-  },
   "settingsUnpairUnreachableBody": "Το κλειδί σύζευξης της εφαρμογής διαγράφηκε, αλλά αυτή τη φορά δεν ήταν δυνατή η σύνδεση στον ασύρματο εντοπισμό σφαλμάτων, οπότε η άδεια ενεργοποίησης και απενεργοποίησής του δεν καταργήθηκε.",
-  "@settingsUnpairUnreachableBody": {
-    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
-  },
   "settingsUnpairUnreachableRevokeHint": "Η εφαρμογή δεν χρησιμοποιεί αυτή την άδεια όσο δεν υπάρχει σύζευξη. Για να την καταργήσετε πλήρως, συνδεθείτε σε Wi‑Fi, κάντε ξανά σύζευξη και έπειτα καταργήστε τη σύζευξη ξανά.",
-  "@settingsUnpairUnreachableRevokeHint": {
-    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
-  },
   "settingsUnpairLeftover": "Στη λίστα του συστήματος Ασύρματος εντοπισμός σφαλμάτων → Συζευγμένες συσκευές θα εξακολουθεί να εμφανίζεται το «{name}». Δεν μπορεί πλέον να συνδεθεί, οπότε μπορείτε να το αφήσετε· για να το αφαιρέσετε, πατήστε το και διαγράψτε το.",
-  "@settingsUnpairLeftover": {
-    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsUnpairLeftoverAlso": "Στη λίστα του συστήματος Ασύρματος εντοπισμός σφαλμάτων → Συζευγμένες συσκευές εμφανίζεται επίσης το «{name}»· πατήστε το για να το διαγράψετε.",
-  "@settingsUnpairLeftoverAlso": {
-    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "actionShare": "Κοινοποίηση",
   "shareFailed": "Η κοινοποίηση απέτυχε",
   "dialogSaveAsTitle": "Αποθήκευση ως",

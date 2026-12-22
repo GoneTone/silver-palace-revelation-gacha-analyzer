@@ -4,8 +4,6 @@
 
 English | [繁體中文](README_ZH-HANT.md) | [简体中文](README_ZH-HANS.md) | [日本語](README_JA-JP.md)
 
-[![Crowdin](https://badges.crowdin.net/silver-palace-revelation-gacha-analyzer/localized.svg)](https://crowdin.com/project/silver-palace-revelation-gacha-analyzer)
-
 A Silver Palace revelation history analyzer for Windows and Android, with all data and numbers well-organized in a convenient manner.
 
 On Windows, when you press *Update*, the utility starts a local capture helper that runs only on your computer and temporarily points the Windows system proxy at it. The first time, it generates a root certificate that exists only on your computer and installs it into the current user's certificate store (Windows shows a confirmation prompt — click Yes); no administrator privileges are needed. The helper decrypts only connections to the Silver Palace gacha domains (`*-gacha.silverpalacegame.com`) and takes the parameters needed to query your revelation records from the request the game sends when you open Revelation Records; these parameters are then used to call the official revelation record API. All other connections are forwarded as-is without decryption. You therefore need to open Revelation Records in the game *after* pressing *Update*. As soon as every pool has been captured, or you press *Done, start fetching* or cancel, capturing stops and the system proxy is restored.
@@ -20,7 +18,7 @@ Rest assured: this utility does not modify any game file, does not read or modif
 
 Please help us translate this software.
 
-<https://crowdin.com/project/silver-palace-revelation-gacha-analyzer>
+[Translation guide](docs/translating.md)
 
 ## Download Software
 
@@ -75,7 +73,7 @@ The Windows version may trigger anti-virus software during installation and exec
 - Export / Import accounts as JSON
 - Cloud sync: link your own Google account to automatically back up revelation records to your Google Drive and keep multiple devices in sync; deleting an account can optionally remove it from the cloud data too
 - Dark / Light theme toggle
-- Multi-language ([help us translate](https://crowdin.com/project/silver-palace-revelation-gacha-analyzer))
+- Multi-language ([help us translate](docs/translating.md))
 - Optional UID masking in the UI (first 3 digits only) for added privacy
 - Automatic update check on launch, with a manual trigger in Settings (the Android version updates through Google Play)
 - All data stays on your machine by default — nothing is uploaded; cloud sync is opt-in and backs up only to your own Google Drive

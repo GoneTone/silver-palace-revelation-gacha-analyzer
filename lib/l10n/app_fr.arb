@@ -3,20 +3,6 @@
   "localeNativeName": "Français",
   "localeTranslator": "<a href=\"https://claude.com/claude-code\">Claude Code</a>",
   "localeTranslatorLabel": "Traduction : {translator}",
-  "@localeNativeName": {
-    "description": "Native name of this locale, shown in language picker."
-  },
-  "@localeTranslator": {
-    "description": "Comma-separated list of translators for this locale. Empty = original language (no credit row shown)."
-  },
-  "@localeTranslatorLabel": {
-    "description": "Settings language section: shows who translated the currently active language. {translator} is the comma-separated translator credit (may contain <a href> markup), rendered by TranslatorText.",
-    "placeholders": {
-      "translator": {
-        "type": "String"
-      }
-    }
-  },
   "appName": "Silver Palace Revelation Gacha Analyzer",
   "actionUpdate": "Mettre à jour",
   "actionCancel": "Annuler",
@@ -40,108 +26,29 @@
   "navSectionGacha": "Révélations",
   "footerNotSynced": "Non synchronisé",
   "footerLastUpdated": "Dernière mise à jour : {time}",
-  "@footerLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "relativeNow": "À l'instant",
   "relativeSecondsAgo": "{count, plural, one{il y a {count} seconde} other{il y a {count} secondes}}",
-  "@relativeSecondsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMinutesAgo": "{count, plural, one{il y a {count} minute} other{il y a {count} minutes}}",
-  "@relativeMinutesAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeHoursAgo": "{count, plural, one{il y a {count} heure} other{il y a {count} heures}}",
-  "@relativeHoursAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeDaysAgo": "{count, plural, one{il y a {count} jour} other{il y a {count} jours}}",
-  "@relativeDaysAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeMonthsAgo": "il y a {count} mois",
-  "@relativeMonthsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "relativeYearsAgo": "{count, plural, one{il y a {count} an} other{il y a {count} ans}}",
-  "@relativeYearsAgo": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "uidSwitchTooltip": "Changer de compte",
   "uidNotSynced": "Non synchronisé",
   "uidActiveSuffix": " (actif)",
   "emptyNoSyncTitle": "Aucune donnée synchronisée",
   "emptyNoSyncMessage": "Appuyez sur {icon} en haut à droite pour commencer",
-  "@emptyNoSyncMessage": {
-    "placeholders": {
-      "icon": {
-        "type": "String"
-      }
-    }
-  },
   "emptyNoRecords": "Aucun enregistrement pour cette bannière",
   "emptyNoFilterMatch": "Aucun enregistrement ne correspond au filtre actuel",
   "emptyNoGachaRecords": "Aucune révélation trouvée",
   "statsTotal": "Total des tirages",
   "statsRankCount": "Nombre de {star}",
-  "@statsRankCount": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "statsShareOfTotal": "{rate} % du total",
-  "@statsShareOfTotal": {
-    "placeholders": {
-      "rate": {
-        "type": "String"
-      }
-    }
-  },
   "statsRarityDistribution": "Répartition par rareté",
   "statsUpStatsTitle": "Stats UP",
   "statsUpLimitedNote": "{pulls, plural, one{Bannières à durée limitée seulement, {pulls} tirage} other{Bannières à durée limitée seulement, {pulls} tirages}}",
-  "@statsUpLimitedNote": {
-    "placeholders": { "pulls": { "type": "int" } }
-  },
   "statsUpRowLabel": "{star} UP",
-  "@statsUpRowLabel": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfRank": "Part {star}",
-  "@statsUpShareOfRank": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "statsUpShareOfPulls": "Part des tirages",
   "statsNonUp": "Non-UP",
   "statsItemTypeDistribution": "Répartition par type",
@@ -154,45 +61,13 @@
   "tableKind": "Type",
   "tableRarity": "Rareté",
   "rarityStar": "{rank}★",
-  "@rarityStar": {
-    "placeholders": {
-      "rank": {
-        "type": "int"
-      }
-    }
-  },
   "rarityUpStar": "UP {star}",
-  "@rarityUpStar": {
-    "description": "Rarity label for a rate-up item in a limited pool, used where the pity count resets only on a rate-up (e.g. \"UP 5\u2605\"). {star} is the rarityStar text.",
-    "placeholders": { "star": { "type": "String" } }
-  },
   "tableTotalIndex": "Total",
   "tableMainPity": "Pity",
   "tableSortButton": "Tri : {column}",
-  "@tableSortButton": {
-    "description": "Sort button above the record cards on narrow screens; column is the sorted column name with an arrow",
-    "placeholders": {
-      "column": {
-        "type": "String"
-      }
-    }
-  },
   "tableSortDefault": "Tri : par défaut",
-  "@tableSortDefault": {
-    "description": "Sort button text when the records are in their default order"
-  },
   "tableSortSheetTitle": "Trier par",
-  "@tableSortSheetTitle": {
-    "description": "Title of the bottom sheet that picks the sort column"
-  },
   "tableMainPityTooltip": "Tirages depuis le dernier {star}",
-  "@tableMainPityTooltip": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "sortDirectionDesc": "Décroissant",
   "sortDirectionAsc": "Croissant",
   "sortHintClickToSort": "Cliquer pour trier",
@@ -205,113 +80,16 @@
   "progressOpenGameHint": "Dans le jeu, ouvrez l'Historique des révélations et sélectionnez une fois chaque option du menu « Type de révélation ».",
   "progressCaptureFinish": "Terminé, lancer la récupération",
   "progressCapturePremiereNote": "{pool} : n'apparaît plus dans le jeu après {count} tirages. Si vous ne le voyez pas, appuyez sur « Terminé ».",
-  "@progressCapturePremiereNote": {
-    "placeholders": {
-      "pool": { "type": "String" },
-      "count": { "type": "int" }
-    }
-  },
   "progressFetchingBanner": "Récupération : {name}",
-  "@progressFetchingBanner": {
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "progressPoolStatus": "Bannière {index} / {total}, page {page}, {count} nouveaux",
-  "@progressPoolStatus": {
-    "placeholders": {
-      "index": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      },
-      "page": {
-        "type": "int"
-      },
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneSummary": "{count, plural, one{{count} nouvel enregistrement ajouté} other{{count} nouveaux enregistrements ajoutés}}",
-  "@progressDoneSummary": {
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneImagesSummary": "{count, plural, one{{count} image d'item téléchargée} other{{count} images d'items téléchargées}}",
-  "@progressDoneImagesSummary": {
-    "description": "Completion summary additional line: how many official guide-server character images (icon/header) were successfully downloaded in this run. Shown after progressDoneSummary in update completion dialog. Always shown including count = 0.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialFailed": "⚠ Échec partiel : {names}",
-  "@progressPartialFailed": {
-    "placeholders": {
-      "names": {
-        "type": "String"
-      }
-    }
-  },
   "progressRetentionGapHint": "⚠ Historique des révélations non récupéré depuis plus de 6 mois : {names}. Le jeu ne conserve que les 6 derniers mois, des enregistrements de la période intermédiaire peuvent donc manquer.",
-  "@progressRetentionGapHint": {
-    "description": "Warning on the update completion screen listing pools whose last update is older than the official 6-month record retention, so records from the gap may be missing",
-    "placeholders": { "names": { "type": "String" } }
-  },
   "progressDoneImportSummary": "{accounts, plural, one{{accounts} compte importé} other{{accounts} comptes importés}} : {added, plural, one{{added} nouveau} other{{added} nouveaux}}, {duplicate, plural, one{{duplicate} déjà présent} other{{duplicate} déjà présents}}",
-  "@progressDoneImportSummary": {
-    "description": "Completion dialog line shown when the import-then-merge flow finishes: accounts imported (records merged into existing UIDs), plus newly added vs already-present record counts.",
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "added": {
-        "type": "int"
-      },
-      "duplicate": {
-        "type": "int"
-      }
-    }
-  },
   "progressPartialImportFailed": "⚠ Échec partiel de l'importation : {uids}",
-  "@progressPartialImportFailed": {
-    "description": "Completion dialog warning line shown when some UIDs failed to write to storage during import. uids is a comma-separated list.",
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "updateProgressItemDownloading": "Téléchargement des images d'items {done}/{total}",
-  "@updateProgressItemDownloading": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "updateProgressItemFetchingData": "Récupération des données d'items {done}/{total}",
-  "@updateProgressItemFetchingData": {
-    "placeholders": {
-      "done": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "errorGachaFailed": "Impossible de récupérer l'historique même après une nouvelle capture. Le serveur est peut-être temporairement indisponible, veuillez réessayer plus tard.",
   "errorNoRecords": "Ce compte n'a encore aucun historique des révélations",
   "errorNetwork": "Échec de la connexion réseau. Vérifiez votre connexion et réessayez.",
@@ -324,14 +102,6 @@
   "pageOverviewGachaSection": "Aperçu des révélations",
   "pageBannerRecordList": "Liste des enregistrements",
   "rarityOverviewTitle": "Aperçu des {star}",
-  "@rarityOverviewTitle": {
-    "description": "Section title above the record list / timeline showing every unique item of the given rarity the user pulled, each with a badge of how many copies were obtained.",
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "settingsTitle": "Paramètres",
   "settingsAppearance": "Apparence",
   "settingsThemeSystem": "Selon le système",
@@ -345,19 +115,6 @@
   "settingsDataLanguageUnify": "Convertir la langue des données",
   "settingsDataLanguageUnifying": "Conversion...",
   "settingsDataLanguageUnifyDone": "{converted, plural, one{{converted} converti} other{{converted} convertis}}{fromTitle, plural, =0{} other{ (dont {fromTitle} du titre au vrai nom)}}, {unresolved, plural, one{{unresolved} impossible à convertir} other{{unresolved} impossibles à convertir}}.",
-  "@settingsDataLanguageUnifyDone": {
-    "placeholders": {
-      "converted": {
-        "type": "int"
-      },
-      "fromTitle": {
-        "type": "int"
-      },
-      "unresolved": {
-        "type": "int"
-      }
-    }
-  },
   "settingsDataLanguageUnifyFailed": "Échec de la conversion, données inchangées. Vérifiez votre connexion et réessayez.",
   "settingsDataLanguageUnifyPartialFailed": "Comptes dont la conversion a échoué : {failed}. Leurs données sont inchangées. Vérifiez votre connexion et réessayez.",
   "settingsDataManagement": "Gestion des données",
@@ -368,13 +125,6 @@
   "cloudSyncAwaitingConsent": "Navigateur ouvert. Veuillez terminer l'autorisation dans votre navigateur...",
   "cloudSyncAwaitingConsentAndroid": "Veuillez terminer l'autorisation dans la fenêtre Google...",
   "cloudSyncLinkedAs": "Associé : {email}",
-  "@cloudSyncLinkedAs": {
-    "placeholders": {
-      "email": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncAutoToggle": "Synchronisation automatique",
   "cloudSyncAutoToggleHint": "Synchronise automatiquement au démarrage de l'application et après chaque modification des données. Si cette option est désactivée, la synchronisation manuelle reste disponible.",
   "cloudSyncNow": "Synchroniser",
@@ -382,13 +132,6 @@
   "cloudSyncUnlinkConfirmTitle": "Dissocier",
   "cloudSyncUnlinkConfirmBody": "La synchronisation s'arrêtera. Les données locales et la sauvegarde cloud sont conservées.",
   "cloudSyncLastSynced": "Dernière synchronisation : {time}",
-  "@cloudSyncLastSynced": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "cloudSyncNeverSynced": "Jamais synchronisé",
   "cloudSyncErrorNetwork": "Échec de la synchronisation : problème réseau. Nouvelle tentative automatique.",
   "cloudSyncErrorBusy": "Synchronisation reportée : une mise à jour ou une importation est en cours. Nouvelle tentative automatique.",
@@ -406,65 +149,25 @@
   "settingsMaskUidInUi": "Masquer l'UID dans l'interface",
   "settingsMaskUidInUiHint": "Une fois activé, les UID affichés dans l'interface et la liste des comptes ne montrent que les 3 premiers chiffres, le reste étant masqué (ex. 123•••••). Pratique en stream ou en partage d'écran. Les images à partager, les fichiers exportés et la boîte de dialogue de confirmation de suppression ne sont pas concernés.",
   "settingsAdPrivacyOptions": "Options de confidentialité des annonces",
-  "@settingsAdPrivacyOptions": {
-    "description": "Button label in Settings > Privacy that reopens Google's ad consent (UMP) privacy options form; shown only on Android in regions that require it."
-  },
   "settingsAdPrivacyOptionsHint": "Modifiez votre consentement à l'affichage de publicités personnalisées.",
-  "@settingsAdPrivacyOptionsHint": {
-    "description": "One-line explanation shown above the ad privacy options button."
-  },
   "settingsPrivacyPolicy": "Politique de confidentialité",
-  "@settingsPrivacyPolicy": {
-    "description": "Button label in Settings > Privacy that opens the app's privacy policy page in the browser."
-  },
   "settingsAbout": "À propos",
   "gameNameWuwa": "Wuthering Waves – Analyseur de Convier",
-  "@gameNameWuwa": {
-    "description": "Localized name of the Wuthering Waves Convene Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameGenshin": "Analyse des vœux Genshin Impact",
-  "@gameNameGenshin": {
-    "description": "Localized name of the Genshin Impact Wish Gacha Analyzer app (same as that app's appName)."
-  },
   "gameNameSilverPalace": "Silver Palace Revelation Gacha Analyzer",
-  "@gameNameSilverPalace": {
-    "description": "Localized name of the Silver Palace Revelation Gacha Analyzer app (same as that app's appName)."
-  },
   "gameVersionsTitle": "Toutes les versions de jeux",
   "gameVersionsSubtitle": "Outils d'analyse de gacha pour différents jeux, par le même développeur. Chaque app garde ses propres données.",
   "gameVersionsCurrent": "Actuellement utilisée",
-  "@gameVersionsCurrent": {
-    "description": "Section heading above the card of the app the user is running."
-  },
   "gameVersionsInUse": "Utilisée",
-  "@gameVersionsInUse": {
-    "description": "Status chip on the current app's card."
-  },
   "gameVersionsOthers": "Autres versions",
   "gameVersionsDeviceNote": "État d'installation pour cet appareil",
-  "@gameVersionsDeviceNote": {
-    "description": "Note next to the 'Other versions' heading: installed / not installed only reflects this device."
-  },
   "gameVersionsInstalled": "Installée",
   "gameVersionsNotInstalled": "Non installée",
   "gameVersionsOpen": "Ouvrir",
   "gameVersionsOpenFailed": "Impossible de l'ouvrir. Elle a peut-être été désinstallée.",
-  "@gameVersionsOpenFailed": {
-    "description": "Snackbar when launching another installed version fails."
-  },
   "gameVersionsSettingsHint": "Découvrez nos versions pour d'autres jeux, à télécharger ou à ouvrir directement.",
-  "@gameVersionsSettingsHint": {
-    "description": "One-line explanation under the 'All Game Versions' button in Settings > About."
-  },
   "gameVersionsFuture": "D'autres jeux seront peut-être pris en charge à l'avenir...",
   "settingsAboutVersion": "Version {version}",
-  "@settingsAboutVersion": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "contributorsTitle": "Contributeurs",
   "contributorsSubtitle": "Un grand merci à toutes les personnes qui ont contribué au développement de ce logiciel !",
   "contributorsProjectLeader": "Responsable du projet",
@@ -473,156 +176,35 @@
   "contributorsTranslationReviewer": "Relecteurs de traduction",
   "contributorsTranslatedLanguages": "Langues disponibles",
   "contributorsHelpTranslate": "Votre langue n'est pas disponible ? Aidez-nous à traduire !",
+  "contributorsTranslationGuide": "Guide de traduction",
   "contributorsProjectLicense": "Licence du projet",
   "contributorsOpenSourceLicenses": "Licences open source",
   "pityRank": "Pity {star}",
-  "@pityRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityCurrent": "{current} / {threshold}",
-  "@pityCurrent": {
-    "placeholders": {
-      "current": {
-        "type": "int"
-      },
-      "threshold": {
-        "type": "int"
-      }
-    }
-  },
   "pityDistance": "{n, plural, one{Encore {n} tirage avant la garantie} other{Encore {n} tirages avant la garantie}}",
-  "@pityDistance": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityClose": "{n, plural, one{Garantie toute proche ! Plus que {n} tirage} other{Garantie toute proche ! Plus que {n} tirages}}",
-  "@pityClose": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "pityGuaranteed": "Garantie imminente",
   "pityNoMainRarity": "Aucun {star} pour l'instant",
-  "@pityNoMainRarity": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageInterval": "Moy. {n} tirages",
-  "@pityAverageInterval": {
-    "placeholders": {
-      "n": {
-        "type": "String"
-      }
-    }
-  },
   "pityAverageIntervalUp": "Moy. UP {n} tirages",
-  "@pityAverageIntervalUp": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pityAverageIntervalAll": "Moy. globale {n} tirages",
-  "@pityAverageIntervalAll": {
-    "placeholders": { "n": { "type": "String" } }
-  },
   "pitySinceLastAny": "{n, plural, one{{n} tirage depuis le dernier {star} (non-UP inclus)} other{{n} tirages depuis le dernier {star} (non-UP inclus)}}",
-  "@pitySinceLastAny": {
-    "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
-  },
   "pityRankOrAbove": "Pity {star}+",
-  "@pityRankOrAbove": {
-    "placeholders": { "star": { "type": "String" } }
-  },
   "timelineNoRecordsForRank": "Aucun {star}",
-  "@timelineNoRecordsForRank": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "timelineSinceLast": "{n, plural, one{{n} tirage} other{{n} tirages}}",
-  "@timelineSinceLast": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "luckTierLucky": "Chanceux",
   "luckTierAverage": "Moyen",
   "luckTierUnlucky": "Malchanceux",
   "timelineNowLabel": "Maintenant",
   "timelineNowPulls": "{n, plural, one{{n} tirage} other{{n} tirages}}",
-  "@timelineNowPulls": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceLast": "{n, plural, one{{n} tirage depuis le dernier {star}} other{{n} tirages depuis le dernier {star}}}",
-  "@timelineNowSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineNowSinceCrossPool": "{n, plural, one{{n} tirage depuis le dernier {star}, toutes bannières confondues} other{{n} tirages depuis le dernier {star}, toutes bannières confondues}}",
-  "@timelineNowSinceCrossPool": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "timelineMonthLabel": "{month} / {year}",
-  "@timelineMonthLabel": {
-    "placeholders": {
-      "year": {
-        "type": "String"
-      },
-      "month": {
-        "type": "String"
-      }
-    }
-  },
   "timelineScrollLeft": "Défiler vers la gauche",
   "timelineScrollRight": "Défiler vers la droite",
   "timelineLoadMore": "{n, plural, one{Afficher plus ({n} restant)} other{Afficher plus ({n} restants)}}",
-  "@timelineLoadMore": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "filterRarityAll": "Toutes les raretés",
   "filterRarityRankOnly": "{star} uniquement",
-  "@filterRarityRankOnly": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      }
-    }
-  },
   "filterKindAll": "Tous les types",
   "filterSearchHint": "Rechercher un nom...",
   "filterClear": "Effacer les filtres",
@@ -630,154 +212,36 @@
   "pagerLast": "Dernière",
   "pagerJumpTitle": "Aller à la page",
   "pagerJumpLabel": "Page ({min}–{max})",
-  "@pagerJumpLabel": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpCurrent": "Page actuelle : {page} · {total} enregistrements",
-  "@pagerJumpCurrent": {
-    "placeholders": {
-      "page": {
-        "type": "int"
-      },
-      "total": {
-        "type": "int"
-      }
-    }
-  },
   "pagerJumpGo": "OK",
   "pagerJumpInvalid": "Saisissez une page entre {min} et {max}",
-  "@pagerJumpInvalid": {
-    "placeholders": {
-      "min": {
-        "type": "int"
-      },
-      "max": {
-        "type": "int"
-      }
-    }
-  },
   "settingsClearActive": "Effacer les données du compte actuel",
   "settingsClearAll": "Effacer toutes les données",
   "settingsRefetchItemImagesTitle": "Forcer le retéléchargement des images",
-  "@settingsRefetchItemImagesTitle": {
-    "description": "Settings → Data management → button: forcibly clears all cached official guide-server character images (icon + header) and re-fetches them from scratch."
-  },
   "settingsRefetchItemImagesEmpty": "Aucun historique des révélations, rien à retélécharger",
-  "@settingsRefetchItemImagesEmpty": {
-    "description": "Tooltip shown when the Refetch button is disabled because there are no gacha records on the device."
-  },
   "confirmRefetchItemImagesTitle": "Forcer le retéléchargement des images",
-  "@confirmRefetchItemImagesTitle": {
-    "description": "Title of the AlertDialog confirming the refetch action."
-  },
   "confirmRefetchItemImagesBody": "Tout le cache local des images d'items sera vidé et les icônes des items seront retéléchargées. Les images détaillées seront téléchargées à la demande lors de la prochaine ouverture des détails d'un item. Selon le nombre d'items, cela peut prendre quelques minutes et consommer de la bande passante.",
-  "@confirmRefetchItemImagesBody": {
-    "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
-  },
   "confirmRefetchItemImagesConfirm": "Lancer le retéléchargement",
-  "@confirmRefetchItemImagesConfirm": {
-    "description": "Confirm button label in the refetch AlertDialog."
-  },
   "settingsItemData": "Données des items",
-  "@settingsItemData": {
-    "description": "Settings page section title for item metadata controls (non-destructive update)."
-  },
   "settingsRefreshItemDataDesc": "Récupère les derniers détails de tous les items (description, liste d'images, etc.) en conservant les images déjà téléchargées ; les nouvelles images sont téléchargées à l'ouverture des détails de l'item.",
-  "@settingsRefreshItemDataDesc": {
-    "description": "Description under the item data section explaining the non-destructive metadata refresh."
-  },
   "itemDataSourceNote": "Les icônes et les détails des objets proviennent de Silver Palace Wiki (sp.csxylic.com), un site de fans non officiel. Ressources du jeu © HappyElements.",
-  "@itemDataSourceNote": {
-    "description": "Settings > Item data section: credit line under the refresh description, naming the unofficial fan site that provides item icons and details. Use the site's name as in actionViewOnSite. 'sp.csxylic.com' and 'HappyElements' are names, do not translate."
-  },
   "settingsRefreshItemDataTitle": "Mettre à jour les données des items",
-  "@settingsRefreshItemDataTitle": {
-    "description": "Button label: non-destructively re-fetch item metadata, keeping downloaded images."
-  },
   "settingsRefreshItemDataEmpty": "Aucun historique des révélations, rien à mettre à jour",
-  "@settingsRefreshItemDataEmpty": {
-    "description": "Tooltip shown when the update item data button is disabled because there are no gacha records."
-  },
   "confirmRefreshItemDataTitle": "Mettre à jour les données des items ?",
-  "@confirmRefreshItemDataTitle": {
-    "description": "Title of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataBody": "Les détails de tous les items seront récupérés à nouveau, en conservant les images déjà téléchargées ; les nouvelles images sont téléchargées à l'ouverture des détails. Mettre à jour maintenant ?",
-  "@confirmRefreshItemDataBody": {
-    "description": "Body of the confirm dialog for the non-destructive item data update."
-  },
   "confirmRefreshItemDataConfirm": "Lancer la mise à jour",
-  "@confirmRefreshItemDataConfirm": {
-    "description": "Confirm button label in the item data update dialog."
-  },
   "progressDoneItemDataSummary": "{count, plural, one{Données de {count} item mises à jour} other{Données de {count} items mises à jour}}",
-  "@progressDoneItemDataSummary": {
-    "description": "Completion summary main line for the update item data flow: number of items whose metadata was refreshed.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataImagesSummary": "{count, plural, one{{count} image d'item téléchargée} other{{count} images d'items téléchargées}}",
-  "@progressDoneItemDataImagesSummary": {
-    "description": "Completion line shown only when count > 0: item images back-filled during the update item data flow.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "progressDoneItemDataPrunedSummary": "{count, plural, one{Données de langue obsolètes nettoyées pour {count} item} other{Données de langue obsolètes nettoyées pour {count} items}}",
-  "@progressDoneItemDataPrunedSummary": {
-    "description": "Completion line shown only when count > 0: items whose stale-language metadata was pruned.",
-    "placeholders": {
-      "count": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImageCache": "Cache des images",
-  "@settingsImageCache": {
-    "description": "Settings page section title for image cache controls."
-  },
   "settingsImageCacheTotal": "Total",
-  "@settingsImageCacheTotal": {
-    "description": "Label for total cache size (icon + gallery)."
-  },
   "settingsImageCacheIcons": "Icônes",
-  "@settingsImageCacheIcons": {
-    "description": "Label for icon cache size (small thumbnails shown in record list)."
-  },
   "settingsImageCacheGallery": "Images détaillées",
-  "@settingsImageCacheGallery": {
-    "description": "Label for gallery cache size (large detail images shown in item dialog)."
-  },
   "settingsImageCacheCalculating": "Calcul...",
-  "@settingsImageCacheCalculating": {
-    "description": "Loading placeholder while scanning cache size."
-  },
   "settingsImageCacheFailed": "Impossible de lire la taille du cache",
-  "@settingsImageCacheFailed": {
-    "description": "Shown when scanning cache size fails (e.g. permission denied)."
-  },
   "settingsImageCacheClearGallery": "Effacer les images détaillées",
   "confirmClearGalleryCacheTitle": "Effacer les images détaillées ?",
   "confirmClearGalleryCacheBody": "Environ {size} d'images détaillées seront supprimés ; le cache des icônes est conservé. Elles seront retéléchargées à la prochaine ouverture des détails d'un item.",
-  "@confirmClearGalleryCacheBody": {
-    "placeholders": {
-      "size": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearGalleryCacheConfirm": "Effacer",
   "settingsImageCacheClearGalleryFailed": "Impossible d'effacer les images détaillées",
   "settingsExportData": "Exporter les données",
@@ -794,22 +258,8 @@
   "shareImageShowFullUid": "Afficher l'UID complet sur l'image",
   "shareImageShowFullUidHint": "Si désactivé, seuls les 3 premiers chiffres sont affichés, le reste est masqué par •",
   "shareImageUpdatedAt": "Mis à jour : {time}",
-  "@shareImageUpdatedAt": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopiedOnly": "Copiée dans le presse-papiers",
   "shareImageSaved": "Enregistrée : {path}",
-  "@shareImageSaved": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "shareImageCopyFailed": "Impossible de copier dans le presse-papiers",
   "shareImageFailed": "Impossible de créer l'image à partager",
   "shareImagePreviewGenerating": "Création de l'aperçu...",
@@ -818,85 +268,26 @@
   "exportDialogSuccessTitle": "Exportation réussie",
   "exportDialogFailedTitle": "Échec de l'exportation",
   "settingsExportFailed": "Échec de l'exportation : {error}",
-  "@settingsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSuccess": "Exporté vers {path}",
-  "@settingsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsImportConfirmTitle": "Confirmer l'importation",
   "settingsImportConfirmIntro": "{accounts, plural, one{{accounts} compte va être importé} other{{accounts} comptes vont être importés}} ({records, plural, one{{records} enregistrement} other{{records} enregistrements}} au total) :",
-  "@settingsImportConfirmIntro": {
-    "placeholders": {
-      "accounts": {
-        "type": "int"
-      },
-      "records": {
-        "type": "int"
-      }
-    }
-  },
   "settingsImportConfirmMergeHeader": "Les comptes suivants seront fusionnés avec les données locales ; les enregistrements existants ne seront pas supprimés :",
   "settingsImportConfirmNoConflict": "Aucun conflit de données.",
   "settingsImportConfirmPreserveFooter": "Les autres comptes existants ({uids}) seront conservés.",
-  "@settingsImportConfirmPreserveFooter": {
-    "placeholders": {
-      "uids": {
-        "type": "String"
-      }
-    }
-  },
   "importReasonInvalidFormat": "Le format du fichier est invalide ou le fichier est corrompu",
   "importReasonIncompatibleVersion": "La version des données de cette sauvegarde n'est pas compatible avec l'application actuelle et ne peut pas être importée",
   "importReasonUnreadable": "Impossible de lire le fichier",
   "importReasonForeignApp": "Ce fichier n'a pas été exporté par cette application",
   "importReasonNotPlatformFile": "Ce fichier n'est pas une exportation {platform} valide",
-  "@importReasonNotPlatformFile": {
-    "placeholders": {
-      "platform": {
-        "type": "String"
-      }
-    }
-  },
   "exportReasonWriteFailed": "Impossible d'écrire le fichier. Vérifiez l'emplacement d'enregistrement et les autorisations",
   "settingsImportFailed": "Échec de l'importation : {reason}",
-  "@settingsImportFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "settingsExportSelectTitle": "Choisir les comptes à exporter",
   "settingsImportSelectTitle": "Choisir les comptes à importer",
   "settingsImportMergeBadge": "Fusion",
   "accountsPickerSelectAll": "Tout sélectionner",
   "accountRecordCount": "{n, plural, one{{n} enregistrement} other{{n} enregistrements}}",
-  "@accountRecordCount": {
-    "placeholders": {
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "confirmTitle": "Confirmation",
   "confirmClearActiveBody": "Tout l'historique des révélations de l'UID {uid} sera définitivement supprimé. Saisissez l'UID pour confirmer :",
-  "@confirmClearActiveBody": {
-    "placeholders": {
-      "uid": {
-        "type": "String"
-      }
-    }
-  },
   "confirmClearAllBody": "L'historique des révélations de tous les comptes sera définitivement supprimé. Saisissez DELETE pour confirmer :",
   "confirmDelete": "Supprimer",
   "confirmImport": "Importer",
@@ -904,13 +295,6 @@
   "confirmContinue": "Continuer",
   "accountListEmpty": "Aucun compte",
   "accountLastUpdated": "Dernière mise à jour : {time}",
-  "@accountLastUpdated": {
-    "placeholders": {
-      "time": {
-        "type": "String"
-      }
-    }
-  },
   "accountActiveTag": "Actif",
   "accountSetActive": "Définir comme actif",
   "accountRemove": "Retirer",
@@ -923,555 +307,140 @@
   "accountDragHandleTooltip": "Faire glisser pour réorganiser",
   "loadingBootstrap": "Chargement...",
   "timelineTopRarityTitle": "Chronologie des {star} ({n})",
-  "@timelineTopRarityTitle": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "bannerTopRarityCountTitle": "Nombre d'items de la rareté maximale par bannière",
   "bannerTopRarityPullsSinceLast": "{n, plural, one{{n} tirage depuis le dernier {star}} other{{n} tirages depuis le dernier {star}}}",
-  "@bannerTopRarityPullsSinceLast": {
-    "placeholders": {
-      "star": {
-        "type": "String"
-      },
-      "n": {
-        "type": "int"
-      }
-    }
-  },
   "updateTitle": "Nouvelle version {version} disponible",
-  "@updateTitle": {
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateReleasedAt": "Publiée le {date}",
-  "@updateReleasedAt": {
-    "placeholders": {
-      "date": {
-        "type": "String"
-      }
-    }
-  },
   "updateButtonDownload": "Télécharger",
   "updateButtonUpdate": "Mettre à jour",
   "updateNotesUnavailable": "Les notes de version sont indisponibles pour le moment. Consultez Google Play pour plus de détails.",
   "updateDownloadingMessage": "Téléchargement de la mise à jour...",
-  "@updateDownloadingMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background, used when its version is unknown (Android: Google Play in-app update; Windows: installer); shown with percentage and size"
-  },
   "updateDownloadedMessage": "La mise à jour a été téléchargée",
-  "@updateDownloadedMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, used when its version is unknown (Android: Google Play in-app update; Windows: installer)"
-  },
   "updateDownloadingVersionMessage": "Téléchargement de la mise à jour {version}...",
-  "@updateDownloadingVersionMessage": {
-    "description": "Bottom status bar text while the new version downloads in the background (Android: Google Play in-app update; Windows: installer), shown with percentage and size; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateDownloadedVersionMessage": "La mise à jour {version} a été téléchargée",
-  "@updateDownloadedVersionMessage": {
-    "description": "Bottom status bar text once the new version is downloaded, shown next to the restart (Android) or install-and-restart (Windows) button; {version} is the release tag such as v1.11.0",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "updateRestartAction": "Redémarrer",
   "updateInAppUnavailable": "Impossible de mettre à jour depuis l'application pour le moment. Veuillez passer par Google Play.",
   "updateOpenPlayStore": "Ouvrir Google Play",
   "updateInstallRestartAction": "Installer et redémarrer",
-  "@updateInstallRestartAction": {
-    "description": "Windows bottom status bar action after the installer is downloaded: runs the installer silently and reopens the app"
-  },
   "updateInAppUnavailableWindows": "Impossible de mettre à jour depuis l'application pour le moment. Veuillez télécharger la nouvelle version sur GitHub.",
-  "@updateInAppUnavailableWindows": {
-    "description": "Windows bottom status bar text when the in-app download or verification fails; the user can download the new version from GitHub instead"
-  },
   "updateOpenGitHub": "Ouvrir GitHub",
-  "@updateOpenGitHub": {
-    "description": "Windows bottom status bar action that opens the latest GitHub release page"
-  },
   "updateButtonSkip": "Ignorer cette version",
   "updateButtonLater": "Plus tard",
   "updateCheckButton": "Rechercher des mises à jour",
   "updateChecking": "Vérification...",
   "updateAlreadyLatest": "Vous utilisez la dernière version",
   "updateCheckFailed": "Échec de la recherche de mises à jour : {reason}",
-  "@updateCheckFailed": {
-    "placeholders": {
-      "reason": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorNetwork": "Connexion impossible, vérifiez votre réseau",
   "updateErrorTimeout": "Délai de la requête dépassé",
   "updateErrorRateLimited": "Quota de l'API GitHub épuisé, réessayez plus tard",
   "updateErrorServer": "Erreur du serveur (HTTP {status})",
-  "@updateErrorServer": {
-    "placeholders": {
-      "status": {
-        "type": "String"
-      }
-    }
-  },
   "updateErrorFormat": "Format de réponse inattendu",
   "updateErrorPlay": "Impossible de joindre Google Play, ou cette copie n'a pas été installée depuis Google Play",
   "currentReleaseTitle": "Notes de la version actuelle",
-  "@currentReleaseTitle": {
-    "description": "Title of the dialog showing release notes for the currently installed version."
-  },
   "currentReleaseNotFound": "Notes de version introuvables pour {version}",
-  "@currentReleaseNotFound": {
-    "description": "Shown inside the current-release dialog when GitHub returns 404 for the version's tag.",
-    "placeholders": {
-      "version": {
-        "type": "String"
-      }
-    }
-  },
   "currentReleaseOpenOnGithub": "Voir sur GitHub",
-  "@currentReleaseOpenOnGithub": {
-    "description": "Action button: open this release page on github.com in the external browser."
-  },
   "currentReleaseOpenReleasesPage": "Ouvrir la page des versions GitHub",
-  "@currentReleaseOpenReleasesPage": {
-    "description": "Action button shown when no release was found / rate-limited: open the repo's GitHub Releases listing."
-  },
   "aboutViewReleaseNotes": "Voir les notes de version",
-  "@aboutViewReleaseNotes": {
-    "description": "Settings > About: button next to the version label that opens the current-release dialog."
-  },
   "aboutRateOnPlay": "Noter sur Google Play",
-  "@aboutRateOnPlay": {
-    "description": "Settings > About (Android only): button on its own row that opens the app's Google Play store listing so the user can rate it."
-  },
   "updateErrorWipeItemImageCache": "Impossible de vider le cache des images d'items : {detail}",
-  "@updateErrorWipeItemImageCache": {
-    "description": "Force-refetch flow: failed to clear the local item-image index or cache directory. {detail} is the sanitized exception message.",
-    "placeholders": {
-      "detail": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogs": "Journaux de débogage",
-  "@settingsLogs": {},
   "settingsLogsHint": "En cas de problème, exportez les journaux pour aider les développeurs à l'analyser.",
-  "@settingsLogsHint": {},
   "settingsLogsReport": "Signaler un problème",
-  "@settingsLogsReport": {},
   "settingsLogsExport": "Exporter les journaux",
-  "@settingsLogsExport": {},
   "settingsLogsOpenFolder": "Ouvrir le dossier des journaux",
-  "@settingsLogsOpenFolder": {},
   "settingsLogsClear": "Effacer tous les journaux",
-  "@settingsLogsClear": {},
   "settingsLogsExportSuccess": "Journaux exportés : {path}",
-  "@settingsLogsExportSuccess": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsExportFailed": "Échec de l'exportation des journaux : {error}",
-  "@settingsLogsExportFailed": {
-    "placeholders": {
-      "error": {
-        "type": "String"
-      }
-    }
-  },
   "settingsLogsClearConfirmBody": "Tous les fichiers de logs/ seront définitivement supprimés. Exportez-les d'abord si vous en avez besoin pour un rapport de bug. Saisissez CLEAR pour confirmer.",
   "galleryIconLabel": "Icône",
-  "@galleryIconLabel": {
-    "description": "Item detail dialog gallery: chip label for the icon page placed last in the chip row. Lets items without a gallery_character module (e.g. weapons) still open the dialog and show the icon image."
-  },
   "galleryPrevTab": "Précédent",
-  "@galleryPrevTab": {
-    "description": "Item detail dialog gallery: tooltip for the left triangle arrow that selects the PREVIOUS tab/chip. Not a viewport scroll - it switches the selected gallery page."
-  },
   "galleryNextTab": "Suivant",
-  "@galleryNextTab": {
-    "description": "Item detail dialog gallery: tooltip for the right triangle arrow that selects the NEXT tab/chip."
-  },
   "detailScrollDown": "Défiler vers le bas",
-  "@detailScrollDown": {
-    "description": "Item detail dialog (two-column layout): tooltip for the down-chevron button that scrolls the left info column down."
-  },
   "galleryLazyLoadFailed": "Échec du chargement de l'image",
-  "@galleryLazyLoadFailed": {
-    "description": "Item detail dialog gallery: message shown in the image area when lazy download of a gallery image fails."
-  },
   "actionRetry": "Réessayer",
-  "@actionRetry": {
-    "description": "Generic retry button label; used in item detail dialog gallery when lazy image download fails."
-  },
   "actionCopyImage": "Copier l'image",
-  "@actionCopyImage": {
-    "description": "Menu item in item detail image overflow menu: copy the current image to clipboard."
-  },
   "actionSaveImage": "Enregistrer l'image",
-  "@actionSaveImage": {
-    "description": "Menu item in item detail image overflow menu: save the current image to a file."
-  },
   "actionRefetchImage": "Retélécharger l'image",
-  "@actionRefetchImage": {
-    "description": "Menu item in item detail image overflow menu: re-fetch the current image."
-  },
   "itemImageSavedTo": "Image enregistrée dans {path}",
-  "@itemImageSavedTo": {
-    "placeholders": {
-      "path": {
-        "type": "String"
-      }
-    },
-    "description": "Snackbar after saving an item detail image to the given path."
-  },
   "itemImageSaveFailed": "Impossible d'enregistrer l'image",
-  "@itemImageSaveFailed": {
-    "description": "Snackbar when saving an item detail image fails."
-  },
   "itemImageCopied": "Image copiée dans le presse-papiers",
-  "@itemImageCopied": {
-    "description": "Snackbar after copying an item detail image to clipboard."
-  },
   "itemImageCopyFailed": "Impossible de copier l'image",
-  "@itemImageCopyFailed": {
-    "description": "Snackbar when copying an item detail image to clipboard fails."
-  },
   "actionCloseImagePreview": "Fermer l'aperçu de l'image",
-  "@actionCloseImagePreview": {
-    "description": "Tooltip and semantic label for the close (X) button on the full-screen zoomable image overlay opened from the item detail dialog gallery."
-  },
   "actionZoomIn": "Zoom avant",
-  "@actionZoomIn": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is at fit (a click will zoom in)."
-  },
   "actionZoomOut": "Zoom arrière",
-  "@actionZoomOut": {
-    "description": "Tooltip and semantic label for the zoom toggle button on the full-screen zoomable image overlay when the image is zoomed in (a click will zoom out)."
-  },
   "actionViewOnSite": "Voir sur Silver Palace Wiki",
-  "@actionViewOnSite": {
-    "description": "Item detail dialog actions: external link button to open the item's page on the site, an unofficial fan site. Uses the site's own name in that language (zh-Hant 白銀之城 Wiki, zh-Hans 白银之城 Wiki, en/de/fr/th Silver Palace Wiki, ja シルバーパレス Wiki, ko 실버 팰리스 Wiki, es Palacio Argenta Wiki, pt Palácio de Prata Wiki, ru Серебряный дворец Wiki); other languages use Silver Palace Wiki."
-  },
   "actionOpenWirelessDebugging": "Ouvrir Débogage sans fil",
-  "@actionOpenWirelessDebugging": {
-    "description": "Button that opens the system Wireless debugging settings page"
-  },
   "setupTitle": "Capture automatique",
-  "@setupTitle": {
-    "description": "App bar title of the auto capture setup disclosure page"
-  },
   "setupWhyTitle": "Pourquoi est-ce nécessaire ?",
-  "@setupWhyTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhyBody": "Cette application utilise la fonction intégrée de débogage sans fil pour lire l'URL affichée sur la page Historique des révélations du jeu, et s'en sert pour récupérer vos enregistrements.",
-  "@setupWhyBody": {
-    "description": "Disclosure page: why the app needs wireless debugging"
-  },
   "setupWhatTitle": "Ce que fait cette application",
-  "@setupWhatTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupWhatBody": "• Configure temporairement un proxy sur votre téléphone pendant la capture ; seules les connexions à la page Historique des révélations sont bloquées, tout le reste est transmis normalement et rien n'est déchiffré\n• Rétablit le proxy et se déconnecte dès la fin de la capture, et désactive le débogage sans fil si c'est cette application qui l'a activé\n• S'accorde l'autorisation d'activer et de désactiver le débogage sans fil, pour que vous n'ayez pas à refaire la configuration\n• Vous pouvez retirer cette autorisation à tout moment dans les Paramètres",
-  "@setupWhatBody": {
-    "description": "Disclosure page bullet list. Keep the line breaks."
-  },
   "setupNeedTitle": "Prérequis",
-  "@setupNeedTitle": {
-    "description": "Disclosure page card title"
-  },
   "setupNeedBody": "Android 11 ou version ultérieure, Wi‑Fi, notifications autorisées",
-  "@setupNeedBody": {
-    "description": "Disclosure page requirements"
-  },
   "setupStart": "Commencer la configuration",
-  "@setupStart": {
-    "description": "Disclosure page primary button"
-  },
   "setupPairTitle": "Associer le débogage sans fil",
-  "@setupPairTitle": {
-    "description": "App bar title of the pairing guide page"
-  },
   "setupStepDevOptions": "1. Activer les Options pour les développeurs",
-  "@setupStepDevOptions": {
-    "description": "Pairing guide step 1 title"
-  },
   "setupStepDevOptionsBody": "1. Ouvrez la page À propos dans les Paramètres du système (par exemple « À propos du téléphone » ou « À propos de la tablette »)\n2. Trouvez « Numéro de build » et appuyez dessus 7 fois\n3. Lorsque « Vous êtes maintenant développeur ! » s'affiche, revenez à cette application",
-  "@setupStepDevOptionsBody": {
-    "description": "Pairing guide step 1 instructions. Keep the line breaks."
-  },
   "setupDevOptionsUndetected": "Les Options pour les développeurs sont toujours désactivées. Si, en appuyant sur « Numéro de build », le système a indiqué qu'il n'y avait plus rien à faire (par exemple « Vous êtes déjà développeur »), l'interrupteur principal des Options pour les développeurs est désactivé. Ouvrez les Options pour les développeurs, activez l'interrupteur en haut, puis revenez à cette application.",
-  "@setupDevOptionsUndetected": {
-    "description": "Pairing guide step 1 hint shown after the user returns to the app and developer options are still off: the entry can stay visible while the developer options switch is off, so tell them to turn that switch on."
-  },
   "setupOpenAbout": "Ouvrir la page À propos",
-  "@setupOpenAbout": {
-    "description": "Button that opens the system About page"
-  },
   "setupStepDevOptionsDone": "1. Options pour les développeurs activées",
-  "@setupStepDevOptionsDone": {
-    "description": "Pairing guide step 1 done"
-  },
   "setupStepNotifications": "2. Autoriser les notifications",
-  "@setupStepNotifications": {
-    "description": "Pairing guide step 2 title"
-  },
   "setupStepNotificationsBody": "Vous saisirez le code d'association dans une notification ; autorisez donc cette application à afficher des notifications.",
-  "@setupStepNotificationsBody": {
-    "description": "Pairing guide step 2 explanation"
-  },
   "setupAllowNotifications": "Autoriser les notifications",
-  "@setupAllowNotifications": {
-    "description": "Button that requests notification permission"
-  },
   "setupOpenNotificationSettings": "Ouvrir les paramètres de notification",
-  "@setupOpenNotificationSettings": {
-    "description": "Button that opens the app's notification settings after the permission was denied"
-  },
   "setupStepNotificationsDone": "2. Notifications autorisées",
-  "@setupStepNotificationsDone": {
-    "description": "Pairing guide step 2 done"
-  },
   "setupStepOverlay": "3. Activer les indications en jeu",
-  "@setupStepOverlay": {
-    "description": "Pairing guide step 3 title (in-game prompts)"
-  },
   "setupStepOverlayDone": "3. Indications en jeu activées",
-  "@setupStepOverlayDone": {
-    "description": "Pairing guide step 3 done"
-  },
   "setupStepOverlayOff": "3. Indications en jeu désactivées",
-  "@setupStepOverlayOff": {
-    "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
-  },
   "overlayPromptTitle": "Activer les indications en jeu",
-  "@overlayPromptTitle": {
-    "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
-  },
   "overlayPromptBody": "Pendant la capture, cette appli affiche par-dessus le jeu des indications comme « obtenue », pour que vous sachiez quand passer à la bannière suivante. Appuyez sur « Ouvrir les réglages », trouvez cette appli dans la liste qui s'ouvre et activez-la. En revenant dans cette appli, elle continuera.",
-  "@overlayPromptBody": {
-    "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
-  },
   "overlayPromptOpenSettings": "Ouvrir les réglages",
-  "@overlayPromptOpenSettings": {
-    "description": "Button that opens the overlay permission list in system settings"
-  },
   "overlayPromptSkip": "Ignorer",
-  "@overlayPromptSkip": {
-    "description": "Button that skips turning on in-game prompts"
-  },
   "settingsOverlay": "Indications en jeu",
-  "@settingsOverlay": {
-    "description": "Settings row label: in-game prompts"
-  },
   "settingsOverlayOn": "Activé",
-  "@settingsOverlayOn": {
-    "description": "Settings row value: in-game prompts are on"
-  },
   "settingsOverlayOff": "Désactivé",
-  "@settingsOverlayOff": {
-    "description": "Settings row value: in-game prompts are off"
-  },
   "setupStepPair": "{step}. Associer",
-  "@setupStepPair": {
-    "description": "Pairing guide pair step title; {step} is the step number (3, or 4 when the in-game prompts step is shown)",
-    "placeholders": {
-      "step": { "type": "int" }
-    }
-  },
   "setupStepPairBody": "1. Appuyez sur le bouton ci-dessous pour ouvrir Débogage sans fil\n2. Activez « Débogage sans fil » et appuyez sur « Associer l'appareil avec un code d'association »\n3. Balayez l'écran vers le bas depuis le haut et, dans la notification de cette application, saisissez le code d'association à 6 chiffres affiché sur l'écran d'association de Débogage sans fil",
-  "@setupStepPairBody": {
-    "description": "Pairing guide step 3 instructions. Keep the line breaks."
-  },
   "setupSamsungAutoBlockerHint": "Appareils Samsung : si l'interrupteur « Débogage sans fil » est grisé et ne répond pas, allez dans « Paramètres » → « Sécurité et confidentialité » → « Bloqueur automatique » et désactivez-le.",
-  "@setupSamsungAutoBlockerHint": {
-    "description": "Shown under pairing step 3 only on Samsung devices: Auto Blocker greys out the Wireless debugging switch. Use Samsung's official names for the Settings path in this language."
-  },
   "setupNoWifi": "Le débogage sans fil ne fonctionne qu'en Wi‑Fi. Connectez-vous d'abord à un réseau Wi‑Fi, puis appuyez sur « Ouvrir Débogage sans fil ».",
-  "@setupNoWifi": {
-    "description": "Shown under pairing step 3 when the device is not on Wi-Fi; the Open Wireless debugging button below is disabled until Wi-Fi connects. The quoted button name must match actionOpenWirelessDebugging."
-  },
   "setupWaitingCode": "En attente de la saisie du code d'association dans la notification...\nSaisissez-le pendant que l'écran d'association du débogage sans fil est encore ouvert.",
-  "@setupWaitingCode": {
-    "description": "Pairing guide while waiting for the code. Keep the line break."
-  },
   "setupOpenWirelessAgain": "Rouvrir Débogage sans fil",
-  "@setupOpenWirelessAgain": {
-    "description": "Button to open Wireless debugging again while waiting"
-  },
   "setupPairing": "Association...",
-  "@setupPairing": {
-    "description": "Shown while pairing and granting permission"
-  },
   "setupConnectFailedTitle": "Associé, mais impossible de se connecter au débogage sans fil",
-  "@setupConnectFailedTitle": {
-    "description": "Card title when pairing worked but the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedBody": "Cette application est associée à votre appareil, mais ne parvient pas à se connecter au débogage sans fil. Sur certains appareils, le système empêche les applications de se connecter au débogage sans fil de l'appareil lui-même.",
-  "@setupConnectFailedBody": {
-    "description": "Explanation when the app cannot connect to wireless debugging after pairing"
-  },
   "setupConnectFailedHowTitle": "À essayer",
-  "@setupConnectFailedHowTitle": {
-    "description": "Card title for things to try when the app cannot connect to wireless debugging"
-  },
   "setupConnectFailedHowBody": "1. Sur la page Débogage sans fil, désactivez puis réactivez l'option\n2. Revenez dans l'application et appuyez sur Réessayer",
-  "@setupConnectFailedHowBody": {
-    "description": "Steps to try when the app cannot connect to wireless debugging. Keep the line breaks. Say device, not phone."
-  },
   "setupGrantFailedTitle": "Associé, encore une étape",
-  "@setupGrantFailedTitle": {
-    "description": "Card title when pairing worked but the permission grant failed"
-  },
   "setupGrantFailedBody": "Votre appareil applique une restriction de sécurité supplémentaire. Activez une option de plus pour que cette application puisse activer et désactiver automatiquement le débogage sans fil.",
-  "@setupGrantFailedBody": {
-    "description": "Explanation when the permission grant failed"
-  },
   "setupGrantHowTitle": "Comment l'activer",
-  "@setupGrantHowTitle": {
-    "description": "Card title for how to enable the extra option"
-  },
   "setupGrantHowBody": "1. Ouvrez les Options pour les développeurs\n2. Activez l'option correspondant à la marque de votre appareil :\n• Xiaomi : « Débogage USB (paramètres de sécurité) »\n• OPPO / realme : « Désactiver la surveillance des autorisations »\nRemarque : activez l'option indiquée ci-dessus, pas « Débogage USB ».\n3. Vérifiez que le débogage sans fil est activé, puis revenez et appuyez sur Réessayer\n\nVous ne trouvez pas l'option ? Appuyez sur Ignorer ci-dessous et activez vous-même le débogage sans fil à chaque mise à jour.",
-  "@setupGrantHowBody": {
-    "description": "Steps to turn on the vendor-specific switch the app needs after pairing, listing known brands. The Note line must say the listed switch is needed instead of USB debugging, never that USB debugging must also be on. The word for Skip in the last line must match the start of setupSkipGrant. Say device, not phone. Keep the line breaks."
-  },
   "setupOpenDeveloperOptions": "Ouvrir les Options pour les développeurs",
-  "@setupOpenDeveloperOptions": {
-    "description": "Button that opens Developer options"
-  },
   "setupRetry": "Réessayer",
-  "@setupRetry": {
-    "description": "Button to retry granting the permission"
-  },
   "setupSkipGrant": "Ignorer (activer vous-même le débogage sans fil à chaque mise à jour)",
-  "@setupSkipGrant": {
-    "description": "Link to skip the grant and use manual toggle mode"
-  },
   "setupDoneTitle": "Tout est prêt",
-  "@setupDoneTitle": {
-    "description": "Title when setup finished"
-  },
   "setupDoneBody": "Désormais, « Mettre à jour » lance la capture automatiquement. Aucune autre configuration n'est nécessaire.",
-  "@setupDoneBody": {
-    "description": "Body when setup finished"
-  },
   "setupDoneManualBody": "Lorsque vous appuyez sur Mettre à jour, activez le débogage sans fil quand cela vous est demandé.",
-  "@setupDoneManualBody": {
-    "description": "Body when setup finished in manual toggle mode"
-  },
   "setupDoneReturning": "Retour et lancement de la mise à jour...",
-  "@setupDoneReturning": {
-    "description": "Shown just before returning and starting the update"
-  },
   "settingsLogAccess": "Capture automatique",
-  "@settingsLogAccess": {
-    "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
-  },
   "settingsLogAccessMethod": "Méthode de capture",
-  "@settingsLogAccessMethod": {
-    "description": "Settings row label: the current log access method"
-  },
   "logAccessMethodRoot": "Root",
-  "@logAccessMethodRoot": {
-    "description": "Log access method name: root. 'root' is a technical term, keep it."
-  },
   "logAccessMethodWireless": "Débogage sans fil",
-  "@logAccessMethodWireless": {
-    "description": "Log access method name: wireless debugging"
-  },
   "logAccessMethodNone": "Non configuré",
-  "@logAccessMethodNone": {
-    "description": "Log access method not set up yet"
-  },
   "settingsPairingStatus": "Association",
-  "@settingsPairingStatus": {
-    "description": "Settings row label: wireless debugging pairing status"
-  },
   "settingsPaired": "Associé",
-  "@settingsPaired": {
-    "description": "Pairing status: paired and the app can toggle wireless debugging"
-  },
   "settingsPairedManual": "Associé (activer le débogage sans fil manuellement)",
-  "@settingsPairedManual": {
-    "description": "Pairing status: paired but the user has to turn wireless debugging on each time"
-  },
   "settingsRetryGrant": "Réessayer l'autorisation",
-  "@settingsRetryGrant": {
-    "description": "Settings button to retry granting the permission to toggle wireless debugging"
-  },
   "settingsSetupLogAccess": "Configurer",
-  "@settingsSetupLogAccess": {
-    "description": "Settings button that opens the log access setup page"
-  },
   "settingsUnpair": "Supprimer l'association",
-  "@settingsUnpair": {
-    "description": "Settings button to remove the wireless debugging pairing"
-  },
   "settingsUnpairConfirmTitle": "Supprimer l'association ?",
-  "@settingsUnpairConfirmTitle": {
-    "description": "Confirm dialog title for removing the pairing"
-  },
   "settingsUnpairConfirmBody": "La clé d'association de cette application sera supprimée et cette application perdra l'autorisation d'activer ou de désactiver le débogage sans fil. Vous devrez associer à nouveau pour utiliser le débogage sans fil plus tard.",
-  "@settingsUnpairConfirmBody": {
-    "description": "Confirm dialog body for removing the pairing"
-  },
   "settingsUnpairDone": "Association supprimée",
-  "@settingsUnpairDone": {
-    "description": "Title of the dialog after the pairing was removed"
-  },
   "settingsUnpairDoneBody": "La clé d'association de cette application a été supprimée et son autorisation d'activer ou de désactiver le débogage sans fil a été retirée.",
-  "@settingsUnpairDoneBody": {
-    "description": "Body of the dialog after unpairing wireless debugging when the permission was revoked"
-  },
   "settingsUnpairUnreachableTitle": "Clé d'association supprimée",
-  "@settingsUnpairUnreachableTitle": {
-    "description": "Title of the dialog after unpairing when wireless debugging could not be reached to revoke the permission"
-  },
   "settingsUnpairUnreachableBody": "La clé d'association de cette application a été supprimée, mais la connexion au débogage sans fil a échoué cette fois ; l'autorisation de l'activer ou de le désactiver n'a donc pas été retirée.",
-  "@settingsUnpairUnreachableBody": {
-    "description": "First paragraph when unpairing could not reach wireless debugging; the key is deleted but the WRITE_SECURE_SETTINGS grant remains"
-  },
   "settingsUnpairUnreachableRevokeHint": "Cette application n'utilise pas cette autorisation tant qu'elle n'est pas associée. Pour la retirer complètement, connectez-vous à un réseau Wi‑Fi, associez à nouveau, puis dissociez une nouvelle fois.",
-  "@settingsUnpairUnreachableRevokeHint": {
-    "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
-  },
   "settingsUnpairLeftover": "La liste Débogage sans fil → Appareils associés du système affichera toujours « {name} ». Il ne peut plus se connecter, vous pouvez donc le laisser ; pour le retirer, appuyez dessus puis supprimez-le.",
-  "@settingsUnpairLeftover": {
-    "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "settingsUnpairLeftoverAlso": "La liste Débogage sans fil → Appareils associés du système affiche aussi toujours « {name} » ; appuyez dessus pour le supprimer.",
-  "@settingsUnpairLeftoverAlso": {
-    "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
-    "placeholders": {
-      "name": {
-        "type": "String"
-      }
-    }
-  },
   "actionShare": "Partager",
   "shareFailed": "Impossible de partager",
   "dialogSaveAsTitle": "Enregistrer sous",

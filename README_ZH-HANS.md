@@ -4,8 +4,6 @@
 
 [English](README.md) | [繁體中文](README_ZH-HANT.md) | 简体中文 | [日本語](README_JA-JP.md)
 
-[![Crowdin](https://badges.crowdin.net/silver-palace-revelation-gacha-analyzer/localized.svg)](https://crowdin.com/project/silver-palace-revelation-gacha-analyzer)
-
 一套用来分析《白银之城》破幕历史记录的软件，支持 Windows 与 Android，一打开各种数据清清楚楚，不用再手动计算啦！
 
 Windows 版的原理是：按下「更新数据」后，会在本机启动一个只跑在您电脑上的捕获程序，并暂时把 Windows 的系统代理指向它。第一次使用时会生成一张只存在您电脑上的根证书，安装到当前用户的证书存储（Windows 会弹出确认窗口，请按「是」），不需要管理员权限。捕获程序只解密白银之城抽卡域名（`*-gacha.silverpalacegame.com`）的连接，从游戏打开破幕记录时发出的请求中取出查询破幕记录所需的参数，这些参数会用于官方破幕记录的 API；其他连接原样转发、不解密。所以要在按下更新后再到游戏内打开破幕记录才能捕获到。全部卡池都捕获到、按下「完成，开始抓取」或取消后，会立即停止捕获并还原系统代理。
@@ -20,7 +18,7 @@ Android 版的原理是：按下「更新数据」后，App 会在手机上启�
 
 请帮我们将软件翻译成各国语言！
 
-<https://crowdin.com/project/silver-palace-revelation-gacha-analyzer>
+[翻译说明](docs/translating.md#翻譯說明)
 
 ## 下载软件
 
@@ -75,7 +73,7 @@ Windows 版在安装或运行时有可能会被杀毒软件拦截。原因是本
 - 账号数据导出 / 导入 JSON
 - 云端同步：关联您自己的 Google 账号后，破幕记录自动备份到您的 Google 云端硬盘，并在多台设备间双向同步；删除账号时可勾选一并从云端移除
 - 深色 / 浅色主题切换
-- 多国语言（[协助翻译](https://crowdin.com/project/silver-palace-revelation-gacha-analyzer)）
+- 多国语言（[协助翻译](docs/translating.md#翻譯說明)）
 - 可在设置开启界面 UID 遮罩（只显示前三码），保护隐私
 - 启动时自动检查新版本，也可在设置页手动触发（Android 版通过 Google Play 更新）
 - 所有数据默认留在本机、不上传；云端同步为可选功能，启用后也只会备份到您自己的 Google 云端硬盘

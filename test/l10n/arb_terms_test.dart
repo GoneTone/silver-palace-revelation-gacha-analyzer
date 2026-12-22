@@ -95,6 +95,32 @@ void main() {
   }
 
   final template = read(File('lib/l10n/app_zh.arb'));
+
+  /// [arb] 的字串鍵（不含 `@@locale` 與 `@` 註解）。
+  Set<String> keysOf(Map<String, dynamic> arb) => {
+    for (final key in arb.keys)
+      if (!key.startsWith('@')) key,
+  };
+  for (final file in files) {
+    test('${nameOf(file)} has exactly the template keys', () {
+      final keys = keysOf(read(file));
+      final expected = keysOf(template);
+      expect(expected.difference(keys), isEmpty, reason: 'missing');
+      expect(keys.difference(expected), isEmpty, reason: 'unknown');
+    });
+  }
+
+  test('only app_zh.arb and app_en.arb carry @key annotations', () {
+    final annotated = [
+      for (final file in files)
+        if (read(
+          file,
+        ).keys.any((key) => key.startsWith('@') && !key.startsWith('@@')))
+          nameOf(file),
+    ];
+    expect(annotated, ['app_en.arb', 'app_zh.arb']);
+  });
+
   for (final file in files) {
     test('${nameOf(file)} keeps every placeholder', () {
       final missing = <String>[];
