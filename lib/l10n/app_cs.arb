@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Obnovení se opět nepodařilo. Zkontrolujte, že bezdrátové ladění je stále zapnuté (nebo že oprávnění root stále platí), a zkuste to znovu, nebo klepněte na „Zavřít“.",
   "logUnavailableNotPaired": "Automatické zachycení ještě není nastaveno. Po jednorázovém nastavení se při každé aktualizaci zachytí automaticky.",
   "logUnavailableNoWifi": "Bezdrátové ladění funguje jen přes Wi‑Fi. Jakmile se připojíte k Wi‑Fi, aplikace automaticky pokračuje.",
-  "logUnavailableAdbFailed": "K bezdrátovému ladění se nepodařilo připojit. Párování mohlo vypršet; spárujte znovu.",
+  "logUnavailableAdbFailed": "K bezdrátovému ladění se nepodařilo připojit. Zrušte to a aktualizujte znovu. Pokud se to opakovaně nedaří, párování mohlo vypršet; spárujte znovu.",
   "logUnavailableUnsupported": "Toto zařízení nedokáže Revelation Records zachytit automaticky (vyžaduje Android 11 nebo novější, nebo Android 8 nebo novější s rootem). Zachyťte v desktopové verzi a záznamy si prohlédněte v telefonu přes cloudovou synchronizaci.",
   "logUnavailableGameNotInstalled": "Silver Palace není v tomto zařízení nainstalována. Po instalaci se sem vraťte, bude automaticky rozpoznána.",
   "logRootDeniedHint": "Root byl zjištěn, ale této aplikaci nebyl udělen přístup root. Pro zachycení přes root aplikaci povolte ve správci root (například v seznamu Superuser v Magisku) a vraťte se; aplikace to automaticky zkusí znovu.",

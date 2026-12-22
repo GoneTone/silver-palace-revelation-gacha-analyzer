@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Kon steeds nie herstel nie. Maak seker draadlose ontfouting is nog aan (of root-toegang is nog toegestaan) en probeer weer, of tik “Maak toe”.",
   "logUnavailableNotPaired": "Outomatiese vaslegging is nog nie opgestel nie. Ná 'n eenmalige opstelling gebeur die vaslegging outomaties by elke bywerking.",
   "logUnavailableNoWifi": "Draadlose ontfouting werk net op Wi‑Fi. Die app gaan outomaties voort sodra jy aan Wi‑Fi koppel.",
-  "logUnavailableAdbFailed": "Kon nie aan draadlose ontfouting koppel nie. Die saambinding het dalk verval; bind asseblief weer saam.",
+  "logUnavailableAdbFailed": "Kon nie aan draadlose ontfouting koppel nie. Kanselleer en werk weer by. As dit aanhou misluk, het die saambinding dalk verval; bind asseblief weer saam.",
   "logUnavailableUnsupported": "Hierdie toestel kan nie Revelation Records outomaties vaslê nie (vereis Android 11 of later, of Android 8 of later met root). Lê vas op die rekenaarweergawe en bekyk die rekords op jou foon via wolksinkronisering.",
   "logUnavailableGameNotInstalled": "Silver Palace is nie op hierdie toestel geïnstalleer nie. Sodra dit geïnstalleer is, kom terug hierheen en dit word outomaties opgespoor.",
   "logRootDeniedHint": "Root is gevind, maar hierdie app is nie root-toegang gegee nie. Om met root vas te lê, laat hierdie app toe in jou root-bestuurder (byvoorbeeld Magisk se Superuser-lys) en kom dan terug; die app probeer outomaties weer.",

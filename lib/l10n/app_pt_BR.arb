@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Ainda não foi possível restaurar. Confirme que a depuração por Wi‑Fi continua ativada (ou que o acesso root continua concedido) e tente de novo, ou toque em \"Fechar\".",
   "logUnavailableNotPaired": "A captura automática ainda não foi configurada. Depois de uma configuração única, a captura será automática a cada atualização.",
   "logUnavailableNoWifi": "A depuração por Wi‑Fi só funciona com o Wi‑Fi conectado. O app continua automaticamente quando você se conectar a uma rede Wi‑Fi.",
-  "logUnavailableAdbFailed": "Não foi possível conectar à depuração por Wi‑Fi. O pareamento pode ter expirado; pareie de novo.",
+  "logUnavailableAdbFailed": "Não foi possível conectar à depuração por Wi‑Fi. Cancele e atualize de novo. Se continuar falhando, o pareamento pode ter expirado; pareie de novo.",
   "logUnavailableUnsupported": "Este dispositivo não consegue capturar o Histórico de Revelações automaticamente (requer Android 11 ou superior, ou Android 8 ou superior com root). Capture na versão para computador e veja os registros no celular pela sincronização na nuvem.",
   "logUnavailableGameNotInstalled": "Palácio de Prata não está instalado neste dispositivo. Depois de instalar, volte aqui e ele será detectado automaticamente.",
   "logRootDeniedHint": "Root foi detectado, mas este app não tem acesso root. Para capturar com root, autorize o app no seu gerenciador de root (por exemplo, a lista Superusuário do Magisk) e volte; o app tenta de novo automaticamente.",

@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Il ripristino non è riuscito di nuovo. Verifica che il debug wireless sia ancora attivo (o che l'accesso root sia ancora concesso) e riprova, oppure tocca «Chiudi».",
   "logUnavailableNotPaired": "L'acquisizione automatica non è ancora configurata. Dopo una configurazione una tantum, ogni aggiornamento acquisisce automaticamente.",
   "logUnavailableNoWifi": "Il debug wireless funziona solo con il Wi‑Fi. L'app prosegue automaticamente appena ti connetti al Wi‑Fi.",
-  "logUnavailableAdbFailed": "Impossibile connettersi al debug wireless. L'accoppiamento potrebbe essere scaduto; accoppia di nuovo.",
+  "logUnavailableAdbFailed": "Impossibile connettersi al debug wireless. Annulla e aggiorna di nuovo. Se continua a non riuscire, l'accoppiamento potrebbe essere scaduto; accoppia di nuovo.",
   "logUnavailableUnsupported": "Questo dispositivo non può acquisire Revelation Records automaticamente (richiede Android 11 o successivo, oppure Android 8 o successivo con root). Acquisisci dalla versione desktop e consulta i record sul telefono tramite la sincronizzazione cloud.",
   "logUnavailableGameNotInstalled": "Silver Palace non è installato su questo dispositivo. Una volta installato, torna qui e verrà rilevato automaticamente.",
   "logRootDeniedHint": "Root rilevato, ma a questa app non è stato concesso l'accesso root. Per acquisire con root, consenti l'app nel tuo gestore root (ad esempio l'elenco Superuser di Magisk) e torna qui; l'app riprova automaticamente.",

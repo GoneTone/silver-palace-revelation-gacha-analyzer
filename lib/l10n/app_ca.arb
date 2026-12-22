@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Encara no s'ha pogut restaurar. Comprova que la depuració sense fil continua activada (o que l'accés root continua concedit) i torna-ho a provar, o toca «Tanca».",
   "logUnavailableNotPaired": "La captura automàtica encara no està configurada. Després d'una configuració única, la captura serà automàtica a cada actualització.",
   "logUnavailableNoWifi": "La depuració sense fil només funciona amb Wi‑Fi. L'aplicació continuarà automàticament quan et connectis a Wi‑Fi.",
-  "logUnavailableAdbFailed": "No s'ha pogut connectar amb la depuració sense fil. És possible que la vinculació hagi caducat; torna a vincular.",
+  "logUnavailableAdbFailed": "No s'ha pogut connectar amb la depuració sense fil. Cancel·la i torna a actualitzar. Si continua fallant, és possible que la vinculació hagi caducat; torna a vincular.",
   "logUnavailableUnsupported": "Aquest dispositiu no pot capturar Revelation Records automàticament (requereix Android 11 o superior, o Android 8 o superior amb root). Captura a la versió d'escriptori i consulta els registres al telèfon mitjançant la sincronització al núvol.",
   "logUnavailableGameNotInstalled": "Silver Palace no està instal·lat en aquest dispositiu. Quan l'instal·lis, torna aquí i es detectarà automàticament.",
   "logRootDeniedHint": "S'ha detectat root, però aquesta aplicació no té accés root. Per capturar amb root, permet l'aplicació al gestor de root (per exemple, la llista Superusuari de Magisk) i torna; l'aplicació ho tornarà a provar automàticament.",

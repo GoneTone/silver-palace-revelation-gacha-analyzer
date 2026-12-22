@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Herstellen is opnieuw mislukt. Controleer of draadloze foutopsporing nog aanstaat (of roottoegang nog is verleend) en probeer het opnieuw, of tik op ‘Sluiten’.",
   "logUnavailableNotPaired": "Automatisch onderscheppen is nog niet ingesteld. Na een eenmalige instelling wordt er bij elke update automatisch onderschept.",
   "logUnavailableNoWifi": "Draadloze foutopsporing werkt alleen via wifi. De app gaat automatisch verder zodra je met wifi bent verbonden.",
-  "logUnavailableAdbFailed": "Kan geen verbinding maken met draadloze foutopsporing. De koppeling is mogelijk verlopen; koppel opnieuw.",
+  "logUnavailableAdbFailed": "Kan geen verbinding maken met draadloze foutopsporing. Annuleer en werk opnieuw bij. Als het blijft mislukken, is de koppeling mogelijk verlopen; koppel opnieuw.",
   "logUnavailableUnsupported": "Dit apparaat kan Revelation Records niet automatisch onderscheppen (vereist Android 11 of hoger, of Android 8 of hoger met root). Onderschep in de desktopversie en bekijk de records op je telefoon via cloudsynchronisatie.",
   "logUnavailableGameNotInstalled": "Silver Palace is niet geïnstalleerd op dit apparaat. Kom na de installatie terug; het wordt dan automatisch herkend.",
   "logRootDeniedHint": "Root is gedetecteerd, maar deze app heeft geen roottoegang gekregen. Sta de app toe in je rootbeheer (bijvoorbeeld de Superuser-lijst van Magisk) om met root te onderscheppen en kom dan terug; de app probeert het automatisch opnieuw.",

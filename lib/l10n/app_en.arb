@@ -1503,7 +1503,7 @@
   "progressRestoreRetryFailed": "Still couldn't restore. Make sure wireless debugging is still on (or root access is still granted), then try again, or tap \"Close\".",
   "logUnavailableNotPaired": "Automatic capture isn't set up yet. After a one-time setup, every update captures automatically.",
   "logUnavailableNoWifi": "Wireless debugging only works on Wi‑Fi. The app continues automatically once you connect to Wi‑Fi.",
-  "logUnavailableAdbFailed": "Couldn't connect to wireless debugging. The pairing may have expired; please pair again.",
+  "logUnavailableAdbFailed": "Couldn't connect to wireless debugging. Cancel and update again. If it keeps failing, the pairing may have expired; please pair again.",
   "logUnavailableUnsupported": "This device can't capture Revelation Records automatically (requires Android 11 or later, or Android 8 or later with root). Capture on the desktop app, then view your records on your phone through cloud sync.",
   "logUnavailableGameNotInstalled": "Silver Palace isn't installed on this device. Once it's installed, come back here and it will be detected automatically.",
   "logRootDeniedHint": "Root was found, but this app wasn't granted root access. To capture with root, allow this app in your root manager (for example Magisk's Superuser list), then come back; the app retries automatically.",

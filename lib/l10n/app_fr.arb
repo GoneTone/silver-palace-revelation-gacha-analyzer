@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "La restauration a encore échoué. Vérifiez que le débogage sans fil est toujours activé (ou que l'accès root est toujours accordé), puis réessayez, ou appuyez sur « Fermer ».",
   "logUnavailableNotPaired": "La capture automatique n’est pas encore configurée. Après une configuration unique, chaque mise à jour capture automatiquement.",
   "logUnavailableNoWifi": "Le débogage sans fil ne fonctionne qu’en Wi‑Fi. L’application reprend automatiquement une fois connectée en Wi‑Fi.",
-  "logUnavailableAdbFailed": "Connexion au débogage sans fil impossible. L’association a peut-être expiré ; associez à nouveau l’appareil.",
+  "logUnavailableAdbFailed": "Connexion au débogage sans fil impossible. Annulez, puis relancez la mise à jour. Si l’échec persiste, l’association a peut-être expiré ; associez à nouveau l’appareil.",
   "logUnavailableUnsupported": "Cet appareil ne peut pas capturer l'Historique des révélations automatiquement (Android 11 ou version ultérieure, ou Android 8 ou version ultérieure avec root requis). Capturez depuis l’application de bureau, puis consultez les enregistrements sur votre téléphone via la synchronisation cloud.",
   "logUnavailableGameNotInstalled": "Silver Palace n’est pas installé sur cet appareil. Une fois installé, revenez ici : il sera détecté automatiquement.",
   "logRootDeniedHint": "Le root a été détecté, mais cette application n’a pas reçu l’accès root. Pour capturer avec le root, autorisez l’application dans votre gestionnaire root (par exemple la liste Superuser de Magisk), puis revenez ; l’application réessaie automatiquement.",

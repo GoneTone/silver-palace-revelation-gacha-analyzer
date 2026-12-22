@@ -149,6 +149,9 @@ const _minCaptureSdk = 26;
 /// [LogAccessResolver.connectWithRetry] 預設的取消檢查：永不取消。
 bool _never() => false;
 
+/// NSD 連續幾次找不到連接埠就重開無線偵錯；正常情況第一次就找得到。
+const _restartAfterAttempts = 2;
+
 /// 依 root → 無線偵錯（Android 11 以上）的順序決定怎麼取得 shell（用來讀瀏覽器錯誤頁）。
 class LogAccessResolver {
   /// 建立 resolver；[makeConnector] 讀出配對金鑰並回傳連線函式（傳入的檢查為 true 後不再試下一個位址）。
@@ -319,13 +322,34 @@ class LogAccessResolver {
   }
 
   /// 收集本機無線偵錯的連接埠；剛打開無線偵錯時 NSD 還找不到，所以重試幾次。
-  Future<List<int>> discoverConnectPorts() async {
-    for (var i = 0; i < discoverAttempts; i++) {
+  ///
+  /// 找了 [_restartAfterAttempts] 次都沒有時，把無線偵錯關掉再打開一次。[isAborted] 為 true 後不再找。
+  Future<List<int>> discoverConnectPorts({
+    bool Function() isAborted = _never,
+  }) async {
+    for (var attempt = 1; attempt <= discoverAttempts; attempt++) {
       final ports = await platform.discoverAdbConnectPorts();
       if (ports.isNotEmpty) return ports;
+      if (isAborted()) break;
+      if (attempt == _restartAfterAttempts) await _restartWireless();
       await Future<void>.delayed(discoverRetryDelay);
     }
     return const [];
+  }
+
+  /// 把開著的無線偵錯關掉再打開，讓系統重新公布連接埠；本來就關著或沒有權限時不做。
+  ///
+  /// 打開無線偵錯時系統的 mDNS 服務可能還沒啟動，adbd 登記失敗後不會自己重試，再等也找不到。
+  Future<void> _restartWireless() async {
+    if (!await platform.isAdbWifiEnabled()) return;
+    final off = await platform.setAdbWifiEnabled(false);
+    if (!off) {
+      _log.info('no adb port found, no permission to restart wireless');
+      return;
+    }
+    await Future<void>.delayed(enableSettleDelay);
+    final on = await platform.setAdbWifiEnabled(true);
+    _log.info('no adb port found, wireless debugging restarted on=$on');
   }
 
   /// 找連接埠並讓 [client] 連上；連不上時保持無線偵錯開著，等 NSD 回報新的連接埠再試。
@@ -334,7 +358,11 @@ class LogAccessResolver {
   Future<bool> connectWithRetry(
     AdbShellClient client, {
     bool Function() isAborted = _never,
-  }) async => _connect(client, await discoverConnectPorts(), isAborted);
+  }) async => _connect(
+    client,
+    await discoverConnectPorts(isAborted: isAborted),
+    isAborted,
+  );
 
   /// 讓 [client] 連上已找到的 [ports]；連不上時重新找連接埠再試，[isAborted] 為 true 後不再重試。
   Future<bool> _connect(
@@ -356,7 +384,7 @@ class LogAccessResolver {
     ) {
       await Future<void>.delayed(connectRetryDelay);
       if (isAborted()) break;
-      final fresh = await discoverConnectPorts();
+      final fresh = await discoverConnectPorts(isAborted: isAborted);
       _log.info('adb connect retry attempt=$attempt ports=$fresh tried=$tried');
       final unseen = fresh.where((p) => !tried.contains(p)).toList();
       if (unseen.isEmpty) continue;
@@ -416,7 +444,7 @@ class LogAccessResolver {
         );
       }
     }
-    final ports = await discoverConnectPorts();
+    final ports = await discoverConnectPorts(isAborted: isAborted);
     if (ports.isEmpty) {
       return _blockedAfterConnectFailure(
         LogAccessUnavailable.adbConnectFailed,

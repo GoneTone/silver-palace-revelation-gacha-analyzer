@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Restaurarea tot nu a reușit. Verificați că remedierea erorilor wireless este încă pornită (sau că accesul root este încă acordat) și încercați din nou sau atingeți „Închide”.",
   "logUnavailableNotPaired": "Captura automată nu este încă configurată. După o configurare unică, captura se face automat la fiecare actualizare.",
   "logUnavailableNoWifi": "Remedierea erorilor wireless funcționează doar prin Wi‑Fi. Aplicația continuă automat după ce vă conectați la Wi‑Fi.",
-  "logUnavailableAdbFailed": "Nu s-a putut conecta la remedierea erorilor wireless. Asocierea poate fi expirată; asociați din nou.",
+  "logUnavailableAdbFailed": "Nu s-a putut conecta la remedierea erorilor wireless. Anulați și actualizați din nou. Dacă eșuează în continuare, asocierea poate fi expirată; asociați din nou.",
   "logUnavailableUnsupported": "Acest dispozitiv nu poate captura automat Revelation Records (necesită Android 11 sau mai nou, ori Android 8 sau mai nou cu root). Capturați din versiunea pentru desktop și vedeți înregistrările pe telefon prin sincronizarea în cloud.",
   "logUnavailableGameNotInstalled": "Silver Palace nu este instalat pe acest dispozitiv. După instalare, reveniți aici și va fi detectat automat.",
   "logRootDeniedHint": "Root a fost detectat, dar această aplicație nu a primit acces root. Pentru a captura cu root, permiteți aplicația în managerul root (de exemplu lista Superuser din Magisk) și reveniți; aplicația reîncearcă automat.",

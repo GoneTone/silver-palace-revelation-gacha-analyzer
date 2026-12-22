@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Nadal nie udało się przywrócić. Upewnij się, że debugowanie bezprzewodowe jest nadal włączone (lub dostęp root jest nadal przyznany), i spróbuj ponownie albo dotknij „Zamknij”.",
   "logUnavailableNotPaired": "Automatyczne przechwytywanie nie jest jeszcze skonfigurowane. Po jednorazowej konfiguracji każda aktualizacja przechwytuje automatycznie.",
   "logUnavailableNoWifi": "Debugowanie bezprzewodowe działa tylko przez Wi‑Fi. Aplikacja kontynuuje automatycznie po połączeniu z Wi‑Fi.",
-  "logUnavailableAdbFailed": "Nie można połączyć się z debugowaniem bezprzewodowym. Parowanie mogło wygasnąć; sparuj ponownie.",
+  "logUnavailableAdbFailed": "Nie można połączyć się z debugowaniem bezprzewodowym. Anuluj i zaktualizuj ponownie. Jeśli kolejne próby się nie powiodą, parowanie mogło wygasnąć; sparuj ponownie.",
   "logUnavailableUnsupported": "To urządzenie nie może automatycznie przechwycić Revelation Records (wymaga Androida 11 lub nowszego albo Androida 8 lub nowszego z rootem). Przechwyć w wersji na komputer i przeglądaj rekordy na telefonie przez synchronizację z chmurą.",
   "logUnavailableGameNotInstalled": "Gra Silver Palace nie jest zainstalowana na tym urządzeniu. Po instalacji wróć tutaj, a zostanie wykryta automatycznie.",
   "logRootDeniedHint": "Wykryto root, ale ta aplikacja nie ma dostępu root. Aby przechwytywać przez root, zezwól aplikacji w menedżerze root (np. na liście Superuser w Magisku) i wróć; aplikacja ponowi próbę automatycznie.",

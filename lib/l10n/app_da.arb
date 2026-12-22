@@ -1500,7 +1500,7 @@
   "progressRestoreRetryFailed": "Kunne stadig ikke gendanne. Sørg for, at trådløs fejlretning stadig er slået til (eller at root-adgangen stadig er givet), og prøv igen, eller tryk på “Luk”.",
   "logUnavailableNotPaired": "Automatisk opsnapning er ikke sat op endnu. Efter en engangsopsætning sker opsnapningen automatisk ved hver opdatering.",
   "logUnavailableNoWifi": "Trådløs fejlretning virker kun på Wi‑Fi. Appen fortsætter automatisk, når du har forbindelse til Wi‑Fi.",
-  "logUnavailableAdbFailed": "Kunne ikke oprette forbindelse til trådløs fejlretning. Parringen kan være udløbet; par igen.",
+  "logUnavailableAdbFailed": "Kunne ikke oprette forbindelse til trådløs fejlretning. Annuller, og opdater igen. Hvis det bliver ved med at mislykkes, kan parringen være udløbet; par igen.",
   "logUnavailableUnsupported": "Denne enhed kan ikke opsnappe Revelation Records automatisk (kræver Android 11 eller nyere, eller Android 8 eller nyere med root). Opsnap i computerversionen, og se posterne på din telefon via cloud-synkronisering.",
   "logUnavailableGameNotInstalled": "Silver Palace er ikke installeret på denne enhed. Når det er installeret, så vend tilbage hertil, så registreres det automatisk.",
   "logRootDeniedHint": "Root blev fundet, men denne app har ikke fået root-adgang. For at opsnappe med root skal du tillade appen i din root-manager (f.eks. Magisks Superuser-liste) og derefter vende tilbage; appen prøver automatisk igen.",
