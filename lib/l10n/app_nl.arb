@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Voor het onderscheppen is een rootcertificaat nodig. Probeer het opnieuw en kies ‘Ja’ in de Windows-melding.",
   "errorCaptureProxy": "Kan de systeemproxy niet instellen. Exporteer de logs voor details.",
   "errorCaptureStart": "Kan het onderscheppen niet starten. Exporteer de logs voor details.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Bijwerken\" to try again.",
+  "errorCaptureInterrupted": "Het onderscheppen is onverwacht gestopt. Druk op ‘Bijwerken’ om het opnieuw te proberen.",
   "pageOverviewTitle": "Overzicht (alle banners)",
   "pageOverviewGachaSection": "Revelation-overzicht",
   "pageBannerRecordList": "Recordlijst",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Omzetten mislukt; gegevens zijn niet gewijzigd. Controleer je verbinding en probeer het opnieuw.",
+  "settingsDataLanguageUnifyPartialFailed": "Accounts waarvan het omzetten is mislukt: {failed}. De gegevens daarvan zijn niet gewijzigd. Controleer je verbinding en probeer het opnieuw.",
   "settingsDataManagement": "Gegevensbeheer",
   "settingsCloudSync": "Cloudsynchronisatie",
   "cloudSyncIntro": "Koppel je Google-account om Revelation-records automatisch naar je Google Drive te back-uppen en meerdere apparaten gesynchroniseerd te houden.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Hiermee wordt de volledige lokale afbeeldingscache van voorwerpen gewist en worden de pictogrammen van personages opnieuw gedownload. Detailafbeeldingen worden gedownload zodra je de details van een voorwerp weer opent. Afhankelijk van het aantal voorwerpen kan dit enkele minuten en wat dataverbruik kosten.",
+  "confirmRefetchItemImagesBody": "Hiermee wordt de volledige lokale afbeeldingscache van voorwerpen gewist en worden de pictogrammen van voorwerpen opnieuw gedownload. Detailafbeeldingen worden gedownload zodra je de details van een voorwerp weer opent. Afhankelijk van het aantal voorwerpen kan dit enkele minuten en wat dataverbruik kosten.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1170,7 +1171,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Automatisch vastleggen",
+  "setupTitle": "Automatisch onderscheppen",
   "@setupTitle": {
     "description": "App bar title of the auto capture setup disclosure page"
   },
@@ -1186,7 +1187,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Stelt tijdens het vastleggen tijdelijk een proxy in op je telefoon; alleen verbindingen met de pagina Revelation Records worden geblokkeerd, al het andere wordt gewoon doorgestuurd en er wordt niets ontsleuteld\n• Zet de proxy terug en verbreekt direct na het vastleggen de verbinding, en zet draadloze foutopsporing uit als deze app die heeft aangezet\n• Geeft zichzelf toestemming om draadloze foutopsporing aan en uit te zetten, zodat je het niet opnieuw hoeft in te stellen\n• Je kunt dit altijd verwijderen via Instellingen",
+  "setupWhatBody": "• Stelt tijdens het onderscheppen tijdelijk een proxy in op je telefoon; alleen verbindingen met de pagina Revelation Records worden geblokkeerd, al het andere wordt gewoon doorgestuurd en er wordt niets ontsleuteld\n• Zet de proxy terug en verbreekt direct na het onderscheppen de verbinding, en zet draadloze foutopsporing uit als deze app die heeft aangezet\n• Geeft zichzelf toestemming om draadloze foutopsporing aan en uit te zetten, zodat je het niet opnieuw hoeft in te stellen\n• Je kunt dit altijd verwijderen via Instellingen",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Tijdens het vastleggen toont deze app meldingen zoals \"verkregen\" boven het spel, zodat je weet wanneer je naar de volgende banner kunt wisselen. Tik op \"Naar instellingen\", zoek deze app in de lijst die wordt geopend en schakel de app in. Zodra je terugkeert naar deze app, gaat het verder.",
+  "overlayPromptBody": "Tijdens het onderscheppen toont deze app meldingen zoals \"verkregen\" boven het spel, zodat je weet wanneer je naar de volgende banner kunt wisselen. Tik op \"Naar instellingen\", zoek deze app in de lijst die wordt geopend en schakel de app in. Zodra je terugkeert naar deze app, gaat het verder.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Vanaf nu leest Bijwerken het log automatisch. Je hoeft niets meer in te stellen.",
+  "setupDoneBody": "Vanaf nu wordt er automatisch onderschept wanneer je op Bijwerken tikt. Je hoeft niets meer in te stellen.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1377,11 +1378,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Automatisch vastleggen",
+  "settingsLogAccess": "Automatisch onderscheppen",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Vastlegmethode",
+  "settingsLogAccessMethod": "Onderscheppingsmethode",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1473,14 +1474,14 @@
   "dialogOpenTitle": "Openen",
   "actionSave": "Opslaan",
   "settingsLogsShare": "Logs delen",
-  "proxyResidueTitle": "De laatste opname is niet goed beëindigd",
-  "proxyResidueBody": "De proxy-instelling van de telefoon is niet hersteld, dus andere apps kunnen mogelijk geen verbinding maken. Met ‘Herstellen’ zet je hem via root of draadloos foutopsporen terug naar de oorspronkelijke waarde.",
+  "proxyResidueTitle": "De laatste onderschepping is niet goed beëindigd",
+  "proxyResidueBody": "De proxy-instelling van de telefoon is niet hersteld, dus andere apps kunnen mogelijk geen verbinding maken. Met ‘Herstellen’ zet je hem via root of draadloze foutopsporing terug naar de oorspronkelijke waarde.",
   "proxyResidueRestore": "Herstellen",
   "proxyResidueLater": "Later",
-  "proxyResidueFailed": "Herstellen is mislukt. Zet draadloos foutopsporen aan of geef deze app roottoegang, en probeer het opnieuw.",
-  "proxyResidueRestoredNotice": "De laatste opname is niet goed beëindigd, dus de proxy-instelling is teruggezet naar de oorspronkelijke waarde.",
-  "captureNotifyChannel": "Opname",
-  "captureNotifyProgress": "Opnemen… {obtained}/{needed} banners verkregen",
+  "proxyResidueFailed": "Herstellen is mislukt. Zet draadloze foutopsporing aan of geef deze app roottoegang, en probeer het opnieuw.",
+  "proxyResidueRestoredNotice": "De laatste onderschepping is niet goed beëindigd, dus de proxy-instelling is teruggezet naar de oorspronkelijke waarde.",
+  "captureNotifyChannel": "Onderschepping",
+  "captureNotifyProgress": "Onderscheppen… {obtained}/{needed} banners verkregen",
   "captureNotifyHint": "Wacht na het wisselen naar elke banner op de melding \"verkregen\" voordat je naar de volgende wisselt",
   "captureNotifyAllTitle": "Alle banners verkregen",
   "captureNotifyAllBody": "Ga terug naar de app",
@@ -1489,17 +1490,17 @@
   "capturePoolReading": "Bezig met lezen… wissel nog niet van banner",
   "progressCheckingLogAccess": "Onderschepping voorbereiden...",
   "progressLogUnavailableTitle": "Automatisch onderscheppen is niet mogelijk",
-  "progressOpenGameHintAndroid": "Open Revelation Records in Silver Palace en schakel in de vervolgkeuzelijst ‘Revelation Type’ één voor één elke banner om. Wacht na elke wissel op de melding ‘verkregen’ of een korte trilling voordat je naar de volgende wisselt.",
+  "progressOpenGameHintAndroid": "Open Revelation Records in Silver Palace en kies in de vervolgkeuzelijst ‘Revelation Type’ één voor één elke banner. Wacht na elke wissel op de melding ‘verkregen’ of een korte trilling voordat je naar de volgende wisselt.",
   "progressCaptureNormalPageNote": "De game toont ‘Webpagina niet beschikbaar’. Dat is normaal. Sluit de melding van deze app niet voordat het onderscheppen klaar is.",
   "progressCredentialReady": "Links van de banners verkregen. Ophalen van de records voorbereiden...",
-  "progressLogConnectionLost": "De verbinding met draadloos foutopsporen is verbroken, opnieuw verbinden... Herstelt die niet, controleer dan je Wi‑Fi-verbinding.",
+  "progressLogConnectionLost": "De verbinding met draadloze foutopsporing is verbroken, opnieuw verbinden... Herstelt die niet, controleer dan je wifi-verbinding.",
   "progressRestorePendingTitle": "De proxy van de telefoon is nog niet hersteld",
-  "progressRestorePendingBody": "Het onderscheppen is afgelopen, maar de proxyinstelling van de telefoon kon niet worden teruggezet. Het netwerk loopt nog via deze app: andere apps kunnen online blijven.\n\nControleer of draadloos foutopsporen nog aanstaat (of de roottoegang nog is verleend) en tik op ‘Herstel opnieuw proberen’. Lukt het nog steeds niet, tik dan op ‘Sluiten’: de app probeert het opnieuw bij het afsluiten en controleert het de volgende keer dat je hem opent.",
+  "progressRestorePendingBody": "Het onderscheppen is afgelopen, maar de proxyinstelling van de telefoon kon niet worden teruggezet. Het netwerk loopt nog via deze app: andere apps kunnen online blijven.\n\nControleer of draadloze foutopsporing nog aanstaat (of de roottoegang nog is verleend) en tik op ‘Herstel opnieuw proberen’. Lukt het nog steeds niet, tik dan op ‘Sluiten’: de app probeert het opnieuw bij het afsluiten en controleert het de volgende keer dat je hem opent.",
   "progressRestoreRetry": "Herstel opnieuw proberen",
-  "progressRestoreRetryFailed": "Herstellen is opnieuw mislukt. Controleer of draadloos foutopsporen nog aanstaat (of roottoegang nog is verleend) en probeer het opnieuw, of tik op ‘Sluiten’.",
-  "logUnavailableNotPaired": "Automatisch onderscheppen is nog niet ingesteld. Na een eenmalige instelling wordt elke update automatisch onderschept.",
-  "logUnavailableNoWifi": "Draadloos foutopsporen werkt alleen via Wi‑Fi. De app gaat automatisch verder zodra je met Wi‑Fi bent verbonden.",
-  "logUnavailableAdbFailed": "Kan geen verbinding maken met draadloos foutopsporen. De koppeling is mogelijk verlopen; koppel opnieuw.",
+  "progressRestoreRetryFailed": "Herstellen is opnieuw mislukt. Controleer of draadloze foutopsporing nog aanstaat (of roottoegang nog is verleend) en probeer het opnieuw, of tik op ‘Sluiten’.",
+  "logUnavailableNotPaired": "Automatisch onderscheppen is nog niet ingesteld. Na een eenmalige instelling wordt er bij elke update automatisch onderschept.",
+  "logUnavailableNoWifi": "Draadloze foutopsporing werkt alleen via wifi. De app gaat automatisch verder zodra je met wifi bent verbonden.",
+  "logUnavailableAdbFailed": "Kan geen verbinding maken met draadloze foutopsporing. De koppeling is mogelijk verlopen; koppel opnieuw.",
   "logUnavailableUnsupported": "Dit apparaat kan Revelation Records niet automatisch onderscheppen (vereist Android 11 of hoger, of Android 8 of hoger met root). Onderschep in de desktopversie en bekijk de records op je telefoon via cloudsynchronisatie.",
   "logUnavailableGameNotInstalled": "Silver Palace is niet geïnstalleerd op dit apparaat. Kom na de installatie terug; het wordt dan automatisch herkend.",
   "logRootDeniedHint": "Root is gedetecteerd, maar deze app heeft geen roottoegang gekregen. Sta de app toe in je rootbeheer (bijvoorbeeld de Superuser-lijst van Magisk) om met root te onderscheppen en kom dan terug; de app probeert het automatisch opnieuw.",

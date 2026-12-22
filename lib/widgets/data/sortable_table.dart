@@ -9,6 +9,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/services/item_type_kind.
 import 'package:silver_palace_revelation_gacha_analyzer/theme/layout.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/utils/relative_time.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/utils/stat_format.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/data/pager.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/dialogs/gacha_item_detail_dialog.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/gacha_item_icon.dart';
@@ -31,6 +32,7 @@ class SortableTable extends StatefulWidget {
     required this.sort,
     required this.mainRank,
     required this.onSortColumnTapped,
+    this.upOnly = false,
     this.showSortButton = true,
     this.onPageChanged,
     this.midListAd,
@@ -49,6 +51,9 @@ class SortableTable extends StatefulWidget {
   /// 該卡池的主稀有度 rank（依卡池而定，多為 5），用於「保底內」欄
   /// 標題與 tooltip 中的 N★。
   final int mainRank;
+
+  /// 主保底是否只在 UP 歸零（限時池）；決定「保底內」說明寫「UP N★」還是「N★」。
+  final bool upOnly;
 
   /// 使用者點擊欄位標題時的回呼。
   final ValueChanged<SortColumn> onSortColumnTapped;
@@ -142,6 +147,7 @@ class _SortableTableState extends State<SortableTable>
             row: slice[i],
             isStripe: i.isOdd,
             mainRank: widget.mainRank,
+            upOnly: widget.upOnly,
             serverUtcOffset: widget.serverUtcOffset,
           ),
       ],
@@ -199,6 +205,7 @@ class _SortableTableState extends State<SortableTable>
                     l: l,
                     sort: widget.sort,
                     mainRank: widget.mainRank,
+                    upOnly: widget.upOnly,
                     onTap: widget.onSortColumnTapped,
                   ),
                   for (var i = 0; i < slice.length; i++)
@@ -353,6 +360,7 @@ class _RecordCard extends StatelessWidget {
     required this.row,
     required this.isStripe,
     required this.mainRank,
+    required this.upOnly,
     required this.serverUtcOffset,
   });
 
@@ -361,6 +369,9 @@ class _RecordCard extends StatelessWidget {
 
   /// 是否為斑馬紋的深色列。
   final bool isStripe;
+
+  /// 見 [SortableTable.upOnly]。
+  final bool upOnly;
 
   /// 該卡池主稀有度 rank。
   final int mainRank;
@@ -436,7 +447,9 @@ class _RecordCard extends StatelessWidget {
                   // 單一段文字：放不下時整行以省略號結尾，不會因為字級放大而溢出。
                   // 卡片沒有表頭，保底說明掛在這一行（卡片點了會開詳情，所以用預設的長按觸發）。
                   Tooltip(
-                    message: l.tableMainPityTooltip(l.rarityStar(mainRank)),
+                    message: l.tableMainPityTooltip(
+                      formatPityStar(l, mainRank, upOnly: upOnly),
+                    ),
                     child: Text.rich(
                       TextSpan(
                         children: [
@@ -479,11 +492,15 @@ class _Header extends StatelessWidget {
     required this.l,
     required this.sort,
     required this.mainRank,
+    required this.upOnly,
     required this.onTap,
   });
 
   /// 主題資料。
   final ThemeData theme;
+
+  /// 見 [SortableTable.upOnly]。
+  final bool upOnly;
 
   /// 主題色彩 token。
   final GachaTokens tokens;
@@ -567,7 +584,9 @@ class _Header extends StatelessWidget {
             _HeaderCell(
               flex: 2,
               label: l.tableMainPity,
-              tooltip: l.tableMainPityTooltip(l.rarityStar(mainRank)),
+              tooltip: l.tableMainPityTooltip(
+                formatPityStar(l, mainRank, upOnly: upOnly),
+              ),
               column: SortColumn.mainPity,
               sort: sort,
               tokens: tokens,

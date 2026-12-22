@@ -236,7 +236,7 @@
       }
     }
   },
-  "progressDoneSummary": "Đã thêm {count} lịch sử mới",
+  "progressDoneSummary": "Đã thêm {count} bản ghi mới",
   "@progressDoneSummary": {
     "placeholders": {
       "count": {
@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Cần chứng chỉ gốc để bắt dữ liệu. Hãy thử lại và chọn “Có” trong hộp thoại Windows.",
   "errorCaptureProxy": "Không thể đặt proxy hệ thống. Xuất log để xem chi tiết.",
   "errorCaptureStart": "Không thể bắt đầu bắt dữ liệu. Xuất log để xem chi tiết.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Cập nhật\" to try again.",
+  "errorCaptureInterrupted": "Quá trình bắt dữ liệu đã dừng đột ngột. Nhấn “Cập nhật” để thử lại.",
   "pageOverviewTitle": "Tổng quan (tất cả banner)",
   "pageOverviewGachaSection": "Tổng quan Revelation",
   "pageBannerRecordList": "Danh sách lịch sử",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Chuyển đổi thất bại, dữ liệu không thay đổi. Hãy kiểm tra kết nối và thử lại.",
+  "settingsDataLanguageUnifyPartialFailed": "{failed} tài khoản chuyển đổi thất bại, dữ liệu không thay đổi. Hãy kiểm tra kết nối và thử lại.",
   "settingsDataManagement": "Quản lý dữ liệu",
   "settingsCloudSync": "Đồng bộ đám mây",
   "cloudSyncIntro": "Liên kết tài khoản Google để tự động sao lưu lịch sử Revelation lên Google Drive và đồng bộ giữa nhiều thiết bị.",
@@ -635,7 +636,7 @@
       }
     }
   },
-  "pagerJumpCurrent": "Đang ở trang {page} · {total} lịch sử",
+  "pagerJumpCurrent": "Đang ở trang {page} · {total} bản ghi",
   "@pagerJumpCurrent": {
     "placeholders": {
       "page": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Thao tác này sẽ xóa toàn bộ bộ nhớ đệm ảnh vật phẩm trên máy và tải lại biểu tượng nhân vật. Ảnh chi tiết sẽ được tải khi cần vào lần tới bạn mở chi tiết vật phẩm. Tùy số lượng vật phẩm, việc này có thể tốn vài phút và dung lượng mạng.",
+  "confirmRefetchItemImagesBody": "Thao tác này sẽ xóa toàn bộ bộ nhớ đệm ảnh vật phẩm trên máy và tải lại biểu tượng vật phẩm. Ảnh chi tiết sẽ được tải khi cần vào lần tới bạn mở chi tiết vật phẩm. Tùy số lượng vật phẩm, việc này có thể tốn vài phút và dung lượng mạng.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -829,7 +830,7 @@
     }
   },
   "settingsImportConfirmTitle": "Xác nhận nhập",
-  "settingsImportConfirmIntro": "Sắp nhập {accounts} tài khoản (tổng cộng {records} lịch sử):",
+  "settingsImportConfirmIntro": "Sắp nhập {accounts} tài khoản (tổng cộng {records} bản ghi):",
   "@settingsImportConfirmIntro": {
     "placeholders": {
       "accounts": {
@@ -875,7 +876,7 @@
   "settingsImportSelectTitle": "Chọn tài khoản để nhập",
   "settingsImportMergeBadge": "Gộp",
   "accountsPickerSelectAll": "Chọn tất cả",
-  "accountRecordCount": "{n} lịch sử",
+  "accountRecordCount": "{n} bản ghi",
   "@accountRecordCount": {
     "placeholders": {
       "n": {
@@ -1246,23 +1247,23 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepOverlay": "3. Bật thông báo trong game",
+  "setupStepOverlay": "3. Bật lời nhắc trong game",
   "@setupStepOverlay": {
     "description": "Pairing guide step 3 title (in-game prompts)"
   },
-  "setupStepOverlayDone": "3. Đã bật thông báo trong game",
+  "setupStepOverlayDone": "3. Đã bật lời nhắc trong game",
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlayOff": "3. Thông báo trong game chưa bật",
+  "setupStepOverlayOff": "3. Lời nhắc trong game chưa bật",
   "@setupStepOverlayOff": {
     "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
-  "overlayPromptTitle": "Bật thông báo trong game",
+  "overlayPromptTitle": "Bật lời nhắc trong game",
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Khi đang thu thập, ứng dụng này hiển thị thông báo như \"đã lấy\" ngay trên game để bạn biết khi nào có thể chuyển sang banner tiếp theo. Nhấn \"Đi tới cài đặt\", tìm ứng dụng này trong danh sách vừa mở và bật lên. Khi bạn quay lại ứng dụng này, quá trình sẽ tiếp tục.",
+  "overlayPromptBody": "Khi đang bắt dữ liệu, ứng dụng này hiển thị lời nhắc như \"đã lấy\" ngay trên game để bạn biết khi nào có thể chuyển sang banner tiếp theo. Nhấn \"Đi tới cài đặt\", tìm ứng dụng này trong danh sách vừa mở và bật lên. Khi bạn quay lại ứng dụng này, quá trình sẽ tiếp tục.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1274,7 +1275,7 @@
   "@overlayPromptSkip": {
     "description": "Button that skips turning on in-game prompts"
   },
-  "settingsOverlay": "Thông báo trong game",
+  "settingsOverlay": "Lời nhắc trong game",
   "@settingsOverlay": {
     "description": "Settings row label: in-game prompts"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Từ giờ, Cập nhật sẽ tự động đọc log. Không cần thiết lập thêm.",
+  "setupDoneBody": "Từ giờ, khi nhấn “Cập nhật”, ứng dụng sẽ tự động bắt dữ liệu. Không cần thiết lập thêm.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1473,15 +1474,15 @@
   "dialogOpenTitle": "Mở",
   "actionSave": "Lưu",
   "settingsLogsShare": "Chia sẻ log",
-  "proxyResidueTitle": "Lần chặn bắt gần nhất chưa kết thúc đúng cách",
-  "proxyResidueBody": "Cài đặt proxy của điện thoại chưa được khôi phục nên các ứng dụng khác có thể không kết nối được. Nhấn «Khôi phục» sẽ dùng root hoặc gỡ lỗi không dây để đổi về giá trị ban đầu.",
+  "proxyResidueTitle": "Lần bắt dữ liệu gần nhất chưa kết thúc đúng cách",
+  "proxyResidueBody": "Cài đặt proxy của điện thoại chưa được khôi phục nên các ứng dụng khác có thể không kết nối được. Nhấn “Khôi phục” sẽ dùng root hoặc gỡ lỗi qua Wi‑Fi để đổi về giá trị ban đầu.",
   "proxyResidueRestore": "Khôi phục",
   "proxyResidueLater": "Để sau",
-  "proxyResidueFailed": "Không thể khôi phục. Hãy bật gỡ lỗi không dây hoặc cho phép ứng dụng này dùng quyền root rồi thử lại.",
-  "proxyResidueRestoredNotice": "Lần chặn bắt gần nhất chưa kết thúc đúng cách nên cài đặt proxy đã được đưa về giá trị ban đầu.",
-  "captureNotifyChannel": "Thu thập",
-  "captureNotifyProgress": "Đang thu thập… đã lấy {obtained}/{needed} banner",
-  "captureNotifyHint": "Sau khi chuyển sang từng banner, hãy đợi thông báo \"đã lấy\" rồi mới chuyển sang banner tiếp theo",
+  "proxyResidueFailed": "Không thể khôi phục. Hãy bật gỡ lỗi qua Wi‑Fi hoặc cho phép ứng dụng này dùng quyền root rồi thử lại.",
+  "proxyResidueRestoredNotice": "Lần bắt dữ liệu gần nhất chưa kết thúc đúng cách nên cài đặt proxy đã được đưa về giá trị ban đầu.",
+  "captureNotifyChannel": "Bắt dữ liệu",
+  "captureNotifyProgress": "Đang bắt dữ liệu… đã lấy {obtained}/{needed} banner",
+  "captureNotifyHint": "Sau khi chuyển sang từng banner, hãy đợi lời nhắc \"đã lấy\" rồi mới chuyển sang banner tiếp theo",
   "captureNotifyAllTitle": "Đã lấy tất cả banner",
   "captureNotifyAllBody": "Vui lòng quay lại ứng dụng",
   "capturePoolRead": "Đã lấy: {pool}. Bạn có thể chuyển sang banner tiếp theo",
@@ -1489,17 +1490,17 @@
   "capturePoolReading": "Đang đọc… vui lòng chưa chuyển banner",
   "progressCheckingLogAccess": "Đang chuẩn bị bắt dữ liệu...",
   "progressLogUnavailableTitle": "Không thể bắt dữ liệu tự động",
-  "progressOpenGameHintAndroid": "Hãy mở Revelation Records trong Silver Palace rồi lần lượt chuyển từng banner trong danh sách “Revelation Type”. Sau mỗi lần chuyển, hãy đợi thông báo “đã lấy” hoặc điện thoại rung nhẹ rồi mới chuyển sang banner tiếp theo.",
+  "progressOpenGameHintAndroid": "Hãy mở Revelation Records trong Silver Palace rồi lần lượt chuyển từng banner trong danh sách “Revelation Type”. Sau mỗi lần chuyển, hãy đợi lời nhắc “đã lấy” hoặc điện thoại rung nhẹ rồi mới chuyển sang banner tiếp theo.",
   "progressCaptureNormalPageNote": "Game sẽ hiện “Trang web hiện không khả dụng”. Điều này là bình thường. Vui lòng không tắt thông báo của ứng dụng này cho đến khi bắt xong.",
   "progressCredentialReady": "Đã lấy liên kết của các banner. Đang chuẩn bị tải các bản ghi...",
-  "progressLogConnectionLost": "Mất kết nối với gỡ lỗi không dây, đang kết nối lại... Nếu không khôi phục được, hãy kiểm tra kết nối Wi‑Fi.",
+  "progressLogConnectionLost": "Mất kết nối với gỡ lỗi qua Wi‑Fi, đang kết nối lại... Nếu không khôi phục được, hãy kiểm tra kết nối Wi‑Fi.",
   "progressRestorePendingTitle": "Proxy của điện thoại chưa được khôi phục",
-  "progressRestorePendingBody": "Quá trình bắt dữ liệu đã kết thúc nhưng không thể đặt lại cài đặt proxy của điện thoại về giá trị ban đầu. Mạng vẫn đang đi qua ứng dụng này: các ứng dụng khác vẫn có thể online.\n\nHãy đảm bảo gỡ lỗi không dây vẫn đang bật (hoặc quyền root vẫn còn hiệu lực), rồi nhấn “Thử khôi phục lại”. Nếu vẫn không được, hãy nhấn “Đóng”: ứng dụng sẽ thử lại khi thoát và kiểm tra lại vào lần mở tiếp theo.",
+  "progressRestorePendingBody": "Quá trình bắt dữ liệu đã kết thúc nhưng không thể đặt lại cài đặt proxy của điện thoại về giá trị ban đầu. Mạng vẫn đang đi qua ứng dụng này: các ứng dụng khác vẫn có thể online.\n\nHãy đảm bảo gỡ lỗi qua Wi‑Fi vẫn đang bật (hoặc quyền root vẫn còn hiệu lực), rồi nhấn “Thử khôi phục lại”. Nếu vẫn không được, hãy nhấn “Đóng”: ứng dụng sẽ thử lại khi thoát và kiểm tra lại vào lần mở tiếp theo.",
   "progressRestoreRetry": "Thử khôi phục lại",
-  "progressRestoreRetryFailed": "Vẫn chưa khôi phục được. Hãy đảm bảo gỡ lỗi không dây vẫn đang bật (hoặc quyền root vẫn còn hiệu lực) rồi thử lại, hoặc nhấn “Đóng”.",
+  "progressRestoreRetryFailed": "Vẫn chưa khôi phục được. Hãy đảm bảo gỡ lỗi qua Wi‑Fi vẫn đang bật (hoặc quyền root vẫn còn hiệu lực) rồi thử lại, hoặc nhấn “Đóng”.",
   "logUnavailableNotPaired": "Chưa thiết lập bắt dữ liệu tự động. Sau khi thiết lập một lần, mỗi lần cập nhật sẽ tự động bắt dữ liệu.",
-  "logUnavailableNoWifi": "Gỡ lỗi không dây chỉ dùng được khi có Wi‑Fi. Ứng dụng sẽ tự động tiếp tục khi bạn kết nối Wi‑Fi.",
-  "logUnavailableAdbFailed": "Không thể kết nối với gỡ lỗi không dây. Có thể ghép nối đã hết hạn; hãy ghép nối lại.",
+  "logUnavailableNoWifi": "Gỡ lỗi qua Wi‑Fi chỉ dùng được khi có Wi‑Fi. Ứng dụng sẽ tự động tiếp tục khi bạn kết nối Wi‑Fi.",
+  "logUnavailableAdbFailed": "Không thể kết nối với gỡ lỗi qua Wi‑Fi. Có thể ghép nối đã hết hạn; hãy ghép nối lại.",
   "logUnavailableUnsupported": "Thiết bị này không thể tự động bắt Revelation Records (cần Android 11 trở lên, hoặc Android 8 trở lên đã root). Hãy bắt dữ liệu trên bản máy tính rồi xem các bản ghi trên điện thoại qua đồng bộ đám mây.",
   "logUnavailableGameNotInstalled": "Không tìm thấy Silver Palace trên thiết bị này. Sau khi cài đặt, hãy quay lại đây và ứng dụng sẽ tự động phát hiện.",
   "logRootDeniedHint": "Đã phát hiện root nhưng ứng dụng này chưa được cấp quyền root. Để bắt dữ liệu bằng root, hãy cho phép ứng dụng trong trình quản lý root (ví dụ danh sách Superuser của Magisk) rồi quay lại; ứng dụng sẽ tự động thử lại.",

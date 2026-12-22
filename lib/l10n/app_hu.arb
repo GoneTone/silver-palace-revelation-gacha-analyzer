@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "A rögzítéshez főtanúsítvány szükséges. Próbálja újra, és a Windows kérdésénél válassza az „Igen” lehetőséget.",
   "errorCaptureProxy": "Nem sikerült beállítani a rendszerproxyt. A részletekért exportálja a naplókat.",
   "errorCaptureStart": "Nem sikerült elindítani a rögzítést. A részletekért exportálja a naplókat.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Frissítés\" to try again.",
+  "errorCaptureInterrupted": "A rögzítés váratlanul megszakadt. Az újrapróbálkozáshoz nyomja meg a „Frissítés” gombot.",
   "pageOverviewTitle": "Áttekintés (minden banner)",
   "pageOverviewGachaSection": "Revelation áttekintése",
   "pageBannerRecordList": "Rekordlista",
@@ -340,7 +340,7 @@
   "settingsLanguage": "Nyelv",
   "settingsLocaleSystem": "Rendszerbeállítás követése",
   "settingsDataLanguage": "Adatok nyelve",
-  "settingsDataLanguageDesc": "Egységesíti az Revelation-előzmények megjelenítési nyelvét, az alkalmazás felületének nyelvétől függetlenül. Beállítás után frissítéskor vagy importáláskor az adatok erre a nyelvre lesznek átalakítva.",
+  "settingsDataLanguageDesc": "Egységesíti a Revelation-előzmények megjelenítési nyelvét, az alkalmazás felületének nyelvétől függetlenül. Beállítás után frissítéskor vagy importáláskor az adatok erre a nyelvre lesznek átalakítva.",
   "settingsDataLanguageUnset": "Nincs beállítva (nincs átalakítás)",
   "settingsDataLanguageUnify": "Adatok nyelvének átalakítása most",
   "settingsDataLanguageUnifying": "Átalakítás...",
@@ -359,9 +359,10 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Az átalakítás sikertelen; az adatok nem változtak. Ellenőrizze a kapcsolatot, és próbálja újra.",
+  "settingsDataLanguageUnifyPartialFailed": "Fiókok, amelyek átalakítása sikertelen: {failed}. Az adataik nem változtak. Ellenőrizze a kapcsolatot, és próbálja újra.",
   "settingsDataManagement": "Adatkezelés",
   "settingsCloudSync": "Felhőszinkronizálás",
-  "cloudSyncIntro": "Kapcsolja össze Google-fiókját, hogy az Revelation-rekordokról automatikusan biztonsági mentés készüljön a Google Drive-ra, és több eszköz is szinkronban maradjon.",
+  "cloudSyncIntro": "Kapcsolja össze Google-fiókját, hogy a Revelation-rekordokról automatikusan biztonsági mentés készüljön a Google Drive-ra, és több eszköz is szinkronban maradjon.",
   "cloudSyncUnconfigured": "Ebben a buildben nincsenek beállítva Google OAuth hitelesítő adatok; a felhőszinkronizálás nem érhető el.",
   "cloudSyncLink": "Google-fiók összekapcsolása",
   "cloudSyncAwaitingConsent": "Megnyílt a böngésző. Fejezze be az engedélyezést a böngészőben...",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Ez törli a tárgyképek teljes helyi gyorsítótárát, és újra letölti a karakterikonokat. A részletképek a tárgy részleteinek következő megnyitásakor töltődnek le. A tárgyak számától függően ez néhány percig tarthat, és jelentős adatforgalommal járhat.",
+  "confirmRefetchItemImagesBody": "Ez törli a tárgyképek teljes helyi gyorsítótárát, és újra letölti a tárgyak ikonjait. A részletképek a tárgy részleteinek következő megnyitásakor töltődnek le. A tárgyak számától függően ez néhány percig tarthat, és adatforgalommal járhat.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1186,7 +1187,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• A rögzítés idejére ideiglenesen proxyt állít be a telefonon; csak a(z) Revelation Records oldalra irányuló kapcsolatokat blokkolja, minden mást a szokásos módon továbbít, és semmit nem fejt vissza\n• A rögzítés végén azonnal visszaállítja a proxyt és bontja a kapcsolatot, és kikapcsolja a vezeték nélküli hibakeresést, ha azt ez az alkalmazás kapcsolta be\n• Engedélyt ad magának a vezeték nélküli hibakeresés be- és kikapcsolására, így nem kell újra beállítania\n• Ezt bármikor visszavonhatja a Beállításokban",
+  "setupWhatBody": "• A rögzítés idejére ideiglenesen proxyt állít be a telefonon; csak a Revelation Records oldalra irányuló kapcsolatokat blokkolja, minden mást a szokásos módon továbbít, és semmit nem fejt vissza\n• A rögzítés végén azonnal visszaállítja a proxyt és bontja a kapcsolatot, és kikapcsolja a vezeték nélküli hibakeresést, ha azt ez az alkalmazás kapcsolta be\n• Engedélyt ad magának a vezeték nélküli hibakeresés be- és kikapcsolására, így nem kell újra beállítania\n• Ezt bármikor visszavonhatja a Beállításokban",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Mostantól a Frissítés automatikusan beolvassa a naplót. Nincs szükség további beállításra.",
+  "setupDoneBody": "Mostantól a „Frissítés” automatikusan rögzít. Nincs szükség további beállításra.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1474,7 +1475,7 @@
   "actionSave": "Mentés",
   "settingsLogsShare": "Naplók megosztása",
   "proxyResidueTitle": "Az utolsó rögzítés nem fejeződött be megfelelően",
-  "proxyResidueBody": "A telefon proxybeállítása nem lett visszaállítva, ezért más alkalmazások nem biztos, hogy kapcsolódni tudnak. A „Visszaállítás” rootal vagy vezeték nélküli hibakereséssel az eredeti értékre állítja vissza.",
+  "proxyResidueBody": "A telefon proxybeállítása nem lett visszaállítva, ezért más alkalmazások nem biztos, hogy kapcsolódni tudnak. A „Visszaállítás” roottal vagy vezeték nélküli hibakereséssel az eredeti értékre állítja vissza.",
   "proxyResidueRestore": "Visszaállítás",
   "proxyResidueLater": "Később",
   "proxyResidueFailed": "A visszaállítás nem sikerült. Kapcsold be a vezeték nélküli hibakeresést, vagy engedélyezd ennek az alkalmazásnak a root-hozzáférést, majd próbáld újra.",
@@ -1490,7 +1491,7 @@
   "progressCheckingLogAccess": "Rögzítés előkészítése...",
   "progressLogUnavailableTitle": "Az automatikus rögzítés nem lehetséges",
   "progressOpenGameHintAndroid": "Nyisd meg a Silver Palace játékban a Revelation Records oldalt, és a „Revelation Type” legördülő menüben egyenként válts át minden bannerre. Minden váltás után várd meg a „megszerezve” jelzést vagy egy rövid rezgést, mielőtt a következőre váltasz.",
-  "progressCaptureNormalPageNote": "A játék a „A weboldal nem érhető el” üzenetet jeleníti meg. Ez normális. Ne zárd be az alkalmazás értesítését, amíg a rögzítés be nem fejeződik.",
+  "progressCaptureNormalPageNote": "A játék az „A weboldal nem érhető el” üzenetet jeleníti meg. Ez normális. Ne zárd be az alkalmazás értesítését, amíg a rögzítés be nem fejeződik.",
   "progressCredentialReady": "A bannerek hivatkozásai megvannak. Előkészítjük a rekordok lekérését...",
   "progressLogConnectionLost": "A vezeték nélküli hibakeresés kapcsolata megszakadt, újracsatlakozás... Ha nem áll helyre, ellenőrizd a Wi‑Fi-kapcsolatot.",
   "progressRestorePendingTitle": "A telefon proxybeállítása nincs visszaállítva",
@@ -1500,8 +1501,8 @@
   "logUnavailableNotPaired": "Az automatikus rögzítés még nincs beállítva. Egyszeri beállítás után minden frissítésnél automatikusan rögzít.",
   "logUnavailableNoWifi": "A vezeték nélküli hibakeresés csak Wi‑Fi-n működik. Az alkalmazás automatikusan folytatja, amint csatlakozol a Wi‑Fi-hez.",
   "logUnavailableAdbFailed": "Nem sikerült csatlakozni a vezeték nélküli hibakereséshez. A párosítás lejárhatott; párosíts újra.",
-  "logUnavailableUnsupported": "Ez az eszköz nem tudja automatikusan rögzíteni a Revelation Records adatait (Android 11 vagy újabb, illetve Android 8 vagy újabb root-tal szükséges). Rögzíts az asztali verzióban, majd a felhőszinkronizáláson át nézd meg a rekordokat a telefonodon.",
-  "logUnavailableGameNotInstalled": "A(z) Silver Palace nincs telepítve ezen az eszközön. A telepítés után térj vissza ide, automatikusan felismerjük.",
+  "logUnavailableUnsupported": "Ez az eszköz nem tudja automatikusan rögzíteni a Revelation Records adatait (Android 11 vagy újabb, illetve Android 8 vagy újabb roottal szükséges). Rögzíts az asztali verzióban, majd a felhőszinkronizáláson át nézd meg a rekordokat a telefonodon.",
+  "logUnavailableGameNotInstalled": "A Silver Palace nincs telepítve ezen az eszközön. A telepítés után térj vissza ide, automatikusan felismerjük.",
   "logRootDeniedHint": "Root észlelve, de az alkalmazás nem kapott root-hozzáférést. A root használatához engedélyezd az alkalmazást a root-kezelőben (például a Magisk Superuser listájában), majd térj vissza; az alkalmazás automatikusan újrapróbálkozik.",
   "actionOpenGame": "Silver Palace megnyitása",
   "actionSetupLogAccess": "Automatikus rögzítés beállítása",

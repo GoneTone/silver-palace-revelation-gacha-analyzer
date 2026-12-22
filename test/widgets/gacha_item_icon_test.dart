@@ -86,7 +86,6 @@ void main() {
             resourceId: resourceIdForItem(111),
             iconUrl: 'https://x/icon.png',
             noImage: false,
-            permanentNoImage: false,
           );
     });
     await tester.pumpWidget(
@@ -104,7 +103,6 @@ void main() {
             resourceId: resourceIdForItem(111),
             iconUrl: iconUrl,
             noImage: false,
-            permanentNoImage: false,
           );
       final cacheFile = itemIconCacheFile(
         baseDir: tempDir,
@@ -138,7 +136,6 @@ void main() {
             resourceId: resourceIdForItem(111),
             iconUrl: iconUrl,
             noImage: false,
-            permanentNoImage: false,
           );
       iconFile = itemIconCacheFile(
         baseDir: tempDir,
@@ -174,7 +171,6 @@ void main() {
             resourceId: resourceIdForItem(111),
             iconUrl: 'https://x/icon.png',
             noImage: false,
-            permanentNoImage: false,
           );
 
       final recorder = ui.PictureRecorder();

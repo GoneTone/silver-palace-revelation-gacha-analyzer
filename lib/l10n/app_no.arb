@@ -312,14 +312,14 @@
       }
     }
   },
-  "errorGachaFailed": "Kunne fortsatt ikke hente historikken etter ny henting. Serveren kan være midlertidig utilgjengelig – prøv igjen senere.",
+  "errorGachaFailed": "Kunne fortsatt ikke hente historikken etter ny registrering. Serveren kan være midlertidig utilgjengelig – prøv igjen senere.",
   "errorNoRecords": "Denne kontoen har ingen Revelation-historikk ennå",
   "errorNetwork": "Nettverkstilkoblingen mislyktes. Sjekk tilkoblingen og prøv igjen.",
   "errorUnexpected": "Det oppstod en uventet feil. Prøv igjen senere.",
-  "errorCaptureCertInstall": "Et rotsertifikat kreves for å fange opp. Prøv igjen, og velg «Ja» i Windows-dialogen.",
+  "errorCaptureCertInstall": "Et rotsertifikat kreves for registreringen. Prøv igjen, og velg «Ja» i Windows-dialogen.",
   "errorCaptureProxy": "Kunne ikke angi systemproxyen. Eksporter loggene for detaljer.",
-  "errorCaptureStart": "Kunne ikke starte oppfangingen. Eksporter loggene for detaljer.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Oppdater\" to try again.",
+  "errorCaptureStart": "Kunne ikke starte registreringen. Eksporter loggene for detaljer.",
+  "errorCaptureInterrupted": "Registreringen stoppet uventet. Trykk på «Oppdater» for å prøve igjen.",
   "pageOverviewTitle": "Oversikt (alle bannere)",
   "pageOverviewGachaSection": "Revelation-oversikt",
   "pageBannerRecordList": "Historikk",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Konverteringen mislyktes. Dataene er uendret. Sjekk tilkoblingen og prøv igjen.",
+  "settingsDataLanguageUnifyPartialFailed": "Kontoer som ikke kunne konverteres: {failed}. Dataene deres er uendret. Sjekk tilkoblingen og prøv igjen.",
   "settingsDataManagement": "Databehandling",
   "settingsCloudSync": "Skysynkronisering",
   "cloudSyncIntro": "Koble til Google-kontoen din for å sikkerhetskopiere Revelation-historikken automatisk til Google Drive og holde flere enheter synkronisert.",
@@ -489,7 +490,7 @@
       }
     }
   },
-  "pityDistance": "{n} trekk til garantert",
+  "pityDistance": "{n} trekk til garanti",
   "@pityDistance": {
     "placeholders": {
       "n": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Dette tømmer hele den lokale bildebufferen for gjenstander og laster ned figurikonene på nytt. Detaljbilder lastes ned ved behov neste gang du åpner gjenstandsdetaljene. Avhengig av antall gjenstander kan dette ta noen minutter og bruke en del data.",
+  "confirmRefetchItemImagesBody": "Dette tømmer hele den lokale bildebufferen for gjenstander og laster ned gjenstandsikonene på nytt. Detaljbilder lastes ned ved behov neste gang du åpner gjenstandsdetaljene. Avhengig av antall gjenstander kan dette ta noen minutter og bruke en del data.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1170,7 +1171,7 @@
   "@actionOpenWirelessDebugging": {
     "description": "Button that opens the system Wireless debugging settings page"
   },
-  "setupTitle": "Automatisk fangst",
+  "setupTitle": "Automatisk registrering",
   "@setupTitle": {
     "description": "App bar title of the auto capture setup disclosure page"
   },
@@ -1186,7 +1187,7 @@
   "@setupWhatTitle": {
     "description": "Disclosure page card title"
   },
-  "setupWhatBody": "• Setter midlertidig opp en proxy på telefonen under fangst; bare tilkoblinger til Revelation Records-siden blokkeres, alt annet videresendes som vanlig, og ingenting dekrypteres\n• Gjenoppretter proxyen og kobler fra så snart fangsten er ferdig, og slår av trådløs feilsøking hvis det var denne appen som slo den på\n• Gir seg selv tillatelse til å slå trådløs feilsøking av og på, så du slipper å konfigurere det på nytt\n• Du kan fjerne dette når som helst i Innstillinger",
+  "setupWhatBody": "• Setter midlertidig opp en proxy på telefonen under registrering; bare tilkoblinger til Revelation Records-siden blokkeres, alt annet videresendes som vanlig, og ingenting dekrypteres\n• Gjenoppretter proxyen og kobler fra så snart registreringen er ferdig, og slår av trådløs feilsøking hvis det var denne appen som slo den på\n• Gir seg selv tillatelse til å slå trådløs feilsøking av og på, så du slipper å konfigurere det på nytt\n• Du kan fjerne dette når som helst i Innstillinger",
   "@setupWhatBody": {
     "description": "Disclosure page bullet list. Keep the line breaks."
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Fra nå av leser Oppdater loggen automatisk. Du trenger ikke å konfigurere noe mer.",
+  "setupDoneBody": "Fra nå av skjer registreringen automatisk når du trykker på Oppdater. Du trenger ikke å konfigurere noe mer.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1377,11 +1378,11 @@
   "@setupDoneReturning": {
     "description": "Shown just before returning and starting the update"
   },
-  "settingsLogAccess": "Automatisk fangst",
+  "settingsLogAccess": "Automatisk registrering",
   "@settingsLogAccess": {
     "description": "Settings section title (Android only) for how the app captures the Revelation Records page URL"
   },
-  "settingsLogAccessMethod": "Fangstmetode",
+  "settingsLogAccessMethod": "Registreringsmetode",
   "@settingsLogAccessMethod": {
     "description": "Settings row label: the current log access method"
   },
@@ -1425,7 +1426,7 @@
   "@settingsUnpairConfirmTitle": {
     "description": "Confirm dialog title for removing the pairing"
   },
-  "settingsUnpairConfirmBody": "Dette sletter appens tilkoblingsnøkkel og fjerner appens tillatelse til å slå trådløs feilsøking av og på. Du må koble sammen på nytt for å bruke trådløs feilsøking senere.",
+  "settingsUnpairConfirmBody": "Dette sletter appens sammenkoblingsnøkkel og fjerner appens tillatelse til å slå trådløs feilsøking av og på. Du må koble sammen på nytt for å bruke trådløs feilsøking senere.",
   "@settingsUnpairConfirmBody": {
     "description": "Confirm dialog body for removing the pairing"
   },
@@ -1449,7 +1450,7 @@
   "@settingsUnpairUnreachableRevokeHint": {
     "description": "Second paragraph: the app does not use the remaining permission while unpaired and how to revoke it completely"
   },
-  "settingsUnpairLeftover": "Systemets liste Trådløs feilsøking → Sammenkoblede enheter viser fortsatt «{name}». Den kan ikke lenger koble til, så du kan la den stå; trykk på den og slett den hvis du vil fjerne den.",
+  "settingsUnpairLeftover": "Systemets liste Trådløs feilsøking → Tilkoblede enheter viser fortsatt «{name}». Den kan ikke lenger koble til, så du kan la den stå; trykk på den og slett den hvis du vil fjerne den.",
   "@settingsUnpairLeftover": {
     "description": "Explains that the system Wireless debugging paired devices list still shows this app's entry ({name}) and how to delete it",
     "placeholders": {
@@ -1458,7 +1459,7 @@
       }
     }
   },
-  "settingsUnpairLeftoverAlso": "Systemets liste Trådløs feilsøking → Sammenkoblede enheter viser også fortsatt «{name}»; trykk på den for å slette den.",
+  "settingsUnpairLeftoverAlso": "Systemets liste Trådløs feilsøking → Tilkoblede enheter viser også fortsatt «{name}»; trykk på den for å slette den.",
   "@settingsUnpairLeftoverAlso": {
     "description": "Same as settingsUnpairLeftover but shorter, used after the unreachable paragraphs",
     "placeholders": {
@@ -1473,33 +1474,33 @@
   "dialogOpenTitle": "Åpne",
   "actionSave": "Lagre",
   "settingsLogsShare": "Del logger",
-  "proxyResidueTitle": "Forrige opptak ble ikke avsluttet riktig",
+  "proxyResidueTitle": "Forrige registrering ble ikke avsluttet riktig",
   "proxyResidueBody": "Telefonens proxy-innstilling er ikke gjenopprettet, så andre apper kan miste tilkoblingen. «Gjenopprett» setter den tilbake til opprinnelig verdi via root eller trådløs feilsøking.",
   "proxyResidueRestore": "Gjenopprett",
   "proxyResidueLater": "Senere",
   "proxyResidueFailed": "Kunne ikke gjenopprette. Slå på trådløs feilsøking, eller gi denne appen root-tilgang, og prøv igjen.",
-  "proxyResidueRestoredNotice": "Forrige opptak ble ikke avsluttet riktig, så proxyinnstillingen er satt tilbake til den opprinnelige verdien.",
-  "captureNotifyChannel": "Opptak",
-  "captureNotifyProgress": "Tar opp… {obtained}/{needed} puljer hentet",
+  "proxyResidueRestoredNotice": "Forrige registrering ble ikke avsluttet riktig, så proxyinnstillingen er satt tilbake til den opprinnelige verdien.",
+  "captureNotifyChannel": "Registrering",
+  "captureNotifyProgress": "Registrerer… {obtained}/{needed} puljer hentet",
   "captureNotifyHint": "Etter at du har byttet til hver pulje, vent på meldingen \"hentet\" før du bytter til neste",
   "captureNotifyAllTitle": "Alle puljer hentet",
   "captureNotifyAllBody": "Gå tilbake til appen",
   "capturePoolRead": "Hentet: {pool}. Du kan bytte til neste",
   "capturePoolReadAll": "Alle puljer hentet. Gå tilbake til appen",
-  "capturePoolReading": "Leser… ikke bytt banner ennå",
-  "progressCheckingLogAccess": "Gjør klar registrering...",
+  "capturePoolReading": "Leser… ikke bytt pulje ennå",
+  "progressCheckingLogAccess": "Gjør klar til registrering...",
   "progressLogUnavailableTitle": "Kan ikke registrere automatisk",
   "progressOpenGameHintAndroid": "Åpne Revelation Records i Silver Palace, og bytt gjennom hver pulje i nedtrekksmenyen «Revelation Type» én om gangen. Etter hvert bytte venter du på meldingen «hentet» eller en kort vibrasjon før du bytter til neste.",
   "progressCaptureNormalPageNote": "Spillet viser «Nettsiden er ikke tilgjengelig». Det er normalt. Ikke lukk denne appens varsel før registreringen er ferdig.",
-  "progressCredentialReady": "Lenkene til pulene er hentet. Gjør klar til å hente oppføringer...",
+  "progressCredentialReady": "Lenkene til puljene er hentet. Gjør klar til å hente oppføringer...",
   "progressLogConnectionLost": "Forbindelsen til trådløs feilsøking ble brutt, kobler til på nytt... Hvis den ikke kommer tilbake, sjekk Wi‑Fi-tilkoblingen.",
   "progressRestorePendingTitle": "Telefonens proxy er ikke gjenopprettet",
   "progressRestorePendingBody": "Registreringen er ferdig, men telefonens proxyinnstilling kunne ikke settes tilbake. Nettverket går fortsatt gjennom denne appen: andre apper kan fortsatt være pålogget.\n\nSørg for at trådløs feilsøking fortsatt er på (eller at root-tilgang fortsatt er gitt), og trykk deretter «Prøv gjenoppretting på nytt». Hvis det fortsatt ikke fungerer, trykker du «Lukk»: appen prøver igjen når den avsluttes, og sjekker på nytt neste gang du åpner den.",
   "progressRestoreRetry": "Prøv gjenoppretting på nytt",
   "progressRestoreRetryFailed": "Klarte fortsatt ikke å gjenopprette. Sørg for at trådløs feilsøking fortsatt er på (eller at root-tilgangen fortsatt er gitt), og prøv igjen, eller trykk «Lukk».",
-  "logUnavailableNotPaired": "Automatisk registrering er ikke satt opp ennå. Etter et engangsoppsett registreres hver oppdatering automatisk.",
+  "logUnavailableNotPaired": "Automatisk registrering er ikke satt opp ennå. Etter et engangsoppsett skjer registreringen automatisk ved hver oppdatering.",
   "logUnavailableNoWifi": "Trådløs feilsøking fungerer bare på Wi‑Fi. Appen fortsetter automatisk når du er koblet til Wi‑Fi.",
-  "logUnavailableAdbFailed": "Kunne ikke koble til trådløs feilsøking. Paringen kan ha utløpt; par på nytt.",
+  "logUnavailableAdbFailed": "Kunne ikke koble til trådløs feilsøking. Sammenkoblingen kan ha utløpt; koble sammen på nytt.",
   "logUnavailableUnsupported": "Denne enheten kan ikke registrere Revelation Records automatisk (krever Android 11 eller nyere, eller Android 8 eller nyere med root). Registrer i datamaskinversjonen, og se oppføringene på telefonen via skysynkronisering.",
   "logUnavailableGameNotInstalled": "Silver Palace er ikke installert på denne enheten. Når det er installert, kom tilbake hit, så oppdages det automatisk.",
   "logRootDeniedHint": "Root ble funnet, men denne appen har ikke fått root-tilgang. For å registrere med root må du tillate appen i root-behandleren din (for eksempel Magisks Superuser-liste) og komme tilbake; appen prøver automatisk igjen.",

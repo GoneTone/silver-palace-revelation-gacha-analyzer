@@ -275,7 +275,7 @@ git commit -m "docs(code): replace Wuthering Waves wording in comments"
 
 - [ ] **Step 1: 產生圖示主檔**
 
-用 Python（Pillow，`python -I`）讀 `C:\Users\p2902\.t3\userdata\attachments\e3ac8c0e-e33f-4393-8918-ac7ae8f4c9b7-74f30b32-2ad9-40ae-a8a0-7042438cdb34.jpg`：取四邊中段（例如距邊 40 px 的帶狀區）的平均色當底色（約 `#10182B`），把四角圓角外的白色區（從四個角落 flood fill 接近白色的像素）填成底色，LANCZOS 縮成 1024×1024，存成 RGB PNG 覆蓋 `tool/app_icon_source.png`。腳本放 scratchpad，不進 repo。
+用 Python（Pillow，`python -I`）讀 `C:\Users\<使用者>\.t3\userdata\attachments\e3ac8c0e-e33f-4393-8918-ac7ae8f4c9b7-74f30b32-2ad9-40ae-a8a0-7042438cdb34.jpg`：取四邊中段（例如距邊 40 px 的帶狀區）的平均色當底色（約 `#10182B`），把四角圓角外的白色區（從四個角落 flood fill 接近白色的像素）填成底色，LANCZOS 縮成 1024×1024，存成 RGB PNG 覆蓋 `tool/app_icon_source.png`。腳本放 scratchpad，不進 repo。
 Expected: 四個角落像素與底色相差在 8 以內，沒有 alpha 通道。
 
 - [ ] **Step 2: 產生各尺寸圖示**

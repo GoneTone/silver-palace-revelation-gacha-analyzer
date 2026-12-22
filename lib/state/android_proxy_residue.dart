@@ -116,6 +116,7 @@ Future<bool> restoreProxyResidueWithShell(
         .resolve(
           preferred: ref.read(settingsProvider).logAccessMethod,
           forceDisableAfterUse: forceDisableAfterUse,
+          requireGame: false,
         );
     if (outcome is! LogAccessReady) {
       _log.warning(

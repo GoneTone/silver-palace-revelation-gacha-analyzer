@@ -32,6 +32,9 @@ class _Repo extends GachaRepository {
   /// cancelCapture 被呼叫的次數。
   int cancels = 0;
 
+  /// cancelCapture 之後的進度（第一輪抓過資料時會是 [UpdateCompleted]）。
+  UpdateProgress? progressAfterCancel;
+
   /// retryRestore 被呼叫的次數。
   int restoreRetries = 0;
 
@@ -72,7 +75,7 @@ class _Repo extends GachaRepository {
   @override
   Future<void> cancelCapture() async {
     cancels++;
-    state = const GachaState(isBootstrapping: false);
+    state = GachaState(progress: progressAfterCancel, isBootstrapping: false);
   }
 }
 
@@ -462,6 +465,28 @@ void main() {
       expect(find.byType(LogAccessSetupPage), findsOneWidget);
     });
   }
+
+  testWidgets('opens the setup page even if the cancelled update completed', (
+    tester,
+  ) async {
+    final l = await pump(
+      tester,
+      const WaitingForCapture(
+        neededPools: _pools,
+        logAccessUnavailable: LogAccessUnavailable.notPaired,
+      ),
+    );
+    repo.progressAfterCancel = UpdateCompleted(
+      totalNewRecords: 3,
+      failedBanners: const [],
+      updatedAt: DateTime(2026),
+      itemImagesDownloaded: 0,
+    );
+    await tester.tap(find.text(l.actionSetupLogAccess));
+    await tester.pumpAndSettle();
+    expect(find.byType(LogAccessSetupPage), findsOneWidget);
+    expect(find.text(l.progressDoneSummary(3)), findsNothing);
+  });
 
   testWidgets('wireless debugging off offers to open it', (tester) async {
     final l = await pump(

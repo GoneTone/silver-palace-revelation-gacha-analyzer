@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Pentru captură este necesar un certificat rădăcină. Încercați din nou și alegeți „Da” în fereastra Windows.",
   "errorCaptureProxy": "Proxy-ul de sistem nu a putut fi setat. Exportați jurnalele pentru detalii.",
   "errorCaptureStart": "Captura nu a putut fi pornită. Exportați jurnalele pentru detalii.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Actualizează\" to try again.",
+  "errorCaptureInterrupted": "Captura s-a oprit neașteptat. Apăsați „Actualizează” pentru a încerca din nou.",
   "pageOverviewTitle": "Prezentare generală (toate bannerele)",
   "pageOverviewGachaSection": "Prezentare generală Revelation",
   "pageBannerRecordList": "Lista înregistrărilor",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Conversia a eșuat; datele nu au fost modificate. Verificați conexiunea și încercați din nou.",
+  "settingsDataLanguageUnifyPartialFailed": "Conturi a căror conversie a eșuat: {failed}. Datele lor nu au fost modificate. Verificați conexiunea și încercați din nou.",
   "settingsDataManagement": "Gestionarea datelor",
   "settingsCloudSync": "Sincronizare în cloud",
   "cloudSyncIntro": "Conectați contul Google pentru a face automat backup înregistrărilor de Revelation în Google Drive și a menține mai multe dispozitive sincronizate.",
@@ -462,7 +463,7 @@
   },
   "contributorsTitle": "Contribuitori",
   "contributorsSubtitle": "Mulțumiri speciale următorilor parteneri care au contribuit la dezvoltarea acestui software!",
-  "contributorsProjectLeader": "Moderator de proiect",
+  "contributorsProjectLeader": "Coordonator de proiect",
   "contributorsTesters": "Testeri",
   "contributorsGithubContributors": "Contribuitori GitHub",
   "contributorsTranslationReviewer": "Corectori de traducere",
@@ -530,7 +531,7 @@
   "@pityAverageIntervalAll": {
     "placeholders": { "n": { "type": "String" } }
   },
-  "pitySinceLastAny": "De la ultimul {star} (incl. non-UP): {n}",
+  "pitySinceLastAny": "Trageri de la ultimul {star} (incl. non-UP): {n}",
   "@pitySinceLastAny": {
     "placeholders": { "star": { "type": "String" }, "n": { "type": "int" } }
   },
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Se va șterge tot cache-ul local de imagini ale obiectelor și se vor descărca din nou pictogramele personajelor. Imaginile de detaliu se vor descărca la cerere data viitoare când deschideți detaliile obiectului. În funcție de numărul de obiecte, operațiunea poate consuma câteva minute și date mobile.",
+  "confirmRefetchItemImagesBody": "Se va șterge tot cache-ul local de imagini ale obiectelor și se vor descărca din nou pictogramele obiectelor. Imaginile de detaliu se vor descărca la cerere data viitoare când deschideți detaliile obiectului. În funcție de numărul de obiecte, operațiunea poate dura câteva minute și poate consuma trafic de date.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1246,19 +1247,19 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepOverlay": "3. Activează notificările din joc",
+  "setupStepOverlay": "3. Activează mesajele afișate peste joc",
   "@setupStepOverlay": {
     "description": "Pairing guide step 3 title (in-game prompts)"
   },
-  "setupStepOverlayDone": "3. Notificările din joc sunt activate",
+  "setupStepOverlayDone": "3. Mesajele afișate peste joc sunt activate",
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlayOff": "3. Notificările din joc sunt dezactivate",
+  "setupStepOverlayOff": "3. Mesajele afișate peste joc sunt dezactivate",
   "@setupStepOverlayOff": {
     "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
-  "overlayPromptTitle": "Activează notificările din joc",
+  "overlayPromptTitle": "Activează mesajele afișate peste joc",
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
@@ -1274,7 +1275,7 @@
   "@overlayPromptSkip": {
     "description": "Button that skips turning on in-game prompts"
   },
-  "settingsOverlay": "Notificări din joc",
+  "settingsOverlay": "Mesaje afișate peste joc",
   "@settingsOverlay": {
     "description": "Settings row label: in-game prompts"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "De acum înainte, Actualizează citește automat jurnalul. Nu mai este necesară nicio configurare.",
+  "setupDoneBody": "De acum înainte, „Actualizează” capturează automat. Nu mai este necesară nicio configurare.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1474,10 +1475,10 @@
   "actionSave": "Salvează",
   "settingsLogsShare": "Distribuie jurnalele",
   "proxyResidueTitle": "Ultima captură nu s-a încheiat corect",
-  "proxyResidueBody": "Setarea proxy a telefonului nu a fost restabilită, așa că alte aplicații s-ar putea să nu se conecteze. „Restabilește” o readuce la valoarea inițială prin root sau depanare wireless.",
+  "proxyResidueBody": "Setarea proxy a telefonului nu a fost restabilită, așa că alte aplicații s-ar putea să nu se conecteze. „Restabilește” o readuce la valoarea inițială prin root sau remedierea erorilor wireless.",
   "proxyResidueRestore": "Restabilește",
   "proxyResidueLater": "Mai târziu",
-  "proxyResidueFailed": "Nu s-a putut restabili. Activează depanarea wireless sau permite acestei aplicații acces root, apoi încearcă din nou.",
+  "proxyResidueFailed": "Nu s-a putut restabili. Activează remedierea erorilor wireless sau permite acestei aplicații acces root, apoi încearcă din nou.",
   "proxyResidueRestoredNotice": "Ultima captură nu s-a încheiat corect, așa că setarea proxy a fost readusă la valoarea inițială.",
   "captureNotifyChannel": "Captură",
   "captureNotifyProgress": "Se captează… {obtained}/{needed} bannere obținute",
@@ -1492,14 +1493,14 @@
   "progressOpenGameHintAndroid": "Deschideți Revelation Records în Silver Palace și comutați pe rând fiecare banner din lista „Revelation Type”. După fiecare comutare, așteptați mesajul „obținut” sau o scurtă vibrație înainte de a trece la următorul.",
   "progressCaptureNormalPageNote": "Jocul va afișa „Pagina web nu este disponibilă”. Este normal. Nu închideți notificarea acestei aplicații până când captura nu se termină.",
   "progressCredentialReady": "Linkurile bannerelor au fost obținute. Se pregătește preluarea înregistrărilor...",
-  "progressLogConnectionLost": "Conexiunea la depanarea wireless a fost întreruptă, se reconectează... Dacă nu se restabilește, verificați conexiunea Wi‑Fi.",
+  "progressLogConnectionLost": "Conexiunea la remedierea erorilor wireless a fost întreruptă, se reconectează... Dacă nu se restabilește, verificați conexiunea Wi‑Fi.",
   "progressRestorePendingTitle": "Proxy-ul telefonului nu a fost restaurat",
-  "progressRestorePendingBody": "Captura s-a încheiat, dar setarea proxy a telefonului nu a putut fi readusă la valoarea inițială. Rețeaua trece în continuare prin această aplicație: celelalte aplicații pot rămâne online.\n\nVerificați că depanarea wireless este încă pornită (sau că accesul root este încă acordat), apoi atingeți „Reîncearcă restaurarea”. Dacă tot nu merge, atingeți „Închide”: aplicația va încerca din nou la închidere și va verifica din nou la următoarea deschidere.",
+  "progressRestorePendingBody": "Captura s-a încheiat, dar setarea proxy a telefonului nu a putut fi readusă la valoarea inițială. Rețeaua trece în continuare prin această aplicație: celelalte aplicații pot rămâne online.\n\nVerificați că remedierea erorilor wireless este încă pornită (sau că accesul root este încă acordat), apoi atingeți „Reîncearcă restaurarea”. Dacă tot nu merge, atingeți „Închide”: aplicația va încerca din nou la închidere și va verifica din nou la următoarea deschidere.",
   "progressRestoreRetry": "Reîncearcă restaurarea",
-  "progressRestoreRetryFailed": "Restaurarea tot nu a reușit. Verificați că depanarea wireless este încă pornită (sau că accesul root este încă acordat) și încercați din nou sau atingeți „Închide”.",
-  "logUnavailableNotPaired": "Captura automată nu este încă configurată. După o configurare unică, fiecare actualizare se capturează automat.",
-  "logUnavailableNoWifi": "Depanarea wireless funcționează doar prin Wi‑Fi. Aplicația continuă automat după ce vă conectați la Wi‑Fi.",
-  "logUnavailableAdbFailed": "Nu s-a putut conecta la depanarea wireless. Asocierea poate fi expirată; asociați din nou.",
+  "progressRestoreRetryFailed": "Restaurarea tot nu a reușit. Verificați că remedierea erorilor wireless este încă pornită (sau că accesul root este încă acordat) și încercați din nou sau atingeți „Închide”.",
+  "logUnavailableNotPaired": "Captura automată nu este încă configurată. După o configurare unică, captura se face automat la fiecare actualizare.",
+  "logUnavailableNoWifi": "Remedierea erorilor wireless funcționează doar prin Wi‑Fi. Aplicația continuă automat după ce vă conectați la Wi‑Fi.",
+  "logUnavailableAdbFailed": "Nu s-a putut conecta la remedierea erorilor wireless. Asocierea poate fi expirată; asociați din nou.",
   "logUnavailableUnsupported": "Acest dispozitiv nu poate captura automat Revelation Records (necesită Android 11 sau mai nou, ori Android 8 sau mai nou cu root). Capturați din versiunea pentru desktop și vedeți înregistrările pe telefon prin sincronizarea în cloud.",
   "logUnavailableGameNotInstalled": "Silver Palace nu este instalat pe acest dispozitiv. După instalare, reveniți aici și va fi detectat automat.",
   "logRootDeniedHint": "Root a fost detectat, dar această aplicație nu a primit acces root. Pentru a captura cu root, permiteți aplicația în managerul root (de exemplu lista Superuser din Magisk) și reveniți; aplicația reîncearcă automat.",

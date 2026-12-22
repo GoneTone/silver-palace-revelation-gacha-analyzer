@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Yakalama için bir kök sertifika gerekiyor. Yeniden deneyin ve Windows isteminde “Evet”i seçin.",
   "errorCaptureProxy": "Sistem proxy'si ayarlanamadı. Ayrıntılar için günlükleri dışa aktarın.",
   "errorCaptureStart": "Yakalama başlatılamadı. Ayrıntılar için günlükleri dışa aktarın.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Güncelle\" to try again.",
+  "errorCaptureInterrupted": "Yakalama beklenmedik şekilde durdu. Yeniden denemek için “Güncelle”ye basın.",
   "pageOverviewTitle": "Genel Bakış (tüm bannerlar)",
   "pageOverviewGachaSection": "Revelation Genel Bakışı",
   "pageBannerRecordList": "Kayıt listesi",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Dönüştürme başarısız oldu; veriler değişmedi. Bağlantınızı kontrol edip tekrar deneyin.",
+  "settingsDataLanguageUnifyPartialFailed": "Dönüştürülemeyen hesap sayısı: {failed}. Bu hesapların verileri değişmedi. Bağlantınızı kontrol edip tekrar deneyin.",
   "settingsDataManagement": "Veri yönetimi",
   "settingsCloudSync": "Bulut eşitleme",
   "cloudSyncIntro": "Revelation kayıtlarınızı Google Drive'ınıza otomatik olarak yedeklemek ve birden fazla cihazı eşit tutmak için Google hesabınızı bağlayın.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Bu işlem tüm yerel eşya görseli önbelleğini temizler ve karakter simgelerini yeniden indirir. Ayrıntı görselleri, eşya ayrıntısını bir sonraki açışınızda gerektikçe indirilir. Eşya sayısına bağlı olarak bu işlem birkaç dakika sürebilir ve veri kullanabilir.",
+  "confirmRefetchItemImagesBody": "Bu işlem tüm yerel eşya görseli önbelleğini temizler ve eşya simgelerini yeniden indirir. Ayrıntı görselleri, eşya ayrıntısını bir sonraki açışınızda gerektikçe indirilir. Eşya sayısına bağlı olarak bu işlem birkaç dakika sürebilir ve veri kullanabilir.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1246,23 +1247,23 @@
   "@setupStepNotificationsDone": {
     "description": "Pairing guide step 2 done"
   },
-  "setupStepOverlay": "3. Oyun içi bildirimleri açın",
+  "setupStepOverlay": "3. Oyun içi ipuçlarını açın",
   "@setupStepOverlay": {
     "description": "Pairing guide step 3 title (in-game prompts)"
   },
-  "setupStepOverlayDone": "3. Oyun içi bildirimler açık",
+  "setupStepOverlayDone": "3. Oyun içi ipuçları açık",
   "@setupStepOverlayDone": {
     "description": "Pairing guide step 3 done"
   },
-  "setupStepOverlayOff": "3. Oyun içi bildirimler kapalı",
+  "setupStepOverlayOff": "3. Oyun içi ipuçları kapalı",
   "@setupStepOverlayOff": {
     "description": "Pairing guide step 3 when in-game prompts stay off (skipped or turned off later)"
   },
-  "overlayPromptTitle": "Oyun içi bildirimleri açın",
+  "overlayPromptTitle": "Oyun içi ipuçlarını açın",
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Yakalama sırasında bu uygulama, bir sonraki afişe ne zaman geçebileceğinizi bilmeniz için oyunun üzerinde \"alındı\" gibi bildirimler gösterir. \"Ayarlara git\" düğmesine dokunun, açılan listede bu uygulamayı bulup açın. Bu uygulamaya döndüğünüzde devam edecektir.",
+  "overlayPromptBody": "Yakalama sırasında bu uygulama, bir sonraki banner'a ne zaman geçebileceğinizi bilmeniz için oyunun üzerinde \"alındı\" gibi ipuçları gösterir. \"Ayarlara git\" düğmesine dokunun, açılan listede bu uygulamayı bulup açın. Bu uygulamaya döndüğünüzde devam edecektir.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1274,7 +1275,7 @@
   "@overlayPromptSkip": {
     "description": "Button that skips turning on in-game prompts"
   },
-  "settingsOverlay": "Oyun içi bildirimler",
+  "settingsOverlay": "Oyun içi ipuçları",
   "@settingsOverlay": {
     "description": "Settings row label: in-game prompts"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Artık Güncelle, günlüğü otomatik olarak okuyacak. Başka kurulum gerekmiyor.",
+  "setupDoneBody": "Artık “Güncelle”ye dokunduğunuzda yakalama otomatik olarak yapılacak. Başka kurulum gerekmiyor.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1474,32 +1475,32 @@
   "actionSave": "Kaydet",
   "settingsLogsShare": "Günlükleri paylaş",
   "proxyResidueTitle": "Son yakalama düzgün sonlanmadı",
-  "proxyResidueBody": "Telefonun proxy ayarı geri alınmadı, bu yüzden diğer uygulamalar bağlanamayabilir. «Geri yükle», root veya kablosuz hata ayıklama ile ayarı özgün değerine döndürür.",
+  "proxyResidueBody": "Telefonun proxy ayarı geri alınmadı, bu yüzden diğer uygulamalar bağlanamayabilir. “Geri yükle”, root veya kablosuz hata ayıklama ile ayarı özgün değerine döndürür.",
   "proxyResidueRestore": "Geri yükle",
   "proxyResidueLater": "Sonra",
   "proxyResidueFailed": "Geri yüklenemedi. Kablosuz hata ayıklamayı açın veya bu uygulamaya root erişimi verin, ardından tekrar deneyin.",
   "proxyResidueRestoredNotice": "Son yakalama düzgün sonlanmadı, bu yüzden proxy ayarı özgün değerine döndürüldü.",
   "captureNotifyChannel": "Yakalama",
-  "captureNotifyProgress": "Yakalanıyor… {obtained}/{needed} afiş alındı",
-  "captureNotifyHint": "Her afişe geçtikten sonra, bir sonrakine geçmeden önce \"alındı\" bildirimini bekleyin",
-  "captureNotifyAllTitle": "Tüm afişler alındı",
+  "captureNotifyProgress": "Yakalanıyor… {obtained}/{needed} banner alındı",
+  "captureNotifyHint": "Her banner'a geçtikten sonra, bir sonrakine geçmeden önce \"alındı\" ipucunu bekleyin",
+  "captureNotifyAllTitle": "Tüm bannerlar alındı",
   "captureNotifyAllBody": "Lütfen uygulamaya dönün",
   "capturePoolRead": "Alındı: {pool}. Sonrakine geçebilirsiniz",
-  "capturePoolReadAll": "Tüm afişler alındı. Lütfen uygulamaya dönün",
-  "capturePoolReading": "Okunuyor… lütfen henüz afişi değiştirmeyin",
+  "capturePoolReadAll": "Tüm bannerlar alındı. Lütfen uygulamaya dönün",
+  "capturePoolReading": "Okunuyor… lütfen henüz banner değiştirmeyin",
   "progressCheckingLogAccess": "Yakalama hazırlanıyor...",
   "progressLogUnavailableTitle": "Otomatik yakalama yapılamıyor",
-  "progressOpenGameHintAndroid": "Silver Palace oyununda Revelation Records sayfasını açın ve “Revelation Type” açılır menüsündeki her afişe tek tek geçin. Her geçişten sonra, bir sonrakine geçmeden önce “alındı” bildirimini veya kısa bir titreşimi bekleyin.",
+  "progressOpenGameHintAndroid": "Silver Palace oyununda Revelation Records sayfasını açın ve “Revelation Type” açılır menüsündeki her banner'a tek tek geçin. Her geçişten sonra, bir sonrakine geçmeden önce “alındı” ipucunu veya kısa bir titreşimi bekleyin.",
   "progressCaptureNormalPageNote": "Oyun “Web sayfası mevcut değil” gösterecek. Bu normaldir. Yakalama bitene kadar bu uygulamanın bildirimini kapatmayın.",
-  "progressCredentialReady": "Afişlerin bağlantıları alındı. Kayıtları almaya hazırlanılıyor...",
+  "progressCredentialReady": "Bannerların bağlantıları alındı. Kayıtları almaya hazırlanılıyor...",
   "progressLogConnectionLost": "Kablosuz hata ayıklama bağlantısı koptu, yeniden bağlanılıyor... Düzelmezse Wi‑Fi bağlantınızı kontrol edin.",
   "progressRestorePendingTitle": "Telefonun proxy ayarı geri yüklenmedi",
   "progressRestorePendingBody": "Yakalama bitti, ancak telefonun proxy ayarı eski değerine döndürülemedi. Ağ hâlâ bu uygulamadan geçiyor: diğer uygulamalar çevrimiçi kalabilir.\n\nKablosuz hata ayıklamanın hâlâ açık olduğundan (veya root erişiminin hâlâ verilmiş olduğundan) emin olun ve “Geri yüklemeyi yeniden dene”ye dokunun. Hâlâ olmazsa “Kapat”a dokunun: uygulama kapanırken tekrar dener ve bir sonraki açılışta yeniden kontrol eder.",
   "progressRestoreRetry": "Geri yüklemeyi yeniden dene",
   "progressRestoreRetryFailed": "Yine geri yüklenemedi. Kablosuz hata ayıklamanın hâlâ açık olduğundan (veya root erişiminin hâlâ verili olduğundan) emin olup tekrar deneyin veya “Kapat”a dokunun.",
-  "logUnavailableNotPaired": "Otomatik yakalama henüz ayarlanmadı. Bir kez ayarladıktan sonra her güncelleme otomatik olarak yakalanır.",
+  "logUnavailableNotPaired": "Otomatik yakalama henüz ayarlanmadı. Bir kez ayarladıktan sonra her güncellemede yakalama otomatik olarak yapılır.",
   "logUnavailableNoWifi": "Kablosuz hata ayıklama yalnızca Wi‑Fi ile çalışır. Wi‑Fi bağlantısı kurulunca uygulama otomatik olarak devam eder.",
-  "logUnavailableAdbFailed": "Kablosuz hata ayıklamaya bağlanılamadı. Eşleştirmenin süresi dolmuş olabilir; lütfen yeniden eşleştirin.",
+  "logUnavailableAdbFailed": "Kablosuz hata ayıklamaya bağlanılamadı. Eşlemenin süresi dolmuş olabilir; lütfen yeniden eşleyin.",
   "logUnavailableUnsupported": "Bu cihaz Revelation Records sayfasını otomatik yakalayamıyor (Android 11 veya üstü ya da root'lu Android 8 veya üstü gerekir). Masaüstü sürümünde yakalayın, ardından kayıtları bulut eşitlemesiyle telefonunuzda görüntüleyin.",
   "logUnavailableGameNotInstalled": "Silver Palace bu cihazda yüklü değil. Yükledikten sonra buraya dönün; otomatik olarak algılanacak.",
   "logRootDeniedHint": "Root algılandı, ancak bu uygulamaya root erişimi verilmedi. Root ile yakalamak için uygulamaya root yöneticinizde (örneğin Magisk’in Superuser listesinde) izin verin ve geri dönün; uygulama otomatik olarak yeniden dener.",

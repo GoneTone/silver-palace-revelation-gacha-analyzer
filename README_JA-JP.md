@@ -125,7 +125,7 @@ Windows 版はインストールや実行時にウイルス対策ソフトによ
 ### 前提条件
 
 - Windows 版は Windows 上でビルドします。Android 版には別途 [Android Studio](https://developer.android.com/studio)（Android SDK）が必要です
-- [Flutter SDK](https://docs.flutter.dev/install)（最新の安定版）
+- [Flutter SDK](https://docs.flutter.dev/install)（バージョンは `.fvmrc` を参照、[FVM](https://fvm.app/) でのインストールを推奨）
 - [Rust toolchain](https://rustup.rs/)（stable）
 - `flutter doctor` を実行し、不足しているツールを指示に従って補ってください
 

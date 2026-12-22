@@ -35,7 +35,6 @@ ItemImageIndex _idxFor(List<GachaRecord> records) => ItemImageIndex(
       r.resourceId: const ItemImageEntry(
         iconUrl: 'u',
         noImage: false,
-        permanentNoImage: false,
         kind: kItemKindCharacter,
       ),
   },

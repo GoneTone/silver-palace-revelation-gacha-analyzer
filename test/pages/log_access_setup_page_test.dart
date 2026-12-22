@@ -402,6 +402,16 @@ void main() {
     expect(repo.updates, [true]);
   });
 
+  testWidgets('going back before the delay still updates once', (tester) async {
+    await pump(tester, const AdbPairingState(PairingPhase.ready));
+    ctl.go(PairingPhase.done);
+    await tester.pump();
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle(const Duration(seconds: 3));
+    expect(find.text('open'), findsOneWidget);
+    expect(repo.updates, [true]);
+  });
+
   testWidgets('keeps wireless debugging on when it was on before setup', (
     tester,
   ) async {

@@ -28,7 +28,7 @@ class RecordFilter {
   final RarityFilter rarity;
 
   /// 物品類型篩選；null 表示不限。儲存 [itemTypeKeyOf] 的產物（canonical 鍵如
-  /// `kind:character`，或查無 menu_id 時 fallback 的原始 itemType 字串），與
+  /// `kind:character`，或圖片索引查無此物品時 fallback 的原始 resourceType 字串），與
   /// `RecordRow.itemTypeKey` 同一套詞彙比對。
   final String? itemType;
 
@@ -64,7 +64,7 @@ enum SortColumn {
   /// 物品名稱。
   name,
 
-  /// 物品類型（武器/角色）。
+  /// 物品類型（角色／動機）。
   kind,
 
   /// 稀有度。
@@ -128,18 +128,22 @@ List<RecordRow> filterRecordRows(List<RecordRow> rows, RecordFilter f) {
 }
 
 /// sort == null → 不排序，回傳 [...rows]（保留 records 原 desc by time 順序）。
-/// 主鍵相同時，二級鍵一律以 record.time desc fallback。
+/// 主鍵相同時，二級鍵一律以 record.time desc fallback；連時間都相同（同一次十連）時
+/// 維持抽取順序，所以要用穩定排序（`List.sort` 超過 32 筆就不穩定）。
 List<RecordRow> sortRecordRows(List<RecordRow> rows, TableSort? sort) {
   final out = [...rows];
   if (sort == null) return out;
   int Function(RecordRow, RecordRow) cmp;
   switch (sort.column) {
     case SortColumn.time:
-      cmp = (a, b) => a.record.time.compareTo(b.record.time);
+      cmp = (a, b) {
+        final byTime = a.record.time.compareTo(b.record.time);
+        return byTime != 0 ? byTime : a.totalIndex.compareTo(b.totalIndex);
+      };
     case SortColumn.name:
       cmp = (a, b) => a.record.name.compareTo(b.record.name);
     case SortColumn.kind:
-      // 依聚合鍵（語言無關）字典序排，canonical 的角色／武器各自聚集；
+      // 依聚合鍵（語言無關）字典序排，canonical 的角色／動機各自聚集；
       // 刻意不依在地化標籤排序，避免排序結果隨 UI 語言變動。
       cmp = (a, b) => a.itemTypeKey.compareTo(b.itemTypeKey);
     case SortColumn.rarity:
@@ -149,10 +153,15 @@ List<RecordRow> sortRecordRows(List<RecordRow> rows, TableSort? sort) {
     case SortColumn.mainPity:
       cmp = (a, b) => a.mainPityIndex.compareTo(b.mainPityIndex);
   }
-  out.sort((a, b) {
-    final primary = sort.direction == SortDirection.asc ? cmp(a, b) : cmp(b, a);
-    if (primary != 0) return primary;
-    return b.record.time.compareTo(a.record.time);
-  });
+  mergeSort(
+    out,
+    compare: (a, b) {
+      final primary = sort.direction == SortDirection.asc
+          ? cmp(a, b)
+          : cmp(b, a);
+      if (primary != 0) return primary;
+      return b.record.time.compareTo(a.record.time);
+    },
+  );
   return out;
 }

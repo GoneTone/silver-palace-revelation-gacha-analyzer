@@ -125,7 +125,7 @@ Windows 版在安裝或執行時有可能會被防毒軟體阻擋。原因是本
 ### 前置需求
 
 - Windows 版要在 Windows 上建置；Android 版另需 [Android Studio](https://developer.android.com/studio)（Android SDK）
-- [Flutter SDK](https://docs.flutter.dev/install)（最新穩定版）
+- [Flutter SDK](https://docs.flutter.dev/install)（版本見 `.fvmrc`，建議用 [FVM](https://fvm.app/) 安裝）
 - [Rust toolchain](https://rustup.rs/)（stable）
 - 執行 `flutter doctor`，依提示補齊缺少的工具
 

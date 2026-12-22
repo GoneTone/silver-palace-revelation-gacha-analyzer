@@ -29,7 +29,7 @@ class RecordRow {
   final int mainPityIndex;
 
   /// 跨語言無關的類型聚合鍵（[itemTypeKeyOf] 產物：kind:character / kind:weapon
-  /// ／kind:item／未知字串 fallback）。供表格類型欄顯示、排序、篩選共用。
+  /// ／未知字串 fallback）。供表格類型欄顯示、排序、篩選共用。
   final String itemTypeKey;
 }
 

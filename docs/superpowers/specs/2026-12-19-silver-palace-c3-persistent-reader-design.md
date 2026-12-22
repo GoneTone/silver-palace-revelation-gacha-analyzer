@@ -97,7 +97,7 @@ AndroidCaptureRunner：解析網址 → 兌換（既有）
   - 走訪節點的 `text` 與 `contentDescription`，含抽卡網域字串（`silverpalacegame.com` 且帶 `gacha`）的整段文字才送，一段一行。
   - 換行字元要跳脫，例如先轉成 JSON 字串。
   - 不在讀取程式裡解析或去重；同一段文字連續出現時，讀取程式只在內容改變時重送，避免每 500 ms 灌一次。
-- **結束條件**：socket 讀到 EOF 或寫入失敗、收到 Dart 送來的 `stop` 行、或程序收到 SIGTERM。任何一種都要先 `disconnect()` 讀畫面連線再結束。
+- **結束條件**：socket 讀到 EOF 或寫入失敗、或收到 Dart 送來的 `stop` 行，兩者都要先 `disconnect()` 讀畫面連線再結束。
 - **log**：
   - 讀取程式本身不寫檔。必要時用 `android.util.Log` 記英文狀態，例如 connected、error code、exit reason。
   - 不記任何畫面文字。

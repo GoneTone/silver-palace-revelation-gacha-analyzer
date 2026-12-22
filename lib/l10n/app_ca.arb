@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "Cal un certificat arrel per capturar. Torna-ho a provar i tria «Sí» a l'avís de Windows.",
   "errorCaptureProxy": "No s'ha pogut configurar el servidor intermediari del sistema. Exporta els registres per veure'n els detalls.",
   "errorCaptureStart": "No s'ha pogut iniciar la captura. Exporta els registres per veure'n els detalls.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Actualitza\" to try again.",
+  "errorCaptureInterrupted": "La captura s'ha aturat inesperadament. Prem «Actualitza» per tornar-ho a provar.",
   "pageOverviewTitle": "Resum (tots els bàners)",
   "pageOverviewGachaSection": "Resum de Revelation",
   "pageBannerRecordList": "Llista de registres",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Ha fallat la conversió; les dades no han canviat. Comprova la connexió i torna-ho a provar.",
+  "settingsDataLanguageUnifyPartialFailed": "Comptes que no s'han pogut convertir: {failed}. Les seves dades no han canviat. Comprova la connexió i torna-ho a provar.",
   "settingsDataManagement": "Gestió de dades",
   "settingsCloudSync": "Sincronització al núvol",
   "cloudSyncIntro": "Vincula el teu compte de Google per fer còpies de seguretat automàtiques dels registres de Revelation a Google Drive i mantenir diversos dispositius sincronitzats.",
@@ -462,7 +463,7 @@
   },
   "contributorsTitle": "Col·laboradors",
   "contributorsSubtitle": "Moltes gràcies a tots els col·laboradors que han contribuït al desenvolupament d'aquest programari!",
-  "contributorsProjectLeader": "Moderador del projecte",
+  "contributorsProjectLeader": "Responsable del projecte",
   "contributorsTesters": "Provadors",
   "contributorsGithubContributors": "Col·laboradors de GitHub",
   "contributorsTranslationReviewer": "Revisors de la traducció",
@@ -577,7 +578,7 @@
       }
     }
   },
-  "timelineNowSinceCrossPool": "{n, plural, one{{n} tirada des de l'últim {star} entre bàners} other{{n} tirades des de l'últim {star} entre bàners}}",
+  "timelineNowSinceCrossPool": "{n, plural, one{{n} tirada des de l'últim {star}, sumant tots els bàners} other{{n} tirades des de l'últim {star}, sumant tots els bàners}}",
   "@timelineNowSinceCrossPool": {
     "placeholders": {
       "star": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "S'esborrarà tota la memòria cau local d'imatges dels objectes i es tornaran a baixar les icones dels personatges. Les imatges de detall es baixaran quan les necessitis, la propera vegada que obris el detall d'un objecte. Segons el nombre d'objectes, això pot consumir uns minuts i dades.",
+  "confirmRefetchItemImagesBody": "S'esborrarà tota la memòria cau local d'imatges dels objectes i es tornaran a baixar les icones dels objectes. Les imatges de detall es baixaran quan les necessitis, la propera vegada que obris el detall d'un objecte. Segons el nombre d'objectes, això pot consumir uns minuts i dades.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Durant la captura, aquesta aplicació mostra avisos com \"obtingut\" sobre el joc perquè sàpigues quan pots canviar al grup següent. Toca \"Ves a la configuració\", cerca aquesta aplicació a la llista que s'obre i activa-la; en tornar a aquesta aplicació continuarà.",
+  "overlayPromptBody": "Durant la captura, aquesta aplicació mostra avisos com \"obtingut\" sobre el joc perquè sàpigues quan pots canviar al bàner següent. Toca \"Ves a la configuració\", cerca aquesta aplicació a la llista que s'obre i activa-la; en tornar a aquesta aplicació continuarà.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "A partir d'ara, Actualitza llegeix el registre automàticament. No cal cap més configuració.",
+  "setupDoneBody": "A partir d'ara, «Actualitza» farà la captura automàticament. No cal cap més configuració.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1480,26 +1481,26 @@
   "proxyResidueFailed": "No s'ha pogut restaurar. Activa la depuració sense fil, o permet que aquesta aplicació utilitzi root, i torna-ho a provar.",
   "proxyResidueRestoredNotice": "L'última captura no ha acabat correctament, així que s'ha tornat a posar el proxy al valor original.",
   "captureNotifyChannel": "Captura",
-  "captureNotifyProgress": "Capturant… {obtained}/{needed} grups obtinguts",
-  "captureNotifyHint": "Després de canviar a cada grup, espera l'avís \"obtingut\" abans de canviar al següent",
-  "captureNotifyAllTitle": "Tots els grups obtinguts",
+  "captureNotifyProgress": "Capturant… {obtained}/{needed} bàners obtinguts",
+  "captureNotifyHint": "Després de canviar a cada bàner, espera l'avís \"obtingut\" abans de canviar al següent",
+  "captureNotifyAllTitle": "Tots els bàners obtinguts",
   "captureNotifyAllBody": "Torna a l'aplicació",
   "capturePoolRead": "Obtingut: {pool}. Pots canviar al següent",
-  "capturePoolReadAll": "Tots els grups obtinguts. Torna a l'aplicació",
-  "capturePoolReading": "Llegint… no canviïs encara de banner",
+  "capturePoolReadAll": "Tots els bàners obtinguts. Torna a l'aplicació",
+  "capturePoolReading": "Llegint… no canviïs encara de bàner",
   "progressCheckingLogAccess": "S'està preparant la captura...",
   "progressLogUnavailableTitle": "No es pot capturar automàticament",
-  "progressOpenGameHintAndroid": "Obre Revelation Records a Silver Palace i canvia un per un cada grup del desplegable «Revelation Type». Després de cada canvi, espera l'avís «obtingut» o una vibració breu abans de canviar al següent.",
+  "progressOpenGameHintAndroid": "Obre Revelation Records a Silver Palace i selecciona un per un cada bàner del desplegable «Revelation Type». Després de cada canvi, espera l'avís «obtingut» o una vibració breu abans de canviar al següent.",
   "progressCaptureNormalPageNote": "El joc mostrarà «La pàgina web no està disponible». És normal. No tanquis la notificació d'aquesta aplicació fins que acabi la captura.",
-  "progressCredentialReady": "S'han obtingut els enllaços dels grups. S'està preparant l'obtenció dels registres...",
+  "progressCredentialReady": "S'han obtingut els enllaços dels bàners. S'està preparant l'obtenció dels registres...",
   "progressLogConnectionLost": "S'ha perdut la connexió amb la depuració sense fil, es torna a connectar... Si no es recupera, comprova la connexió Wi‑Fi.",
   "progressRestorePendingTitle": "El servidor intermediari del telèfon no s'ha restaurat",
   "progressRestorePendingBody": "La captura ha acabat, però no s'ha pogut tornar a deixar el servidor intermediari del telèfon al valor original. La xarxa encara passa per aquesta aplicació: les altres aplicacions poden continuar connectades.\n\nComprova que la depuració sense fil continua activada (o que l'accés root continua concedit) i toca «Torna a provar la restauració». Si encara no funciona, toca «Tanca»: l'aplicació ho tornarà a provar quan es tanqui i ho comprovarà la propera vegada que l'obris.",
   "progressRestoreRetry": "Torna a provar la restauració",
   "progressRestoreRetryFailed": "Encara no s'ha pogut restaurar. Comprova que la depuració sense fil continua activada (o que l'accés root continua concedit) i torna-ho a provar, o toca «Tanca».",
-  "logUnavailableNotPaired": "La captura automàtica encara no està configurada. Després d'una configuració única, cada actualització es captura automàticament.",
-  "logUnavailableNoWifi": "La depuració sense fil només funciona amb Wi‑Fi. L'aplicació continua automàticament quan et connectis a Wi‑Fi.",
-  "logUnavailableAdbFailed": "No s'ha pogut connectar amb la depuració sense fil. És possible que l'aparellament hagi caducat; torna a aparellar.",
+  "logUnavailableNotPaired": "La captura automàtica encara no està configurada. Després d'una configuració única, la captura serà automàtica a cada actualització.",
+  "logUnavailableNoWifi": "La depuració sense fil només funciona amb Wi‑Fi. L'aplicació continuarà automàticament quan et connectis a Wi‑Fi.",
+  "logUnavailableAdbFailed": "No s'ha pogut connectar amb la depuració sense fil. És possible que la vinculació hagi caducat; torna a vincular.",
   "logUnavailableUnsupported": "Aquest dispositiu no pot capturar Revelation Records automàticament (requereix Android 11 o superior, o Android 8 o superior amb root). Captura a la versió d'escriptori i consulta els registres al telèfon mitjançant la sincronització al núvol.",
   "logUnavailableGameNotInstalled": "Silver Palace no està instal·lat en aquest dispositiu. Quan l'instal·lis, torna aquí i es detectarà automàticament.",
   "logRootDeniedHint": "S'ha detectat root, però aquesta aplicació no té accés root. Per capturar amb root, permet l'aplicació al gestor de root (per exemple, la llista Superusuari de Magisk) i torna; l'aplicació ho tornarà a provar automàticament.",

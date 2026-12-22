@@ -189,7 +189,7 @@ A 新增的字串在 27 份非主要 ARB 裡仍是英文原句（母規格當時
 
 ### 8.1 App 圖示
 
-使用者提供的新圖示：`C:\Users\p2902\.t3\userdata\attachments\e3ac8c0e-e33f-4393-8918-ac7ae8f4c9b7-74f30b32-2ad9-40ae-a8a0-7042438cdb34.jpg`（2000×2000 JPEG，深藍底，四角是圓角外的白色）。
+使用者提供的新圖示：`C:\Users\<使用者>\.t3\userdata\attachments\e3ac8c0e-e33f-4393-8918-ac7ae8f4c9b7-74f30b32-2ad9-40ae-a8a0-7042438cdb34.jpg`（2000×2000 JPEG，深藍底，四角是圓角外的白色）。
 
 1. 把四角的白色填成圖示的深藍底色（取樣約 `#10182B`，實作者從邊緣取平均值），縮成 1024×1024 PNG，覆蓋 `tool/app_icon_source.png`。結果必須是滿版正方形，沒有圓角、沒有透明。
 2. 執行 `fvm dart run tool/generate_app_icons.dart`，產生 `assets/icons/`、`windows/runner/resources/app_icon.ico`、Android mipmap（含自適應前景層）、`assets/splash/icon.png`、`docs/images/play-store/icon-512.png`。

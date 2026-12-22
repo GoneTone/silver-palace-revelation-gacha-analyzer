@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "É necessário um certificado de raiz para a captura. Tente novamente e escolha «Sim» no aviso do Windows.",
   "errorCaptureProxy": "Não foi possível configurar o proxy do sistema. Exporte os registos para ver os detalhes.",
   "errorCaptureStart": "Não foi possível iniciar a captura. Exporte os registos para ver os detalhes.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Atualizar\" to try again.",
+  "errorCaptureInterrupted": "A captura parou inesperadamente. Prima «Atualizar» para tentar novamente.",
   "pageOverviewTitle": "Resumo (todos os banners)",
   "pageOverviewGachaSection": "Resumo de Revelações",
   "pageBannerRecordList": "Lista de registos",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "A conversão falhou; os dados não foram alterados. Verifique a sua ligação e tente novamente.",
+  "settingsDataLanguageUnifyPartialFailed": "Contas que não foi possível converter: {failed}. Os respetivos dados não foram alterados. Verifique a sua ligação e tente novamente.",
   "settingsDataManagement": "Gestão de dados",
   "settingsCloudSync": "Sincronização na nuvem",
   "cloudSyncIntro": "Associe a sua conta Google para criar automaticamente cópias de segurança dos registos de Revelação no Google Drive e manter vários dispositivos sincronizados.",
@@ -375,7 +376,7 @@
     }
   },
   "cloudSyncAutoToggle": "Sincronização automática",
-  "cloudSyncAutoToggleHint": "Sincroniza automaticamente ao iniciar a aplicação e após alterações aos dados; se estiver desativada, a sincronização manual continua disponível.",
+  "cloudSyncAutoToggleHint": "Sincroniza automaticamente ao iniciar a aplicação e após alterações aos dados; com esta opção desativada, a sincronização manual continua disponível.",
   "cloudSyncNow": "Sincronizar agora",
   "cloudSyncUnlink": "Desassociar",
   "cloudSyncUnlinkConfirmTitle": "Desassociar",
@@ -577,7 +578,7 @@
       }
     }
   },
-  "timelineNowSinceCrossPool": "{n, plural, =1{{n} revelação desde o último {star} entre banners} other{{n} revelações desde o último {star} entre banners}}",
+  "timelineNowSinceCrossPool": "{n, plural, =1{{n} revelação desde o último {star}, somando todos os banners} other{{n} revelações desde o último {star}, somando todos os banners}}",
   "@timelineNowSinceCrossPool": {
     "placeholders": {
       "star": {
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Toda a cache local de imagens de itens será limpa e os ícones das Personagens serão transferidos novamente. As imagens de detalhe serão transferidas quando abrir os detalhes do item. Consoante o número de itens, isto pode demorar alguns minutos e gastar dados.",
+  "confirmRefetchItemImagesBody": "Toda a cache local de imagens de itens será limpa e os ícones dos itens serão transferidos novamente. As imagens de detalhe serão transferidas quando abrir os detalhes do item. Consoante o número de itens, isto pode demorar alguns minutos e gastar dados.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Durante a captura, esta app mostra avisos como «obtida» por cima do jogo, para saber quando pode passar à bandeira seguinte. Toque em «Ir para as definições», encontre esta app na lista que se abre e ative-a. Ao regressar a esta app, o processo continua.",
+  "overlayPromptBody": "Durante a captura, esta app mostra avisos como «obtido» por cima do jogo, para saber quando pode passar ao banner seguinte. Toque em «Ir para as definições», encontre esta app na lista que se abre e ative-a. Ao regressar a esta app, o processo continua.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "A partir de agora, Atualizar lê o ficheiro de log automaticamente. Não é necessária mais nenhuma configuração.",
+  "setupDoneBody": "A partir de agora, \"Atualizar\" faz a captura automaticamente. Não é necessária mais nenhuma configuração.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1480,24 +1481,24 @@
   "proxyResidueFailed": "Não foi possível repor. Ative a depuração sem fios ou permita que esta app use root e tente novamente.",
   "proxyResidueRestoredNotice": "A última captura não terminou corretamente, por isso a definição de proxy foi reposta no valor original.",
   "captureNotifyChannel": "Captura",
-  "captureNotifyProgress": "A capturar… {obtained}/{needed} bandeiras obtidas",
-  "captureNotifyHint": "Depois de mudar para cada bandeira, aguarde o aviso de «obtida» antes de passar à seguinte",
-  "captureNotifyAllTitle": "Todas as bandeiras obtidas",
+  "captureNotifyProgress": "A capturar… {obtained}/{needed} banners obtidos",
+  "captureNotifyHint": "Depois de mudar para cada banner, aguarde o aviso de «obtido» antes de passar ao seguinte",
+  "captureNotifyAllTitle": "Todos os banners obtidos",
   "captureNotifyAllBody": "Volte à aplicação",
-  "capturePoolRead": "Obtida: {pool}. Pode passar à seguinte",
-  "capturePoolReadAll": "Todas as bandeiras obtidas. Volte à aplicação",
+  "capturePoolRead": "Obtido: {pool}. Pode passar ao seguinte",
+  "capturePoolReadAll": "Todos os banners obtidos. Volte à aplicação",
   "capturePoolReading": "A ler… não mude de banner ainda",
   "progressCheckingLogAccess": "A preparar a captura...",
   "progressLogUnavailableTitle": "Não é possível capturar automaticamente",
-  "progressOpenGameHintAndroid": "Abra o Histórico de Revelações em Palácio de Prata e mude, uma a uma, cada bandeira do menu «Tipo da Revelação». Depois de cada mudança, aguarde o aviso de «obtida» ou uma vibração curta antes de passar à seguinte.",
+  "progressOpenGameHintAndroid": "Abra o Histórico de Revelações em Palácio de Prata e selecione, um a um, cada banner do menu «Tipo da Revelação». Depois de cada mudança, aguarde o aviso de «obtido» ou uma vibração curta antes de passar ao seguinte.",
   "progressCaptureNormalPageNote": "O jogo vai mostrar «Página Web não disponível». É normal. Não feche a notificação desta aplicação até a captura terminar.",
-  "progressCredentialReady": "Ligações das bandeiras obtidas. A preparar a obtenção dos registos...",
+  "progressCredentialReady": "Ligações dos banners obtidas. A preparar a obtenção dos registos...",
   "progressLogConnectionLost": "Perdeu-se a ligação à depuração sem fios, a voltar a ligar... Se não recuperar, verifique a sua ligação Wi‑Fi.",
   "progressRestorePendingTitle": "O proxy do telemóvel não foi restaurado",
   "progressRestorePendingBody": "A captura terminou, mas não foi possível repor a definição de proxy do telemóvel. A rede continua a passar por esta aplicação: as outras aplicações continuam online.\n\nConfirme que a depuração sem fios continua ativa (ou que o acesso root continua concedido) e toque em «Tentar restaurar de novo». Se continuar a não funcionar, toque em «Fechar»: a aplicação volta a tentar ao fechar e verifica novamente da próxima vez que a abrir.",
   "progressRestoreRetry": "Tentar restaurar de novo",
   "progressRestoreRetryFailed": "Continua sem ser possível restaurar. Confirme que a depuração sem fios continua ativa (ou que o acesso root continua concedido) e tente de novo, ou toque em «Fechar».",
-  "logUnavailableNotPaired": "A captura automática ainda não está configurada. Depois de uma configuração única, cada atualização é capturada automaticamente.",
+  "logUnavailableNotPaired": "A captura automática ainda não está configurada. Depois de uma configuração única, a captura será automática em cada atualização.",
   "logUnavailableNoWifi": "A depuração sem fios só funciona com Wi‑Fi. A aplicação continua automaticamente quando se ligar a Wi‑Fi.",
   "logUnavailableAdbFailed": "Não foi possível ligar à depuração sem fios. O emparelhamento pode ter expirado; emparelhe de novo.",
   "logUnavailableUnsupported": "Este dispositivo não consegue capturar o Histórico de Revelações automaticamente (requer Android 11 ou posterior, ou Android 8 ou posterior com root). Capture na versão de computador e veja os registos no telemóvel através da sincronização na nuvem.",

@@ -318,7 +318,6 @@ class _OverviewSection extends StatelessWidget {
             LayoutBuilder(
               builder: (context, c) {
                 final wide = c.maxWidth >= 1024;
-                final mid = c.maxWidth < 1024;
 
                 if (wide) {
                   return IntrinsicHeight(
@@ -334,32 +333,21 @@ class _OverviewSection extends StatelessWidget {
                     ),
                   );
                 }
-                if (mid) {
-                  return Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      statCards[0],
-                      const SizedBox(height: AppSpacing.m),
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(child: statCards[1]),
-                            const SizedBox(width: AppSpacing.m),
-                            Expanded(child: statCards[2]),
-                          ],
-                        ),
-                      ),
-                    ],
-                  );
-                }
                 return Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    for (var i = 0; i < statCards.length; i++) ...[
-                      if (i > 0) const SizedBox(height: AppSpacing.m),
-                      statCards[i],
-                    ],
+                    statCards[0],
+                    const SizedBox(height: AppSpacing.m),
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(child: statCards[1]),
+                          const SizedBox(width: AppSpacing.m),
+                          Expanded(child: statCards[2]),
+                        ],
+                      ),
+                    ),
                   ],
                 );
               },

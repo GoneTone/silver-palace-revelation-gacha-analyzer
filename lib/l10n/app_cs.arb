@@ -319,7 +319,7 @@
   "errorCaptureCertInstall": "K zachycení je potřeba kořenový certifikát. Zkuste to znovu a v dotazu Windows zvolte „Ano“.",
   "errorCaptureProxy": "Nepodařilo se nastavit systémový proxy server. Podrobnosti najdete v exportovaných logech.",
   "errorCaptureStart": "Zachycení se nepodařilo spustit. Podrobnosti najdete v exportovaných logech.",
-  "errorCaptureInterrupted": "Capturing stopped unexpectedly. Press \"Aktualizovat\" to try again.",
+  "errorCaptureInterrupted": "Zachycení se neočekávaně zastavilo. Stiskněte „Aktualizovat“ a zkuste to znovu.",
   "pageOverviewTitle": "Přehled (všechny bannery)",
   "pageOverviewGachaSection": "Přehled Revelation",
   "pageBannerRecordList": "Seznam záznamů",
@@ -359,6 +359,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "Převod selhal; data zůstala beze změny. Zkontrolujte připojení a zkuste to znovu.",
+  "settingsDataLanguageUnifyPartialFailed": "Účty, které se nepodařilo převést: {failed}. Jejich data zůstala beze změny. Zkontrolujte připojení a zkuste to znovu.",
   "settingsDataManagement": "Správa dat",
   "settingsCloudSync": "Synchronizace v cloudu",
   "cloudSyncIntro": "Propojte svůj účet Google a záznamy Revelation se budou automaticky zálohovat na Google Drive a synchronizovat mezi zařízeními.",
@@ -672,7 +673,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "Vymaže se celá místní mezipaměť obrázků předmětů a ikony postav se stáhnou znovu. Obrázky detailu se stáhnou až při příštím otevření detailu předmětu. Podle počtu předmětů to může trvat několik minut a spotřebovat více dat.",
+  "confirmRefetchItemImagesBody": "Vymaže se celá místní mezipaměť obrázků předmětů a ikony předmětů se stáhnou znovu. Obrázky detailu se stáhnou až při příštím otevření detailu předmětu. Podle počtu předmětů to může trvat několik minut a spotřebovat více dat.",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1262,7 +1263,7 @@
   "@overlayPromptTitle": {
     "description": "Title of the prompt that asks to turn on in-game prompts (overlay permission)"
   },
-  "overlayPromptBody": "Při zachytávání zobrazuje tato aplikace nad hrou upozornění jako „získáno“, abyste věděli, kdy můžete přepnout na další baner. Klepněte na „Přejít do nastavení“, najděte tuto aplikaci v seznamu, který se otevře, a zapněte ji. Po návratu do této aplikace bude pokračovat.",
+  "overlayPromptBody": "Při zachytávání zobrazuje tato aplikace nad hrou upozornění jako „získáno“, abyste věděli, kdy můžete přepnout na další banner. Klepněte na „Přejít do nastavení“, najděte tuto aplikaci v seznamu, který se otevře, a zapněte ji. Po návratu do této aplikace bude pokračovat.",
   "@overlayPromptBody": {
     "description": "Explains the in-game prompts and where to turn on the overlay permission; quotes the system permission name of this locale (\"Display over other apps\")"
   },
@@ -1365,7 +1366,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "Od teď Aktualizovat čte log automaticky. Další nastavení není potřeba.",
+  "setupDoneBody": "Od teď se po klepnutí na „Aktualizovat“ zachycení provede automaticky. Další nastavení není potřeba.",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1480,8 +1481,8 @@
   "proxyResidueFailed": "Obnovení se nepodařilo. Zapněte bezdrátové ladění nebo této aplikaci povolte root a zkuste to znovu.",
   "proxyResidueRestoredNotice": "Poslední zachytávání neskončilo správně, proto bylo nastavení proxy vráceno na původní hodnotu.",
   "captureNotifyChannel": "Zachycení",
-  "captureNotifyProgress": "Zachytávání… získáno {obtained}/{needed} banerů",
-  "captureNotifyHint": "Po přepnutí na každý baner počkejte na upozornění „získáno“ a teprve poté přepněte na další",
+  "captureNotifyProgress": "Zachytávání… získáno {obtained}/{needed} bannerů",
+  "captureNotifyHint": "Po přepnutí na každý banner počkejte na upozornění „získáno“ a teprve poté přepněte na další",
   "captureNotifyAllTitle": "Všechny bannery získány",
   "captureNotifyAllBody": "Vraťte se prosím do aplikace",
   "capturePoolRead": "Získáno: {pool}. Můžete přepnout na další",
@@ -1489,7 +1490,7 @@
   "capturePoolReading": "Načítání… zatím nepřepínejte banner",
   "progressCheckingLogAccess": "Příprava zachycení...",
   "progressLogUnavailableTitle": "Automatické zachycení není možné",
-  "progressOpenGameHintAndroid": "Otevřete ve hře Silver Palace Revelation Records a v rozbalovací nabídce „Revelation Type“ postupně přepněte každý baner. Po každém přepnutí počkejte na upozornění „získáno“ nebo krátké zavibrování, než přepnete na další.",
+  "progressOpenGameHintAndroid": "Otevřete ve hře Silver Palace Revelation Records a v rozbalovací nabídce „Revelation Type“ postupně vyberte každý banner. Po každém přepnutí počkejte na upozornění „získáno“ nebo krátké zavibrování, než přepnete na další.",
   "progressCaptureNormalPageNote": "Hra zobrazí „Webová stránka není k dispozici“. To je normální. Neodstraňujte oznámení této aplikace, dokud zachycení neskončí.",
   "progressCredentialReady": "Odkazy na bannery získány. Příprava načtení záznamů...",
   "progressLogConnectionLost": "Spojení s bezdrátovým laděním bylo přerušeno, připojuji znovu... Pokud se neobnoví, zkontrolujte připojení k síti Wi‑Fi.",

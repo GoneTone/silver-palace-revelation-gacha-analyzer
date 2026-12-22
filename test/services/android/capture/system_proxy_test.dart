@@ -87,10 +87,11 @@ void main() {
         appPackage: 'tw.reh.silverpalace.gacha',
         original: null,
       ),
-      r"trap '' HUP; setsid sh -c 'while :; do p=$(settings get global http_proxy); "
-      r'[ "$p" = "127.0.0.1:41234" ] || exit 0; '
+      r"trap '' HUP; setsid sh -c 'n=0; while :; do p=$(settings get global http_proxy); "
+      r'if [ "$p" = "127.0.0.1:41234" ]; then n=0; '
       r'pidof tw.reh.silverpalace.gacha >/dev/null || '
       '{ $clearCmd; exit 0; }; '
+      r'elif [ -n "$p" ] || [ $n -ge 5 ]; then exit 0; else n=$((n+1)); fi; '
       r"sleep 2; done' </dev/null >/dev/null 2>&1 &",
     );
   });
@@ -120,10 +121,11 @@ void main() {
         appPackage: 'tw.reh.silverpalace.gacha',
         original: '[::1]:8080',
       ),
-      r"trap '' HUP; setsid sh -c 'while :; do p=$(settings get global http_proxy); "
-      r'[ "$p" = "127.0.0.1:41234" ] || exit 0; '
+      r"trap '' HUP; setsid sh -c 'n=0; while :; do p=$(settings get global http_proxy); "
+      r'if [ "$p" = "127.0.0.1:41234" ]; then n=0; '
       r'pidof tw.reh.silverpalace.gacha >/dev/null || '
       r'{ settings put global http_proxy "[::1]:8080"; exit 0; }; '
+      r'elif [ -n "$p" ] || [ $n -ge 5 ]; then exit 0; else n=$((n+1)); fi; '
       r"sleep 2; done' </dev/null >/dev/null 2>&1 &",
     );
   });

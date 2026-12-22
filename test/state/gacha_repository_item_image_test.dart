@@ -479,7 +479,6 @@ void main() {
           _id('法索'): const ItemImageEntry(
             iconUrl: 'https://sp.csxylic.com/icons/1003.webp',
             noImage: false,
-            permanentNoImage: false,
             kind: kItemKindCharacter,
             sourceId: 11041003,
             detailByLang: {
@@ -540,7 +539,6 @@ void main() {
           _id('Firtho'): const ItemImageEntry(
             iconUrl: iconUrl,
             noImage: false,
-            permanentNoImage: false,
             kind: kItemKindCharacter,
             sourceId: 11041003,
             detailByLang: {

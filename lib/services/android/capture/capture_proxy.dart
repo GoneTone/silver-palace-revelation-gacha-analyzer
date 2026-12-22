@@ -286,12 +286,22 @@ class CaptureProxy {
       upstream.destroy();
     }
 
+    // 對方收完才繼續讀，否則下載大檔時整份內容會堆在記憶體裡。
+    void Function(Uint8List) forward(
+      Socket to,
+      StreamSubscription<Uint8List> Function() from,
+    ) => (data) {
+      to.add(data);
+      from().pause(to.flush().catchError((Object _) {}));
+    };
+
     sub
-      ..onData(upstream.add)
+      ..onData(forward(upstream, () => sub))
       ..onError(fail)
       ..onDone(() => upstream.close().ignore());
-    upstream.listen(
-      client.add,
+    late final StreamSubscription<Uint8List> down;
+    down = upstream.listen(
+      forward(client, () => down),
       onError: fail,
       onDone: () => client.close().ignore(),
       cancelOnError: true,

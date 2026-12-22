@@ -450,7 +450,7 @@ class _Body extends StatelessWidget {
               const SizedBox(height: AppSpacing.s),
               Text(
                 l.progressPartialFailed(
-                  failedBanners.map(resolveBannerName).join('、'),
+                  failedBanners.map(resolveBannerName).join(_listSeparator(l)),
                 ),
                 style: TextStyle(color: tokens.stateDanger),
               ),
@@ -459,7 +459,9 @@ class _Body extends StatelessWidget {
               const SizedBox(height: AppSpacing.s),
               Text(
                 l.progressRetentionGapHint(
-                  retentionGapBanners.map(resolveBannerName).join('、'),
+                  retentionGapBanners
+                      .map(resolveBannerName)
+                      .join(_listSeparator(l)),
                 ),
                 style: TextStyle(color: tokens.stateWarning),
               ),
@@ -489,6 +491,14 @@ class _Body extends StatelessWidget {
       null => const SizedBox.shrink(),
     };
   }
+
+  /// 列舉多個卡池名稱時的分隔符號。
+  static String _listSeparator(AppLocalizations l) =>
+      switch (l.localeName.split('_').first) {
+        'zh' || 'ja' => '、',
+        'ar' => '، ',
+        _ => ', ',
+      };
 
   /// 將 [UpdateError] 轉為對應的本地化錯誤訊息。
   String _resolveError(UpdateError error, AppLocalizations l) =>

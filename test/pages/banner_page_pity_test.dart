@@ -78,6 +78,21 @@ void main() {
     );
   });
 
+  testWidgets('the record table explains the UP-only count', (tester) async {
+    final l = await _pumpBanner(tester, '2001', recordsFromLevels([0, 3, 0]));
+    final up = find.byTooltip(
+      RegExp(
+        RegExp.escape(l.tableMainPityTooltip(l.rarityUpStar(l.rarityStar(5)))),
+      ),
+    );
+    await tester.scrollUntilVisible(
+      up,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    expect(up, findsOneWidget);
+  });
+
   testWidgets('limited pool shows UP and any-rarity pities', (tester) async {
     // 由新到舊：一般、UP 4★、一般、非 UP 4★、UP 5★、一般、歪 5★、一般。
     final records = recordsFromLevels([0, 2, 0, 1, 4, 0, 3, 0]);

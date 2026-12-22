@@ -35,7 +35,7 @@ class RootShellException implements Exception {
 
 /// 以一個常駐的 `su` 程序執行 root 指令。
 ///
-/// 等待擷取紀錄時每秒要讀兩次檔，若每次都重新執行 `su -c`，root 工具每次都會跳授權提示、
+/// 一次擷取要執行多條指令，若每次都重新執行 `su -c`，root 工具每次都會跳授權提示、
 /// 寫授權記錄；所以整個 session 只開一次 `su`，指令都從它的 stdin 送進去，
 /// 每條指令後印一個隨機結束標記來切出輸出。
 ///

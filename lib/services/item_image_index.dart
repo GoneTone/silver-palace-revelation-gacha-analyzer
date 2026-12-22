@@ -88,17 +88,15 @@ class ItemDetailL10n {
   };
 }
 
-/// 單一 resourceId 的圖片索引條目（正取 / 負取 / 永久負取）。
+/// 單一 resourceId 的圖片索引條目（正取 / 負取）。
 ///
 /// - 正取：[iconUrl] 非空、[noImage] = false → [hasIcon] 為 true。
-/// - 負取（非永久）：[noImage] = true、[permanentNoImage] = false，每次更新重試。
-/// - 永久負取：[permanentNoImage] = true（確認非角色），不再重試。
+/// - 負取：[noImage] = true，每次更新重試。
 class ItemImageEntry {
   /// 建立 [ItemImageEntry]。
   const ItemImageEntry({
     required this.iconUrl,
     required this.noImage,
-    required this.permanentNoImage,
     this.detailByLang = const {},
     this.kind,
     this.sourceId,
@@ -109,12 +107,6 @@ class ItemImageEntry {
 
   /// 負取標記：本物經 API 確認無圖（非角色／圖未上架）。
   final bool noImage;
-
-  /// 永久負取標記：確認非角色、不再重試（D11 最佳化）。
-  ///
-  /// OPEN ITEM（R17）：判定條件待 §九 API 樣本確認前一律寫 false（每次重試），
-  /// 永久負取分支尚未啟用；schema 先就位，待樣本到位再補判定。
-  final bool permanentNoImage;
 
   /// 各語言 dialog 詳情；key 為擷取 languageCode。某 lang 不在 map = 尚未抓。
   final Map<String, ItemDetailL10n> detailByLang;
@@ -140,7 +132,7 @@ class ItemImageIndex {
   /// 建立空 index。
   const ItemImageIndex.empty() : items = const {};
 
-  /// `resourceId` → [ItemImageEntry]（含正取 / 負取 / 永久負取）。
+  /// `resourceId` → [ItemImageEntry]（含正取 / 負取）。
   final Map<int, ItemImageEntry> items;
 
   /// 以 [resourceId] 查 entry；查無回 null。
@@ -192,7 +184,6 @@ class ItemImageIndexStorage {
         items[id] = ItemImageEntry(
           iconUrl: v['icon_url'] as String?,
           noImage: (v['no_image'] as bool?) ?? false,
-          permanentNoImage: (v['permanent_no_image'] as bool?) ?? false,
           detailByLang: _detailByLangFromJson(v['detail_by_lang']),
           kind: v['kind'] as String?,
           sourceId: v['source_id'] as int?,
@@ -213,7 +204,6 @@ class ItemImageIndexStorage {
         (k, v) => MapEntry('$k', {
           'icon_url': v.iconUrl,
           'no_image': v.noImage,
-          'permanent_no_image': v.permanentNoImage,
           'detail_by_lang': v.detailByLang.map(
             (l, d) => MapEntry(l, d.toJson()),
           ),
@@ -330,7 +320,7 @@ Future<void> writeImageFileAtomic(File target, List<int> bytes) async {
 
 /// 判斷某 [resourceId] 是否需要（重新）抓圖。
 ///
-/// 回傳 true 的情形：(1) index 無此紀錄；(2) 負取且非永久（每次更新重試）；
+/// 回傳 true 的情形：(1) index 無此紀錄；(2) 負取（每次更新重試）；
 /// (3) index 標記正取（[ItemImageEntry.hasIcon]）但對應 icon cache 檔已不存在——
 /// 例如使用者手動刪除快取資料夾，使記憶體 index 與磁碟不同步。少了 (3) 的話，
 /// 檔案被刪後 worklist 仍視為「已抓」而永不補圖，需重啟讓 index 從磁碟重載才恢復。
@@ -339,8 +329,7 @@ bool needsItemImageFetch({
   required Directory cacheDir,
   required int resourceId,
 }) {
-  if (existing == null) return true;
-  if (existing.noImage) return !existing.permanentNoImage;
+  if (existing == null || existing.noImage) return true;
   if (existing.hasIcon) {
     return !itemIconCacheFile(
       baseDir: cacheDir,

@@ -12,8 +12,6 @@ const kItemKindWeapon = 'kind:weapon';
 /// 解析單筆 [r] 的類型聚合鍵：以 [index] 的網站歸屬 kind（`resourceId → kind`）
 /// 判定（角色／動機），跨語系天然一致；index 無此 id 或尚未分類（kind==null）
 /// 時 fallback 回原始 `resourceType` 字串（含空字串）。
-///
-/// 等價於原神版 `itemTypeKeyOf(r, HoYoWikiIndex)`。
 String itemTypeKeyOf(GachaRecord r, ItemImageIndex index) =>
     index.lookupImage(r.resourceId)?.kind ?? r.resourceType;
 

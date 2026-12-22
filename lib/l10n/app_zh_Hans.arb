@@ -215,7 +215,7 @@
       }
     }
   },
-  "progressPoolStatus": "第 {index} / {total} 个卡池，第 {page} 页，已新增 {count} 笔",
+  "progressPoolStatus": "第 {index} / {total} 个卡池，第 {page} 页，已新增 {count} 条",
   "@progressPoolStatus": {
     "placeholders": {
       "index": {
@@ -308,7 +308,7 @@
       }
     }
   },
-  "errorGachaFailed": "重新拦截后仍无法获取记录，服务器可能暂时异常，请稍后再试",
+  "errorGachaFailed": "重新捕获后仍无法获取记录，服务器可能暂时异常，请稍后再试",
   "errorNoRecords": "此账号尚无任何卡池记录",
   "errorNetwork": "网络连接失败，请检查网络后重试",
   "errorUnexpected": "发生意外错误，请稍后再试",
@@ -336,11 +336,11 @@
   "settingsLanguage": "语言",
   "settingsLocaleSystem": "跟随系统",
   "settingsDataLanguage": "数据语言",
-  "settingsDataLanguageDesc": "统一卡池历史数据的显示语言，独立于应用程序界面语言。设定后更新或导入数据会自动转换成此语言。",
-  "settingsDataLanguageUnset": "未设定（不转换）",
+  "settingsDataLanguageDesc": "统一卡池历史数据的显示语言，独立于应用程序界面语言。设置后更新或导入数据会自动转换成此语言。",
+  "settingsDataLanguageUnset": "未设置（不转换）",
   "settingsDataLanguageUnify": "立即转换数据语言",
   "settingsDataLanguageUnifying": "转换中...",
-  "settingsDataLanguageUnifyDone": "已转换 {converted} 笔{fromTitle, plural, =0{} other{（其中 {fromTitle} 笔由称号改回本名）}}，{unresolved} 笔无法转换。",
+  "settingsDataLanguageUnifyDone": "已转换 {converted} 条{fromTitle, plural, =0{} other{（其中 {fromTitle} 条由称号改回本名）}}，{unresolved} 条无法转换。",
   "@settingsDataLanguageUnifyDone": {
     "placeholders": {
       "converted": {
@@ -355,6 +355,7 @@
     }
   },
   "settingsDataLanguageUnifyFailed": "转换失败，数据未变更。请检查网络后重试。",
+  "settingsDataLanguageUnifyPartialFailed": "{failed} 个账号转换失败，数据未变更。请检查网络后重试。",
   "settingsDataManagement": "数据管理",
   "settingsCloudSync": "云端同步",
   "cloudSyncIntro": "关联 Google 账号后，破幕记录会自动备份到你的 Google 云端硬盘，并在多台设备间同步。",
@@ -668,7 +669,7 @@
   "@confirmRefetchItemImagesTitle": {
     "description": "Title of the AlertDialog confirming the refetch action."
   },
-  "confirmRefetchItemImagesBody": "这会清除所有本机物品图片缓存并重新下载角色图标。详情图会在下次打开物品详情时按需下载。依物品数量，可能花费数分钟的流量与时间。",
+  "confirmRefetchItemImagesBody": "这会清除所有本机物品图片缓存并重新下载物品图标。详情图会在下次打开物品详情时按需下载。依物品数量，可能花费数分钟的流量与时间。",
   "@confirmRefetchItemImagesBody": {
     "description": "Body of the AlertDialog confirming the refetch action; warns about traffic and time cost."
   },
@@ -1361,7 +1362,7 @@
   "@setupDoneTitle": {
     "description": "Title when setup finished"
   },
-  "setupDoneBody": "之后点「更新数据」都会自动读取，不用再设置。",
+  "setupDoneBody": "之后点「更新数据」都会自动捕获，不用再设置。",
   "@setupDoneBody": {
     "description": "Body when setup finished"
   },
@@ -1469,12 +1470,12 @@
   "dialogOpenTitle": "打开",
   "actionSave": "保存",
   "settingsLogsShare": "分享日志",
-  "proxyResidueTitle": "上次抓取没有正常结束",
+  "proxyResidueTitle": "上次捕获没有正常结束",
   "proxyResidueBody": "手机的代理设置还没还原，其他 App 可能无法联网。点「还原」会用 root 或无线调试把它改回原来的值。",
   "proxyResidueRestore": "还原",
   "proxyResidueLater": "稍后",
   "proxyResidueFailed": "无法还原。请打开无线调试，或允许本 App 使用 root 权限，再试一次。",
-  "proxyResidueRestoredNotice": "上次抓取没有正常结束，已把代理设置改回原来的值。",
+  "proxyResidueRestoredNotice": "上次捕获没有正常结束，已把代理设置改回原来的值。",
   "captureNotifyChannel": "捕获",
   "captureNotifyProgress": "捕获中…已获取 {obtained}/{needed} 个卡池",
   "captureNotifyHint": "切到每个卡池后，看到「已获取」的提示再切下一个",

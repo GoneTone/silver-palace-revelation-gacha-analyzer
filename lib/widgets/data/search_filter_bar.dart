@@ -61,8 +61,11 @@ class _SearchFilterBarState extends State<SearchFilterBar>
   @override
   void didUpdateWidget(covariant SearchFilterBar oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.state.filter.query != _ctrl.text) {
-      _ctrl.text = widget.state.filter.query;
+    // 只跟隨外部改動：打字後 200ms 內的重建還帶著舊條件，不能蓋掉剛打的字。
+    final query = widget.state.filter.query;
+    if (query != oldWidget.state.filter.query && query != _ctrl.text) {
+      _debounce?.cancel();
+      _ctrl.text = query;
     }
   }
 
@@ -79,6 +82,13 @@ class _SearchFilterBarState extends State<SearchFilterBar>
     _debounce = Timer(const Duration(milliseconds: 200), () {
       widget.onFilterChanged(widget.state.filter.copyWith(query: text));
     });
+  }
+
+  /// 清除所有條件，連同還沒套用的搜尋文字。
+  void _clear() {
+    _debounce?.cancel();
+    _ctrl.clear();
+    widget.onClear();
   }
 
   @override
@@ -139,7 +149,7 @@ class _SearchFilterBarState extends State<SearchFilterBar>
           ),
           if (widget.state.filter.hasAny)
             TextButton.icon(
-              onPressed: widget.onClear,
+              onPressed: _clear,
               icon: const Icon(Icons.clear, size: 16),
               label: Text(l.filterClear),
             ),

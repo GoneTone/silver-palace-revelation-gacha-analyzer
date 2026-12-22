@@ -84,6 +84,7 @@ class _FakeConverter extends GachaLanguageConverter {
 ProviderContainer _buildContainer({
   required Directory tempDir,
   bool useRealConverter = false,
+  GachaLanguageConverter? converter,
 }) {
   final mockClient = MockClient(
     (_) async => http.Response.bytes([0x89, 0x50, 0x4E, 0x47, 1, 2, 3], 200),
@@ -99,7 +100,9 @@ ProviderContainer _buildContainer({
         () => CancellableHttpClient(client: mockClient, cancel: () {}),
       ),
       if (!useRealConverter)
-        gachaLanguageConverterProvider.overrideWithValue(_FakeConverter()),
+        gachaLanguageConverterProvider.overrideWithValue(
+          converter ?? _FakeConverter(),
+        ),
     ],
   );
 }
@@ -433,14 +436,81 @@ void main() {
     // FAIL_UID 轉換失敗被吞，100000001 成功轉換。
     expect(result.total, greaterThanOrEqualTo(1));
     expect(result.converted, greaterThanOrEqualTo(1));
+    expect(result.accounts, 2);
+    expect(result.failedAccounts, 1);
+    expect(result.allFailed, isFalse);
 
     // 100000001 的名稱已轉換（附後綴）。
     final stateAfter = container.read(gachaRepositoryProvider);
     expect(stateAfter.byUid['100000001']!.banners['1']!.first.name, '角色A@en');
   });
+
+  test('unifyDataLanguage: 每個帳號都失敗 → allFailed，資料不變且清掉進度', () async {
+    SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
+    await GachaStorage(tempDir).save(
+      BannerStorage(
+        playerId: '100000001',
+        languageCode: 'zh-Hant',
+        lastUpdated: DateTime.utc(2026, 1, 1),
+        banners: {
+          '1': [_rec(1001, '角色A')],
+        },
+      ),
+    );
+    final container = _buildContainer(
+      tempDir: tempDir,
+      converter: _OfflineConverter(),
+    );
+    addTearDown(container.dispose);
+    final notifier = container.read(gachaRepositoryProvider.notifier);
+    await notifier.waitForBootstrap();
+
+    final result = await notifier.unifyDataLanguage();
+
+    expect(result.allFailed, isTrue);
+    final after = container.read(gachaRepositoryProvider);
+    expect(after.progress, isNull);
+    expect(after.byUid['100000001']!.banners['1']!.first.name, '角色A');
+  });
+
+  test('unifyDataLanguage: 轉換中不能同時跑另一次，取消後不再處理下一個帳號', () async {
+    SharedPreferences.setMockInitialValues({'pref.dataLanguage': 'en'});
+    final storage = GachaStorage(tempDir);
+    for (final uid in ['100000001', '100000002']) {
+      await storage.save(
+        BannerStorage(
+          playerId: uid,
+          languageCode: 'zh-Hant',
+          lastUpdated: DateTime.utc(2026, 1, 1),
+          banners: {
+            '1': [_rec(1001, '角色A')],
+          },
+        ),
+      );
+    }
+    final container = _buildContainer(tempDir: tempDir);
+    addTearDown(container.dispose);
+    final notifier = container.read(gachaRepositoryProvider.notifier);
+    await notifier.waitForBootstrap();
+
+    final first = notifier.unifyDataLanguage();
+    expect((await notifier.unifyDataLanguage()).accounts, 0);
+    notifier.cancelPreparing();
+    expect((await first).accounts, 1);
+    expect(container.read(gachaRepositoryProvider).progress, isNull);
+  });
 }
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
+
+/// 每次轉換都丟例外（模擬連不上網站）的轉換器。
+class _OfflineConverter extends _FakeConverter {
+  @override
+  Future<({BannerStorage data, LangConvertResult result})> convert(
+    BannerStorage data,
+    String targetLang,
+  ) async => throw const SocketException('offline');
+}
 
 /// 對指定 [failOnUid] 的 [save] 會拋出例外的測試用 storage。
 class _FailingStorage extends GachaStorage {

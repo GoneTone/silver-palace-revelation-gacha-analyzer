@@ -125,7 +125,7 @@ The Windows version may trigger anti-virus software during installation and exec
 ### Prerequisites
 
 - Build the Windows version on Windows; the Android version also needs [Android Studio](https://developer.android.com/studio) (Android SDK)
-- [Flutter SDK](https://docs.flutter.dev/install) (latest stable)
+- [Flutter SDK](https://docs.flutter.dev/install) (the version pinned in `.fvmrc`; [FVM](https://fvm.app/) recommended)
 - [Rust toolchain](https://rustup.rs/) (stable)
 - Run `flutter doctor` and install anything it flags as missing
 

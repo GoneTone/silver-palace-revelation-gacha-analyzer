@@ -113,19 +113,6 @@ class _BannerPageState extends ConsumerState<BannerPage> {
     );
   }
 
-  /// 依 [cardPoolType] 查找對應的 [GachaType]；找不到時回傳含預設值的佔位物件。
-  GachaType _resolveType() => gachaTypes.firstWhere(
-    (t) => t.key == cardPoolType,
-    orElse: () => GachaType(
-      cardPoolType: int.tryParse(cardPoolType) ?? 0,
-      nameKey: cardPoolType,
-      pities: const [
-        PityRule(rank: 5, threshold: 80),
-        PityRule(rank: 4, threshold: 10),
-      ],
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
@@ -142,7 +129,7 @@ class _BannerPageState extends ConsumerState<BannerPage> {
     if (activeData == null) {
       return noSyncPageBody(context);
     }
-    final type = _resolveType();
+    final type = gachaTypeFor(cardPoolType);
     final records = activeData.banners[cardPoolType] ?? const [];
 
     if (records.isEmpty) {
@@ -181,15 +168,12 @@ class _BannerPageState extends ConsumerState<BannerPage> {
         ? pityFor(primary, upOnly: false)
         : null;
     final secondaryPityData = secondary == null ? null : pityFor(secondary);
-    final filterState = ref.watch(recordFilterProvider(cardPoolType));
     final allRows = buildRecordRows(
       records,
       imageIndex,
       mainRank: primary.rank,
       upOnly: primary.upOnly,
     );
-    final filtered = filterRecordRows(allRows, filterState.filter);
-    final sorted = sortRecordRows(filtered, filterState.sort);
     final availableItemTypes =
         allRows
             .map((row) => row.itemTypeKey)
@@ -197,6 +181,11 @@ class _BannerPageState extends ConsumerState<BannerPage> {
             .toSet()
             .toList()
           ..sort();
+    final filterState = ref
+        .watch(recordFilterProvider(cardPoolType))
+        .withAvailableItemTypes(availableItemTypes);
+    final filtered = filterRecordRows(allRows, filterState.filter);
+    final sorted = sortRecordRows(filtered, filterState.sort);
     final fiveStarItems = buildFiveStarCollection(records, index: imageIndex);
 
     /// 依 [col] 輪替排序（降冪 → 升冪 → 取消）。
@@ -249,7 +238,6 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                           c.maxWidth >= 1024 ||
                           phoneOrientationOf(context) ==
                               PhoneOrientation.landscape;
-                      final mid = c.maxWidth < 1024;
 
                       final primaryCard = PityCard(
                         label: l.pityRank(
@@ -318,37 +306,23 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                           ),
                         );
                       }
-                      if (mid) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            primaryCard,
-                            const SizedBox(height: AppSpacing.m),
-                            IntrinsicHeight(
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  if (secondaryCard != null) ...[
-                                    Expanded(child: secondaryCard),
-                                    const SizedBox(width: AppSpacing.m),
-                                  ],
-                                  Expanded(child: totalCard),
-                                ],
-                              ),
-                            ),
-                          ],
-                        );
-                      }
                       return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           primaryCard,
                           const SizedBox(height: AppSpacing.m),
-                          if (secondaryCard != null) ...[
-                            secondaryCard,
-                            const SizedBox(height: AppSpacing.m),
-                          ],
-                          totalCard,
+                          IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                if (secondaryCard != null) ...[
+                                  Expanded(child: secondaryCard),
+                                  const SizedBox(width: AppSpacing.m),
+                                ],
+                                Expanded(child: totalCard),
+                              ],
+                            ),
+                          ),
                         ],
                       );
                     },
@@ -525,6 +499,7 @@ class _BannerPageState extends ConsumerState<BannerPage> {
                     rows: sorted,
                     sort: filterState.sort,
                     mainRank: primary.rank,
+                    upOnly: primary.upOnly,
                     serverUtcOffset: activeData.serverUtcOffset,
                     onSortColumnTapped: cycleSort,
                     // 卡片模式的排序按鈕放在上方篩選列。

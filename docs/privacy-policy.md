@@ -2,7 +2,7 @@
 
 適用於「白銀之城破幕卡池分析」（套件名稱 `tw.reh.silverpalace.gacha`）的 Android 版與 Windows 版。
 
-最後更新：2026-12-20
+最後更新：2026-12-22
 
 [繁體中文](#繁體中文) | [English](#english)
 
@@ -19,17 +19,17 @@
 
 以上資料存在你的裝置上，在 App 內刪除帳號會一併刪除該帳號的資料。
 
-- **Android 版**：解除安裝 App 會刪除裝置上的資料。Android 的系統備份可能會把 App 資料（破幕紀錄、設定）備份到你自己的 Google 帳號，是否備份由你裝置上的備份設定決定；重新安裝或換新裝置時，系統可能會還原這份備份。加密保存的憑證（例如無線偵錯的配對金鑰）不會備份，還原後需要重新配對。
+- **Android 版**：解除安裝 App 會刪除裝置上的資料。Android 的系統備份可能會把 App 資料（破幕紀錄、上述查詢參數、設定與執行紀錄）備份到你自己的 Google 帳號，是否備份由你裝置上的備份設定決定；重新安裝或換新裝置時，系統可能會還原這份備份。加密保存的憑證（例如無線偵錯的配對金鑰）不會備份，還原後需要重新配對。
 - **Windows 版**：資料存在 `%APPDATA%\tw.reh\silver_palace_revelation_gacha_analyzer`。解除安裝時會詢問是否一併刪除，預設保留；保留的話可以之後自行刪除這個資料夾。解除安裝時一定會嘗試移除本機產生的根憑證（Windows 會跳出一次確認視窗，按「是」才會刪除）並刪除它的私密金鑰資料夾 `%APPDATA%\silver_palace_revelation_gacha_analyzer\ca`，不受上述「是否刪除資料」的選擇影響。
 
 ### 會連線的對象
 
 - **白銀之城官方伺服器**：用上述查詢參數取得你的破幕紀錄。這和你在遊戲內開啟「破幕紀錄」時送出的請求相同。
 - **sp.csxylic.com**（非官方粉絲站）：下載物品清單、詳情頁與圖片，不傳送任何使用者資料。
-- **GitHub**：檢查有沒有新版本、取得更新說明。
-- **Google Play**（只限 Android 版）：檢查有沒有新版本、下載更新。
+- **GitHub**：檢查有沒有新版本、取得更新說明；Windows 版也從這裡下載更新安裝檔。
+- **Google Play**（只限 Android 版）：檢查有沒有新版本、下載更新，以及顯示 Google Play 的評分視窗。
 - **Google AdMob**（只限 Android 版）：在部分頁面的內容之間顯示原生廣告，見下方「廣告」。
-- **Google 雲端硬碟**（只在你自己開啟雲端同步時）：把破幕紀錄寫入你自己的 Google 雲端硬碟中、只有本 App 能存取的隱藏資料夾（appDataFolder）。App 只會取得你的 Google 帳號 email 用來顯示「已連結哪個帳號」，以及存取這個資料夾的權限。你可以隨時在設定頁中斷連結，並到 Google 帳號的安全性設定移除授權。
+- **Google 雲端硬碟**（只在你自己開啟雲端同步時）：把破幕紀錄、帳號 UID 與別名寫入你自己的 Google 雲端硬碟中、只有本 App 能存取的隱藏資料夾（appDataFolder）。App 只會取得你的 Google 帳號 email 用來顯示「已連結哪個帳號」，以及存取這個資料夾的權限。你可以隨時在設定頁中斷連結，並到 Google 帳號的安全性設定移除授權。
 
 ### Android 版取得查詢參數的方式
 
@@ -96,17 +96,17 @@ This app is an unofficial fan-made tool and is not affiliated with the developer
 
 This data is stored on your device. Deleting an account in the app removes that account's data.
 
-- **Android**: uninstalling the app removes the data on the device. Android's system backup may back up the app data (revelation history, settings) to your own Google account, depending on your device's backup setting, and may restore it when you reinstall or set up a new device. Encrypted credentials (such as the wireless debugging pairing key) are not backed up; after a restore you need to pair again.
+- **Android**: uninstalling the app removes the data on the device. Android's system backup may back up the app data (revelation history, the query parameters above, settings and logs) to your own Google account, depending on your device's backup setting, and may restore it when you reinstall or set up a new device. Encrypted credentials (such as the wireless debugging pairing key) are not backed up; after a restore you need to pair again.
 - **Windows**: the data is stored in `%APPDATA%\tw.reh\silver_palace_revelation_gacha_analyzer`. The uninstaller asks whether to delete it and keeps it by default; you can delete that folder yourself later. Uninstalling always tries to remove the locally generated root certificate (Windows asks you to confirm once; it is deleted only if you choose Yes) and deletes its private key folder `%APPDATA%\silver_palace_revelation_gacha_analyzer\ca`, whatever you choose about the data.
 
 ### Services the app connects to
 
 - **Silver Palace official servers**: to fetch your revelation history with the parameters above. This is the same request the game sends when you open Revelation Records.
 - **sp.csxylic.com** (an unofficial fan site): to download the item lists, item pages, and images. No user data is sent.
-- **GitHub**: to check for new versions and fetch release notes.
-- **Google Play** (Android only): to check for and download updates.
+- **GitHub**: to check for new versions and fetch release notes; the Windows version also downloads update installers from here.
+- **Google Play** (Android only): to check for and download updates, and to show the Google Play review prompt.
 - **Google AdMob** (Android only): to show native ads between the content of some pages; see "Ads" below.
-- **Google Drive** (only if you turn on cloud sync yourself): the app writes your revelation history to a hidden folder in your own Google Drive that only this app can access (appDataFolder). The app only gets your Google account email, to show which account is linked, and access to that folder. You can unlink at any time in Settings and remove the access in your Google Account security settings.
+- **Google Drive** (only if you turn on cloud sync yourself): the app writes your revelation history, account UIDs and aliases to a hidden folder in your own Google Drive that only this app can access (appDataFolder). The app only gets your Google account email, to show which account is linked, and access to that folder. You can unlink at any time in Settings and remove the access in your Google Account security settings.
 
 ### How the Android version gets the query parameters
 

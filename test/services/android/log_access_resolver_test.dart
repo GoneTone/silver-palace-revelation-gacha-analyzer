@@ -490,6 +490,12 @@ void main() {
       expect(platform.adbWifiWrites, isEmpty);
     });
 
+    test('requireGame false resolves without the game', () async {
+      platform.games = [];
+      final r = await resolver().resolve(requireGame: false) as LogAccessReady;
+      expect(r.game, isNull);
+    });
+
     test('ready carries the first sorted installed package', () async {
       platform.games = [
         '$silverPalacePackagePrefix.b',

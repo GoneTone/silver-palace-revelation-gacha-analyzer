@@ -28,7 +28,7 @@ class GachaStats {
   final int threeStarCount;
 
   /// 各物品類型的抽數，key = [itemTypeKeyOf] 產物（canonical 鍵如 `kind:character`／
-  /// `kind:item`，或未知 resourceType 的 fallback 原始字串）。
+  /// `kind:weapon`，或未知 resourceType 的 fallback 原始字串）。
   final Map<String, int> byItemType;
 
   /// 計算 [n] 在總抽數中的占比；總抽數為 0 時回傳 0.0。

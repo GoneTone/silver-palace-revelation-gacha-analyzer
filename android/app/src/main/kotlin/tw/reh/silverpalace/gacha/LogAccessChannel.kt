@@ -26,7 +26,7 @@ import java.net.NetworkInterface
 import java.util.ArrayDeque
 
 /**
- * Android 讀取遊戲記錄所需的系統功能：Settings.Global、NSD、跳轉系統設定、權限、開遊戲。
+ * Android 自動擷取所需的系統功能：Settings.Global、NSD、跳轉系統設定、權限、開遊戲。
  * 對應 Dart 端 `LogAccessPlatform`。
  */
 class LogAccessChannel(private val activity: Activity, messenger: BinaryMessenger) :

@@ -7,7 +7,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/state/item_image_index.d
 import 'package:silver_palace_revelation_gacha_analyzer/theme/tokens.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/preloaded_item_images.dart';
 
-/// 顯示一筆破幕物品的 icon；無圖（動機/道具/未抓）一律 [_Placeholder]。
+/// 顯示一筆破幕物品的 icon；無圖（網站沒有或還沒抓）一律 [_Placeholder]。
 ///
 /// 「是否有圖」權威為圖片索引的實際抓取結果（D7）：index 無成功 icon 時
 /// 一律走 placeholder（依稀有度上色），絕不回 [SizedBox.shrink]。

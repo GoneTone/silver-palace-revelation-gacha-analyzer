@@ -105,7 +105,6 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
     required int resourceId,
     required String? iconUrl,
     required bool noImage,
-    required bool permanentNoImage,
     String? kind,
     int? sourceId,
   }) async {
@@ -116,7 +115,6 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
         ..[resourceId] = ItemImageEntry(
           iconUrl: iconUrl,
           noImage: noImage,
-          permanentNoImage: permanentNoImage,
           detailByLang: prev?.detailByLang ?? const {},
           kind: kind ?? prev?.kind,
           sourceId: sourceId ?? prev?.sourceId,
@@ -159,7 +157,6 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
         ..[resourceId] = ItemImageEntry(
           iconUrl: prev?.iconUrl,
           noImage: prev?.noImage ?? false,
-          permanentNoImage: prev?.permanentNoImage ?? false,
           detailByLang: mergedDetail,
           kind: prev?.kind,
           sourceId: prev?.sourceId,
@@ -191,7 +188,7 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
 
   /// 移除所有 entry 中 lang 不在 [keepLangs] 的 detailByLang 條目（資料語言轉換後殘留清理）。
   ///
-  /// 保留 iconUrl／noImage／permanentNoImage／kind／sourceId。空 [keepLangs] 直接回 0
+  /// 保留 iconUrl／noImage／kind／sourceId。空 [keepLangs] 直接回 0
   /// （防呆：空集合會清掉全部）。回傳 detailByLang 真的有縮減的相異物品數；無縮減回 0、
   /// 不重建 index（不觸發 UI churn）。
   Future<int> pruneLanguages(Set<String> keepLangs) async {
@@ -210,7 +207,6 @@ class ItemImageIndexNotifier extends Notifier<ItemImageIndex> {
           newItems[id] = ItemImageEntry(
             iconUrl: entry.iconUrl,
             noImage: entry.noImage,
-            permanentNoImage: entry.permanentNoImage,
             detailByLang: kept,
             kind: entry.kind,
             sourceId: entry.sourceId,

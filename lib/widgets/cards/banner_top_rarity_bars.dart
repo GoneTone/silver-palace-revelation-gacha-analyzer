@@ -10,8 +10,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/utils/stat_format.dart';
 
 /// 卡池主稀有度件數長條圖。
 ///
-/// 每個 [GachaType] 依其 `primaryPity.rank` 決定該池要計數的稀有度（多為
-/// 5★，部分卡池為 4★），bar 長度為各池件數相對最大值的比例。
+/// 每個 [GachaType] 依其 `primaryPity.rank` 決定該池要計數的稀有度，bar 長度為各池件數相對最大值的比例。
 class BannerTopRarityBars extends StatelessWidget {
   /// 建立 [BannerTopRarityBars]。
   const BannerTopRarityBars({

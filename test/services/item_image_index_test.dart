@@ -10,7 +10,6 @@ void main() {
       const entry = ItemImageEntry(
         iconUrl: 'https://x/card.png',
         noImage: false,
-        permanentNoImage: false,
       );
       final index = ItemImageIndex(items: const {1211: entry});
       expect(index.lookupImage(1211), entry);
@@ -23,13 +22,7 @@ void main() {
 
     test('負取 entry 也能查到（noImage=true）', () {
       const index = ItemImageIndex(
-        items: {
-          21010024: ItemImageEntry(
-            iconUrl: null,
-            noImage: true,
-            permanentNoImage: false,
-          ),
-        },
+        items: {21010024: ItemImageEntry(iconUrl: null, noImage: true)},
       );
       final e = index.lookupImage(21010024)!;
       expect(e.noImage, isTrue);
@@ -39,29 +32,17 @@ void main() {
 
   group('ItemImageEntry.hasIcon', () {
     test('正取（iconUrl 非空、非負取）→ true', () {
-      const e = ItemImageEntry(
-        iconUrl: 'https://x/card.png',
-        noImage: false,
-        permanentNoImage: false,
-      );
+      const e = ItemImageEntry(iconUrl: 'https://x/card.png', noImage: false);
       expect(e.hasIcon, isTrue);
     });
 
     test('負取 → false', () {
-      const e = ItemImageEntry(
-        iconUrl: null,
-        noImage: true,
-        permanentNoImage: false,
-      );
+      const e = ItemImageEntry(iconUrl: null, noImage: true);
       expect(e.hasIcon, isFalse);
     });
 
     test('iconUrl 為空字串 → false', () {
-      const e = ItemImageEntry(
-        iconUrl: '',
-        noImage: false,
-        permanentNoImage: false,
-      );
+      const e = ItemImageEntry(iconUrl: '', noImage: false);
       expect(e.hasIcon, isFalse);
     });
   });
@@ -91,11 +72,7 @@ void main() {
     test('save → load roundtrip（正取）', () async {
       final original = ItemImageIndex(
         items: const {
-          1211: ItemImageEntry(
-            iconUrl: 'https://x/card.png',
-            noImage: false,
-            permanentNoImage: false,
-          ),
+          1211: ItemImageEntry(iconUrl: 'https://x/card.png', noImage: false),
         },
       );
       await storage.save(original);
@@ -103,28 +80,14 @@ void main() {
       final e = loaded.lookupImage(1211)!;
       expect(e.iconUrl, 'https://x/card.png');
       expect(e.noImage, isFalse);
-      expect(e.permanentNoImage, isFalse);
     });
 
-    test('save → load roundtrip（負取 + 永久負取）', () async {
+    test('save → load roundtrip（負取）', () async {
       final original = ItemImageIndex(
-        items: const {
-          21010024: ItemImageEntry(
-            iconUrl: null,
-            noImage: true,
-            permanentNoImage: false,
-          ),
-          21040084: ItemImageEntry(
-            iconUrl: null,
-            noImage: true,
-            permanentNoImage: true,
-          ),
-        },
+        items: const {21010024: ItemImageEntry(iconUrl: null, noImage: true)},
       );
       await storage.save(original);
       final loaded = await storage.load();
-      expect(loaded.lookupImage(21010024)!.permanentNoImage, isFalse);
-      expect(loaded.lookupImage(21040084)!.permanentNoImage, isTrue);
       expect(loaded.lookupImage(21010024)!.noImage, isTrue);
     });
 
@@ -137,24 +100,12 @@ void main() {
     test('save 兩次 → 後者覆蓋', () async {
       await storage.save(
         const ItemImageIndex(
-          items: {
-            1: ItemImageEntry(
-              iconUrl: 'a',
-              noImage: false,
-              permanentNoImage: false,
-            ),
-          },
+          items: {1: ItemImageEntry(iconUrl: 'a', noImage: false)},
         ),
       );
       await storage.save(
         const ItemImageIndex(
-          items: {
-            2: ItemImageEntry(
-              iconUrl: 'b',
-              noImage: false,
-              permanentNoImage: false,
-            ),
-          },
+          items: {2: ItemImageEntry(iconUrl: 'b', noImage: false)},
         ),
       );
       final loaded = await storage.load();
@@ -179,7 +130,6 @@ void main() {
               'icon_url': 'https://x/card.png',
               'illustration_url': 'https://x/illust.png',
               'no_image': false,
-              'permanent_no_image': false,
             },
           },
         }),
@@ -191,13 +141,7 @@ void main() {
     test('clearAll → 空 index', () async {
       await storage.save(
         const ItemImageIndex(
-          items: {
-            1211: ItemImageEntry(
-              iconUrl: 'a',
-              noImage: false,
-              permanentNoImage: false,
-            ),
-          },
+          items: {1211: ItemImageEntry(iconUrl: 'a', noImage: false)},
         ),
       );
       await storage.clearAll();
@@ -333,7 +277,6 @@ void main() {
             1211: const ItemImageEntry(
               iconUrl: 'https://x/icon.webp',
               noImage: false,
-              permanentNoImage: false,
               kind: 'kind:character',
             ),
           },
@@ -349,7 +292,7 @@ void main() {
       final file = File('${dir.path}/item_image_index.json');
       await file.writeAsString(
         '{"version":2,"items":{"1211":{"icon_url":"u","no_image":false,'
-        '"permanent_no_image":false,"detail_by_lang":{}}}}',
+        '"detail_by_lang":{}}}}',
       );
       final loaded = await ItemImageIndexStorage(dir).load();
       expect(loaded.lookupImage(1211)!.kind, isNull);
@@ -361,14 +304,9 @@ void main() {
           -11: ItemImageEntry(
             iconUrl: 'https://sp.csxylic.com/icons/a.webp',
             noImage: false,
-            permanentNoImage: false,
             sourceId: 11051501,
           ),
-          2: ItemImageEntry(
-            iconUrl: 'https://x/w.webp',
-            noImage: false,
-            permanentNoImage: false,
-          ),
+          2: ItemImageEntry(iconUrl: 'https://x/w.webp', noImage: false),
         },
       );
       await storage.save(original);
@@ -387,7 +325,6 @@ void main() {
               '7': {
                 'icon_url': 'https://x/7.webp',
                 'no_image': false,
-                'permanent_no_image': false,
                 'detail_by_lang': {
                   'zh-Hant': {
                     'title': '',
@@ -418,7 +355,6 @@ void main() {
           -1501: ItemImageEntry(
             iconUrl: 'https://sp.csxylic.com/icons/a.webp',
             noImage: false,
-            permanentNoImage: false,
             detailByLang: {
               'zh-Hant': ItemDetailL10n(
                 title: '灰姑娘',
@@ -467,7 +403,6 @@ void main() {
               'icon_url': 'https://x/role_1503.webp',
               'illustration_url': 'https://x/old_illust.webp',
               'no_image': false,
-              'permanent_no_image': false,
             },
           },
         }),
@@ -532,36 +467,16 @@ void main() {
       );
     });
 
-    test('負取非永久 → true', () {
-      const e = ItemImageEntry(
-        iconUrl: null,
-        noImage: true,
-        permanentNoImage: false,
-      );
+    test('負取 → true', () {
+      const e = ItemImageEntry(iconUrl: null, noImage: true);
       expect(
         needsItemImageFetch(existing: e, cacheDir: tempDir, resourceId: 1),
         isTrue,
       );
     });
 
-    test('永久負取 → false', () {
-      const e = ItemImageEntry(
-        iconUrl: null,
-        noImage: true,
-        permanentNoImage: true,
-      );
-      expect(
-        needsItemImageFetch(existing: e, cacheDir: tempDir, resourceId: 1),
-        isFalse,
-      );
-    });
-
     test('正取且 cache 檔存在 → false', () async {
-      const e = ItemImageEntry(
-        iconUrl: 'https://x/card.webp',
-        noImage: false,
-        permanentNoImage: false,
-      );
+      const e = ItemImageEntry(iconUrl: 'https://x/card.webp', noImage: false);
       await itemIconCacheFile(
         baseDir: tempDir,
         resourceId: 1,
@@ -574,11 +489,7 @@ void main() {
     });
 
     test('正取但 cache 檔遺失（手動刪快取）→ true', () {
-      const e = ItemImageEntry(
-        iconUrl: 'https://x/card.webp',
-        noImage: false,
-        permanentNoImage: false,
-      );
+      const e = ItemImageEntry(iconUrl: 'https://x/card.webp', noImage: false);
       expect(
         needsItemImageFetch(existing: e, cacheDir: tempDir, resourceId: 1),
         isTrue,
