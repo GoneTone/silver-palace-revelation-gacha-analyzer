@@ -237,12 +237,16 @@ void main() {
     );
 
     final block = Completer<FetchedPoolResult>();
+    final fetchStarted = Completer<void>();
     final container = ProviderContainer(
       overrides: [
         gachaStorageProvider.overrideWithValue(storage),
         gachaCaptureProvider.overrideWithValue(ScriptedCapture()),
         gachaFetcherProvider.overrideWithValue(
-          FakeGachaFetcher((_) => block.future),
+          FakeGachaFetcher((_) {
+            if (!fetchStarted.isCompleted) fetchStarted.complete();
+            return block.future;
+          }),
         ),
         cancellableHttpClientFactoryProvider.overrideWithValue(
           () => CancellableHttpClient(
@@ -270,7 +274,7 @@ void main() {
       container.read(gachaCaptureProvider) as ScriptedCapture,
       [_fakeCred()],
     );
-    await Future<void>.delayed(const Duration(milliseconds: 30));
+    await fetchStarted.future;
 
     notifier.cancelPreparing();
     await updateFut;
