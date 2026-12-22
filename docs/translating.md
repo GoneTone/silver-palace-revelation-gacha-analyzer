@@ -38,19 +38,19 @@ For in-game terms, use the official wording listed in the [glossary](術語表.m
 2. Set `@@locale` to the same code as the file name, and `localeNativeName` to the name of the language in that language.
 3. Delete the entries whose key starts with a single `@`. Keep `@@locale`.
 4. Translate the texts. Every key must be there, so leave the English text for anything you have not translated yet.
-5. Open a pull request. We can add the Android files and settings for you; the automatic checks stay red until that is done, which is fine.
+5. Open a pull request. We will take care of the remaining settings; the automatic checks stay red until that is done, which is fine.
 
-If you want to do the Android part as well: add `values-<Android code>/strings.xml`, add the language to [`locales_config.xml`](../android/app/src/main/res/xml/locales_config.xml), and update the number of languages in [`arb_terms_test.dart`](../test/l10n/arb_terms_test.dart).
+Optional: to translate the Android app name and pairing notifications as well, copy [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) to `values-<Android code>/strings.xml` and translate it.
 
 Android folder codes are not always the same as the ARB file codes. Most languages use the same code, but regions are written with `-r`, and a few languages use a different code:
 
-| Language | `lib/l10n` | `res` | `locales_config.xml` |
-|---|---|---|---|
-| Japanese (same code) | `app_ja.arb` | `values-ja` | `ja` |
-| Portuguese (Brazil) | `app_pt_BR.arb` | `values-pt-rBR` | `pt-BR` |
-| Simplified Chinese | `app_zh_Hans.arb` | `values-zh-rCN` | `zh-Hans` |
-| Hebrew | `app_he.arb` | `values-iw` | `he` |
-| Norwegian | `app_no.arb` | `values-nb` | `nb` |
+| Language | App text | Android folder |
+|---|---|---|
+| Japanese (same code) | `app_ja.arb` | `values-ja` |
+| Portuguese (Brazil) | `app_pt_BR.arb` | `values-pt-rBR` |
+| Simplified Chinese | `app_zh_Hans.arb` | `values-zh-rCN` |
+| Hebrew | `app_he.arb` | `values-iw` |
+| Norwegian | `app_no.arb` | `values-nb` |
 
 ## Your name in the app
 
@@ -104,19 +104,19 @@ After you open the pull request, automatic checks look for missing texts and pla
 2. 把 `@@locale` 改成和檔名相同的代碼，`localeNativeName` 改成該語言自己的名稱。
 3. 刪除名稱以單一個 `@` 開頭的項目，保留 `@@locale`。
 4. 翻譯文字。每個項目都要在，還沒翻譯的先保留英文。
-5. 開 PR。Android 的檔案和設定可以由我們補上；補上之前自動檢查會顯示失敗，不用在意。
+5. 開 PR。其餘設定由我們處理；處理完之前自動檢查會顯示失敗，不用在意。
 
-想一併處理 Android 的話：新增 `values-<Android 代碼>/strings.xml`、把語言加進 [`locales_config.xml`](../android/app/src/main/res/xml/locales_config.xml)，並更新 [`arb_terms_test.dart`](../test/l10n/arb_terms_test.dart) 裡的語言數量。
+選填：Android 的 App 名稱與配對通知也可以一併翻譯，把 [`values/strings.xml`](../android/app/src/main/res/values/strings.xml) 複製成 `values-<Android 代碼>/strings.xml`，再翻譯裡面的文字。
 
 Android 資料夾的語言代碼不一定和 ARB 檔名相同。多數語言一樣，但地區要用 `-r` 表示，少數語言的代碼也不同：
 
-| 語言 | `lib/l10n` | `res` | `locales_config.xml` |
-|---|---|---|---|
-| 日文（代碼相同） | `app_ja.arb` | `values-ja` | `ja` |
-| 葡萄牙文（巴西） | `app_pt_BR.arb` | `values-pt-rBR` | `pt-BR` |
-| 簡體中文 | `app_zh_Hans.arb` | `values-zh-rCN` | `zh-Hans` |
-| 希伯來文 | `app_he.arb` | `values-iw` | `he` |
-| 挪威文 | `app_no.arb` | `values-nb` | `nb` |
+| 語言 | App 內的文字 | Android 資料夾 |
+|---|---|---|
+| 日文（代碼相同） | `app_ja.arb` | `values-ja` |
+| 葡萄牙文（巴西） | `app_pt_BR.arb` | `values-pt-rBR` |
+| 簡體中文 | `app_zh_Hans.arb` | `values-zh-rCN` |
+| 希伯來文 | `app_he.arb` | `values-iw` |
+| 挪威文 | `app_no.arb` | `values-nb` |
 
 ## 在 App 內列出您的名字
 

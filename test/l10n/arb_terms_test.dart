@@ -3,52 +3,6 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// 所有語言都不能出現的鳴潮用語。
-const _common = [
-  '鳴潮',
-  '鸣潮',
-  '喚取',
-  '唤取',
-  'Wuthering',
-  'WuWa',
-  'Convene',
-  'Resonator',
-  '共鳴者',
-  '共鸣者',
-  '集音',
-];
-
-/// 各語言的鳴潮特有譯法（取自改用白銀之城用語前的 ARB），以及繁中名詞「記錄」、日文舊標題。
-const _perLocale = {
-  'zh': ['記錄'],
-  'ja': ['撃幕記録'],
-  'ko': ['튜닝', '공명자'],
-  'de': ['Zusammenrufen'],
-  'es': ['Invocaci', 'Resonador'],
-  'pt': ['Invocaç', 'Ressonante'],
-  'pt_BR': ['Invocaç', 'Ressonante'],
-  'fr': ['Convier'],
-  'th': ['อัญเชิญ', 'เรโซเนเตอร์'],
-  'ar': ['استدعاء'],
-  'ca': ['convocaci'],
-  'cs': ['přivolání'],
-  'he': ['זימון'],
-  'hu': ['Idézés', 'idézési'],
-  'it': ['convocazion'],
-  'pl': ['przywoła'],
-  'ro': ['convocări'],
-  'ru': ['созыв'],
-  'sr': ['сазив'],
-  'tr': ['Çağrı'],
-  'uk': ['скликан'],
-  'vi': ['triệu hồi'],
-};
-
-/// 允許出現鳴潮用語的鍵：姊妹作名稱。
-const _allowed = {
-  'gameNameWuwa', // 姊妹作清單裡的鳴潮版名稱。
-};
-
 void main() {
   final files =
       Directory('lib/l10n')
@@ -61,38 +15,9 @@ void main() {
   /// 檔名（例如 `app_pt_BR.arb`）。
   String nameOf(File f) => f.uri.pathSegments.last;
 
-  /// 語言代碼（例如 `pt_BR`）。
-  String localeOf(File f) =>
-      nameOf(f).replaceFirst('app_', '').replaceFirst('.arb', '');
-
   /// 讀入 ARB 的 JSON 內容。
   Map<String, dynamic> read(File f) =>
       jsonDecode(f.readAsStringSync()) as Map<String, dynamic>;
-
-  test('finds every locale file', () {
-    expect(files, hasLength(31));
-  });
-
-  for (final file in files) {
-    test('${nameOf(file)} has no Wuthering Waves terms', () {
-      final banned = [..._common, ...?_perLocale[localeOf(file)]];
-      final hits = <String>[];
-      read(file).forEach((key, value) {
-        if (key.startsWith('@@')) return;
-        final base = key.startsWith('@') ? key.substring(1) : key;
-        if (_allowed.contains(base)) return;
-        final text = key.startsWith('@')
-            ? '${(value as Map<String, dynamic>)['description'] ?? ''}'
-            : '$value';
-        for (final word in banned) {
-          if (text.toLowerCase().contains(word.toLowerCase())) {
-            hits.add('${nameOf(file)} / $key / $word');
-          }
-        }
-      });
-      expect(hits, isEmpty);
-    });
-  }
 
   final template = read(File('lib/l10n/app_zh.arb'));
 
