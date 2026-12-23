@@ -45,7 +45,6 @@ class TimelineVertical extends StatefulWidget {
     this.isAcrossBanners = false,
     this.showLuckLegend = false,
     this.upOnly = false,
-    this.showUpTag = true,
   });
 
   /// 要顯示的時間軸條目（由新到舊排序）。
@@ -92,9 +91,6 @@ class TimelineVertical extends StatefulWidget {
   /// [targetRank] 的保底是否只在 UP 歸零（限時池）；為 true 時「現在」row 的文案
   /// 寫「UP N★」。跨卡池時不適用。
   final bool upOnly;
-
-  /// 是否在 UP 紀錄的名稱旁顯示 UP 標籤；分享圖傳 false（規格〈六〉）。
-  final bool showUpTag;
 
   @override
   State<TimelineVertical> createState() => _TimelineVerticalState();
@@ -315,7 +311,6 @@ class _TimelineVerticalState extends State<TimelineVertical>
                       colors: colors,
                       tokens: tokens,
                       targetRank: targetRank,
-                      showUpTag: widget.showUpTag,
                     ),
                 ],
               ),
@@ -350,7 +345,6 @@ class _EntryRow extends StatelessWidget {
     required this.colors,
     required this.tokens,
     required this.targetRank,
-    required this.showUpTag,
   });
 
   /// 該 row 對應的時間軸條目。
@@ -367,9 +361,6 @@ class _EntryRow extends StatelessWidget {
 
   /// 主要顯示稀有度，用於查該筆保底門檻。
   final int targetRank;
-
-  /// 是否在 UP 紀錄的名稱旁顯示 [UpTag]。
-  final bool showUpTag;
 
   /// 名稱行：可選 icon + 粗體名稱文字的 [Row]，名稱以 [nameColor] 上色。
   Widget _nameRow(Color nameColor) => Row(
@@ -392,8 +383,7 @@ class _EntryRow extends StatelessWidget {
           overflow: TextOverflow.ellipsis,
         ),
       ),
-      if (entry.sourceRecord case final record?
-          when showUpTag && record.isUp) ...[
+      if (entry.sourceRecord case final record? when record.isUp) ...[
         const SizedBox(width: AppSpacing.xs),
         UpTag(rank: record.qualityLevel),
       ],

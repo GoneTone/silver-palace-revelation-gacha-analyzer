@@ -457,7 +457,6 @@ class _SectionView extends StatelessWidget {
       colors: colors,
       targetRank: rank,
       upOnly: section.timelineUpOnly,
-      showUpTag: false,
       nowPulls: section.timelineNowPulls,
       isAcrossBanners: section.isAcrossBanners,
       fillHeight: true,
