@@ -53,11 +53,11 @@ void main() {
     expect(link.url, 'https://github.com/GoneTone');
   });
 
-  testWidgets('測試人員 SectionCard 顯示世界へいわ，不再顯示 Zhi', (tester) async {
+  testWidgets('測試人員 SectionCard 只顯示睦頭', (tester) async {
     await tester.pumpWidget(_wrap(const ContributorsPage()));
     await tester.pumpAndSettle();
-    expect(find.text('世界へいわ'), findsWidgets);
-    expect(find.text('Zhi'), findsNothing);
+    expect(find.text('睦頭'), findsOneWidget);
+    expect(find.text('阿祐'), findsNothing);
   });
 
   testWidgets('翻譯審稿人 SectionCard 不再顯示 pan93412 / Lemon7777', (tester) async {

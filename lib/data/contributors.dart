@@ -16,13 +16,7 @@ const projectLeaders = <Contributor>[
 ];
 
 /// 測試人員清單。
-const testers = <Contributor>[
-  Contributor(
-    name: '世界へいわ',
-    url: 'https://home.gamer.com.tw/homeindex.php?owner=XMoiswnX',
-  ),
-  Contributor(name: '阿祐'),
-];
+const testers = <Contributor>[Contributor(name: '睦頭')];
 
 /// 翻譯審核人員清單。
 const translationReviewers = <Contributor>[
