@@ -1,7 +1,7 @@
 name: silver_palace_revelation_gacha_analyzer
 description: "白銀之城破幕卡池分析 Silver Palace Revelation Gacha Analyzer | A utility for analyzing gacha history, where all data and numbers are well-organized in a convenient manner!"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.11.5
