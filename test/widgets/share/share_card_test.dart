@@ -19,6 +19,7 @@ import 'package:silver_palace_revelation_gacha_analyzer/widgets/rarity_pie.dart'
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/left_driven_equal_height.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/share/share_card.dart';
 import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_stats_section.dart';
+import 'package:silver_palace_revelation_gacha_analyzer/widgets/up_tag.dart';
 import '../../helpers/gacha_record_helpers.dart';
 
 Future<ui.Image> _img() async {
@@ -139,7 +140,7 @@ void main() {
   });
 
   testWidgets(
-    'limited-pool share image has no UP tag and names the rate-up five-star',
+    'limited-pool share image tags UP five-stars and names the rate-up one',
     (t) async {
       final l = await AppLocalizations.delegate.load(const Locale('zh'));
       final card = ShareCard.banner(
@@ -157,13 +158,20 @@ void main() {
       );
       await _pump(t, card, container);
       expect(t.takeException(), isNull);
-      // 時間軸列不掛 UP 標籤；UP 統計區的圓環說明本來就有「UP」。
+      // 時間軸兩筆 5★（先歪再出 UP），只有 UP 那筆 pull5 的名稱旁有標籤。
+      final timeline = find.byType(TimelineVertical);
+      final tag = find.descendant(of: timeline, matching: find.byType(UpTag));
+      expect(tag, findsOneWidget);
+      expect(
+        find.descendant(of: timeline, matching: find.text('pull36')),
+        findsOneWidget,
+      );
       expect(
         find.descendant(
-          of: find.byType(TimelineVertical),
-          matching: find.text('UP'),
+          of: find.ancestor(of: tag, matching: find.byType(Row)).first,
+          matching: find.text('pull5'),
         ),
-        findsNothing,
+        findsOneWidget,
       );
       expect(
         find.textContaining(
