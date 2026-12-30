@@ -5,5 +5,9 @@
 # Room 以反射建立資料庫時失敗，App 一啟動就閃退（1.9.0-rc.10）。
 -keep class * extends androidx.room.RoomDatabase { <init>(); }
 
+# 同一原因：WorkManager 自帶的規則也只保留 InputMerger 的類別，R8 移除了它的無參數建構子。
+# 不會閃退，但執行一次性背景工作前以反射建立 OverwritingInputMerger 失敗，工作會直接標記為失敗（只留 log）。
+-keep class * extends androidx.work.InputMerger { <init>(); }
+
 # 常駐讀取程式由 app_process 依類別名稱載入，沒有任何引用，R8 會當成無用程式碼移除。
 -keep class tw.reh.silverpalace.gacha.reader.ScreenReader { public static void main(java.lang.String[]); }
